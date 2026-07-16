@@ -8,7 +8,7 @@ security framework categories:
         - planning, requirements, and design
             - identification and registration
             - security requirements definition
-            - threat modeling
+            - application threat modeling
         - development and continuous integration
             - secure development
             - pipeline scanning
@@ -29,18 +29,25 @@ security framework categories:
         - data scoping
             - data provenance
             - privacy requirements
+            - model registration
         - architecture selection
             - model choice
             - model provenance and integrity
             - robustness requirements
-            - threat modeling
+            - machine learning threat modeling
         - data collection and training
             - data poisoning
             - label integrity
             - training data privacy
         - model validation 
-            - robustness testing
-        - model serving
+            - jailbreak testing
+            - prompt injection testing
+            - adversarial evasion robustness testing
+            - data poisoning testing
+            - out-of-distribution robustness testing
+            - privacy-attack testing
+            - red teaming
+        - model serving and guardrails
             - model theft/extraction risk
             - API abuse
             - input validation
