@@ -1,0 +1,60 @@
+security framework categories:
+
+- protect
+    - identity
+    - endpoint
+    - network
+    - application
+        - planning, requirements, and design
+            - identification and registration
+            - security requirements definition
+            - threat modeling
+        - development and continuous integration
+            - secure development
+            - pipeline scanning
+            - supply chain and provenance
+            - iac and hardening
+            - process controls
+        - testing and continuous delivery
+            - dynamic testing
+            - compliance validation
+        - continuous certification to field (CCTF)
+            - process integrity
+            - gate evaluation
+        - operations and maintainence
+            - risk and posture propogation
+            - continuous monitoring (RASP)
+            - visibility and auditability
+    - model
+        - data scoping
+            - data provenance
+            - privacy requirements
+        - architecture selection
+            - model choice
+            - model provenance and integrity
+            - robustness requirements
+            - threat modeling
+        - data collection and training
+            - data poisoning
+            - label integrity
+            - training data privacy
+        - model validation 
+            - robustness testing
+        - model serving
+            - model theft/extraction risk
+            - API abuse
+            - input validation
+            - output validation
+        - monitoring
+            - model drift
+            - data drift
+            - retraining pipeline integrity
+    - data
+- operate
+    - detect
+    - respond
+    - recover
+- manage
+    - governance
+    - risk
+    - compliance
