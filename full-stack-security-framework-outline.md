@@ -1,5 +1,13 @@
 security framework categories:
 
+jira order:
+
+- initiative
+    - initiative
+        - epic
+            - story
+                - task
+
 - protect
     - identity
     - endpoint
