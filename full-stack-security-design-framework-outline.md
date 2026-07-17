@@ -15,10 +15,10 @@ jira order:
         - identity platform and management
             - centralized identity platform
                 - identity platform adoption
-                - identity organization
+                - identity organization and segmentation strategy
             - identity platform protection
                 - identity platform protection tool deployment
-                - application consent control
+                - application consent control (OAuth/SaaS)
                 - identity platform protection tool hardening
             - identities and entitlements lifecycle
                 - entitlement management
@@ -31,7 +31,14 @@ jira order:
                 - access review evaluations
                 - access review outcome actions
             - physical and logical access convergence
+                - PACS-to-identity platform integration
+                - physical access provisioning and deprovisioning
+                - physical-logical access correlation
+                - physical access reconciliation and audit
             - account management plan (amp)
+                - AMP development and authoring
+                - AMP review and approval
+                - AMP periodic review and revision
         - user identity protection
             - user authentication controls
             - single sign on
