@@ -47,7 +47,7 @@ jira order:
             - approver and reviewer audit log
             - runtime security baseline
             - deployment risk threshold evaluation
-        - operations and maintainence
+        - operations and continuous monitoring
             - architecture risk tracking
             - STIG risk tracking
             - trusted registry conmon report
@@ -64,7 +64,7 @@ jira order:
             - model provenance and integrity verification
             - robustness requirements definition
             - ml threat modeling
-        - development and continuous training
+        - hardening, continuous training, and guardrails
             - data poisoning prevention and detection
             - label integrity verification
             - training data privacy controls
