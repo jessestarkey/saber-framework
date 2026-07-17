@@ -43,16 +43,18 @@ jira order:
             - user authentication controls
                 - MFA deployment
                 - password security
+                - OT/legacy authentication compensating controls
             - single sign on (sso)
                 - sso planning
                 - sso configuration
             - non-privileged access control
                 - default permissions
-                - built-in non-privileged roles
+                - platform-defined non-privileged roles
                 - custom non-privileged roles
                 - non-privileged group access control (gbac) baseline
             - adaptive, risk-based access control
-                - adaptive, risk-based acsess tool deployment
+                - adaptive, risk-based access tool deployment
+                - adaptive, risk-based access policy definition
         - non-person entity identity protection
             - cloud workload identities
             - application and service account identities
