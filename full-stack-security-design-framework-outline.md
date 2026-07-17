@@ -41,6 +41,7 @@ jira order:
             - DAST
             - secrets management audit
             - application security development (ASD) STIG compliance
+            - api security testing
             - penetration testing
         - continuous certification to field (CCTF)
             - branch protection policy report
