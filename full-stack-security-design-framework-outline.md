@@ -1,4 +1,4 @@
-This is a design framework for ISSE SETAs. The requirements framework is captured in NIST RMF for AO. Implementation framework is done by contractor. 
+This is a design framework authored by the ISSE SETA, translating NIST RMF requirements framework provided by the AO into an implementable security architecture. Performer engineers use this framework to build out their implemenations, epics, stories, and tasks — it is not the RMF requirements traceability artifact itself, which is maintained separately. Stage names within each pillar function as lifecycle-phase labels (mirroring industry convention, e.g., continuous integration, continuous training) rather than literal manifests of their contents; the concrete controls and deliverables are defined at the leaf (story/task) level, not implied by the parent stage name.
 
 security framework categories:
 
