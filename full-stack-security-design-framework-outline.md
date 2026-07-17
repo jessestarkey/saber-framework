@@ -30,17 +30,17 @@ jira order:
             - server and services authentication
             - secrets and credentials detection
             - secrets and credentials protection
-            - legacy and embedded device identity compensating controls
+            - OT/legacy device identity controls
         - privileged access management
             - privileged access control
             - just in time access
-            - scheduled and maintenance-window access for OT and legacy systems
+            - scheduled maintenance-window access (OT/legacy)
             - emergency access
             - access process for third party support
     - endpoint
         - asset management
             - asset inventory and discovery
-            - passive and protocol-aware discovery for fragile, legacy, and OT/embedded devices
+            - passive protocol-aware discovery (OT/legacy)
             - resource tagging and ownership strategy
             - security team visibility
         - asset lifecycle
@@ -53,7 +53,7 @@ jira order:
             - secure compute baselines
             - secure storage baselines
             - secure platform services and application baselines
-            - secure OT, ICS, and embedded device baselines
+            - secure OT/legacy device baselines
         - endpoint policy orchestration
             - endpoint compliance
             - policy service restrictions
@@ -62,35 +62,41 @@ jira order:
             - storage configuration monitoring
             - platform services and application configuration monitoring
             - vulnerability and patch management
-            - compensating controls for unpatchable and legacy/OT assets (segmentation, virtual patching, enhanced monitoring)
+            - unpatchable/legacy asset compensating controls (segmentation, virtual patching, enhanced monitoring)
         - endpoint security
             - endpoint protection
             - endpoint detection
             - endpoint response
-            - network-based protection, detection, and response for non-agent-capable devices
+            - network-layer security (non-agent devices)
     - network
         - network management and segmentation
             - network centralization and standardization
             - network macro segmentation
             - network micro segmentation
+            - IT/OT zone and conduit segmentation (IEC 62443)
         - network boundary security
             - private connectivity
-            - service deployment
+            - platform service network integration (e.g. Azure App Service, Functions)
             - service native firewall configurations
             - network security perimeter
             - network firewall
             - ddos protection
             - web application firewall
             - secure remote access
+            - unidirectional gateways (IT/OT boundary)
+            - cross domain solution (cds) transfer procedures
+            - industrial protocol filtering (DPI)
+            - ports, protocols, and services matrix (ppsm)
         - network visibility
             - idps
             - insecure services and protocols
             - trusted dns service
             - private dns service
             - dns advanced protection
+            - OT/legacy passive monitoring (anomaly detection)
     - application
         - planning, requirements, and design
-            - identification and planning
+            - capability gap identification and planning
             - security requirements definition
             - app threat modeling
         - development and continuous integration
@@ -178,6 +184,8 @@ jira order:
             - input validation
             - output validation and content filtering
             - model artifact encryption and watermarking
+            - on-device extraction resistance (secure enclave/TEE)
+            - offline/air-gapped model integrity verification
         - validation and continuous delivery
             - jailbreak testing
             - prompt injection testing
@@ -203,15 +211,17 @@ jira order:
     - data
         - data awareness and classification
             - data discovery, labeling, and classification
-            - data service threat detection
+            - database and storage threat detection
             - data loss prevention (dlp) and monitoring
+            - media protection policy and procedures
         - data encryption
             - tls encryption enforcement
-            - remote access and file transfer security
+            - secure file transfer and management protocols
             - default data at rest encryption
-            - customer managed keys
+            - encryption key ownership and control
         - cryptographic management
             - key management policies and infrastructure
+            - HSM and hardware root-of-trust management
             - key lifecycle automation
             - key access separation of duties
             - certificate policies and integration
@@ -224,8 +234,8 @@ jira order:
 - operate
     - detect
         - intelligent detection systems
-            - native threat detection
-            - advanced threat detection and analysis
+            - platform-native threat detection
+            - correlated threat detection and analytics
             - identity threat detection
             - identity monitoring
         - comprehensive logging
@@ -233,6 +243,7 @@ jira order:
             - platform and data service logging
             - application and workload logging
             - network security logging
+            - OT/legacy telemetry ingestion and normalization
         - siem platform
             - centralized log aggregation
             - siem and soar capabilities
@@ -246,8 +257,6 @@ jira order:
             - automated notification workflows
             - incident response plan (irp)
         - incident detection, analysis, and investigation
-            - unified threat detection
-            - xdr advanced alerting
             - automated incident creation and enrichment
             - comprehensive log collection and analysis
             - evidence preservation and forensic capabilities
@@ -256,12 +265,14 @@ jira order:
         - incident containment, recovery, and lessons learned
             - automated response playbooks
             - automated containment and isolation procedures
+            - human-in-the-loop containment (OT/safety-critical)
             - systemic lessons learned process
             - evidence retention and immutable storage establishment
     - recover
         - backup automation and coverage
             - automated backup for supported services
             - backup unsupported services
+            - OT/legacy configuration and engineering backup
             - backup policy enforcement
             - backup health and operations monitoring
             - backup compliance and coverage monitoring
@@ -272,11 +283,63 @@ jira order:
         - recovery readiness
             - backup recovery testing
             - disaster recovery capabilities
+            - manual/fail-safe operational fallback readiness
             - contingency plan (cp)
 
         
 
 - manage
     - governance
+        - security governance structure
+            - security policy framework
+            - security roles and responsibilities
+            - isso/issm appointment letters
+            - security governance and steering committee
+            - system security plan (ssp)
+        - policy and awareness
+            - policy lifecycle management
+            - policy exception management
+            - security awareness and training program
+        - third-party and supply chain governance
+            - vendor security risk assessment
+            - contract security requirements
+            - supply chain risk management (scrm)
+        - authorization management
+            - information categorization and selection checklist (itcsc)
+            - security categorization
+            - system validation letter
+            - authorization to operate (ato) process
+            - body of evidence (boe) compilation
+            - ongoing authorization
     - risk
+        - risk assessment and treatment
+            - risk assessment methodology
+            - risk register and tracking
+            - risk acceptance and exception process
+            - security assessment plan (sap)
+            - security assessment report (sar)
+            - risk assessment report (rar)
+            - plan of action and milestones (poa&m)
+        - threat intelligence
+            - threat intelligence program
+            - threat landscape monitoring
+            - indicator sharing and enrichment
+        - enterprise risk prioritization
+            - risk-based remediation prioritization
+            - business impact analysis (bia)
+            - emerging technology risk assessment
     - compliance
+        - regulatory and framework compliance
+            - regulatory compliance mapping
+            - control compliance monitoring
+            - compliance evidence collection and retention
+        - continuous monitoring program
+            - continuous monitoring plan (conmon)
+            - control assessment scheduling
+            - annual security review
+        - audit management
+            - internal audit program
+            - external audit coordination
+        - privacy compliance
+            - privacy program management
+            - privacy impact assessments (pia)
