@@ -12,8 +12,73 @@ jira order:
 
 - protect
     - identity
+        - identity platform and management
+            - centralized identity platform
+            - identity platform protection
+            - identities and entitlements lifecycle
+            - access reviews
+            - account management plan (amp)
+        - user identity protection
+            - user authentication controls
+            - single sign on
+            - non-privileged access control
+            - conditional access
+        - non person entity identity protection
+            - managed identities
+            - service principals
+            - server and services authentication
+            - secrets and credentials detection
+            - secrets and credentials protection
+        - privileged access management
+            - privileged access control
+            - just in time access
+            - emergency access
+            - access process for third party support
     - endpoint
+        - asset management
+            - asset inventory and discovery
+            - resource strategy
+            - security team visibility
+        - asset lifecycle
+            - secure resource provisioning
+            - asset lifecycle change control
+            - systematic resource decommissioning governance
+            - configuration management plan (cmp)
+        - secure baselines
+            - secure configurations
+            - secure compute baselines
+            - secure storage baselines
+            - secure platform services and application baselines
+        - endpoint policy orchestration
+            - endpoint compliance
+            - policy service restrictions
+            - unapproved service usage monitoring and alerting
+            - resource configuration monitoring
+            - compute configuration monitoring
+        - endpoint security
+            - endpoint protection
+            - endpoint detection
+            - endpoint response
     - network
+        - network management and segmentation
+            - network centralization and standardization
+            - network macro segmentation
+            - network micro segmentation
+        - network boundary security
+            - private connectivity
+            - service deployment
+            - service native firewall configurations
+            - network security perimeter
+            - network firewall
+            - ddos protection
+            - web application firewall
+            - secure remote access
+        - network visibility
+            - idps
+            - insecure services and protocols
+            - trusted dns service
+            - private dns service
+            - dns advanced protection
     - application
         - planning, requirements, and design
             - identification and planning
@@ -127,10 +192,81 @@ jira order:
             - production abuse monitoring
             - canary prompt testing
     - data
+        - data awareness and classification
+            - data discovery, labeling, and classification
+            - data service threat detection
+            - data loss prevention (dlp) and monitoring
+        - data encryption
+            - tls encryption enforcement
+            - remote access and file transfer security
+            - default data at rest encryption
+            - customer managed keys
+        - cryptographic management
+            - key management policies and infrastructure
+            - key lifecycle automation
+            - key access separation of duties
+            - certificate policies and integration
+            - automated certificate renewal
+            - certificate lifecycle and revocation
+            - secrets vault access controls
+            - secrets vault network security hardening
+            - secrets vault protection and monitoring
+            - key management plan (kmp)
 - operate
     - detect
+        - intelligent detection systems
+            - native threat detection
+            - advanced threat detection and analysis
+            - identity threat detection
+            - identity monitoring
+        - comprehensive logging
+            - endpoint and identity logging
+            - platform and data service logging
+            - application and workload logging
+            - network security logging
+        - siem platform
+            - centralized log aggregation
+            - siem and soar capabilities
+            - log retention strategy
+            - time synchronization
     - respond
+        - incident preparation
+            - incident response development
+            - incident response team structure and training
+            - security contact information
+            - automated notification workflows
+            - incident response plan (irp)
+        - incident detection, analysis, and investigation
+            - unified threat detection
+            - xdr advanced alerting
+            - automated incident creation and enrichment
+            - comprehensive log collection and analysis
+            - evidence preservation and forensic capabilities
+            - asset criticality and business impact assessment
+            - automated severity scoring and escalation
+        - incident containment, recovery, and lessons learned
+            - automated response playbooks
+            - automated containment and isolation procedures
+            - systemic lessons learned process
+            - evidence retention and immutable storage establishment
     - recover
+        - backup automation and coverage
+            - automated backup for supported services
+            - backup unsupported services
+            - backup policy enforcement
+            - backup health and operations monitoring
+            - backup compliance and coverage monitoring
+        - backup data protection
+            - backup access and operations security
+            - backup data encryption
+            - backup immutability and redundancy
+        - recovery readiness
+            - backup recovery testing
+            - disaster recovery capabilities
+            - contingency plan (cp)
+
+        
+
 - manage
     - governance
     - risk
