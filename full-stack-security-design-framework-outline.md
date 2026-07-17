@@ -1,4 +1,4 @@
-This is a design framework authored by the ISSE SETA, translating NIST RMF requirements framework provided by the AO into an implementable security architecture. Performer engineers use this framework to build out their implemenations, epics, stories, and tasks — it is not the RMF requirements traceability artifact itself, which is maintained separately. Stage names within each pillar function as lifecycle-phase labels (mirroring industry convention, e.g., continuous integration, continuous training) rather than literal manifests of their contents; the concrete controls and deliverables are defined at the leaf (story/task) level, not implied by the parent stage name.
+This is a design framework authored by the ISSE SETA, translating NIST RMF requirements framework provided by the AO into an implementable security architecture. Performer engineers use this framework to build out their implementations, epics, stories, and tasks — it is not the RMF requirements traceability artifact itself, which is maintained separately. Stage names within each pillar function as lifecycle-phase labels (mirroring industry convention, e.g., continuous integration, continuous training) rather than literal manifests of their contents; the concrete controls and deliverables are defined at the leaf (story/task) level, not implied by the parent stage name. Personnel and physical security (e.g. facility access, environmental controls, background investigation/clearance management, insider threat program) are intentionally out of scope for this framework — under JSIG, those control families are owned by the Program Security Officer (PSO), separately from the ISSM/ISSE's information system security scope covered here.
 
 security framework categories:
 
@@ -286,8 +286,6 @@ jira order:
             - manual/fail-safe operational fallback readiness
             - contingency plan (cp)
 
-        
-
 - manage
     - governance
         - security governance structure
@@ -304,6 +302,12 @@ jira order:
             - vendor security risk assessment
             - contract security requirements
             - supply chain risk management (scrm)
+        - AI/ML governance
+            - AI/ML use case inventory (risk tiering)
+            - responsible AI policy and principles
+            - AI governance review board
+            - AI/ML regulatory mapping (NIST AI RMF, DoD RAI)
+            - AI vendor/model risk assessment
         - authorization management
             - information categorization and selection checklist (itcsc)
             - security categorization
