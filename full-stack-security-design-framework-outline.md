@@ -68,7 +68,7 @@ jira order:
         - data collection and training
             - data poisoning prevention and detection
             - label integrity verification
-            - training data privacy
+            - training data privacy controls
             - dataset lineage and version control
             - training environment/pipeline hardening
         - model validation 
@@ -79,6 +79,7 @@ jira order:
             - out-of-distribution robustness testing
             - privacy-attack testing
             - red teaming
+            - model card generation
         - model serving and guardrails
             - extraction abuse monitoring
             - API abuse protection
@@ -91,6 +92,7 @@ jira order:
             - risk acceptance and approval log
             - deployment risk threshold evaluation
             - rollback/kill-switch readiness check
+            - model registration and inventory logging
         - monitoring
             - model drift detection and alerting
             - data drift detection and alerting
