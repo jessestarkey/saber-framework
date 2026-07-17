@@ -57,10 +57,28 @@ jira order:
                 - adaptive, risk-based access policy definition
         - non-person entity identity protection
             - cloud workload identities
+                - cloud workload identity selection
+                - cloud workload identity permissions
+                - cloud workload identity code authentication integration
+                - local authentication elimination
             - application and service account identities
+                - service account creation
+                - service account least privilege
+                - certificate based credentials
+                - client secret fallback
+                - service account code authentication integration
             - server and services authentication
+                - tls authentication for services
+                - clienet application certificate trust
+                - mutual tls
             - secrets and credentials detection
+                - ci/cd pipeline secrets scanning
+                - agentless scanning
             - secrets and credentials protection
+                - secrets vault deployment
+                - automated secret rotation
+                - developer workflow for secrets
+                - secrets continuous monitoring
             - OT/legacy device identity controls
         - privileged access management
             - privileged access control
