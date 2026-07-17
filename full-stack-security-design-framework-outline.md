@@ -60,7 +60,7 @@ jira order:
                 - cloud workload identity selection
                 - cloud workload identity permissions
                 - cloud workload identity code authentication integration
-                - local authentication elimination
+                - native/local credential elimination
             - application and service account identities
                 - service account creation
                 - service account least privilege
@@ -69,17 +69,21 @@ jira order:
                 - service account code authentication integration
             - server and services authentication
                 - tls authentication for services
-                - clienet application certificate trust
+                - client application certificate trust
                 - mutual tls
             - secrets and credentials detection
-                - ci/cd pipeline secrets scanning
                 - agentless scanning
             - secrets and credentials protection
-                - secrets vault deployment
+                - NPE credential vault integration
                 - automated secret rotation
                 - developer workflow for secrets
                 - secrets continuous monitoring
             - OT/legacy device identity controls
+                - default credential remediation
+                - network-based device identity verification
+                - gateway-based credential proxying
+                - constrained-device certificate lifecycle management
+                - credential rotation via maintenance windows
         - privileged access management
             - privileged access control
             - just in time access
