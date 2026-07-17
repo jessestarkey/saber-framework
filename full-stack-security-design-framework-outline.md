@@ -64,7 +64,7 @@ jira order:
             - application and service account identities
                 - service account creation
                 - service account least privilege
-                - certificate based credentials
+                - certificate-based credentials
                 - client secret fallback
                 - service account code authentication integration
             - server and services authentication
@@ -73,6 +73,7 @@ jira order:
                 - mutual tls
             - secrets and credentials detection
                 - agentless scanning
+                - secrets exposure monitoring (non-code surfaces)
             - secrets and credentials protection
                 - NPE credential vault integration
                 - automated secret rotation
@@ -86,25 +87,31 @@ jira order:
                 - credential rotation via maintenance windows
         - privileged access management
             - privileged access control
-                - built-in privileged roles
+                - platform-defined privileged roles
                 - custom privileged roles
-                - privileged group based access control (bgac) baseline
+                - privileged group access control (gbac) baseline
             - just in time access
                 - privileged access management tool deployment
-                - eligible role assignment configurations
+                - time-bound role eligibility configuration
                 - activation workflows
                 - automatic expiration
             - OT/legacy scheduled maintenance-window access
+                - maintenance window scheduling and change coordination
+                - window-bound access request and approval
+                - time-bound account enablement and automatic disablement
+                - maintenance session monitoring and recording
+                - window extension and escalation process
+                - post-maintenance access review and audit
             - emergency access
                 - emergency access account creation
                 - emergency account authentication protections
-                - conditional access restrictions
+                - adaptive access restrictions
                 - emergency account monitoring and alerting
                 - emergency account testing and maintenance procedures
             - access process for third-party support
-                - customer lockbox
-                - customer lockbox approval workflows
-                - customer lockbox monitoring and audit logging
+                - vendor support access approval
+                - vendor support approval workflows
+                - vendor support access monitoring and audit logging
     - endpoint
         - asset management
             - asset inventory and discovery
