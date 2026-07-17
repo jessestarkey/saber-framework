@@ -41,9 +41,18 @@ jira order:
                 - AMP periodic review and revision
         - user identity protection
             - user authentication controls
-            - single sign on
+                - MFA deployment
+                - password security
+            - single sign on (sso)
+                - sso planning
+                - sso configuration
             - non-privileged access control
+                - default permissions
+                - built-in non-privileged roles
+                - custom non-privileged roles
+                - non-privileged group access control (gbac) baseline
             - adaptive, risk-based access control
+                - adaptive, risk-based acsess tool deployment
         - non-person entity identity protection
             - cloud workload identities
             - application and service account identities
