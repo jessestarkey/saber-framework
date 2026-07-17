@@ -16,23 +16,43 @@ jira order:
         - planning, requirements, and design
             - identification and registration
             - security requirements definition
-            - application threat modeling
+            - threat modeling
         - development and continuous integration
-            - secure development
-            - pipeline scanning
-            - supply chain and provenance
-            - iac and hardening
-            - process controls
+            - IDE security tools (code security assistant)
+            - sast
+            - secret scanning
+            - container scanning
+            - malware scanning
+            - dependency review
+            - adversarial code review
+            - sbom generation and enrichment
+            - vendor sbom intake
+            - image signing
+            - base image lineage report
+            - iac scanning
+            - container hardening verification
+            - network policy verification
+            - privileged file change alert
+            - policy-as-code evaluation
+            - continuous threat modeling (threat model staleness check)
         - testing and continuous delivery
-            - dynamic testing
-            - compliance validation
+            - DAST
+            - secrets management audit
+            - ASD STIG compliance
         - continuous certification to field (CCTF)
-            - process integrity
-            - gate evaluation
+            - branch protection policy report
+            - artifact bundle integrity verification
+            - approver and reviewer audit log
+            - runtime security baseline
+            - deployment risk threshold evaluation
         - operations and maintainence
-            - risk and posture propogation
-            - continuous monitoring (RASP)
-            - visibility and auditability
+            - architecture risk tracking
+            - STIG risk tracking
+            - trusted registry conmon report
+            - registry hygiene report
+            - deployment inventory report
+            - unified vulnerability dashboard
+            - compliance alignment evidence matrix
     - model
         - data scoping
             - data provenance
