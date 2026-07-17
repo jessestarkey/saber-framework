@@ -17,48 +17,57 @@ jira order:
             - identity platform protection
             - identities and entitlements lifecycle
             - access reviews
+            - physical and logical access convergence
             - account management plan (amp)
         - user identity protection
             - user authentication controls
             - single sign on
             - non-privileged access control
-            - conditional access
+            - adaptive, risk-based access control
         - non person entity identity protection
-            - managed identities
-            - service principals
+            - cloud workload identities
+            - application and service account identities
             - server and services authentication
             - secrets and credentials detection
             - secrets and credentials protection
+            - legacy and embedded device identity compensating controls
         - privileged access management
             - privileged access control
             - just in time access
+            - scheduled and maintenance-window access for OT and legacy systems
             - emergency access
             - access process for third party support
     - endpoint
         - asset management
             - asset inventory and discovery
-            - resource strategy
+            - passive and protocol-aware discovery for fragile, legacy, and OT/embedded devices
+            - resource tagging and ownership strategy
             - security team visibility
         - asset lifecycle
             - secure resource provisioning
             - asset lifecycle change control
             - systematic resource decommissioning governance
             - configuration management plan (cmp)
-        - secure baselines
+        - baseline configuration standards
             - secure configurations
             - secure compute baselines
             - secure storage baselines
             - secure platform services and application baselines
+            - secure OT, ICS, and embedded device baselines
         - endpoint policy orchestration
             - endpoint compliance
             - policy service restrictions
             - unapproved service usage monitoring and alerting
-            - resource configuration monitoring
             - compute configuration monitoring
+            - storage configuration monitoring
+            - platform services and application configuration monitoring
+            - vulnerability and patch management
+            - compensating controls for unpatchable and legacy/OT assets (segmentation, virtual patching, enhanced monitoring)
         - endpoint security
             - endpoint protection
             - endpoint detection
             - endpoint response
+            - network-based protection, detection, and response for non-agent-capable devices
     - network
         - network management and segmentation
             - network centralization and standardization
