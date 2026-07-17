@@ -57,9 +57,9 @@ jira order:
             - compliance alignment evidence matrix
     - model
         - scoping, requirements, and design
-            - data provenance verification
+            - data provenance verification (inherited from data pillar)
             - privacy requirements definition
-            - data classification and sensitivity tagging
+            - data classification verification (inherited from data pillar)
             - model selection and justification
             - model provenance and integrity verification
             - robustness requirements definition
