@@ -14,9 +14,22 @@ jira order:
     - identity
         - identity platform and management
             - centralized identity platform
+                - identity platform adoption
+                - identity organization
             - identity platform protection
+                - identity platform protection tool deployment
+                - application consent control
+                - identity platform protection tool hardening
             - identities and entitlements lifecycle
+                - entitlement management
+                - entitlement lifecycle workflows
+                - permissions management
             - access reviews
+                - access review scope and objectives
+                - access review assignments
+                - access review setup
+                - access review evaluations
+                - access review outcome actions
             - physical and logical access convergence
             - account management plan (amp)
         - user identity protection
