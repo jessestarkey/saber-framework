@@ -40,7 +40,8 @@ jira order:
         - testing and continuous delivery
             - DAST
             - secrets management audit
-            - ASD STIG compliance
+            - application security development (ASD) STIG compliance
+            - penetration testing
         - continuous certification to field (CCTF)
             - branch protection policy report
             - artifact bundle integrity verification
