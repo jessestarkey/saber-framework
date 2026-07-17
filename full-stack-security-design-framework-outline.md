@@ -67,28 +67,44 @@ jira order:
             - model provenance and integrity verification
             - robustness requirements definition
             - ml threat modeling
-        - hardening, continuous training, and guardrails
+        - data engineering
             - data poisoning prevention and detection
             - label integrity verification
             - training data privacy controls
             - dataset lineage and version control
+        - experimentation
+            - secure experimentation environment
+            - experiment tracking and reproducibility
+            - signed/hashed reference models
+            - training script and feature-engineering IP protection
+        - development and continuous integration
             - ephemeral, containerized training environments
             - least-privilege training infrastructure access
             - training cluster network segmentation and egress control
             - training code static analysis and secret scanning
             - ml dependency vulnerability scanning
             - training infrastructure iac scanning
+            - training pipeline fuzz testing
+            - training pipeline API/interface testing
+            - training pipeline misuse/abuse case testing
             - signed/verified pipeline definitions
             - reproducibility controls (pinned dependencies, environment hashing)
             - training artifact signing
             - training job audit logging
             - privileged config and hyperparameter change alerting
             - training credential secrets management
+        - continuous training
+            - automated retraining pipeline security assessments and patching
+            - retraining data integrity checks
+            - secure model evaluation environment
+            - continuous authentication of feedback/retraining data
+        - model serving
             - extraction abuse monitoring
             - API abuse protection
             - input validation
             - output validation and content filtering
-        - validation and continuous evaluation
+            - model artifact encryption and watermarking
+        - validation and continuous delivery
             - jailbreak testing
             - prompt injection testing
             - adversarial evasion robustness testing
