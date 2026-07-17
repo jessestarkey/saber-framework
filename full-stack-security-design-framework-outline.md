@@ -24,7 +24,7 @@ jira order:
             - single sign on
             - non-privileged access control
             - adaptive, risk-based access control
-        - non person entity identity protection
+        - non-person entity identity protection
             - cloud workload identities
             - application and service account identities
             - server and services authentication
@@ -34,13 +34,13 @@ jira order:
         - privileged access management
             - privileged access control
             - just in time access
-            - scheduled maintenance-window access (OT/legacy)
+            - OT/legacy scheduled maintenance-window access
             - emergency access
-            - access process for third party support
+            - access process for third-party support
     - endpoint
         - asset management
             - asset inventory and discovery
-            - passive protocol-aware discovery (OT/legacy)
+            - OT/legacy passive protocol-aware discovery
             - resource tagging and ownership strategy
             - security team visibility
         - asset lifecycle
@@ -76,7 +76,7 @@ jira order:
             - IT/OT zone and conduit segmentation (IEC 62443)
         - network boundary security
             - private connectivity
-            - platform service network integration (e.g. Azure App Service, Functions)
+            - platform service network integration (e.g., Azure App Service, Functions)
             - service native firewall configurations
             - network security perimeter
             - network firewall
@@ -116,7 +116,7 @@ jira order:
             - network policy verification
             - privileged file change alert
             - policy-as-code evaluation
-            - threat model staleness check (maybe continuous threat modeling agent)
+            - threat model staleness check
         - testing and continuous delivery
             - DAST
             - secrets management audit
@@ -161,7 +161,8 @@ jira order:
             - ephemeral, containerized training environments
             - least-privilege training infrastructure access
             - training cluster network segmentation and egress control
-            - training code static analysis and secret scanning
+            - training code static analysis
+            - training code secret scanning
             - ml dependency vulnerability scanning
             - training infrastructure iac scanning
             - training pipeline fuzz testing
@@ -171,7 +172,8 @@ jira order:
             - reproducibility controls (pinned dependencies, environment hashing)
             - training artifact signing
             - training job audit logging
-            - privileged config and hyperparameter change alerting
+            - privileged config change alerting
+            - hyperparameter change alerting
             - training credential secrets management
         - continuous training
             - automated retraining pipeline security assessments and patching
@@ -182,7 +184,8 @@ jira order:
             - extraction abuse monitoring
             - API abuse protection
             - input validation
-            - output validation and content filtering
+            - output validation
+            - content filtering
             - model artifact encryption and watermarking
             - on-device extraction resistance (secure enclave/TEE)
             - offline/air-gapped model integrity verification
@@ -196,7 +199,8 @@ jira order:
             - red teaming
             - model card generation
         - continuous certification to field (CCTF)
-            - validation report and model card review
+            - validation report review
+            - model card review
             - red-team findings sign-off
             - risk acceptance and approval log
             - deployment risk threshold evaluation
@@ -246,7 +250,8 @@ jira order:
             - OT/legacy telemetry ingestion and normalization
         - siem platform
             - centralized log aggregation
-            - siem and soar capabilities
+            - siem capabilities
+            - soar capabilities
             - log retention strategy
             - time synchronization
     - respond
@@ -305,9 +310,9 @@ jira order:
         - AI/ML governance
             - AI/ML use case inventory (risk tiering)
             - responsible AI policy and principles
-            - AI governance review board
+            - AI/ML governance review board
             - AI/ML regulatory mapping (NIST AI RMF, DoD RAI)
-            - AI vendor/model risk assessment
+            - AI/ML vendor/model risk assessment
         - authorization management
             - information categorization and selection checklist (itcsc)
             - security categorization
