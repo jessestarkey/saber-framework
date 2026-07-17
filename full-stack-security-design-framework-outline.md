@@ -16,9 +16,9 @@ jira order:
     - network
     - application
         - planning, requirements, and design
-            - identification and registration
+            - identification and planning
             - security requirements definition
-            - base threat modeling
+            - app threat modeling
         - development and continuous integration
             - IDE security tools (code security assistant)
             - sast
@@ -36,7 +36,7 @@ jira order:
             - network policy verification
             - privileged file change alert
             - policy-as-code evaluation
-            - continuous threat modeling (threat model staleness check)
+            - threat model staleness check (maybe continuous threat modeling agent)
         - testing and continuous delivery
             - DAST
             - secrets management audit
@@ -49,6 +49,7 @@ jira order:
             - approver and reviewer audit log
             - runtime security baseline
             - deployment risk threshold evaluation
+            - app registration and inventory logging
         - operations and continuous monitoring
             - architecture risk tracking
             - STIG risk tracking
