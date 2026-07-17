@@ -13,6 +13,17 @@ jira order:
 - protect
     - identity
         - identity platform and management
+            - identity proofing and enrollment
+                - identity assurance level determination
+                - sponsor/nomination and identity verification
+                - binding to authoritative source
+                - re-proofing triggers
+            - external PKI trust and sponsorship
+                - external PKI trust chain management
+                - external credential validation and revocation checking
+                - external user sponsorship and local identity binding
+                - external user access authorization mapping
+                - external user access review and revocation
             - centralized identity platform
                 - identity platform adoption
                 - identity organization and segmentation strategy
@@ -24,6 +35,11 @@ jira order:
                 - entitlement management
                 - entitlement lifecycle workflows
                 - permissions management
+            - account lifecycle and identity data quality
+                - authoritative source synchronization
+                - deprovisioning-on-termination automation
+                - orphaned and dormant account remediation
+                - duplicate identity detection and reconciliation
             - access reviews
                 - access review scope and objectives
                 - access review assignments
@@ -41,9 +57,17 @@ jira order:
                 - AMP periodic review and revision
         - user identity protection
             - user authentication controls
-                - MFA deployment
+                - phishing-resistant authenticator selection (PIV/CAC/FIDO2)
+                - assurance-level-to-resource-sensitivity mapping
+                - derived/mobile credentials
+                - fallback/step-up authenticator policy
                 - password security
                 - OT/legacy authentication compensating controls
+            - credential management (person entities)
+                - PIV/CAC credential issuance
+                - credential revocation and renewal
+                - PIV-denied and degraded-connectivity fallback
+                - credential status checking (OCSP/CRL)
             - single sign on (sso)
                 - sso planning
                 - sso configuration
@@ -55,6 +79,11 @@ jira order:
             - adaptive, risk-based access control
                 - adaptive, risk-based access tool deployment
                 - adaptive, risk-based access policy definition
+            - continuous authentication
+                - session risk scoring
+                - step-up re-authentication triggers
+                - session/token revocation on risk change
+                - session and token lifetime policy
         - non-person entity identity protection
             - cloud workload identities
                 - cloud workload identity selection
