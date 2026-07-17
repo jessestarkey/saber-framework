@@ -56,22 +56,37 @@ jira order:
             - unified vulnerability dashboard
             - compliance alignment evidence matrix
     - model
-        - data scoping
+        - scoping, requirements, and design
             - data provenance verification
             - privacy requirements definition
             - data classification and sensitivity tagging
-        - architecture selection
             - model selection and justification
             - model provenance and integrity verification
             - robustness requirements definition
             - ml threat modeling
-        - data collection and training
+        - development and continuous training
             - data poisoning prevention and detection
             - label integrity verification
             - training data privacy controls
             - dataset lineage and version control
             - training environment/pipeline hardening
-        - model validation 
+                - ephemeral, containerized training environments
+                - least-privilege training infrastructure access
+                - training cluster network segmentation and egress control
+                - training code static analysis and secret scanning
+                - ml dependency vulnerability scanning
+                - training infrastructure iac scanning
+                - signed/verified pipeline definitions
+                - reproducibility controls (pinned dependencies, environment hashing)
+                - training artifact signing
+                - training job audit logging
+                - privileged config and hyperparameter change alerting
+                - training credential secrets management
+            - extraction abuse monitoring
+            - API abuse protection
+            - input validation
+            - output validation and content filtering
+        - validation and continuous evaluation
             - jailbreak testing
             - prompt injection testing
             - adversarial evasion robustness testing
@@ -80,20 +95,14 @@ jira order:
             - privacy-attack testing
             - red teaming
             - model card generation
-        - model serving and guardrails
-            - extraction abuse monitoring
-            - API abuse protection
-            - input validation
-            - output validation and content filtering
-            - model registration
-        - cctf
+        - continuous certification to field (CCTF)
             - validation report and model card review
             - red-team findings sign-off
             - risk acceptance and approval log
             - deployment risk threshold evaluation
             - rollback/kill-switch readiness check
             - model registration and inventory logging
-        - monitoring
+        - operations and continuous monitoring
             - model drift detection and alerting
             - data drift detection and alerting
             - retraining pipeline integrity verification
