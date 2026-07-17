@@ -69,19 +69,18 @@ jira order:
             - label integrity verification
             - training data privacy controls
             - dataset lineage and version control
-            - training environment/pipeline hardening
-                - ephemeral, containerized training environments
-                - least-privilege training infrastructure access
-                - training cluster network segmentation and egress control
-                - training code static analysis and secret scanning
-                - ml dependency vulnerability scanning
-                - training infrastructure iac scanning
-                - signed/verified pipeline definitions
-                - reproducibility controls (pinned dependencies, environment hashing)
-                - training artifact signing
-                - training job audit logging
-                - privileged config and hyperparameter change alerting
-                - training credential secrets management
+            - ephemeral, containerized training environments
+            - least-privilege training infrastructure access
+            - training cluster network segmentation and egress control
+            - training code static analysis and secret scanning
+            - ml dependency vulnerability scanning
+            - training infrastructure iac scanning
+            - signed/verified pipeline definitions
+            - reproducibility controls (pinned dependencies, environment hashing)
+            - training artifact signing
+            - training job audit logging
+            - privileged config and hyperparameter change alerting
+            - training credential secrets management
             - extraction abuse monitoring
             - API abuse protection
             - input validation
