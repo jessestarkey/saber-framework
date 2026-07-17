@@ -18,7 +18,7 @@ jira order:
         - planning, requirements, and design
             - identification and registration
             - security requirements definition
-            - threat modeling
+            - base threat modeling
         - development and continuous integration
             - IDE security tools (code security assistant)
             - sast
@@ -57,18 +57,20 @@ jira order:
             - compliance alignment evidence matrix
     - model
         - data scoping
-            - data provenance
-            - privacy requirements
-            - model registration
+            - data provenance verification
+            - privacy requirements definition
+            - data classification and sensitivity tagging
         - architecture selection
-            - model choice
-            - model provenance and integrity
-            - robustness requirements
-            - machine learning threat modeling
+            - model selection and justification
+            - model provenance and integrity verification
+            - robustness requirements definition
+            - ml threat modeling
         - data collection and training
-            - data poisoning
-            - label integrity
+            - data poisoning prevention and detection
+            - label integrity verification
             - training data privacy
+            - dataset lineage and version control
+            - training environment/pipeline hardening
         - model validation 
             - jailbreak testing
             - prompt injection testing
@@ -78,14 +80,23 @@ jira order:
             - privacy-attack testing
             - red teaming
         - model serving and guardrails
-            - model theft/extraction risk
-            - API abuse
+            - extraction abuse monitoring
+            - API abuse protection
             - input validation
-            - output validation
+            - output validation and content filtering
+            - model registration
+        - cctf
+            - validation report and model card review
+            - red-team findings sign-off
+            - risk acceptance and approval log
+            - deployment risk threshold evaluation
+            - rollback/kill-switch readiness check
         - monitoring
-            - model drift
-            - data drift
-            - retraining pipeline integrity
+            - model drift detection and alerting
+            - data drift detection and alerting
+            - retraining pipeline integrity verification
+            - production abuse monitoring
+            - canary prompt testing
     - data
 - operate
     - detect
