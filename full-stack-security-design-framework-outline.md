@@ -86,10 +86,25 @@ jira order:
                 - credential rotation via maintenance windows
         - privileged access management
             - privileged access control
+                - built-in privileged roles
+                - custom privileged roles
+                - privileged group based access control (bgac) baseline
             - just in time access
+                - privileged access management tool deployment
+                - eligible role assignment configurations
+                - activation workflows
+                - automatic expiration
             - OT/legacy scheduled maintenance-window access
             - emergency access
+                - emergency access account creation
+                - emergency account authentication protections
+                - conditional access restrictions
+                - emergency account monitoring and alerting
+                - emergency account testing and maintenance procedures
             - access process for third-party support
+                - customer lockbox
+                - customer lockbox approval workflows
+                - customer lockbox monitoring and audit logging
     - endpoint
         - asset management
             - asset inventory and discovery
