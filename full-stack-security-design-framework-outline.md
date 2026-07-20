@@ -374,6 +374,11 @@ jira order:
             - capability gap identification and planning
             - security requirements definition
             - app threat modeling
+                - establish systematic threat modeling program
+                - use structured threat modeling tools
+                - integrate into development workflows
+                - scale through automation and enablement
+                - build distributed capability with security champions
         - development and continuous integration
             - IDE security tools (code security assistant)
             - sast
