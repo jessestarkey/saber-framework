@@ -241,7 +241,7 @@ jira order:
                 - host firewalls
                 - behavioral anti-malware
                 - patching and updates
-                - jit network port access
+                - jit network port access (host-port-scoped; complements network pillar secure remote access)
             - endpoint detection
                 - vulnerability scanning
                 - endpoint file integrity monitoring (fim)
@@ -251,7 +251,7 @@ jira order:
                 - EDR blocking/enforcement mode
                 - EDR passive/audit mode
                 - EDR sensor deployment
-                - unmanaged/rogue device discovery
+                - unmanaged/rogue device discovery (EDR-based layer, complements network pillar NAC quarantine)
                 - boot integrity and device health attestation (secure/measured boot, TPM)
             - endpoint response
                 - extended detection and response (xdr)
@@ -265,39 +265,44 @@ jira order:
             - network centralization and standardization
                 - centralized policy enforcement
                 - firewall standardization and routing management
-                - comprehensive monitoring and analytics
-                - resource consistency and governance
+                - centralized network telemetry and analytics platform
+                - network resource configuration governance
             - network macro segmentation
                 - network topology design
-                - high-risk workloads
-                - subnet creation
+                - high-risk workload isolation
+                - subnet allocation and segmentation plan
             - network micro segmentation
-                - communication requirements
+                - communication requirements mapping
                 - allow and deny rules
-                - application security groups
+                - workload/application-based security grouping
                 - flow logs monitoring and optimization
             - IT/OT zone and conduit segmentation (IEC 62443)
+                - zone and conduit model definition (asset criticality-based zone boundaries)
+                - conduit access control and allow-listing
+                - zone-to-zone data flow monitoring
+                - zone segmentation enforcement validation
+            - network access control (NAC/802.1X)
+                - 802.1X port-based authentication deployment
+                - NAC device compliance/posture policy definition
+                - wireless network authentication (WPA2/3-Enterprise)
+                - rogue device detection and quarantine (network-admission layer, complements endpoint pillar EDR-based discovery)
         - network boundary security
             - private connectivity
-                - private link deployment
-                - private dns zones
-                - public access disabling
-            - platform service network integration (e.g., Azure App Service, Functions)
+                - private network endpoint deployment
+                - public network access disablement (private-only enforcement)
+                - private network endpoint monitoring
+            - platform service network integration (e.g., PaaS compute/serverless services)
                 - service virtual network deployments
                 - service communication configuration
             - service native firewall configurations
-                - service firewall features
+                - service native firewall capability enablement
                 - service firewall rules
-                - service public access
-            - network security perimeter
-                - resource creation and association
-                - access mode and rule configuration
-                - private link integration and monitoring
+                - service public access allow-list configuration
             - network firewall
-                - hub and spoke vnet topology
-                - spoke virtual network peering
-                - user defined route configurations
-                - azure firewall deployment
+                - hub and spoke cloud network topology
+                - spoke cloud network peering
+                - custom routing configuration
+                - cloud-native firewall deployment
                 - firewall policies and filtering rules
                 - http/https traffic url filtering
                 - tls inspection advanced filtering
@@ -317,12 +322,28 @@ jira order:
                 - browser based access
                 - virtual desktop monitoring and alerting
             - unidirectional gateways (IT/OT boundary)
+                - gateway placement and boundary identification
+                - data diode/gateway hardware deployment
+                - allowed data flow/protocol definition (one-way permitted traffic)
+                - gateway health and integrity monitoring
             - cross domain solution (cds) transfer procedures
+                - CDS transfer request and approval workflow
+                - content inspection/filtering prior to transfer
+                - transfer audit logging and review
+                - CDS accreditation and periodic reassessment
             - industrial protocol filtering (DPI)
+                - protocol-aware DPI deployment
+                - allowed function code/command allow-listing
+                - unauthorized command blocking and alerting
+                - DPI rule tuning and false-positive management
             - ports, protocols, and services matrix (ppsm)
+                - PPSM registration and CAL (category assurance list) alignment
+                - PPS baseline documentation and approval
+                - boundary enforcement validation against PPSM
+                - PPSM periodic review and recertification
         - network visibility
             - idps
-                - azure firewall premium deployment
+                - cloud-native firewall advanced threat protection (IDPS-tier) deployment
                 - idps signature rules selection
                 - idps mode configuration
                 - signature fine-tuning
@@ -331,19 +352,23 @@ jira order:
                 - insecure services and protocols disabling
                 - compensating controls implementation
             - trusted dns service
-                - azure dns service selection
-                - azure dns firewall rules
-                - azure dns host domains
+                - managed DNS service selection
+                - managed DNS firewall rules
+                - managed DNS hosted domains
                 - secure dns deployment guidelines
             - private dns service
-                - azure private dns for private resolution
-                - azure private dns for private endpoints
+                - managed private DNS for private resolution
+                - managed private DNS for private endpoints
                 - custom dns for restricted resolution
             - dns advanced protection
-                - microsoft defender for dns protection
+                - managed DNS threat protection
                 - malicious dns activity monitoring
                 - dangling dns records detection
             - OT/legacy passive monitoring (anomaly detection)
+                - passive network baseline profiling
+                - anomaly detection rule/model tuning
+                - anomaly alerting and operator notification (human-in-the-loop, no auto-remediation)
+                - baseline re-profiling after authorized change
     - application
         - planning, requirements, and design
             - capability gap identification and planning
