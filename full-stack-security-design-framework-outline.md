@@ -372,52 +372,164 @@ jira order:
     - application
         - planning, requirements, and design
             - capability gap identification and planning
+                - current-state security capability assessment
+                - gap analysis against control/requirement baseline
+                - capability roadmap and prioritization
+                - resourcing and budget planning for gap closure
             - security requirements definition
+                - control-to-requirement traceability mapping
+                - non-functional security requirements definition (authN/authZ, logging, encryption, etc.)
+                - requirements validation against threat model
+                - security requirements sign-off and baseline
             - app threat modeling
-                - establish systematic threat modeling program
-                - use structured threat modeling tools
-                - integrate into development workflows
-                - scale through automation and enablement
-                - build distributed capability with security champions
+                - threat modeling methodology standardization (STRIDE/PASTA/etc.)
+                - threat modeling tool selection and deployment
+                - threat model creation at design-review gate
+                - automated/AI-assisted threat model generation (from architecture/design artifacts)
+                - threat-model-finding-to-backlog conversion (tracked remediation items)
+                - security champion program for threat modeling
         - development and continuous integration
             - IDE security tools (code security assistant)
+                - IDE plugin/tool selection and rollout
+                - AI-powered code security assistant deployment (real-time inline vulnerability detection and remediation suggestions)
+                - developer real-time finding triage workflow
             - sast
+                - SAST tool integration into CI pipeline
+                - rule/ruleset tuning and false-positive baseline
+                - build-gate threshold enforcement
             - secret scanning
-            - container scanning
+                - secret scanning tool integration into CI pipeline
+                - historical repository scan and remediation
+                - pre-commit hook enforcement
+            - container scanning (pre-deploy; complements endpoint pillar configuration compliance scanning)
+                - container image vulnerability scanning integration
+                - scan-gate threshold enforcement (build/push blocking)
             - malware scanning
+                - artifact/dependency malware scanning integration
+                - quarantine and alerting workflow
             - dependency review
+                - automated dependency review integration (PR-level)
+                - license and provenance policy enforcement
             - adversarial code review
+                - adversarial/red-team code review process definition
+                - high-risk change identification criteria
+                - findings tracking and remediation
             - sbom generation and enrichment
+                - automated SBOM generation in build pipeline
+                - SBOM enrichment (vulnerability/license data correlation)
+                - SBOM storage and distribution
             - vendor sbom intake
+                - vendor SBOM ingestion and validation process
+                - vendor SBOM vulnerability correlation
             - image signing
+                - signing key management and infrastructure
+                - automated image signing in build pipeline
+                - signature verification enforcement at deploy
             - base image lineage report
-            - iac scanning
-            - container hardening verification
-            - network policy verification
-            - privileged file change alert
+                - base image provenance tracking
+                - lineage reporting and staleness alerting
+            - iac scanning (pre-deploy; complements endpoint pillar baseline configuration standards)
+                - IaC scanning tool integration into CI pipeline
+                - policy rule tuning and misconfiguration baseline
+            - container hardening verification (pre-deploy; complements endpoint pillar container orchestration secure baselines)
+                - CIS/benchmark hardening check integration
+                - hardening exception and waiver tracking
+            - network policy verification (pre-deploy; complements network pillar micro segmentation allow/deny rules)
+                - default-deny network policy validation
+                - policy drift detection pre-deploy
+            - pre-merge sensitive repo file change detection
+                - sensitive file/path change detection rules (pre-merge, repo-scoped)
+                - alert routing and review workflow
             - policy-as-code evaluation
+                - admission/policy-as-code engine deployment (OPA/Kyverno/etc.)
+                - policy rule authoring and version control
+                - policy violation blocking and exception workflow
             - threat model staleness check
+                - architecture-change-to-threat-model diffing
+                - staleness alerting and re-review trigger
+            - ephemeral/isolated build environments
+                - ephemeral, containerized build runner provisioning
+                - build environment isolation and teardown enforcement
+            - least-privilege CI/build infrastructure access
+                - CI service account least-privilege scoping
+                - build infrastructure access review
+            - signed/verified pipeline definitions
+                - pipeline-as-code signing and verification
+                - unauthorized pipeline modification detection
+            - build provenance and attestation (SLSA)
+                - build provenance attestation generation
+                - provenance verification at deploy gate
+            - CI credential and secrets management
+                - short-lived/ephemeral CI credential issuance
+                - CI secrets vault integration (no hardcoded secrets in pipeline config)
         - testing and continuous delivery
             - DAST
+                - DAST tool integration into CD pipeline
+                - authenticated scan configuration (logged-in application states)
+                - finding triage and remediation SLA
             - secrets management audit
+                - runtime secrets inventory and usage audit
+                - audit finding remediation and rotation
             - application security development (ASD) STIG compliance
+                - ASD STIG checklist mapping to application controls
+                - automated STIG compliance scanning
+                - STIG finding remediation within CD gate (pre-deployment)
             - api security testing
+                - API schema/contract security testing (OpenAPI/Swagger-based)
+                - authentication/authorization abuse testing
+                - rate limiting and injection testing
             - penetration testing
+                - penetration test scoping and scheduling
+                - findings remediation tracking and validation
+                - retest/closure verification
+            - fuzz testing
+                - fuzz testing tool integration (coverage-guided, API/parser targets)
+                - crash/finding triage and remediation workflow
         - continuous certification to field (CCTF)
             - branch protection policy report
+                - branch protection rule enforcement scanning
+                - non-compliant repository remediation workflow
+                - branch protection compliance reporting
             - artifact bundle integrity verification
+                - build-to-deploy artifact hash/signature verification
+                - artifact bundle tamper detection and blocking
             - approver and reviewer audit log
+                - approval/review event capture and immutable logging
+                - separation-of-duties validation (approver ≠ author)
             - runtime security baseline
+                - runtime configuration baseline definition
+                - pre-deployment baseline conformance check
             - deployment risk threshold evaluation
+                - risk scoring model definition (aggregate findings-to-score)
+                - automated go/no-go gate enforcement
+                - risk acceptance and exception workflow for threshold overrides
             - app registration and inventory logging
+                - application registration in authoritative inventory
+                - inventory record enrichment (ownership, criticality, data classification)
         - operations and continuous monitoring
             - architecture risk tracking
+                - architecture risk register maintenance
+                - risk trend reporting and escalation
             - STIG risk tracking
+                - STIG finding register and ongoing ConMon POA&M linkage (post-deployment)
+                - STIG risk trend reporting and escalation
             - trusted registry conmon report
+                - trusted registry source validation
+                - non-trusted registry usage detection and alerting
             - registry hygiene report
+                - stale/orphaned image detection and cleanup
+                - registry retention policy compliance reporting
             - deployment inventory report
+                - deployed version/environment inventory collection
+                - inventory drift detection (expected vs. actual deployment state)
             - unified vulnerability dashboard
-            - compliance alignment evidence matrix
+                - vulnerability data aggregation across scanning tools
+                - unified risk scoring and prioritization view
+                - dashboard access and stakeholder reporting
+            - compliance evidence collection automation
+                - automated evidence artifact collection and control tagging
+                - evidence freshness/staleness tracking
+                - evidence export pipeline (feeds separately-maintained RMF traceability artifact)
     - model
         - scoping, requirements, and design
             - data provenance verification (inherited from data pillar)
