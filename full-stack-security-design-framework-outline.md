@@ -144,93 +144,126 @@ jira order:
     - endpoint
         - asset management
             - asset inventory and discovery
-                  - endpoint inventory
-                  - endpoint discovery
+                - endpoint inventory
+                - endpoint discovery
             - OT/legacy passive protocol-aware discovery
+                - passive sensor/tap deployment
+                - industrial protocol-aware asset fingerprinting
+                - passive discovery-to-inventory reconciliation
+                - discovery coverage validation across OT segments/conduits
             - resource tagging and ownership strategy
-                  - resource organization
-                  - tagging framework
-                  - tagging enforcement
+                - resource organization
+                - tagging framework
+                - tagging enforcement
             - security team visibility
-                  - security organization permissions
-                  - operational security integration
+                - security organization permissions
+                - operational security integration
         - asset lifecycle
             - secure resource provisioning
-                  - secure-by-default provisioning
-                  - provisioning approval workflows
+                - secure-by-default provisioning
+                - provisioning approval workflows
             - asset lifecycle change control
-                  - change control and governance
-            - systematic resource decommissioning governance
-                  - secure decommissioning procedures
-                  - orphaned resource detection
+                - change approval workflow
+                - change risk assessment
+                - post-change configuration validation
+                - emergency change process
+            - resource decommissioning governance
+                - secure decommissioning procedures
+                - orphaned resource detection
             - configuration management plan (cmp)
+                - CMP development and authoring
+                - CMP review and approval
+                - CMP periodic review and revision
         - baseline configuration standards
             - secure configurations
-                  - architecture frameworks
-                  - configuration frameworks
-                  - azure landing zones
-                  - infrastructure-as-code (iac) templates
+                - architecture frameworks
+                - configuration frameworks
+                - cloud landing zones
+                - infrastructure-as-code (iac) templates
             - secure compute baselines
-                  - virtual desktop golden image
-                  - virtual machine golden images
-                  - container golden images
-                  - container orchestration secure baselines
+                - virtual desktop golden image
+                - virtual machine golden images
+                - container golden images
+                - container orchestration secure baselines
             - secure storage baselines
-                  - azure storage secure baselines
-                  - azure database secure baselines
+                - cloud storage secure baselines
+                - cloud database secure baselines
             - secure platform services and application baselines
-                  - azure services secure baselines
-                  - secure application baselines
+                - cloud platform services secure baselines
+                - secure application baselines
             - secure OT/legacy device baselines
+                - OT/ICS vendor hardening guide adoption
+                - compensating control baseline definition (non-agentable devices)
+                - firmware version and patch-level baseline tracking
         - endpoint policy orchestration
             - endpoint compliance
-                  - unified endpoint management
-                  - compliance policy definitions
-                  - compliance remediation
+                - unified endpoint management
+                - compliance policy definitions
+                - compliance remediation
             - policy service restrictions
-                  - service restriction policy framework
-                  - policy scope and enforcement
+                - service restriction policy framework
+                - policy scope and enforcement
             - unapproved service usage monitoring and alerting
-                  - unapproved service detection
-                  - alert and response workflows
+                - unapproved service detection
+                - alert and response workflows
             - compute configuration monitoring
+                - compute baseline drift detection and alerting
+                - compute configuration compliance dashboard/reporting
             - storage configuration monitoring
+                - storage baseline drift detection and alerting
+                - storage configuration compliance dashboard/reporting
             - platform services and application configuration monitoring
+                - platform/application baseline drift detection and alerting
+                - platform/application configuration compliance dashboard/reporting
+            - OT baseline configuration drift detection (passive/read-only)
+                - passive configuration state capture
+                - drift alerting and operator notification (human-in-the-loop, no auto-remediation)
             - vulnerability and patch management
-            - unpatchable/legacy asset compensating controls (segmentation, virtual patching, enhanced monitoring)
+                - patch/vulnerability remediation SLA policy
+                - risk-based prioritization criteria
+                - patch compliance tracking and reporting
+                - exception and risk acceptance workflow
+            - unpatchable/legacy asset compensating controls
+                - network segmentation and isolation enforcement (applies network pillar segmentation controls)
+                - virtual patching (IPS/WAF-based vulnerability shielding, applies network pillar WAF/IDPS controls)
+                - enhanced monitoring for unpatchable assets
         - endpoint security
             - endpoint protection
-                  - attack surface reduction
-                  - device control
-                  - application control
-                  - controlled folder access
-                  - network protection
-                  - web protection
-                  - exploit protection
-                  - tamper protection
-                  - host firewalls
-                  - next-generation anti-malware
-                  - configuration compliance scanning
-                  - patching and updates
-                  - jit cloud infrastructure access
+                - attack surface reduction
+                - device control
+                - application control
+                - controlled folder access
+                - network protection
+                - web protection
+                - exploit protection
+                - tamper protection
+                - host firewalls
+                - next-generation anti-malware
+                - configuration compliance scanning
+                - patching and updates
+                - jit network port access
             - endpoint detection
-                  - vulnerability scanning and management
-                  - endpoint file integrity monitoring (fim)
-                  - advanced threat hunting
-                  - custom file indicators
-                  - custom network indicators
-                  - edr block
-                  - passive mode
-                  - sense detection sensor
-                  - endpoint and network device discovery
+                - vulnerability scanning and management
+                - endpoint file integrity monitoring (fim)
+                - advanced threat hunting
+                - custom file indicators
+                - custom network indicators
+                - edr block
+                - passive mode
+                - EDR sensor deployment
+                - unmanaged/rogue device discovery
             - endpoint response
-                  - extended detection and response (xdr)
-                  - automated investigation and response
-                  - device response
-                  - device isolation
-                  - file response
-                  - live response
+                - extended detection and response (xdr)
+                - automated investigation and response
+                - device response
+                - device isolation
+                - file response
+                - live response
             - network-layer security (non-agent devices)
+                - network-based virtual patching
+                - passive anomaly-based threat detection
+                - network isolation/quarantine response
+                - protocol-aware IDS signatures
     - network
         - network management and segmentation
             - network centralization and standardization
