@@ -534,76 +534,226 @@ jira order:
         - scoping, requirements, and design
             - data provenance verification (inherited from data pillar)
             - privacy requirements definition
+                - privacy requirement derivation from data classification and regulatory scope
+                - differential privacy/anonymization requirement definition
+                - privacy requirement sign-off and baseline
             - data classification verification (inherited from data pillar)
             - model selection and justification
+                - model architecture/vendor selection criteria definition
+                - model risk assessment (supply chain, license, foundation-model provenance)
+                - selection justification documentation and approval
             - model provenance and integrity verification
+                - model source/provenance validation (pretrained/foundation model origin)
+                - model artifact hash/signature verification
             - robustness requirements definition
+                - robustness requirement derivation from threat model and use case criticality
+                - robustness acceptance criteria and testing scope definition
             - ml threat modeling
+                - ML-specific threat taxonomy adoption (data poisoning, model extraction, adversarial examples, membership inference)
+                - threat model creation at design-review gate
+                - threat-model-finding-to-backlog conversion (tracked remediation items)
         - data engineering
             - data poisoning prevention and detection
+                - training data source validation and trust boundary definition
+                - statistical/anomaly-based poisoning detection
+                - poisoned sample quarantine and retraining trigger
             - label integrity verification
+                - labeling source/pipeline trust verification
+                - label consistency/anomaly auditing
             - training data privacy controls
+                - PII detection and redaction/anonymization in training data (complements data pillar DLP/classification)
+                - access control on raw training data stores
             - dataset lineage and version control
+                - dataset versioning and immutable snapshotting
+                - lineage tracking (source-to-training-run traceability)
         - experimentation
             - secure experimentation environment
+                - isolated/sandboxed experimentation compute provisioning
+                - experimentation data access scoping (least-privilege, non-production data controls)
             - experiment tracking and reproducibility
+                - experiment metadata/parameter tracking
+                - reproducibility validation (re-run consistency checks)
             - signed/hashed reference models
+                - reference model hashing/signing at experiment checkpoint
+                - reference model integrity verification before promotion
             - training script and feature-engineering IP protection
+                - access control and encryption for training scripts/feature pipelines
+                - exfiltration monitoring for proprietary ML code/IP
         - development and continuous integration
             - ephemeral, containerized training environments
+                - ephemeral, containerized training runner provisioning
+                - environment teardown and residual-data wipe enforcement
             - least-privilege training infrastructure access
+                - training infrastructure role/scope definition (least privilege)
+                - periodic training infrastructure access review
             - training cluster network segmentation and egress control
+                - training cluster network isolation/segmentation
+                - egress allow-listing and data-exfiltration monitoring
             - training code static analysis
+                - SAST tool integration into training pipeline
+                - rule/ruleset tuning and false-positive baseline
             - training code secret scanning
+                - secret scanning tool integration into training pipeline
+                - historical repository scan and remediation
             - ml dependency vulnerability scanning
+                - ML framework/library dependency scanning integration
+                - dependency update/patch policy enforcement
+            - model artifact malware/unsafe-deserialization scanning
+                - pretrained/base model artifact scanning (pickle/h5/safetensors unsafe deserialization detection)
+                - scan-gate enforcement before training/serving pipeline ingestion
             - training infrastructure iac scanning
+                - IaC scanning tool integration for training infrastructure
+                - misconfiguration policy baseline and gating
             - training pipeline fuzz testing
+                - fuzz testing tool integration (data-loader/parser targets)
+                - crash/finding triage and remediation workflow
             - training pipeline API/interface testing
+                - pipeline API/interface security test integration
+                - authentication/authorization abuse testing
             - training pipeline misuse/abuse case testing
+                - misuse/abuse case scenario definition (pipeline-specific)
+                - abuse case test execution and findings tracking
             - signed/verified pipeline definitions
+                - pipeline-as-code signing and verification
+                - unauthorized pipeline modification detection
             - reproducibility controls (pinned dependencies, environment hashing)
+                - dependency pinning enforcement
+                - environment hash verification at training run start
             - training artifact signing
+                - signing key management and infrastructure
+                - automated training artifact signing and verification enforcement
+            - AI-BOM generation
+                - automated AI-BOM generation (training data references, hyperparameters, base-model lineage, dependencies)
+                - AI-BOM storage and distribution
             - training job audit logging
+                - training job event capture and immutable logging
+                - audit log retention and review workflow
             - privileged config change alerting
+                - privileged training-config change detection rules
+                - alert routing and review workflow
             - hyperparameter change alerting
+                - hyperparameter change detection and baseline diffing
+                - unauthorized/anomalous hyperparameter change alerting
             - training credential secrets management
+                - short-lived/ephemeral training credential issuance
+                - training secrets vault integration (no hardcoded secrets)
         - continuous training
             - automated retraining pipeline security assessments and patching
+                - scheduled retraining pipeline vulnerability assessment
+                - automated patching and remediation workflow
             - retraining data integrity checks
+                - retraining dataset content validation (schema/statistical consistency checks)
+                - retraining data poisoning detection (statistical/anomaly-based)
             - secure model evaluation environment
+                - isolated evaluation environment provisioning
+                - evaluation data access scoping
             - continuous authentication of feedback/retraining data
+                - feedback submitter identity/provenance authentication
+                - feedback volume/rate-based skewing attack detection
         - model serving
-            - extraction abuse monitoring
-            - API abuse protection
+            - extraction abuse monitoring (serving-layer, model-stealing-specific; complements API abuse protection's general rate limiting)
+                - query pattern anomaly detection (model-stealing/extraction attempts)
+                - rate-based extraction abuse alerting and throttling
+            - API abuse protection (serving-gateway layer, general-purpose; complements extraction abuse monitoring's model-stealing-specific detection)
+                - API rate limiting and quota enforcement
+                - abusive client detection and blocking
+            - third-party/foundation model API dependency governance
+                - third-party model API data governance (sensitive data transmission restrictions, data residency/retention terms)
+                - vendor model API credential management and rotation
+                - vendor security posture monitoring (SOC 2/attestation review, incident notification requirements)
             - input validation
+                - input schema/type validation
+                - adversarial input filtering (out-of-bounds/malformed payloads)
             - output validation
+                - output schema/format validation
+                - sensitive-data leakage output scanning
+            - inference-time PII handling
+                - input-side PII detection and redaction (pre-inference)
+                - inference log PII minimization/retention controls
             - content filtering
+                - harmful/policy-violating content filtering (moderation)
+                - filter bypass/evasion testing
             - model artifact encryption and watermarking
+                - model artifact encryption at rest (complements data pillar default data at rest encryption)
+                - model watermarking for provenance/theft attribution
             - on-device extraction resistance (secure enclave/TEE)
+                - secure enclave/TEE deployment for on-device inference
+                - model weight extraction resistance validation
             - offline/air-gapped model integrity verification
+                - offline model package signing
+                - air-gapped integrity verification at load time
+            - rollback/kill-switch mechanism
+                - model version rollback capability (blue-green/canary serving cutover)
+                - kill-switch trigger integration (automated and manual invocation paths)
         - validation and continuous delivery
             - jailbreak testing
+                - jailbreak prompt corpus/technique testing
+                - jailbreak finding remediation and guardrail tuning
             - prompt injection testing
+                - direct/indirect prompt injection test suite execution
+                - injection finding remediation and guardrail tuning
             - adversarial evasion robustness testing
+                - adversarial example generation and evasion testing
+                - robustness threshold validation against acceptance criteria
             - data poisoning testing
+                - simulated poisoning attack testing against training pipeline
+                - poisoning detection control validation
             - out-of-distribution robustness testing
+                - OOD input test suite execution
+                - OOD detection/rejection behavior validation
             - privacy-attack testing
+                - membership inference attack testing
+                - model inversion/data extraction attack testing
             - red teaming
+                - red team exercise scoping and scheduling
+                - red team finding remediation tracking and validation
             - model card generation
+                - automated model card generation from validation/test artifacts
+                - model card review and publication workflow
         - continuous certification to field (CCTF)
             - validation report review
+                - validation report completeness/accuracy review
+                - validation report sign-off and gate decision
             - model card review
+                - model card certification-gate review (accuracy, completeness, required disclosures)
+                - model card sign-off for deployment gate
             - red-team findings sign-off
+                - red-team finding remediation verification
+                - red-team sign-off and residual-risk acceptance
             - risk acceptance and approval log
+                - risk acceptance decision capture and approval routing
+                - risk acceptance log audit trail maintenance
             - deployment risk threshold evaluation
+                - risk scoring model definition (aggregate findings-to-score)
+                - automated go/no-go gate enforcement
             - rollback/kill-switch readiness check
+                - rollback/kill-switch mechanism validation
+                - rollback readiness sign-off (pre-deployment gate)
             - model registration and inventory logging
+                - model registration in authoritative inventory
+                - inventory record enrichment (ownership, criticality, data classification)
         - operations and continuous monitoring
             - model drift detection and alerting
+                - model performance/output drift monitoring
+                - drift threshold alerting and retraining trigger
             - data drift detection and alerting
+                - input data distribution drift monitoring
+                - drift threshold alerting and investigation workflow
             - retraining pipeline integrity verification
-            - production abuse monitoring
+                - retraining pipeline configuration integrity check
+                - unauthorized retraining pipeline change detection
+            - production abuse monitoring (SOC-side layer; aggregates/escalates findings from serving-layer abuse controls)
+                - production query/usage pattern abuse monitoring
+                - abuse finding escalation and response workflow
             - canary prompt testing
+                - canary prompt suite execution against production model
+                - canary test failure alerting and rollback trigger
+            - trusted model registry source validation
+                - model registry source validation (models pulled only from approved registry)
+                - non-trusted model source usage detection and alerting
+            - model registry hygiene report
+                - stale/orphaned model version detection and cleanup
+                - registry retention policy compliance reporting
     - data
         - data awareness and classification
             - data discovery, labeling, and classification
