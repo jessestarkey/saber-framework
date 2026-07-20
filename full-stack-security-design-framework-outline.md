@@ -199,6 +199,7 @@ jira order:
             - endpoint compliance
                 - unified endpoint management
                 - compliance policy definitions
+                - configuration compliance scanning
                 - compliance remediation
             - policy service restrictions
                 - service restriction policy framework
@@ -232,26 +233,26 @@ jira order:
                 - attack surface reduction
                 - device control
                 - application control
-                - controlled folder access
+                - ransomware-protected folders
                 - network protection
                 - web protection
                 - exploit protection
                 - tamper protection
                 - host firewalls
-                - next-generation anti-malware
-                - configuration compliance scanning
+                - behavioral anti-malware
                 - patching and updates
                 - jit network port access
             - endpoint detection
-                - vulnerability scanning and management
+                - vulnerability scanning
                 - endpoint file integrity monitoring (fim)
                 - advanced threat hunting
                 - custom file indicators
                 - custom network indicators
-                - edr block
-                - passive mode
+                - EDR blocking/enforcement mode
+                - EDR passive/audit mode
                 - EDR sensor deployment
                 - unmanaged/rogue device discovery
+                - boot integrity and device health attestation (secure/measured boot, TPM)
             - endpoint response
                 - extended detection and response (xdr)
                 - automated investigation and response
@@ -259,11 +260,6 @@ jira order:
                 - device isolation
                 - file response
                 - live response
-            - network-layer security (non-agent devices)
-                - network-based virtual patching
-                - passive anomaly-based threat detection
-                - network isolation/quarantine response
-                - protocol-aware IDS signatures
     - network
         - network management and segmentation
             - network centralization and standardization
