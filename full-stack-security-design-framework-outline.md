@@ -263,28 +263,86 @@ jira order:
     - network
         - network management and segmentation
             - network centralization and standardization
+                - centralized policy enforcement
+                - firewall standardization and routing management
+                - comprehensive monitoring and analytics
+                - resource consistency and governance
             - network macro segmentation
+                - network topology design
+                - high-risk workloads
+                - subnet creation
             - network micro segmentation
+                - communication requirements
+                - allow and deny rules
+                - application security groups
+                - flow logs monitoring and optimization
             - IT/OT zone and conduit segmentation (IEC 62443)
         - network boundary security
             - private connectivity
+                - private link deployment
+                - private dns zones
+                - public access disabling
             - platform service network integration (e.g., Azure App Service, Functions)
+                - service virtual network deployments
+                - service communication configuration
             - service native firewall configurations
+                - service firewall features
+                - service firewall rules
+                - service public access
             - network security perimeter
+                - resource creation and association
+                - access mode and rule configuration
+                - private link integration and monitoring
             - network firewall
+                - hub and spoke vnet topology
+                - spoke virtual network peering
+                - user defined route configurations
+                - azure firewall deployment
+                - firewall policies and filtering rules
+                - http/https traffic url filtering
+                - tls inspection advanced filtering
             - ddos protection
+                - network layer ddos protection
+                - application layer ddos protection
+                - ddos protection monitoring and alerts
             - web application firewall
+                - waf service selection
+                - waf policy configurations and custom rules
+                - waf policy mode
+                - waf policy and service endpoint associations
             - secure remote access
+                - private remote access
+                - remote access key management
+                - virtual desktop isolation
+                - browser based access
+                - virtual desktop monitoring and alerting
             - unidirectional gateways (IT/OT boundary)
             - cross domain solution (cds) transfer procedures
             - industrial protocol filtering (DPI)
             - ports, protocols, and services matrix (ppsm)
         - network visibility
             - idps
+                - azure firewall premium deployment
+                - idps signature rules selection
+                - idps mode configuration
+                - signature fine-tuning
             - insecure services and protocols
+                - insecure protocol discovery
+                - insecure services and protocols disabling
+                - compensating controls implementation
             - trusted dns service
+                - azure dns service selection
+                - azure dns firewall rules
+                - azure dns host domains
+                - secure dns deployment guidelines
             - private dns service
+                - azure private dns for private resolution
+                - azure private dns for private endpoints
+                - custom dns for restricted resolution
             - dns advanced protection
+                - microsoft defender for dns protection
+                - malicious dns activity monitoring
+                - dangling dns records detection
             - OT/legacy passive monitoring (anomaly detection)
     - application
         - planning, requirements, and design
