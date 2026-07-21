@@ -1061,32 +1061,105 @@ jira order:
     - governance
         - security governance structure
             - security policy framework
+                - policy framework structure definition (policy/standard/procedure hierarchy)
+                - policy-to-control mapping (NIST RMF control family alignment)
+                - policy taxonomy and scope/applicability definition
             - security roles and responsibilities
+                - role definition for security functions (ISSO, ISSM, ISSE, AO, etc.)
+                - role assignment and RACI/responsibility-matrix documentation
+                - roles and responsibilities periodic review
             - isso/issm appointment letters
+                - appointment letter template development
+                - appointment letter issuance and tracking
+                - appointment letter renewal/update on personnel change
             - security governance and steering committee
-            - system security plan (ssp)
+                - committee charter and membership definition
+                - meeting cadence and decision-authority definition
+                - governance decision/action item tracking
         - policy and awareness
             - policy lifecycle management
+                - policy drafting/authoring workflow
+                - policy review and approval cadence
+                - policy retirement/supersession process
+                - policy publication and version control
             - policy exception management
+                - exception request and risk-based approval workflow
+                - exception tracking and expiration enforcement
+                - exception trend reporting
             - security awareness and training program
+                - baseline security awareness training (annual, all personnel)
+                - role-based specialized training (privileged users, developers, OT operators)
+                - training completion tracking and enforcement
         - third-party and supply chain governance
-            - vendor security risk assessment
+            - vendor security risk assessment (general vendor population; AI/ML vendors receive additional scrutiny under AI/ML governance)
+                - vendor security questionnaire/assessment process
+                - vendor risk tiering and periodic reassessment
+                - vendor assessment findings remediation tracking
             - contract security requirements
-            - supply chain risk management (scrm)
+                - standard security clause library (contract language templates)
+                - contract security requirement flow-down verification
+                - contract security compliance monitoring
+            - supply chain risk assessment and dependency mapping
+                - software/hardware supply chain risk assessment
+                - critical component/vendor dependency mapping
+                - supply chain risk finding remediation tracking
+            - supply chain risk management plan (scrm)
+                - SCRM development and authoring
+                - SCRM review and approval
+                - SCRM periodic review and revision
         - AI/ML governance
             - AI/ML use case inventory (risk tiering)
+                - AI/ML system/use-case discovery and inventory intake process
+                - risk tiering methodology and criteria definition
+                - inventory periodic review and reassessment
             - responsible AI policy and principles
+                - responsible AI policy development (fairness, transparency, accountability, safety)
+                - principle-to-control mapping (linking policy to model pillar technical controls)
+                - policy publication and awareness
             - AI/ML governance review board
+                - review board charter and membership definition
+                - use-case review/approval workflow (gated by risk tier)
+                - review board decision tracking and escalation
             - AI/ML regulatory mapping (NIST AI RMF, DoD RAI)
-            - AI/ML vendor/model risk assessment
+                - regulatory/framework requirement mapping and gap analysis
+                - control-to-requirement traceability maintenance
+                - regulatory landscape monitoring and update process
+            - AI/ML vendor/model risk assessment (AI/ML-specific governance/approval layer; complements third-party governance's general vendor security risk assessment and model pillar's technical model/API risk assessment)
+                - vendor AI/ML risk tiering and organizational risk acceptance workflow
+                - governance-level risk assessment findings escalation and remediation tracking
         - authorization management
+            - system security plan (ssp)
+                - SSP development and authoring
+                - SSP review and approval
+                - SSP periodic review and revision
             - information categorization and selection checklist (itcsc)
+                - information type identification and inventory (per NIST SP 800-60/CNSSI 1253)
+                - provisional impact value assignment per information type
+                - ITCSC periodic update (system change-driven)
             - security categorization
+                - system-level CIA impact determination (aggregated from ITCSC provisional values)
+                - categorization documentation and AO concurrence
+                - categorization periodic reassessment
             - system validation letter
+                - validation letter drafting and evidence compilation
+                - validation letter AO/DAO submission and tracking
+                - validation letter renewal on system change
             - authorization to operate (ato) process
+                - ATO package assembly and submission
+                - AO risk determination and adjudication tracking
+                - ATO condition/POA&M closure tracking
             - body of evidence (boe) compilation
-            - sctm
+                - BOE artifact inventory and collection
+                - BOE completeness/quality review
+                - BOE version control and submission packaging
+            - security controls traceability matrix (sctm)
+                - SCTM development (control-to-implementation mapping)
+                - SCTM review and validation against SSP
+                - SCTM periodic update (control change-driven)
             - ongoing authorization
+                - continuous monitoring data feed into authorization posture
+                - risk-based reauthorization trigger criteria
+                - periodic authorization status reporting
     - risk
         - risk assessment and treatment
             - risk assessment methodology
