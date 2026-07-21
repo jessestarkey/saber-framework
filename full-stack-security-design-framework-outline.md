@@ -942,36 +942,44 @@ jira order:
     - respond
         - incident preparation
             - incident response development
-                - azure incident response
-                - microsoft defender for cloud integration
+                - cloud platform-native incident response runbook development
+                - cloud-native threat protection platform integration
             - incident response team structure and training
                 - organize team structure
                 - develop team training
             - security contact information
-                - microsoft defender for cloud security contacts
-                - microsoft ddefender for cloud integration
+                - cloud-native threat protection platform security contact configuration
+                - security contact information review and update cadence
             - automated notification workflows
-                - automated notification implementation
-                - azure monitor and event hub integration
+                - incident notification channel configuration (email/chat/SMS/paging to IR team and stakeholders)
+                - monitoring platform and event streaming integration
+            - incident reporting and external communications
+                - regulatory/AO incident reporting workflow and timelines
+                - external stakeholder and authority notification procedures
             - incident response plan (irp)
+                - IRP development and authoring
+                - IRP review and approval
+                - IRP periodic review and revision
         - incident detection, analysis, and investigation
             - automated incident creation and enrichment
-                - microsoft defender xdr
-            - comprehensive log collection and analysis
-                - advanced alerting configuration
-                - actionable incidents
-                - automated incident creation
-                - incident management
-                - azure log collection strategy
-                - sentinel investigation capabilities
+                - automated incident ticket creation from correlated detection alerts
+                - automated context/asset enrichment (asset owner, criticality, prior incident history)
+                - XDR/SIEM-to-ITSM integration for incident record creation
+            - incident-scoped log analysis and investigation
+                - alert-to-incident correlation and deduplication
+                - investigative log query and collection (incident-scoped)
+                - SIEM-based investigation workbench usage (queries, timelines, entity graphs)
             - evidence preservation and forensic capabilities
                 - evidence collection automation
                 - forensic analysis tools integration
+                - immutable evidence storage
+                - compliance and legal requirements
             - asset criticality and business impact assessment
                 - business impact classifications
-                - business impact integrations
+                - business impact scoring integration into incident prioritization
             - automated severity scoring and escalation
-                - scoring and escalation
+                - severity scoring model definition (impact × criticality × confidence)
+                - automated escalation routing and paging (severity-tiered)
         - incident containment, recovery, and lessons learned
             - soar capabilities
                 - SOAR playbook development and automation configuration
@@ -981,12 +989,19 @@ jira order:
                 - network isolation automation
                 - account and access control automation
             - human-in-the-loop containment (OT/safety-critical)
+                - OT/safety-critical asset containment-action risk classification (which actions are safe to automate vs. require human approval)
+                - human approval workflow routing to OT/plant operations personnel
+                - pre-approved manual containment runbook (safe isolation procedures per asset type, coordinated with OT operations)
+            - eradication and threat removal
+                - malware/attacker-artifact removal and persistence eradication
+                - post-compromise credential and secret reset/rotation (references identity pillar secret rotation)
+                - exploited-vulnerability closure verification (prevent reinfection)
+            - recovery and return-to-operations validation (incident-specific; complements recover category's backup/DR restoration)
+                - pre-restoration clean-state verification
+                - post-incident heightened monitoring (reinfection watch)
             - systemic lessons learned process
                 - lessons learned framework
                 - improvement implementation tracking
-            - evidence retention and immutable storage establishment
-                - immutable evidence storage
-                - compliance and legal requirements
     - recover
         - backup automation and coverage
             - automated backup for supported services
