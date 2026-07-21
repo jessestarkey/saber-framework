@@ -107,7 +107,7 @@ jira order:
                 - NPE credential vault integration
                 - automated secret rotation
                 - developer workflow for secrets
-                - secrets continuous monitoring
+                - secrets continuous monitoring (secrets-consumption/rotation layer; complements data pillar vault-infrastructure monitoring)
             - OT/legacy device identity controls
                 - default credential remediation
                 - network-based device identity verification
@@ -758,38 +758,68 @@ jira order:
         - data awareness and classification
             - data discovery, labeling, and classification
                 - data discovery and classification
-                - document level encryption and protection
                 - database classification and integration
+            - data provenance and lineage verification
+                - data source/origin tracking (chain of custody for ingested data)
+                - provenance metadata capture and immutable logging
+                - provenance verification at consumption/use points
             - database and storage threat detection
-                - enable threat detection for data services
+                - threat detection tool deployment for data services
+                - anomalous query/access pattern alerting
+                - threat finding investigation workflow
             - data loss prevention (dlp) and monitoring
-                - dlp and insider risk controls
+                - DLP policy/rule definition (exfiltration pattern detection)
+                - insider risk behavioral analytics (anomalous access/exfiltration risk scoring)
                 - monitoring and response configuration
             - data rights management (drm)
+                - DRM policy classification mapping (which data classes require DRM protection)
+                - persistent access control/encryption binding (protection travels with the file)
+                - DRM revocation and expiration enforcement
             - media protection policy and procedures
+                - media marking and labeling procedures
+                - removable media handling and transport controls
+                - media sanitization and destruction procedures
             - data management plan (dmp)
+                - DMP development and authoring
+                - DMP review and approval
+                - DMP periodic review and revision
         - data encryption
+            - classification-tied document/field-level encryption
+                - classification-label-to-encryption-policy mapping (automatic encryption keyed to assigned classification, no persistent rights/revocation)
+                - document/field-level encryption enforcement at creation/ingestion
+                - encryption compliance scanning (documents match required classification-tier encryption)
             - tls encryption enforcement
-                - tls for data services and applications
+                - minimum TLS version/cipher suite enforcement policy
+                - TLS certificate deployment across data services
+                - non-TLS connection detection and blocking
             - secure file transfer and management protocols
-                - secure remote maangement protocols
-                - secure file transfer protocols
+                - SFTP/FTPS/HTTPS enforcement (plaintext FTP/Telnet/TFTP disabling)
+                - SSH/RDP hardening for remote management access
+                - file transfer audit logging
             - default data at rest encryption
                 - encryption for vms and storage
                 - confidential computing and column level encryption
                 - encryption compliance monitoring and enforcement
-            - encryption key ownership and control
-                - cmk requirements and provisioning
-                - cmk configuration and key hierarchy
+            - encryption key ownership and control (customer-managed-key adoption decision; complements cryptographic management's key infrastructure)
+                - customer-managed-key adoption decision and requirements definition (which workloads/data classes require CMK vs. platform-managed keys)
+                - data classification-to-key-ownership-tier mapping (mandatory CMK vs. platform-managed by classification tier)
         - cryptographic management
+            - FIPS 140 / approved cryptographic module baseline
+                - FIPS 140-validated module selection and inventory
+                - approved cryptographic algorithm/protocol baseline enforcement (data at rest, in transit, key management)
+                - non-compliant cryptographic usage detection and remediation
             - key management policies and infrastructure
                 - centralized key management infrastructure
-                - key vault tieres
+                - vault service tier selection
             - HSM and hardware root-of-trust management
+                - HSM deployment and provisioning
+                - hardware root-of-trust key generation and attestation
+                - HSM access control and audit logging
             - key lifecycle automation
                 - automated key rotation
                 - key hierarchy and BYOK
-                - disaster recovery procedures
+                - CMK provisioning and configuration
+                - key escrow and recovery procedures
             - key access separation of duties
                 - separation of duties enforcement
                 - key access monitoring
@@ -804,14 +834,18 @@ jira order:
                 - certificate inventory and dashboard maintenance
                 - revocation procedures
             - secrets vault access controls
-                - secrets vault access controls
-                - secrets vault managed identities and jit access
+                - secrets vault access policy configuration
+                - secrets vault workload identity and jit access
             - secrets vault network security hardening
-                - secrets vault private link and firewall
+                - secrets vault private endpoint and firewall
+                - public network access disablement (private-only enforcement)
             - secrets vault protection and monitoring
-                - secrets vault soft delete and purge protection
-                - secrets vault monitoring and threat detection
+                - secrets vault deletion protection (recovery window, anti-purge safeguard)
+                - secrets vault monitoring and threat detection (vault-infrastructure layer; complements identity pillar secrets consumption/rotation monitoring)
             - key management plan (kmp)
+                - KMP development and authoring
+                - KMP review and approval
+                - KMP periodic review and revision
 - operate
     - detect
         - intelligent detection systems
