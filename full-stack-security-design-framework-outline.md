@@ -120,13 +120,36 @@ GRC Engineering is a cross-cutting discipline within FSSDF/POMAV. Key concepts e
 - **SCRM** — Supply Chain Risk Management (sub-domain under Manage → Risk)
 - **SSP** — System Security Plan (Compliance artifact)
 
+---
+
+## Item Metadata Methodology
+
+Every leaf item/task, once carried into an issue tracker as an epic/story/task, is expected to carry the following fields. This section defines the schema and scales; populating these values across existing items is a separate follow-on effort. NIST control mapping is intentionally excluded from this schema — it remains owned by the separately-maintained RMF traceability artifact.
+
+- **Description** — free text; a concise statement of what the item requires, beyond its title.
+- **Control Type** — `Technical` (enforced by a system) / `Process` (a workflow/procedure performed by people) / `Documentation` (an artifact/record requirement).
+- **Cross-Cutting Capability** — `Automate` / `Visualize` / `None`, formalizing this document's inline `[A]`/`[V]` tagging convention as a structured field so it survives import into an issue tracker as a proper label rather than staying embedded in prose.
+- **Deployment Type** — which environment(s) the item applies to (multi-select): `Cloud` / `On-Premises` / `Hybrid` / `Cyber-Physical System (OT/ICS)` / `Air-Gapped/Isolated`.
+- **Affected Components** — which technical surfaces the item touches (multi-select): `Compute (VM/container/serverless)` / `Storage/Database` / `Network Infrastructure` / `Identity Platform` / `Endpoint/Workstation` / `Application/API` / `ML Model/Artifact` / `OT/ICS Device`.
+- **Security Impact** — `Low` / `Moderate` / `High`, reusing the framework's existing FIPS/CIA impact-level language for consistency with `security categorization`. Kept at three tiers (not matched to Level of Effort/Cost) to stay aligned with the FIPS 199 standard it borrows from.
+- **Maturity Model** — `Level 1 (Mandatory — required for ATO)` / `Level 2 (Recommended — strengthens ATO posture)` / `Level 3 (Optimal — best practice, beyond minimum ATO requirements)`. Kept at three tiers; making progress across large numbers of items within a tier manageable is the job of the Implementation Schedule appendix, not additional maturity tiers.
+- **ConMon Activity** — `One-Time (implemented once)` / `Periodic (reviewed/repeated on a defined cadence)` / `Continuous (ongoing, automated or standing capability)`. When `Periodic`, qualify with a cadence: `Annual` / `Semi-Annual` / `Quarterly` / `Monthly` / `Event-Driven` (the last covering trigger-based patterns already used in this document, e.g. "system change-driven" reviews).
+- **Level of Effort** — `Low` / `Moderate` / `High` / `Extensive`, reflecting engineering/labor intensity independent of calendar time.
+- **Cost** — `Low` / `Moderate` / `High` / `Extensive`, assessed separately for `One-Time (implementation/capital)` and `Recurring (licensing/operational)`.
+- **Time Estimation** — calendar-time bucket, independent of Level of Effort: `Immediate (<1 sprint)` / `Short-term (1–3 months)` / `Medium-term (3–6 months)` / `Long-term (6+ months)`.
+- **Supplemental Guidance** — optional free text; implementation notes, caveats, or references that don't belong in the description itself.
+
+`Implementation Schedule` is not a per-item field — it's a program-level phasing/roadmap view built from the above metadata (particularly Maturity Model and Time Estimation) once populated, proposed as a separate appendix rather than part of this schema.
+
+---
+
 # Outline
 
 This is a design framework authored by the ISSE SETA, translating NIST RMF requirements framework provided by the AO into an implementable security architecture. Performer engineers use this framework to build out their implementations, epics, stories, and tasks — it is not the RMF requirements traceability artifact itself, which is maintained separately. Stage names within each pillar function as lifecycle-phase labels (mirroring industry convention, e.g., continuous integration, continuous training) rather than literal manifests of their contents; the concrete controls and deliverables are defined at the leaf (story/task) level, not implied by the parent stage name. Personnel and physical security (e.g. facility access, environmental controls, background investigation/clearance management, insider threat program) are intentionally out of scope for this framework — under JSIG, those control families are owned by the Program Security Officer (PSO), separately from the ISSM/ISSE's information system security scope covered here.
 
 security framework categories:
 
-jira order:
+issue tracker hierarchy:
 
 - initiative
     - initiative
