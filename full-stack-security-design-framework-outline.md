@@ -757,25 +757,60 @@ jira order:
     - data
         - data awareness and classification
             - data discovery, labeling, and classification
+                - data discovery and classification
+                - document level encryption and protection
+                - database classification and integration
             - database and storage threat detection
+                - enable threat detection for data services
             - data loss prevention (dlp) and monitoring
+                - dlp and insider risk controls
+                - monitoring and response configuration
+            - data rights management (drm)
             - media protection policy and procedures
+            - data management plan (dmp)
         - data encryption
             - tls encryption enforcement
+                - tls for data services and applications
             - secure file transfer and management protocols
+                - secure remote maangement protocols
+                - secure file transfer protocols
             - default data at rest encryption
+                - encryption for vms and storage
+                - confidential computing and column level encryption
+                - encryption compliance monitoring and enforcement
             - encryption key ownership and control
+                - cmk requirements and provisioning
+                - cmk configuration and key hierarchy
         - cryptographic management
             - key management policies and infrastructure
+                - centralized key management infrastructure
+                - key vault tieres
             - HSM and hardware root-of-trust management
             - key lifecycle automation
+                - automated key rotation
+                - key hierarchy and BYOK
+                - disaster recovery procedures
             - key access separation of duties
+                - separation of duties enforcement
+                - key access monitoring
             - certificate policies and integration
+                - certificate management infrastructure
+                - certificate authorities integration
             - automated certificate renewal
+                - automated renewal configuration
+                - automatic certificate binding
             - certificate lifecycle and revocation
+                - certificate monitoring and alerting
+                - certificate inventory and dashboard maintenance
+                - revocation procedures
             - secrets vault access controls
+                - secrets vault access controls
+                - secrets vault managed identities and jit access
             - secrets vault network security hardening
+                - secrets vault private link and firewall
             - secrets vault protection and monitoring
+                - secrets vault soft delete and purge protection
+                - secrets vault monitoring and threat detection
             - key management plan (kmp)
 - operate
     - detect
