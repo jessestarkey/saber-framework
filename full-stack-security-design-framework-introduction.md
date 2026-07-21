@@ -14,17 +14,17 @@ The FSSDF is scoped by **content** rather than by audience, so it remains durabl
 
 The FSSDF occupies a specific position in the security design process, between the requirements phase and the implementation phase:
 
-**Requirements Framework (JSIG) → FSSDF (design is tailored by the ISSE SETA) → Implementation Plan (tools are selected and implementation is finalized, by the ISSE SETA in coordination with performer engineers)**
+**Requirements Framework (JSIG) → FSSDF (design is tailored by the SETA ISSE) → Implementation Plan (tools are selected and implementation is finalized, by the SETA ISSE in coordination with performer engineers)**
 
-The FSSDF is authored by the ISSE SETA (Systems Engineering and Technical Assistance), who translates the requirements JSIG establishes — as scoped by the Authorizing Official (AO) — into an implementable security architecture, tailored to their specific program.
+The FSSDF is authored by the SETA (Systems Engineering and Technical Assistance) ISSE, who translates the requirements JSIG establishes — as scoped by the Authorizing Official (AO) — into an implementable security architecture, tailored to their specific program.
 
-The FSSDF is **not** the JSIG requirements traceability artifact. Each leaf item records which NIST SP 800-53 control(s) it addresses (see Section 8), but this reflects design intent, not compliance evidence — formal implementation narratives, assessment results, and control status are recorded and maintained in the separately-maintained JSIG traceability artifact. The FSSDF is also not the Implementation Plan: tool/product selection and environment-specific tailoring happen downstream, after the ISSE SETA has tailored the framework and defined what needs to be built.
+The FSSDF is **not** the JSIG requirements traceability artifact. Each leaf item records which NIST SP 800-53 control(s) it addresses (see Section 8), but this reflects design intent, not compliance evidence — formal implementation narratives, assessment results, and control status are recorded and maintained in the separately-maintained JSIG traceability artifact. The FSSDF is also not the Implementation Plan: tool/product selection and environment-specific tailoring happen downstream, after the SETA ISSE has tailored the framework and defined what needs to be built.
 
 Personnel and physical security (e.g., facility access, environmental controls, background investigation/clearance management, insider threat program) are intentionally out of scope. Under JSIG, those control families are owned by the Program Security Officer (PSO), separately from the ISSM/ISSE information system security scope this framework covers.
 
 ### 3. Intended Audience and Use
 
-The FSSDF's primary audience is the ISSE SETA, who tailors the framework to a specific program and works with performer engineers to derive their issue-tracker Implementation Plan — epics, stories, and tasks — from the tailored architecture.
+The FSSDF's primary audience is the SETA ISSE, who tailors the framework to a specific program and works with performer engineers to derive their issue-tracker Implementation Plan — epics, stories, and tasks — from the tailored architecture.
 
 The outline is organized as a fixed hierarchy:
 
