@@ -1,6 +1,6 @@
 # Full Stack Security Design Framework (FSSDF) — Outline
 
-See `full-stack-security-design-framework-introduction.md` for framework purpose, the POMAV model, pillar sub-domains, DoD alignment, document conventions, and the item metadata methodology.
+See `full-stack-security-design-framework-introduction-detailed.md` for framework purpose, the POMAV model, pillar sub-domains, document conventions, and the control mapping and item metadata methodologies.
 
 issue-tracker hierarchy:
 
