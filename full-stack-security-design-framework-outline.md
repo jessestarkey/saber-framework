@@ -769,7 +769,7 @@ jira order:
                 - threat finding investigation workflow
             - data loss prevention (dlp) and monitoring
                 - DLP policy/rule definition (exfiltration pattern detection)
-                - insider risk behavioral analytics (anomalous access/exfiltration risk scoring)
+                - insider risk behavioral analytics (anomalous access/exfiltration risk scoring) (data-centric exfiltration-risk layer; complements detect pillar's enterprise UEBA/insider-threat detection)
                 - monitoring and response configuration
             - data rights management (drm)
                 - DRM policy classification mapping (which data classes require DRM protection)
@@ -860,7 +860,7 @@ jira order:
                 - custom XDR/platform-native detection rule creation
                 - threat intelligence enrichment
                 - indicator of compromise (IOC) feed management
-            - user/entity behavior analytics (UEBA) / insider threat detection
+            - user/entity behavior analytics (UEBA) / insider threat detection (enterprise behavioral layer; complements data pillar's DLP insider-risk exfiltration analytics)
                 - behavioral baseline profiling (users, service/workload accounts)
                 - anomalous behavior alerting and risk scoring
                 - insider threat indicator correlation and investigation
@@ -1108,7 +1108,7 @@ jira order:
                 - SCRM review and approval
                 - SCRM periodic review and revision
         - AI/ML governance
-            - AI/ML use case inventory (risk tiering)
+            - AI/ML use case inventory (risk tiering) (governance/approval layer; consumes model pillar's technical model registration and inventory)
                 - AI/ML system/use-case discovery and inventory intake process
                 - risk tiering methodology and criteria definition
                 - inventory periodic review and reassessment
