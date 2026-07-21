@@ -942,25 +942,51 @@ jira order:
     - respond
         - incident preparation
             - incident response development
+                - azure incident response
+                - microsoft defender for cloud integration
             - incident response team structure and training
+                - organize team structure
+                - develop team training
             - security contact information
+                - microsoft defender for cloud security contacts
+                - microsoft ddefender for cloud integration
             - automated notification workflows
+                - automated notification implementation
+                - azure monitor and event hub integration
             - incident response plan (irp)
         - incident detection, analysis, and investigation
             - automated incident creation and enrichment
+                - microsoft defender xdr
             - comprehensive log collection and analysis
+                - advanced alerting configuration
+                - actionable incidents
+                - automated incident creation
+                - incident management
+                - azure log collection strategy
+                - sentinel investigation capabilities
             - evidence preservation and forensic capabilities
+                - evidence collection automation
+                - forensic analysis tools integration
             - asset criticality and business impact assessment
+                - business impact classifications
+                - business impact integrations
             - automated severity scoring and escalation
+                - scoring and escalation
         - incident containment, recovery, and lessons learned
             - soar capabilities
                 - SOAR playbook development and automation configuration
                 - SOAR-to-SIEM/ticketing integration
                 - automated response action approval workflow (human-in-the-loop for high-impact actions)
             - automated containment and isolation procedures
+                - network isolation automation
+                - account and access control automation
             - human-in-the-loop containment (OT/safety-critical)
             - systemic lessons learned process
+                - lessons learned framework
+                - improvement implementation tracking
             - evidence retention and immutable storage establishment
+                - immutable evidence storage
+                - compliance and legal requirements
     - recover
         - backup automation and coverage
             - automated backup for supported services
