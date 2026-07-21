@@ -1040,7 +1040,7 @@ jira order:
                 - geographic redundancy
         - recovery readiness
             - recovery objective definition (RTO/RPO)
-                - RTO/RPO determination per system/data criticality tier
+                - RTO/RPO determination per system/data criticality tier (informed by manage pillar's business impact analysis (bia))
                 - RTO/RPO validation against actual recovery test results
             - backup recovery testing
                 - recovery testing strategy
@@ -1163,20 +1163,63 @@ jira order:
     - risk
         - risk assessment and treatment
             - risk assessment methodology
+                - risk assessment methodology definition (qualitative/quantitative scoring model)
+                - methodology application guidance and training
+                - methodology periodic review and update
+            - risk appetite and tolerance definition
+                - risk appetite/tolerance statement development (per mission/data criticality)
+                - tolerance-to-acceptance-authority tier alignment
+                - periodic review and revision
             - risk register and tracking
-            - risk acceptance and exception process
+                - risk register structure and intake process
+                - risk owner assignment and status tracking
+                - risk register periodic review and reporting
+            - risk acceptance process (residual-risk acceptance decision; complements governance's policy exception management)
+                - risk acceptance request and approval workflow (authority-tiered by risk level)
+                - risk acceptance documentation and expiration tracking
+                - risk acceptance periodic re-review
             - security assessment plan (sap)
+                - SAP development and authoring
+                - SAP review and approval
+                - SAP periodic review and revision
             - security assessment report (sar)
+                - SAR development and authoring (assessor findings documentation)
+                - SAR review and validation
+                - SAR delivery to AO/stakeholders
             - risk assessment report (rar)
+                - RAR development and authoring (risk-focused synthesis of SAR findings)
+                - RAR review and validation
+                - RAR delivery to AO/stakeholders
             - plan of action and milestones (poa&m)
-        - threat intelligence
+                - POA&M item creation and tracking (findings-to-remediation-plan mapping)
+                - POA&M milestone monitoring and status reporting
+                - POA&M closure verification and evidence collection
+            - emerging technology risk assessment
+                - emerging technology horizon scanning
+                - technology adoption risk assessment process
+                - emerging tech risk findings integration into risk register
+        - threat intelligence (strategic/program layer; complements detect pillar's operational threat intelligence enrichment and IOC feed management)
             - threat intelligence program
+                - threat intelligence program charter and source/feed strategy
+                - threat intelligence analyst function/roles definition
+                - program maturity assessment and periodic review
             - threat landscape monitoring
-            - indicator sharing and enrichment
+                - strategic threat actor/campaign tracking (sector/mission-relevant)
+                - emerging TTP (tactics, techniques, procedures) monitoring
+                - threat landscape reporting to leadership/risk function
+            - indicator sharing and enrichment (external/inter-org sharing and strategic curation; complements detect pillar's operational IOC feed management and alert enrichment)
+                - inter-org/ISAC indicator sharing participation
+                - strategic indicator curation and quality vetting
+                - indicator hand-off to detect pillar's IOC feed management
         - enterprise risk prioritization
             - risk-based remediation prioritization
-            - business impact analysis (bia)
-            - emerging technology risk assessment
+                - enterprise remediation ranking model (consumes risk assessment methodology scores and risk appetite/tolerance thresholds)
+                - cross-team remediation prioritization workflow
+                - prioritization periodic recalibration
+            - business impact analysis (bia) (enterprise-wide/strategic BIA; feeds recover pillar's RTO/RPO determination and complements respond pillar's incident-scoped business impact assessment)
+                - BIA methodology definition and criticality tiering
+                - BIA execution per system/mission-critical process
+                - BIA periodic review and update (system/mission change-driven)
     - compliance
         - regulatory and framework compliance
             - regulatory compliance mapping
