@@ -7,7 +7,10 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 This is a documentation-only repository, not a codebase. There is no build, lint, or test tooling — the deliverable is a set of markdown documents:
 
 - `full-stack-security-design-framework-introduction-detailed.md` — the NIST-SP-styled introduction: framework purpose, the POMAV model, pillar sub-domains, document conventions, the control mapping and item metadata methodologies, and a References section (external standards/documents this framework is grounded in, e.g. JSIG, NIST SP 800-53, NIST CSF, FIPS 199, CNSSI 1253, OSCAL, DoW Zero Trust, DoW Enterprise DevSecOps Reference Design, Microsoft Cloud Security Benchmark v2, MLSecOps Whitepaper). Sections currently run 1-8 (Introduction and Purpose, Relationship to SDLC/JSIG, The POMAV Model, Pillar Sub-Domains In Depth, Intended Audience and How to Use This Framework, Control Mapping Methodology, Item Metadata Methodology, References) — there is no standalone Terminology/Acronyms section or GRC Engineering section; both were deliberately removed as redundant with content stated elsewhere. A previously-existing concise sibling introduction file was deleted; this detailed file is now the sole introduction document.
-- `full-stack-security-design-framework-outline.md` — the security design framework outline itself (the pillar/category/subcategory/item/task tree)
+- `full-stack-security-design-framework-outline.md` — index/manifest for the outline: the issue-tracker hierarchy legend, the cross-pillar annotation convention, and links to the three pillar files below. It no longer contains the tree itself.
+- `full-stack-security-design-framework-outline-protect.md` — the protect pillar tree (identity, endpoint, network, application, model, data)
+- `full-stack-security-design-framework-outline-operate.md` — the operate pillar tree (detect, respond, recover)
+- `full-stack-security-design-framework-outline-manage.md` — the manage pillar tree (governance, risk, compliance)
 - `OpenSSF_MLSecOps_Whitepaper.pdf` — reference material informing the `model` pillar (ML/AI security)
 
 Work here consists of editing and extending these documents, not writing or running code.
