@@ -4,27 +4,27 @@
 
 ### 1. Purpose and Scope
 
-The Full Stack Security Design Framework (FSSDF) is a security implementation framework for DoD programs. It provides a structured, implementable security architecture derived from applicable requirements frameworks (e.g., NIST RMF, JSIG), organized around **POMAV**, FSSDF's operational implementation model.
+The Full Stack Security Design Framework (the FSSDF) is a security implementation framework for DoD programs. It provides a structured, implementable security architecture derived from JSIG, organized around **POMAV**, the FSSDF's operational implementation model.
 
-FSSDF is the governing framework document — the *what*. POMAV is the operational implementation model that realizes it — the *how*. This relationship mirrors the NIST Cybersecurity Framework (CSF) and its core functions.
+The FSSDF is the governing framework document — the *what*. POMAV is the operational implementation model that realizes it — the *how*. This relationship mirrors the NIST Cybersecurity Framework (CSF) and its core functions.
 
-FSSDF is scoped by **content** rather than by audience, so it remains durable and extensible beyond any single program. "Framework" is used deliberately in place of "Guide": a framework implies structure and standards; a guide is advisory.
+The FSSDF is scoped by **content** rather than by audience, so it remains durable and extensible beyond any single program. "Framework" is used deliberately in place of "Guide": a framework implies structure and standards; a guide is advisory.
 
-### 2. Relationship to the System Development Lifecycle and NIST RMF
+### 2. Relationship to the System Development Lifecycle and JSIG
 
-FSSDF occupies a specific position in the security design process, between the requirements phase and the implementation phase:
+The FSSDF occupies a specific position in the security design process, between the requirements phase and the implementation phase:
 
-**Requirements Framework (NIST RMF / JSIG) → FSSDF (design is tailored) → Implementation Plan (tools are selected and implementation is tailored)**
+**Requirements Framework (JSIG) → FSSDF (design is tailored by the ISSE SETA) → Implementation Plan (tools are selected and implementation is finalized, by the ISSE SETA in coordination with performer engineers)**
 
-FSSDF translates the requirements established by a requirements framework — as scoped by the Authorizing Official (AO) — into an implementable security architecture. It is authored by the ISSE SETA (Systems Engineering and Technical Assistance).
+The FSSDF is authored by the ISSE SETA (Systems Engineering and Technical Assistance), who translates the requirements JSIG establishes — as scoped by the Authorizing Official (AO) — into an implementable security architecture, tailored to their specific program.
 
-FSSDF is **not** the RMF requirements traceability artifact. Each leaf item records which NIST SP 800-53 control(s) it addresses (see Section 8), but this reflects design intent, not compliance evidence — formal implementation narratives, assessment results, and control status are recorded and maintained in the separately-maintained RMF traceability artifact. FSSDF is also not the Implementation Plan: tool/product selection and environment-specific tailoring happen downstream, after this framework has defined what needs to be built.
+The FSSDF is **not** the JSIG requirements traceability artifact. Each leaf item records which NIST SP 800-53 control(s) it addresses (see Section 8), but this reflects design intent, not compliance evidence — formal implementation narratives, assessment results, and control status are recorded and maintained in the separately-maintained JSIG traceability artifact. The FSSDF is also not the Implementation Plan: tool/product selection and environment-specific tailoring happen downstream, after the ISSE SETA has tailored the framework and defined what needs to be built.
 
 Personnel and physical security (e.g., facility access, environmental controls, background investigation/clearance management, insider threat program) are intentionally out of scope. Under JSIG, those control families are owned by the Program Security Officer (PSO), separately from the ISSM/ISSE information system security scope this framework covers.
 
 ### 3. Intended Audience and Use
 
-FSSDF is used by performer engineers to derive their issue-tracker implementations — epics, stories, and tasks — from the architecture defined in the outline.
+The FSSDF's primary audience is the ISSE SETA, who tailors the framework to a specific program and works with performer engineers to derive their issue-tracker Implementation Plan — epics, stories, and tasks — from the tailored architecture.
 
 The outline is organized as a fixed hierarchy:
 
@@ -43,7 +43,7 @@ Category and subcategory names are lifecycle-phase labels (e.g., "development an
 Two annotation conventions appear throughout the outline:
 
 - **Cross-pillar/cross-layer relationships** are called out inline with narrative parenthetical annotations, e.g. `X (complements Y pillar's Z)` or `X (inherited from data pillar)`, to avoid duplicating content that already exists elsewhere.
-- **Cross-cutting capability tags** — `[A]` (Automate) and `[V]` (Visualize) — are appended to leaf items/tasks that embody one of FSSDF's cross-cutting capabilities (see Section 4.2). These capabilities never receive their own initiatives, epics, or stories; they are always expressed as tags on, or tasks within, existing items.
+- **Cross-cutting capability tags** — `[A]` (Automate) and `[V]` (Visualize) — are appended to leaf items/tasks that embody one of the FSSDF's cross-cutting capabilities (see Section 4.2). These capabilities never receive their own initiatives, epics, or stories; they are always expressed as tags on, or tasks within, existing items.
 
 ### 4. Framework Model: POMAV
 
@@ -94,10 +94,13 @@ Each foundational pillar is composed of core sub-domains, which correspond to th
 
 ### 6. DoD Alignment
 
+- **JSIG** aligns the FSSDF's requirements-framework relationship (Section 2) with the personnel/physical security boundary owned by the PSO.
+- **Zero Trust** — Protect is explicitly named and structured around DoD's zero trust strategy and reference architecture.
+- **CMMC** — the FSSDF's tiered Maturity Model (Section 9) is designed to be compatible with CMMC's tiered maturity-level philosophy.
+- **CSRMC** — DoD's evolution of RMF, emphasizing continuous authorization over point-in-time ATOs; the ConMon Activity metadata field supports this alignment.
+- Detect / Respond / Recover map to three of the five NIST CSF core functions.
 - **Defensive Cyber Operations (DCO)** aligns with existing DoD doctrine.
 - **Mission Assurance** carries DoD institutional weight from Information Assurance (IA) heritage.
-- Detect / Respond / Recover map to three of the five NIST CSF core functions.
-- The framework aligns with CSRMC (DoD's replacement for RMF, emphasizing continuous authorization over point-in-time ATOs), JSIG, Zero Trust, and CMMC.
 
 ### 7. GRC Engineering
 
@@ -110,14 +113,14 @@ GRC Engineering is a cross-cutting discipline within FSSDF/POMAV, living under P
 
 ### 8. Control Mapping Methodology
 
-Every leaf item/task's design is traceable to the NIST SP 800-53 control catalog. This section defines how that mapping is performed; it complements — but does not replace — the separately-maintained RMF traceability artifact, which remains the system of record for compliance evidence (implementation narratives, assessment results, and continuous monitoring status).
+Every leaf item/task's design is traceable to the NIST SP 800-53 control catalog. This section defines how that mapping is performed; it complements — but does not replace — the separately-maintained JSIG traceability artifact, which remains the system of record for compliance evidence (implementation narratives, assessment results, and continuous monitoring status).
 
 1. **Baseline Selection** — The system's security categorization (FIPS 199 / CNSSI 1253 impact level, established under `security categorization` in the outline) determines the applicable NIST SP 800-53 control baseline (Low, Moderate, or High).
-2. **Tailoring** — The AO-approved tailoring and any applicable overlays (e.g., a JSIG overlay for national security systems) are applied to the baseline, producing the tailored control set FSSDF's leaf items must collectively satisfy.
+2. **Tailoring** — The AO-approved tailoring and any applicable SAP-specific overlays are applied to the baseline under JSIG, producing the tailored control set the FSSDF's leaf items must collectively satisfy.
 3. **Control-to-Item Mapping** — Each control and applicable control enhancement in the tailored set is mapped to one or more outline leaf items that implement it, using standard 800-53 notation (e.g., `AC-2`, `AC-2(1)`, `SC-13`). A single leaf item may satisfy multiple controls; a single control may require multiple leaf items across one or more pillars to be fully satisfied.
 4. **Full vs. Partial Satisfaction** — Each mapping is annotated `(full)` or `(partial)` to indicate whether the leaf item, on its own, fully satisfies the control or only contributes toward it.
-5. **Gap Identification** — A tailored control with no corresponding leaf item is a framework gap: either a new leaf item is added to the outline, or the control is explicitly noted as addressed outside FSSDF's scope (e.g., personnel/physical controls owned by the PSO under JSIG).
-6. **Design vs. Evidence** — The mapping recorded here establishes which controls a design decision is intended to address. It does not substitute for the formal implementation statements, assessment evidence, or continuous monitoring records maintained in the separately-maintained RMF traceability artifact.
+5. **Gap Identification** — A tailored control with no corresponding leaf item is a framework gap: either a new leaf item is added to the outline, or the control is explicitly noted as addressed outside the FSSDF's scope (e.g., personnel/physical controls owned by the PSO under JSIG).
+6. **Design vs. Evidence** — The mapping recorded here establishes which controls a design decision is intended to address. It does not substitute for the formal implementation statements, assessment evidence, or continuous monitoring records maintained in the separately-maintained JSIG traceability artifact.
 
 ### 9. Item Metadata Methodology
 
@@ -143,7 +146,7 @@ Every leaf item/task, once carried into an issue tracker as an epic/story/task, 
 
 - **ATO** — Authority to Operate (compliance artifact, lives under Compliance)
 - **ConMon** — Continuous Monitoring (compliance activity, feeds Risk decisions)
-- **CSRMC** — DoD's replacement for RMF, emphasizes continuous authorization over point-in-time ATOs
+- **CSRMC** — DoD's evolution of RMF, emphasizing continuous authorization over point-in-time ATOs
 - **DCO** — Defensive Cyber Operations (established DoD doctrine)
 - **POA&M** — Plan of Action and Milestones (primarily Risk, straddles Compliance)
 - **SAR** — Security Assessment Report (primarily Risk)
@@ -154,11 +157,11 @@ Every leaf item/task, once carried into an issue tracker as an epic/story/task, 
 
 This framework is grounded in, and aligned with, the following external standards, frameworks, and reference documents:
 
+- **JSIG** — Joint Special Access Program (SAP) Implementation Guide; the requirements framework this design tailors for national security systems
 - **NIST SP 800-53** — Security and Privacy Controls for Information Systems and Organizations; the control catalog underlying the Control Mapping Methodology (Section 8)
-- **NIST CSF** — NIST Cybersecurity Framework (Identify, Protect, Detect, Respond, Recover core functions); POMAV's Operate pillar (Detect/Respond/Recover) mirrors three of its five core functions
 - **FIPS 199** — Standards for Security Categorization of Federal Information and Information Systems; defines the Low/Moderate/High impact levels reused by the Security Impact field and the outline's `security categorization` item
 - **CNSSI 1253** — Committee on National Security Systems Instruction 1253; the national security systems categorization/control-baseline standard, complementing FIPS 199
-- **JSIG** — Joint Special Access Program (SAP) Implementation Guide; the requirements framework this design tailors for national security systems
+- **NIST CSF** — NIST Cybersecurity Framework (Identify, Protect, Detect, Respond, Recover core functions); POMAV's Operate pillar (Detect/Respond/Recover) mirrors three of its five core functions
 - **OSCAL** — Open Security Controls Assessment Language; NIST's machine-readable format for ATO artifacts, underlying the framework's doc-as-code/GRC engineering automation
 - **DoD Zero Trust Strategy and Reference Architecture** — the DoD-wide zero trust adoption strategy that the Protect pillar ("Zero Trust Protections") aligns with
 - **DoD Enterprise DevSecOps Reference Design** — DoD's reference architecture for secure software delivery pipelines; informs the application and model pillars' development/CI, testing/CD, and CCTF categories

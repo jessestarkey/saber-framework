@@ -1073,7 +1073,7 @@ issue-tracker hierarchy:
         - security governance structure
             - security policy framework
                 - policy framework structure definition (policy/standard/procedure hierarchy)
-                - policy-to-control mapping (NIST RMF control family alignment)
+                - policy-to-control mapping (JSIG-tailored control family alignment)
                 - policy taxonomy and scope/applicability definition
             - security roles and responsibilities
                 - role definition for security functions (ISSO, ISSM, ISSE, AO, etc.)
