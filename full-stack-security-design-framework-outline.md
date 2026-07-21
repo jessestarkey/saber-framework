@@ -1005,18 +1005,39 @@ jira order:
     - recover
         - backup automation and coverage
             - automated backup for supported services
+                - automated backups
+                - backup configurations
+                - backup coverage strategy
             - backup unsupported services
+                - native backups
+                - custom backups
             - OT/legacy configuration and engineering backup
             - backup policy enforcement
+                - policy based backup enforcement
+                - backup governance framework
             - backup health and operations monitoring
+                - backup health monitoring
+                - alert configuration
             - backup compliance and coverage monitoring
+                - compliance monitoring
+                - operational monitoring
         - backup data protection
             - backup access and operations security
+                - access control configuration
+                - backup operation protection
             - backup data encryption
+                - encryption configuration
+                - key management best practices
             - backup immutability and redundancy
+                - immutability configuration
+                - geographic redundancy
         - recovery readiness
             - backup recovery testing
+                - recovery testing strategy
+                - recovery procedure validation
             - disaster recovery capabilities
+                - disaster recovery testing
+                - continuous improvement
             - manual/fail-safe operational fallback readiness
             - contingency plan (cp)
 
