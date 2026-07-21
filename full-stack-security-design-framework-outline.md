@@ -1004,42 +1004,58 @@ jira order:
                 - improvement implementation tracking
     - recover
         - backup automation and coverage
+            - backup coverage strategy
+                - backup scope/coverage requirements definition (which systems/data classes require backup, by criticality tier)
+                - coverage gap analysis across supported, unsupported, and OT/legacy backup workstreams
+                - backup coverage strategy periodic review and update
             - automated backup for supported services
-                - automated backups
-                - backup configurations
-                - backup coverage strategy
+                - automated backup job deployment and scheduling
+                - backup schedule/retention/scope parameter configuration
             - backup unsupported services
                 - native backups
                 - custom backups
             - OT/legacy configuration and engineering backup
+                - engineering workstation/PLC configuration backup (passive/non-disruptive export)
+                - OT asset firmware and configuration version archival
+                - OT backup restoration coordination with plant operations (scheduled maintenance windows)
             - backup policy enforcement
-                - policy based backup enforcement
-                - backup governance framework
+                - automated backup policy assignment/binding to in-scope resources
+                - backup policy definition and scope/retention standards
             - backup health and operations monitoring
                 - backup health monitoring
                 - alert configuration
+                - backup integrity/restorability verification (checksum/corruption detection)
             - backup compliance and coverage monitoring
-                - compliance monitoring
-                - operational monitoring
+                - backup policy/retention compliance monitoring
+                - backup coverage gap identification and remediation
         - backup data protection
             - backup access and operations security
-                - access control configuration
-                - backup operation protection
+                - access control configuration (complements identity pillar's privileged access management for backup admin roles)
+                - destructive backup operation protection (dual-auth/MFA for backup deletion/modification)
             - backup data encryption
-                - encryption configuration
-                - key management best practices
+                - encryption configuration (applies data pillar's default data-at-rest encryption standards to backup storage)
+                - backup encryption key lifecycle management (complements data pillar's key management plan (kmp))
             - backup immutability and redundancy
                 - immutability configuration
                 - geographic redundancy
         - recovery readiness
+            - recovery objective definition (RTO/RPO)
+                - RTO/RPO determination per system/data criticality tier
+                - RTO/RPO validation against actual recovery test results
             - backup recovery testing
                 - recovery testing strategy
                 - recovery procedure validation
             - disaster recovery capabilities
-                - disaster recovery testing
-                - continuous improvement
+                - full-scale disaster recovery/failover exercise (system/site-level)
+                - DR exercise findings remediation and plan update
             - manual/fail-safe operational fallback readiness
+                - manual operational procedure documentation (per critical system/process)
+                - fail-safe/degraded-mode operational training and drills
+                - fallback trigger criteria and activation authority definition
             - contingency plan (cp)
+                - CP development and authoring
+                - CP review and approval
+                - CP periodic review and revision
 
 - manage
     - governance
@@ -1069,6 +1085,7 @@ jira order:
             - system validation letter
             - authorization to operate (ato) process
             - body of evidence (boe) compilation
+            - sctm
             - ongoing authorization
     - risk
         - risk assessment and treatment
