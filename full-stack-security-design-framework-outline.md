@@ -1,3 +1,123 @@
+# FSSDF/POMAV Framework Context
+
+## Overview
+
+This document provides context for an ongoing framework development effort. The user is building a **Full Stack Security Design Framework (FSSDF)** for a DoD program, with **POMAV** as its implementation model.
+
+The relationship mirrors the NIST CSF and its IPDRR functions:
+- **FSSDF** — the governing framework document (the *what*)
+- **POMAV** — the operational implementation model (the *how*)
+
+## Purpose Statement
+
+The FSSDF is a security implementation framework designed for DoD programs and provides a structured approach to implementing and sustaining a full stack security design through the POMAV model — a set of five operational domains that collectively address the full scope of a program's security responsibilities.
+
+### Scoping Notes
+- FSSDF is scoped by **content** rather than audience — this makes it durable and extensible beyond SWP programs if needed
+- The audience is established in the purpose statement rather than the title — preserving FSSDF as the primary reference term and keeping the acronym clean
+- "Framework" is intentional over "Guide" — frameworks imply structure and standards, guides are advisory
+
+---
+
+## POMAV Implementation Model
+
+POMAV consists of five domains — three foundational pillars and two cross-cutting capabilities. All five are verbs by design, making the model action-oriented and practitioner-friendly.
+
+### Foundational Pillars
+
+**P — Protect → Zero Trust Protections**
+Encompasses the technical controls and security architecture necessary to defend DoD cloud and application systems and data across five core sub-domains:
+- **Identity** — ensures only authorized users and devices can access systems and resources
+- **Endpoint** — secures the devices and platforms that users and systems rely on to operate
+- **Network** — controls the flow of data and limits exposure across system boundaries
+- **Application** — ensures software is developed, deployed, and maintained securely
+- **Model** - ensure machine learning is develop, deployed, and maintained securely
+- **Data** — ensures sensitive information is protected at rest, in transit, and in use
+
+**O — Operate → Defensive Cyber Operations**
+Encompasses the real-time security functions necessary to maintain awareness and respond to threats across the program:
+- **Detect** — identifies anomalous activity, indicators of compromise, and control failures as they occur
+- **Respond** — executes coordinated response actions to contain, investigate, and neutralize threats before they impact mission capability
+- **Recover** — returns affected systems and capabilities to a known good state following a security incident, minimizing mission disruption and ensuring continuity of operations
+
+**M — Manage → Mission Assurance Management**
+Encompasses the governance, risk, and compliance functions necessary to design, oversee, and continuously improve the security program:
+- **Governance** — establishes policies, architecture, and organizational structures; design, architecture, and structure of the security program
+- **Risk** — analyzes threats and vulnerabilities, processes findings, makes informed risk decisions, and drives remediation; analyze, process, decide, remediate
+- **Compliance** — continuously collects evidence, assesses control effectiveness, and monitors security posture; evidence, assess, monitor
+
+### Cross-Cutting Capabilities
+
+**A — Automate → Program Engineering Automation**
+A cross-cutting capability that applies engineering discipline across all three foundational pillars. Encompasses scripting, tooling, pipelines, and engineering practices — including GRC engineering, doc-as-code, and policy-as-code — that eliminate manual effort, enforce consistency, and enable the program to operate at scale. Ensures the program is built and maintained as an engineered system rather than a manual process.
+
+**V — Visualize → Security Posture Visualization**
+A cross-cutting capability that surfaces the status, health, and posture of all three foundational pillars in a consumable and actionable form. Through dashboards, metrics, and reporting, provides program leadership and stakeholders with continuous situational awareness across Zero Trust Protections, Defensive Cyber Operations, and Mission Assurance Management — enabling informed decision making and timely identification of gaps before they become risks.
+
+---
+
+## Key Design Decisions and Rationale
+
+The following decisions were made deliberately and should not be revisited without good reason:
+
+### Cross-Cutting vs. Foundational
+- Automate and Visualize are **cross-cutting** because they serve all three foundational pillars equally rather than belonging to any one
+- GRC Engineering lives primarily under Manage (Automate applied to the Manage pillar) but touches all three pillars
+- Supply Chain Risk Management (SCRM) sits under Manage → Risk as a sub-domain
+
+### DoD Alignment
+- **Defensive Cyber Operations (DCO)** aligns with existing DoD doctrine
+- **Mission Assurance** carries DoD institutional weight from Information Assurance (IA) heritage
+- Detect/Respond/Recover maps to three of the five NIST CSF core functions
+- Framework aligns with CSRMC (DoD's replacement for RMF), JSIG, Zero Trust, and CMMC
+
+---
+
+## Document Artifacts
+
+### Five Domain Descriptions
+
+**Zero Trust Protections**
+Zero Trust Protections encompasses the technical controls and security architecture necessary to defend DoD cloud and application systems and data across five core domains. Identity ensures that only authorized users and devices can access systems and resources. Endpoint secures the devices and platforms that users and systems rely on to operate. Network controls the flow of data and limits exposure across system boundaries. Application ensures that software is developed, deployed, and maintained securely. Data ensures that sensitive information is protected at rest, in transit, and in use.
+
+**Defensive Cyber Operations**
+Defensive Cyber Operations encompasses the real-time security functions necessary to maintain awareness and respond to threats across the program. Detect identifies anomalous activity, indicators of compromise, and control failures as they occur. Respond executes coordinated response actions to contain, investigate, and neutralize threats before they impact mission capability. Recover returns affected systems and capabilities to a known good state following a security incident, minimizing mission disruption and ensuring continuity of operations.
+
+**Mission Assurance Management**
+Mission Assurance Management encompasses the governance, risk, and compliance functions necessary to design, oversee, and continuously improve the security program. Governance establishes the policies, architecture, and organizational structures that define how the program is designed and who is accountable for security decisions. Risk analyzes threats and vulnerabilities, processes findings from across the program, makes informed risk decisions, and drives remediation of identified gaps. Compliance continuously collects evidence, assesses control effectiveness, and monitors the program's security posture to demonstrate that requirements are being met on an ongoing basis.
+
+**Program Engineering Automation**
+Program Engineering Automation is a cross-cutting capability that applies engineering discipline across all three foundational pillars. It encompasses the scripting, tooling, pipelines, and engineering practices — including GRC engineering, doc-as-code, and policy-as-code — that eliminate manual effort, enforce consistency, and enable the program to operate at scale. Rather than treating security and compliance as manual processes, Program Engineering Automation ensures that the program is built and maintained as an engineered system.
+
+**Security Posture Visualization**
+Security Posture Visualization is a cross-cutting capability that surfaces the status, health, and posture of all three foundational pillars in a consumable and actionable form. Through dashboards, metrics, and reporting, Security Posture Visualization provides program leadership and stakeholders with continuous situational awareness across Zero Trust Protections, Defensive Cyber Operations, and Mission Assurance Management — enabling informed decision making and timely identification of gaps before they become risks.
+
+---
+
+## GRC Engineering Context
+
+GRC Engineering is a cross-cutting discipline within FFSDF/POMAV. Key concepts established:
+
+- **Doc-as-code** — treating policies, procedures, and compliance documentation like code: stored in Git, reviewed via pull requests, versioned and deployed through CI/CD pipelines
+- **Policy-as-code** — translating governance requirements into machine-enforceable rules in CI/CD pipelines and infrastructure
+- **Bootstrapping** — standing up the GRC infrastructure and architecture
+- **OSCAL automation** — generating machine-readable ATO artifacts for FedRAMP/DoD compliance
+- GRC Engineering lives under **Program Engineering Automation** as a cross-cutting capability but serves all three pillars, especially Mission Assurance Management
+
+---
+
+## Terminology Notes
+
+- **ATO** — Authority to Operate (compliance artifact, lives under Compliance)
+- **ConMon** — Continuous Monitoring (compliance activity, feeds Risk decisions)
+- **CSRMC** — DoD's replacement for RMF, emphasizes continuous authorization over point-in-time ATOs
+- **DCO** — Defensive Cyber Operations (established DoD doctrine)
+- **OSCAL** — Open Security Controls Assessment Language (machine-readable compliance format)
+- **POA&M** — Plan of Action and Milestones (primarily Risk, straddles Compliance)
+- **SAR** — Security Assessment Report (primarily Risk)
+- **SCRM** — Supply Chain Risk Management (sub-domain under Manage → Risk)
+- **SSP** — System Security Plan (Compliance artifact)
+
 This is a design framework authored by the ISSE SETA, translating NIST RMF requirements framework provided by the AO into an implementable security architecture. Performer engineers use this framework to build out their implementations, epics, stories, and tasks — it is not the RMF requirements traceability artifact itself, which is maintained separately. Stage names within each pillar function as lifecycle-phase labels (mirroring industry convention, e.g., continuous integration, continuous training) rather than literal manifests of their contents; the concrete controls and deliverables are defined at the leaf (story/task) level, not implied by the parent stage name. Personnel and physical security (e.g. facility access, environmental controls, background investigation/clearance management, insider threat program) are intentionally out of scope for this framework — under JSIG, those control families are owned by the Program Security Officer (PSO), separately from the ISSM/ISSE's information system security scope covered here.
 
 security framework categories:
