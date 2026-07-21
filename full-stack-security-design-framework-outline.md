@@ -118,6 +118,8 @@ GRC Engineering is a cross-cutting discipline within FFSDF/POMAV. Key concepts e
 - **SCRM** — Supply Chain Risk Management (sub-domain under Manage → Risk)
 - **SSP** — System Security Plan (Compliance artifact)
 
+# Outline
+
 This is a design framework authored by the ISSE SETA, translating NIST RMF requirements framework provided by the AO into an implementable security architecture. Performer engineers use this framework to build out their implementations, epics, stories, and tasks — it is not the RMF requirements traceability artifact itself, which is maintained separately. Stage names within each pillar function as lifecycle-phase labels (mirroring industry convention, e.g., continuous integration, continuous training) rather than literal manifests of their contents; the concrete controls and deliverables are defined at the leaf (story/task) level, not implied by the parent stage name. Personnel and physical security (e.g. facility access, environmental controls, background investigation/clearance management, insider threat program) are intentionally out of scope for this framework — under JSIG, those control families are owned by the Program Security Officer (PSO), separately from the ISSM/ISSE's information system security scope covered here.
 
 security framework categories:
@@ -157,15 +159,17 @@ jira order:
                 - permissions management
             - account lifecycle and identity data quality
                 - authoritative source synchronization
-                - deprovisioning-on-termination automation
+                - deprovisioning-on-termination automation [A]
                 - orphaned and dormant account remediation
                 - duplicate identity detection and reconciliation
+                - identity/access posture dashboard (entitlement sprawl, access review completion, orphaned/dormant accounts) [V]
             - access reviews
                 - access review scope and objectives
                 - access review assignments
                 - access review setup
                 - access review evaluations
                 - access review outcome actions
+                - automated access review campaign generation and reminders [A]
             - physical and logical access convergence
                 - PACS-to-identity platform integration
                 - physical access provisioning and deprovisioning
@@ -225,7 +229,7 @@ jira order:
                 - secrets exposure monitoring (non-code surfaces)
             - secrets and credentials protection
                 - NPE credential vault integration
-                - automated secret rotation
+                - automated secret rotation [A]
                 - developer workflow for secrets
                 - secrets continuous monitoring (secrets-consumption/rotation layer; complements data pillar vault-infrastructure monitoring)
             - OT/legacy device identity controls
@@ -243,7 +247,7 @@ jira order:
                 - privileged access management tool deployment
                 - time-bound role eligibility configuration
                 - activation workflows
-                - automatic expiration
+                - automatic expiration [A]
             - OT/legacy scheduled maintenance-window access
                 - maintenance window scheduling and change coordination
                 - window-bound access request and approval
@@ -266,6 +270,7 @@ jira order:
             - asset inventory and discovery
                 - endpoint inventory
                 - endpoint discovery
+                - endpoint asset inventory dashboard (coverage, drift, unmanaged devices) [V]
             - OT/legacy passive protocol-aware discovery
                 - passive sensor/tap deployment
                 - industrial protocol-aware asset fingerprinting
@@ -328,14 +333,14 @@ jira order:
                 - unapproved service detection
                 - alert and response workflows
             - compute configuration monitoring
-                - compute baseline drift detection and alerting
-                - compute configuration compliance dashboard/reporting
+                - compute baseline drift detection and alerting [A]
+                - compute configuration compliance dashboard/reporting [V]
             - storage configuration monitoring
-                - storage baseline drift detection and alerting
-                - storage configuration compliance dashboard/reporting
+                - storage baseline drift detection and alerting [A]
+                - storage configuration compliance dashboard/reporting [V]
             - platform services and application configuration monitoring
-                - platform/application baseline drift detection and alerting
-                - platform/application configuration compliance dashboard/reporting
+                - platform/application baseline drift detection and alerting [A]
+                - platform/application configuration compliance dashboard/reporting [V]
             - OT baseline configuration drift detection (passive/read-only)
                 - passive configuration state capture
                 - drift alerting and operator notification (human-in-the-loop, no auto-remediation)
@@ -375,7 +380,7 @@ jira order:
                 - boot integrity and device health attestation (secure/measured boot, TPM)
             - endpoint response
                 - extended detection and response (xdr)
-                - automated investigation and response
+                - automated investigation and response [A]
                 - device response
                 - device isolation
                 - file response
@@ -387,6 +392,8 @@ jira order:
                 - firewall standardization and routing management
                 - centralized network telemetry and analytics platform
                 - network resource configuration governance
+                - firewall/routing configuration drift detection and alerting [A]
+                - network security posture dashboard (segmentation coverage, firewall rule health, DDoS/WAF alerts) [V]
             - network macro segmentation
                 - network topology design
                 - high-risk workload isolation
@@ -405,7 +412,7 @@ jira order:
                 - 802.1X port-based authentication deployment
                 - NAC device compliance/posture policy definition
                 - wireless network authentication (WPA2/3-Enterprise)
-                - rogue device detection and quarantine (network-admission layer, complements endpoint pillar EDR-based discovery)
+                - rogue device detection and quarantine (network-admission layer, complements endpoint pillar EDR-based discovery) [A]
         - network boundary security
             - private connectivity
                 - private network endpoint deployment
@@ -505,13 +512,13 @@ jira order:
                 - threat modeling methodology standardization (STRIDE/PASTA/etc.)
                 - threat modeling tool selection and deployment
                 - threat model creation at design-review gate
-                - automated/AI-assisted threat model generation (from architecture/design artifacts)
+                - automated/AI-assisted threat model generation (from architecture/design artifacts) [A]
                 - threat-model-finding-to-backlog conversion (tracked remediation items)
                 - security champion program for threat modeling
         - development and continuous integration
             - IDE security tools (code security assistant)
                 - IDE plugin/tool selection and rollout
-                - AI-powered code security assistant deployment (real-time inline vulnerability detection and remediation suggestions)
+                - AI-powered code security assistant deployment (real-time inline vulnerability detection and remediation suggestions) [A]
                 - developer real-time finding triage workflow
             - sast
                 - SAST tool integration into CI pipeline
@@ -528,14 +535,14 @@ jira order:
                 - artifact/dependency malware scanning integration
                 - quarantine and alerting workflow
             - dependency review
-                - automated dependency review integration (PR-level)
+                - automated dependency review integration (PR-level) [A]
                 - license and provenance policy enforcement
             - adversarial code review
                 - adversarial/red-team code review process definition
                 - high-risk change identification criteria
                 - findings tracking and remediation
             - sbom generation and enrichment
-                - automated SBOM generation in build pipeline
+                - automated SBOM generation in build pipeline [A]
                 - SBOM enrichment (vulnerability/license data correlation)
                 - SBOM storage and distribution
             - vendor sbom intake
@@ -543,7 +550,7 @@ jira order:
                 - vendor SBOM vulnerability correlation
             - image signing
                 - signing key management and infrastructure
-                - automated image signing in build pipeline
+                - automated image signing in build pipeline [A]
                 - signature verification enforcement at deploy
             - base image lineage report
                 - base image provenance tracking
@@ -560,8 +567,8 @@ jira order:
             - pre-merge sensitive repo file change detection
                 - sensitive file/path change detection rules (pre-merge, repo-scoped)
                 - alert routing and review workflow
-            - policy-as-code evaluation
-                - admission/policy-as-code engine deployment (OPA/Kyverno/etc.)
+            - policy-as-code evaluation [A]
+                - admission/policy-as-code engine deployment (OPA/Kyverno/etc.) [A]
                 - policy rule authoring and version control
                 - policy violation blocking and exception workflow
             - threat model staleness check
@@ -574,7 +581,7 @@ jira order:
                 - CI service account least-privilege scoping
                 - build infrastructure access review
             - signed/verified pipeline definitions
-                - pipeline-as-code signing and verification
+                - pipeline-as-code signing and verification [A]
                 - unauthorized pipeline modification detection
             - build provenance and attestation (SLSA)
                 - build provenance attestation generation
@@ -592,7 +599,7 @@ jira order:
                 - audit finding remediation and rotation
             - application security development (ASD) STIG compliance
                 - ASD STIG checklist mapping to application controls
-                - automated STIG compliance scanning
+                - automated STIG compliance scanning [A]
                 - STIG finding remediation within CD gate (pre-deployment)
             - api security testing
                 - API schema/contract security testing (OpenAPI/Swagger-based)
@@ -621,7 +628,7 @@ jira order:
                 - pre-deployment baseline conformance check
             - deployment risk threshold evaluation
                 - risk scoring model definition (aggregate findings-to-score)
-                - automated go/no-go gate enforcement
+                - automated go/no-go gate enforcement [A]
                 - risk acceptance and exception workflow for threshold overrides
             - app registration and inventory logging
                 - application registration in authoritative inventory
@@ -642,12 +649,12 @@ jira order:
             - deployment inventory report
                 - deployed version/environment inventory collection
                 - inventory drift detection (expected vs. actual deployment state)
-            - unified vulnerability dashboard
-                - vulnerability data aggregation across scanning tools
-                - unified risk scoring and prioritization view
-                - dashboard access and stakeholder reporting
-            - compliance evidence collection automation
-                - automated evidence artifact collection and control tagging
+            - unified vulnerability dashboard [V]
+                - vulnerability data aggregation across scanning tools [A]
+                - unified risk scoring and prioritization view [V]
+                - dashboard access and stakeholder reporting [V]
+            - compliance evidence collection automation [A]
+                - automated evidence artifact collection and control tagging [A]
                 - evidence freshness/staleness tracking
                 - evidence export pipeline (feeds separately-maintained RMF traceability artifact)
     - model
@@ -734,16 +741,16 @@ jira order:
                 - misuse/abuse case scenario definition (pipeline-specific)
                 - abuse case test execution and findings tracking
             - signed/verified pipeline definitions
-                - pipeline-as-code signing and verification
+                - pipeline-as-code signing and verification [A]
                 - unauthorized pipeline modification detection
             - reproducibility controls (pinned dependencies, environment hashing)
                 - dependency pinning enforcement
                 - environment hash verification at training run start
             - training artifact signing
                 - signing key management and infrastructure
-                - automated training artifact signing and verification enforcement
+                - automated training artifact signing and verification enforcement [A]
             - AI-BOM generation
-                - automated AI-BOM generation (training data references, hyperparameters, base-model lineage, dependencies)
+                - automated AI-BOM generation (training data references, hyperparameters, base-model lineage, dependencies) [A]
                 - AI-BOM storage and distribution
             - training job audit logging
                 - training job event capture and immutable logging
@@ -758,9 +765,9 @@ jira order:
                 - short-lived/ephemeral training credential issuance
                 - training secrets vault integration (no hardcoded secrets)
         - continuous training
-            - automated retraining pipeline security assessments and patching
+            - automated retraining pipeline security assessments and patching [A]
                 - scheduled retraining pipeline vulnerability assessment
-                - automated patching and remediation workflow
+                - automated patching and remediation workflow [A]
             - retraining data integrity checks
                 - retraining dataset content validation (schema/statistical consistency checks)
                 - retraining data poisoning detection (statistical/anomaly-based)
@@ -828,7 +835,7 @@ jira order:
                 - red team exercise scoping and scheduling
                 - red team finding remediation tracking and validation
             - model card generation
-                - automated model card generation from validation/test artifacts
+                - automated model card generation from validation/test artifacts [A]
                 - model card review and publication workflow
         - continuous certification to field (CCTF)
             - validation report review
@@ -845,7 +852,7 @@ jira order:
                 - risk acceptance log audit trail maintenance
             - deployment risk threshold evaluation
                 - risk scoring model definition (aggregate findings-to-score)
-                - automated go/no-go gate enforcement
+                - automated go/no-go gate enforcement [A]
             - rollback/kill-switch readiness check
                 - rollback/kill-switch mechanism validation
                 - rollback readiness sign-off (pre-deployment gate)
@@ -853,10 +860,11 @@ jira order:
                 - model registration in authoritative inventory
                 - inventory record enrichment (ownership, criticality, data classification)
         - operations and continuous monitoring
-            - model drift detection and alerting
+            - model drift detection and alerting [A]
                 - model performance/output drift monitoring
                 - drift threshold alerting and retraining trigger
-            - data drift detection and alerting
+                - model health/performance dashboard (drift trends, retraining triggers, registry status) [V]
+            - data drift detection and alerting [A]
                 - input data distribution drift monitoring
                 - drift threshold alerting and investigation workflow
             - retraining pipeline integrity verification
@@ -891,6 +899,7 @@ jira order:
                 - DLP policy/rule definition (exfiltration pattern detection)
                 - insider risk behavioral analytics (anomalous access/exfiltration risk scoring) (data-centric exfiltration-risk layer; complements detect pillar's enterprise UEBA/insider-threat detection)
                 - monitoring and response configuration
+                - data security posture dashboard (classification coverage, DLP incidents, encryption compliance) [V]
             - data rights management (drm)
                 - DRM policy classification mapping (which data classes require DRM protection)
                 - persistent access control/encryption binding (protection travels with the file)
@@ -935,8 +944,8 @@ jira order:
                 - HSM deployment and provisioning
                 - hardware root-of-trust key generation and attestation
                 - HSM access control and audit logging
-            - key lifecycle automation
-                - automated key rotation
+            - key lifecycle automation [A]
+                - automated key rotation [A]
                 - key hierarchy and BYOK
                 - CMK provisioning and configuration
                 - key escrow and recovery procedures
@@ -946,12 +955,12 @@ jira order:
             - certificate policies and integration
                 - certificate management infrastructure
                 - certificate authorities integration
-            - automated certificate renewal
-                - automated renewal configuration
-                - automatic certificate binding
+            - automated certificate renewal [A]
+                - automated renewal configuration [A]
+                - automatic certificate binding [A]
             - certificate lifecycle and revocation
                 - certificate monitoring and alerting
-                - certificate inventory and dashboard maintenance
+                - certificate inventory and dashboard maintenance [V]
                 - revocation procedures
             - secrets vault access controls
                 - secrets vault access policy configuration
@@ -974,12 +983,14 @@ jira order:
                 - detection capability review
                 - addressing detection gaps
                 - alert quality optimization
+                - detection coverage/MITRE ATT&CK mapping visualization dashboard [V]
             - correlated threat detection and analytics
                 - security telemetry centralization
                 - unified xdr platform deployment (detection/correlation layer; complements endpoint pillar XDR response capability)
                 - custom XDR/platform-native detection rule creation
                 - threat intelligence enrichment
                 - indicator of compromise (IOC) feed management
+                - detection-rule-as-code / version-controlled rule deployment pipeline [A]
             - user/entity behavior analytics (UEBA) / insider threat detection (enterprise behavioral layer; complements data pillar's DLP insider-risk exfiltration analytics)
                 - behavioral baseline profiling (users, service/workload accounts)
                 - anomalous behavior alerting and risk scoring
@@ -1013,7 +1024,7 @@ jira order:
                 - kubernetes control plane logging
                 - container runtime monitoring
                 - container image tracking
-                - platform logging automation
+                - platform logging automation [A]
                 - consistent logging coverage enforcement (platform/data-service sources)
             - application and workload logging
                 - web application activities logging
@@ -1045,9 +1056,9 @@ jira order:
                 - siem platform deployment
                 - data source connections
                 - detection/correlation rule configuration
-                - response action automation
-                - dashboard monitoring
-                - ai-powered analysis integration
+                - response action automation [A]
+                - dashboard monitoring [V]
+                - ai-powered analysis integration [A]
             - log retention strategy
                 - tiered storage routing (hot/cold tier assignment)
                 - long-term/archive retention policy configuration
@@ -1070,7 +1081,7 @@ jira order:
             - security contact information
                 - cloud-native threat protection platform security contact configuration
                 - security contact information review and update cadence
-            - automated notification workflows
+            - automated notification workflows [A]
                 - incident notification channel configuration (email/chat/SMS/paging to IR team and stakeholders)
                 - monitoring platform and event streaming integration
             - incident reporting and external communications
@@ -1081,7 +1092,7 @@ jira order:
                 - IRP review and approval
                 - IRP periodic review and revision
         - incident detection, analysis, and investigation
-            - automated incident creation and enrichment
+            - automated incident creation and enrichment [A]
                 - automated incident ticket creation from correlated detection alerts
                 - automated context/asset enrichment (asset owner, criticality, prior incident history)
                 - XDR/SIEM-to-ITSM integration for incident record creation
@@ -1090,22 +1101,23 @@ jira order:
                 - investigative log query and collection (incident-scoped)
                 - SIEM-based investigation workbench usage (queries, timelines, entity graphs)
             - evidence preservation and forensic capabilities
-                - evidence collection automation
+                - evidence collection automation [A]
                 - forensic analysis tools integration
                 - immutable evidence storage
                 - compliance and legal requirements
             - asset criticality and business impact assessment
                 - business impact classifications
                 - business impact scoring integration into incident prioritization
-            - automated severity scoring and escalation
+            - automated severity scoring and escalation [A]
                 - severity scoring model definition (impact × criticality × confidence)
                 - automated escalation routing and paging (severity-tiered)
+                - incident response metrics dashboard (MTTD/MTTR, open incidents by severity, SLA compliance) [V]
         - incident containment, recovery, and lessons learned
-            - soar capabilities
+            - soar capabilities [A]
                 - SOAR playbook development and automation configuration
                 - SOAR-to-SIEM/ticketing integration
                 - automated response action approval workflow (human-in-the-loop for high-impact actions)
-            - automated containment and isolation procedures
+            - automated containment and isolation procedures [A]
                 - network isolation automation
                 - account and access control automation
             - human-in-the-loop containment (OT/safety-critical)
@@ -1128,8 +1140,8 @@ jira order:
                 - backup scope/coverage requirements definition (which systems/data classes require backup, by criticality tier)
                 - coverage gap analysis across supported, unsupported, and OT/legacy backup workstreams
                 - backup coverage strategy periodic review and update
-            - automated backup for supported services
-                - automated backup job deployment and scheduling
+            - automated backup for supported services [A]
+                - automated backup job deployment and scheduling [A]
                 - backup schedule/retention/scope parameter configuration
             - backup unsupported services
                 - native backups
@@ -1139,12 +1151,13 @@ jira order:
                 - OT asset firmware and configuration version archival
                 - OT backup restoration coordination with plant operations (scheduled maintenance windows)
             - backup policy enforcement
-                - automated backup policy assignment/binding to in-scope resources
+                - automated backup policy assignment/binding to in-scope resources [A]
                 - backup policy definition and scope/retention standards
             - backup health and operations monitoring
                 - backup health monitoring
                 - alert configuration
                 - backup integrity/restorability verification (checksum/corruption detection)
+                - backup/DR posture dashboard (job success rate, RTO/RPO compliance, coverage gaps) [V]
             - backup compliance and coverage monitoring
                 - backup policy/retention compliance monitoring
                 - backup coverage gap identification and remediation
@@ -1196,12 +1209,14 @@ jira order:
                 - committee charter and membership definition
                 - meeting cadence and decision-authority definition
                 - governance decision/action item tracking
+                - security program metrics/posture dashboard for leadership reporting [V]
         - policy and awareness
             - policy lifecycle management
                 - policy drafting/authoring workflow
                 - policy review and approval cadence
                 - policy retirement/supersession process
                 - policy publication and version control
+                - policy-as-code implementation for machine-enforceable policies where applicable [A]
             - policy exception management
                 - exception request and risk-based approval workflow
                 - exception tracking and expiration enforcement
@@ -1252,6 +1267,7 @@ jira order:
                 - SSP development and authoring
                 - SSP review and approval
                 - SSP periodic review and revision
+                - SSP machine-readable authoring/maintenance (OSCAL doc-as-code) [A]
             - information categorization and selection checklist (itcsc)
                 - information type identification and inventory (per NIST SP 800-60/CNSSI 1253)
                 - provisional impact value assignment per information type
@@ -1276,6 +1292,7 @@ jira order:
                 - SCTM development (control-to-implementation mapping)
                 - SCTM review and validation against SSP
                 - SCTM periodic update (control change-driven)
+                - SCTM automation via machine-readable format (OSCAL) for tool-based control traceability [A]
             - ongoing authorization
                 - continuous monitoring data feed into authorization posture (consumes compliance pillar's continuous monitoring program)
                 - risk-based reauthorization trigger criteria
@@ -1294,6 +1311,8 @@ jira order:
                 - risk register structure and intake process
                 - risk owner assignment and status tracking
                 - risk register periodic review and reporting
+                - risk register automation/integration with POA&M and SCTM (single source of truth) [A]
+                - enterprise risk posture dashboard (risk register status, POA&M aging, appetite/tolerance threshold breaches) [V]
             - risk acceptance process (residual-risk acceptance decision; complements governance's policy exception management)
                 - risk acceptance request and approval workflow (authority-tiered by risk level)
                 - risk acceptance documentation and expiration tracking
@@ -1346,14 +1365,15 @@ jira order:
                 - regulatory/framework requirement inventory (FISMA, DFARS, CMMC, sector-specific)
                 - requirement-to-control mapping and gap analysis
                 - regulatory landscape monitoring and update process
-            - automated technical control compliance monitoring (STIG/benchmark scan-based; complements continuous monitoring program's formal RMF assessment cadence; aggregates technical scan results from endpoint pillar configuration compliance scanning and application pillar ASD STIG compliance)
-                - technical control compliance status aggregation and scheduling
-                - compliance drift detection and alerting
+            - automated technical control compliance monitoring (STIG/benchmark scan-based; complements continuous monitoring program's formal RMF assessment cadence; aggregates technical scan results from endpoint pillar configuration compliance scanning and application pillar ASD STIG compliance) [A]
+                - technical control compliance status aggregation and scheduling [A]
+                - compliance drift detection and alerting [A]
                 - non-compliant finding remediation tracking
             - compliance evidence collection and retention (program-level evidence repository/retention; aggregates pillar-level evidence automation feeds, e.g., application pillar's compliance evidence collection automation)
-                - evidence collection automation (per control/assessment cycle)
+                - evidence collection automation (per control/assessment cycle) [A]
                 - evidence repository management and retention policy enforcement
                 - evidence completeness/quality validation
+                - compliance posture dashboard (control status, audit findings, POA&M aging) [V]
         - continuous monitoring program
             - continuous monitoring plan (conmon)
                 - ConMon development and authoring
