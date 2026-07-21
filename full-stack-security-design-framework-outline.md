@@ -850,48 +850,51 @@ jira order:
     - detect
         - intelligent detection systems
             - platform-native threat detection
-                - cloud native threat detection
+                - platform-native detection service enablement and tuning
                 - detection capability review
                 - addressing detection gaps
                 - alert quality optimization
             - correlated threat detection and analytics
-                - security telemtry centralization
-                - unified xdr platform deployment
-                - custom detection rule creation
+                - security telemetry centralization
+                - unified xdr platform deployment (detection/correlation layer; complements endpoint pillar XDR response capability)
+                - custom XDR/platform-native detection rule creation
                 - threat intelligence enrichment
-                - threat indicators
+                - indicator of compromise (IOC) feed management
+            - user/entity behavior analytics (UEBA) / insider threat detection
+                - behavioral baseline profiling (users, service/workload accounts)
+                - anomalous behavior alerting and risk scoring
+                - insider threat indicator correlation and investigation
+            - network/OT intrusion and anomaly detection
+                - network intrusion detection system (NIDS) deployment
+                - OT/ICS-aware anomaly detection (protocol-aware, passive, non-disruptive)
+                - anomaly alert triage and escalation workflow
             - identity threat detection
-                - comoprehensive audit logging
+                - comprehensive audit logging
                 - authentication activities monitoring
                 - risky sign-in pattern detection
                 - compromised account identification
                 - siem platform integration
-            - identity monitoring
-                - identity risk detection
-                - risk based access controls
                 - cloud infrastructure identity threat monitoring
-                - identity secure store
+                - identity security posture scoring
         - comprehensive logging
             - infrastructure and identity logging
-                - management plane logs
-                - activity log collection centralization
-                - consistent logging coverage enforcement
+                - control-plane activity log collection centralization
+                - consistent logging coverage enforcement (infrastructure/identity sources)
                 - authentication events capture
                 - identity change tracking
                 - identity log retention extension
-                - network event correlation
             - platform and data service logging
                 - resource level data plane logs
                 - log storage operations
                 - database activity auditing
-                - secrets access monitoring
+                - secrets access monitoring (platform data-plane logging layer; complements data pillar vault-infrastructure monitoring and identity pillar consumption/rotation monitoring)
                 - nosql operations tracking
                 - other data services coverage
                 - kubernetes control plane logging
                 - container runtime monitoring
                 - container image tracking
                 - platform logging automation
-                - consistent coverage enforcement
+                - consistent logging coverage enforcement (platform/data-service sources)
             - application and workload logging
                 - web application activities logging
                 - api gateway operations monitoring
@@ -911,31 +914,25 @@ jira order:
                 - network flow logs capturing
                 - firewall activity monitoring
                 - dns query data collection
-                - comprehensive monitoring deployment
-                - traffic analytics
+                - network event correlation
+                - network traffic flow analytics
             - OT/legacy telemetry ingestion and normalization
+                - OT/legacy protocol telemetry collection (passive tap/span-based, non-disruptive)
+                - telemetry normalization to common schema for SIEM ingestion
+                - legacy system log format/protocol translation (serial, proprietary historian, etc.)
         - siem platform
-            - centralized log aggregation
-                - log integration
-                - aggregated log queries
-                - alert configuration
-                - data governance
             - siem capabilities
                 - siem platform deployment
                 - data source connections
-                - analytics rules configurations
+                - detection/correlation rule configuration
                 - response action automation
                 - dashboard monitoring
                 - ai-powered analysis integration
-            - soar capabilities
             - log retention strategy
-                - storage routing
-                - hot storage
-                - cold storage
-                - external forwarding
-                - storage account retention
-                - sentinel log retention
-                - security alert archiving
+                - tiered storage routing (hot/cold tier assignment)
+                - long-term/archive retention policy configuration
+                - external forwarding (to downstream systems, e.g., data lake, third-party archive)
+                - security alert and detection data retention/archival policy
             - time synchronization
                 - windows time sync
                 - linux time sync
@@ -956,7 +953,10 @@ jira order:
             - asset criticality and business impact assessment
             - automated severity scoring and escalation
         - incident containment, recovery, and lessons learned
-            - automated response playbooks
+            - soar capabilities
+                - SOAR playbook development and automation configuration
+                - SOAR-to-SIEM/ticketing integration
+                - automated response action approval workflow (human-in-the-loop for high-impact actions)
             - automated containment and isolation procedures
             - human-in-the-loop containment (OT/safety-critical)
             - systemic lessons learned process
