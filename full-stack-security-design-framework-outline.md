@@ -10,7 +10,9 @@ The relationship mirrors the NIST CSF and its IPDRR functions:
 
 ## Purpose Statement
 
-The FSSDF is a security implementation framework designed for DoD programs and provides a structured approach to implementing and sustaining a full stack security design through the POMAV model — a set of five operational domains that collectively address the full scope of a program's security responsibilities.
+The FSSDF is a security implementation framework designed for DoD programs and provides a structured approach to implementing and sustaining a full stack security design through the POMAV model — a set of five operational domains that collectively address the full scope of a program's security responsibilities. It is designed to be utilized after the requirements phase and before the implementation phase.
+
+Process: Requirements Framework (i.e. NIST RMF or JSIG) -> FSSDF (where design is tailored) -> Implementation Plan (where tools are selected and implementation is tailored)
 
 ### Scoping Notes
 - FSSDF is scoped by **content** rather than audience — this makes it durable and extensible beyond SWP programs if needed
@@ -26,12 +28,12 @@ POMAV consists of five domains — three foundational pillars and two cross-cutt
 ### Foundational Pillars
 
 **P — Protect → Zero Trust Protections**
-Encompasses the technical controls and security architecture necessary to defend DoD cloud and application systems and data across five core sub-domains:
+Encompasses the technical controls and security architecture necessary to defend DoD cloud and application systems and data across six core sub-domains:
 - **Identity** — ensures only authorized users and devices can access systems and resources
 - **Endpoint** — secures the devices and platforms that users and systems rely on to operate
 - **Network** — controls the flow of data and limits exposure across system boundaries
 - **Application** — ensures software is developed, deployed, and maintained securely
-- **Model** - ensure machine learning is develop, deployed, and maintained securely
+- **Model** — ensures machine learning is developed, deployed, and maintained securely
 - **Data** — ensures sensitive information is protected at rest, in transit, and in use
 
 **O — Operate → Defensive Cyber Operations**
@@ -42,9 +44,9 @@ Encompasses the real-time security functions necessary to maintain awareness and
 
 **M — Manage → Mission Assurance Management**
 Encompasses the governance, risk, and compliance functions necessary to design, oversee, and continuously improve the security program:
-- **Governance** — establishes policies, architecture, and organizational structures; design, architecture, and structure of the security program
-- **Risk** — analyzes threats and vulnerabilities, processes findings, makes informed risk decisions, and drives remediation; analyze, process, decide, remediate
-- **Compliance** — continuously collects evidence, assesses control effectiveness, and monitors security posture; evidence, assess, monitor
+- **Governance** — establishes policies, architecture, and organizational structures
+- **Risk** — analyzes threats and vulnerabilities, processes findings, makes informed risk decisions, and drives remediation
+- **Compliance** — continuously collects evidence, assesses control effectiveness, and monitors security posture
 
 ### Cross-Cutting Capabilities
 
@@ -78,7 +80,7 @@ The following decisions were made deliberately and should not be revisited witho
 ### Five Domain Descriptions
 
 **Zero Trust Protections**
-Zero Trust Protections encompasses the technical controls and security architecture necessary to defend DoD cloud and application systems and data across five core domains. Identity ensures that only authorized users and devices can access systems and resources. Endpoint secures the devices and platforms that users and systems rely on to operate. Network controls the flow of data and limits exposure across system boundaries. Application ensures that software is developed, deployed, and maintained securely. Data ensures that sensitive information is protected at rest, in transit, and in use.
+Zero Trust Protections encompasses the technical controls and security architecture necessary to defend DoD cloud and application systems and data across six core domains. Identity ensures that only authorized users and devices can access systems and resources. Endpoint secures the devices and platforms that users and systems rely on to operate. Network controls the flow of data and limits exposure across system boundaries. Application ensures that software is developed, deployed, and maintained securely. Model ensures that machine learning systems are developed, deployed, and maintained securely. Data ensures that sensitive information is protected at rest, in transit, and in use.
 
 **Defensive Cyber Operations**
 Defensive Cyber Operations encompasses the real-time security functions necessary to maintain awareness and respond to threats across the program. Detect identifies anomalous activity, indicators of compromise, and control failures as they occur. Respond executes coordinated response actions to contain, investigate, and neutralize threats before they impact mission capability. Recover returns affected systems and capabilities to a known good state following a security incident, minimizing mission disruption and ensuring continuity of operations.
@@ -96,7 +98,7 @@ Security Posture Visualization is a cross-cutting capability that surfaces the s
 
 ## GRC Engineering Context
 
-GRC Engineering is a cross-cutting discipline within FFSDF/POMAV. Key concepts established:
+GRC Engineering is a cross-cutting discipline within FSSDF/POMAV. Key concepts established:
 
 - **Doc-as-code** — treating policies, procedures, and compliance documentation like code: stored in Git, reviewed via pull requests, versioned and deployed through CI/CD pipelines
 - **Policy-as-code** — translating governance requirements into machine-enforceable rules in CI/CD pipelines and infrastructure
@@ -225,7 +227,7 @@ jira order:
                 - client application certificate trust
                 - mutual tls
             - secrets and credentials detection
-                - agentless scanning
+                - agentless scanning [A]
                 - secrets exposure monitoring (non-code surfaces)
             - secrets and credentials protection
                 - NPE credential vault integration
@@ -251,7 +253,7 @@ jira order:
             - OT/legacy scheduled maintenance-window access
                 - maintenance window scheduling and change coordination
                 - window-bound access request and approval
-                - time-bound account enablement and automatic disablement
+                - time-bound account enablement and automatic disablement [A]
                 - maintenance session monitoring and recording
                 - window extension and escalation process
                 - post-maintenance access review and audit
@@ -324,7 +326,7 @@ jira order:
             - endpoint compliance
                 - unified endpoint management
                 - compliance policy definitions
-                - configuration compliance scanning
+                - configuration compliance scanning [A]
                 - compliance remediation
             - policy service restrictions
                 - service restriction policy framework
@@ -368,7 +370,7 @@ jira order:
                 - patching and updates
                 - jit network port access (host-port-scoped; complements network pillar secure remote access)
             - endpoint detection
-                - vulnerability scanning
+                - vulnerability scanning [A]
                 - endpoint file integrity monitoring (fim)
                 - advanced threat hunting
                 - custom file indicators
@@ -407,12 +409,12 @@ jira order:
                 - zone and conduit model definition (asset criticality-based zone boundaries)
                 - conduit access control and allow-listing
                 - zone-to-zone data flow monitoring
-                - zone segmentation enforcement validation
+                - zone segmentation enforcement validation [A]
             - network access control (NAC/802.1X)
                 - 802.1X port-based authentication deployment
                 - NAC device compliance/posture policy definition
                 - wireless network authentication (WPA2/3-Enterprise)
-                - rogue device detection and quarantine (network-admission layer, complements endpoint pillar EDR-based discovery) [A]
+                - rogue device detection and quarantine (network-admission layer, complements endpoint pillar EDR-based discovery)
         - network boundary security
             - private connectivity
                 - private network endpoint deployment
@@ -461,12 +463,12 @@ jira order:
             - industrial protocol filtering (DPI)
                 - protocol-aware DPI deployment
                 - allowed function code/command allow-listing
-                - unauthorized command blocking and alerting
+                - unauthorized command blocking and alerting [A]
                 - DPI rule tuning and false-positive management
             - ports, protocols, and services matrix (ppsm)
                 - PPSM registration and CAL (category assurance list) alignment
                 - PPS baseline documentation and approval
-                - boundary enforcement validation against PPSM
+                - boundary enforcement validation against PPSM [A]
                 - PPSM periodic review and recertification
         - network visibility
             - idps
@@ -521,18 +523,18 @@ jira order:
                 - AI-powered code security assistant deployment (real-time inline vulnerability detection and remediation suggestions) [A]
                 - developer real-time finding triage workflow
             - sast
-                - SAST tool integration into CI pipeline
+                - SAST tool integration into CI pipeline [A]
                 - rule/ruleset tuning and false-positive baseline
                 - build-gate threshold enforcement
             - secret scanning
-                - secret scanning tool integration into CI pipeline
+                - secret scanning tool integration into CI pipeline [A]
                 - historical repository scan and remediation
                 - pre-commit hook enforcement
             - container scanning (pre-deploy; complements endpoint pillar configuration compliance scanning)
-                - container image vulnerability scanning integration
-                - scan-gate threshold enforcement (build/push blocking)
+                - container image vulnerability scanning integration [A]
+                - scan-gate threshold enforcement (build/push blocking) [A]
             - malware scanning
-                - artifact/dependency malware scanning integration
+                - artifact/dependency malware scanning integration [A]
                 - quarantine and alerting workflow
             - dependency review
                 - automated dependency review integration (PR-level) [A]
@@ -546,36 +548,36 @@ jira order:
                 - SBOM enrichment (vulnerability/license data correlation)
                 - SBOM storage and distribution
             - vendor sbom intake
-                - vendor SBOM ingestion and validation process
+                - vendor SBOM ingestion and validation process [A]
                 - vendor SBOM vulnerability correlation
             - image signing
                 - signing key management and infrastructure
                 - automated image signing in build pipeline [A]
-                - signature verification enforcement at deploy
+                - signature verification enforcement at deploy [A]
             - base image lineage report
                 - base image provenance tracking
                 - lineage reporting and staleness alerting
             - iac scanning (pre-deploy; complements endpoint pillar baseline configuration standards)
-                - IaC scanning tool integration into CI pipeline
+                - IaC scanning tool integration into CI pipeline [A]
                 - policy rule tuning and misconfiguration baseline
             - container hardening verification (pre-deploy; complements endpoint pillar container orchestration secure baselines)
-                - CIS/benchmark hardening check integration
+                - CIS/benchmark hardening check integration [A]
                 - hardening exception and waiver tracking
             - network policy verification (pre-deploy; complements network pillar micro segmentation allow/deny rules)
-                - default-deny network policy validation
-                - policy drift detection pre-deploy
+                - default-deny network policy validation [A]
+                - policy drift detection pre-deploy [A]
             - pre-merge sensitive repo file change detection
-                - sensitive file/path change detection rules (pre-merge, repo-scoped)
+                - sensitive file/path change detection rules (pre-merge, repo-scoped) [A]
                 - alert routing and review workflow
             - policy-as-code evaluation [A]
-                - admission/policy-as-code engine deployment (OPA/Kyverno/etc.) [A]
+                - admission/policy-as-code engine deployment [A]
                 - policy rule authoring and version control
                 - policy violation blocking and exception workflow
             - threat model staleness check
-                - architecture-change-to-threat-model diffing
-                - staleness alerting and re-review trigger
+                - architecture-change-to-threat-model diffing [A]
+                - staleness alerting and re-review trigger [A]
             - ephemeral/isolated build environments
-                - ephemeral, containerized build runner provisioning
+                - ephemeral, containerized build runner provisioning [A]
                 - build environment isolation and teardown enforcement
             - least-privilege CI/build infrastructure access
                 - CI service account least-privilege scoping
@@ -584,14 +586,14 @@ jira order:
                 - pipeline-as-code signing and verification [A]
                 - unauthorized pipeline modification detection
             - build provenance and attestation (SLSA)
-                - build provenance attestation generation
+                - build provenance attestation generation [A]
                 - provenance verification at deploy gate
             - CI credential and secrets management
-                - short-lived/ephemeral CI credential issuance
+                - short-lived/ephemeral CI credential issuance [A]
                 - CI secrets vault integration (no hardcoded secrets in pipeline config)
         - testing and continuous delivery
             - DAST
-                - DAST tool integration into CD pipeline
+                - DAST tool integration into CD pipeline [A]
                 - authenticated scan configuration (logged-in application states)
                 - finding triage and remediation SLA
             - secrets management audit
@@ -602,7 +604,7 @@ jira order:
                 - automated STIG compliance scanning [A]
                 - STIG finding remediation within CD gate (pre-deployment)
             - api security testing
-                - API schema/contract security testing (OpenAPI/Swagger-based)
+                - API schema/contract security testing (OpenAPI/Swagger-based) [A]
                 - authentication/authorization abuse testing
                 - rate limiting and injection testing
             - penetration testing
@@ -610,22 +612,22 @@ jira order:
                 - findings remediation tracking and validation
                 - retest/closure verification
             - fuzz testing
-                - fuzz testing tool integration (coverage-guided, API/parser targets)
+                - fuzz testing tool integration (coverage-guided, API/parser targets) [A]
                 - crash/finding triage and remediation workflow
         - continuous certification to field (CCTF)
             - branch protection policy report
-                - branch protection rule enforcement scanning
+                - branch protection rule enforcement scanning [A]
                 - non-compliant repository remediation workflow
                 - branch protection compliance reporting
             - artifact bundle integrity verification
-                - build-to-deploy artifact hash/signature verification
+                - build-to-deploy artifact hash/signature verification [A]
                 - artifact bundle tamper detection and blocking
             - approver and reviewer audit log
-                - approval/review event capture and immutable logging
+                - approval/review event capture and immutable logging [A]
                 - separation-of-duties validation (approver ≠ author)
             - runtime security baseline
                 - runtime configuration baseline definition
-                - pre-deployment baseline conformance check
+                - pre-deployment baseline conformance check [A]
             - deployment risk threshold evaluation
                 - risk scoring model definition (aggregate findings-to-score)
                 - automated go/no-go gate enforcement [A]
@@ -650,7 +652,7 @@ jira order:
                 - deployed version/environment inventory collection
                 - inventory drift detection (expected vs. actual deployment state)
             - unified vulnerability dashboard [V]
-                - vulnerability data aggregation across scanning tools [A]
+                - vulnerability data aggregation across scanning tools
                 - unified risk scoring and prioritization view [V]
                 - dashboard access and stakeholder reporting [V]
             - compliance evidence collection automation [A]
@@ -708,7 +710,7 @@ jira order:
                 - exfiltration monitoring for proprietary ML code/IP
         - development and continuous integration
             - ephemeral, containerized training environments
-                - ephemeral, containerized training runner provisioning
+                - ephemeral, containerized training runner provisioning [A]
                 - environment teardown and residual-data wipe enforcement
             - least-privilege training infrastructure access
                 - training infrastructure role/scope definition (least privilege)
@@ -717,25 +719,25 @@ jira order:
                 - training cluster network isolation/segmentation
                 - egress allow-listing and data-exfiltration monitoring
             - training code static analysis
-                - SAST tool integration into training pipeline
+                - SAST tool integration into training pipeline [A]
                 - rule/ruleset tuning and false-positive baseline
             - training code secret scanning
-                - secret scanning tool integration into training pipeline
+                - secret scanning tool integration into training pipeline [A]
                 - historical repository scan and remediation
             - ml dependency vulnerability scanning
-                - ML framework/library dependency scanning integration
+                - ML framework/library dependency scanning integration [A]
                 - dependency update/patch policy enforcement
             - model artifact malware/unsafe-deserialization scanning
-                - pretrained/base model artifact scanning (pickle/h5/safetensors unsafe deserialization detection)
-                - scan-gate enforcement before training/serving pipeline ingestion
+                - pretrained/base model artifact scanning (pickle/h5/safetensors unsafe deserialization detection) [A]
+                - scan-gate enforcement before training/serving pipeline ingestion [A]
             - training infrastructure iac scanning
-                - IaC scanning tool integration for training infrastructure
+                - IaC scanning tool integration for training infrastructure [A]
                 - misconfiguration policy baseline and gating
             - training pipeline fuzz testing
-                - fuzz testing tool integration (data-loader/parser targets)
+                - fuzz testing tool integration (data-loader/parser targets) [A]
                 - crash/finding triage and remediation workflow
             - training pipeline API/interface testing
-                - pipeline API/interface security test integration
+                - pipeline API/interface security test integration [A]
                 - authentication/authorization abuse testing
             - training pipeline misuse/abuse case testing
                 - misuse/abuse case scenario definition (pipeline-specific)
@@ -753,16 +755,16 @@ jira order:
                 - automated AI-BOM generation (training data references, hyperparameters, base-model lineage, dependencies) [A]
                 - AI-BOM storage and distribution
             - training job audit logging
-                - training job event capture and immutable logging
+                - training job event capture and immutable logging [A]
                 - audit log retention and review workflow
             - privileged config change alerting
-                - privileged training-config change detection rules
+                - privileged training-config change detection rules [A]
                 - alert routing and review workflow
             - hyperparameter change alerting
-                - hyperparameter change detection and baseline diffing
+                - hyperparameter change detection and baseline diffing [A]
                 - unauthorized/anomalous hyperparameter change alerting
             - training credential secrets management
-                - short-lived/ephemeral training credential issuance
+                - short-lived/ephemeral training credential issuance [A]
                 - training secrets vault integration (no hardcoded secrets)
         - continuous training
             - automated retraining pipeline security assessments and patching [A]
@@ -814,23 +816,23 @@ jira order:
                 - kill-switch trigger integration (automated and manual invocation paths)
         - validation and continuous delivery
             - jailbreak testing
-                - jailbreak prompt corpus/technique testing
+                - jailbreak prompt corpus/technique testing [A]
                 - jailbreak finding remediation and guardrail tuning
             - prompt injection testing
-                - direct/indirect prompt injection test suite execution
+                - direct/indirect prompt injection test suite execution [A]
                 - injection finding remediation and guardrail tuning
             - adversarial evasion robustness testing
-                - adversarial example generation and evasion testing
+                - adversarial example generation and evasion testing [A]
                 - robustness threshold validation against acceptance criteria
             - data poisoning testing
-                - simulated poisoning attack testing against training pipeline
+                - simulated poisoning attack testing against training pipeline [A]
                 - poisoning detection control validation
             - out-of-distribution robustness testing
-                - OOD input test suite execution
+                - OOD input test suite execution [A]
                 - OOD detection/rejection behavior validation
             - privacy-attack testing
-                - membership inference attack testing
-                - model inversion/data extraction attack testing
+                - membership inference attack testing [A]
+                - model inversion/data extraction attack testing [A]
             - red teaming
                 - red team exercise scoping and scheduling
                 - red team finding remediation tracking and validation
@@ -854,7 +856,7 @@ jira order:
                 - risk scoring model definition (aggregate findings-to-score)
                 - automated go/no-go gate enforcement [A]
             - rollback/kill-switch readiness check
-                - rollback/kill-switch mechanism validation
+                - rollback/kill-switch mechanism validation [A]
                 - rollback readiness sign-off (pre-deployment gate)
             - model registration and inventory logging
                 - model registration in authoritative inventory
@@ -916,11 +918,11 @@ jira order:
             - classification-tied document/field-level encryption
                 - classification-label-to-encryption-policy mapping (automatic encryption keyed to assigned classification, no persistent rights/revocation)
                 - document/field-level encryption enforcement at creation/ingestion
-                - encryption compliance scanning (documents match required classification-tier encryption)
+                - encryption compliance scanning (documents match required classification-tier encryption) [A]
             - tls encryption enforcement
                 - minimum TLS version/cipher suite enforcement policy
                 - TLS certificate deployment across data services
-                - non-TLS connection detection and blocking
+                - non-TLS connection detection and blocking [A]
             - secure file transfer and management protocols
                 - SFTP/FTPS/HTTPS enforcement (plaintext FTP/Telnet/TFTP disabling)
                 - SSH/RDP hardening for remote management access
@@ -928,7 +930,7 @@ jira order:
             - default data at rest encryption
                 - encryption for vms and storage
                 - confidential computing and column level encryption
-                - encryption compliance monitoring and enforcement
+                - encryption compliance monitoring and enforcement [A]
             - encryption key ownership and control (customer-managed-key adoption decision; complements cryptographic management's key infrastructure)
                 - customer-managed-key adoption decision and requirements definition (which workloads/data classes require CMK vs. platform-managed keys)
                 - data classification-to-key-ownership-tier mapping (mandatory CMK vs. platform-managed by classification tier)
@@ -936,7 +938,7 @@ jira order:
             - FIPS 140 / approved cryptographic module baseline
                 - FIPS 140-validated module selection and inventory
                 - approved cryptographic algorithm/protocol baseline enforcement (data at rest, in transit, key management)
-                - non-compliant cryptographic usage detection and remediation
+                - non-compliant cryptographic usage detection and remediation [A]
             - key management policies and infrastructure
                 - centralized key management infrastructure
                 - vault service tier selection
@@ -1093,8 +1095,8 @@ jira order:
                 - IRP periodic review and revision
         - incident detection, analysis, and investigation
             - automated incident creation and enrichment [A]
-                - automated incident ticket creation from correlated detection alerts
-                - automated context/asset enrichment (asset owner, criticality, prior incident history)
+                - automated incident ticket creation from correlated detection alerts [A]
+                - automated context/asset enrichment (asset owner, criticality, prior incident history) [A]
                 - XDR/SIEM-to-ITSM integration for incident record creation
             - incident-scoped log analysis and investigation
                 - alert-to-incident correlation and deduplication
@@ -1110,16 +1112,16 @@ jira order:
                 - business impact scoring integration into incident prioritization
             - automated severity scoring and escalation [A]
                 - severity scoring model definition (impact × criticality × confidence)
-                - automated escalation routing and paging (severity-tiered)
+                - automated escalation routing and paging (severity-tiered) [A]
                 - incident response metrics dashboard (MTTD/MTTR, open incidents by severity, SLA compliance) [V]
         - incident containment, recovery, and lessons learned
             - soar capabilities [A]
-                - SOAR playbook development and automation configuration
+                - SOAR playbook development and automation configuration [A]
                 - SOAR-to-SIEM/ticketing integration
                 - automated response action approval workflow (human-in-the-loop for high-impact actions)
             - automated containment and isolation procedures [A]
-                - network isolation automation
-                - account and access control automation
+                - network isolation automation [A]
+                - account and access control automation [A]
             - human-in-the-loop containment (OT/safety-critical)
                 - OT/safety-critical asset containment-action risk classification (which actions are safe to automate vs. require human approval)
                 - human approval workflow routing to OT/plant operations personnel
@@ -1156,7 +1158,7 @@ jira order:
             - backup health and operations monitoring
                 - backup health monitoring
                 - alert configuration
-                - backup integrity/restorability verification (checksum/corruption detection)
+                - backup integrity/restorability verification (checksum/corruption detection) [A]
                 - backup/DR posture dashboard (job success rate, RTO/RPO compliance, coverage gaps) [V]
             - backup compliance and coverage monitoring
                 - backup policy/retention compliance monitoring
