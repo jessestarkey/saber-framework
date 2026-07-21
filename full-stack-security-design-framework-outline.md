@@ -1120,7 +1120,7 @@ jira order:
                 - review board charter and membership definition
                 - use-case review/approval workflow (gated by risk tier)
                 - review board decision tracking and escalation
-            - AI/ML regulatory mapping (NIST AI RMF, DoD RAI)
+            - AI/ML regulatory mapping (NIST AI RMF, DoD RAI) (AI/ML-specific layer; complements compliance pillar's general regulatory compliance mapping)
                 - regulatory/framework requirement mapping and gap analysis
                 - control-to-requirement traceability maintenance
                 - regulatory landscape monitoring and update process
@@ -1157,7 +1157,7 @@ jira order:
                 - SCTM review and validation against SSP
                 - SCTM periodic update (control change-driven)
             - ongoing authorization
-                - continuous monitoring data feed into authorization posture
+                - continuous monitoring data feed into authorization posture (consumes compliance pillar's continuous monitoring program)
                 - risk-based reauthorization trigger criteria
                 - periodic authorization status reporting
     - risk
@@ -1223,15 +1223,45 @@ jira order:
     - compliance
         - regulatory and framework compliance
             - regulatory compliance mapping
-            - control compliance monitoring
-            - compliance evidence collection and retention
+                - regulatory/framework requirement inventory (FISMA, DFARS, CMMC, sector-specific)
+                - requirement-to-control mapping and gap analysis
+                - regulatory landscape monitoring and update process
+            - automated technical control compliance monitoring (STIG/benchmark scan-based; complements continuous monitoring program's formal RMF assessment cadence; aggregates technical scan results from endpoint pillar configuration compliance scanning and application pillar ASD STIG compliance)
+                - technical control compliance status aggregation and scheduling
+                - compliance drift detection and alerting
+                - non-compliant finding remediation tracking
+            - compliance evidence collection and retention (program-level evidence repository/retention; aggregates pillar-level evidence automation feeds, e.g., application pillar's compliance evidence collection automation)
+                - evidence collection automation (per control/assessment cycle)
+                - evidence repository management and retention policy enforcement
+                - evidence completeness/quality validation
         - continuous monitoring program
             - continuous monitoring plan (conmon)
-            - control assessment scheduling
-            - annual security review
+                - ConMon development and authoring
+                - ConMon review and approval
+                - ConMon periodic review and revision
+            - control assessment scheduling (formal RMF ConMon assessment cadence; complements regulatory compliance's automated technical control monitoring)
+                - control assessment calendar/cadence definition (per control family/frequency tier)
+                - assessor assignment and coordination
+                - assessment completion tracking and reporting
+            - annual security review (RMF/ConMon-mandated control assessment; complements audit management's independent internal audit function)
+                - annual review scope and methodology definition
+                - annual review execution and findings documentation
+                - annual review findings integration into risk register/POA&M
         - audit management
             - internal audit program
+                - internal audit charter and scope definition
+                - audit schedule/cadence and execution
+                - audit findings tracking and remediation verification
             - external audit coordination
-        - privacy compliance
+                - external audit request/notification intake process
+                - audit evidence packaging and response coordination
+                - external audit findings tracking and closure
+        - privacy compliance (governance/program layer; complements model pillar's technical privacy controls, e.g. PII handling, differential privacy, privacy-attack testing)
             - privacy program management
+                - privacy program charter and policy development
+                - privacy roles and responsibilities definition (privacy officer, data stewards)
+                - privacy program periodic review
             - privacy impact assessments (pia)
+                - PIA trigger criteria and intake process (new systems/data collection)
+                - PIA execution and documentation
+                - PIA periodic review/reassessment on system change
