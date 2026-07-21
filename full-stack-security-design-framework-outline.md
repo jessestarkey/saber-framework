@@ -816,21 +816,98 @@ jira order:
     - detect
         - intelligent detection systems
             - platform-native threat detection
+                - cloud native threat detection
+                - detection capability review
+                - addressing detection gaps
+                - alert quality optimization
             - correlated threat detection and analytics
+                - security telemtry centralization
+                - unified xdr platform deployment
+                - custom detection rule creation
+                - threat intelligence enrichment
+                - threat indicators
             - identity threat detection
+                - comoprehensive audit logging
+                - authentication activities monitoring
+                - risky sign-in pattern detection
+                - compromised account identification
+                - siem platform integration
             - identity monitoring
+                - identity risk detection
+                - risk based access controls
+                - cloud infrastructure identity threat monitoring
+                - identity secure store
         - comprehensive logging
-            - endpoint and identity logging
+            - infrastructure and identity logging
+                - management plane logs
+                - activity log collection centralization
+                - consistent logging coverage enforcement
+                - authentication events capture
+                - identity change tracking
+                - identity log retention extension
+                - network event correlation
             - platform and data service logging
+                - resource level data plane logs
+                - log storage operations
+                - database activity auditing
+                - secrets access monitoring
+                - nosql operations tracking
+                - other data services coverage
+                - kubernetes control plane logging
+                - container runtime monitoring
+                - container image tracking
+                - platform logging automation
+                - consistent coverage enforcement
             - application and workload logging
+                - web application activities logging
+                - api gateway operations monitoring
+                - serverless function execution tracking
+                - business process workflows logging
+                - vm monitoring agents deployment
+                - windows security event collection
+                - linux system log gathering
+                - endpoint protection monitoring
+                - structured application logging
+                - apm telemetry
+                - application security event logging
+                - web application attack monitoring
+                - layer 7 attack attempt capturing
+                - api abuse tracking
             - network security logging
+                - network flow logs capturing
+                - firewall activity monitoring
+                - dns query data collection
+                - comprehensive monitoring deployment
+                - traffic analytics
             - OT/legacy telemetry ingestion and normalization
         - siem platform
             - centralized log aggregation
+                - log integration
+                - aggregated log queries
+                - alert configuration
+                - data governance
             - siem capabilities
+                - siem platform deployment
+                - data source connections
+                - analytics rules configurations
+                - response action automation
+                - dashboard monitoring
+                - ai-powered analysis integration
             - soar capabilities
             - log retention strategy
+                - storage routing
+                - hot storage
+                - cold storage
+                - external forwarding
+                - storage account retention
+                - sentinel log retention
+                - security alert archiving
             - time synchronization
+                - windows time sync
+                - linux time sync
+                - custom ntp servers
+                - timestamp format validation
+                - time drift monitoring
     - respond
         - incident preparation
             - incident response development
