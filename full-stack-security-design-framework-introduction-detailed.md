@@ -64,6 +64,18 @@ POMAV consists of five elements: three foundational pillars and two cross-cuttin
 
 The three-plus-two structure follows from the fact that not every security function fits naturally into a single pillar. Protect, Operate, and Manage are foundational because they map to distinct phases of a security program's operation: building defenses, running real-time defensive operations, and governing the program that does both. Automate and Visualize are different in kind. They are not phases but engineering disciplines that apply across all three foundational pillars at once. Forcing either into one of the three would imply, wrongly, that automation is more relevant to Manage than to Protect or Operate, when a CI/CD pipeline's automated SAST gate (Protect/Application) and a SOAR playbook's automated containment action (Operate/Respond) are equally genuine instances of the same underlying engineering discipline.
 
+Each foundational pillar decomposes into a fixed five-level hierarchy that carries the framework from strategic intent down to buildable work:
+
+```
+Pillar (Protect / Operate / Manage)
+  Domain
+    Capability
+      Outcome (leaf)
+        Activity
+```
+
+A **pillar** is one of the three foundational verbs. A **domain** is a lifecycle-phase grouping within a pillar, such as Identity within Protect or Detect within Operate. A **capability** groups related outcomes within a domain for organizational purposes only. An **outcome** is a leaf-level control or deliverable, the actual unit of design intent this framework produces, and the unit the Control Mapping Methodology traces to NIST SP 800-53 controls. An **activity** is the atomic, buildable unit of work beneath an outcome, the unit the Outcome and Activity Metadata Methodology rates for effort, cost, and time. This hierarchy maps directly onto a generic issue-tracker structure, initiative, epic, story, task, so that when the tailored architecture becomes the Security Implementation Plan, each outcome becomes a story and each activity becomes that story's task without restructuring.
+
 ### 3.2 Foundational Pillars
 
 **P (Protect) → Zero Trust Protections.** Protect covers the technical controls and security architecture needed to defend DoW cloud, on-premises, and cyber-physical systems and data. It is named for and aligned with DoW's zero trust strategy. The operating assumption across Protect's domains is that no user, device, or system component is implicitly trusted by virtue of network location, and each of Protect's six domains enforces and verifies that assumption in a different technical dimension.
@@ -129,7 +141,7 @@ The mapping proceeds through a defined sequence:
 
 1. **Baseline Selection.** The system's security categorization, established under FIPS 199 and CNSSI 1253 impact-level determination and captured in the program's `security categorization` outcome, determines the applicable NIST SP 800-53 control baseline: Low, Moderate, or High across the Confidentiality, Integrity, and Availability triad.
 2. **Tailoring.** The AO-approved tailoring and any applicable SAP-specific overlays are applied to that baseline under the JSIG, producing the tailored control set the FSSDF's leaf outcomes must collectively satisfy.
-3. **Control-to-Outcome Mapping.** Each control and applicable control enhancement in the tailored set is mapped to one or more outline leaf outcomes that implement it, using standard 800-53 notation (`AC-2`, `AC-2(1)`, `SC-13`, and so on). The mapping need not be one-to-one in either direction. A single leaf outcome may satisfy several controls at once, as a centralized secrets vault access policy plausibly touches several access-control and audit-related controls, and a single control may require several leaf outcomes, potentially spanning multiple pillars, to be fully satisfied.
+3. **Control-to-Outcome Mapping.** Each control and applicable control enhancement in the tailored set is mapped to one or more outline leaf outcomes that implement it, using standard 800-53 notation (`AC-2`, `AC-2(1)`, `SC-13`, and so on). Where a control has one or more enhancements and a specific enhancement matches what the outcome implements, the mapping cites the enhancement rather than the bare base control, so an AO reading the mapping is not left to guess which enhancement, if any, is satisfied; the base control alone is cited only when it has no enhancements, or when none of its enhancements describe the outcome's scope more precisely than the control's general intent already does. The mapping need not be one-to-one in either direction. A single leaf outcome may satisfy several controls at once, as a centralized secrets vault access policy plausibly touches several access-control and audit-related controls, and a single control may require several leaf outcomes, potentially spanning multiple pillars, to be fully satisfied.
 4. **Full vs. Partial Satisfaction.** Each mapping is annotated `(full)` or `(partial)`, indicating whether the leaf outcome on its own fully satisfies the control or only contributes toward it. The distinction carries into downstream traceability: a control satisfied entirely by partial contributions from several leaf outcomes needs all of those outcomes tracked together to demonstrate full satisfaction.
 5. **Gap Identification.** A tailored control with no corresponding leaf outcome anywhere in the outline is a framework gap. It is resolved one of two ways: a new leaf outcome is added to the outline to close it, or the control is noted as addressed outside the FSSDF's scope entirely. The clearest instance of the latter is the personnel and physical controls, which the PSO owns under JSIG (Section 1.2) rather than any FSSDF pillar.
 
@@ -163,16 +175,56 @@ Control Type, Cross-Cutting Discipline, Maturity Model, ConMon Activity, Level o
 
 - **Description** (outcome and activity) is free text, a concise statement of what the outcome or activity requires beyond what its title alone conveys.
 - **NIST Control Mapping** (outcome) records the control or controls and control enhancements this outcome addresses, per the Control Mapping Methodology, for example `AC-2(1) (full)` or `SC-28 (partial)`.
-- **Control Type** (activity) classifies the activity as `Technical` (enforced by a system), `Process` (a workflow or procedure performed by people), or `Documentation` (an artifact or record requirement). The classification determines what kind of evidence an assessor should expect to see for the activity.
-- **Cross-Cutting Discipline** (activity) is a structured field, `Automate`, `Visualize`, or `None`, that records whether the activity is an instance of one of POMAV's cross-cutting disciplines, so the designation survives import into an issue tracker as a proper label rather than staying embedded in prose.
-- **Deployment Type** (outcome) records which environments the outcome applies to: `Cloud`, `On-Premises`, `Hybrid`, `Cyber-Physical System (OT/ICS)`, or `Air-Gapped/Isolated`. A program is unlikely to need every leaf outcome in every environment it operates, and this field lets the SETA ISSE and performer engineers filter the outline down to what applies to their deployment footprint.
-- **Affected Components** (outcome) records which technical surfaces the outcome touches: compute, storage/database, network infrastructure, identity platform, endpoint/workstation, application/API, ML model/artifact, or OT/ICS device. It supports the same kind of filtering as Deployment Type, at a finer grain.
-- **Security Impact** (outcome) is rated `Low`, `Moderate`, or `High`, capturing how significant the outcome is to the program's overall security posture, so the SETA ISSE and performer engineers can weigh its priority accordingly.
-- **Maturity Model** (activity) classifies an activity as `Level 1 (Mandatory, required for ATO)`, `Level 2 (Recommended, strengthens ATO posture)`, or `Level 3 (Optimal, best practice beyond minimum ATO requirements)`. The scale stays at three tiers rather than expanding to make large numbers of mandatory activities feel more incrementally achievable. That achievability problem is real, but the Implementation Schedule solves it, rather than intermediate maturity tiers that would blur the near-binary question a maturity tier answers: is this required for ATO or not.
-- **ConMon Activity** (activity) classifies an activity as `One-Time`, `Periodic`, or `Continuous`. A `Periodic` activity is further qualified with a cadence of `Annual`, `Semi-Annual`, `Quarterly`, `Monthly`, or `Event-Driven`. The last covers the trigger-based review patterns already used throughout the document, such as an ITCSC update that occurs on system change rather than on a fixed calendar.
-- **Level of Effort** (activity) is rated `Low`, `Moderate`, `High`, or `Extensive`, reflecting engineering and labor intensity independent of calendar time. The scale is qualitative by choice, rather than numeric story-point-style estimation, because when this framework is populated the SETA ISSE is triaging effort across hundreds of activities at a planning level, not doing sprint-level estimation.
-- **Cost** (activity) uses the same four-tier scale as Level of Effort, assessed separately for `One-Time (implementation/capital)` and `Recurring (licensing/operational)` costs, since many activities, particularly tooling and vault/HSM services, carry an ongoing cost distinct from their initial build-out.
-- **Time Estimation** (activity) is a calendar-time bucket: `Immediate (<1 sprint)`, `Short-term (1–3 months)`, `Medium-term (3–6 months)`, or `Long-term (6+ months)`. It is independent of Level of Effort, since an activity can be high-effort but fast when enough people are assigned, or low-effort but slow because of approval bottlenecks.
+- **Control Type** (activity) classifies the activity, determining what kind of evidence an assessor should expect to see for it:
+    - `Technical` — enforced by a system
+    - `Process` — a workflow or procedure performed by people
+    - `Documentation` — an artifact or record requirement
+- **Cross-Cutting Discipline** (activity) is a structured field that records whether the activity is an instance of one of POMAV's cross-cutting disciplines, so the designation survives import into an issue tracker as a proper label rather than staying embedded in prose:
+    - `Automate` — the activity is an instance of Program Engineering Automation: scripting, tooling, pipelines, or engineering practice that eliminates manual effort and enforces consistency
+    - `Visualize` — the activity is an instance of Security Posture Visualization: a dashboard, metric, or report that surfaces status, health, or posture in a consumable, actionable form
+    - `None` — the activity is not an instance of either cross-cutting discipline
+- **Deployment Type** (outcome) records which environments the outcome applies to, letting the SETA ISSE and performer engineers filter the outline down to what applies to their deployment footprint, since a program is unlikely to need every leaf outcome in every environment it operates:
+    - `Cloud` — hosted on a commercial or Government cloud service provider's infrastructure
+    - `On-Premises` — hosted on infrastructure the program owns and operates directly, outside any cloud provider
+    - `Hybrid` — spans both cloud and on-premises infrastructure, with the outcome applying across the boundary between them
+    - `Cyber-Physical System (OT/ICS)` — a system that monitors or controls physical processes and equipment, such as SCADA, PLCs, industrial control systems, and aerial or space vehicles
+    - `Air-Gapped/Isolated` — physically or logically disconnected from external networks, with no routine external connectivity
+- **Affected Components** (outcome) records which technical surfaces the outcome touches, supporting the same kind of filtering as Deployment Type at a finer grain:
+    - `Compute` — servers, virtual machines, and containers that execute workloads
+    - `Storage/Database` — data-at-rest repositories, including file storage and database systems
+    - `Network Infrastructure` — routers, switches, firewalls, and the connectivity fabric between systems
+    - `Identity Platform` — the centralized identity, authentication, and access management system
+    - `Endpoint/Workstation` — the devices end users directly operate, such as laptops and desktops
+    - `Application/API` — custom or third-party software and the interfaces it exposes
+    - `ML Model/Artifact` — the trained model itself along with its associated training artifacts, such as weights, checkpoints, or datasets
+    - `OT/ICS Device` — a physical device that monitors or controls an operational or industrial process, such as a PLC, sensor, or aerial or space vehicle
+- **Security Impact** (outcome) is rated, capturing how significant the outcome is to the program's overall security posture so the SETA ISSE and performer engineers can weigh its priority accordingly:
+    - `Low` — the outcome strengthens defense-in-depth or closes a narrow gap where other controls provide meaningful compensating coverage
+    - `Moderate` — the outcome closes a real gap that materially increases risk if missing, with only partial compensating coverage elsewhere
+    - `High` — the outcome addresses a foundational or high-consequence control whose absence creates a largely uncompensated path to compromise, or that is required for baseline compliance
+- **Maturity Model** (activity) classifies an activity into one of three tiers. The scale stays deliberately narrow rather than expanding to make large numbers of mandatory activities feel more incrementally achievable — that achievability problem is real, but the Implementation Schedule solves it, rather than intermediate tiers that would blur the near-binary question a maturity tier answers, whether an activity is required for ATO:
+    - `Level 1` — Mandatory, required for ATO
+    - `Level 2` — Recommended, strengthens ATO posture
+    - `Level 3` — Optimal, best practice beyond minimum ATO requirements
+- **ConMon Activity** (activity) classifies an activity as:
+    - `One-Time` — performed once, with no recurring cadence
+    - `Periodic` — further qualified with a cadence of `Annual`, `Semi-Annual`, `Quarterly`, `Monthly`, or `Event-Driven`, the last covering trigger-based review patterns already used throughout the document, such as an ITCSC update that occurs on system change rather than on a fixed calendar
+    - `Continuous` — performed on an ongoing, always-on basis rather than at discrete intervals
+- **Level of Effort** (activity) is rated, reflecting engineering and labor intensity independent of calendar time. The scale is qualitative by choice, rather than numeric story-point-style estimation, because when this framework is populated the SETA ISSE is triaging effort across hundreds of activities at a planning level, not doing sprint-level estimation:
+    - `Low` — a single, well-understood change executable by one person or a small team using existing tools with no new infrastructure
+    - `Moderate` — a scoped build requiring some new configuration, integration, or cross-team coordination within an existing platform's capabilities
+    - `High` — a substantial build spanning multiple systems or teams that may require new tooling or custom integration work
+    - `Extensive` — a large-scale, multi-team effort requiring new infrastructure, platform adoption, or organization-wide process change
+- **Cost** (activity) uses the same four-tier scale as Level of Effort, assessed separately for `One-Time (implementation/capital)` and `Recurring (licensing/operational)` costs, since many activities, particularly tooling and vault/HSM services, carry an ongoing cost distinct from their initial build-out:
+    - `Low` — negligible new spend, reusing existing tooling or budget with no new procurement
+    - `Moderate` — a modest new line item, such as a small tool subscription or limited-scope services engagement
+    - `High` — a significant new line item requiring budget approval, such as a new platform license or a meaningful services engagement
+    - `Extensive` — a major capital or recurring commitment requiring program-level budget planning, such as a new platform acquisition, enterprise licensing, or a sustained staffing commitment
+- **Time Estimation** (activity) is a calendar-time bucket, independent of Level of Effort, since an activity can be high-effort but fast when enough people are assigned, or low-effort but slow because of approval bottlenecks:
+    - `Immediate` — less than one sprint
+    - `Short-term` — 1–3 months
+    - `Medium-term` — 3–6 months
+    - `Long-term` — 6+ months
 - **Supplemental Guidance** (outcome and activity) is optional free text for implementation notes, caveats, or references that do not belong in the Description field itself.
 
 ### 6.4 The Implementation Schedule (Future Work)
