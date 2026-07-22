@@ -840,35 +840,339 @@ User Identity Protection governs how human identities authenticate, receive base
 - **Supplemental Guidance:** This activity carries the outcome's SC-23 (partial) mapping and the lifetime-and-idle half of its AC-12 (full) mapping: bounded session lifetimes, idle timeouts, and token and refresh-token rotation both terminate sessions on elapsed time and protect session and token authenticity after authentication completes, distinct from the authenticator-exchange replay resistance User Authentication Controls' IA-2(8) (partial) mapping covers. The lifetimes defined here govern the SSO sessions SSO Planning and SSO Configuration (Single Sign on) establish — those outcomes bound how far a single session is shared but defer its lifetime and replay resistance here — as well as direct platform sessions, rather than either being duplicated per outcome.
 
 ### Non-Person Entity Identity Protection
+
+Non-Person Entity Identity Protection extends the same proofing-to-continuous-trust discipline User Identity Protection applies to humans onto the workloads, service accounts, servers, and devices that authenticate without a person present. It establishes native, credential-free identity for cloud workloads and service accounts wherever the platform supports it, falls back to managed and vaulted credentials where it cannot, authenticates servers and services to each other through mutual TLS, and detects and protects the secrets that non-person authentication still depends on. Where a device or system cannot support any of this — legacy or OT equipment with no native identity capability — this capability closes that gap with network- and gateway-based compensating controls instead.
+
 #### Cloud Workload Identities
+
+- **Description:** Cloud Workload Identities establishes native, credential-free identity for the program's cloud workloads by adopting the cloud provider's own workload identity mechanism — managed identities, IAM roles for compute, and equivalents — as the primary way a workload proves itself, rather than issuing it a secret to carry. It right-sizes the permissions those identities hold, integrates application code to authenticate through the platform mechanism instead of an embedded credential, and then actively finds and removes the static credentials that native identity renders unnecessary. Treat the native mechanism as the default for every workload the platform supports, so that a workload's identity is an attribute of the platform it runs on rather than a secret that can be stolen, leaked, or left behind in code.
+- **NIST Control Mapping:** IA-9 (partial), AC-6 (partial), IA-5(7) (partial)
+- **Deployment Type:** Cloud, Hybrid
+- **Affected Components:** Compute, Identity platform, Application/API
+- **Security Impact:** High
+- **Supplemental Guidance:** IA-9 (Service Identification and Authentication) is cited at the base-control level because its Rev 5 enhancements — the former IA-9(1) and IA-9(2) — were withdrawn and incorporated into the base control, leaving no enhancement that describes this outcome more precisely; it is partial because Cloud Workload Identities covers only the cloud-native workload slice of service identification and authentication, while service-account identity is owned by Application and Service Account Identities and server-to-server authentication by Server and Services Authentication, the three tracked jointly to satisfy the control. AC-6 (Least Privilege) is partial because Cloud Workload Identity Permissions right-sizes the permissions of workload identities specifically — the non-person counterpart to the human effective-permissions right-sizing Permissions Management (Identities and Entitlements Lifecycle) performs, and to the sibling Service Account Least Privilege — while least privilege is enforced across other outcomes as well. IA-5(7) (No Embedded Unencrypted Static Authenticators) is cited because Native/Local Credential Elimination directly implements the prohibition on embedding static authenticators in code and configuration; it is partial because detection and protection of secrets across the wider codebase and non-code surfaces is owned by the Secrets and Credentials Detection and Secrets and Credentials Protection outcomes, whose scanning this outcome's elimination draws on. Deployment Type is limited to Cloud and Hybrid because native workload identity is a capability of the cloud provider's platform; the fallback managed- and vaulted-credential path for workloads the platform cannot natively identify is owned by Application and Service Account Identities, and OT and legacy device identity by OT/Legacy Device Identity Controls, so On-Premises-only, Cyber-Physical System (OT/ICS), and Air-Gapped/Isolated footprints are served by those outcomes rather than here.
+
 ##### Cloud Workload Identity Selection
+
+- **Description:** Select and adopt the cloud provider's native workload identity mechanism — such as managed identities or IAM roles for compute — as the program's primary non-person identity model for every cloud workload the platform can natively identify.
+- **Control Type:** Process
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This is the selection-and-mandate decision the rest of the outcome builds on: Cloud Workload Identity Code Authentication Integration wires application code to the mechanism chosen here, and Native/Local Credential Elimination removes the static credentials it renders unnecessary. Workloads the platform cannot natively identify fall back to the managed- and vaulted-credential path owned by Application and Service Account Identities rather than being forced onto this mechanism.
+
 ##### Cloud Workload Identity Permissions
+
+- **Description:** Continuously scope and right-size the permissions granted to each workload identity, removing unused and excessive entitlements so that a workload holds only the access its function requires.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Moderate
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This activity carries the outcome's AC-6 (partial) mapping and is the workload counterpart to Permissions Management (Identities and Entitlements Lifecycle), whose guidance names it as one of the non-person least-privilege activities that right-size the equivalent permissions for workloads; it applies the same continuous, tool-driven right-sizing to workload identities that Permissions Management applies to human and effective permissions, distinct from Service Account Least Privilege, which does so for service accounts.
+
 ##### Cloud Workload Identity Code Authentication Integration
+
+- **Description:** Integrate application code to obtain its identity and access tokens from the native workload identity mechanism at runtime — through the platform's identity SDK or instance metadata endpoint — rather than reading an embedded or configured credential.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This activity is what makes credential elimination possible: once code authenticates through the mechanism selected by Cloud Workload Identity Selection, the embedded credential it previously relied on becomes dead weight that Native/Local Credential Elimination can safely remove. It is the workload-code analog of Service Account Code Authentication Integration (Application and Service Account Identities), which performs the equivalent integration for the service-account fallback path.
+
 ##### Native/Local Credential Elimination
+
+- **Description:** Find and remove the embedded, static, and locally stored credentials — API keys, connection strings, and passwords — that native workload identity has rendered unnecessary, confirming each workload authenticates solely through its platform identity.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This activity carries the outcome's IA-5(7) (partial) mapping and closes the gap the other three activities open: it draws on the scanning owned by Secrets and Credentials Detection (Agentless Scanning) to locate embedded credentials, then removes them once Cloud Workload Identity Code Authentication Integration has given the workload a credential-free path. It is not tagged Automate because detection is owned by that separate scanning activity and the removal itself is engineering remediation rather than an automated enforcement gate; credentials that genuinely cannot be eliminated are moved into the vaulted path owned by Secrets and Credentials Protection rather than left embedded.
+
 #### Application and Service Account Identities
+
+- **Description:** Application and Service Account Identities establishes the fallback, credential-carrying identity path for the workloads and applications that cannot use the native cloud workload identity Cloud Workload Identities provides — on-premises services, workloads on platforms with no native identity mechanism, and cross-boundary integrations — by provisioning traditional service accounts under governed control instead. It creates those accounts through an owned, approved process rather than ad hoc, continuously right-sizes the permissions they hold, and authenticates them with the strongest available credential, preferring certificate-based authentication and vaulting a client secret only where certificates are not possible. Treat this as the managed alternative to native workload identity, so that a workload the platform cannot natively identify still holds a governed, least-privileged, and non-embedded credential rather than an ungoverned secret.
+- **NIST Control Mapping:** IA-9 (partial), AC-6 (partial), IA-5(2) (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
+- **Affected Components:** Compute, Identity platform, Application/API
+- **Security Impact:** High
+- **Supplemental Guidance:** IA-9 (Service Identification and Authentication) is cited at the base-control level — its Rev 5 enhancements were withdrawn into the base — and partial because this outcome owns the service-account identity slice of service identification and authentication, the fallback for workloads the platform cannot natively identify, while the cloud-native workload slice is owned by Cloud Workload Identities and server-to-server authentication by Server and Services Authentication, the three tracked jointly to satisfy the control. AC-6 (Least Privilege) is partial because Service Account Least Privilege right-sizes the permissions of service accounts specifically — the second non-person least-privilege complement Permissions Management (Identities and Entitlements Lifecycle) names alongside Cloud Workload Identity Permissions — while least privilege is enforced across other outcomes as well. IA-5(2) (Public Key-Based Authentication) is cited because Certificate-Based Credentials makes certificate-based, PKI-backed authentication the preferred authenticator for service accounts; it is partial because the residual client-secret path (Client Secret Fallback) and the vaulting and rotation of those secrets are owned by Secrets and Credentials Protection, and the underlying certificate issuance and lifecycle by the data pillar's key management. Deployment Type spans Cloud, On-Premises, Hybrid, and Air-Gapped/Isolated because service accounts exist wherever workloads authenticate without native platform identity, including within isolated enclaves; Cyber-Physical System (OT/ICS) is excluded because OT and legacy device identity is owned by OT/Legacy Device Identity Controls.
+
 ##### Service Account Creation
+
+- **Description:** Provision service accounts only through a governed request-and-approval process — each with a named owner, a defined purpose, and a lifecycle bound to that purpose — rather than ad hoc, and document the provisioning process in the AMP.
+- **Control Type:** Process
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This is the governed-provisioning decision the rest of the outcome builds on — the service-account counterpart to Cloud Workload Identity Selection (Cloud Workload Identities), which mandates the native mechanism for workloads the platform can identify; accounts created here are then right-sized by Service Account Least Privilege and credentialed by Certificate-Based Credentials or Client Secret Fallback.
+
 ##### Service Account Least Privilege
+
+- **Description:** Continuously scope and right-size the permissions each service account holds, removing unused and excessive entitlements so that a service account retains only the access its function requires.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Moderate
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This activity carries the outcome's AC-6 (partial) mapping and is the service-account counterpart to Permissions Management (Identities and Entitlements Lifecycle), whose guidance names it as one of the two non-person least-privilege activities alongside Cloud Workload Identity Permissions; it applies the same continuous, tool-driven right-sizing to service accounts that Cloud Workload Identity Permissions applies to workload identities and Permissions Management applies to human and effective permissions.
+
 ##### Certificate-Based Credentials
+
+- **Description:** Configure service accounts to authenticate with certificate-based credentials wherever the platform and application support them, in preference to shared client secrets, as the strongest available authenticator for this fallback path.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This activity carries the outcome's IA-5(2) (partial) mapping, making PKI-backed certificate authentication the preferred credential for service accounts; the certificate issuance and lifecycle it depends on are owned by the data pillar's key management, and the residual case where certificates cannot be used falls to Client Secret Fallback rather than being forced onto this path.
+
 ##### Client Secret Fallback
+
+- **Description:** Where certificate-based authentication is not possible, issue the service account a client secret and store it in the secrets vault through NPE Credential Vault Integration (Secrets and Credentials Protection) rather than leaving it in application configuration or source.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This is the residual path taken only when Certificate-Based Credentials cannot be used, not a default; the secret it issues is vaulted and rotated by NPE Credential Vault Integration and Automated Secret Rotation (Secrets and Credentials Protection) rather than held in configuration, and application code reads it at runtime through Service Account Code Authentication Integration.
+
 ##### Service Account Code Authentication Integration
+
+- **Description:** Integrate application code to obtain the service account's credential from its certificate store or the secrets vault at runtime, rather than reading an embedded or hard-coded secret from configuration or source.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This activity is the service-account fallback analog that Cloud Workload Identity Code Authentication Integration (Cloud Workload Identities) names as its counterpart: where that integration wires code to the native platform mechanism, this one wires code to the certificate store or vaulted secret established by Certificate-Based Credentials and Client Secret Fallback, keeping the credential out of configuration and source in either case.
+
 #### Server and Services Authentication
+
+- **Description:** Server and Services Authentication establishes how servers and services prove their identity to one another when they communicate, so that a service accepts connections only from and initiates connections only to endpoints it can cryptographically authenticate rather than trusting any peer that can reach it on the network. It requires TLS with a valid server certificate at every service endpoint, defines which client certificates and trust anchors each service will accept, and enforces mutual TLS so both endpoints authenticate each other before exchanging data. Treat mutual authentication as the target state for service-to-service communication, so that identity — not network reachability — determines which services may talk to which.
+- **NIST Control Mapping:** IA-9 (partial), SC-17 (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
+- **Affected Components:** Compute, Network Infrastructure, Application/API
+- **Security Impact:** High
+- **Supplemental Guidance:** IA-9 (Service Identification and Authentication) is cited at the base-control level — its Rev 5 enhancements were withdrawn into the base — and partial because this outcome owns the server-to-server authentication slice of service identification and authentication, where services mutually prove their identity before exchanging data, while the cloud-native workload slice is owned by Cloud Workload Identities and the service-account identity slice by Application and Service Account Identities, the three tracked jointly to satisfy the control; Mutual TLS is the fullest expression of that authentication, with TLS Authentication for Services providing the server-side half. SC-17 (Public Key Infrastructure Certificates) is cited because Client Application Certificate Trust configures each service to accept only approved trust anchors and client certificates; it is partial because the issuance, distribution, and lifecycle of those certificates are owned by the data pillar's key management, while this outcome owns only the trust-anchor selection that governs which client applications a service will authenticate. Deployment Type spans Cloud, On-Premises, Hybrid, and Air-Gapped/Isolated because services authenticate to one another in every environment, including within isolated enclaves; Cyber-Physical System (OT/ICS) is excluded because OT and legacy device authentication is owned by OT/Legacy Device Identity Controls. The transmission confidentiality and integrity of the TLS channel itself is a network-pillar concern; this outcome owns the endpoint-authentication use of TLS, not the encryption of data in transit.
+
 ##### TLS Authentication for Services
+
+- **Description:** Configure each service endpoint to present a valid server certificate and require TLS for all inbound connections, so that clients can cryptographically authenticate the service they are connecting to.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity provides the server-side half of the outcome's IA-9 (partial) authentication — a client can prove which service it reached — that Mutual TLS then extends into bidirectional authentication by adding client-side proof; the encryption of the resulting channel is a network-pillar concern rather than this outcome's.
+
 ##### Client Application Certificate Trust
+
+- **Description:** Define and configure the set of trust anchors and client certificates each service will accept, so that only approved client applications can authenticate to it, and document the trust configuration in the AMP.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's SC-17 (partial) mapping — restricting each service to approved trust anchors — and establishes the client trust that Mutual TLS enforces; the issuance and lifecycle of the certificates themselves are owned by the data pillar's key management, so this activity owns only which client applications a service is configured to accept.
+
 ##### Mutual TLS
+
+- **Description:** Enforce mutual TLS on service-to-service connections so that both endpoints present and validate certificates against the trust established by Client Application Certificate Trust, authenticating each other before exchanging data.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** High
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This activity is the fullest expression of the outcome's IA-9 (partial) mapping: it builds on the server-side authentication of TLS Authentication for Services and the trust anchors defined by Client Application Certificate Trust to make both endpoints prove their identity, so that service-to-service trust rests on cryptographic identity rather than network reachability.
+
 #### Secrets and Credentials Detection
-##### Agentless Scanning [A]
+
+- **Description:** Secrets and Credentials Detection finds the secrets and credentials that end up exposed despite the program's efforts to keep them out of code and configuration, across both the source surfaces developers control and the non-code surfaces where secrets leak incidentally. Scan repositories, source, and configuration for embedded secrets without requiring an agent on every system, and separately monitor chat, ticketing, logs, object storage, and container images for credentials that surface there. Treat detection as the safety net beneath prevention, so that a secret which slips past the developer workflow or the native-identity design is still found and driven to remediation rather than left standing.
+- **NIST Control Mapping:** IA-5(7) (partial), SI-4 (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
+- **Affected Components:** Compute, Storage/Database, Application/API
+- **Security Impact:** High
+- **Supplemental Guidance:** IA-5(7) (No Embedded Unencrypted Static Authenticators) is cited because Agentless Scanning detects the embedded static authenticators the enhancement prohibits; it is partial because removal of those credentials is owned by Native/Local Credential Elimination (Cloud Workload Identities) and their protection by Secrets and Credentials Protection, the three tracked jointly to satisfy the enhancement, with this outcome supplying the detection Native/Local Credential Elimination's guidance names as the scanning it draws on. SI-4 (System Monitoring) is cited at the base-control level, rather than AU-13 (Monitoring for Information Disclosure), because Secrets Exposure Monitoring watches internal organizational systems — chat, ticketing, logs, object storage, and container images — for unauthorized secret exposure, not the external open-source and public information sites AU-13 addresses; no SI-4 enhancement describes secrets-exposure monitoring more specifically than the base, and it is partial because this outcome covers only the secrets-exposure slice of the program's broader system monitoring, which is otherwise satisfied across other domains. Deployment Type spans Cloud, On-Premises, Hybrid, and Air-Gapped/Isolated because source, logs, and collaboration surfaces exist in every environment, including within isolated enclaves; Cyber-Physical System (OT/ICS) is excluded because OT and legacy device identity is owned by OT/Legacy Device Identity Controls. This outcome owns detection only — the vaulting, rotation, and removal that remediate a found secret are owned by Secrets and Credentials Protection and by Native/Local Credential Elimination.
+
+##### Agentless Scanning
+
+- **Description:** Deploy tool-driven, agentless scanning that inspects source code, repositories, and configuration for embedded secrets and credentials without requiring an installed agent on each system, flagging every exposure for remediation.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Moderate
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's IA-5(7) (partial) mapping and is the scanning mechanism Native/Local Credential Elimination (Cloud Workload Identities) names as the source it draws on to locate embedded credentials; its agentless, pipeline-integrated model lets it cover source and repositories broadly without an agent on every system. It is the code-and-repository counterpart to Secrets Exposure Monitoring, which covers the non-code surfaces this scan does not reach. It was carried as an `[A]` bracket tag in the outline; that tag is now dropped because this Cross-Cutting Discipline field records the Automate designation directly.
+
 ##### Secrets Exposure Monitoring (non-code surfaces)
+
+- **Description:** Monitor the non-code surfaces where secrets leak incidentally — chat and collaboration tools, ticketing systems, logs, object storage, and container images — for exposed credentials, distinct from the source and repository surfaces Agentless Scanning covers.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Moderate
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's SI-4 (partial) mapping and is deliberately scoped to the surfaces Agentless Scanning does not reach: a secret pasted into a chat channel, attached to a ticket, printed to a log, left in an object store, or baked into a container image is not embedded in application source, so it is caught here rather than by the code-and-repository scan. It is not tagged Automate because it operates as an ongoing detection sensor across those surfaces rather than as a pipeline-integrated engineering gate that replaces a specific manual review step.
+
 #### Secrets and Credentials Protection
+
+- **Description:** Secrets and Credentials Protection governs how the non-person-entity secrets that authentication still depends on are stored, delivered, rotated, and watched once native, credential-free identity is not an option. Bring those secrets under a central vault, rotate them automatically on a defined cadence, give developers a workflow that retrieves them from the vault rather than hardcoding them, and continuously monitor how they are consumed and rotated. Treat the vault as the single place an NPE secret lives, so that a credential which must exist at all is protected, short-lived, and accounted for rather than embedded, static, and forgotten.
+- **NIST Control Mapping:** IA-5(6) (partial), IA-5(7) (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
+- **Affected Components:** Compute, Identity platform, Application/API
+- **Security Impact:** High
+- **Supplemental Guidance:** IA-5(6) (Protection of Authenticators) is cited because NPE Credential Vault Integration stores non-person-entity authenticators in a protected vault, Automated Secret Rotation limits each authenticator's exposure window by refreshing it on a cadence, and Secrets Continuous Monitoring confirms that protection holds; it is partial because the vault and HSM infrastructure those activities depend on, and the monitoring of that infrastructure itself, are owned by the data pillar's key and secrets management. IA-5(7) (No Embedded Unencrypted Static Authenticators) is cited because vaulting and the developer workflow together keep secrets from being embedded unencrypted in source and configuration; it is partial because detection of embedded secrets is owned by Secrets and Credentials Detection and their removal by Native/Local Credential Elimination (Cloud Workload Identities), the outcomes tracked jointly to satisfy the enhancement, with this outcome providing the vaulted destination Native/Local Credential Elimination's guidance names for credentials that cannot be eliminated. Deployment Type spans Cloud, On-Premises, Hybrid, and Air-Gapped/Isolated because vaulted NPE secrets exist wherever workloads authenticate without native identity, including within isolated enclaves; Cyber-Physical System (OT/ICS) is excluded because OT and legacy device identity is owned by OT/Legacy Device Identity Controls. This outcome owns the secrets-consumption and rotation layer; the vault-infrastructure itself is a data-pillar concern.
+
 ##### NPE Credential Vault Integration
-##### Automated Secret Rotation [A]
+
+- **Description:** Integrate non-person-entity credentials — service-account client secrets, API keys, connection strings, and machine certificates — into the secrets vault so that every NPE secret is stored in and retrieved from the vault rather than held in application configuration or source.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This activity contributes to the outcome's IA-5(6) and IA-5(7) (partial) mappings and is the vault integration that Client Secret Fallback (Application and Service Account Identities) names as the destination for the client secret it issues; it owns the wiring of NPE credentials into the vault, while the vault and HSM infrastructure itself is owned by the data pillar's key and secrets management rather than provisioned here. It is the plumbing that NPE consumers read through, distinct from Developer Workflow for Secrets, which governs how developers interact with that plumbing during development.
+
+##### Automated Secret Rotation
+
+- **Description:** Automatically rotate vaulted non-person-entity secrets on a defined cadence and on demand after suspected exposure, updating both the stored credential and its consumers without manual intervention, and document the rotation cadence in the AMP.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This activity contributes to the outcome's IA-5(6) (partial) mapping by keeping each authenticator short-lived, and it delivers the rotation that Client Secret Fallback (Application and Service Account Identities) names alongside NPE Credential Vault Integration as what vaults and rotates the client secret it issues. It was carried as an `[A]` bracket tag in the outline; that tag is now dropped because this Cross-Cutting Discipline field records the Automate designation directly.
+
 ##### Developer Workflow for Secrets
+
+- **Description:** Establish the developer workflow that keeps secrets out of code from the start — pre-commit scanning hooks, local secret retrieval from the vault instead of local files, and guardrails that remove any need to hardcode a secret — and document the workflow in the AMP.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity is the human-workflow and tooling-integration layer that prevents a secret from being hardcoded in the first place, distinct from NPE Credential Vault Integration, which owns the vault plumbing itself, and from Agentless Scanning (Secrets and Credentials Detection), which is the safety net that catches whatever slips through this workflow. Its pre-commit hooks are a local guardrail for the developer rather than the authoritative pipeline scan Agentless Scanning provides, so the two reinforce each other rather than duplicate.
+
 ##### Secrets Continuous Monitoring (secrets-consumption/rotation layer; complements data pillar vault-infrastructure monitoring)
+
+- **Description:** Continuously monitor how non-person entities consume and rotate vaulted secrets — verifying that rotation occurs on schedule, that secrets are retrieved from the vault as intended, and that access patterns are not anomalous — distinct from the data pillar's monitoring of the vault infrastructure itself.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity reinforces the outcome's IA-5(6) (partial) protection posture by confirming that Automated Secret Rotation actually runs on cadence and that vaulted secrets are consumed as intended, surfacing anomalous access for response. It is deliberately scoped to the secrets-consumption and rotation layer, complementing but distinct from the data pillar's vault-infrastructure monitoring — a cross-pillar outcome, not yet reached, that would monitor the health and integrity of the vault and HSM system itself rather than how non-person entities use it.
+
 #### OT/Legacy Device Identity Controls
+
+- **Description:** OT/Legacy Device Identity Controls establishes identity for the operational-technology and legacy devices that cannot run an identity agent, present a modern credential, or complete the human proofing and enterprise PKI processes the person- and workload-identity outcomes depend on. Remediate the vendor-default credentials these devices ship with, verify their identity through network-layer signals and their placement within the network pillar's IT/OT zone-and-conduit segmentation, and — where a device cannot authenticate on its own at all — front it with a gateway that holds and presents credentials on its behalf. For devices that can support lightweight certificates, manage a constrained certificate lifecycle suited to their limits, and tie credential rotation to scheduled maintenance windows so that securing a device never disrupts the operational process it runs.
+- **NIST Control Mapping:** IA-3 (partial), IA-3(1) (partial), IA-5 (partial)
+- **Deployment Type:** On-Premises, Hybrid, Cyber-Physical System (OT/ICS), Air-Gapped/Isolated
+- **Affected Components:** OT/ICS Device, Network Infrastructure, Identity Platform
+- **Security Impact:** High
+- **Supplemental Guidance:** IA-3 (Device Identification and Authentication) is the on-point control for this outcome: Network-Based Device Identity Verification identifies and authenticates OT and legacy devices through network-layer signals and their zone-and-conduit placement, and Gateway-Based Credential Proxying extends that identification to devices that cannot present any credential of their own; it is partial because the IT/OT segmentation these mechanisms rest on is owned by the network pillar, and enterprise device identification for modern, agent-capable endpoints is handled outside this OT/legacy slice. IA-3(1) (Cryptographic Bidirectional Authentication) is cited partial because cryptographic device authentication is achieved for these devices only indirectly — Gateway-Based Credential Proxying presents cryptographic credentials on a device's behalf and Constrained-Device Certificate Lifecycle Management issues the lightweight certificates capable devices can use — while the majority of OT and legacy devices substitute the non-cryptographic network signals of IA-3's base authentication instead. IA-5 (Authenticator Management) is partial because Default Credential Remediation delivers the base control's change-default-authenticators requirement for these devices and Credential Rotation via Maintenance Windows rotates those authenticators thereafter, while person-entity authenticator management is owned by Credential Management (person entities) and non-person secret management by Secrets and Credentials Protection. This outcome is the device-identity counterpart deliberately excluded from the human-facing identity outcomes: it is the named destination for the Cyber-Physical System (OT/ICS) exclusions in Identity Proofing and Enrollment, External PKI Trust and Sponsorship, and Credential Management (person entities), and the source of the network- and gateway-based mechanisms that OT/Legacy Authentication Compensating Controls (User Authentication Controls) leans on. Deployment Type spans On-Premises, Hybrid, Cyber-Physical System (OT/ICS), and Air-Gapped/Isolated — the environments where OT and legacy equipment actually runs, including isolated enclaves and gateway bridges that cross into cloud identity — but not Cloud, since the devices themselves are never cloud-hosted; this is the one Non-Person Entity Identity Protection outcome that includes Cyber-Physical System (OT/ICS) rather than excluding it to here.
+
 ##### Default Credential Remediation
+
+- **Description:** Inventory the OT and legacy devices that ship with vendor-default or well-known credentials, replace each default credential with a unique managed one, and document the remediated devices and any that cannot be changed in the AMP.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries part of the outcome's IA-5 (partial) mapping and closes the most basic, highest-risk OT/legacy gap — the vendor-default credential a device ships with and often keeps for its entire service life. Devices whose defaults genuinely cannot be changed are fronted by Gateway-Based Credential Proxying rather than left with a known credential standing, and the unique credentials issued here are subsequently rotated by Credential Rotation via Maintenance Windows.
+
 ##### Network-Based Device Identity Verification
+
+- **Description:** Verify the identity of OT and legacy devices that cannot present a modern credential through network-layer signals — MAC address, traffic and protocol fingerprinting, and switch-port binding — anchored to each device's assigned zone and conduit within the network pillar's IT/OT segmentation.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** High
+- **Cost:** One-Time: Moderate; Recurring: Moderate
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This activity carries the outcome's IA-3 (partial) mapping and is the primary substitute for native device authentication when a device can neither run an agent nor present a credential: identity is inferred from network-layer signals and enforced by where the device sits in the network pillar's zone-and-conduit segmentation. It is the network-based mechanism that OT/Legacy Authentication Compensating Controls (User Authentication Controls) names as what its human-operator compensating controls lean on, and it complements Gateway-Based Credential Proxying, which covers devices that cannot be authenticated even by inference. It is not tagged Automate because it operates as an ongoing identity sensor across the OT network rather than as a pipeline-integrated gate that replaces a specific manual review step.
+
 ##### Gateway-Based Credential Proxying
+
+- **Description:** Where a device cannot authenticate on its own at all, place a gateway or protocol-translation proxy in front of it that holds and presents a managed credential to the identity platform on the device's behalf, so the device is reachable only through the authenticated gateway.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** High
+- **Cost:** One-Time: Moderate; Recurring: Moderate
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This activity carries the outcome's IA-3(1) (partial) mapping and contributes to its IA-3 (partial) mapping: the gateway achieves the cryptographic, credentialed authentication the device itself cannot, presenting it to the identity platform and confining the device behind an authenticated chokepoint. It is the gateway-based mechanism named alongside network-based verification in OT/Legacy Authentication Compensating Controls, and it takes over for devices Default Credential Remediation cannot reach and Network-Based Device Identity Verification cannot authenticate even by inference.
+
 ##### Constrained-Device Certificate Lifecycle Management
+
+- **Description:** For OT and legacy devices that can support lightweight certificates but not the full enterprise PKI lifecycle, manage a constrained certificate lifecycle — longer validity, simplified enrollment, and maintenance-window renewal adapted to their compute and operational limits — coordinating issuance with the data pillar's key management and documenting the adapted lifecycle in the AMP.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This activity contributes to the outcome's IA-3(1) (partial) mapping for the middle tier of devices — those able to hold a lightweight certificate but unable to complete the enterprise PKI process Certificate-Based Credentials (Application and Service Account Identities) assumes. The certificate issuance and revocation infrastructure it draws on is owned by the data pillar's key management, adapted here to the operational limits of constrained hardware; it sits between the credential-less devices served by Network-Based Device Identity Verification and the no-credential-capability devices served by Gateway-Based Credential Proxying.
+
 ##### Credential Rotation via Maintenance Windows
+
+- **Description:** Because many OT devices cannot have credentials rotated live without disrupting an operational process, schedule rotation of their remediated credentials, gateway credentials, and constrained certificates to align with planned maintenance windows rather than a continuous cadence, and document the rotation schedule in the AMP.
+- **Control Type:** Process
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the remainder of the outcome's IA-5 (partial) mapping and is the OT counterpart to Automated Secret Rotation (Secrets and Credentials Protection): where that activity rotates vaulted NPE secrets continuously, rotation here is deliberately window-bound and not tagged Automate because live rotation would disrupt the operational process the device runs. It coordinates with the Privileged Access Management capability's OT/Legacy Scheduled Maintenance-Window Access so that device-credential rotation and human maintenance access ride the same planned windows.
+
 ### Privileged Access Management
 #### Privileged Access Control
 ##### Platform-Defined Privileged Roles
