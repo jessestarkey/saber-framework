@@ -518,34 +518,327 @@ Identity Platform and Management establishes the authoritative foundation every 
 - **Supplemental Guidance:** This activity supersedes the One-Time issuance produced by AMP Development and Authoring, keeping the plan current as the determinations it consolidates change over time.
 
 ### User Identity Protection
+
+User Identity Protection governs how human identities authenticate, receive baseline access, and stay continuously trustworthy for the life of a session, building on the authoritative identity Identity Platform and Management already establishes. It spans phishing-resistant credential issuance and management, single sign-on, default non-privileged access, and adaptive, risk-based, and continuous authentication that re-evaluates trust as conditions change rather than only at initial login. Where the prior capability answers who an identity is, this one answers how that identity proves itself and what happens to that trust for as long as the session lasts.
+
 #### User Authentication Controls
+
+- **Description:** User Authentication Controls establishes how human users prove themselves at access time, mandating phishing-resistant authenticators as the default and calibrating the required authenticator strength to each identity's assurance level and the sensitivity of the resource being reached. It defines the derived and mobile credential paths, the fallback and step-up policy, and the residual password requirements that govern the cases the primary mechanism cannot cover, and it extends compensating authentication controls to the legacy and OT systems that cannot present a phishing-resistant authenticator at all. Building on the authoritative identity and centralized platform already established, this outcome is where the program's zero-trust, verify-every-access posture becomes a concrete authenticator policy.
+- **NIST Control Mapping:** IA-2(1) (full), IA-2(2) (full), IA-2(8) (partial), IA-2(12) (partial), IA-5(1) (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Cyber-Physical System (OT/ICS), Air-Gapped/Isolated
+- **Affected Components:** Identity platform, Endpoint/Workstation, OT/ICS device
+- **Security Impact:** High
+- **Supplemental Guidance:** This outcome carries the multi-factor and authenticator-strength enhancements that Centralized Identity Platform (Identity Platform and Management) explicitly defers downstream: IA-2(1) and IA-2(2) are mapped full because selecting and mandating phishing-resistant authenticators for privileged and non-privileged accounts is the direct implementation of multi-factor authentication for both account classes, while the base IA-2 is satisfied by that platform. IA-2(8) (Access to Accounts — Replay Resistant) is mapped partial because the phishing-resistant authenticators mandated as the primary mechanism are inherently replay- and verifier-impersonation-resistant for the authentication exchange itself, while the residual password fallback covered by Password Security is not; session- and token-replay resistance after authentication completes is a distinct concern, governed by SC-23 (Session Authenticity) under Continuous Authentication's Session and Token Lifetime Policy rather than by this control. IA-2(12) (Acceptance of PIV Credentials) is mapped partial because this outcome governs the program's acceptance of internally issued PIV/CAC and derived PIV credentials, while their issuance is owned by Credential Management (person entities) and acceptance of other-agency PIV is owned by External PKI Trust and Sponsorship (IA-8(1)). IA-5(1) (Password-Based Authentication) is mapped partial because only the residual fallback slice of password-based authentication lives here — the Password Security activity — consistent with the zero-trust phishing-resistant-first posture that minimizes password use. Cyber-Physical System (OT/ICS) appears in Deployment Type solely on account of OT/Legacy Authentication Compensating Controls; Derived/Mobile Credentials does not apply in an Air-Gapped/Isolated deployment with no mobile-device relationship, while the remaining activities apply across the other four environments.
+
 ##### Phishing-Resistant Authenticator Selection (PIV/CAC/FIDO2)
+
+- **Description:** Select and mandate phishing-resistant authenticators — PIV, CAC, and FIDO2/WebAuthn — as the program's primary authentication mechanism, and document the approved authenticator types and their permitted use in the AMP.
+- **Control Type:** Process
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity is the selection-and-mandate decision that carries the outcome's IA-2(1)/IA-2(2) full mappings; the physical issuance and provisioning of the selected authenticators is owned by Credential Management (person entities), and their access-time acceptance and enforcement is configured on the platform stood up by Centralized Identity Platform.
+
 ##### Assurance-Level-to-Resource-Sensitivity Mapping
+
+- **Description:** Map each identity assurance level (IAL1/IAL2/IAL3) and resource-sensitivity tier to the authenticator assurance level and phishing-resistant authenticator strength required at access time, and document the mapping in the AMP.
+- **Control Type:** Process
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** The identity assurance level this activity consumes is determined upstream by Identity Assurance Level Determination (Identity Platform and Management > Identity Proofing and Enrollment); this activity is the named downstream consumer that translates that IAL, per NIST SP 800-63A/63B, into the authenticator assurance level (AAL) and authenticator strength enforced when an identity reaches a resource of a given sensitivity.
+
 ##### Derived/Mobile Credentials
+
+- **Description:** Issue and manage derived PIV credentials for mobile and other form factors that cannot accept a physical PIV/CAC card, binding each derived credential to the subject's already-proofed identity per NIST SP 800-157.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Moderate
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** Derived credentials build on the identity already proofed and bound under Identity Proofing and Enrollment rather than re-proofing the subject; they extend phishing-resistant authentication to mobile form factors where a card reader is impractical and do not apply in an Air-Gapped/Isolated deployment with no mobile-device relationship.
+
 ##### Fallback/Step-Up Authenticator Policy
+
+- **Description:** Define the policy governing when a weaker fallback authenticator may be used in place of the primary phishing-resistant authenticator and when a stronger step-up authenticator is required for sensitive actions, and document it in the AMP.
+- **Control Type:** Process
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity defines the policy only; its access-time enforcement is carried out by Step-Up Re-Authentication Triggers (Continuous Authentication) and by the fallback paths governed by Password Security and PIV-Denied and Degraded-Connectivity Fallback (Credential Management). Consistent with the DoW zero trust phishing-resistant-first posture, the policy constrains fallback to weaker authenticators only where a phishing-resistant option is genuinely unavailable.
+
 ##### Password Security
+
+- **Description:** Establish password composition, screening against breached-password lists, and lifecycle requirements per NIST SP 800-63B for the residual cases where a password must serve as a fallback authenticator, and document them in the AMP.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's IA-5(1) (partial) mapping. Consistent with the Protect pillar's DoW zero trust phishing-resistant-first posture, passwords are treated as a compensating fallback authenticator for systems that cannot yet support phishing-resistant authentication, not as a primary mechanism; the requirements follow NIST SP 800-63B guidance favoring length and breached-list screening over periodic forced rotation.
+
 ##### OT/Legacy Authentication Compensating Controls
+
+- **Description:** Define compensating authentication controls — such as gateway-mediated authentication, network-enforced access restrictions, and monitored shared-credential handling — for legacy and OT systems that cannot support phishing-resistant authenticators, and document them in the AMP.
+- **Control Type:** Process
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This activity addresses authenticating human operators to legacy/OT systems that cannot present a phishing-resistant authenticator, and complements OT/Legacy Device Identity Controls (Non-Person Entity Identity Protection), which handles the distinct problem of establishing the device's own identity; the compensating controls defined here lean on the network- and gateway-based mechanisms that outcome and the network pillar's IT/OT zone-and-conduit segmentation provide. This activity is the sole reason Cyber-Physical System (OT/ICS) appears in the outcome's Deployment Type.
+
 #### Credential Management (person entities)
+
+- **Description:** Credential Management (person entities) owns the physical lifecycle of the phishing-resistant authenticators that User Authentication Controls selects — issuing PIV, CAC, and derived credentials to identities already proofed and bound upstream, renewing and re-keying them before expiration, and revoking them the moment a subject separates, loses a card, or is compromised. It stands up the internal revocation infrastructure and performs the certificate-path and revocation-status checking that keeps every active credential trustworthy at authentication time, and it defines the fallback procedures that keep authentication possible when that infrastructure or the connectivity to it is unavailable. Where User Authentication Controls decides which authenticators the program accepts, this outcome puts those authenticators in subjects' hands and keeps their validity current for their working life.
+- **NIST Control Mapping:** IA-5 (partial), IA-5(2) (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
+- **Affected Components:** Identity platform, Endpoint/Workstation
+- **Security Impact:** High
+- **Supplemental Guidance:** IA-5 is mapped as partial because this outcome owns only the person-entity PKI-credential slice of authenticator management — PIV/CAC issuance, renewal, and revocation — while password-based authenticator management (IA-5(1)) is owned by Password Security (User Authentication Controls) and non-person authenticator and secret management is owned by Non-Person Entity Identity Protection. IA-5(2) (Public Key-Based Authentication) is cited as partial because this outcome covers only the internally issued PIV/CAC side of PKI-based authentication — constructing the certificate path to the program's own trust anchor and checking revocation status against the program's own OCSP/CRL infrastructure — while the external-issuer side of the same control (trust-chain construction to an external anchor and revocation checking against external OCSP/CRL) is owned by External PKI Trust and Sponsorship (Identity Platform and Management), whose mapping already cites IA-5(2) (partial) and names this outcome as the internal counterpart; the two differ only in whose revocation infrastructure is queried. Cyber-Physical System (OT/ICS) is excluded from Deployment Type because credential issuance is to person entities and the issuance and status-checking infrastructure is enterprise identity infrastructure, not OT device identity, which is handled by OT/Legacy Device Identity Controls under Non-Person Entity Identity Protection. Air-Gapped/Isolated is included because internally issued PIV/CAC, offline-distributed CRLs, and locally cached revocation data all operate within an isolated enclave, and the PIV-denied and degraded-connectivity fallback case is especially relevant there.
+
 ##### PIV/CAC Credential Issuance
+
+- **Description:** Issue and provision the PIV, CAC, and FIDO2 authenticators selected by Phishing-Resistant Authenticator Selection to identities already proofed and bound under Identity Proofing and Enrollment, without re-proofing the subject.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Moderate
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This activity is the downstream consumer that Phishing-Resistant Authenticator Selection (User Authentication Controls) names as owning the physical issuance and provisioning of the authenticator types it selects; it issues credentials to identities already established by Identity Proofing and Enrollment rather than re-proofing them, consistent with how Derived/Mobile Credentials binds to the already-proofed identity. Derived and mobile form factors are issued by that separate activity; this activity covers physical PIV/CAC and FIDO2 hardware issuance.
+
 ##### Credential Revocation and Renewal
+
+- **Description:** Revoke a subject's credentials on separation, loss, or compromise and renew or re-key them before expiration so that every active PIV/CAC remains valid and every credential no longer entitled to trust is promptly rendered untrusted.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** Revocation on separation acts on the same recorded-termination signal that drives Deprovisioning-on-Termination Automation (Account Lifecycle and Identity Data Quality), extending that signal to the subject's PKI credential; the revocation state this activity produces is what Credential Status Checking (OCSP/CRL) then publishes and queries at authentication time.
+
 ##### PIV-Denied and Degraded-Connectivity Fallback
+
+- **Description:** Define the fallback authentication procedures that apply when PIV/CAC issuance or validation infrastructure is unavailable or connectivity to revocation services is degraded, and document them in the AMP.
+- **Control Type:** Process
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity is distinct from Fallback/Step-Up Authenticator Policy (User Authentication Controls): that activity defines the general policy for when a weaker authenticator may substitute for the primary one, whereas this one specifically handles the resilience case where the PIV/CAC infrastructure itself is unavailable or the connectivity needed to check revocation status is degraded — for example, falling back to the locally cached revocation data IA-5(2) permits. It is especially relevant to Air-Gapped/Isolated and intermittently connected deployments, where continuous access to online revocation services cannot be assumed.
+
 ##### Credential Status Checking (OCSP/CRL)
+
+- **Description:** Stand up and operate the internal OCSP responder or CRL distribution point that publishes PIV/CAC revocation status, and validate internally issued PIV/CAC at authentication time by constructing the certificate path to the program's trust anchor and confirming revocation status against it.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This activity carries the outcome's IA-5(2) (partial) mapping and is the internal-issuer counterpart to External Credential Validation and Revocation Checking (External PKI Trust and Sponsorship), which performs the equivalent revocation check for externally issued credentials; the two differ only in whose revocation infrastructure is queried. It consumes the revocation state produced by Credential Revocation and Renewal so that a credential revoked there stops authenticating on the next status check.
+
 #### Single Sign on (SSO)
+
+- **Description:** Single Sign on (SSO) consolidates authentication so that a subject proves themselves once against the centralized identity platform and gains federated access to the applications onboarded behind it, rather than maintaining separate credentials per application. It plans the federation approach — selecting the protocols, deciding how applications are onboarded, and scoping how far a single authenticated session is shared — and then integrates each in-scope application against the platform to realize that plan. By routing application authentication through one authoritative platform, it removes the credential sprawl and inconsistent enforcement that per-application authentication produces.
+- **NIST Control Mapping:** None — see Supplemental Guidance
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
+- **Affected Components:** Identity platform, Application/API
+- **Security Impact:** Moderate
+- **Supplemental Guidance:** SSO does not independently satisfy a distinct NIST control. The base IA-2 requirement it extends to federated applications is already mapped full by Centralized Identity Platform (Identity Platform and Management), and the multi-factor and authenticator-strength enhancements enforced at the SSO entry point are mapped by User Authentication Controls; per the Full vs. Partial Satisfaction rule (Control Mapping Methodology §5.2.4), a control already claimed full by one outcome should not be re-cited partial by another that merely delivers or federates that same authentication rather than contributing new control satisfaction. SSO is the delivery pattern that extends already-satisfied authentication to onboarded applications, not an independent source of control coverage. Session and token lifetime and replay resistance for the SSO sessions this outcome establishes are governed by Session and Token Lifetime Policy (Continuous Authentication) rather than duplicated here. Cyber-Physical System (OT/ICS) is excluded from Deployment Type because OT and legacy devices generally cannot participate in federated web SSO; Air-Gapped/Isolated is included because internal applications can federate to an internally hosted identity platform within an isolated enclave.
+
 ##### SSO Planning
+
+- **Description:** Select the federation protocols (SAML/OIDC), define the application onboarding strategy, and determine the session-sharing scope for SSO, and document them in the AMP.
+- **Control Type:** Process
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** The planning here presumes the centralized platform stood up by Centralized Identity Platform (Identity Platform and Management) as the identity provider SSO federates against; the session-sharing scope decided here bounds how far one authenticated session reaches, while the lifetime of that session is governed downstream by Session and Token Lifetime Policy (Continuous Authentication).
+
 ##### SSO Configuration
+
+- **Description:** Integrate each in-scope application against the centralized identity platform using the selected federation protocol so that users authenticate once and receive federated access to the onboarded applications.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This activity federates applications against the platform provided by Centralized Identity Platform rather than configuring per-application credentials, delivering the already-satisfied IA-2 authentication (Centralized Identity Platform) and its enhancements (User Authentication Controls) to each onboarded application rather than contributing independent control satisfaction; the authenticator strength enforced at the SSO entry point is the phishing-resistant authenticator policy defined by User Authentication Controls, so onboarding an application to SSO inherits that enforcement rather than defining its own.
+
 #### Non-Privileged Access Control
+
+- **Description:** Non-Privileged Access Control establishes the role and group model that governs what an ordinary, non-privileged identity is entitled to reach, defining the minimal default permissions every identity holds before any role is assigned, the platform-provided and program-defined roles that grant scoped access beyond that default, and the group-based access control baseline that ties those roles to resource access. It is the authoritative, single definition of the non-privileged half of the program's access model, built once here so that downstream outcomes assemble and assign these roles and groups rather than reinventing them. Keep every role and the default baseline scoped to least privilege, so that access is granted by deliberate role assignment rather than accumulated by default.
+- **NIST Control Mapping:** AC-3(7) (partial), AC-6 (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
+- **Affected Components:** Identity platform
+- **Security Impact:** High
+- **Supplemental Guidance:** AC-3(7) (Role-Based Access Control) is cited rather than the bare AC-3 base because this outcome implements exactly a role-based access control policy — platform-defined and custom non-privileged roles and the group-based baseline that binds them to resources; it is partial because this outcome owns only the non-privileged half of that policy, while the privileged roles are owned by the sibling Privileged Access Control outcome (Privileged Access Management), and the two are tracked jointly to satisfy the control. AC-6 (Least Privilege) is partial because Default Permissions embodies the least-privilege baseline for non-privileged identities, while least privilege is also enforced across other outcomes, including Identities and Entitlements Lifecycle's permissions right-sizing. This outcome is the authoritative source of the role and group model that Entitlement Management (Identities and Entitlements Lifecycle) assembles into access packages and that External User Access Authorization Mapping (External PKI Trust and Sponsorship) draws on for external users, rather than either defining a parallel scheme. Cyber-Physical System (OT/ICS) is excluded because the non-privileged role model is enterprise identity-platform infrastructure that OT and legacy devices do not participate in; Air-Gapped/Isolated is included because roles, groups, and default permissions all apply within an isolated enclave.
+
 ##### Default Permissions
+
+- **Description:** Define the minimal baseline set of permissions every non-privileged identity receives by default before any role is assigned, holding that baseline to least privilege, and document it in the AMP.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This baseline is the least-privilege floor the outcome's AC-6 (partial) mapping rests on: an identity with no role assigned should reach only what every member of the program legitimately needs, so that all further access is an explicit, auditable role grant rather than a default.
+
 ##### Platform-Defined Non-Privileged Roles
+
+- **Description:** Catalog and adopt the out-of-the-box non-privileged roles the identity platform ships, mapping each to the program's access needs and disabling those that grant more than a non-privileged identity should hold.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** Adopting the platform's built-in roles first keeps the model close to the vendor's supported baseline; Custom Non-Privileged Roles extends it only where a genuine access need has no platform-provided equivalent.
+
 ##### Custom Non-Privileged Roles
+
+- **Description:** Design and build program-defined non-privileged roles for the access needs the platform's built-in roles do not cover, scoping each to the minimum permissions its function requires.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** Custom roles are built only where Platform-Defined Non-Privileged Roles leaves a genuine gap; each is held to least privilege so it does not become a broad catch-all role that erodes the model.
+
 ##### Non-Privileged Group Access Control (GBAC) Baseline
+
+- **Description:** Define the group-based access control baseline that ties the platform-defined and custom non-privileged roles to resource access, establishing the standard groups, their role assignments, and the resources each group reaches.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This baseline completes the role and group model by binding roles to resources through groups; it carries the group-membership half of the outcome's AC-3(7) (partial) mapping, and the groups defined here are the same units Entitlement Management (Identities and Entitlements Lifecycle) assembles into assignable access packages rather than a separate scheme.
+
 #### Adaptive, Risk-Based Access Control
+
+- **Description:** Adaptive, Risk-Based Access Control owns the access-time decision layer that evaluates identity, device, location, and risk-score signals against defined policy at the moment access is requested and renders an allow, deny, or step-up-authentication decision. It stands up the policy engine that performs that evaluation and defines the risk-based policies the engine enforces, turning the identity-threat and physical-logical anomaly signals that detection produces into enforcement rather than alerts alone. Where earlier outcomes decide who an identity is and what role it holds, this outcome decides, per access attempt and in light of current risk, whether that access proceeds as-is, is denied, or must be reproven.
+- **NIST Control Mapping:** AC-3(13) (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
+- **Affected Components:** Identity platform, Application/API
+- **Security Impact:** High
+- **Supplemental Guidance:** AC-3(13) (Attribute-Based Access Control) is cited rather than the bare AC-3 base because the policy engine enforces access on the combination of subject, device, location, and risk attributes evaluated at request time, which is precisely attribute-based access control; it is partial because this outcome covers the identity-layer, access-time slice of ABAC, while attribute-based enforcement at the data and application layers lives in those pillars. The risk signals this outcome consumes are produced upstream by Identity Platform Protection Tool Deployment (Identity Platform Protection), whose supplemental guidance names this outcome as a downstream consumer, and by Physical-Logical Access Correlation (Physical and Logical Access Convergence), whose physical-logical mismatch anomaly is a candidate input here; this outcome is where those signals become access-time enforcement decisions rather than detection alone. This is the policy-decision layer only — ongoing, in-session risk scoring and session-level enforcement actions such as revoking or stepping up an already-active session as risk changes mid-session are a distinct, session-lifecycle layer owned by Continuous Authentication, which sits alongside this outcome rather than overlapping it. Cyber-Physical System (OT/ICS) is excluded because the engine operates on enterprise identity access; Air-Gapped/Isolated is included because an isolated enclave can run the engine on locally available signals, where the physical-logical correlation input is especially relevant.
+
 ##### Adaptive, Risk-Based Access Tool Deployment
+
+- **Description:** Deploy the adaptive access policy engine — a conditional-access or equivalent decision service — that evaluates identity, device, location, and risk-score signals at the moment access is requested and renders an allow, deny, or step-up-authentication decision.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** High
+- **Cost:** One-Time: Moderate; Recurring: Moderate
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** The engine is the enforcement point that consumes the identity risk signals from Identity Platform Protection Tool Deployment (Identity Platform Protection) and the physical-logical anomaly signal from Physical-Logical Access Correlation (Physical and Logical Access Convergence); standing up the engine is the automated decision mechanism, while the policies it evaluates are defined by Adaptive, Risk-Based Access Policy Definition.
+
 ##### Adaptive, Risk-Based Access Policy Definition
+
+- **Description:** Define the risk-based access policies the engine enforces — the risk thresholds, signal combinations, and resource-sensitivity conditions that map to an allow, deny, or step-up-authentication outcome — and document them in the AMP.
+- **Control Type:** Process
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's AC-3(13) (partial) mapping, defining the attribute and risk conditions the engine evaluates; the step-up decisions it specifies invoke the authenticator-strength policy set by Fallback/Step-Up Authenticator Policy (User Authentication Controls), and the ongoing session-level response to mid-session risk change is owned separately by Continuous Authentication.
+
 #### Continuous Authentication
+
+- **Description:** Continuous Authentication owns the session-lifecycle trust layer that keeps re-evaluating an already-authenticated identity for as long as its session lasts, rather than trusting the initial login until the session simply expires. It continuously scores each active session's risk from ongoing signals and, as that score changes mid-session, takes graduated session-level action — forcing step-up re-authentication when risk rises, revoking the session and its tokens outright when risk becomes severe, and expiring sessions and rotating tokens on a bounded lifetime regardless of risk. Keep this layer distinct from the access-time policy decision Adaptive, Risk-Based Access Control renders: that outcome decides whether a new access proceeds, while this one governs what happens to trust inside a session that is already open.
+- **NIST Control Mapping:** AC-12 (full), IA-11 (full), SC-23 (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
+- **Affected Components:** Identity platform, Application/API
+- **Security Impact:** High
+- **Supplemental Guidance:** AC-12 (Session Termination) is cited at the base-control level and full because this outcome automatically terminates active sessions on both of the conditions the control anticipates — a risk-driven trigger event (Session/Token Revocation on Risk Change) and an elapsed lifetime or idle timeout (Session and Token Lifetime Policy) — and no AC-12 enhancement describes those triggers more specifically than the base. IA-11 (Re-authentication) is mapped full because Step-Up Re-Authentication Triggers, together with the lifetime-driven re-authentication Session and Token Lifetime Policy forces, is the authoritative implementation of requiring a user to re-authenticate under defined circumstances. SC-23 (Session Authenticity) is mapped partial because the short bounded lifetimes and token and refresh-token rotation set by Session and Token Lifetime Policy protect the authenticity and replay resistance of sessions and tokens after authentication completes — a distinct concern from the authenticator-exchange replay resistance IA-2(8) covers at User Authentication Controls — and partial because SC-23 also touches session mechanisms in the application and network pillars beyond identity-platform session handling. This is the session-lifecycle enforcement layer only — the access-time allow, deny, or step-up policy decision rendered when a new access is requested is owned by the sibling Adaptive, Risk-Based Access Control outcome, which sits alongside this one rather than overlapping it; this outcome acts on trust that has already been granted and is now decaying, not on the initial grant. Cyber-Physical System (OT/ICS) is excluded because session scoring and termination operate on enterprise identity-platform and federated-application sessions that OT and legacy devices do not hold; Air-Gapped/Isolated is included because sessions within an isolated enclave still carry bounded lifetimes and can be scored and terminated on locally available signals.
+
 ##### Session Risk Scoring
+
+- **Description:** Continuously compute a per-session risk score for each already-active session from ongoing signals — including the identity threat signals produced by Identity Platform Protection Tool Deployment, device posture, and behavioral and location changes — and document the scoring inputs and thresholds in the AMP.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** High
+- **Cost:** One-Time: Moderate; Recurring: Moderate
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This activity is the ongoing-scoring engine the other three activities act on: it is the named downstream consumer of the identity risk signals from Identity Platform Protection Tool Deployment (Identity Platform Protection), reusing those same signals for in-session scoring rather than only at access time, where Adaptive, Risk-Based Access Control consumes them. It scores trust continuously for the life of a session, and its threshold crossings are what fire Step-Up Re-Authentication Triggers at moderate risk and Session/Token Revocation on Risk Change at severe risk.
+
 ##### Step-Up Re-Authentication Triggers
+
+- **Description:** Configure the identity platform to force step-up re-authentication when a session's risk score crosses a defined mid-session threshold, requiring the subject to re-prove at the authenticator strength set by Fallback/Step-Up Authenticator Policy.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity is the in-session execution mechanism that Fallback/Step-Up Authenticator Policy (User Authentication Controls) names as carrying out its access-time enforcement, and it invokes the authenticator strength that policy sets when the step-up is triggered — the counterpart to the step-up decisions Adaptive, Risk-Based Access Policy Definition specifies at access time. It is the lower-severity response in this outcome: it demands re-proof of the existing session rather than killing it, whereas Session/Token Revocation on Risk Change ends the session outright once risk exceeds the point where re-proof is sufficient.
+
 ##### Session/Token Revocation on Risk Change
+
+- **Description:** Configure the identity platform to automatically revoke an active session and invalidate its issued tokens when its risk score crosses a severity threshold beyond which step-up re-authentication is no longer sufficient, forcing a full new authentication.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity is the session-level counterpart to the access-time denial Adaptive, Risk-Based Access Control renders: where that outcome refuses a new access at request time, this one kills a session already in progress when Session Risk Scoring reports severe risk. It is deliberately the higher-severity response than Step-Up Re-Authentication Triggers — it terminates the session and invalidates its tokens rather than merely requiring re-proof — and it contributes to the outcome's AC-12 (full) mapping alongside the lifetime-driven termination in Session and Token Lifetime Policy.
+
 ##### Session and Token Lifetime Policy
+
+- **Description:** Define the maximum session lifetime, idle-timeout, and token and refresh-token rotation requirements — governing both direct platform sessions and the SSO-established sessions Single Sign on (SSO) creates — and document them in the AMP.
+- **Control Type:** Process
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's SC-23 (partial) mapping and the lifetime-and-idle half of its AC-12 (full) mapping: bounded session lifetimes, idle timeouts, and token and refresh-token rotation both terminate sessions on elapsed time and protect session and token authenticity after authentication completes, distinct from the authenticator-exchange replay resistance User Authentication Controls' IA-2(8) (partial) mapping covers. The lifetimes defined here govern the SSO sessions SSO Planning and SSO Configuration (Single Sign on) establish — those outcomes bound how far a single session is shared but defer its lifetime and replay resistance here — as well as direct platform sessions, rather than either being duplicated per outcome.
+
 ### Non-Person Entity Identity Protection
 #### Cloud Workload Identities
 ##### Cloud Workload Identity Selection
