@@ -103,7 +103,7 @@ Detect converts the Protect pillar's defensive posture into active situational a
 ##### Time Drift Monitoring
 ## Respond
 
-Respond takes the findings that Detect produces and turns them into coordinated actions that contain, investigate, and neutralize threats before they affect mission capability. The domain is organized around three phases: incident preparation, incident detection, analysis, and investigation, and incident containment, recovery, and lessons learned. Preparation establishes the standing capability, including the incident response plan (IRP), team structure and training, security contacts, and automated notification workflows. The middle phase handles live incidents through automated ticket creation and enrichment, incident-scoped log analysis, evidence preservation, impact assessment, and severity-based escalation. The final phase executes containment and eradication through SOAR automation and isolation procedures, while reserving human approval for OT and safety-critical actions where automated response carries operational risk. A systemic lessons learned process closes each cycle, feeding improvements back into preparation so the program's response capability matures over time.
+Respond takes the findings that Detect produces and turns them into coordinated actions that contain, investigate, and neutralize threats before they affect mission capability. The domain is organized around three phases — incident preparation, incident detection, analysis, and investigation, and incident containment, recovery, and lessons learned — governed throughout by the incident response plan (IRP). Preparation establishes the standing capability, including team structure and training, security contacts, and automated notification workflows. The middle phase handles live incidents through automated ticket creation and enrichment, incident-scoped log analysis, evidence preservation, impact assessment, and severity-based escalation. The final phase executes containment and eradication through SOAR automation and isolation procedures, while reserving human approval for OT and safety-critical actions where automated response carries operational risk. A systemic lessons learned process closes each cycle, feeding improvements back into preparation so the program's response capability matures over time; the IRP is where the procedures each phase produces are consolidated into one authoritative document.
 
 ### Incident Preparation
 #### Incident Response Development
@@ -121,10 +121,6 @@ Respond takes the findings that Detect produces and turns them into coordinated 
 #### Incident Reporting and External Communications
 ##### Regulatory/AO Incident Reporting Workflow and Timelines
 ##### External Stakeholder and Authority Notification Procedures
-#### Incident Response Plan (IRP)
-##### IRP Development and Authoring
-##### IRP Review and Approval
-##### IRP Periodic Review and Revision
 ### Incident Detection, Analysis, and Investigation
 #### Automated Incident Creation and Enrichment [A]
 ##### Automated Incident Ticket Creation from Correlated Detection Alerts [A]
@@ -168,9 +164,14 @@ Respond takes the findings that Detect produces and turns them into coordinated 
 #### Systemic Lessons Learned Process
 ##### Lessons Learned Framework
 ##### Improvement Implementation Tracking
+### Incident Response Planning
+#### Incident Response Plan (IRP)
+##### IRP Development and Authoring
+##### IRP Review and Approval
+##### IRP Periodic Review and Revision
 ## Recover
 
-Recover returns affected systems and capabilities to a known good state after an incident, minimizing mission disruption and preserving continuity of operations. The domain covers backup automation and coverage, backup data protection, and recovery readiness as a connected whole. Backup automation and coverage ensures that in-scope systems, including OT and legacy assets, are backed up on a defined schedule and monitored for health and completeness. Backup data protection secures those backups through access controls, encryption, immutability, and geographic redundancy so that recovery data itself cannot be corrupted or destroyed by an adversary. Recovery readiness validates that the program can actually restore within its defined RTO and RPO objectives, exercising disaster recovery, manual fallback procedures, and the contingency plan (CP). The domain closes the Operate loop by restoring the defended baseline that the Protect pillar originally established.
+Recover returns affected systems and capabilities to a known good state after an incident, minimizing mission disruption and preserving continuity of operations. The domain covers backup automation and coverage, backup data protection, recovery readiness, and contingency planning as a connected whole. Backup automation and coverage ensures that in-scope systems, including OT and legacy assets, are backed up on a defined schedule and monitored for health and completeness. Backup data protection secures those backups through access controls, encryption, immutability, and geographic redundancy so that recovery data itself cannot be corrupted or destroyed by an adversary. Recovery readiness validates that the program can actually restore within its defined RTO and RPO objectives, exercising disaster recovery and manual fallback procedures. Contingency planning consolidates the objectives, procedures, and test results the other three areas produce into the contingency plan (CP), the domain's governing document. The domain closes the Operate loop by restoring the defended baseline that the Protect pillar originally established.
 
 ### Backup Automation and Coverage
 #### Backup Coverage Strategy
@@ -222,6 +223,7 @@ Recover returns affected systems and capabilities to a known good state after an
 ##### Manual Operational Procedure Documentation (per critical system/process)
 ##### Fail-Safe/Degraded-Mode Operational Training and Drills
 ##### Fallback Trigger Criteria and Activation Authority Definition
+### Contingency Planning
 #### Contingency Plan (CP)
 ##### CP Development and Authoring
 ##### CP Review and Approval

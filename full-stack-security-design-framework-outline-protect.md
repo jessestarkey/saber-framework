@@ -6,11 +6,11 @@ Protect covers the technical controls and security architecture that defend a pr
 
 ## Identity
 
-Identity establishes and verifies the digital identities of the people, workloads, and devices that operate across the program's environment, and it treats that verification as a security perimeter rather than a routine administrative function. Attackers frequently pursue identity as the shortest path to compromise, so the domain invests in proofing, credentialing, and continuous validation rather than a single authentication event. Its scope runs across four areas: the identity platform and its management, protection for human users, protection for non-person entities such as workloads and service accounts, and privileged access management. Person-entity controls span phishing-resistant authenticators, single sign-on, and adaptive, risk-based, and continuous authentication, while non-person controls address cloud workload identities, service accounts, and the detection and protection of secrets. Privileged access management adds just-in-time elevation, emergency access, and governed third-party support paths for the accounts that carry the most risk. The domain also reaches into physical and logical access convergence and OT and legacy device identity, so that identity assurance holds consistently across cyber-physical as well as conventional systems.
+Identity establishes and verifies the digital identities of the people, workloads, and devices that operate across the program's environment, and it treats that verification as a security perimeter rather than a routine administrative function. Attackers frequently pursue identity as the shortest path to compromise, so the domain invests in proofing, credentialing, and continuous validation rather than a single authentication event. Its scope runs across five areas: the identity platform and its management, protection for human users, protection for non-person entities such as workloads and service accounts, privileged access management, and the account management planning that ties the other four together. Person-entity controls span phishing-resistant authenticators, single sign-on, and adaptive, risk-based, and continuous authentication, while non-person controls address cloud workload identities, service accounts, and the detection and protection of secrets. Privileged access management adds just-in-time elevation, emergency access, and governed third-party support paths for the accounts that carry the most risk. The domain also reaches into physical and logical access convergence and OT and legacy device identity, so that identity assurance holds consistently across cyber-physical as well as conventional systems. Account management planning closes the domain by consolidating the proofing, credentialing, lifecycle, elevation, and access-review determinations the other four areas produce into the Account Management Plan (AMP), the single authoritative document each of them defers to.
 
 ### Identity Platform and Management
 
-Identity Platform and Management establishes the authoritative foundation every other identity control depends on: proofing and enrolling identities against an authoritative source, extending that trust to externally issued PKI credentials, and consolidating both onto a centralized, protected platform. From there it treats identity as a continuous obligation rather than a one-time provisioning event — synchronizing and deprovisioning against the authoritative source, remediating orphaned and duplicate accounts, managing and right-sizing entitlements through governed workflows, recertifying that access through periodic reviews, and converging physical and logical access — all governed by the Account Management Plan (AMP).
+Identity Platform and Management establishes the authoritative foundation every other identity control depends on: proofing and enrolling identities against an authoritative source, extending that trust to externally issued PKI credentials, and consolidating both onto a centralized, protected platform. From there it treats identity as a continuous obligation rather than a one-time provisioning event — synchronizing and deprovisioning against the authoritative source, remediating orphaned and duplicate accounts, managing and right-sizing entitlements through governed workflows, recertifying that access through periodic reviews, and converging physical and logical access. The determinations these outcomes produce feed into the domain's Account Management Plan (AMP), governed separately as its own capability alongside the determinations the other Identity capabilities contribute.
 
 #### Identity Proofing and Enrollment
 
@@ -23,7 +23,7 @@ Identity Platform and Management establishes the authoritative foundation every 
 
 ##### Identity Assurance Level Determination
 
-- **Description:** Determine the identity assurance level required for each identity (e.g. IAL1, IAL2, or IAL3) according to the sensitivity of the resources it will be permitted to access, and document the determination criteria in the AMP.
+- **Description:** Determine the Identity Assurance Level (IAL) required for each identity (e.g. IAL1, IAL2, or IAL3) according to the sensitivity of the resources it will be permitted to access, and document the determination criteria in the AMP.
 - **Control Type:** Process
 - **Cross-Cutting Discipline:** None
 - **Maturity Model:** Level 1 (Mandatory, required for ATO)
@@ -268,7 +268,7 @@ Identity Platform and Management establishes the authoritative foundation every 
 - **Level of Effort:** Moderate
 - **Cost:** One-Time: Moderate; Recurring: Moderate
 - **Time Estimation:** Medium-term (3–6 months)
-- **Supplemental Guidance:** This activity carries the outcome's AC-2(6) and AC-6 (partial) mappings and covers the human and effective-permissions analysis layer; it complements the non-person least-privilege activities Cloud Workload Identity Permissions and Service Account Least Privilege, which right-size the equivalent permissions for workloads and service accounts. Its AC-2(6) (partial) share is tracked jointly with Just in Time Access and OT/Legacy Scheduled Maintenance-Window Access (Privileged Access Management), which satisfy the same control's dynamic, time-bound privilege dimension through role activation and window-bound account enablement rather than continuous permission right-sizing. In an Air-Gapped/Isolated deployment, only the on-premises effective-permissions analysis applies; the CIEM sub-scope does not, since there is no cloud infrastructure to generate cloud entitlements to analyze.
+- **Supplemental Guidance:** This activity carries the outcome's AC-2(6) and AC-6 (partial) mappings and covers the human and effective-permissions analysis layer; it complements the non-person least-privilege activities Cloud Workload Identity Permissions, Service Account Least Privilege, and Agent Tool/API Access Scoping (AI Agent Identities), which right-size the equivalent permissions for workloads, service accounts, and AI agent identities. Its AC-2(6) (partial) share is tracked jointly with Just in Time Access and OT/Legacy Scheduled Maintenance-Window Access (Privileged Access Management), which satisfy the same control's dynamic, time-bound privilege dimension through role activation and window-bound account enablement rather than continuous permission right-sizing. In an Air-Gapped/Isolated deployment, only the on-premises effective-permissions analysis applies; the CIEM sub-scope does not, since there is no cloud infrastructure to generate cloud entitlements to analyze.
 
 #### Account Lifecycle and Identity Data Quality
 
@@ -472,50 +472,6 @@ Identity Platform and Management establishes the authoritative foundation every 
 - **Cost:** One-Time: Low; Recurring: Low
 - **Time Estimation:** Short-term (1–3 months)
 - **Supplemental Guidance:** This is the physical-credential analog of Orphaned and Dormant Account Remediation (Account Lifecycle and Identity Data Quality): it catches badges that outlived their subject's authorization because a separation was never propagated to the PACS, backstopping the automated provisioning-and-deprovisioning path the same way orphaned-account remediation backstops logical deprovisioning.
-
-#### Account Management Plan (AMP)
-
-- **Description:** The Account Management Plan (AMP) is the governing plan-type deliverable for the entire Identity Platform and Management capability, consolidating the determinations, criteria, and procedures produced across its outcomes into a single authoritative document. It is the concrete artifact that operationalizes the program's account-management policy and procedures, giving proofing, credentialing, lifecycle, and access-review activities one referenceable source rather than leaving their governing decisions scattered across separate outcomes.
-- **NIST Control Mapping:** AC-1 (partial)
-- **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
-- **Affected Components:** Identity platform
-- **Security Impact:** Moderate
-- **Supplemental Guidance:** The AMP is the single document into which earlier capability determinations consolidate rather than a plan authored in isolation: Identity Assurance Level Determination and Re-Proofing Triggers (Identity Proofing and Enrollment) each record their criteria "in the AMP," and Access Review Scope and Objectives (Access Reviews) documents its scope there as well. AC-1 is mapped partial because this outcome operationalizes the account-management slice of the access-control policy-and-procedures requirement; the broader AC-family policy is satisfied across other domains and the program's governance outcomes. AC-1 has no control enhancements defined in SP 800-53 Rev 5, so the base-control citation is already the maximum available specificity.
-
-##### AMP Development and Authoring
-
-- **Description:** Author the Account Management Plan, consolidating the assurance-level criteria, re-proofing triggers, access-review scope, and account-lifecycle procedures produced across the capability's outcomes into a single governing document.
-- **Control Type:** Documentation
-- **Cross-Cutting Discipline:** None
-- **Maturity Model:** Level 1 (Mandatory, required for ATO)
-- **ConMon Activity:** One-Time
-- **Level of Effort:** Moderate
-- **Cost:** One-Time: Moderate; Recurring: Low
-- **Time Estimation:** Short-term (1–3 months)
-- **Supplemental Guidance:** This activity is where the criteria produced by Identity Assurance Level Determination and Re-Proofing Triggers (Identity Proofing and Enrollment) and Access Review Scope and Objectives (Access Reviews) are captured; it is authored once those determinations exist and depends on them rather than defining them from scratch. Its One-Time issuance is thereafter kept current by AMP Periodic Review and Revision.
-
-##### AMP Review and Approval
-
-- **Description:** Route the drafted AMP through stakeholder review and secure formal approval from the accountable authority before it takes effect.
-- **Control Type:** Process
-- **Cross-Cutting Discipline:** None
-- **Maturity Model:** Level 1 (Mandatory, required for ATO)
-- **ConMon Activity:** Periodic (Event-Driven)
-- **Level of Effort:** Low
-- **Cost:** One-Time: Low; Recurring: Low
-- **Time Estimation:** Short-term (1–3 months)
-
-##### AMP Periodic Review and Revision
-
-- **Description:** Review the AMP on a defined cadence and revise it to reflect changes in the identity platform, account-management procedures, or governing requirements.
-- **Control Type:** Documentation
-- **Cross-Cutting Discipline:** None
-- **Maturity Model:** Level 1 (Mandatory, required for ATO)
-- **ConMon Activity:** Periodic (Annual)
-- **Level of Effort:** Low
-- **Cost:** One-Time: Low; Recurring: Low
-- **Time Estimation:** Short-term (1–3 months)
-- **Supplemental Guidance:** This activity supersedes the One-Time issuance produced by AMP Development and Authoring, keeping the plan current as the determinations it consolidates change over time.
 
 ### User Identity Protection
 
@@ -841,7 +797,7 @@ User Identity Protection governs how human identities authenticate, receive base
 
 ### Non-Person Entity Identity Protection
 
-Non-Person Entity Identity Protection extends the same proofing-to-continuous-trust discipline User Identity Protection applies to humans onto the workloads, service accounts, servers, and devices that authenticate without a person present. It establishes native, credential-free identity for cloud workloads and service accounts wherever the platform supports it, falls back to managed and vaulted credentials where it cannot, authenticates servers and services to each other through mutual TLS, and detects and protects the secrets that non-person authentication still depends on. Where a device or system cannot support any of this — legacy or OT equipment with no native identity capability — this capability closes that gap with network- and gateway-based compensating controls instead.
+Non-Person Entity Identity Protection extends the same proofing-to-continuous-trust discipline User Identity Protection applies to humans onto the workloads, service accounts, AI agents, servers, and devices that authenticate without a person present. It establishes native, credential-free identity for cloud workloads and service accounts wherever the platform supports it, falls back to managed and vaulted credentials where it cannot, governs the AI agents that act on the program's behalf as bounded, attributable identities layered on that base credential, authenticates servers and services to each other through mutual TLS, and detects and protects the secrets that non-person authentication still depends on. Where a device or system cannot support any of this — legacy or OT equipment with no native identity capability — this capability closes that gap with network- and gateway-based compensating controls instead.
 
 #### Cloud Workload Identities
 
@@ -874,7 +830,7 @@ Non-Person Entity Identity Protection extends the same proofing-to-continuous-tr
 - **Level of Effort:** Moderate
 - **Cost:** One-Time: Moderate; Recurring: Moderate
 - **Time Estimation:** Medium-term (3–6 months)
-- **Supplemental Guidance:** This activity carries the outcome's AC-6 (partial) mapping and is the workload counterpart to Permissions Management (Identities and Entitlements Lifecycle), whose guidance names it as one of the non-person least-privilege activities that right-size the equivalent permissions for workloads; it applies the same continuous, tool-driven right-sizing to workload identities that Permissions Management applies to human and effective permissions, distinct from Service Account Least Privilege, which does so for service accounts.
+- **Supplemental Guidance:** This activity carries the outcome's AC-6 (partial) mapping and is the workload counterpart to Permissions Management (Identities and Entitlements Lifecycle), whose guidance names it as one of the non-person least-privilege activities that right-size the equivalent permissions for workloads; it applies the same continuous, tool-driven right-sizing to workload identities that Permissions Management applies to human and effective permissions, distinct from Service Account Least Privilege, which does so for service accounts, and Agent Tool/API Access Scoping (AI Agent Identities), which does so for the tools, APIs, and data sources an AI agent identity may invoke.
 
 ##### Cloud Workload Identity Code Authentication Integration
 
@@ -931,7 +887,7 @@ Non-Person Entity Identity Protection extends the same proofing-to-continuous-tr
 - **Level of Effort:** Moderate
 - **Cost:** One-Time: Moderate; Recurring: Moderate
 - **Time Estimation:** Medium-term (3–6 months)
-- **Supplemental Guidance:** This activity carries the outcome's AC-6 (partial) mapping and is the service-account counterpart to Permissions Management (Identities and Entitlements Lifecycle), whose guidance names it as one of the two non-person least-privilege activities alongside Cloud Workload Identity Permissions; it applies the same continuous, tool-driven right-sizing to service accounts that Cloud Workload Identity Permissions applies to workload identities and Permissions Management applies to human and effective permissions.
+- **Supplemental Guidance:** This activity carries the outcome's AC-6 (partial) mapping and is the service-account counterpart to Permissions Management (Identities and Entitlements Lifecycle), whose guidance names it as one of the non-person least-privilege activities alongside Cloud Workload Identity Permissions and Agent Tool/API Access Scoping (AI Agent Identities); it applies the same continuous, tool-driven right-sizing to service accounts that Cloud Workload Identity Permissions applies to workload identities, Agent Tool/API Access Scoping applies to AI agent tool and API access, and Permissions Management applies to human and effective permissions.
 
 ##### Certificate-Based Credentials
 
@@ -968,6 +924,75 @@ Non-Person Entity Identity Protection extends the same proofing-to-continuous-tr
 - **Cost:** One-Time: Moderate; Recurring: Low
 - **Time Estimation:** Medium-term (3–6 months)
 - **Supplemental Guidance:** This activity is the service-account fallback analog that Cloud Workload Identity Code Authentication Integration (Cloud Workload Identities) names as its counterpart: where that integration wires code to the native platform mechanism, this one wires code to the certificate store or vaulted secret established by Certificate-Based Credentials and Client Secret Fallback, keeping the credential out of configuration and source in either case.
+
+#### AI Agent Identities
+
+- **Description:** AI Agent Identities governs the autonomous and semi-autonomous AI agents the program runs as first-class non-person identities, layering agent-specific controls on top of the base credential an agent must already hold — a native cloud workload identity from Cloud Workload Identities or a governed service account from Application and Service Account Identities — rather than re-establishing that base identity itself. Register each agent as its own governed identity, issue it short-lived task-scoped credentials, continuously right-size the tools and data sources it may reach, bind its actions to the principal that invoked them, and gate its high-risk actions behind human approval. Treat the agent as a bounded, attributable actor whose blast radius, reachable capabilities, and irreversible actions are all constrained by design, so that a manipulated or misbehaving agent cannot act beyond the task it was given.
+- **NIST Control Mapping:** AC-6 (partial), AU-10 (partial), AC-3(2) (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
+- **Affected Components:** Compute, Identity platform, Application/API
+- **Security Impact:** High
+- **Supplemental Guidance:** IA-9 (Service Identification and Authentication) is deliberately not claimed here: an AI agent authenticates using the base non-person identity established by Cloud Workload Identities or Application and Service Account Identities, so the service-identification-and-authentication control those outcomes track jointly with Server and Services Authentication is already satisfied before this outcome begins, and extending that three-way joint claim to a fourth outcome would double-count the same authentication rather than describe a distinct one — this outcome adds an agent-governance layer above that identity, not a new service identity. AC-6 (Least Privilege) is partial because Agent Tool/API Access Scoping right-sizes which tools, APIs, and data sources an agent identity may invoke — the tool-calling counterpart that joins Cloud Workload Identity Permissions (Cloud Workload Identities), Service Account Least Privilege (Application and Service Account Identities), and Permissions Management (Identities and Entitlements Lifecycle) as the fourth non-person and human least-privilege activity tracked jointly to satisfy the control. AU-10 (Non-Repudiation) is cited at the base-control level for Delegated Authority Attribution, which binds each agent action to the human or system principal that invoked it; the base control is the closest fit because its own definition already covers "a process acting on behalf of an individual" performing an action — precisely the agent on-behalf-of chain — while its Rev 5 enhancements narrow to concerns this activity does not own (AU-10(1) and AU-10(2) bind and validate an information producer's identity to produced data, AU-10(3) maintains chain of custody as information transfers between organizations, and AU-10(4) validates a reviewer's identity), none describing agent action attribution more precisely than the base. AC-3(2) (Dual Authorization) is partial because High-Risk Action Human Approval Gate requires a second, human approver before an agent executes a defined set of high-risk or irreversible actions, while the broader enforcement of access restrictions is satisfied across other outcomes. Deployment Type spans Cloud, On-Premises, Hybrid, and Air-Gapped/Isolated because AI agents run wherever their host compute runs — including locally hosted models inside an isolated enclave, where task-scoped issuance, tool scoping, attribution, and human approval gating all still apply — and Cyber-Physical System (OT/ICS) is excluded because OT and legacy device identity is owned by OT/Legacy Device Identity Controls.
+
+##### Agent Identity Registration
+
+- **Description:** Provision each AI agent as its own governed non-person identity — never a person account or a shared generic service account — recording its owning team, purpose, underlying model, and the tools and data sources it is authorized to reach, and document the registration process in the AMP.
+- **Control Type:** Process
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This is the governed-provisioning decision the rest of the outcome builds on — the agent-specific counterpart to Service Account Creation (Application and Service Account Identities) and Cloud Workload Identity Selection (Cloud Workload Identities) — naming the agent as its own identity rather than disguising it as a person account or a shared generic service account. It carries no independent control citation of its own; the agent still authenticates through the base credential owned by those outcomes, and the identity registered here is then bounded by Task-Scoped Credential Issuance, Agent Tool/API Access Scoping, Delegated Authority Attribution, and High-Risk Action Human Approval Gate.
+
+##### Task-Scoped Credential Issuance
+
+- **Description:** Issue each agent short-lived, task- or session-scoped credentials sized to the job at hand rather than a standing broad role, so that a manipulated or misbehaving agent's blast radius is bounded to that session.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This activity is a provisioning-and-foundation control that carries no independent outcome-level citation: it deliberately does not extend the AC-2(6) (Dynamic Privilege Management) joint tracking that Permissions Management (Identities and Entitlements Lifecycle), Just in Time Access, and OT/Legacy Scheduled Maintenance-Window Access (both Privileged Access Management) already share, since those govern time-bound elevation of a human's standing privilege rather than the per-session sizing of an agent's credential. The short-lived credential it issues is the scoped, task-bound credential that High-Risk Action Human Approval Gate then gates at the action level, and it is sized against the tool and data-source scope maintained by Agent Tool/API Access Scoping.
+
+##### Agent Tool/API Access Scoping
+
+- **Description:** Continuously right-size which tools, APIs, and data sources each agent identity may invoke, removing unused and excessive tool grants so that an agent can reach only the capabilities its task requires.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Moderate
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This activity carries the outcome's AC-6 (partial) mapping and is the tool-calling analog of Cloud Workload Identity Permissions (Cloud Workload Identities) and Service Account Least Privilege (Application and Service Account Identities): where those right-size the platform permissions of workload and service-account identities and Permissions Management (Identities and Entitlements Lifecycle) does the same for human and effective permissions, this activity applies the same continuous, tool-driven right-sizing to which tools, APIs, and data sources an AI agent identity may invoke, joining those three as the fourth co-claimant of AC-6 across the non-person and human least-privilege activities.
+
+##### Delegated Authority Attribution
+
+- **Description:** Bind every agent action back to the human or system principal that invoked it through an on-behalf-of chain, so that each action is attributable to an accountable party rather than to the agent alone.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This activity carries the outcome's AU-10 (partial) mapping. AU-10 (Non-Repudiation) is cited at the base-control level because its definition already covers "a process acting on behalf of an individual" performing an action — exactly the agent on-behalf-of chain this activity builds — while its Rev 5 enhancements narrow to bindings this activity does not own: AU-10(1) and AU-10(2) bind and validate an information producer's identity to produced data, AU-10(3) maintains chain of custody as information moves between organizations, and AU-10(4) validates a reviewer's identity, none describing action attribution more precisely than the base. It is partial because the underlying audit-logging infrastructure that captures and retains these attribution records is owned elsewhere, while this activity owns only the binding of each agent action to its invoking principal.
+
+##### High-Risk Action Human Approval Gate
+
+- **Description:** Require a human-in-the-loop approval before an agent executes any action in a defined set of high-risk or irreversible operations, rather than permitting fully autonomous execution.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Moderate
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This activity carries the outcome's AC-3(2) (Dual Authorization) (partial) mapping and is distinct from Just in Time Access (Privileged Access Management): Just in Time Access governs identity elevation — whether a human may hold a privileged role for a bounded window — whereas this activity gates action-level execution for an agent identity that already holds its scoped, task-bound credential from Task-Scoped Credential Issuance, requiring a human approver before a defined set of high-risk or irreversible actions run. It is closer in kind to a change-approval workflow or step-up authentication than to JIT role activation, so it should not be read as redundant with the privileged-access elevation path. It is partial because it enforces dual authorization only for the enumerated high-risk agent actions, not as a blanket second-approver requirement across all access.
 
 #### Server and Services Authentication
 
@@ -1092,7 +1117,7 @@ Non-Person Entity Identity Protection extends the same proofing-to-continuous-tr
 - **Time Estimation:** Short-term (1–3 months)
 - **Supplemental Guidance:** This activity is the human-workflow and tooling-integration layer that prevents a secret from being hardcoded in the first place, distinct from NPE Credential Vault Integration, which owns the vault plumbing itself, and from Agentless Scanning (Secrets and Credentials Detection), which is the safety net that catches whatever slips through this workflow. Its pre-commit hooks are a local guardrail for the developer rather than the authoritative pipeline scan Agentless Scanning provides, so the two reinforce each other rather than duplicate.
 
-##### Secrets Continuous Monitoring (secrets-consumption/rotation layer; complements data pillar vault-infrastructure monitoring)
+##### Secrets Continuous Monitoring
 
 - **Description:** Continuously monitor how non-person entities consume and rotate vaulted secrets — verifying that rotation occurs on schedule, that secrets are retrieved from the vault as intended, and that access patterns are not anomalous — distinct from the data pillar's monitoring of the vault infrastructure itself.
 - **Control Type:** Technical
@@ -1474,9 +1499,90 @@ Privileged Access Management governs the smaller set of identities and sessions 
 - **Time Estimation:** Medium-term (3–6 months)
 - **Supplemental Guidance:** This activity carries the outcome's AC-17(1) (partial) mapping — employing automated mechanisms to monitor and control the vendor's remote session — and the monitor-provider-compliance dimension of its PS-7 (partial) mapping, closing the loop on external support access the way Maintenance Session Monitoring and Recording and Emergency Account Monitoring and Alerting do for their respective access types. It draws on the remote-access and audit-logging controls (AC-17, AU-3, AU-6) owned by the Network and Operate content rather than defining its own, and is not tagged Automate because it is an ongoing observability capability over the session rather than a pipeline gate that replaces a discrete manual review step.
 
+### Account Management Planning
+
+Account Management Planning consolidates the account-management determinations produced across all four of the domain's other capabilities — Identity Platform and Management, User Identity Protection, Non-Person Entity Identity Protection, and Privileged Access Management — into a single governing document rather than leaving each capability's criteria, thresholds, and procedures scattered across separate outcomes. It exists because proofing levels, authenticator policy, session lifetimes, service-account provisioning, OT credential-rotation schedules, just-in-time elevation eligibility, and emergency-access procedures are all account-management decisions in substance, even though they are made by different capabilities; the Account Management Plan (AMP) is where they become one referenceable, AO-facing artifact. Where the preceding four capabilities each answer a different question about identity — platform, user, non-person entity, or privileged access — this capability answers where all of their governing decisions ultimately live. It spans both authoring that document and verifying the platform still matches it: the Account Management Plan (AMP) outcome produces and maintains the governing document itself, while AMP Compliance Verification periodically checks that identity-platform and PAM tool configuration have not drifted from what it documents.
+
+#### Account Management Plan (AMP)
+
+- **Description:** The Account Management Plan (AMP) is the governing plan-type deliverable for the Identity domain, consolidating the determinations, criteria, and procedures produced across all four of its capabilities — Identity Platform and Management, User Identity Protection, Non-Person Entity Identity Protection, and Privileged Access Management — into a single authoritative document. It is the concrete artifact that operationalizes the program's account-management policy and procedures, giving proofing, credentialing, authentication, lifecycle, elevation, and access-review activities one referenceable source rather than leaving their governing decisions scattered across separate capabilities.
+- **NIST Control Mapping:** AC-1 (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
+- **Affected Components:** Identity platform
+- **Security Impact:** Moderate
+- **Supplemental Guidance:** The AMP is the single document into which determinations from across the domain consolidate rather than a plan authored in isolation: Identity Assurance Level Determination and Re-Proofing Triggers (Identity Proofing and Enrollment) and Access Review Scope and Objectives (Access Reviews) record their criteria there from Identity Platform and Management; Phishing-Resistant Authenticator Selection (PIV/CAC/FIDO2) (User Authentication Controls) and Session and Token Lifetime Policy (Continuous Authentication) do so from User Identity Protection; Service Account Creation (Application and Service Account Identities) and Credential Rotation via Maintenance Windows (OT/Legacy Device Identity Controls) do so from Non-Person Entity Identity Protection; and Time-Bound Role Eligibility Configuration (Just in Time Access) and Emergency Access Account Creation (Emergency Access) do so from Privileged Access Management. AC-1 is mapped partial because this outcome operationalizes the account-management slice of the access-control policy-and-procedures requirement; the broader AC-family policy is satisfied across other domains and the program's governance outcomes. AC-1 has no control enhancements defined in SP 800-53 Rev 5, so the base-control citation is already the maximum available specificity.
+
+##### AMP Development and Authoring
+
+- **Description:** Author the Account Management Plan, consolidating the assurance-level criteria, authenticator policy, service-account and OT credential-rotation procedures, and privileged-elevation eligibility produced across the domain's four capabilities into a single governing document.
+- **Control Type:** Documentation
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** One-Time
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity is where the determinations produced across all four Identity capabilities are captured — including Identity Assurance Level Determination and Re-Proofing Triggers (Identity Proofing and Enrollment), Phishing-Resistant Authenticator Selection (PIV/CAC/FIDO2) (User Authentication Controls), Service Account Creation (Application and Service Account Identities), and Time-Bound Role Eligibility Configuration (Just in Time Access) among others; it is authored once those determinations exist and depends on them rather than defining them from scratch. Its One-Time issuance is thereafter kept current by AMP Periodic Review and Revision.
+
+##### AMP Review and Approval
+
+- **Description:** Route the drafted AMP through stakeholder review and secure formal approval from the accountable authority before it takes effect.
+- **Control Type:** Process
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+
+##### AMP Periodic Review and Revision
+
+- **Description:** Review the AMP on a defined cadence and revise it to reflect changes in the identity platform, account-management procedures, or governing requirements.
+- **Control Type:** Documentation
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Annual)
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity supersedes the One-Time issuance produced by AMP Development and Authoring, keeping the plan current as the determinations it consolidates across the domain's four capabilities change over time.
+
+#### AMP Compliance Verification
+
+- **Description:** AMP Compliance Verification periodically audits identity-platform configuration, PAM tool settings, and account-management procedures across all four of the domain's capabilities against what the AMP documents, surfacing drift between the written policy and what is actually implemented. Where AMP Development and Authoring and AMP Periodic Review and Revision keep the plan document itself current, this outcome keeps the platform honest against that document rather than assuming written policy and live configuration stay in sync on their own.
+- **NIST Control Mapping:** CA-7 (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
+- **Affected Components:** Identity platform
+- **Security Impact:** Moderate
+- **Supplemental Guidance:** CA-7 (Continuous Monitoring) is mapped partial because this outcome owns only the identity/account-management slice of the program's continuous monitoring obligation — verifying that authenticator policy, service-account provisioning, privileged-elevation eligibility, and the other AMP-documented determinations hold true in the live identity platform and PAM tool — while organization-wide continuous monitoring across all control families is owned by the Operate pillar's detection and ConMon capabilities. This outcome consumes the event-level telemetry those Operate capabilities produce (e.g., Comprehensive Audit Logging) as an input for periodic reconciliation rather than generating its own logging pipeline.
+
+##### AMP-to-Configuration Reconciliation
+
+- **Description:** Compare live identity-platform, PAM tool, and account-management configuration against the determinations the AMP documents — assurance-level criteria, authenticator policy, role eligibility and duration, credential-rotation cadence, and similar — and produce a variance report identifying where implementation has drifted from the written plan.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Periodic (Quarterly)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** Tagged Automate because this replaces a manual, document-by-document comparison with a tool-driven reconciliation between the AMP's documented determinations and the identity platform's and PAM tool's actual configuration state, run on a repeatable cadence rather than only when someone thinks to check.
+
+##### AMP Compliance Finding Remediation and Escalation
+
+- **Description:** Track each variance AMP-to-Configuration Reconciliation identifies through to remediation, and escalate findings that remain unresolved past a defined threshold to the accountable authority for risk acceptance or corrective action.
+- **Control Type:** Process
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This is the closing half of the reconciliation loop AMP-to-Configuration Reconciliation opens: a variance that is identified but never tracked to resolution is no more useful than not checking at all, so this activity owns the finding's lifecycle from detection through remediation or documented risk acceptance.
+
 ## Endpoint
 
-Endpoint secures the physical and virtual compute surfaces where identity assertions are exercised and where intrusions most often begin. The domain treats every managed device, image, and platform service as an asset that must be discovered, hardened, monitored, and eventually retired under control. Its scope moves through the asset lifecycle: inventory and discovery, secure provisioning and change control, baseline configuration standards, ongoing policy orchestration, and endpoint protection, detection, and response. Baseline work establishes secure compute, storage, platform-service, and OT and legacy device configurations, and the monitoring capabilities detect drift away from those baselines and drive remediation. Endpoint protection and endpoint detection and response provide the active defenses on the device itself, including behavioral anti-malware, host firewalls, EDR and XDR, and device isolation. Vulnerability and patch management, together with compensating controls for unpatchable and legacy assets, close the gap where a device cannot be brought fully to standard.
+Endpoint secures the physical, virtual, and cloud-hosted compute surfaces where identity assertions are exercised and where intrusions most often begin. The domain treats every managed device, image, and platform service as an asset that must be discovered, hardened, monitored, and eventually retired under control. Its scope moves through the asset lifecycle: inventory and discovery, secure provisioning and change control, baseline configuration standards, ongoing policy orchestration, endpoint protection, detection, and response, and the configuration management planning that consolidates how those provisioning, baseline, and drift-monitoring decisions get documented. Baseline work establishes secure compute, storage, platform-service, and OT and legacy device configurations, and the monitoring capabilities detect drift away from those baselines and drive remediation. Endpoint protection and endpoint detection and response provide the active defenses on the device itself, including behavioral anti-malware, host firewalls, EDR and XDR, and device isolation. Vulnerability and patch management, together with compensating controls for unpatchable and legacy assets, close the gap where a device cannot be brought fully to standard.
 
 ### Asset Management
 
@@ -1664,7 +1770,7 @@ Asset Management establishes the authoritative inventory of every endpoint asset
 
 ### Asset Lifecycle
 
-Asset Lifecycle governs an asset from the moment it is provisioned through every subsequent change until it is decommissioned, applying secure-by-default provisioning, change approval and risk assessment, and decommissioning governance to the inventory Asset Management already established. It closes the gap between discovering what exists and controlling how it changes, so that no compute, storage, or platform-service resource is provisioned, modified, or retired outside a documented, approved process. The Configuration Management Plan (CMP) is the governing deliverable this capability produces and periodically revises, and the provisioning, change-control, and decommissioning activities throughout the capability document their policies and procedures there.
+Asset Lifecycle governs an asset from the moment it is provisioned through every subsequent change until it is decommissioned, applying secure-by-default provisioning, change approval and risk assessment, and decommissioning governance to the inventory Asset Management already established. It closes the gap between discovering what exists and controlling how it changes, so that no compute, storage, or platform-service resource is provisioned, modified, or retired outside a documented, approved process. The provisioning, change-control, and decommissioning determinations this capability produces feed into the domain's Configuration Management Plan (CMP), governed separately as its own capability.
 
 #### Secure Resource Provisioning
 ##### Secure-By-Default Provisioning
@@ -1677,10 +1783,6 @@ Asset Lifecycle governs an asset from the moment it is provisioned through every
 #### Resource Decommissioning Governance
 ##### Secure Decommissioning Procedures
 ##### Orphaned Resource Detection
-#### Configuration Management Plan (CMP)
-##### CMP Development and Authoring
-##### CMP Review and Approval
-##### CMP Periodic Review and Revision
 ### Baseline Configuration Standards
 #### Secure Configurations
 ##### Architecture Frameworks
@@ -1767,6 +1869,11 @@ Asset Lifecycle governs an asset from the moment it is provisioned through every
 ##### Device Isolation
 ##### File Response
 ##### Live Response
+### Configuration Management Planning
+#### Configuration Management Plan (CMP)
+##### CMP Development and Authoring
+##### CMP Review and Approval
+##### CMP Periodic Review and Revision
 ## Network
 
 Network controls the flow of data across system boundaries and limits how far a compromise can spread once it occurs. The domain provides the segmentation and boundary enforcement that keeps an endpoint or identity failure from moving laterally through the environment. Its scope covers three areas: network management and segmentation, network boundary security, and network visibility. Segmentation work ranges from centralized policy enforcement through macro and micro segmentation to IT and OT zone and conduit models and network access control, so that both conventional and cyber-physical segments are governed. Boundary security assembles private connectivity, firewalls, DDoS protection, web application firewalls, secure remote access, unidirectional gateways, cross domain solutions, and the ports, protocols, and services matrix into a layered perimeter. Network visibility then adds intrusion detection and prevention, trusted and private DNS services, and passive monitoring for OT segments, giving the operate pillar the telemetry it depends on.
