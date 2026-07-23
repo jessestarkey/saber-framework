@@ -1773,37 +1773,357 @@ Asset Management establishes the authoritative inventory of every endpoint asset
 Asset Lifecycle governs an asset from the moment it is provisioned through every subsequent change until it is decommissioned, applying secure-by-default provisioning, change approval and risk assessment, and decommissioning governance to the inventory Asset Management already established. It closes the gap between discovering what exists and controlling how it changes, so that no compute, storage, or platform-service resource is provisioned, modified, or retired outside a documented, approved process. The provisioning, change-control, and decommissioning determinations this capability produces feed into the domain's Configuration Management Plan (CMP), governed separately as its own capability.
 
 #### Secure Resource Provisioning
+
+- **Description:** Secure Resource Provisioning ensures that every compute, storage, and platform-service resource enters the environment already in a hardened state, applying secure configuration settings by default at the moment of provisioning rather than relying on post-deployment remediation to close the gap. It pairs the automated provisioning mechanisms that bake secure defaults into every new resource with an approval gate that confirms the secure baseline before a resource is deployed, so that no asset is stood up in an insecure default state. This is the entry point of the asset lifecycle, establishing the secure starting posture on which Asset Lifecycle Change Control and every downstream Endpoint protective control then build.
+- **NIST Control Mapping:** CM-6(1) (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
+- **Affected Components:** Compute, Storage/Database, Network Infrastructure, Application/API
+- **Security Impact:** High
+- **Supplemental Guidance:** CM-6(1) (Automated Management, Application, and Verification of Configuration Settings) is cited rather than the CM-6 base control because Secure-By-Default Provisioning applies secure configuration settings through automated provisioning mechanisms — infrastructure-as-code modules, hardened base images, and landing-zone guardrails — rather than the manual baseline application that keeps Identity Platform Protection's CM-6 (partial) citation (Identity domain) at the base level; the two are independent claims on different asset classes and different control levels, and are not tracked jointly. It is partial because this outcome carries only the provisioning-time automated *application* of secure defaults for general compute, storage, and platform-service resources, while the ongoing automated *management and verification* dimensions of CM-6(1) — continuous baseline enforcement and drift detection — are carried by the domain's Baseline Configuration Standards capability. Provisioning Approval Workflows carries no independent control citation of its own; it is the approval gate that confirms the CM-6(1) secure baseline is present before deployment rather than a distinct control. Cyber-Physical System (OT/ICS) is excluded from Deployment Type because this capability governs provisioning of compute, storage, and platform-service resources, not the OT and legacy devices covered by OT/Legacy Passive Protocol-Aware Discovery, which are not provisioned through these mechanisms.
+
 ##### Secure-By-Default Provisioning
+
+- **Description:** Configure the provisioning mechanisms — infrastructure-as-code modules, hardened base images, and landing-zone guardrails — so that every compute, storage, and platform-service resource is created with secure configuration settings applied by default, and document the required secure defaults in the CMP.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** High
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This activity carries the outcome's CM-6(1) (partial) mapping and is tagged Automate because tool-driven provisioning templates and guardrails apply the secure baseline automatically at creation, replacing the manual post-provisioning hardening that would otherwise be required on every new resource. The secure defaults it enforces are the design decision documented in the CMP; the continuous verification that those settings do not drift after provisioning is owned by the Baseline Configuration Standards capability rather than here.
+
 ##### Provisioning Approval Workflows
+
+- **Description:** Establish the approval workflow that reviews and authorizes a resource provisioning request — confirming the secure-by-default baseline and required tags are in place — before the resource is deployed, and document the approval process in the CMP.
+- **Control Type:** Process
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries no independent control citation; it is the human approval gate that confirms Secure-By-Default Provisioning's CM-6(1) secure baseline before a resource is deployed, in the same way Agent Identity Registration (AI Agent Identities, Identity domain) is a governed-provisioning step that relies on the controls around it rather than citing one itself. It is event-driven and Level 2 because the approval is exercised per provisioning request and strengthens the provisioning gate rather than establishing the secure baseline the mandatory Secure-By-Default Provisioning activity provides.
+
 #### Asset Lifecycle Change Control
+
+- **Description:** Asset Lifecycle Change Control governs every modification to a provisioned compute, storage, or platform-service asset after it enters the inventory, ensuring that no change reaches a resource without being reviewed, risk-assessed, approved, and validated against the secure baseline. It spans the standard change path — approval, impact analysis, and post-change validation — and an expedited emergency path that trades pre-approval for mandatory retrospective review, so that urgent changes are still captured by the change-control record rather than bypassing it. This is what keeps the secure posture Secure Resource Provisioning establishes from eroding one undocumented change at a time.
+- **NIST Control Mapping:** CM-3 (full), CM-3(2) (full), CM-4 (full)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
+- **Affected Components:** Compute, Storage/Database, Network Infrastructure, Application/API
+- **Security Impact:** High
+- **Supplemental Guidance:** CM-3 (Configuration Change Control) is cited at the base and marked full because Change Approval Workflow and Emergency Change Process together constitute the change-control process itself — reviewing, approving or disapproving, documenting, and, for emergencies, expediting with retrospective review — and no other outcome in the framework contributes to that obligation for the program's compute, storage, and platform-service assets. CM-3(2) (Testing, Validation, and Documentation of Changes) is cited for Post-Change Configuration Validation, which tests and validates each change and confirms it did not deviate from the secure baseline before the change record is closed. CM-4 (Impact Analyses) is a distinct base control, not a CM-3 enhancement, and is cited for Change Risk Assessment, which analyzes a proposed change's security impact prior to implementation; neither of CM-4's enhancements (separate test environments, verification of controls) describes a pre-change risk analysis more precisely than the base control's intent, so CM-4 is cited at the base. Cyber-Physical System (OT/ICS) is excluded from Deployment Type for the same reason as Secure Resource Provisioning — this capability governs compute, storage, and platform-service assets rather than the OT and legacy devices covered by OT/Legacy Passive Protocol-Aware Discovery.
+
 ##### Change Approval Workflow
+
+- **Description:** Establish the change approval workflow that routes every proposed change to a provisioned asset through review and documented approval or disapproval — coordinated through the configuration control board — before the change is implemented, and document the workflow in the CMP.
+- **Control Type:** Process
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's CM-3 (full) base obligation — the review, approval, and documentation process that governs changes to provisioned assets — and consumes the impact analysis Change Risk Assessment produces as an input to the approval decision. It is event-driven because approvals are exercised per change request rather than on a fixed cadence.
+
 ##### Change Risk Assessment
+
+- **Description:** Analyze each proposed change to determine its potential security impact — affected components, blast radius, and control implications — prior to implementation, and document the impact-analysis criteria and results in the CMP so the approval decision rests on an assessed risk.
+- **Control Type:** Process
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's CM-4 (full) mapping — the impact analysis performed before a change is implemented — and its output is the risk input the Change Approval Workflow weighs when approving or disapproving a change. It is not tagged Automate because the impact analysis is an analytical determination rather than a tool-driven scan or gate, even where dependency-mapping tooling assists it.
+
 ##### Post-Change Configuration Validation
+
+- **Description:** After a change is implemented, validate that it applied as intended and that the asset still conforms to its secure baseline — running post-change configuration and compliance checks — before the change record is closed, capturing the validation result in the change record.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This activity carries the outcome's CM-3(2) mapping and is tagged Automate because tool-driven post-change configuration and compliance validation replaces the manual verification that a change applied correctly and did not drift the asset off its secure baseline; the baseline it validates against is the one Secure-By-Default Provisioning establishes and the Baseline Configuration Standards capability maintains.
+
 ##### Emergency Change Process
+
+- **Description:** Define the expedited change path for urgent changes that cannot wait for the standard approval cycle, requiring documented justification at implementation and mandatory retrospective review and impact analysis afterward, and document the emergency-change criteria and after-the-fact review requirement in the CMP.
+- **Control Type:** Process
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries part of the outcome's CM-3 (full) obligation — the emergency variant of configuration change control — and is cited to the CM-3 base rather than an enhancement because SP 800-53 Rev 5 provides no CM-3 enhancement specific to expedited or after-the-fact emergency changes; the base control's change-control intent, applied with retrospective rather than prior review, is the most precise available citation. The retrospective review it requires reuses the same Change Approval Workflow and Change Risk Assessment steps applied after implementation rather than before.
+
 #### Resource Decommissioning Governance
+
+- **Description:** Resource Decommissioning Governance ensures that no compute, storage, or platform-service resource leaves the environment without being securely sanitized, deallocated, and stripped of every access path it held, so that neither residual data nor a lingering credential survives its retirement. It also continuously finds resources that still exist in the inventory but have outlived a valid owner, purpose, or business justification — orphaned resources — so they are reconciled back to an owner or driven into the decommissioning process rather than persisting as unaccountable, unmonitored attack surface. This is the terminal stage of the asset lifecycle, closing out the secure posture Secure Resource Provisioning establishes and Asset Lifecycle Change Control sustains so that retirement is as governed as provisioning and change.
+- **NIST Control Mapping:** MP-6 (partial), MP-6(1) (partial), CM-8 (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
+- **Affected Components:** Compute, Storage/Database, Network Infrastructure, Application/API
+- **Security Impact:** High
+- **Supplemental Guidance:** MP-6 (Media Sanitization) is cited at the base for the sanitization action itself — wiping and reclaiming a decommissioned resource so no residual data survives — and MP-6(1) (Review, Approve, Track, Document, and Verify) for the governed procedure that reviews, approves, tracks, documents, and verifies each sanitization action; both are marked partial because this outcome sanitizes the program's compute, storage, and platform-service resources on retirement rather than the full physical-media-disposal breadth MP-6 also spans, and because the access-reclamation dimension of decommissioning — revoking the retired resource's identities, keys, and network access so no access path survives — relies on the Identity pillar's deprovisioning controls rather than being independently controlled here. CM-8 (System Component Inventory) is cited at the base and marked partial for Orphaned Resource Detection as an independent claim, distinct from the CM-8/CM-8(3) joint tracking the Asset Management discovery outcomes carry: those outcomes detect components that are unrecorded or unauthorized — present in the environment but absent from the inventory — whereas an orphaned resource is fully recorded and was authorized and has simply outlived a valid owner, purpose, or justification, so keeping the inventory accurate here means detecting and clearing these stale records rather than surfacing newly found ones. This is the same base control claimed independently by an unrelated, clearly-scoped outcome, in the manner CM-6 is claimed independently by Secure Resource Provisioning and by Identity Platform Protection; it is neither a third voice in the discovery outcomes' joint claim nor a share of the CM-8(4) accountability-tag obligation Resource Tagging and Ownership Strategy owns in full. Cyber-Physical System (OT/ICS) is excluded from Deployment Type for the same reason as the sibling Asset Lifecycle outcomes — this capability governs compute, storage, and platform-service resources rather than the OT and legacy devices covered by OT/Legacy Passive Protocol-Aware Discovery, which are retired through vendor and physical processes rather than these mechanisms.
+
 ##### Secure Decommissioning Procedures
+
+- **Description:** Establish the procedure that securely retires a resource — sanitizing or wiping its storage so no residual data remains, deallocating the resource, and reclaiming the identities, keys, and network access it held — and that tracks, documents, and verifies each retirement, documenting the decommissioning and sanitization requirements in the CMP.
+- **Control Type:** Process
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's MP-6 (partial) and MP-6(1) (partial) mappings — the sanitization action and the review/approve/track/document/verify governance around it — and is scoped to the logical teardown of compute, storage, and platform-service resources; the reclamation of the retired resource's identities, keys, and network access is executed through the Identity pillar's deprovisioning controls, which is why the MP-6 mappings are partial rather than full. It is not tagged Automate because the deliverable is the governed procedure itself rather than a tool-driven enforcement mechanism, even where crypto-erase or automated deprovisioning tooling carries out the sanitization the procedure requires, and it is event-driven because sanitization and reclamation are exercised per retirement rather than on a fixed cadence.
+
 ##### Orphaned Resource Detection
+
+- **Description:** Deploy tool-driven detection that continuously scans the inventory for resources that still exist but have lost a valid owner, purpose, or business justification — stale, unattributed, or long-idle resources — and route each finding back to an owner for reconciliation or into the decommissioning procedure, documenting the orphaned-resource criteria and disposition in the CMP.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This activity carries the outcome's independent CM-8 (partial) mapping and is tagged Automate because tool-driven scanning of the inventory for unowned, purposeless, or long-idle resources replaces the manual audit that would otherwise be needed to find them; the resources it surfaces are recorded and were authorized, distinguishing this detection from the discovery outcomes' CM-8(3) hunt for unrecorded or unauthorized components. Findings are dispositioned by reconciling the resource back to an accountable owner — drawing on the ownership metadata Resource Tagging and Ownership Strategy maintains — or by driving it into Secure Decommissioning Procedures for retirement, closing the loop between detection and decommissioning. It is Level 2 because the mandatory inventory obligation is already met by Asset Management, while clearing recorded resources that have outlived their purpose strengthens accountability and reduces attack surface rather than independently gating ATO.
+
 ### Baseline Configuration Standards
+
+Baseline Configuration Standards defines what a secure configuration actually looks like for every class of asset the program operates, translating architecture and configuration frameworks into concrete, deployable baselines — golden images, IaC templates, and cloud landing zones — that Asset Lifecycle's Secure Resource Provisioning applies at creation and that Endpoint Policy Orchestration continuously monitors for drift thereafter. It spans compute, storage, platform-service and application, and OT and legacy device baselines, adapting the same secure-by-design discipline to each asset class's constraints, so that a container golden image and an OT vendor hardening guide both express the same underlying intent even though they look nothing alike. Where Secure Resource Provisioning answers how a resource gets its secure defaults, this capability answers what those defaults are.
+
 #### Secure Configurations
+
+- **Description:** Secure Configurations establishes the framework and methodology layer from which every concrete secure baseline is derived — adopting the reference architecture and configuration-hardening frameworks the program's baselines are built on, defining the cloud landing zone scaffolding new resources deploy into, and building the infrastructure-as-code mechanism that encodes those decisions as repeatable, deployable infrastructure. It does not itself produce any specific asset's golden image or baseline; that work belongs to Secure Compute Baselines and its sibling outcomes, which consume the frameworks, landing zones, and IaC mechanism this outcome establishes. Adopt and document the frameworks first, then stand up the landing zones and IaC templates that carry them into every environment, so that downstream baselines express a single, consistent secure-by-design intent rather than each being invented from scratch.
+- **NIST Control Mapping:** CM-2 (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
+- **Affected Components:** Compute, Storage/Database, Network Infrastructure, Application/API
+- **Security Impact:** High
+- **Supplemental Guidance:** CM-2 (Baseline Configuration) is cited at the base and marked partial because this outcome owns only the baseline-configuration framework and methodology — the reference architecture, configuration-hardening frameworks, landing zones, and IaC mechanism from which baselines are built — while the concrete, per-asset-class baselines CM-2 also requires are produced by Secure Compute Baselines and the other sibling outcomes in this capability. Those siblings each claim CM-2 (partial) independently for their own asset class (compute, storage, platform services and applications, OT and legacy devices); these are independent claims scoped to clearly different work, not a single jointly-tracked obligation, in the same manner CM-6 is claimed independently by Secure Resource Provisioning and by Identity Platform Protection. Cloud Landing Zones applies only to cloud environments and is therefore narrower than the outcome-level Deployment Type, which stays broad because the reference architecture, configuration frameworks, and IaC templates also cover on-premises, hybrid, and air-gapped deployments. Cyber-Physical System (OT/ICS) is excluded because the framework layer here targets the general compute, storage, platform-service, and application asset classes; OT and legacy device baselines are established by Secure OT/Legacy Device Baselines under their own vendor-hardening approach.
+
 ##### Architecture Frameworks
+
+- **Description:** Adopt and document the program's secure reference architecture — the authoritative set of architectural patterns, trust boundaries, and design standards the program's secure baselines are built to conform to.
+- **Control Type:** Documentation
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This activity, together with Configuration Frameworks, establishes the framework basis that carries the outcome's CM-2 (partial) mapping; it sets the architectural intent Cloud Landing Zones and Infrastructure-as-Code (IaC) Templates then encode and that every downstream baseline conforms to. It is event-driven because the reference architecture is revised as the program's technology stack and approved patterns evolve rather than on a fixed cadence.
+
 ##### Configuration Frameworks
+
+- **Description:** Select, tailor, and document the configuration-hardening frameworks the program's baselines derive from — such as CIS Benchmarks and DISA STIGs — establishing the authoritative source of the hardening settings each concrete baseline applies.
+- **Control Type:** Documentation
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's CM-2 (partial) mapping alongside Architecture Frameworks, providing the hardening-standard source Secure Compute Baselines and the sibling baseline outcomes each apply to their own asset class. It is not tagged Automate because selecting and tailoring the framework is a definition activity; the automated application and scanning of these settings live downstream in Secure Resource Provisioning and Endpoint Policy Orchestration. It is event-driven because new benchmark and STIG versions are adopted as they are released rather than on a fixed calendar.
+
 ##### Cloud Landing Zones
+
+- **Description:** Define and build the cloud landing zone architecture — the hardened account, subscription, and network scaffolding, with its policy-as-code guardrails, into which new cloud resources are deployed already inside a governed security boundary.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** High
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** Tagged Automate because the landing zone's guardrails are policy-as-code that continuously constrains and enforces the security boundary new resources land in, rather than a one-time manual configuration; these are the landing-zone guardrails Secure-By-Default Provisioning applies at resource creation. This activity is cloud-only, which is why the outcome's Deployment Type is broader than this single activity — the reference architecture, configuration frameworks, and IaC templates it sits alongside also cover on-premises, hybrid, and air-gapped deployments.
+
 ##### Infrastructure-as-Code (IaC) Templates
+
+- **Description:** Build the infrastructure-as-code template mechanism that encodes the adopted reference architecture, configuration frameworks, and landing zone decisions as version-controlled, repeatable, deployable infrastructure definitions.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** High
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** Tagged Automate because infrastructure-as-code is a named automation-engineering practice that replaces manual, click-through infrastructure builds with repeatable, version-controlled definitions. These are the IaC modules Secure-By-Default Provisioning consumes to bake secure defaults into every new resource at creation; this activity builds the mechanism, while the concrete golden images and baselines that ride on it are produced by Secure Compute Baselines and its sibling outcomes.
+
 #### Secure Compute Baselines
+
+- **Description:** Secure Compute Baselines applies the framework layer Secure Configurations establishes to the program's compute assets, producing the concrete, hardened baselines each compute form factor is built from — virtual desktop and virtual machine golden images, container golden images, and the secure baseline for the container orchestration platform. Each baseline conforms to the adopted reference architecture and configuration-hardening frameworks and strips the compute asset to only its mission-essential functionality, so that every desktop, VM, container, and cluster starts from a known-hardened state. Build and maintain these baselines so that Secure Resource Provisioning has a hardened artifact to deploy and Endpoint Policy Orchestration has a known-good standard to monitor drift against.
+- **NIST Control Mapping:** CM-2 (partial), CM-7 (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
+- **Affected Components:** Compute, Endpoint/Workstation, Application/API
+- **Security Impact:** High
+- **Supplemental Guidance:** CM-2 (Baseline Configuration) is cited at the base and marked partial because this outcome owns the compute-specific application of the baseline-configuration obligation — the golden images and orchestration baseline for the program's compute assets — an independent claim scoped to compute, distinct from Secure Configurations' claim on the framework and methodology and from the storage, platform-service, application, and OT baseline outcomes that each claim CM-2 (partial) independently for their own asset class; these are independent, separately-scoped claims rather than a single jointly-tracked obligation. CM-7 (Least Functionality) is cited at the base and marked partial because hardening each compute baseline down to mission-essential services, ports, and software is exactly CM-7's least-functionality concern; it is cited at the base rather than an enhancement because building least functionality into the baseline image is the base control's intent, while CM-7's enhancements describe downstream runtime enforcement — periodic review of functions (CM-7(1)) is owned by Endpoint Policy Orchestration's drift monitoring, and program-execution prevention and software allowlisting (CM-7(2), CM-7(5)) by Endpoint Protection — so those siblings carry the rest of the least-functionality obligation. Storage, database, platform-service, and application baselines are deliberately out of scope here — they belong to the sibling Secure Storage Baselines and Secure Platform Services and Application Baselines outcomes — and Cyber-Physical System (OT/ICS) is excluded from Deployment Type because OT and legacy device baselines are established by Secure OT/Legacy Device Baselines under their own vendor-hardening approach.
+
 ##### Virtual Desktop Golden Image
+
+- **Description:** Build and harden the golden image for the program's virtual desktop infrastructure, applying the adopted configuration-hardening framework and removing unnecessary services, software, and ports, and maintain it as the authoritative VDI baseline.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This activity contributes to the outcome's CM-2 (partial) and CM-7 (partial) mappings — a hardened, least-functionality baseline for the virtual desktop form factor. It is not tagged Automate because the deliverable is the baseline image definition itself, a configuration artifact; the automated application of this image at provisioning is owned by Secure-By-Default Provisioning and the automated drift scanning against it by Endpoint Policy Orchestration. It is event-driven because the image is re-baselined as framework versions, approved software, and security patches change.
+
 ##### Virtual Machine Golden Images
+
+- **Description:** Build and harden the golden base images for the program's server and workload virtual machines — one per approved OS platform — applying the configuration-hardening framework and stripping each to only mission-essential functionality, and maintain them as the authoritative VM baselines.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** These images contribute to the outcome's CM-2 (partial) and CM-7 (partial) mappings for the virtual-machine form factor and are the hardened base images Secure-By-Default Provisioning deploys. They are re-baselined as OS releases, framework versions, and security patches require, which is why the ConMon cadence is event-driven rather than fixed.
+
 ##### Container Golden Images
+
+- **Description:** Build and harden the program's base container images — minimal, framework-conformant images with unnecessary packages, shells, and services removed — from which application images are layered, and maintain them as the authoritative container baselines in the trusted registry.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** These base images contribute to the outcome's CM-2 (partial) and CM-7 (partial) mappings for the container form factor; a minimal base image stripped of unnecessary packages, shells, and services is least functionality applied at the image layer. The build-time image scanning that gates images is owned elsewhere — the Application domain's pipeline security and Endpoint Policy Orchestration's compliance scanning — rather than by this baseline-definition activity.
+
 ##### Container Orchestration Secure Baselines
+
+- **Description:** Define the secure baseline for the container orchestration platform — the hardened control-plane and node configuration, Pod Security Standards, default network policies, and RBAC defaults for the program's clusters — and maintain it as the authoritative orchestration baseline (e.g., a hardened Kubernetes configuration).
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** High
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This baseline contributes to the outcome's CM-2 (partial) and CM-7 (partial) mappings for the orchestration platform — a hardened control-plane, node, Pod Security, network-policy, and RBAC configuration that constrains the cluster to only necessary functions. It is not tagged Automate because the deliverable is the baseline definition; the admission-controller and policy-engine enforcement that applies it at runtime is exercised through Endpoint Policy Orchestration and the Application domain rather than defined here.
+
 #### Secure Storage Baselines
+
+- **Description:** Secure Storage Baselines applies the framework layer Secure Configurations establishes to the program's data-repository services, producing the concrete secure baseline configurations for cloud object and file storage and for managed database services. These baselines govern the storage and database service's own configuration surface — blocking public access, enforcing private network isolation, and enabling access and audit logging — so that every bucket, share, and database instance starts from a known-hardened, non-exposed state; they deliberately do not cover encryption of the data itself, which is a complementary concern owned by the Data domain's Default Data at Rest Encryption outcome. Build and maintain these baselines so that Secure Resource Provisioning has hardened storage and database defaults to deploy and Endpoint Policy Orchestration has a known-good standard to monitor drift against.
+- **NIST Control Mapping:** CM-2 (partial)
+- **Deployment Type:** Cloud, Hybrid
+- **Affected Components:** Storage/Database
+- **Security Impact:** High
+- **Supplemental Guidance:** CM-2 (Baseline Configuration) is cited at the base and marked partial because this outcome owns the storage- and database-specific application of the baseline-configuration obligation — the secure default configurations for the program's cloud object storage, file storage, and managed database services — an independent claim scoped to the storage and database asset class, distinct from Secure Configurations' claim on the framework and methodology and from the compute, platform-service, application, and OT baseline outcomes that each claim CM-2 (partial) independently for their own asset class; these are independent, separately-scoped claims rather than a single jointly-tracked obligation. This outcome's scope is the storage and database service's own configuration surface — access exposure, network isolation, and audit logging — not encryption of the data it holds; default encryption of data at rest is a complementary concern owned by the Data domain's Default Data at Rest Encryption outcome and is deliberately not duplicated here. CM-7 is not claimed because these baselines govern secure default settings and exposure rather than stripping installed functions down to a least-functionality set. Deployment Type is scoped to Cloud and Hybrid because both activities target cloud-native storage and database services; an equivalent on-premises or air-gapped storage baseline would be a separate concern outside these two cloud-service activities.
+
 ##### Cloud Storage Secure Baselines
+
+- **Description:** Define and maintain the secure baseline configuration for the program's cloud object and file storage services — blocking public access by default, enforcing private network isolation, and enabling access and audit logging — as the authoritative storage-service baseline.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This baseline contributes to the outcome's CM-2 (partial) mapping for the object- and file-storage service class. It is not tagged Automate because the deliverable is the baseline configuration definition itself; the automated application of these settings at provisioning is owned by Secure-By-Default Provisioning and the drift scanning against them by Endpoint Policy Orchestration. Encryption of the objects and files the service holds is out of scope here and is owned by the Data domain's Default Data at Rest Encryption outcome. It is event-driven because the baseline is revised as the provider's storage-service features and the adopted configuration framework change.
+
 ##### Cloud Database Secure Baselines
+
+- **Description:** Define and maintain the secure baseline configuration for the program's managed database services — disabling public network exposure, enforcing private connectivity and firewall restrictions, and enabling native audit and diagnostic logging — as the authoritative database-service baseline.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This baseline contributes to the outcome's CM-2 (partial) mapping for the managed-database service class. It enables the database service's own native audit and diagnostic logging as a secure default; aggregation and analysis of those logs are owned by the Operate pillar rather than defined here, and encryption of the stored data, including transparent data encryption, belongs to the Data domain's Default Data at Rest Encryption outcome. It is event-driven because the baseline is revised as the managed-database offering's features and the adopted configuration framework change.
+
 #### Secure Platform Services and Application Baselines
+
+- **Description:** Secure Platform Services and Application Baselines applies the framework layer Secure Configurations establishes to the cloud service categories beyond compute and storage — managed platform services, PaaS offerings, and serverless functions — and to the infrastructure- and runtime-configuration surface of the applications the program hosts. These baselines harden how a platform service or an application is deployed and configured on its hosting platform — disabling unnecessary features and default public endpoints, stripping sample content and unneeded management interfaces, and enforcing secure default settings — so that each service and application starts from a known-hardened state; they are distinct from the Application domain's code-level SDLC security controls, which secure the application's code rather than its hosting configuration. Build and maintain these baselines so that Secure Resource Provisioning has hardened platform-service and application-hosting defaults to deploy and Endpoint Policy Orchestration has a known-good standard to monitor drift against.
+- **NIST Control Mapping:** CM-2 (partial), CM-7 (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
+- **Affected Components:** Application/API, Compute
+- **Security Impact:** High
+- **Supplemental Guidance:** CM-2 (Baseline Configuration) is cited at the base and marked partial because this outcome owns the platform-service- and application-configuration application of the baseline-configuration obligation — the secure default configurations for managed cloud platform services and for how applications are deployed and configured on their hosting platform — an independent claim scoped to this asset class, distinct from Secure Configurations' claim on the framework and methodology and from the compute, storage, database, and OT baseline outcomes that each claim CM-2 (partial) independently for their own asset class; these are independent, separately-scoped claims rather than a single jointly-tracked obligation. CM-7 (Least Functionality) is cited at the base and marked partial because disabling unnecessary platform-service features, default public endpoints, and default integrations, and stripping application-hosting runtimes of sample content and unneeded management interfaces, is exactly CM-7's least-functionality concern applied at the platform and application-hosting layer — a third independent CM-7 (partial) claimant alongside Secure Compute Baselines; it is cited at the base rather than an enhancement because building least functionality into the baseline is the base control's intent, while CM-7(1)'s periodic review of enabled functions is owned by Endpoint Policy Orchestration's drift monitoring. This outcome is scoped to infrastructure- and runtime-configuration baselines, not application code security — SAST, dependency scanning, and the rest of the SDLC-focused controls belong to the Application domain and are deliberately not duplicated here. Cloud Platform Services Secure Baselines is cloud-only, which is why the outcome-level Deployment Type is broader than that single activity — Secure Application Baselines also applies to on-premises, hybrid, and air-gapped application deployments.
+
 ##### Cloud Platform Services Secure Baselines
+
+- **Description:** Define and maintain the secure baseline configurations for the program's managed cloud platform services — PaaS offerings, serverless functions, and managed integration and messaging services — disabling unnecessary features and default public endpoints and enforcing least-privilege service settings and private connectivity, as the authoritative platform-service baselines.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** These baselines contribute to the outcome's CM-2 (partial) and CM-7 (partial) mappings for the managed-platform-service class; disabling unnecessary service features and default public endpoints is least functionality applied at the platform-service layer. This activity is cloud-only, which is why the outcome's Deployment Type is broader than this single activity. It is event-driven because the baselines are revised as the provider's platform-service features and the adopted configuration framework change.
+
 ##### Secure Application Baselines
+
+- **Description:** Define and maintain the secure infrastructure- and runtime-configuration baseline for how applications are deployed on their hosting platform — hardened application-server, web-server, and runtime settings, disabled sample and default content, and restricted management interfaces — as the authoritative application-hosting baseline, distinct from the Application domain's code-level security controls.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This baseline contributes to the outcome's CM-2 (partial) and CM-7 (partial) mappings for the application-hosting configuration surface — a hardened runtime, disabled default content, and restricted management interfaces are least functionality applied at the hosting layer. Its scope is the application's deployment and runtime configuration, not its code: SAST, dependency and container-image scanning, and the rest of the SDLC-focused controls are owned by the Application domain and are not repeated here. Unlike the cloud-only Cloud Platform Services Secure Baselines, this activity applies across on-premises, hybrid, and air-gapped application deployments as well, which is why the outcome-level Deployment Type spans all four environments. It is event-driven because the baseline is revised as runtime versions, the adopted configuration framework, and approved application-platform settings change.
+
 #### Secure OT/Legacy Device Baselines
+
+- **Description:** Secure OT/Legacy Device Baselines extends the same baseline-configuration discipline the sibling outcomes bring to IT assets to the operational-technology and legacy devices that cannot be hardened through the generic CIS and STIG benchmarks those outcomes rely on and that, in many cases, cannot be configured directly at all. Adopt the device vendor's own published hardening guidance as the baseline where a device can be configured, define a baseline of compensating controls around the devices that cannot, and establish the approved firmware and patch level for each device model as a documented standard. Build and maintain these baselines so that the OT and legacy asset class starts from a known-good, vendor-appropriate posture that Endpoint Policy Orchestration can then monitor actual devices against, just as the compute, storage, platform-service, and application baselines do for reachable IT assets.
+- **NIST Control Mapping:** CM-2 (partial)
+- **Deployment Type:** On-Premises, Cyber-Physical System (OT/ICS), Air-Gapped/Isolated
+- **Affected Components:** OT/ICS Device, Network Infrastructure, Endpoint/Workstation
+- **Security Impact:** High
+- **Supplemental Guidance:** CM-2 (Baseline Configuration) is cited at the base and marked partial because this outcome owns the OT- and legacy-device application of the baseline-configuration obligation — the vendor hardening baselines, compensating-control baselines, and firmware/patch-level baselines for the program's OT and legacy asset class — an independent claim scoped to that asset class and the fifth independent CM-2 (partial) claimant in this capability, distinct from Secure Configurations' claim on the framework and methodology and from the compute, storage, database, platform-service, and application baseline outcomes that each claim CM-2 (partial) independently for their own asset class; these are independent, separately-scoped claims rather than a single jointly-tracked obligation. The OT-specific twist is that a non-agentable device that cannot itself be configured still receives a documented baseline under CM-2 — realized as the baseline of compensating controls required around the device rather than as settings applied on it — which is the honest reading of "baseline configuration" for hardware that cannot hold one natively. Those compensating-control mechanisms themselves — network-based device identity verification, gateway-based credential proxying, and passive protocol-aware monitoring — are owned by OT/Legacy Device Identity Controls (Non-Person Entity Identity Protection, Identity domain) and OT/Legacy Passive Protocol-Aware Discovery (Asset Management, Endpoint domain); this outcome defines what the compensating-control baseline requires and formalizes it into a documented standard, it does not re-implement those mechanisms. CM-7 is not separately claimed as it is by the compute and platform-service baseline siblings because the vendor's hardening guide is adopted wholesale as the device's baseline configuration rather than the program conducting its own least-functionality stripping, and CM-8 is not reopened for the firmware/patch baseline because that is a configuration-baseline concern rather than the component-existence concern already carried jointly by Asset Management's OT/legacy discovery outcomes and by Resource Decommissioning Governance's Orphaned Resource Detection. This is the one outcome in Baseline Configuration Standards whose Deployment Type includes Cyber-Physical System (OT/ICS) — the named destination for the OT/legacy baseline exclusions the four sibling outcomes each defer here — scoped to On-Premises, Cyber-Physical System (OT/ICS), and Air-Gapped/Isolated because OT and legacy equipment runs in those environments rather than being cloud-hosted.
+
 ##### OT/ICS Vendor Hardening Guide Adoption
+
+- **Description:** Adopt and document the OT and ICS device vendors' own published, device- and model-specific hardening guides as the authoritative secure baseline for each OT and legacy device that can be configured directly, in place of the generic CIS and STIG benchmarks the IT-asset baselines derive from.
+- **Control Type:** Documentation
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity is the OT-world counterpart to Configuration Frameworks and carries the outcome's CM-2 (partial) mapping for the OT and legacy devices that can be hardened directly; it is sourced from the device vendor rather than a generic industry benchmark because OT devices' safe configuration options are vendor- and model-specific in a way IT assets' are not, and applying a generic benchmark could disable functions the process depends on. It covers only the configurable subset of the asset class — the devices that can carry no vendor-hardenable configuration at all are handled by Compensating Control Baseline Definition instead — and it is event-driven because vendor hardening guides are adopted and revised as the vendor publishes new versions rather than on a fixed cadence.
+
 ##### Compensating Control Baseline Definition (non-agentable devices)
+
+- **Description:** For the OT and legacy devices that cannot be hardened or configured directly at all, define and document the baseline of compensating controls required around each device — network-layer isolation, gateway-based protection, and passive monitoring — that stands in for the device-level baseline the device itself cannot support.
+- **Control Type:** Documentation
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's CM-2 (partial) mapping for the non-agentable devices that no vendor hardening guide reaches or that are too fragile or constrained to modify: the baseline still exists, but it is expressed as the required controls around the device rather than settings on it. It draws on and formalizes into a documented standard the compensating-control mechanisms that other outcomes already implement — passive protocol-aware monitoring from OT/Legacy Passive Protocol-Aware Discovery (Asset Management) and network-based device identity verification and gateway-based credential proxying from OT/Legacy Device Identity Controls (Non-Person Entity Identity Protection) — rather than re-defining those mechanisms; its deliverable is what the compensating-control baseline requires for a given device class, which is why the control type is Documentation.
+
 ##### Firmware Version and Patch-Level Baseline Tracking
+
+- **Description:** Establish and maintain the approved firmware version and patch level for each OT and legacy device model as a documented baseline, so that downstream drift and compliance monitoring has a known-good version standard to check actual devices against, distinct from applying the patches themselves.
+- **Control Type:** Documentation
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries part of the outcome's CM-2 (partial) mapping: the approved firmware and patch level is a configuration-baseline concern, which is why it maps to CM-2 rather than reopening CM-8 — component-existence inventory for the OT and legacy asset class is already carried jointly by Asset Management's discovery outcomes and by Resource Decommissioning Governance's Orphaned Resource Detection, and this activity baselines the version each device should be at rather than tracking whether the device exists. It owns knowing and documenting what the correct baseline version should be; actually applying firmware and patches to reach it is a separate vulnerability- and patch-management concern owned by a later Endpoint Policy Orchestration outcome, and checking live devices against this documented baseline is that capability's drift and compliance monitoring. It is event-driven because the approved baseline version is revised as vendors release new firmware and the program approves it.
+
 ### Endpoint Policy Orchestration
 #### Endpoint Compliance
 ##### Unified Endpoint Management
