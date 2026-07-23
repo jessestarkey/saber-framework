@@ -1479,23 +1479,193 @@ Privileged Access Management governs the smaller set of identities and sessions 
 Endpoint secures the physical and virtual compute surfaces where identity assertions are exercised and where intrusions most often begin. The domain treats every managed device, image, and platform service as an asset that must be discovered, hardened, monitored, and eventually retired under control. Its scope moves through the asset lifecycle: inventory and discovery, secure provisioning and change control, baseline configuration standards, ongoing policy orchestration, and endpoint protection, detection, and response. Baseline work establishes secure compute, storage, platform-service, and OT and legacy device configurations, and the monitoring capabilities detect drift away from those baselines and drive remediation. Endpoint protection and endpoint detection and response provide the active defenses on the device itself, including behavioral anti-malware, host firewalls, EDR and XDR, and device isolation. Vulnerability and patch management, together with compensating controls for unpatchable and legacy assets, close the gap where a device cannot be brought fully to standard.
 
 ### Asset Management
+
+Asset Management establishes the authoritative inventory of every endpoint asset the program operates — compute, storage, platform services, and OT and legacy devices — before any baseline, monitoring, or protective control can be applied to it. It spans active and passive discovery, the latter serving the OT and legacy equipment that cannot run an agent or safely tolerate active scanning, the resource tagging and ownership strategy that assigns every discovered asset an accountable owner, and the visibility the security organization needs into that inventory to do its job. Every downstream Endpoint capability — baseline configuration, policy orchestration, protection, detection, and response — depends on the complete, current inventory this capability produces.
+
 #### Asset Inventory and Discovery
+
+- **Description:** Asset Inventory and Discovery establishes the authoritative, general-purpose inventory of every non-OT endpoint asset the program operates — compute, storage, and platform services — pairing an actively maintained inventory record with active discovery mechanisms that surface devices the record does not yet account for. It is the single, current source of truth on which every downstream Endpoint capability — baseline configuration, policy orchestration, protection, detection, and response — depends, and it owns the general-purpose asset classes that active scanning and agents can reach directly. Maintain the record continuously and run active discovery on an ongoing basis so that unmanaged or unauthorized devices surface for reconciliation rather than persisting as blind spots.
+- **NIST Control Mapping:** CM-8 (partial), CM-8(3) (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
+- **Affected Components:** Compute, Storage/Database, Endpoint/Workstation, Application/API
+- **Security Impact:** High
+- **Supplemental Guidance:** CM-8 (System Component Inventory) is cited at the base rather than an enhancement for the inventory-record obligation itself, because no CM-8 enhancement describes maintaining an authoritative, current component inventory more precisely than the base control's general intent; it is partial because this outcome inventories only the general-purpose asset classes active discovery and agents can reach, while the OT and legacy assets those mechanisms cannot safely reach are inventoried by the sibling OT/Legacy Passive Protocol-Aware Discovery — the two split CM-8 by asset class and are tracked jointly to satisfy it. CM-8(3) (Automated Unauthorized Component Detection) is cited for the active, automated discovery of unmanaged or unauthorized components, and is likewise partial because active scanning cannot reach OT network segments, where the same detection function is carried passively by OT/Legacy Passive Protocol-Aware Discovery — the two are tracked jointly on CM-8(3) as well. Cyber-Physical System (OT/ICS) is excluded from Deployment Type because OT and legacy discovery is owned entirely by that sibling outcome; Air-Gapped/Isolated is included because active discovery and the inventory record operate within an isolated enclave against its own assets.
+
 ##### Endpoint Inventory
+
+- **Description:** Stand up and continuously maintain the authoritative inventory record of the program's compute, storage, and platform-service assets, capturing each asset's identifying attributes and keeping the record current as assets are provisioned, changed, and retired.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This record is the authoritative inventory that carries the outcome's CM-8 (partial) obligation and that every downstream Endpoint capability reads from; Endpoint Discovery feeds it newly found assets and Passive Discovery-to-Inventory Reconciliation (OT/Legacy Passive Protocol-Aware Discovery) reconciles OT and legacy assets into this same record rather than a separate one. It is not tagged Automate because it is the inventory record itself rather than a discovery or enforcement mechanism — the automation that keeps it current lives in Endpoint Discovery and the passive-discovery activities that feed it.
+
 ##### Endpoint Discovery
-##### Endpoint Asset Inventory Dashboard (coverage, drift, unmanaged devices) [V]
+
+- **Description:** Deploy active discovery mechanisms — network scanning and agent-based reporting — that continuously probe the environment for compute, storage, and platform-service assets absent from the inventory and flag unmanaged or unauthorized devices for reconciliation.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This activity carries the outcome's CM-8(3) (partial) mapping and is tagged Automate because tool-driven scanning and agent reporting replace the manual effort of finding assets by hand; the unmanaged and unauthorized devices it surfaces flow into Endpoint Inventory. Its reliance on active probing is precisely why OT and legacy assets, which cannot safely tolerate it, are covered instead by OT/Legacy Passive Protocol-Aware Discovery.
+
+##### Endpoint Asset Inventory Dashboard
+
+- **Description:** Build the dashboard that surfaces inventory coverage, drift between discovered and recorded assets, and the current set of unmanaged or unauthorized devices, giving the security organization an at-a-glance view of inventory completeness.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Visualize
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** Tagged Visualize because it is a dashboard that surfaces inventory posture in a consumable form; it draws on the assets recorded by Endpoint Inventory, the unmanaged devices flagged by Endpoint Discovery, and the OT coverage proven by Discovery Coverage Validation Across OT Segments/Conduits rather than computing any of that itself. It is Level 2 because the underlying inventory and discovery obligations are mandatory while the consolidated visualization strengthens rather than establishes ATO posture.
+
 #### OT/Legacy Passive Protocol-Aware Discovery
+
+- **Description:** OT/Legacy Passive Protocol-Aware Discovery is the compensating-control counterpart to Asset Inventory and Discovery for the OT and legacy assets that cannot run an agent or safely tolerate active scanning, whose probes can disrupt or crash fragile industrial control systems. Discover these assets passively by deploying network taps and sensors that listen to industrial protocol traffic — Modbus, DNP3, EtherNet/IP, and the like — and fingerprint each device from its communication patterns rather than probing it, then reconcile that discovery data into the same inventory Asset Inventory and Discovery maintains. Validate that passive coverage spans every OT network segment and conduit so that no segment remains a discovery blind spot.
+- **NIST Control Mapping:** CM-8 (partial), CM-8(3) (partial)
+- **Deployment Type:** On-Premises, Cyber-Physical System (OT/ICS), Air-Gapped/Isolated
+- **Affected Components:** OT/ICS Device, Network Infrastructure, Endpoint/Workstation
+- **Security Impact:** High
+- **Supplemental Guidance:** CM-8 (System Component Inventory) is cited at the base and marked partial because this outcome inventories the OT and legacy asset classes that Asset Inventory and Discovery's active scanning and agents cannot safely reach — active probes can disrupt or crash fragile industrial control systems — the two outcomes splitting CM-8 by asset class and tracked jointly to satisfy it. CM-8(3) (Automated Unauthorized Component Detection) is cited and marked partial because passive protocol-aware fingerprinting and the reconciliation that flags observed-but-unrecorded devices are how unmanaged or unauthorized components are detected on OT segments where active automated detection cannot run — this is the passive half of the CM-8(3) detection function that Asset Inventory and Discovery carries for reachable assets, and the two are tracked jointly. Cloud is excluded from Deployment Type because OT and legacy assets are not cloud-hosted; the passive sensors and taps live on the on-premises, cyber-physical, and air-gapped networks where those assets operate.
+
 ##### Passive Sensor/Tap Deployment
+
+- **Description:** Deploy passive network taps and monitoring sensors at the OT network segments and conduits, positioned to observe industrial protocol traffic without injecting packets or otherwise interacting with the monitored devices.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** High
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** Passivity is the entire point: the taps and sensors listen without transmitting, so discovery never introduces the traffic that could disrupt a fragile control system. This deployment is the sensing substrate that Industrial Protocol-Aware Asset Fingerprinting analyzes, and its coverage is what Discovery Coverage Validation Across OT Segments/Conduits later proves is complete; it is event-driven because new sensors are placed as OT segments and conduits are added or discovered.
+
 ##### Industrial Protocol-Aware Asset Fingerprinting
+
+- **Description:** Configure the passive sensors to parse the industrial protocols in use — such as Modbus, DNP3, and EtherNet/IP — and fingerprint each observed device's identity, type, and firmware from its communication patterns, building an asset record without ever probing the device.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Moderate
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** Tagged Automate because automated protocol parsing and pattern-based fingerprinting replace the manual, probe-based identification that would be unsafe on OT assets; the device records it produces feed Passive Discovery-to-Inventory Reconciliation. Recurring cost is Moderate because protocol-aware OT monitoring platforms typically carry an ongoing subscription distinct from their initial deployment.
+
 ##### Passive Discovery-to-Inventory Reconciliation
+
+- **Description:** Reconcile the passively discovered and fingerprinted OT and legacy assets into the authoritative inventory Asset Inventory and Discovery maintains, matching to existing records where they exist and flagging observed-but-unrecorded devices as unmanaged.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity is where the outcome's CM-8 (partial) and CM-8(3) (partial) contributions land in the shared inventory: matching fingerprinted assets to Endpoint Inventory records satisfies the OT share of the component inventory, and flagging observed-but-unrecorded devices as unmanaged is the OT-side unauthorized-component detection. It is tagged Automate because automated matching and flagging replace manual cross-referencing of discovered devices against the inventory of record.
+
 ##### Discovery Coverage Validation Across OT Segments/Conduits
+
+- **Description:** Continuously compare the documented OT segment and conduit topology against the segments where sensors actually observe traffic, flagging any segment producing no telemetry as a coverage gap so that no OT segment becomes a discovery blind spot.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** It is tagged Automate because it is a tool-driven check that compares the OT topology of record against observed sensor telemetry and flags unmonitored segments, replacing the manual, segment-by-segment audit that would otherwise be needed to prove coverage; the gaps it surfaces drive additional Passive Sensor/Tap Deployment. Establishing the ground-truth topology it validates against remains OT-engineering work, but the coverage comparison itself is the automated assurance this activity delivers.
+
 #### Resource Tagging and Ownership Strategy
+
+- **Description:** Resource Tagging and Ownership Strategy assigns every discovered asset an accountable owner and organizes the inventory through a consistent tagging taxonomy, layering accountability and classification metadata onto the same inventory Asset Inventory and Discovery and OT/Legacy Passive Protocol-Aware Discovery populate. Define how assets are grouped, establish the required-tag taxonomy — owner, environment, data classification, and system boundary — and enforce that those tags are applied and kept current as assets are provisioned and changed. This is what turns a bare component inventory into an accountable one, giving every asset a responsible owner and the classification context downstream Endpoint controls depend on.
+- **NIST Control Mapping:** CM-8(4) (full)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Cyber-Physical System (OT/ICS), Air-Gapped/Isolated
+- **Affected Components:** Compute, Storage/Database, Network Infrastructure, Endpoint/Workstation, Application/API, OT/ICS Device
+- **Security Impact:** Moderate
+- **Supplemental Guidance:** CM-8(4) (Accountability Information) is cited and marked full because assigning every asset an accountable owner and enforcing that the ownership tag stays applied and current is precisely the accountability information CM-8(4) requires the component inventory to carry; the enhancement is satisfied here in full rather than partially because no other outcome contributes to the accountability-information obligation — the sibling discovery outcomes establish the base CM-8 inventory this metadata sits on, but the accountability enhancement is owned entirely by this outcome. Tagging Enforcement is tool-enforced natively in cloud environments (typically through tag policies applied as policy-as-code) but cannot be applied on-device to the OT and legacy assets that cannot carry such tags; for those assets the ownership and classification metadata is maintained on the inventory record reconciled by OT/Legacy Passive Protocol-Aware Discovery rather than on the device itself, which is why Cyber-Physical System (OT/ICS) remains in Deployment Type even though the enforcement mechanism differs there.
+
 ##### Resource Organization
+
+- **Description:** Define the scheme by which discovered assets are grouped and organized — by environment, business unit, and system boundary — so that ownership and policy apply to coherent asset groupings rather than to individual assets one at a time.
+- **Control Type:** Documentation
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity organizes the same inventory the sibling discovery outcomes populate; it supports the outcome's CM-8(4) accountability mapping by giving owners and tags a coherent grouping to attach to, but does not itself carry that obligation, which is why it is Level 2 while the Tagging Framework and Tagging Enforcement that establish and sustain the accountability information are mandatory. It is event-driven because the organizing scheme is revisited as environments, business units, and system boundaries change rather than on a fixed cadence.
+
 ##### Tagging Framework
+
+- **Description:** Define the tag taxonomy applied to every asset — required tags such as owner, environment, data classification, and system boundary — establishing the accountable-owner metadata that satisfies the inventory's accountability-information requirement.
+- **Control Type:** Documentation
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity defines the owner tag that carries the outcome's CM-8(4) accountability-information obligation, alongside the environment, data-classification, and system-boundary tags that give downstream controls their asset context; Tagging Enforcement is what then keeps those tags applied and current. It is event-driven because the taxonomy is revised as classification schemes and required-tag needs evolve rather than on a fixed calendar.
+
 ##### Tagging Enforcement
+
+- **Description:** Deploy tool-enforced controls that verify required tags are present and current on every asset — blocking or flagging untagged resources — so ownership and classification metadata does not decay as assets are provisioned and changed.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** Tagged Automate because tool-driven tag validation and enforcement replace the manual auditing of tag presence and currency; this is what keeps the CM-8(4) accountability information the Tagging Framework defines from decaying, sustaining the outcome's full satisfaction of that enhancement over time. In cloud environments this is typically native tag policy applied as policy-as-code that blocks or flags non-compliant resources; the OT and legacy assets that cannot carry such tags are the exception, and for them ownership and classification metadata is maintained on the inventory record reconciled by OT/Legacy Passive Protocol-Aware Discovery rather than enforced on the device.
+
 #### Security Team Visibility
+
+- **Description:** Security Team Visibility grants the security organization the access it needs into the asset management tooling — the inventory, discovery, and tagging systems Asset Inventory and Discovery and OT/Legacy Passive Protocol-Aware Discovery maintain — and integrates the asset data those systems hold into the broader security-operations workflow. Grant security personnel least-privilege but sufficient read and audit permissions across that tooling, and feed inventory and tagging data into SOC monitoring, vulnerability management, and incident response so asset context is available where security operations act on it. Without this visibility the authoritative inventory the sibling outcomes produce stays siloed in the asset-management plane rather than informing the security organization's day-to-day operations.
+- **NIST Control Mapping:** AC-6(1) (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
+- **Affected Components:** Identity Platform, Application/API
+- **Security Impact:** Moderate
+- **Supplemental Guidance:** AC-6(1) (Authorize Access to Security Functions) is cited for the Security Organization Permissions dimension — authorizing security personnel's access to the security-relevant inventory, discovery, and tagging information — and is marked partial because only that access-authorization half of the outcome maps to a discrete control. The Operational Security Integration half is an organizational and process interface that routes asset data into the Operate pillar's SOC, vulnerability-management, and incident-response workflows, which own their own controls rather than being satisfied here; no 800-53 control cleanly covers that operations-integration interface, so rather than force a plausible-sounding identifier onto scope it does not match, that dimension is left to the Operate pillar's content and only the access-authorization dimension is mapped. Cyber-Physical System (OT/ICS) is excluded from Deployment Type because the security-visibility tooling runs in the IT and security-operations management plane rather than on OT/ICS systems, though the OT asset data reconciled by OT/Legacy Passive Protocol-Aware Discovery is among the inventory the security organization gains visibility into.
+
 ##### Security Organization Permissions
+
+- **Description:** Grant security personnel least-privilege but sufficient read and audit access across the asset inventory, discovery, and tagging tooling, authorizing the security-relevant access the organization needs to monitor the inventory without over-provisioning administrative rights.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's AC-6(1) (partial) mapping — authorizing the security organization's access to the security-relevant inventory, discovery, and tagging information — while relying on the Identity pillar's access-management and RBAC machinery to enforce the grants rather than defining its own. Least-privilege scoping keeps read and audit access sufficient for monitoring the inventory without conferring administrative control over the tooling, and access is reviewed and re-granted as security-organization roles change.
+
 ##### Operational Security Integration
+
+- **Description:** Feed the asset inventory and tagging data into the security organization's operational workflows — SOC monitoring, vulnerability management, and incident response — so asset context is available where security operations act on it rather than siloed in the asset-management tooling.
+- **Control Type:** Process
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This activity is the organizational and process interface between Asset Management and the Operate pillar; it does not define its own control but ensures the inventory and tagging data this capability produces reaches the SOC monitoring, vulnerability-management, and incident-response workflows that own their controls in the Operate pillar. It is the integration half of the outcome that AC-6(1) does not reach, which is why the outcome's AC-6(1) mapping is marked partial, and it is Level 2 because the integration strengthens security operations rather than being independently required for ATO the way the access authorization is.
+
 ### Asset Lifecycle
+
+Asset Lifecycle governs an asset from the moment it is provisioned through every subsequent change until it is decommissioned, applying secure-by-default provisioning, change approval and risk assessment, and decommissioning governance to the inventory Asset Management already established. It closes the gap between discovering what exists and controlling how it changes, so that no compute, storage, or platform-service resource is provisioned, modified, or retired outside a documented, approved process. The Configuration Management Plan (CMP) is the governing deliverable this capability produces and periodically revises, and the provisioning, change-control, and decommissioning activities throughout the capability document their policies and procedures there.
+
 #### Secure Resource Provisioning
 ##### Secure-By-Default Provisioning
 ##### Provisioning Approval Workflows
