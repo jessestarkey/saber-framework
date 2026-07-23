@@ -268,7 +268,7 @@ Identity Platform and Management establishes the authoritative foundation every 
 - **Level of Effort:** Moderate
 - **Cost:** One-Time: Moderate; Recurring: Moderate
 - **Time Estimation:** Medium-term (3–6 months)
-- **Supplemental Guidance:** This activity carries the outcome's AC-2(6) and AC-6 (partial) mappings and covers the human and effective-permissions analysis layer; it complements the non-person least-privilege activities Cloud Workload Identity Permissions and Service Account Least Privilege, which right-size the equivalent permissions for workloads and service accounts. In an Air-Gapped/Isolated deployment, only the on-premises effective-permissions analysis applies; the CIEM sub-scope does not, since there is no cloud infrastructure to generate cloud entitlements to analyze.
+- **Supplemental Guidance:** This activity carries the outcome's AC-2(6) and AC-6 (partial) mappings and covers the human and effective-permissions analysis layer; it complements the non-person least-privilege activities Cloud Workload Identity Permissions and Service Account Least Privilege, which right-size the equivalent permissions for workloads and service accounts. Its AC-2(6) (partial) share is tracked jointly with Just in Time Access and OT/Legacy Scheduled Maintenance-Window Access (Privileged Access Management), which satisfy the same control's dynamic, time-bound privilege dimension through role activation and window-bound account enablement rather than continuous permission right-sizing. In an Air-Gapped/Isolated deployment, only the on-premises effective-permissions analysis applies; the CIEM sub-scope does not, since there is no cloud infrastructure to generate cloud entitlements to analyze.
 
 #### Account Lifecycle and Identity Data Quality
 
@@ -1174,32 +1174,306 @@ Non-Person Entity Identity Protection extends the same proofing-to-continuous-tr
 - **Supplemental Guidance:** This activity carries the remainder of the outcome's IA-5 (partial) mapping and is the OT counterpart to Automated Secret Rotation (Secrets and Credentials Protection): where that activity rotates vaulted NPE secrets continuously, rotation here is deliberately window-bound and not tagged Automate because live rotation would disrupt the operational process the device runs. It coordinates with the Privileged Access Management capability's OT/Legacy Scheduled Maintenance-Window Access so that device-credential rotation and human maintenance access ride the same planned windows.
 
 ### Privileged Access Management
+
+Privileged Access Management governs the smaller set of identities and sessions that can change a system's security posture, building on the standing identity and authentication foundation the Identity Platform and Management, User Identity Protection, and Non-Person Entity Identity Protection capabilities already establish. It spans how privileged roles are defined and grouped, how elevation is granted just-in-time rather than as standing access, how OT and legacy systems that cannot support live elevation instead bind privileged access to scheduled maintenance windows, how break-glass emergency access is provisioned and tightly monitored for the rare case normal elevation paths cannot reach, and how third-party vendor support access is approved, scoped, and audited. Where the prior identity capabilities answer who an identity is and how it authenticates, this one answers when and for how long that identity may hold elevated capability.
+
 #### Privileged Access Control
+
+- **Description:** Privileged Access Control establishes the role and group model that governs elevated, security-consequential access, defining the platform-provided privileged roles the identity platform ships, the custom privileged roles built for the gaps those do not cover, and the group-based access control baseline that ties those roles to the resources they administer. It is the authoritative, single definition of the privileged half of the program's access model — the mirror of Non-Privileged Access Control — built once here so that Just in Time Access activates these roles on demand rather than redefining them. Scope every privileged role to least privilege so that elevated capability is granted by a deliberate, narrowly defined role rather than by broad administrative grants.
+- **NIST Control Mapping:** AC-3(7) (partial), AC-6(5) (full)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
+- **Affected Components:** Identity platform
+- **Security Impact:** High
+- **Supplemental Guidance:** AC-3(7) (Role-Based Access Control) is cited rather than the bare AC-3 base because this outcome implements exactly a role-based access control policy for elevated access — platform-defined and custom privileged roles and the group-based baseline that binds them to resources; it is partial because this outcome owns only the privileged half of that policy, while the non-privileged roles are owned by the sibling Non-Privileged Access Control outcome (User Identity Protection), and the two are tracked jointly to satisfy the control. AC-6(5) (Privileged Accounts) is cited as full because defining the privileged role set and constraining, through the GBAC baseline, which roles may hold elevated capability is precisely restricting privileged accounts to organization-defined roles; the distinct question of reducing standing privilege by granting those roles only on demand is a separate control (AC-2(6)) owned by Just in Time Access, not part of AC-6(5). Cyber-Physical System (OT/ICS) is excluded because the privileged role model is enterprise identity-platform infrastructure that OT and legacy devices do not participate in — their privileged maintenance access is handled by OT/Legacy Scheduled Maintenance-Window Access; Air-Gapped/Isolated is included because privileged roles, groups, and the GBAC baseline all apply within an isolated enclave.
+
 ##### Platform-Defined Privileged Roles
+
+- **Description:** Catalog and adopt the out-of-the-box privileged roles the identity platform ships, mapping each to the program's administrative needs and disabling those that grant broader elevation than any role legitimately requires.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** Adopting the platform's built-in privileged roles first keeps the model close to the vendor's supported baseline, mirroring how Platform-Defined Non-Privileged Roles (User Identity Protection) treats non-privileged access; Custom Privileged Roles extends it only where a genuine administrative need has no platform-provided equivalent.
+
 ##### Custom Privileged Roles
+
+- **Description:** Design and build program-defined privileged roles for the administrative needs the platform's built-in privileged roles do not cover, scoping each to the minimum elevated permissions its function requires.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** Custom privileged roles are built only where Platform-Defined Privileged Roles leaves a genuine gap; each is held to least privilege so it does not become a broad standing administrator role that undermines the AC-6(5) restriction the outcome rests on.
+
 ##### Privileged Group Access Control (GBAC) Baseline
+
+- **Description:** Define the group-based access control baseline that ties the platform-defined and custom privileged roles to the resources they administer, establishing the standard privileged groups, their role assignments, and the resources each group reaches.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This baseline binds privileged roles to resources through groups and carries the group-membership half of the outcome's AC-3(7) (partial) mapping; together with the platform-defined and custom role definitions it constrains which roles may hold elevated capability, which is the core of the outcome's AC-6(5) (full) restriction of privileged accounts to organization-defined roles. The privileged groups defined here are the same units Just in Time Access activates on demand and that Entitlement Management (Identities and Entitlements Lifecycle) assembles into assignable access packages, rather than a separate scheme.
+
 #### Just in Time Access
+
+- **Description:** Just in Time Access stands up the privileged access management (PAM) tooling and the time-bound eligibility, activation, and expiration workflow that let an eligible identity elevate a privileged role on demand for a bounded window rather than holding it as standing access. It makes the privileged roles defined by Privileged Access Control something an identity activates when needed and that expires automatically afterward, so that elevated capability exists only for as long as a justified task requires it. Configure eligibility, activation, and expiration so that the default state of every privileged role is inactive and every elevation is an auditable, expiring grant.
+- **NIST Control Mapping:** AC-2(6) (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
+- **Affected Components:** Identity platform
+- **Security Impact:** High
+- **Supplemental Guidance:** AC-2(6) (Dynamic Privilege Management) is cited because time-bound activation and automatic expiration of privileged roles are exactly the runtime, dynamic privilege changes the control describes, in contrast to static standing privileges; it is partial because OT/Legacy Scheduled Maintenance-Window Access is the counterpart that satisfies the same intent for OT and legacy systems that cannot support live, automated elevation, and Permissions Management (Identities and Entitlements Lifecycle) also carries a partial share for its continuous, automated right-sizing of effective permissions — the three are tracked jointly. This outcome activates the privileged roles defined by the sibling Privileged Access Control outcome rather than defining new ones, and it is the owner of the time-bound elevation of privileged entitlements that Entitlement Lifecycle Workflows (Identities and Entitlements Lifecycle) names as handled separately from its standing-access request path. Cyber-Physical System (OT/ICS) is excluded because live JIT elevation is handled for OT by its own scheduled-maintenance-window outcome; Air-Gapped/Isolated is included because an isolated enclave can run PAM/JIT tooling locally against its own privileged role model.
+
 ##### Privileged Access Management Tool Deployment
+
+- **Description:** Deploy the privileged access management (PAM) or privileged identity management capability — whether a dedicated PAM platform or the identity platform's built-in privileged identity management feature — that enforces time-bound eligibility, activation, and expiration of privileged roles.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** High
+- **Cost:** One-Time: Moderate; Recurring: Moderate
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This activity stands up the mechanism the rest of the outcome configures; whether it is a standalone PAM platform or a capability of the existing identity platform determines whether the recurring cost is a distinct license or is absorbed into the identity platform subscription. It operates on the privileged role model defined by Privileged Access Control, which must exist before eligibility and activation can be configured against it.
+
 ##### Time-Bound Role Eligibility Configuration
+
+- **Description:** Configure, in the PAM tool, which identities are eligible to activate which privileged roles and the maximum activation duration each role permits, and document the eligibility and duration policy in the AMP.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** Eligibility is the static precondition that makes an identity able to activate a role but does not grant it; the maximum activation duration set here is the ceiling that Automatic Expiration enforces. The eligible-to-activate relationship established here is the privileged counterpart to standing role assignment, deliberately separated so that no privileged role is held continuously.
+
 ##### Activation Workflows
-##### Automatic Expiration [A]
+
+- **Description:** Configure the on-demand activation workflow — requiring justification, any required approval, and step-up authentication at activation time — through which an eligible identity elevates a privileged role for a bounded window.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This is the activation path Entitlement Lifecycle Workflows (Identities and Entitlements Lifecycle) points to as the owner of time-bound elevation of privileged entitlements, distinct from that outcome's standing, longer-lived entitlement-change request path; together with Automatic Expiration it carries the runtime privilege-change core of the outcome's AC-2(6) (partial) mapping. The step-up authentication enforced at activation reuses the phishing-resistant authenticator policy defined by User Authentication Controls rather than defining its own.
+
+##### Automatic Expiration
+
+- **Description:** Configure the PAM tool to automatically deactivate an elevated privileged role at the end of its activation window without manual revocation, returning the identity to its non-elevated default state.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** Automatic, tool-enforced expiration is what makes elevation genuinely time-bound rather than dependent on a user or administrator remembering to relinquish it, and it is tagged Automate because it replaces that manual deactivation step; with Activation Workflows it carries the runtime privilege-change core of the outcome's AC-2(6) (partial) mapping. It enforces the maximum activation duration set by Time-Bound Role Eligibility Configuration.
+
 #### OT/Legacy Scheduled Maintenance-Window Access
+
+- **Description:** OT/Legacy Scheduled Maintenance-Window Access is the compensating-control counterpart to Just in Time Access for the OT and legacy systems that cannot support live, automated privilege elevation — they have no PAM integration to activate a role on demand and no way to modify a live account without disrupting the operational process the system runs. Instead of on-demand elevation, bind privileged and maintenance access to pre-scheduled, coordinated maintenance windows: request and approve who may work in each window, enable the maintenance account only for the window's duration and disable it automatically at close, monitor and record the session, provide an approved path for legitimate overruns, and review after the fact what was done against what was authorized. Schedule these windows in coordination with the device-credential rotation that OT/Legacy Device Identity Controls (Non-Person Entity Identity Protection) already ties to maintenance windows, so human maintenance access and device-credential rotation ride the same planned outages rather than imposing two separate disruptions.
+- **NIST Control Mapping:** AC-2(6) (partial), MA-5 (partial)
+- **Deployment Type:** On-Premises, Hybrid, Cyber-Physical System (OT/ICS), Air-Gapped/Isolated
+- **Affected Components:** OT/ICS Device, Compute, Identity Platform
+- **Security Impact:** High
+- **Supplemental Guidance:** AC-2(6) (Dynamic Privilege Management) is cited jointly with Just in Time Access and Permissions Management (Identities and Entitlements Lifecycle), tracked together as a three-way partial: this outcome satisfies the same control intent — privilege exists only for a bounded, purposeful window rather than standing — for the OT and legacy systems that cannot support the live, automated elevation Just in Time Access provides, realizing the dynamic privilege change through scheduled, window-bound account enable/disable rather than on-demand PAM activation; all three are partial because none covers the control's full population of systems and privilege types on its own. MA-5 (Maintenance Personnel) is cited partial for the maintenance-authorization dimension this pattern adds beyond dynamic privilege management: Window-Bound Access Request and Approval establishes who is authorized to perform maintenance in a given window, and Post-Maintenance Access Review and Audit verifies that only authorized personnel acted and only within scope, while the broader maintenance-personnel program — escorting uncleared personnel, controlling maintenance tools — is not owned here, hence partial. This outcome coordinates with, but is distinct from, OT/Legacy Device Identity Controls' Credential Rotation via Maintenance Windows (Non-Person Entity Identity Protection): that activity rotates the devices' own credentials on planned windows, whereas this outcome governs the human privileged access that rides those same windows, and the two are deliberately scheduled together so a single planned outage serves both. Cloud is excluded because cloud-hosted systems support the live JIT elevation Just in Time Access owns; Deployment Type spans On-Premises, Hybrid, Cyber-Physical System (OT/ICS), and Air-Gapped/Isolated — the environments where OT and legacy equipment that cannot support live elevation actually runs, including isolated enclaves whose maintenance access is equally window-bound.
+
 ##### Maintenance Window Scheduling and Change Coordination
+
+- **Description:** Establish the recurring schedule of maintenance windows for OT and legacy systems, coordinate each window with the change-management process and with the device-credential rotation that rides the same windows, and document the window schedule in the AMP.
+- **Control Type:** Process
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity is the scheduling foundation the rest of the outcome depends on — request/approval, account enablement, and session monitoring all attach to a defined window. It is deliberately coordinated with OT/Legacy Device Identity Controls' Credential Rotation via Maintenance Windows so that human maintenance access and device-credential rotation are planned into the same outage rather than disrupting the operational process twice.
+
 ##### Window-Bound Access Request and Approval
-##### Time-Bound Account Enablement and Automatic Disablement [A]
+
+- **Description:** Require each person needing maintenance access to request it against a specific scheduled window, and route that request through documented approval that authorizes who may perform maintenance in that window and on which systems.
+- **Control Type:** Process
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the authorization half of the outcome's MA-5 (partial) mapping — it is where who may perform maintenance in a given window is established — and is the window-bound analogue to the request-and-approval step that Activation Workflows (Just in Time Access) uses for live elevation.
+
+##### Time-Bound Account Enablement and Automatic Disablement
+
+- **Description:** Enable the maintenance account only at the start of its approved window and disable it automatically at the window's close, so no maintenance account remains active — and therefore usable — outside a scheduled, approved window.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the core of the outcome's AC-2(6) (partial) mapping and is the OT/legacy counterpart to Automatic Expiration (Just in Time Access): where that activity deactivates a live PAM role at the end of an on-demand window, this one enables and then automatically disables a maintenance account around a pre-scheduled window, achieving the same time-bound privilege for systems that cannot support live elevation. It is tagged Automate because the disablement is scripted or scheduled enforcement that replaces an administrator remembering to disable the account at window end.
+
 ##### Maintenance Session Monitoring and Recording
+
+- **Description:** Monitor and record the privileged actions taken during each maintenance session — session logging or recording of commands and changes — so the activity performed within a window is observable and reviewable after the fact.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** Because OT and legacy systems cannot enforce fine-grained authorization on the account during a window, session monitoring and recording is the compensating assurance that what was done stayed within the approved scope, and the session records it produces are the evidence Post-Maintenance Access Review and Audit reviews. The recording and logging here draw on the audit and remote-access logging controls (AU-3, AC-17) owned elsewhere rather than defining their own, and it is not tagged Automate because it is an ongoing observability capability over the session rather than a pipeline gate that replaces a manual review step.
+
 ##### Window Extension and Escalation Process
+
+- **Description:** Define the re-approval path for maintenance that legitimately runs past its scheduled window — requiring an explicit extension approval or escalation rather than letting the window's access silently continue — and document the process in the AMP.
+- **Control Type:** Process
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity ensures the automatic disablement enforced by Time-Bound Account Enablement and Automatic Disablement is not quietly defeated by an overrun: an extension is a fresh, approved decision to hold the window open, not a default continuation. It is the window-bound counterpart to re-requesting a fresh activation under Just in Time Access when a live elevation expires mid-task.
+
 ##### Post-Maintenance Access Review and Audit
+
+- **Description:** After each window closes, review the recorded session activity against what was requested and approved, confirm the maintenance account was disabled on schedule, and document any deviation for follow-up.
+- **Control Type:** Process
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity closes the loop on the compensating pattern and contributes to both the outcome's MA-5 (partial) mapping — verifying that only authorized personnel acted and only within scope — and its AC-2(6) (partial) assurance that the account did not persist beyond its window. It consumes the session records produced by Maintenance Session Monitoring and Recording and feeds any discrepancy back into the window scheduling and approval process.
+
 #### Emergency Access
+
+- **Description:** Emergency Access provisions the small, tightly controlled set of break-glass accounts that deliver privileged access when the normal elevation path — Just in Time Access's PAM tooling, or the identity platform itself — is unavailable or cannot be reached, as in an identity-platform outage, a network partition, or disaster recovery. It governs how these accounts are created and their credentials sealed, how they are strongly authenticated, how their activated sessions are scope- and time-restricted rather than granted unlimited administrative reach, how every use is alerted on in real time, and how the path is periodically tested so it still works when actually needed. Keep the account population minimal and every activation an immediately reviewable, exceptional event rather than a routine elevation path.
+- **NIST Control Mapping:** AC-2(2) (full), AC-2(12) (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
+- **Affected Components:** Identity platform, Compute
+- **Security Impact:** High
+- **Supplemental Guidance:** AC-2(2) (Automated Temporary and Emergency Account Management) is mapped full because this outcome is the framework's dedicated home for emergency (break-glass) account management — minimal provisioning, strong authentication, scope- and time-restricted activation with automatic deactivation, and periodic testing; the time-bound temporary-account patterns elsewhere (Just in Time Access role activation, OT/Legacy Scheduled Maintenance-Window Access window-bound accounts) realize their time-boundedness through AC-2(6) Dynamic Privilege Management rather than AC-2(2), so this enhancement is cleanly owned here and not double-claimed, notwithstanding the genuine conceptual overlap with those temporary-account patterns. AC-2(12) (Account Monitoring for Atypical Usage) is mapped partial: Emergency Account Monitoring and Alerting monitors the emergency-account population for use — which for a break-glass account is inherently atypical and immediately noteworthy — while organization-wide account-usage monitoring across all account classes is owned by the Operate pillar's detection capabilities, hence partial. The phishing-resistant multi-factor authentication these accounts require reuses the IA-2(1)/IA-2(2) authenticator-strength policy owned by User Authentication Controls (User Identity Protection) rather than re-mapping those controls here, mirroring how Just in Time Access's step-up authentication reuses the same policy. Cyber-Physical System (OT/ICS) is excluded because break-glass privileged accounts are enterprise identity infrastructure that OT and legacy devices do not participate in — their emergency maintenance access rides the window-bound path of OT/Legacy Scheduled Maintenance-Window Access; Air-Gapped/Isolated is included and is especially load-bearing, since an isolated enclave that cannot reach an external identity provider depends on a locally provisioned break-glass path, and Compute appears in Affected Components because those emergency accounts are often provisioned as local host accounts precisely because the centralized identity platform may be the component that is unavailable.
+
 ##### Emergency Access Account Creation
+
+- **Description:** Provision the minimal set of break-glass emergency accounts, seal their credentials in an access-controlled vault under split custody, and document each account's purpose, custodians, and provisioning in the AMP.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** The account population is deliberately kept as small as the program can operate with, since every break-glass account is a standing high-consequence credential; the credentials are sealed in the secrets vault rather than held by any individual, drawing on the secret-management controls owned elsewhere rather than defining their own. These accounts are frequently provisioned as local host accounts on critical compute, not only in the identity platform, precisely because the centralized platform may be the component that is unavailable when they are needed.
+
 ##### Emergency Account Authentication Protections
+
+- **Description:** Enforce phishing-resistant multi-factor authentication on every emergency account using the same authenticator-strength policy required of standing privileged accounts, selecting an authenticator that does not depend on the centralized identity platform being reachable.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity reuses the phishing-resistant authenticator and multi-factor policy that carries User Authentication Controls' IA-2(1)/IA-2(2) full mappings rather than defining or re-mapping its own, consistent with how Activation Workflows (Just in Time Access) reuses that same policy for step-up authentication. Because the break-glass path exists for the case where the identity platform itself is unavailable, the chosen authenticator must be able to verify without depending on that platform — for example an offline-capable hardware token — so that a platform outage does not also disable the emergency account's second factor.
+
 ##### Adaptive Access Restrictions
+
+- **Description:** Constrain each activated emergency account with restricted permission scope, a time-boxed session, and tighter real-time session controls, and automatically deactivate the session at its time-box so that break-glass access grants only the elevated capability the emergency requires rather than unlimited administrative reach.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the automatic-deactivation core of the outcome's AC-2(2) (full) mapping — the activated emergency session is time-boxed and returned to its sealed state rather than remaining live — and enforces that "emergency" does not mean "unrestricted," a break-glass account being scoped and time-limited even once activated. The scope and session constraints applied here are the emergency-path counterpart to the bounded, expiring elevation that Just in Time Access enforces for the normal path.
+
 ##### Emergency Account Monitoring and Alerting
+
+- **Description:** Generate a real-time, high-priority alert on any authentication or activation of an emergency account and route it to security operations, so that every break-glass use is surfaced immediately as an exceptional, reviewable event.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's AC-2(12) (partial) mapping — because any use of a break-glass account is by design rare and atypical, its mere use is the atypical-usage signal the control calls for — while organization-wide account-usage monitoring across all account classes is owned by the Operate pillar's detection capabilities. It draws on the SIEM and audit-logging controls (AU-6) owned elsewhere rather than defining its own, and is not tagged Automate because it is an ongoing observability-and-alerting capability rather than a pipeline gate that replaces a discrete manual review step.
+
 ##### Emergency Account Testing and Maintenance Procedures
+
+- **Description:** Periodically exercise each emergency account and its documented break-glass procedure to confirm the credentials still function and the path is executable, rotate the credentials after every real or test use, and document the test cadence and results in the AMP.
+- **Control Type:** Process
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Periodic (Semi-Annual)
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity guards against the classic break-glass failure mode — the emergency door welded shut because nobody tested it, where credentials have silently expired or the procedure has rotted by the time it is actually needed — while deliberately keeping the testing exceptional so it does not normalize routine use of the break-glass path. Rotating the credentials after every real or test use keeps the emergency accounts that AC-2(2) governs both fresh and trustworthy, and reseals them into the vault under the secret-management controls that Emergency Access Account Creation relies on.
+
 #### Access Process for Third-Party Support
+
+- **Description:** Access Process for Third-Party Support governs how an external vendor's or third-party provider's support personnel are granted temporary, scoped access to troubleshoot or maintain a specific system or product they support — a network appliance vendor's TAC engineer connecting during an active support case, for example. It approves each engagement per support case, routes it through a workflow that fixes who authorizes it and the scope and duration it grants, and monitors and audit-logs the vendor's session while access is active. Grant this access as a routine, planned, case-bound and time-bound engagement rather than as standing external access, distinct from the internal on-demand elevation of Just in Time Access and the break-glass path of Emergency Access.
+- **NIST Control Mapping:** PS-7 (partial), AC-17(1) (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid
+- **Affected Components:** Identity platform
+- **Security Impact:** High
+- **Supplemental Guidance:** PS-7 (External Personnel Security) is cited partial because this outcome owns only the access-granting, approval-routing, and monitoring slice of external-provider personnel security — establishing and enforcing the access requirements a vendor's support personnel must meet per engagement and monitoring their compliance while access is active — while the broader external-personnel security program (background-investigation and contractual personnel-security terms, transfer/termination notification obligations) is owned by the PSO under JSIG and the Manage pillar's governance content rather than any Protect-pillar outcome. AC-17(1) (Remote Access — Monitoring and Control) is cited partial because vendor support is characteristically remote and Vendor Support Access Monitoring and Audit Logging employs automated mechanisms to monitor and control that remote session, while the general remote-access policy, enforcement, and logging fabric is owned by the Network domain's remote-access controls and tracked jointly. This outcome is distinct from External PKI Trust and Sponsorship (Identity Platform and Management): that outcome admits a standing, sponsored external identity that persists for the life of a partner relationship, whereas third-party vendor support is a short-lived, case-bound engagement stood up for a specific support case and torn down when it closes — a vendor engagement may still ride the same underlying external-identity binding that capability establishes rather than defining a parallel one, but its approval and lifecycle are per-case, not standing. It is likewise distinct from Just in Time Access, which elevates an internal identity's own privileged role, and from Emergency Access, which provisions break-glass accounts for outage scenarios. Cyber-Physical System (OT/ICS) is excluded because vendor maintenance of OT and legacy equipment rides the escorted, window-bound path of OT/Legacy Scheduled Maintenance-Window Access, and Air-Gapped/Isolated is excluded because an isolated enclave has no routine external connectivity for a remote vendor session to operate over.
+
 ##### Vendor Support Access Approval
+
+- **Description:** Require each vendor support engagement to be requested against a specific, open support case and route it to an authorized sponsor or approver who determines the vendor engineer's eligibility, the systems in scope, and the time bound of the access, and document the vendor-support access policy in the AMP.
+- **Control Type:** Process
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the per-engagement half of the outcome's PS-7 (partial) mapping — it is where the access requirements an external provider's support personnel must meet are applied to a specific case and an authorized local sponsor accepts accountability for the engagement. It is the case-bound counterpart to External User Sponsorship and Local Identity Binding (External PKI Trust and Sponsorship): where that activity vouches for a standing sponsored external identity, this one authorizes a single, time-bound support engagement rather than an enduring relationship.
+
 ##### Vendor Support Approval Workflows
+
+- **Description:** Configure the approval-routing workflow that carries a vendor support request through the required reviewers and any escalation path, and that fixes the access scope and duration each level of approval is permitted to grant.
+- **Control Type:** Process
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** Where Vendor Support Access Approval is the authorization decision, this activity is the routing mechanism that carries the request to the parties who make it and bounds what their approval may grant, the vendor-support analogue to the request-and-approval routing that Window-Bound Access Request and Approval (OT/Legacy Scheduled Maintenance-Window Access) provides for maintenance windows. It also contributes to the outcome's PS-7 (partial) mapping by enforcing that no vendor access is granted outside the documented approval path.
+
 ##### Vendor Support Access Monitoring and Audit Logging
+
+- **Description:** Monitor and record the vendor's session activity for the duration of the engagement and retain an audit trail of the access that was granted and the actions taken under it, so external support activity inside the environment is observable while active and reviewable afterward.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This activity carries the outcome's AC-17(1) (partial) mapping — employing automated mechanisms to monitor and control the vendor's remote session — and the monitor-provider-compliance dimension of its PS-7 (partial) mapping, closing the loop on external support access the way Maintenance Session Monitoring and Recording and Emergency Account Monitoring and Alerting do for their respective access types. It draws on the remote-access and audit-logging controls (AC-17, AU-3, AU-6) owned by the Network and Operate content rather than defining its own, and is not tagged Automate because it is an ongoing observability capability over the session rather than a pipeline gate that replaces a discrete manual review step.
+
 ## Endpoint
 
 Endpoint secures the physical and virtual compute surfaces where identity assertions are exercised and where intrusions most often begin. The domain treats every managed device, image, and platform service as an asset that must be discovered, hardened, monitored, and eventually retired under control. Its scope moves through the asset lifecycle: inventory and discovery, secure provisioning and change control, baseline configuration standards, ongoing policy orchestration, and endpoint protection, detection, and response. Baseline work establishes secure compute, storage, platform-service, and OT and legacy device configurations, and the monitoring capabilities detect drift away from those baselines and drive remediation. Endpoint protection and endpoint detection and response provide the active defenses on the device itself, including behavioral anti-malware, host firewalls, EDR and XDR, and device isolation. Vulnerability and patch management, together with compensating controls for unpatchable and legacy assets, close the gap where a device cannot be brought fully to standard.
