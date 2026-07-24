@@ -2852,10 +2852,53 @@ Endpoint Security is the active defense layer that runs on the device itself: wh
 - **Supplemental Guidance:** This activity carries the outcome's IR-4(12) (Malicious Code and Forensic Analysis) mapping: an interactive remote-shell session for real-time collection, examination, and remediation of malicious code and residual artifacts on the live device is precisely the forensic-analysis dimension IR-4(12) describes, cited at the enhancement level rather than the IR-4 base and marked partial for the on-device session slice. It is the endpoint mechanism that the Operate pillar's Respond domain evidence-preservation and forensic activities (currently unpopulated) will use for on-device evidence collection, a relationship noted narratively here without claiming that domain's forensic-process and chain-of-custody territory. It is deliberately not tagged Automate because it is a human-led, interactive analyst session rather than a tool-driven scan, gate, or automated-enforcement action, the same exclusion the framework applies to threat hunting and penetration testing, and it is Level 3 as a mature, hands-on forensic capability beyond the mandatory response floor; session initiation is restricted to authenticated, authorized responders.
 
 ### Configuration Management Planning
+
+Configuration Management Planning consolidates the configuration-management determinations produced across the domain's other capabilities (Asset Lifecycle, Endpoint Policy Orchestration, and Endpoint Security) into a single governing document rather than leaving each capability's policies, thresholds, and procedures scattered across separate outcomes. It exists because secure-provisioning criteria, change-control workflows, decommissioning requirements, compliance and service-restriction policy, and endpoint-protection and response thresholds are all configuration-management decisions in substance, even though they are made by different capabilities; the Configuration Management Plan (CMP) is where they become one referenceable, AO-facing artifact. Unlike the Identity domain's Account Management Plan, this capability does not need its own compliance-verification outcome: Endpoint Policy Orchestration's Configuration Monitoring outcomes and Endpoint Compliance already check live configuration against what the CMP documents on an ongoing basis domain-wide, so a duplicate verification function here would only re-cover ground those outcomes already own.
+
 #### Configuration Management Plan (CMP)
+
+- **Description:** The Configuration Management Plan (CMP) is the governing plan-type deliverable for the Endpoint domain. Asset Lifecycle, Endpoint Policy Orchestration, and Endpoint Security each hand their provisioning, change-control, decommissioning, policy, and response-threshold determinations to this single authoritative document rather than leaving them scattered across their own outcomes. It is the concrete artifact that operationalizes the program's configuration-management policy and procedures, giving provisioning, baseline enforcement, compliance, and endpoint protection and response activities one referenceable source.
+- **NIST Control Mapping:** CM-1 (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
+- **Affected Components:** Compute, Storage/Database, Endpoint/Workstation, Application/API
+- **Security Impact:** Moderate
+- **Supplemental Guidance:** The CMP is the single document into which determinations from across the domain consolidate rather than a plan authored in isolation: Secure-By-Default Provisioning and Provisioning Approval Workflows (Secure Resource Provisioning), and Change Approval Workflow and Emergency Change Process (Asset Lifecycle Change Control), record their criteria there from Asset Lifecycle; Compliance Policy Definitions (Endpoint Compliance) and Service Restriction Policy Framework (Policy Service Restrictions) do so from Endpoint Policy Orchestration; and Application Control and Host Firewalls (Endpoint Protection) do so from Endpoint Security. CM-1 is mapped partial because this outcome operationalizes the configuration-management slice of the policy-and-procedures requirement; the broader CM-family policy is satisfied across other domains and the program's governance outcomes. CM-1 has no control enhancements defined in SP 800-53 Rev 5, so the base-control citation is already the maximum available specificity.
+
 ##### CMP Development and Authoring
+
+- **Description:** Author the Configuration Management Plan, consolidating the secure-provisioning criteria, change-control workflows, decommissioning requirements, compliance and service-restriction policy, and endpoint-protection and response thresholds produced across the domain's capabilities into a single governing document.
+- **Control Type:** Documentation
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** One-Time
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity is where the determinations produced across Asset Lifecycle, Endpoint Policy Orchestration, and Endpoint Security are captured, including Secure-By-Default Provisioning (Secure Resource Provisioning), Change Approval Workflow (Asset Lifecycle Change Control), Compliance Policy Definitions (Endpoint Compliance), and Application Control (Endpoint Protection) among others; it is authored once those determinations exist and depends on them rather than defining them from scratch. Its One-Time issuance is thereafter kept current by CMP Periodic Review and Revision.
+
 ##### CMP Review and Approval
+
+- **Description:** Route the drafted CMP through stakeholder review and secure formal approval from the accountable authority before it takes effect.
+- **Control Type:** Process
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+
 ##### CMP Periodic Review and Revision
+
+- **Description:** Review the CMP on a defined cadence and revise it to reflect changes in provisioning mechanisms, baseline standards, endpoint protection tooling, or governing requirements.
+- **Control Type:** Documentation
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Annual)
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity supersedes the One-Time issuance produced by CMP Development and Authoring, keeping the plan current as the determinations it consolidates across Asset Lifecycle, Endpoint Policy Orchestration, and Endpoint Security change over time.
+
 ## Network
 
 Network controls the flow of data across system boundaries and limits how far a compromise can spread once it occurs. The domain provides the segmentation and boundary enforcement that keeps an endpoint or identity failure from moving laterally through the environment. Its scope covers three areas: network management and segmentation, network boundary security, and network visibility. Segmentation work ranges from centralized policy enforcement through macro and micro segmentation to IT and OT zone and conduit models and network access control, so that both conventional and cyber-physical segments are governed. Boundary security assembles private connectivity, firewalls, DDoS protection, web application firewalls, secure remote access, unidirectional gateways, cross domain solutions, and the ports, protocols, and services matrix into a layered perimeter. Network visibility then adds intrusion detection and prevention, trusted and private DNS services, and passive monitoring for OT segments, giving the operate pillar the telemetry it depends on.
