@@ -2390,7 +2390,7 @@ Endpoint Policy Orchestration is where the static baselines Baseline Configurati
 - **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
 - **Affected Components:** Compute, Storage/Database, Application/API, Endpoint/Workstation
 - **Security Impact:** High
-- **Supplemental Guidance:** This outcome maps to a cluster of flaw-remediation and risk-response controls, each activity carrying a distinct slice. SI-2 (Flaw Remediation) is the anchor for the program's flaw-remediation policy: the Patch/Vulnerability Remediation SLA Policy sets the organization-defined time period within which flaws must be corrected (the base control's core parameter), and SI-2(3) (Time to Remediate Flaws and Benchmarks for Corrective Actions) is cited alongside it because that same policy establishes the severity-tiered benchmarks for corrective actions SI-2(3) names, a split explained in that activity's guidance. SI-2(2) (Automated Flaw Remediation Status) is cited at the enhancement level for Patch Compliance Tracking and Reporting because automatically determining whether components have applicable updates installed is precisely what the enhancement describes, more so than the base. RA-5 (Vulnerability Monitoring and Scanning) is claimed only in part, for the Risk-Based Prioritization Criteria activity that ranks discovered vulnerabilities in accordance with an organizational assessment of risk (RA-5(d)); the scanning-and-monitoring dimension of RA-5 is deliberately not claimed here because the scan itself is owned by the Vulnerability Scanning activity (Endpoint Detection, Endpoint Security), whose results this outcome consumes as an input. RA-7 (Risk Response), which has no enhancements in SP 800-53 Rev 5, carries the Exception and Risk Acceptance Workflow: formally accepting the risk of a vulnerability that cannot be remediated on the standard SLA is a risk response taken in accordance with organizational risk tolerance, exactly RA-7's scope. Cyber-Physical System (OT/ICS) is excluded from Deployment Type because active, SLA-driven patch management targets the agentable IT asset classes; for the non-agentable OT and legacy asset class, drift is surfaced by OT Baseline Configuration Drift Detection (Passive/Read-Only) and un-patchable devices fall to Unpatchable/Legacy Asset Compensating Controls rather than to this outcome's standard remediation schedule.
+- **Supplemental Guidance:** This outcome maps to a cluster of flaw-remediation and risk-response controls, each activity carrying a distinct slice. SI-2 (Flaw Remediation) is the anchor for the program's flaw-remediation policy: the Patch/Vulnerability Remediation SLA Policy sets the organization-defined time period within which flaws must be corrected (the base control's core parameter), and SI-2(3) (Time to Remediate Flaws and Benchmarks for Corrective Actions) is cited alongside it because that same policy establishes the severity-tiered benchmarks for corrective actions SI-2(3) names, a split explained in that activity's guidance. The SI-2 base itself is a two-way joint claim: this outcome owns the identify, report, remediation-policy, and status-tracking dimensions of SI-2 (the SLA it sets, the prioritization it applies, and the compliance it tracks below), while the correct dimension, the automated mechanism that actually deploys and applies a patch or update to an endpoint, is carried by Patching and Updates (Endpoint Protection, Endpoint Security); neither satisfies SI-2's identify-report-and-correct obligation alone, so the two are tracked jointly on the base control. SI-2(2) (Automated Flaw Remediation Status) is cited at the enhancement level for Patch Compliance Tracking and Reporting because automatically determining whether components have applicable updates installed is precisely what the enhancement describes, more so than the base. RA-5 (Vulnerability Monitoring and Scanning) is claimed only in part, for the Risk-Based Prioritization Criteria activity that ranks discovered vulnerabilities in accordance with an organizational assessment of risk (RA-5(d)); the scanning-and-monitoring dimension of RA-5 is deliberately not claimed here because the scan itself is owned by the Vulnerability Scanning activity (Endpoint Detection, Endpoint Security), whose results this outcome consumes as an input. RA-7 (Risk Response), which has no enhancements in SP 800-53 Rev 5, carries the Exception and Risk Acceptance Workflow: formally accepting the risk of a vulnerability that cannot be remediated on the standard SLA is a risk response taken in accordance with organizational risk tolerance, exactly RA-7's scope. Cyber-Physical System (OT/ICS) is excluded from Deployment Type because active, SLA-driven patch management targets the agentable IT asset classes; for the non-agentable OT and legacy asset class, drift is surfaced by OT Baseline Configuration Drift Detection (Passive/Read-Only) and un-patchable devices fall to Unpatchable/Legacy Asset Compensating Controls rather than to this outcome's standard remediation schedule.
 
 ##### Patch/Vulnerability Remediation SLA Policy
 
@@ -2485,37 +2485,372 @@ Endpoint Policy Orchestration is where the static baselines Baseline Configurati
 - **Time Estimation:** Medium-term (3–6 months)
 - **Supplemental Guidance:** This activity carries the outcome's SI-4 (partial) mapping and is the compensating control this outcome owns outright rather than inherits: it elevates monitoring on an asset that cannot be fixed so that exploitation is caught in detection when it cannot be stopped by remediation. It is tagged Automate because the heightened watch is tool-driven detection and alerting on the asset that replaces manual observation, and it leans on the Operate pillar's Detect apparatus to do so rather than standing up a separate monitoring stack. Unlike Virtual Patching, it applies across the outcome's full Deployment Type including air-gapped and OT environments, since an asset can be watched more closely wherever it runs.
 ### Endpoint Security
+
+Endpoint Security is the active defense layer that runs on the device itself: where Endpoint Policy Orchestration keeps a device's configuration matched to its baseline, this capability defends the device against compromise regardless of whether that baseline holds, and detects and responds when it doesn't. It spans three tiers. Endpoint Protection prevents and blocks known attack techniques before they succeed, through attack surface reduction, application and device control, anti-malware, host firewalls, and exploit and tamper protection. Endpoint Detection instruments the device to surface what protection alone misses, through vulnerability scanning, file integrity monitoring, EDR telemetry, and threat hunting. Endpoint Response gives the security organization the tools to act on what detection finds, directly on the affected device, without waiting for a broader incident-response process to mobilize. This capability owns the endpoint agent's own mechanisms; the Operate pillar's Respond domain owns the process and orchestration that decides when and how those mechanisms get triggered.
+
 #### Endpoint Protection
+
+- **Description:** Endpoint Protection is the preventive tier of endpoint defense: the Endpoint Protection Platform (EPP) agent that blocks known attack techniques on the device before they succeed, whether or not the device's configuration baseline still holds. Deploy and configure the EPP's preventive controls across the managed endpoint and compute fleet, including attack surface reduction rules, removable-media and peripheral device control, application allowlisting, controlled-folder-access ransomware protection, and host-level network and web filtering against malicious destinations. This is the block-before-compromise layer that Endpoint Detection instruments behind and Endpoint Response acts through, and it is where the runtime program-execution prevention and software allowlisting the compute and platform-service baselines defer downstream are actually enforced.
+- **NIST Control Mapping:** CM-7 (partial), CM-7(2) (partial), CM-7(5) (partial), MP-7 (partial), SC-7(12) (partial), SC-41 (partial), SI-2 (partial), SI-3 (partial), SI-7 (partial), SI-16 (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
+- **Affected Components:** Endpoint/Workstation, Compute
+- **Security Impact:** High
+- **Supplemental Guidance:** This outcome's activities each carry a distinct control slice of the endpoint's preventive layer. CM-7(2) (Prevent Program Execution) is carried by Attack Surface Reduction and CM-7(5) (Authorized Software, Allow-by-Exception) by Application Control; together these two enhancements are the concrete fulfillment of the runtime program-execution-prevention and software-allowlisting forward reference that Secure Compute Baselines (Baseline Configuration Standards) defers to Endpoint Protection, since program execution and software allowlisting are compute-host concerns that Secure Platform Services and Application Baselines' own guidance never claims to defer here. They are cited at the enhancement level, and marked partial, because each activity owns its enhancement's specific mechanism on the agentable endpoint and compute fleet rather than the whole least-functionality obligation, whose baseline-definition (CM-7 base) and periodic-review (CM-7(1)) dimensions remain with Secure Compute Baselines, Secure Platform Services and Application Baselines, and Unapproved Service Usage Monitoring and Alerting. JIT Network Port Access carries a separate CM-7 (partial) claim at the base for its own least-functionality dimension, the time-bound just-in-time opening and automatic closing of a specific host port, which is distinct from both the standing permitted-service policy that Policy Service Restrictions governs and the program-execution-prevention enhancements above, as its activity guidance explains. Device Control carries MP-7 (Media Use) for its removable-media restriction and SC-41 (Port and Input/Output Device Access) for its logical disabling of peripheral device classes and ports, each marked partial for the endpoint-enforced slice it covers, with the split explained in that activity's guidance; both are cited at the base because neither has an enhancement in SP 800-53 Rev 5 that more precisely describes endpoint device control. SI-3 (Malicious Code Protection) is claimed in part and shared across four activities that each block a different malicious-code delivery or execution path on the device: Behavioral Anti-Malware (the core behavioral and heuristic anti-malware engine, the primary malicious-code-protection floor), Ransomware-Protected Folders (controlled folder access against unauthorized encryption), Network Protection (host-level blocking of connections to malicious IPs and domains at the host's network entry and exit points), and Web Protection (blocking of malicious and phishing URLs at the browser layer); it is cited at the base because none of SI-3's Rev 5 enhancements describe these preventive mechanisms more precisely than the base control's malicious-code-protection intent. Patching and Updates carries SI-2 (Flaw Remediation) at the base, marked partial, for the correct dimension of flaw remediation, the automated mechanism that deploys and applies patches and updates to endpoints; this is a two-way joint claim on the SI-2 base with Vulnerability and Patch Management (Endpoint Policy Orchestration), which owns the identify, report, remediation-policy, and status-tracking dimensions, so the two together satisfy SI-2's identify-report-and-correct obligation. Exploit Protection carries SI-16 (Memory Protection), marked partial, for the memory-corruption exploit mitigations (data execution prevention, address space layout randomization, and control-flow guard) it enforces on the agentable fleet, cited at the base because SI-16 has no enhancements in SP 800-53 Rev 5. Tamper Protection carries SI-7 (Software, Firmware, and Information Integrity), marked partial, for protecting the integrity of the EPP/EDR agent itself against being disabled, uninstalled, or modified, cited at the base because none of SI-7's Rev 5 enhancements describe runtime self-protection of the security agent more precisely than the base's integrity intent. Host Firewalls carries SC-7(12) (Host-Based Boundary Protection), marked partial, cited deliberately at that enhancement because Rev 5 wrote SC-7(12) specifically for host-based boundary mechanisms on servers, workstations, and mobile devices; this does not collide with the network pillar's own SC-7 base and perimeter-focused enhancements, which remain that pillar's territory. The two network-facing reputation-blocking activities, Network Protection and Web Protection, deliberately claim no SC-7 (Boundary Protection) citation: host-level reputation blocking on the endpoint itself is the endpoint's own malicious-code protection, whereas perimeter and internal boundary protection is owned by the network pillar's own outcomes and is not re-claimed here, consistent with the cross-pillar convention. Cyber-Physical System (OT/ICS) is excluded from Deployment Type because these EPP agent mechanisms require an agentable endpoint or compute host; the non-agentable OT and legacy asset class is protected through the compensating controls of Unpatchable/Legacy Asset Compensating Controls rather than an on-device EPP agent.
+
 ##### Attack Surface Reduction
+
+- **Description:** Configure the EPP's attack-surface-reduction rules to block common execution-based attack vectors (Office applications spawning child processes, obfuscated or macro-launched scripts, credential-theft attempts against LSASS, and executable content launched from email or removable media) before they run on the endpoint.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's CM-7(2) (partial) mapping: rule-based blocking of high-risk execution vectors is program-execution prevention in accordance with rules of authorized and unauthorized behavior, cited at the enhancement level because CM-7(2) describes it more precisely than the CM-7 base. With Application Control's CM-7(5) allowlisting, it fulfills the runtime program-execution-prevention forward reference Secure Compute Baselines defers here. It is not tagged Automate because it is ongoing on-device preventive enforcement rather than a pipeline-integrated gate that replaces a manual review step, and it complements the behavioral malicious-code protection in this outcome without independently claiming SI-3.
+
 ##### Device Control
+
+- **Description:** Restrict which removable media and peripheral device classes (USB mass storage, Bluetooth, and other portable I/O devices) may connect to and transfer data on managed endpoints, blocking or read-only-restricting unauthorized devices per policy, and document the permitted device classes and exception process in the CMP.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's MP-7 (partial) and SC-41 (partial) mappings, split by mechanism: restricting the use of removable and portable storage media is MP-7's media-use concern, while logically disabling or restricting peripheral device classes and I/O ports (USB, Bluetooth, and other portable I/O) is SC-41's port-and-I/O-device-access concern. Both are cited at the base because neither control has an enhancement in SP 800-53 Rev 5 that better fits endpoint-enforced device control, and both are partial because this activity covers the logical, EPP-enforced slice rather than physical port removal or program-wide media handling. The permitted device classes and the exception process are the policy decision documented in the CMP.
+
 ##### Application Control
+
+- **Description:** Enforce application allowlisting on managed endpoints so that only explicitly authorized executables, scripts, and installers may run under a deny-by-default, permit-by-exception policy, and document the allowlist and its exception process in the CMP.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** High
+- **Cost:** One-Time: Moderate; Recurring: Moderate
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This activity carries the outcome's CM-7(5) (partial) mapping: enforcing a deny-by-default, permit-by-exception software allowlist is exactly CM-7(5)'s authorized-software, allow-by-exception method, cited at the enhancement level rather than the CM-7 base. With Attack Surface Reduction's CM-7(2) rule-based prevention, it is the other half of the runtime program-execution-prevention and software-allowlisting forward reference that Secure Compute Baselines defers to Endpoint Protection. It is marked partial because the allowlist is enforced on the agentable endpoint and compute fleet, with the non-agentable OT and legacy asset class excluded, and the allowlist contents and exception process are documented in the CMP. It is High effort because building and maintaining an accurate application allowlist is an ongoing operational commitment rather than a one-time configuration.
+
 ##### Ransomware-Protected Folders
+
+- **Description:** Enable controlled folder access on managed endpoints so that only trusted, authorized processes may modify designated protected directories, blocking ransomware and other unauthorized processes from encrypting or altering their contents.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries part of the outcome's SI-3 (partial) mapping: controlled folder access that permits only trusted processes to modify protected directories is a targeted malicious-code protection against ransomware, cited at the SI-3 base because none of its Rev 5 enhancements describe controlled folder access more precisely. It is Level 2 because it is an additional protective layer above the mandatory malicious-code-protection floor rather than the anti-malware engine itself, and it is not tagged Automate because it is ongoing on-device preventive enforcement rather than a pipeline gate replacing manual review.
+
 ##### Network Protection
+
+- **Description:** Enable host-level network protection on the endpoint to block outbound connections to known-malicious IP addresses and domains using reputation and threat-intelligence sources, cutting off command-and-control callbacks and malicious downloads at the device before they complete.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries part of the outcome's SI-3 (partial) mapping: host-level blocking of connections to known-malicious IP addresses and domains is malicious-code protection applied at the host's network entry and exit points, cutting off command-and-control and malicious-download paths on the device. It deliberately claims no SC-7 (Boundary Protection) citation because this is the endpoint's own on-device blocking rather than perimeter or internal boundary control, which the network pillar owns and this activity does not re-claim, consistent with the cross-pillar convention. It is Level 2 as a reputation-based layer above the mandatory anti-malware floor and complementary to the network pillar's perimeter filtering, and is not tagged Automate because it is ongoing runtime enforcement rather than a pipeline gate.
+
 ##### Web Protection
+
+- **Description:** Enable web protection on the endpoint to block access to known-malicious and phishing URLs and unwanted web content at the browser and network layer, preventing users from reaching sites that deliver malware or harvest credentials.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries part of the outcome's SI-3 (partial) mapping and shares SI-3 with Network Protection as a distinct slice: where Network Protection blocks malicious IPs and domains at the connection layer, this activity blocks malicious and phishing URLs and unwanted web content at the browser layer, both preventing malicious-code delivery and credential harvesting from the web. Like Network Protection it deliberately claims no SC-7 citation, since URL filtering on the endpoint is the device's own malicious-content protection rather than the network pillar's boundary protection. It is Level 2 as a layer above the mandatory anti-malware floor and is not tagged Automate because it is ongoing runtime enforcement rather than a pipeline gate.
+
 ##### Exploit Protection
+
+- **Description:** Enable the EPP's exploit-protection mitigations on managed endpoints and compute hosts (data execution prevention, address space layout randomization, and control-flow guard) to block memory-corruption exploitation techniques from succeeding against running processes.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** Memory-corruption exploit mitigations are this activity's slice of the outcome, carrying the SI-16 (Memory Protection) mapping: data execution prevention, address space layout randomization, and control-flow guard protect running process memory from unauthorized code execution, which is exactly SI-16's concern, and SI-16 is cited at the base because it has no enhancements in SP 800-53 Rev 5. It is marked partial because these mitigations are enforced on the agentable endpoint and compute fleet, with the non-agentable OT and legacy asset class excluded and protected instead through Unpatchable/Legacy Asset Compensating Controls. It is not tagged Automate because it is ongoing on-device preventive enforcement rather than a pipeline-integrated gate that replaces a manual review step, and it is Level 1 because memory protection is a baseline defensive floor rather than an optional hardening layer.
+
 ##### Tamper Protection
+
+- **Description:** Enable the EPP/EDR agent's tamper-protection controls so that its processes, services, drivers, registry keys, and configuration cannot be disabled, uninstalled, or modified by malware or an unauthorized user, and restrict any change to authenticated management channels.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** Protecting the integrity of the security tooling itself is this activity's contribution, carrying the SI-7 (Software, Firmware, and Information Integrity) mapping: preventing the EPP/EDR agent's processes, drivers, and configuration from being disabled, uninstalled, or altered by malware or an unauthorized user protects the integrity of the software that delivers every other control in this outcome. SI-7 is cited at the base and marked partial because none of its SP 800-53 Rev 5 enhancements describe runtime self-protection of the security agent more precisely than the base's software-integrity intent, and because the claim is scoped to the EPP/EDR agent's own integrity rather than the program-wide software and firmware integrity SI-7 can span. It is not tagged Automate because it is ongoing on-device enforcement rather than a pipeline gate replacing a manual review step, and it is Level 1 because an agent that can be trivially disabled would leave the rest of this outcome's preventive controls unenforced.
+
 ##### Host Firewalls
+
+- **Description:** Configure and enforce host-based firewall rulesets on managed endpoints, servers, and mobile devices under a default-deny inbound posture, permitting only the ports and services the service restriction policy authorizes, and document the host-firewall rule baseline in the CMP.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** Host-based boundary enforcement is this activity's role, carrying the SC-7(12) (Host-Based Boundary Protection) mapping, cited deliberately at the enhancement level rather than the SC-7 base because Rev 5 wrote SC-7(12) specifically for host-based boundary mechanisms on servers, workstations, and mobile devices, which is exactly what an endpoint host firewall is. This is why Host Firewalls cites SC-7 where the outcome's Network Protection and Web Protection activities deliberately declined it: those two perform host-level reputation blocking as malicious-code protection, whereas this activity enforces a host boundary, and the host-based enhancement does not collide with the network pillar's own SC-7 base and perimeter-focused enhancements, which remain that pillar's territory. It is marked partial for the host-enforced slice on the agentable fleet, is not tagged Automate because it is ongoing on-device boundary enforcement rather than a pipeline gate, and the permitted ports and services its default-deny ruleset allows are governed by the service restriction policy Policy Service Restrictions (Endpoint Policy Orchestration) maintains and documented in the CMP.
+
 ##### Behavioral Anti-Malware
+
+- **Description:** Deploy and enable the EPP's behavioral and heuristic anti-malware engine across managed endpoints and compute hosts to detect and block known and novel malicious code at execution based on file signatures, runtime behavior, and machine-learning models.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Moderate
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** The behavioral and heuristic detection engine is the core of the outcome's SI-3 (Malicious Code Protection) mapping and the primary of its four SI-3 slices: where Ransomware-Protected Folders, Network Protection, and Web Protection each block one narrower malicious-code delivery or execution path, this activity is the general anti-malware engine that detects and blocks known and novel malicious code at execution across the fleet, the mandatory malicious-code-protection floor the other three layer above. SI-3 is cited at the base and marked partial because none of its SP 800-53 Rev 5 enhancements describe the engine more precisely than the base's malicious-code-protection intent and because the four SI-3 activities share the control as distinct slices. It is Level 1 as that mandatory floor, and it is not tagged Automate because it is ongoing on-device runtime protection rather than a pipeline-integrated gate that replaces a manual review step; recurring cost is Moderate because the next-generation anti-malware engine typically carries an ongoing per-endpoint subscription.
+
 ##### Patching and Updates
+
+- **Description:** Deploy and apply security patches and updates to managed endpoints and compute hosts through an automated patch-management mechanism, correcting identified flaws within the remediation SLAs the vulnerability and patch management plan (VPMP) sets.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** High
+- **Cost:** One-Time: Moderate; Recurring: Moderate
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** Deploying and applying patches is the correct dimension of flaw remediation, carrying an SI-2 (Flaw Remediation) mapping at the base in a two-way joint claim with Vulnerability and Patch Management (Endpoint Policy Orchestration): that outcome owns the identify, report, remediation-policy, and status-tracking dimensions of SI-2 (its SLA, prioritization criteria, and automated status tracking), while this activity owns the mechanism that actually pushes and applies the patch or update to an endpoint, so the two together satisfy SI-2's identify-report-and-correct obligation and neither satisfies it alone. It is cited at the SI-2 base rather than SI-2(5) (Automatic Software and Firmware Updates) because the deployment spans staged, tested, and approved rollout rings beyond SI-2(5)'s fully-automatic install, and it is marked partial for this correct slice. It applies patches within the remediation SLAs the Patch/Vulnerability Remediation SLA Policy (Vulnerability and Patch Management) sets and documents in the VPMP, and it is tagged Automate because a patch-management mechanism deploys and applies updates across the fleet automatically, replacing manual per-host patching.
+
 ##### JIT Network Port Access (host-port-scoped; complements network pillar secure remote access)
+
+- **Description:** Implement time-bound, just-in-time opening of specific host ports and services only when an authenticated, approved request requires them, closing them automatically when the access window expires, and document the JIT eligibility and approval criteria in the CMP.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** Time-bound, just-in-time opening of a specific host port is this activity's least-functionality slice, carrying an independent CM-7 (partial) claim at the base: closing host ports by default and opening one only for the duration of an authenticated, approved request is a distinct dimension of least functionality from the standing permitted-service policy that Policy Service Restrictions (Endpoint Policy Orchestration) governs, similar in spirit to how Secure Resource Provisioning's CM-6(1) apply dimension differs from this capability's manage-and-verify dimension of the same control. It is cited at the CM-7 base rather than an enhancement because per-session, time-bound port access is the base control's least-functionality intent applied dynamically rather than any one enhancement's mechanism. Per the heading's annotation this activity complements the network pillar's secure remote access rather than reproducing it, so the claim stays scoped to the host-port dimension and does not reach into the network pillar's own remote-access control territory. It is Level 2 as an advanced reduction of standing exposure above the mandatory service-restriction floor, and it is tagged Automate because the just-in-time broker grants and revokes the port automatically on request and expiry rather than through manual firewall changes.
+
 #### Endpoint Detection
-##### Vulnerability Scanning [A]
+
+- **Description:** Endpoint Detection is the instrumentation tier of endpoint defense: the sensors, scanners, and telemetry that surface the compromise, vulnerability, and unauthorized-change conditions the preventive controls did not stop or were never meant to catch. Deploy and operate the on-device detection mechanisms across the managed endpoint and compute fleet, including vulnerability scanning, file integrity monitoring, EDR telemetry, custom indicator matching, and analyst-driven threat hunting, so that what Endpoint Protection cannot block still becomes visible. This tier does not block or contain, that is Endpoint Protection's preventive job and Endpoint Response's reactive one; it produces the findings and telemetry the security organization, Endpoint Response, and the Operate pillar's Respond domain act on.
+- **NIST Control Mapping:** RA-5 (partial), RA-10 (partial), SI-4 (partial), SI-4(7) (partial), SI-4(24) (partial), SI-7(1) (partial), SI-7(9) (partial), SI-7(10) (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
+- **Affected Components:** Endpoint/Workstation, Compute
+- **Security Impact:** High
+- **Supplemental Guidance:** Each activity in this outcome carries a distinct detection slice. RA-5 (Vulnerability Monitoring and Scanning) is carried by Vulnerability Scanning for the scanning-and-monitoring mechanism that discovers vulnerabilities on endpoints and compute hosts, a two-way partial claim on the RA-5 base with Risk-Based Prioritization Criteria (Vulnerability and Patch Management, Endpoint Policy Orchestration), which owns the prioritization dimension and consumes this scan's output. RA-10 (Threat Hunting), which has no enhancements in SP 800-53 Rev 5, is carried by Advanced Threat Hunting for the endpoint-scoped cyber threat hunting capability that searches for indicators of compromise evading existing controls. The SI-4 (System Monitoring) family is spread across the EDR and custom-indicator activities: the SI-4 base is a two-way claim shared by EDR Sensor Deployment, which establishes the monitoring coverage by enrolling the sensor across the fleet (SI-4's deploy-monitoring-devices-across-the-system dimension), and EDR Passive/Audit Mode, which is the observe, log, and alert operating dimension of that monitoring; SI-4(7) (Automated Response to Suspicious Events) is carried by EDR Blocking/Enforcement Mode for the sensor's automatic kill, quarantine, or block of a detected malicious process; and SI-4(24) (Indicators of Compromise) is shared as distinct slices by Custom File Indicators and Custom Network Indicators for the file-based and network-based custom IOCs deployed to the EDR platform. The SI-7 (Software, Firmware, and Information Integrity) enhancements are split by integrity scope: SI-7(1) (Integrity Checks) is carried by Endpoint File Integrity Monitoring for detecting unauthorized changes to critical system files, while SI-7(9) (Verification of Boot Process) and SI-7(10) (Protection of Boot Firmware) are carried by Boot Integrity and Device Health Attestation for the measured-boot and TPM-backed verification of boot integrity and the secure-boot protection of boot firmware respectively; all three are kept distinct from Endpoint Protection's Tamper Protection, which claims the SI-7 base for the security agent's own runtime self-protection. Unmanaged/Rogue Device Discovery deliberately carries no independent citation: its EDR-based detection of unenrolled devices is a coverage-gap signal that feeds Asset Management's existing joint CM-8(3) discovery process and the network pillar's NAC quarantine action rather than re-claiming either control, consistent with how other supporting activities in this file contribute without an independent mapping. Cyber-Physical System (OT/ICS) is excluded from Deployment Type because these detection mechanisms require an agentable endpoint or compute host; the non-agentable OT and legacy asset class is covered through Unpatchable/Legacy Asset Compensating Controls and OT Baseline Configuration Drift Detection (Passive/Read-Only) rather than an on-device detection agent.
+
+##### Vulnerability Scanning
+
+- **Description:** Deploy and operate the authenticated vulnerability scanning mechanism that discovers and continuously monitors known vulnerabilities and security misconfigurations across managed endpoints and compute hosts, feeding its findings to Risk-Based Prioritization Criteria (Vulnerability and Patch Management, Endpoint Policy Orchestration) for ranking and remediation.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Moderate
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's RA-5 (partial) mapping for the scanning-and-monitoring dimension specifically: it is the mechanism that produces the vulnerability findings, cited at the RA-5 base because none of the control's Rev 5 enhancements describe the general scanning mechanism more precisely than the base's monitoring-and-scanning intent. It is the fulfillment of the forward reference that Risk-Based Prioritization Criteria (Vulnerability and Patch Management, Endpoint Policy Orchestration) records in its own guidance, where that activity's RA-5 (partial) prioritization claim names this scanning activity as the owner of the scan whose output it consumes; the two together form a two-way partial split on the RA-5 base, this activity producing the findings and that activity ranking them. It is tagged Automate because the scanner runs on a schedule and continuously across the fleet, replacing manual per-host vulnerability inspection.
+
 ##### Endpoint File Integrity Monitoring (FIM)
+
+- **Description:** Deploy file integrity monitoring on managed endpoints and compute hosts to baseline and continuously watch critical system files, directories, and registry locations, alerting when they are changed in an unauthorized or unexpected way that indicates tampering or compromise.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's SI-7(1) (Integrity Checks) mapping, cited at the enhancement level because performing an integrity check on system files and alerting on unexpected changes is exactly what SI-7(1) describes, more precisely than the SI-7 base. It is scoped to detecting unauthorized or unexpected changes as a security-monitoring function and deliberately does not re-claim the governed IT change-management process that Change Control (Asset Lifecycle) owns under CM-3: FIM surfaces changes that fall outside that authorized process rather than administering the process itself. Its SI-7(1) enhancement claim is also distinct from Endpoint Protection's Tamper Protection, which claims the SI-7 base for the EPP/EDR agent's own runtime self-protection, whereas this activity checks the integrity of the host's broader file, directory, and registry surface. It is not tagged Automate because, like the outcome's other ongoing on-device runtime monitoring, it is continuous detection rather than a pipeline-integrated gate that replaces a manual review step.
+
 ##### Advanced Threat Hunting
+
+- **Description:** Conduct proactive, analyst-driven hunts across endpoint telemetry to search for indicators of compromise and adversary tradecraft that evade automated detection, and route confirmed findings to Endpoint Response and the incident-response process.
+- **Control Type:** Process
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 3 (Optimal, best practice beyond minimum ATO requirements)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** High
+- **Cost:** One-Time: Low; Recurring: High
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This activity carries the outcome's RA-10 (Threat Hunting) mapping: establishing and exercising a capability that searches endpoint telemetry for indicators of compromise and disrupts threats evading existing controls is precisely RA-10's scope, cited at the base because RA-10 has no enhancements in SP 800-53 Rev 5. It is marked partial because the hunt here is scoped to endpoint telemetry, while a program-wide hunt capability also spans the network, data, and identity telemetry those pillars own. It is deliberately not tagged Automate because it is a human-led, hypothesis-driven analytical practice rather than a tool-driven scan or gate that replaces manual review, the same exclusion the framework applies to penetration testing and red teaming; the EDR tooling it draws on is instrumented by the outcome's other activities. It is Level 3 as a mature capability beyond the mandatory detection floor, and it is event-driven because hunts are launched in response to new threat intelligence, tradecraft, and hypotheses rather than on a fixed calendar.
+
 ##### Custom File Indicators
+
+- **Description:** Define and deploy custom file-based indicators of compromise (cryptographic hashes, YARA rules, and file attributes) to the EDR platform so it detects and alerts on known-malicious files specific to the program's threat model.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries part of the outcome's SI-4(24) (Indicators of Compromise) mapping, cited at the enhancement level rather than the SI-4 base because deploying and matching against defined IOCs is exactly what SI-4(24) describes, more precisely than the base's general system-monitoring intent. It shares SI-4(24) with Custom Network Indicators as a distinct slice, this activity carrying the file-based IOCs (hashes, YARA rules, and file attributes) and that activity carrying the network-based IOCs, mirroring how the Endpoint Protection outcome splits SI-3 across activities by mechanism. It is not tagged Automate because defining and loading indicator content is a configuration and definition activity rather than a scan or gate, even though the EDR then matches against it continuously; the base system-monitoring dimension of SI-4 is claimed by the EDR sensor and mode activities (EDR Sensor Deployment and EDR Passive/Audit Mode).
+
 ##### Custom Network Indicators
+
+- **Description:** Define and deploy custom network-based indicators of compromise (malicious IP addresses, domains, URLs, and traffic signatures) to the EDR platform so it detects and alerts on adversary command-and-control and exfiltration infrastructure specific to the program's threat model.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the other half of the outcome's SI-4(24) (Indicators of Compromise) mapping, the network-based IOCs, sharing the enhancement with Custom File Indicators as a distinct slice by mechanism. It is a detection-and-alert capability and is deliberately kept separate from Endpoint Protection's Network Protection, which blocks connections to malicious IPs and domains as SI-3 malicious-code protection: where that activity prevents the connection on the device, this activity surfaces and alerts on adversary infrastructure the program specifically cares about, so the two claim different controls for different jobs. Like Custom File Indicators it is not tagged Automate because loading indicator content is a definition activity rather than a scan or gate, and it does not re-claim the SC-7 boundary protection the network pillar owns.
+
 ##### EDR Blocking/Enforcement Mode
+
+- **Description:** Configure the EDR sensor in blocking mode so it automatically kills, quarantines, or blocks a detected malicious process on the endpoint without waiting for analyst action, and document the block-mode policy scope and exclusions in the CMP.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** Automatic response to a detected threat is this activity's slice, carrying the outcome's SI-4(7) (Automated Response to Suspicious Events) mapping: configuring the sensor to kill, quarantine, or block a malicious process the moment monitoring flags it is exactly the monitoring-driven automated response SI-4(7) describes, cited at the enhancement level rather than the SI-4 base because it is a response action rather than the observe-and-alert function. It is deliberately distinct from Endpoint Protection's preventive blocking, which stops known techniques by signature and rule before execution under SI-3, CM-7, and related controls, and from Endpoint Response's analyst-driven containment: this is the detection sensor's own automated reaction to a suspicious event it surfaced. It complements EDR Passive/Audit Mode, which carries the SI-4 base observe-and-alert dimension, and is Level 2 because automatic blocking is typically staged on after audit-mode tuning and carries operational risk that a base monitoring posture does not. It is tagged Automate because the sensor takes the containment action itself without an analyst in the loop, replacing manual per-alert response, and the block-mode scope and exclusions are the policy decision documented in the CMP.
+
 ##### EDR Passive/Audit Mode
+
+- **Description:** Run the EDR sensor in passive audit mode to observe, log, and alert on suspicious and malicious activity without automatically blocking it, supporting sensor tuning, staged rollout, and environments where automatic blocking carries unacceptable operational risk.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** The observe, log, and alert operating dimension is this activity's slice of the outcome's SI-4 (System Monitoring) base, shared with EDR Sensor Deployment: where that activity establishes the monitoring coverage by enrolling the sensor across the fleet, this activity is the base's detect-and-alert function that watches endpoint activity and raises alerts on suspicious and malicious behavior. SI-4 is cited at the base and marked partial because none of its Rev 5 enhancements describe general endpoint observe-and-alert monitoring more precisely than the base's system-monitoring intent, and because it carries only this operating-mode slice of the outcome's broader SI-4 family. It is the complementary counterpart to EDR Blocking/Enforcement Mode's SI-4(7) automated response, providing the non-blocking posture used for tuning, staged rollout, and environments where automatic blocking is too risky. It is Level 1 because continuous endpoint monitoring is the mandatory detection floor, and it is not tagged Automate because, like the outcome's other ongoing runtime monitoring, it observes and alerts rather than taking an automated enforcement action or serving as a pipeline gate.
+
 ##### EDR Sensor Deployment
+
+- **Description:** Install and enroll the EDR sensor agent across the managed endpoint and compute fleet through automated deployment tooling so that every reachable host reports telemetry to the EDR platform, establishing the coverage the outcome's other EDR detection and response activities depend on.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Moderate
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** Establishing monitoring coverage across the fleet is this activity's contribution to the outcome's SI-4 (System Monitoring) base, which it shares with EDR Passive/Audit Mode: SI-4's base language explicitly includes deploying monitoring devices strategically across the system, and enrolling the sensor on every reachable endpoint and compute host is exactly that deploy-monitoring-coverage dimension, while EDR Passive/Audit Mode provides the observe-and-alert operating dimension of the same base. It carries an independent citation rather than standing as an uncited prerequisite precisely because SI-4's deploy-monitoring-devices requirement is a distinct, control-bearing dimension the sensor rollout satisfies, unlike a pure governance step. SI-4 is cited at the base and marked partial for this coverage slice, and together with EDR Blocking/Enforcement Mode's SI-4(7) and the custom-indicator activities' SI-4(24) it makes up the outcome's SI-4 family. It is tagged Automate because the sensor is pushed and enrolled across the fleet through automated deployment tooling, replacing manual per-host installation, and recurring cost is Moderate because the EDR platform typically carries an ongoing per-endpoint subscription.
+
 ##### Unmanaged/Rogue Device Discovery (EDR-based layer, complements network pillar NAC quarantine)
+
+- **Description:** Use the EDR platform's network-visibility data to identify devices communicating on the network that lack an enrolled EDR sensor, surfacing EDR coverage gaps as a detection signal for reconciliation.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity deliberately carries no independent NIST Control Mapping of its own. Its EDR-based detection of devices that lack an enrolled sensor is a coverage-gap signal, not a component-inventory or detection control in its own right: CM-8(3) (Automated Unauthorized Component Detection) is already a joint two-way claim between Asset Inventory and Discovery and OT/Legacy Passive Protocol-Aware Discovery (Asset Management), and this activity feeds that existing discovery process rather than reopening the control to a three-way claim, mirroring how other supporting activities in this file (for example Provisioning Approval Workflows) contribute without an independent mapping. Its signal is distinct from Asset Management's active scanning and passive protocol-aware fingerprinting because it keys on EDR enrollment state rather than on the presence of the device itself, giving a second, agent-coverage-oriented view of the same unmanaged-device problem. Per the heading's annotation it complements the network pillar's NAC quarantine action, which it feeds but does not perform, so it claims neither Asset Management's CM-8(3) nor the network pillar's NAC control. It is tagged Automate because the EDR platform correlates enrollment state against observed network participants continuously, replacing manual coverage auditing, and it is Level 2 as a coverage-assurance layer above the mandatory primary discovery mechanisms.
+
 ##### Boot Integrity and Device Health Attestation (secure/measured boot, TPM)
+
+- **Description:** Enable and verify secure boot, measured boot, and TPM-backed health attestation on managed endpoints and compute hosts so that each device's boot process integrity is validated and unattested or failing devices are surfaced for reconciliation.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** Boot-time integrity is this activity's slice, carrying two SP 800-53 Rev 5 enhancements split by dimension: SI-7(9) (Verification of Boot Process) for the measured-boot and TPM-backed attestation that verifies the integrity of the device's boot process, and SI-7(10) (Protection of Boot Firmware) for the secure-boot enforcement that protects boot firmware integrity by permitting only trusted, signed boot components to execute. Both are cited at the enhancement level as separate scoped entries because the activity genuinely spans both the verification/attestation and firmware-protection dimensions the heading names, rather than forcing one onto scope it does not match, and both are marked partial for the TPM-capable, agentable fleet. These are kept distinct from the outcome's SI-7(1) (Integrity Checks), carried by Endpoint File Integrity Monitoring for the host's file, directory, and registry surface, and from Endpoint Protection's Tamper Protection, which claims the SI-7 base for the security agent's own runtime self-protection: each is a different SI-7 concern at a different layer. It is Level 2 because hardware-root-of-trust attestation strengthens posture above the mandatory detection floor and depends on TPM-capable hardware, and it is not tagged Automate because it is device-level boot verification and enforcement rather than a pipeline-integrated gate that replaces a manual review step.
+
 #### Endpoint Response
+
+- **Description:** Endpoint Response is the reactive tier of endpoint defense: the on-device mechanisms the security organization or an automated system invokes to contain and remediate a compromised endpoint directly on the device once Endpoint Detection has surfaced a threat. Operate the response actions the EDR/XDR platform exposes across the managed endpoint and compute fleet, including cross-source detection correlation, automated investigation and remediation, remote device and file remediation actions, network isolation of a compromised host, and interactive live-response forensic sessions. This capability owns the endpoint agent's own response mechanisms; the process and orchestration that decide when and how to trigger them, along with the broader incident lifecycle, belong to the Operate pillar's Respond domain.
+- **NIST Control Mapping:** IR-4 (partial), IR-4(1) (partial), IR-4(4) (partial), IR-4(5) (partial), IR-4(12) (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
+- **Affected Components:** Endpoint/Workstation, Compute
+- **Security Impact:** High
+- **Supplemental Guidance:** This outcome's activities each carry a distinct slice of the IR-4 (Incident Handling) family, the endpoint-mechanism dimension of incident response, while the process, orchestration, and program-wide incident lifecycle those mechanisms serve remain with the Operate pillar's Respond domain. Extended Detection and Response carries IR-4(4) (Information Correlation) for correlating detections across endpoint, network, identity, and cloud telemetry into a single incident view, cited at that enhancement because unified cross-source incident correlation is exactly IR-4(4)'s concern; it deliberately does not claim the AU-6 audit-record-correlation family, which the Operate pillar's SIEM monitoring owns, consistent with the cross-pillar convention. Automated Investigation and Response carries IR-4(1) (Automated Incident Handling Processes) for the automation-driven triage, context-gathering, and remediation the platform performs with minimal analyst involvement. Device Response and File Response both carry the IR-4 base as distinct scoped slices split by target: Device Response owns the device-level remediation actions (killing a malicious process, deleting a malicious registry key or dropped artifact, running an approved remediation script), while File Response owns the file-level actions (quarantining, deleting, and restoring malicious files), the same distinct-slice pattern by which Endpoint Protection splits the SI-3 base and Endpoint Detection shares the SI-4 base; both are cited at the IR-4 base because neither action matches a more precise IR-4 enhancement. Device Isolation carries IR-4(5) (Automatic Disabling of System) for the configurable capability to network-quarantine a compromised host, cutting off its connectivity while preserving it and its management channel for investigation, cited at that enhancement because the on-device isolation mechanism provides exactly the automatic-disabling capability IR-4(5) names while also remaining invocable manually by an analyst. Live Response carries IR-4(12) (Malicious Code and Forensic Analysis) for the interactive remote-shell session that supports real-time analyst-driven forensic examination and remediation of malicious code and residual artifacts on the live device. All five citations are marked partial because each activity owns its specific endpoint-mechanism slice of incident handling rather than the whole IR-4 obligation, whose planning, coordination, and program-wide execution dimensions the Operate pillar's Respond domain holds. That Respond domain (its Incident Containment, Recovery, and Lessons Learned capability, currently unpopulated) is the process and orchestration layer that decides when and how these mechanisms fire: its SOAR playbooks and automated containment procedures will call the isolation, device, and file response actions defined here, its human-in-the-loop containment path governs the OT and safety-critical cases these agent mechanisms do not reach, and its evidence-preservation and forensic activities will use the Live Response session as their on-device mechanism; those relationships are noted narratively rather than tracked as formal joint claims because that content does not yet exist to reference precisely. Cyber-Physical System (OT/ICS) is excluded from Deployment Type because these EDR/XDR response mechanisms require an agentable endpoint or compute host; containment of the non-agentable OT and legacy asset class is handled through the Operate pillar's human-in-the-loop, operations-coordinated containment path rather than an on-device response agent.
+
 ##### Extended Detection and Response (XDR)
-##### Automated Investigation and Response [A]
+
+- **Description:** Deploy and operate the XDR platform so it correlates detections and telemetry across endpoint, network, identity, and cloud sources into a unified, prioritized incident view from which the endpoint response actions in this outcome are triggered.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** High
+- **Cost:** One-Time: Moderate; Recurring: Moderate
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This activity carries the outcome's IR-4(4) (Information Correlation) mapping: correlating detections and telemetry across endpoint, network, identity, and cloud sources into a single incident view is exactly the incident-information correlation IR-4(4) describes, cited at the enhancement level rather than the IR-4 base and marked partial for the endpoint-anchored correlation slice. It is the aggregation layer the outcome's other five response activities are triggered from, extending beyond single-source EDR without owning the response actions themselves. It deliberately claims no AU-6 (Audit Record Review, Analysis, and Reporting) citation, including AU-6(3) (Correlate Audit Record Repositories): program-wide audit-record correlation is the Operate pillar's SIEM territory and is not re-claimed here. It is not tagged Automate because it is an ongoing correlation and aggregation layer rather than a pipeline-integrated gate or an automated-enforcement action, and it is Level 2 because cross-source XDR correlation strengthens posture above the mandatory single-source EDR detection floor.
+
+##### Automated Investigation and Response
+
+- **Description:** Configure the XDR/EDR platform's automated investigation capability to triage incoming alerts, gather related context and evidence, and take or recommend remediation actions with minimal analyst involvement, and document the automated-response scope and approval boundaries in the CMP.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 3 (Optimal, best practice beyond minimum ATO requirements)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** High
+- **Cost:** One-Time: Moderate; Recurring: Moderate
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This activity carries the outcome's IR-4(1) (Automated Incident Handling Processes) mapping: automation-driven triage that gathers context and takes or recommends remediation with minimal analyst involvement is precisely the automated support for the incident-handling process IR-4(1) describes, cited at the enhancement level rather than the IR-4 base and marked partial for the endpoint slice. It draws on the correlated incident view Extended Detection and Response produces and drives the device, isolation, and file response mechanisms this outcome defines, but the program-wide orchestration that decides which automated actions are authorized in which conditions belongs to the Operate pillar's Respond domain (its SOAR and approval-workflow content); the automated-response scope and approval boundaries applied on the endpoint are the policy decision documented in the CMP. It is tagged Automate because the platform performs the investigation and remediation itself with minimal analyst involvement, replacing manual per-alert triage, and it is Level 3 as an AI- and automation-driven capability beyond the mandatory detection-and-response floor.
+
 ##### Device Response
+
+- **Description:** Use the EDR/XDR platform to take remote remediation actions on a compromised device, including killing a malicious process, deleting a malicious registry key or dropped artifact, and running an approved remediation script, without physically accessing the host.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries part of the outcome's IR-4 base mapping for the device-level remediation slice: killing a malicious process, deleting a malicious registry key or dropped artifact, and running an approved remediation script are the containment and eradication actions taken on the device itself, cited at the IR-4 base because none of the control's Rev 5 enhancements describe general remote device remediation more precisely. It shares the IR-4 base with File Response as a distinct slice split by target: this activity owns the device-level actions while File Response owns the file-level ones, mirroring how Endpoint Protection splits the SI-3 base by mechanism. It is deliberately distinct from Device Isolation, which network-quarantines the host under IR-4(5) rather than remediating on it, and it is Event-Driven and not tagged Automate because it is an analyst-invoked response action taken per incident rather than an always-on automated enforcement or a pipeline gate.
+
 ##### Device Isolation
+
+- **Description:** Configure and use the EDR/XDR platform's network-isolation capability to quarantine a compromised host from the network on demand or by automated trigger, blocking its lateral communication while preserving it and its management channel for investigation, and document the isolation scope and release criteria in the CMP.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's IR-4(5) (Automatic Disabling of System) mapping: the configurable capability to network-quarantine a compromised host, cutting off its lateral connectivity while preserving it and its management channel for investigation, is exactly the automatic-disabling capability IR-4(5) names, cited at the enhancement level rather than the IR-4 base and marked partial for the network-isolation slice. It is distinct from Device Response, which remediates on the host under the IR-4 base rather than isolating it, and the isolation scope and release criteria are the policy decision documented in the CMP. It is tagged Automate because the mechanism can quarantine the host automatically on trigger, replacing manual network quarantine, while remaining invocable manually by an analyst; the Operate pillar's Respond domain owns the orchestration and playbooks that decide when an automatic isolation fires. It is Level 2 because on-demand and automated host isolation strengthens containment posture above the mandatory response floor.
+
 ##### File Response
+
+- **Description:** Use the EDR/XDR platform to act on malicious files across the fleet, quarantining or deleting a confirmed-malicious file wherever it is found and restoring a file from quarantine when a detection is determined to be a false positive.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries part of the outcome's IR-4 base mapping for the file-level response slice, sharing the IR-4 base with Device Response as a distinct slice split by target: where Device Response acts on the device (processes, registry keys, remediation scripts), this activity acts on malicious files, quarantining or deleting a confirmed-malicious file across the fleet and restoring it from quarantine on a false positive. It is cited at the IR-4 base because malicious-file quarantine and restore is a per-incident response action rather than a more precise IR-4 enhancement's mechanism. It is the reactive-eradication counterpart to Endpoint Protection's preventive malicious-code blocking and deliberately does not re-claim that outcome's SI-3 (Malicious Code Protection) mapping: SI-3 there is the block-before-execution layer, while this is the after-detection response action, so the two claim different controls for different jobs. It is Event-Driven and not tagged Automate because it is an analyst-invoked response action taken per incident rather than an automated enforcement or a pipeline gate.
+
 ##### Live Response
+
+- **Description:** Establish an interactive live-response session capability that gives an authorized analyst a real-time remote shell on a compromised endpoint for hands-on forensic collection, examination, and remediation, and restrict session initiation to authenticated, authorized responders.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 3 (Optimal, best practice beyond minimum ATO requirements)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's IR-4(12) (Malicious Code and Forensic Analysis) mapping: an interactive remote-shell session for real-time collection, examination, and remediation of malicious code and residual artifacts on the live device is precisely the forensic-analysis dimension IR-4(12) describes, cited at the enhancement level rather than the IR-4 base and marked partial for the on-device session slice. It is the endpoint mechanism that the Operate pillar's Respond domain evidence-preservation and forensic activities (currently unpopulated) will use for on-device evidence collection, a relationship noted narratively here without claiming that domain's forensic-process and chain-of-custody territory. It is deliberately not tagged Automate because it is a human-led, interactive analyst session rather than a tool-driven scan, gate, or automated-enforcement action, the same exclusion the framework applies to threat hunting and penetration testing, and it is Level 3 as a mature, hands-on forensic capability beyond the mandatory response floor; session initiation is restricted to authenticated, authorized responders.
+
 ### Configuration Management Planning
 #### Configuration Management Plan (CMP)
 ##### CMP Development and Authoring
