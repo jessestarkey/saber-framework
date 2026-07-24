@@ -2904,32 +2904,305 @@ Configuration Management Planning consolidates the configuration-management dete
 Network controls the flow of data across system boundaries and limits how far a compromise can spread once it occurs. The domain provides the segmentation and boundary enforcement that keeps an endpoint or identity failure from moving laterally through the environment. Its scope covers three areas: network management and segmentation, network boundary security, and network visibility. Segmentation work ranges from centralized policy enforcement through macro and micro segmentation to IT and OT zone and conduit models and network access control, so that both conventional and cyber-physical segments are governed. Boundary security assembles private connectivity, firewalls, DDoS protection, web application firewalls, secure remote access, unidirectional gateways, cross domain solutions, and the ports, protocols, and services matrix into a layered perimeter. Network visibility then adds intrusion detection and prevention, trusted and private DNS services, and passive monitoring for OT segments, giving the operate pillar the telemetry it depends on.
 
 ### Network Management and Segmentation
+
+Network Management and Segmentation establishes how the network is centrally governed and how it is divided so that a compromise in one segment cannot freely reach another. It spans two complementary concerns: standardizing and centrally monitoring the network infrastructure itself (policy enforcement, firewall and routing configuration, telemetry, and drift detection), and segmenting the network into progressively finer-grained boundaries, from macro-level subnet design through workload-level micro-segmentation to the zone-and-conduit model IEC 62443 prescribes for IT/OT boundaries, plus the device-level admission control that decides what is allowed onto a segment in the first place. Where Endpoint's Baseline Configuration Standards and Endpoint Policy Orchestration establish and monitor secure defaults for compute, storage, and platform-service assets, this capability performs the same discipline for the network infrastructure and topology those assets sit behind.
+
 #### Network Centralization and Standardization
+
+- **Description:** Network Centralization and Standardization brings the program's network infrastructure (routers, switches, and firewalls, along with their own configuration) under a single, centrally governed standard, so that firewall rules, routing policy, and device configuration are defined once, applied from one control point, and continuously checked for drift rather than hand-maintained device by device. Stand up the central policy-enforcement and telemetry platforms, define the approved firewall and routing baseline, govern changes to network resource configuration, and detect and surface drift away from that baseline. This is the network-infrastructure counterpart to the baseline definition and drift monitoring Endpoint's Baseline Configuration Standards and Endpoint Policy Orchestration perform for compute, storage, and platform-service assets, compressed into one outcome rather than split across separate baseline and monitoring capabilities.
+- **NIST Control Mapping:** CM-2 (partial), CM-3 (partial), CM-6(1) (partial), SI-4 (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
+- **Affected Components:** Network Infrastructure
+- **Security Impact:** High
+- **Supplemental Guidance:** CM-2 (Baseline Configuration) is claimed partial as an independent, network-infrastructure-scoped slice: Firewall Standardization and Routing Management documents the approved firewall ruleset and routing baseline network devices must conform to, and Centralized Policy Enforcement applies and maintains that baseline centrally rather than device by device, the two together establishing and maintaining the baseline configuration for the network-infrastructure asset class. This is a new, independent CM-2 claim scoped to network infrastructure, not a member of any joint-tracking group, and distinct from the several CM-2 claims Baseline Configuration Standards makes for the compute, storage, and platform-service asset classes, none of which claim network infrastructure. CM-3 (Configuration Change Control) is claimed partial for Network Resource Configuration Governance, which governs and approves changes to network resource configuration; it is scoped to network resources and deliberately distinct from Asset Lifecycle Change Control's CM-3 (full) claim, which the framework scopes to compute, storage, and platform-service assets, so the two occupy disjoint asset scopes rather than competing for the same obligation. CM-6(1) (Automated Management, Application, and Verification of Configuration Settings) is claimed partial for Firewall/Routing Configuration Drift Detection and Alerting, the verify dimension, cited at the enhancement level because automatically scanning live firewall and routing configuration against the documented baseline and alerting on divergence is precisely the automated verification the enhancement names; this is an independent, network-infrastructure-scoped CM-6(1) claim, separate from the four-way compute/storage/platform-service joint claim and from Endpoint Compliance's end-user-device claim, none of which cover network infrastructure. SI-4 (System Monitoring) is claimed partial for Centralized Network Telemetry and Analytics Platform, which stands up the network-monitoring capability itself (flow logs, device logs, and traffic metadata collected and analyzed centrally); the base control is cited because this outcome establishes the monitoring capability rather than performing a specific SI-4 enhancement's detection function. That telemetry platform is protective infrastructure the Operate pillar's SIEM and Detect domain later consume; this outcome owns establishing and centralizing the network-monitoring capability, not the detection analytics and response the Operate pillar performs on top of it. Cyber-Physical System (OT/ICS) is excluded from Deployment Type because governance of OT network segments is handled by the IT/OT Zone and Conduit Segmentation capability and the passive OT monitoring later in the Network domain rather than by this conventional-network-infrastructure outcome; Deployment Type is the union across this outcome's activities, all of which apply across the conventional cloud, on-premises, hybrid, and air-gapped network estate.
+
 ##### Centralized Policy Enforcement
+
+- **Description:** Stand up and operate the central control point that applies firewall, routing, and segmentation policy uniformly across the network estate from a single management plane rather than through per-device configuration.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** High
+- **Cost:** One-Time: High; Recurring: Moderate
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This activity carries the central apply-and-maintain dimension of the outcome's CM-2 (partial) mapping for network infrastructure: it enforces the approved baseline Firewall Standardization and Routing Management defines, so the two together establish and maintain the network-infrastructure baseline configuration. It is the standing enforcement platform itself rather than a pipeline-integrated scan or gate, so it is not tagged Automate; the automated verification of what it enforces is carried by Firewall/Routing Configuration Drift Detection and Alerting.
+
 ##### Firewall Standardization and Routing Management
+
+- **Description:** Define and document the approved firewall ruleset and routing configuration baseline that network devices must conform to, and record it as the network-infrastructure standard the enforcement and drift-detection layers measure against.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the define-and-document dimension of the outcome's CM-2 (partial) mapping, producing the approved firewall and routing baseline that Centralized Policy Enforcement applies and Firewall/Routing Configuration Drift Detection and Alerting verifies against. It is event-driven because the standard is revised when the approved firewall or routing configuration changes rather than on a fixed cadence.
+
 ##### Centralized Network Telemetry and Analytics Platform
+
+- **Description:** Deploy the platform that centrally collects and analyzes network telemetry (flow logs, device logs, and traffic metadata) across the network estate as the program's network-monitoring capability.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** High
+- **Cost:** One-Time: High; Recurring: Moderate
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This activity is where the outcome's SI-4 (partial) mapping lands: it establishes the centralized network-monitoring capability itself rather than any single detection function, which is why SI-4 is cited at the base. The telemetry it centralizes is protective infrastructure the Operate pillar's SIEM and Detect domain later consume; this activity owns standing up and centralizing the collection and analysis capability, not the detection analytics and response the Operate pillar performs on top of it.
+
 ##### Network Resource Configuration Governance
-##### Firewall/Routing Configuration Drift Detection and Alerting [A]
-##### Network Security Posture Dashboard (segmentation coverage, firewall rule health, DDoS/WAF alerts) [V]
+
+- **Description:** Establish the governance process that routes every change to network resource configuration through documented review and approval before it is applied, and document the process in the CMP.
+- **Control Type:** Process
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's CM-3 (partial) claim, scoped to network resource configuration and distinct from Asset Lifecycle Change Control's CM-3 (full) claim on compute, storage, and platform-service assets, so the two govern disjoint asset scopes. It is event-driven because approvals are exercised per change request, and it documents its process in the CMP rather than deriving a separate network plan.
+
+##### Firewall/Routing Configuration Drift Detection and Alerting
+
+- **Description:** Continuously scan live firewall and routing configuration against the documented approved baseline and raise an alert whenever a network device's configuration has drifted from that baseline.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This activity is where the verify dimension of the outcome's CM-6(1) (partial) mapping lands for network infrastructure, and is tagged Automate because tool-driven configuration scanning evaluates live firewall and routing configuration against its baseline automatically, replacing manual device-by-device inspection; the drift it detects is surfaced by Network Security Posture Dashboard. Its check is against the baseline Firewall Standardization and Routing Management maintains rather than one it derives itself, mirroring Endpoint Policy Orchestration's Compute Baseline Drift Detection and Alerting for the network-infrastructure asset class.
+
+##### Network Security Posture Dashboard
+
+- **Description:** Build and maintain a dashboard that surfaces the program's network security posture, including segmentation coverage, firewall rule health, and DDoS/WAF alert status, as a single view for the SETA ISSE and network owners.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Visualize
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity is tagged Visualize because it presents network security posture as a dashboard view rather than performing the scanning itself; the firewall rule health it shows is the drift Firewall/Routing Configuration Drift Detection and Alerting produces, while the segmentation coverage and DDoS/WAF alert status it surfaces will be fed by sibling Network capabilities (macro and micro segmentation, and Network Boundary Security's DDoS protection and web application firewall outcomes) once those are populated, so its claimed scope stays within what this capability produces today and does not reach for those capabilities' controls. It is Level 2 because the mandatory verify obligation is met by the detection activity, while the dashboard strengthens posture visibility rather than independently gating ATO.
+
 #### Network Macro Segmentation
+
+- **Description:** Network Macro Segmentation divides the network into large, topology-level boundaries so that broad classes of systems sit behind their own managed interfaces and a compromise in one cannot move laterally into another without crossing an enforced boundary. Design the overall segmented topology, isolate high-risk workload classes into their own boundary, and document the subnet and segment allocation that realizes that design. This is the coarse-grained, architecture-level layer of segmentation that the finer Network Micro Segmentation and IT/OT Zone and Conduit Segmentation outcomes build inside.
+- **NIST Control Mapping:** SC-7 (partial), SC-7(21) (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
+- **Affected Components:** Network Infrastructure, Compute
+- **Security Impact:** High
+- **Supplemental Guidance:** SC-7 (Boundary Protection) is claimed partial at the base because Network Topology Design and Subnet Allocation and Segmentation Plan establish the program's overall boundary architecture and the subnet or segment allocation that realizes it, which is the general boundary-protection intent the base control describes before any single enhancement's mechanism applies; this is an independent, macro-topology-scoped SC-7 claim distinct from the enhancement-level SC-7 claims the sibling Network Micro Segmentation and Network Boundary Security outcomes make. SC-7(21) (Isolation of System Components) is claimed partial for High-Risk Workload Isolation and is deliberately placed here rather than in Network Micro Segmentation: SC-7(21)'s discussion describes isolating system components that perform different missions or business functions by separating them into physically or logically distinct networks or subnetworks, which is precisely what isolating a high-risk workload class into its own macro boundary does, whereas micro-segmentation's component isolation is delivered through flow-rule enforcement and default-deny posture rather than mission-differentiated subnet separation, so it maps more naturally to AC-4 and SC-7(5) there instead. Placing SC-7(21) solely at the macro level keeps it a single, cleanly-owned claim rather than a joint claim split across both segmentation outcomes. Cyber-Physical System (OT/ICS) is excluded from Deployment Type because OT segmentation is owned by the IT/OT Zone and Conduit Segmentation capability; Deployment Type is the union across this outcome's activities, all of which apply across the conventional cloud, on-premises, hybrid, and air-gapped network estate.
+
 ##### Network Topology Design
+
+- **Description:** Design the program's overall segmented network topology, defining the macro-level boundaries and managed interfaces that separate broad system classes, and record it as the architecture the subnet allocation and downstream micro-segmentation build within.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** High
+- **Cost:** One-Time: High; Recurring: Low
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This activity carries the design dimension of the outcome's SC-7 (partial) mapping, producing the macro boundary architecture that High-Risk Workload Isolation places workloads into and Subnet Allocation and Segmentation Plan records. It is the foundation the other two activities build on, and is event-driven because the topology is revised when the network architecture changes rather than on a fixed cadence.
+
 ##### High-Risk Workload Isolation
+
+- **Description:** Isolate high-risk workload classes, such as internet-facing services, administrative planes, and sensitive data stores, into their own macro boundary so they cannot be reached from lower-trust segments except through an enforced managed interface.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This activity carries the outcome's SC-7(21) (partial) mapping, cited at the enhancement level because separating a mission-differentiated, high-risk workload class into its own physically or logically distinct subnetwork is exactly the isolation of system components SC-7(21)'s discussion describes, more precisely than SC-7's general boundary intent. It is event-driven because isolation boundaries are applied and revised as high-risk workload classes are identified rather than on a fixed cadence.
+
 ##### Subnet Allocation and Segmentation Plan
+
+- **Description:** Allocate the subnets and network segments that realize the topology design, and document the allocation scheme and its segment-to-boundary assignments in the CMP.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the define-and-document dimension of the outcome's SC-7 (partial) mapping, recording the concrete subnet and segment allocation that realizes Network Topology Design's architecture. Despite the "Plan" in its name, its output is documented in the CMP alongside the network configuration baseline rather than deriving a new acronymed plan-type deliverable, and it is event-driven because the allocation is updated when the topology changes.
+
 #### Network Micro Segmentation
+
+- **Description:** Network Micro Segmentation enforces fine-grained, workload- and application-level boundaries inside the macro segments, so that each workload may communicate only with the specific peers its function requires and nothing else by default. Map the communication each workload legitimately needs, express it as allow and deny rules applied against workload security groups, and monitor the resulting flow logs to keep the ruleset tight. This is the fine-grained layer that operates within the macro boundaries Network Macro Segmentation establishes.
+- **NIST Control Mapping:** AC-4 (partial), SC-7(5) (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
+- **Affected Components:** Compute, Network Infrastructure, Application/API
+- **Security Impact:** High
+- **Supplemental Guidance:** AC-4 (Information Flow Enforcement) is claimed partial because Communication Requirements Mapping defines the approved workload-to-workload flows and Allow and Deny Rules enforce those approved authorizations at workload granularity, which is the flow-control enforcement the base control names; the base is cited rather than an enhancement because AC-4's general intent of enforcing approved information flows describes allow/deny enforcement between workloads more directly than any single AC-4 enhancement's narrower scope. SC-7(5) (Deny by Default, Allow by Exception) is claimed partial for Allow and Deny Rules because micro-segmentation's defining posture is to deny traffic between workloads by default and permit it only by explicit exception, which is exactly this enhancement's mechanism, cited at the enhancement level because the default-deny posture is more specific than SC-7's general boundary-protection intent. SC-7(21) (Isolation of System Components) is deliberately not claimed here: it is owned by Network Macro Segmentation's High-Risk Workload Isolation, where mission-differentiated component classes are separated into distinct subnetworks (the pattern SC-7(21)'s discussion describes), while micro-segmentation's component isolation is achieved through the AC-4 and SC-7(5) flow enforcement above rather than through a separate SC-7(21) claim, keeping SC-7(21) a single cleanly-owned claim rather than a split joint claim. Workload/Application-Based Security Grouping carries no independent control citation because it is the grouping construct the allow and deny rules are written against rather than a control obligation of its own, and Flow Logs Monitoring and Optimization consumes the Centralized Network Telemetry and Analytics Platform that Network Centralization and Standardization's SI-4 claim already established rather than standing up a new monitoring capability, so it too adds no independent citation. Cyber-Physical System (OT/ICS) is excluded from Deployment Type because OT segmentation is owned by the IT/OT Zone and Conduit Segmentation capability; Deployment Type is the union across this outcome's activities, all of which apply across the conventional cloud, on-premises, hybrid, and air-gapped network estate.
+
 ##### Communication Requirements Mapping
+
+- **Description:** Map the workload-to-workload and application-to-application communication each system legitimately requires, and record it as the approved-flow baseline the allow and deny rules are derived from.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This activity carries the define dimension of the outcome's AC-4 (partial) mapping, producing the approved-flow baseline that Allow and Deny Rules enforce. It is event-driven because the mapping is revised as applications and their communication dependencies change rather than on a fixed cadence.
+
 ##### Allow and Deny Rules
+
+- **Description:** Express the approved communication baseline as allow and deny rules applied at workload granularity with a default-deny posture, permitting only the flows the mapping authorized and denying all others.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** High
+- **Cost:** One-Time: High; Recurring: Moderate
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This activity carries both the enforcement dimension of the outcome's AC-4 (partial) mapping and its SC-7(5) (partial) claim: it enforces the approved flows Communication Requirements Mapping defines (AC-4) and does so from a deny-by-default posture that permits traffic only by explicit exception (SC-7(5)). The rules are written against the security groups Workload/Application-Based Security Grouping provides, and enforcement is continuous. It is the standing rule-enforcement layer itself rather than a pipeline-integrated scan or gate, so it is not tagged Automate.
+
 ##### Workload/Application-Based Security Grouping
+
+- **Description:** Group workloads and applications into security groups by role, sensitivity, or application tier so the allow and deny rules can be written against stable group identities rather than individual addresses.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries no independent control citation because it is the grouping construct the Allow and Deny Rules are applied against rather than a control obligation of its own, in the same supporting role Provisioning Approval Workflows plays elsewhere in this file. It is Level 2 because the mandatory flow-enforcement obligation is met by Allow and Deny Rules while stable security grouping strengthens the manageability of that enforcement, and it is event-driven because groups are revised as workloads are added or reclassified.
+
 ##### Flow Logs Monitoring and Optimization
+
+- **Description:** Monitor the segmentation flow logs to confirm traffic conforms to the allow and deny model and to identify unused or over-permissive rules, feeding rule tightening back into the ruleset.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This activity carries no independent control citation because it consumes the Centralized Network Telemetry and Analytics Platform that Network Centralization and Standardization's SI-4 (partial) claim already established rather than standing up a new monitoring capability; the flow analysis it performs is a segmentation-specific use of that platform whose optimization output refines the AC-4 allow and deny ruleset. It is tagged Automate because tool-driven, continuous flow-log analysis against the segmentation model replaces manual log inspection to surface unused or over-permissive rules, and it is Level 2 because the mandatory enforcement obligation is met by Allow and Deny Rules while this monitoring strengthens the tightness of that enforcement.
+
 #### IT/OT Zone and Conduit Segmentation (IEC 62443)
-##### Zone and Conduit Model Definition (asset criticality-based zone boundaries)
+
+- **Description:** IT/OT Zone and Conduit Segmentation applies IEC 62443's zone-and-conduit model to the program's operational-technology estate, grouping OT and legacy assets into security zones by criticality and controlling every conduit (the defined communication path between zones) so that traffic crosses a zone boundary only where it is explicitly authorized. Define the zone-and-conduit model, enforce allow-listed communication through the conduits, passively monitor zone-to-zone flows, and validate that the segmentation holds as designed. This is the OT-specific segmentation discipline that runs parallel to what Network Macro Segmentation and Network Micro Segmentation do for the IT estate, collapsing both the macro-level component isolation and the micro-level flow enforcement into the single zone-and-conduit construct IEC 62443 prescribes for cyber-physical networks.
+- **NIST Control Mapping:** SC-7 (partial), SC-7(21) (partial), AC-4 (partial), SC-7(5) (partial)
+- **Deployment Type:** On-Premises, Cyber-Physical System (OT/ICS), Air-Gapped/Isolated
+- **Affected Components:** OT/ICS Device, Network Infrastructure
+- **Security Impact:** High
+- **Supplemental Guidance:** SC-7 (Boundary Protection) is claimed partial at the base for the zone-and-conduit boundary architecture Zone and Conduit Model Definition establishes, the general boundary-protection intent the base control describes before any single enhancement's mechanism applies; this is an independent, OT-zone-scoped SC-7 claim disjoint from Network Macro Segmentation's IT-topology-scoped SC-7 base claim. SC-7(21) (Isolation of System Components) is claimed partial because grouping OT and legacy assets into criticality-differentiated security zones is exactly the isolation of components performing different missions or functions into distinct networks that SC-7(21)'s discussion describes, applied to the OT asset class rather than the IT workload classes Network Macro Segmentation's High-Risk Workload Isolation isolates; this outcome is the second independent SC-7(21) claimant, and because it is an independent claim scoped to a cleanly distinct asset class rather than a joint claim, Network Macro Segmentation's existing SC-7(21) claim is left unchanged. AC-4 (Information Flow Enforcement) is claimed partial for Conduit Access Control and Allow-Listing, which enforces the approved zone-to-zone flows through the conduits, the second independent AC-4 claimant after Network Micro Segmentation and scoped to the OT conduit boundary rather than IT workload flows. SC-7(5) (Deny by Default, Allow by Exception) is claimed partial for that same activity because conduit allow-listing permits only explicitly authorized flows and denies all other zone-to-zone traffic by default, the second independent SC-7(5) claimant after Network Micro Segmentation's Allow and Deny Rules. This outcome is the one place in the capability that claims both the isolation control Network Macro Segmentation owns and the flow-enforcement controls Network Micro Segmentation owns, because IEC 62443's zone-and-conduit model unifies, for OT, the macro-level component isolation and the micro-level flow control the framework splits across two separate outcomes for IT. Zone-to-Zone Data Flow Monitoring carries no independent citation: its monitoring is passive, consistent with every OT observation path in the framework, and it will be fed by the Network domain's own OT-specific passive monitoring outcome (OT/Legacy Passive Monitoring, under the not-yet-populated Network Visibility capability) rather than the active Centralized Network Telemetry and Analytics Platform, so it neither reaches for that future capability's control nor reopens SI-4 here. Zone Segmentation Enforcement Validation likewise carries no independent citation, standing as the automated verification that the SC-7, SC-7(21), AC-4, and SC-7(5) boundaries the other activities establish are enforced as designed rather than a control obligation of its own. Cyber-Physical System (OT/ICS) is included in Deployment Type, unlike the three IT-focused sibling outcomes in this capability that each exclude it, because this outcome is the OT segmentation those siblings defer to; Cloud and Hybrid are excluded because OT and legacy equipment runs on the on-premises, air-gapped, and cyber-physical networks rather than being cloud-hosted, matching Secure OT/Legacy Device Baselines and OT/Legacy Passive Protocol-Aware Discovery.
+
+##### Zone and Conduit Model Definition
+
+- **Description:** Group the program's OT and legacy assets into criticality-based security zones, define the conduits that carry the authorized communication between those zones, and document the resulting zone-and-conduit model in the CMP.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** High
+- **Cost:** One-Time: High; Recurring: Low
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This activity carries the outcome's SC-7 (partial) base claim for the zone-and-conduit boundary architecture and its SC-7(21) (partial) claim for the criticality-based zone isolation, since assigning OT and legacy assets to criticality-differentiated zones is itself the component isolation SC-7(21) names. It is the design foundation the conduit-enforcement and validation activities build on, documented in the CMP alongside the network segmentation records rather than deriving a separate plan, and it is event-driven because the zone model is revised as the OT architecture changes rather than on a fixed cadence.
+
 ##### Conduit Access Control and Allow-Listing
+
+- **Description:** Enforce allow-listed communication through each conduit so that only the explicitly authorized zone-to-zone flows are permitted and all other traffic between zones is denied by default.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** High
+- **Cost:** One-Time: High; Recurring: Moderate
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This activity carries both the outcome's AC-4 (partial) mapping, enforcing the approved zone-to-zone flows through the conduits, and its SC-7(5) (partial) mapping, permitting those flows only by explicit exception from a deny-by-default posture, the same pairing Network Micro Segmentation's Allow and Deny Rules carries for IT workload flows but scoped here to the OT conduit boundary. It is the standing conduit-enforcement layer itself rather than a pipeline-integrated scan or gate, so it is not tagged Automate, and enforcement is continuous.
+
 ##### Zone-to-Zone Data Flow Monitoring
-##### Zone Segmentation Enforcement Validation [A]
+
+- **Description:** Passively observe the traffic traversing zone conduits to confirm it conforms to the allow-listed model and to surface anomalous or unauthorized zone-to-zone flows for operator investigation.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This activity carries no independent control citation because its monitoring is passive and will be fed by the Network domain's own OT-specific passive monitoring outcome (OT/Legacy Passive Monitoring, under the not-yet-populated Network Visibility capability) rather than standing up a new monitoring capability or consuming the active Centralized Network Telemetry and Analytics Platform, keeping it clear of both that future capability's control and Network Centralization and Standardization's SI-4 claim. It is passive in the same read-only sense as every OT observation path in the framework, tagged Automate because the tool-driven flow analysis against the allow-listed model replaces manual inspection, and Level 2 because the mandatory enforcement obligation is met by Conduit Access Control and Allow-Listing while this monitoring strengthens the tightness of that enforcement.
+
+##### Zone Segmentation Enforcement Validation
+
+- **Description:** Run automated validation that traffic cannot cross zone boundaries except through the authorized conduits, testing the enforced segmentation against the documented zone-and-conduit model and flagging any boundary that does not hold as designed.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This activity carries no independent control citation because it validates that the SC-7, SC-7(21), AC-4, and SC-7(5) boundaries the sibling activities establish are enforced as designed rather than establishing a control obligation of its own. It is tagged Automate because tool-driven segmentation testing exercises the zone boundaries and conduit rules automatically, replacing manual boundary probing, and it is Level 2 because the mandatory isolation and flow-enforcement obligations are met by the definition and conduit-control activities while this validation strengthens assurance that they hold.
+
 #### Network Access Control (NAC/802.1X)
+
+- **Description:** Network Access Control governs what is allowed to join the network in the first place, authenticating each device at the point of admission and admitting it only when it both proves its identity and meets the program's posture requirements. Deploy 802.1X port-based authentication for wired admission, define the device compliance and posture policy admission is gated on, authenticate wireless access through WPA2/3-Enterprise, and quarantine devices that fail authentication or posture checking. This is the device-level admission layer of the capability, deciding which endpoints reach a segment at all, upstream of the zone, macro, and micro boundaries that then constrain where an admitted device may communicate.
+- **NIST Control Mapping:** IA-3 (partial), AC-18(1) (partial)
+- **Deployment Type:** On-Premises, Hybrid, Air-Gapped/Isolated
+- **Affected Components:** Network Infrastructure, Endpoint/Workstation
+- **Security Impact:** High
+- **Supplemental Guidance:** IA-3 (Device Identification and Authentication) is claimed partial for the device-admission function this outcome performs: 802.1X Port-Based Authentication Deployment provides the mechanism that uniquely identifies and authenticates a device before it establishes a network connection (the base control's core requirement), and NAC Device Compliance/Posture Policy Definition defines the compliance criteria the admission decision applies alongside that authentication, the two carrying the mechanism and policy dimensions of the same claim. The base control is cited rather than IA-3(1) (Cryptographic Bidirectional Authentication) because the framework does not fix the EAP method, so bidirectional cryptographic authentication is not guaranteed across every deployment; the base's identify-and-authenticate-before-connection intent describes 802.1X admission precisely without overclaiming a specific enhancement's mechanism. AC-18(1) (Wireless Access, Authentication and Encryption) is claimed partial for Wireless Network Authentication (WPA2/3-Enterprise), cited at the enhancement level rather than the AC-18 base because WPA2/3-Enterprise protects wireless access using both authentication and encryption, which is exactly the enhancement's mechanism rather than the base's general authorize-wireless-access intent. Rogue Device Detection and Quarantine carries no independent citation: quarantining a device that fails 802.1X authentication or NAC posture checking is the enforcement consequence of the outcome's IA-3 admission decision rather than a new control, and it deliberately does not reopen the CM-8(3) (Automated Unauthorized Component Detection) two-way joint claim that Asset Inventory and Discovery and OT/Legacy Passive Protocol-Aware Discovery hold, mirroring how the Endpoint pillar's Unmanaged/Rogue Device Discovery declined to join that claim as a third member and instead feeds the existing discovery process. Per its heading annotation the quarantine action complements the Endpoint pillar's EDR-based discovery, which surfaces devices lacking an enrolled sensor and feeds this admission-layer enforcement, neither activity performing the other's function. Cloud is excluded from Deployment Type because 802.1X port-based admission and WPA-Enterprise wireless authentication are physical-network constructs rather than cloud access mechanisms, and Cyber-Physical System (OT/ICS) is excluded because OT network admission is owned by IT/OT Zone and Conduit Segmentation, legacy OT devices generally being unable to participate in 802.1X supplicant authentication; the union across the outcome's activities applies to the on-premises, hybrid, and air-gapped network estate.
+
 ##### 802.1X Port-Based Authentication Deployment
+
+- **Description:** Deploy 802.1X port-based authentication across the wired network so that each device is uniquely identified and authenticated at the switch port before it is granted any network connectivity.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** High
+- **Cost:** One-Time: High; Recurring: Moderate
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This activity carries the mechanism dimension of the outcome's IA-3 (partial) mapping, performing the device identification and authentication before network connection that the base control requires; the posture criteria it gates admission against are defined by NAC Device Compliance/Posture Policy Definition. It is the standing authentication enforcement point itself rather than a pipeline-integrated scan or gate, so it is not tagged Automate.
+
 ##### NAC Device Compliance/Posture Policy Definition
+
+- **Description:** Define the device compliance and posture policy (the patch level, endpoint-protection state, and configuration criteria a device must satisfy) that the NAC admission decision applies alongside authentication, and document it as the admission standard the enforcement points are configured against.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the policy dimension of the outcome's IA-3 (partial) mapping, defining the compliance and posture criteria the NAC admission decision applies on top of the 802.1X authentication mechanism, the same define-and-enforce split Firewall Standardization and Routing Management and Centralized Policy Enforcement use elsewhere in this capability. The posture criteria it sets extend the admission decision beyond identity alone, and it is event-driven because the policy is revised as the compliance baseline changes rather than on a fixed cadence.
+
 ##### Wireless Network Authentication (WPA2/3-Enterprise)
+
+- **Description:** Authenticate wireless network access through WPA2 or WPA3-Enterprise so that devices and users joining over wireless are authenticated via 802.1X/EAP and their traffic is encrypted, rather than admitted through a shared pre-shared key.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's AC-18(1) (partial) mapping, cited at the enhancement level because WPA2/3-Enterprise protects wireless access using authentication and encryption, precisely the enhancement's mechanism, rather than the AC-18 base's general authorize-wireless-access intent. It extends the same 802.1X admission model to the wireless medium, using the enterprise mode's per-user authentication in place of a shared pre-shared key.
+
 ##### Rogue Device Detection and Quarantine (network-admission layer, complements endpoint pillar EDR-based discovery)
+
+- **Description:** Detect devices that fail 802.1X authentication or NAC posture checking at the admission layer and automatically quarantine them into a restricted or isolated segment until they are remediated or authorized.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries no independent control citation: the quarantine it performs is the enforcement consequence of the outcome's IA-3 admission decision, isolating devices that fail 802.1X authentication or the NAC posture policy rather than establishing a control of its own, and it deliberately does not reopen the CM-8(3) two-way joint claim held by Asset Inventory and Discovery and OT/Legacy Passive Protocol-Aware Discovery, exactly as the Endpoint pillar's Unmanaged/Rogue Device Discovery declined to as a third member. Per the heading annotation it complements that Endpoint EDR-based discovery, which surfaces devices lacking an enrolled sensor and feeds this admission-layer quarantine, the two forming the network-admission and agent-coverage views of the same unmanaged-device problem without either performing the other's function. It is tagged Automate because the NAC platform quarantines failed or non-compliant devices automatically on detection, replacing manual isolation, and it is Level 2 because the mandatory authenticate-and-deny obligation is met by 802.1X Port-Based Authentication Deployment while automated quarantine strengthens the containment of admission failures.
 ### Network Boundary Security
 #### Private Connectivity
 ##### Private Network Endpoint Deployment
