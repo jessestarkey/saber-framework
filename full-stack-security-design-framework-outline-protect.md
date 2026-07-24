@@ -1779,7 +1779,7 @@ Asset Lifecycle governs an asset from the moment it is provisioned through every
 - **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
 - **Affected Components:** Compute, Storage/Database, Network Infrastructure, Application/API
 - **Security Impact:** High
-- **Supplemental Guidance:** CM-6(1) (Automated Management, Application, and Verification of Configuration Settings) is cited rather than the CM-6 base control because Secure-By-Default Provisioning applies secure configuration settings through automated provisioning mechanisms (infrastructure-as-code modules, hardened base images, and landing-zone guardrails) rather than the manual baseline application that keeps Identity Platform Protection's CM-6 (partial) citation (Identity domain) at the base level; the two are independent claims on different asset classes and different control levels, and are not tracked jointly. It is partial because this outcome carries only the provisioning-time automated *application* of secure defaults for general compute, storage, and platform-service resources, while the ongoing automated *management and verification* dimensions of CM-6(1), continuous baseline enforcement and drift detection, are carried by the domain's Baseline Configuration Standards capability. Provisioning Approval Workflows carries no independent control citation of its own; it is the approval gate that confirms the CM-6(1) secure baseline is present before deployment rather than a distinct control. Because this capability governs provisioning of compute, storage, and platform-service resources, Cyber-Physical System (OT/ICS) is excluded from Deployment Type: the OT and legacy devices covered by OT/Legacy Passive Protocol-Aware Discovery are not provisioned through these mechanisms.
+- **Supplemental Guidance:** CM-6(1) (Automated Management, Application, and Verification of Configuration Settings) is cited rather than the CM-6 base control because Secure-By-Default Provisioning applies secure configuration settings through automated provisioning mechanisms (infrastructure-as-code modules, hardened base images, and landing-zone guardrails) rather than the manual baseline application that keeps Identity Platform Protection's CM-6 (partial) citation (Identity domain) at the base level; the two are independent claims on different asset classes and different control levels, and are not tracked jointly. It is partial because this outcome carries only the provisioning-time automated *application* of secure defaults for general compute, storage, and platform-service resources, while the ongoing automated *management and verification* dimensions of CM-6(1), continuous baseline enforcement and drift detection, are carried jointly with this outcome by Compute Configuration Monitoring, Storage Configuration Monitoring, and Platform Services and Application Configuration Monitoring (Endpoint Policy Orchestration), the three post-provisioning drift-monitoring outcomes that complete CM-6(1) across its manage, apply, and verify functions for the compute, storage, and platform-service asset classes. Provisioning Approval Workflows carries no independent control citation of its own; it is the approval gate that confirms the CM-6(1) secure baseline is present before deployment rather than a distinct control. Because this capability governs provisioning of compute, storage, and platform-service resources, Cyber-Physical System (OT/ICS) is excluded from Deployment Type: the OT and legacy devices covered by OT/Legacy Passive Protocol-Aware Discovery are not provisioned through these mechanisms.
 
 ##### Secure-By-Default Provisioning
 
@@ -1791,7 +1791,7 @@ Asset Lifecycle governs an asset from the moment it is provisioned through every
 - **Level of Effort:** High
 - **Cost:** One-Time: Moderate; Recurring: Low
 - **Time Estimation:** Medium-term (3–6 months)
-- **Supplemental Guidance:** This activity is where the outcome's CM-6(1) (partial) mapping actually lands, and is tagged Automate because tool-driven provisioning templates and guardrails apply the secure baseline automatically at creation, replacing the manual post-provisioning hardening that would otherwise be required on every new resource. The secure defaults it enforces are the design decision documented in the CMP; the continuous verification that those settings do not drift after provisioning is owned by the Baseline Configuration Standards capability rather than here.
+- **Supplemental Guidance:** This activity is where the outcome's CM-6(1) (partial) mapping actually lands, and is tagged Automate because tool-driven provisioning templates and guardrails apply the secure baseline automatically at creation, replacing the manual post-provisioning hardening that would otherwise be required on every new resource. The secure defaults it enforces are the design decision documented in the CMP; the continuous verification that those settings do not drift after provisioning is owned by Compute Configuration Monitoring, Storage Configuration Monitoring, and Platform Services and Application Configuration Monitoring (Endpoint Policy Orchestration) rather than here.
 
 ##### Provisioning Approval Workflows
 
@@ -1963,7 +1963,7 @@ Baseline Configuration Standards defines what a secure configuration actually lo
 - **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
 - **Affected Components:** Compute, Endpoint/Workstation, Application/API
 - **Security Impact:** High
-- **Supplemental Guidance:** CM-2 (Baseline Configuration) is cited at the base and marked partial: the compute-specific slice it owns here is the golden images and orchestration baseline for the program's compute assets, scoped independently from Secure Configurations' claim on the framework and methodology and from the storage, platform services and applications, and OT and legacy device baseline outcomes, each of which claims CM-2 (partial) on its own asset class rather than as part of one jointly-tracked obligation. CM-7 (Least Functionality) is cited at the base and marked partial because hardening each compute baseline down to mission-essential services, ports, and software is exactly CM-7's least-functionality concern; it is cited at the base rather than an enhancement because building least functionality into the baseline image is the base control's intent, while CM-7's enhancements describe downstream runtime enforcement: periodic review of functions (CM-7(1)) is owned by Endpoint Policy Orchestration's drift monitoring, and program-execution prevention and software allowlisting (CM-7(2), CM-7(5)) by Endpoint Protection. Those siblings carry the rest of the least-functionality obligation. Storage, database, platform-service, and application baselines are deliberately out of scope here (they belong to the sibling Secure Storage Baselines and Secure Platform Services and Application Baselines outcomes), and Cyber-Physical System (OT/ICS) is excluded from Deployment Type because OT and legacy device baselines are established by Secure OT/Legacy Device Baselines under their own vendor-hardening approach.
+- **Supplemental Guidance:** CM-2 (Baseline Configuration) is cited at the base and marked partial: the compute-specific slice it owns here is the golden images and orchestration baseline for the program's compute assets, scoped independently from Secure Configurations' claim on the framework and methodology and from the storage, platform services and applications, and OT and legacy device baseline outcomes, each of which claims CM-2 (partial) on its own asset class rather than as part of one jointly-tracked obligation. CM-7 (Least Functionality) is cited at the base and marked partial because hardening each compute baseline down to mission-essential services, ports, and software is exactly CM-7's least-functionality concern; it is cited at the base rather than an enhancement because building least functionality into the baseline image is the base control's intent, while CM-7's enhancements describe downstream runtime enforcement: periodic review of functions (CM-7(1)) is owned by Unapproved Service Usage Monitoring and Alerting (Endpoint Policy Orchestration), and program-execution prevention and software allowlisting (CM-7(2), CM-7(5)) by Endpoint Protection. Those siblings carry the rest of the least-functionality obligation. Storage, database, platform-service, and application baselines are deliberately out of scope here (they belong to the sibling Secure Storage Baselines and Secure Platform Services and Application Baselines outcomes), and Cyber-Physical System (OT/ICS) is excluded from Deployment Type because OT and legacy device baselines are established by Secure OT/Legacy Device Baselines under their own vendor-hardening approach.
 
 ##### Virtual Desktop Golden Image
 
@@ -2053,7 +2053,7 @@ Baseline Configuration Standards defines what a secure configuration actually lo
 - **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
 - **Affected Components:** Application/API, Compute
 - **Security Impact:** High
-- **Supplemental Guidance:** CM-2 (Baseline Configuration) is cited at the base and marked partial for the platform-service- and application-configuration slice of the baseline-configuration obligation this outcome owns: the secure default configurations for managed cloud platform services and for how applications are deployed and configured on their hosting platform. That claim is independent and scoped to this asset class, distinct from Secure Configurations' claim on the framework and methodology and from the compute, storage, and OT and legacy device baseline outcomes, each of which claims CM-2 (partial) on its own asset class rather than as part of one jointly-tracked obligation. CM-7 (Least Functionality) is cited at the base and marked partial because disabling unnecessary platform-service features, default public endpoints, and default integrations, and stripping application-hosting runtimes of sample content and unneeded management interfaces, is exactly CM-7's least-functionality concern applied at the platform and application-hosting layer, making this outcome a second independent CM-7 (partial) claimant alongside Secure Compute Baselines. It is cited at the base rather than an enhancement because building least functionality into the baseline is the base control's intent, while CM-7(1)'s periodic review of enabled functions is owned by Endpoint Policy Orchestration's drift monitoring. This outcome is scoped to infrastructure- and runtime-configuration baselines, not application code security: SAST, dependency scanning, and the rest of the SDLC-focused controls belong to the Application domain and are deliberately not duplicated here. Cloud Platform Services Secure Baselines is cloud-only, which is why the outcome-level Deployment Type is broader than that single activity: Secure Application Baselines also applies to on-premises, hybrid, and air-gapped application deployments.
+- **Supplemental Guidance:** CM-2 (Baseline Configuration) is cited at the base and marked partial for the platform-service- and application-configuration slice of the baseline-configuration obligation this outcome owns: the secure default configurations for managed cloud platform services and for how applications are deployed and configured on their hosting platform. That claim is independent and scoped to this asset class, distinct from Secure Configurations' claim on the framework and methodology and from the compute, storage, and OT and legacy device baseline outcomes, each of which claims CM-2 (partial) on its own asset class rather than as part of one jointly-tracked obligation. CM-7 (Least Functionality) is cited at the base and marked partial because disabling unnecessary platform-service features, default public endpoints, and default integrations, and stripping application-hosting runtimes of sample content and unneeded management interfaces, is exactly CM-7's least-functionality concern applied at the platform and application-hosting layer, making this outcome a second independent CM-7 (partial) claimant alongside Secure Compute Baselines. It is cited at the base rather than an enhancement because building least functionality into the baseline is the base control's intent, while CM-7(1)'s periodic review of enabled functions is owned by Unapproved Service Usage Monitoring and Alerting (Endpoint Policy Orchestration). This outcome is scoped to infrastructure- and runtime-configuration baselines, not application code security: SAST, dependency scanning, and the rest of the SDLC-focused controls belong to the Application domain and are deliberately not duplicated here. Cloud Platform Services Secure Baselines is cloud-only, which is why the outcome-level Deployment Type is broader than that single activity: Secure Application Baselines also applies to on-premises, hybrid, and air-gapped application deployments.
 
 ##### Cloud Platform Services Secure Baselines
 
@@ -2122,41 +2122,368 @@ Baseline Configuration Standards defines what a secure configuration actually lo
 - **Level of Effort:** Moderate
 - **Cost:** One-Time: Low; Recurring: Low
 - **Time Estimation:** Short-term (1–3 months)
-- **Supplemental Guidance:** This activity carries part of the outcome's CM-2 (partial) mapping: the approved firmware and patch level is a configuration-baseline concern, which is why it maps to CM-2 rather than reopening CM-8. Component-existence inventory for the OT and legacy asset class is already carried jointly by Asset Management's discovery outcomes and by Resource Decommissioning Governance's Orphaned Resource Detection; this activity baselines the version each device should be at rather than tracking whether the device exists. It owns knowing and documenting what the correct baseline version should be; actually applying firmware and patches to reach it is a separate vulnerability- and patch-management concern owned by a later Endpoint Policy Orchestration outcome, and checking live devices against this documented baseline is that capability's drift and compliance monitoring. It is event-driven because the approved baseline version is revised as vendors release new firmware and the program approves it.
+- **Supplemental Guidance:** This activity carries part of the outcome's CM-2 (partial) mapping: the approved firmware and patch level is a configuration-baseline concern, which is why it maps to CM-2 rather than reopening CM-8. Component-existence inventory for the OT and legacy asset class is already carried jointly by Asset Management's discovery outcomes and by Resource Decommissioning Governance's Orphaned Resource Detection; this activity baselines the version each device should be at rather than tracking whether the device exists. It owns knowing and documenting what the correct baseline version should be; actually applying firmware and patches to reach it is a separate vulnerability- and patch-management concern owned by the Vulnerability and Patch Management outcome later in Endpoint Policy Orchestration, and checking live devices against this documented baseline is the OT Baseline Configuration Drift Detection (Passive/Read-Only) outcome's passive drift monitoring. It is event-driven because the approved baseline version is revised as vendors release new firmware and the program approves it.
 
 ### Endpoint Policy Orchestration
+
+Endpoint Policy Orchestration is where the static baselines Baseline Configuration Standards defines, and Asset Lifecycle's Secure Resource Provisioning applies at creation, become a continuously enforced posture rather than a one-time snapshot. It manages endpoint device compliance through a unified endpoint management platform, restricts and monitors for unnecessary or unapproved services, watches every asset class's live configuration for drift away from its documented baseline, and manages the vulnerability and patch lifecycle for everything that baseline covers. Where an IT asset can be automatically remediated back to its baseline, this capability closes that loop directly; where an OT or legacy device cannot be remediated the same way, it falls back to passive, read-only drift detection with human notification; and where a device cannot be patched at all, compensating controls, largely inherited from the network pillar, substitute for the fix that isn't possible. This is the capability that keeps "secure by default" from decaying into "secure at creation only."
+
 #### Endpoint Compliance
+
+- **Description:** Endpoint Compliance manages the configuration compliance of the program's managed end-user devices (laptops, desktops, and mobile devices) through a unified endpoint management platform, turning the end-user-device baselines Baseline Configuration Standards defines and Secure Resource Provisioning applies into a continuously verified device posture. Stand up the UEM/MDM platform and enroll every managed device under it, define what a compliant device is, scan enrolled devices against that definition, and remediate the ones that fall out of compliance. This is the end-user-device arm of ongoing configuration enforcement, scoped to the managed device fleet rather than the server, cloud, and platform-service configuration that later outcomes in this capability watch for drift.
+- **NIST Control Mapping:** CM-6(1) (partial), CM-6(2) (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
+- **Affected Components:** Endpoint/Workstation
+- **Security Impact:** High
+- **Supplemental Guidance:** CM-6(1) (Automated Management, Application, and Verification of Configuration Settings) is cited rather than the CM-6 base control because the UEM platform automatically applies, manages, and verifies configuration settings on managed end-user devices, the automated triad CM-6(1) names, which the base control does not capture as precisely. It is marked partial because this is the Endpoint/Workstation share of a program-wide CM-6(1) obligation, an independent claim scoped to managed end-user devices via UEM, distinct from Secure Resource Provisioning's CM-6(1) (partial) claim, which covers only the provisioning-time application dimension for compute, storage, and platform-service resources (a different asset class and a narrower dimension). This outcome is deliberately not tracked jointly with the server, cloud, and platform-service configuration-drift outcomes that will later populate this capability: those will carry their own asset classes' ongoing configuration monitoring and be grouped separately, while this outcome stands alone on the UEM-managed end-user device fleet. CM-6(2) (Respond to Unauthorized Changes to Configuration Settings) is cited at the enhancement level and marked partial for the Compliance Remediation activity's automated response to non-compliant devices; responding to a device's drifted or unauthorized configuration is precisely CM-6(2)'s scope, more so than the CM-6 base. Cyber-Physical System (OT/ICS) is excluded from Deployment Type because these are managed end-user devices rather than OT or legacy equipment; ongoing configuration monitoring for the non-agentable OT and legacy asset class is handled by later passive drift-detection content in this capability, not through UEM enrollment.
+
 ##### Unified Endpoint Management
+
+- **Description:** Stand up the unified endpoint management (UEM/MDM) platform and enroll the program's managed laptops, desktops, and mobile devices under it, establishing the platform that automatically applies and enforces device configuration policy across the enrolled fleet.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** High
+- **Cost:** One-Time: Moderate; Recurring: Moderate
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This platform is the management-and-application substrate the outcome's CM-6(1) (partial) mapping rests on: it continuously pushes and enforces the device configuration policy Compliance Policy Definitions specifies, standing in for manual, device-by-device configuration, which is why it is tagged Automate. Compliance state for the devices it enrolls is evaluated by Configuration Compliance Scanning and acted on by Compliance Remediation; recurring cost is Moderate because UEM/MDM platforms typically carry an ongoing per-device subscription distinct from their initial deployment.
+
 ##### Compliance Policy Definitions
-##### Configuration Compliance Scanning [A]
+
+- **Description:** Define the compliance policy the UEM platform evaluates each managed device against (disk encryption enabled, passcode and screen-lock complexity, minimum OS and patch level, jailbreak or root status, and required security agents present), and document those compliance criteria in the CMP.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** These definitions are the device-configuration baseline the outcome's CM-6(1) (partial) mapping enforces, derived from the end-user-device baselines Baseline Configuration Standards establishes and expressed as the concrete compliance rules the UEM platform checks. It is not tagged Automate because defining the compliance criteria is a definition activity; the automated evaluation and enforcement of those criteria live in Configuration Compliance Scanning and Compliance Remediation. It is event-driven because the policy is revised as approved OS versions, patch levels, and device-security requirements change.
+
+##### Configuration Compliance Scanning
+
+- **Description:** Continuously evaluate every enrolled device against the defined compliance policy and flag each non-compliant device, so that drift away from the device baseline surfaces as an actionable compliance state rather than going unnoticed.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity is the verification dimension of the outcome's CM-6(1) (partial) mapping and is tagged Automate because the UEM platform evaluates device compliance state automatically, replacing manual per-device inspection; the non-compliant devices it flags are what Compliance Remediation acts on. Its check is against the compliance policy Compliance Policy Definitions maintains rather than a baseline it derives itself.
+
 ##### Compliance Remediation
+
+- **Description:** Remediate non-compliant devices automatically by re-pushing the required configuration, and where a device cannot be brought back into compliance, quarantine or block its access through conditional access until it is, documenting the remediation actions and enforcement thresholds in the CMP.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This activity carries the outcome's CM-6(2) (partial) mapping: responding to a device's drifted or unauthorized configuration by re-enforcing policy or cutting off access is precisely CM-6(2)'s respond-to-unauthorized-changes function, cited as an enhancement because it describes the automated response more precisely than the CM-6 base. It is tagged Automate because remediation and conditional-access enforcement are driven by the UEM platform rather than manual intervention, acting on the non-compliant devices Configuration Compliance Scanning flags; the conditional-access blocking it invokes is enforced through the Identity pillar's machinery rather than redefined here. The remediation thresholds and the actions taken at each are the policy decision documented in the CMP.
+
 #### Policy Service Restrictions
+
+- **Description:** Policy Service Restrictions governs which network-facing and operating-system-level services, ports, and protocols are permitted to run on the program's assets, and the scope across which that restriction is enforced. Where Baseline Configuration Standards strips least functionality into each baseline image at build time, this outcome maintains the ongoing policy for what may run across the live environment, so that the permitted-service set is a governed, enforceable standard rather than an implicit property of whatever a host was last imaged from. It is the policy layer the Unapproved Service Usage Monitoring and Alerting outcome checks live assets against.
+- **NIST Control Mapping:** CM-7 (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
+- **Affected Components:** Compute, Endpoint/Workstation, Application/API
+- **Security Impact:** High
+- **Supplemental Guidance:** CM-7 (Least Functionality) is cited at the base and marked partial because this outcome owns a distinct dimension of least functionality: the ongoing, environment-wide policy governing which services, ports, and protocols are allowed to run on live assets, and the enforcement scope for that policy. That claim is independent of the CM-7 (partial) claims Secure Compute Baselines and Secure Platform Services and Application Baselines carry in Baseline Configuration Standards, which build least functionality into each baseline image and configuration at definition time; this outcome instead maintains the runtime policy those baselines are measured against once assets are live, the same way Secure Resource Provisioning's CM-6(1) provisioning-time "apply" dimension is distinct from this capability's ongoing "manage and verify" dimension of the same control. It is cited at the base rather than an enhancement because defining the permitted-service policy and its enforcement scope is the base control's least-functionality intent; the periodic review of the live environment against this policy is CM-7(1) and is owned by the complementary Unapproved Service Usage Monitoring and Alerting outcome, while program-execution prevention and software allowlisting (CM-7(2), CM-7(5)) are owned later by Endpoint Protection. Cyber-Physical System (OT/ICS) is excluded from Deployment Type because this policy targets the configurable IT asset classes whose services can be governed directly; the OT and legacy asset class is handled through its own vendor-hardening baselines and passive monitoring rather than a service-restriction policy applied on the device.
+
 ##### Service Restriction Policy Framework
+
+- **Description:** Define the service restriction policy for the program (the permitted set of network-facing and operating-system-level services, ports, and protocols, and the prohibited or nonsecure ones), and document it as the authoritative least-functionality standard in the CMP.
+- **Control Type:** Documentation
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This framework is the least-functionality policy the outcome's CM-7 (partial) mapping rests on, derived from the mission-essential service sets the Baseline Configuration Standards outcomes establish and expressed as the environment-wide standard for what may run on live assets. It is not tagged Automate because defining the permitted-service policy is a definition activity; the automated review of live assets against it is owned by Unapproved Service Detection. It is event-driven because the permitted-service set is revised as approved services, protocols, and mission needs change.
+
 ##### Policy Scope and Enforcement
+
+- **Description:** Determine which asset classes and environments the service restriction policy binds to and the enforcement points that apply it (host-based firewalls, service managers, and platform service controls), and document that scope and enforcement approach in the CMP.
+- **Control Type:** Documentation
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity completes the outcome's CM-7 (partial) mapping by fixing where the permitted-service policy applies and through which enforcement mechanisms, so the policy is a bounded, enforceable standard rather than an abstract list. It defines the enforcement scope; the continuous review of live assets against that scope is carried by Unapproved Service Usage Monitoring and Alerting, and it is event-driven because scope and enforcement points are revised as the asset footprint and available enforcement mechanisms change.
+
 #### Unapproved Service Usage Monitoring and Alerting
+
+- **Description:** Unapproved Service Usage Monitoring and Alerting is the review-and-detection half of least functionality: it periodically examines the live environment for unnecessary, nonsecure, or unapproved services, ports, protocols, and software still running against the Policy Service Restrictions standard, then alerts on and routes those findings for disposition. It turns the permitted-service policy from a static document into a continuously checked posture, surfacing services that were never approved, were re-enabled after imaging, or have since become nonsecure. This is the outcome that catches least-functionality drift on live assets, complementing the baseline-time hardening the Baseline Configuration Standards outcomes perform.
+- **NIST Control Mapping:** CM-7(1) (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
+- **Affected Components:** Compute, Endpoint/Workstation, Application/API
+- **Security Impact:** High
+- **Supplemental Guidance:** CM-7(1) (Periodic Review) is cited at the enhancement level rather than the CM-7 base because reviewing the live environment to identify unnecessary and nonsecure functions, ports, protocols, software, and services is exactly what the enhancement names, more precisely than the base control's general least-functionality intent. This outcome is the concrete fulfillment of the CM-7(1) forward reference made by Secure Compute Baselines and Secure Platform Services and Application Baselines (Baseline Configuration Standards), which build least functionality into their baselines under CM-7 (base) and defer the periodic-review dimension here. It is marked partial because this outcome owns the review-identify-and-alert dimension of CM-7(1); the terminal disable-or-remove disposition of a flagged service is executed through the response routing it feeds and the capability's later vulnerability and patch content rather than closed automatically here. It maps only to CM-7(1) and deliberately does not claim CM-7(2) or CM-7(5) (program-execution prevention and software allowlisting), which are owned later by Endpoint Protection, and it checks live assets against the policy Policy Service Restrictions maintains rather than deriving its own permitted-service set. Cyber-Physical System (OT/ICS) is excluded from Deployment Type because this review targets configurable IT assets whose running services can be enumerated directly; unapproved-activity detection for the non-agentable OT and legacy asset class is handled by passive protocol-aware monitoring elsewhere rather than through this review.
+
 ##### Unapproved Service Detection
+
+- **Description:** Periodically scan the live environment to enumerate running services, listening ports, and installed software on the program's assets and flag any that fall outside the service restriction policy as unnecessary, nonsecure, or unapproved.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity is the review-and-identify dimension of the outcome's CM-7(1) (partial) mapping and is tagged Automate because tool-driven service, port, and software scanning enumerates the live environment automatically, replacing manual host-by-host inspection; the out-of-policy services it flags are what Alert and Response Workflows acts on. Its check is against the permitted-service policy Policy Service Restrictions maintains rather than a standard it derives itself.
+
 ##### Alert and Response Workflows
+
+- **Description:** Route the out-of-policy services Unapproved Service Detection flags into automated alerts and a defined response and disposition workflow, and document the severity thresholds and disposition steps in the CMP.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the alerting-and-routing dimension of the outcome's CM-7(1) (partial) mapping, moving a detected unapproved service from a flagged finding to a routed, owned disposition; the terminal disable-or-remove action is executed by the responders and remediation content the workflow feeds rather than closed within this activity. It is tagged Automate because the alerting and routing are driven by the detection tooling and alert pipeline rather than manual triage, and the severity thresholds and disposition steps are the policy decision documented in the CMP.
+
 #### Compute Configuration Monitoring
-##### Compute Baseline Drift Detection and Alerting [A]
-##### Compute Configuration Compliance Dashboard/Reporting [V]
+
+- **Description:** Compute Configuration Monitoring continuously verifies that the program's live compute assets still match the hardened baselines they were provisioned from, catching configuration drift on running virtual desktops, virtual machines, containers, and the orchestration platform before it becomes an exposure. Scan each compute asset against its documented Secure Compute Baseline on an ongoing basis, alert when a running configuration has diverged, and surface the fleet's compliance posture through a compute-configuration dashboard. This is the compute-asset arm of ongoing configuration enforcement: where Secure Resource Provisioning applies the compute baseline at creation, this outcome confirms it has not decayed afterward.
+- **NIST Control Mapping:** CM-6(1) (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
+- **Affected Components:** Compute, Endpoint/Workstation, Application/API
+- **Security Impact:** High
+- **Supplemental Guidance:** CM-6(1) (Automated Management, Application, and Verification of Configuration Settings) is cited at the enhancement level rather than the CM-6 base because automatically scanning live compute assets against their documented baseline and alerting on deviation is precisely the automated management and verification the enhancement names, more precisely than the base control's general configuration-settings intent. It is marked partial because this outcome owns only the ongoing manage-and-verify dimension of CM-6(1) for the compute asset class, one member of a four-way joint claim that together completes the enhancement across its three functions (manage, apply, verify): Secure Resource Provisioning (Asset Lifecycle) carries the provisioning-time apply dimension for compute, storage, and platform-service resources, while this outcome, Storage Configuration Monitoring, and Platform Services and Application Configuration Monitoring each carry the post-provisioning manage-and-verify dimension for their own asset class. Those four are tracked jointly to satisfy CM-6(1), distinct from Endpoint Compliance's separate, independently-tracked CM-6(1) claim on the UEM-managed end-user device fleet, and this outcome deliberately does not reopen the CM-2 baseline-definition obligation carried by Secure Compute Baselines (Baseline Configuration Standards) or the CM-7 least-functionality obligation carried by that capability and by Unapproved Service Usage Monitoring and Alerting. The baseline this outcome measures against is the one Secure Compute Baselines establishes: the virtual desktop, virtual machine, container, and orchestration golden images and hardened configurations for the program's compute form factors, which is why Affected Components spans the compute infrastructure rather than the physical laptops, desktops, and mobile devices Endpoint Compliance watches through UEM. Cyber-Physical System (OT/ICS) is excluded from Deployment Type because the non-agentable OT and legacy asset class cannot be actively scanned this way; its drift detection is handled by the passive, read-only OT Baseline Configuration Drift Detection outcome later in this capability rather than here.
+
+##### Compute Baseline Drift Detection and Alerting
+
+- **Description:** Continuously scan the program's live virtual desktops, virtual machines, containers, and orchestration platform against their documented Secure Compute Baselines and raise an alert whenever a running asset's configuration has drifted from the baseline.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This activity is where the verify dimension of the outcome's CM-6(1) (partial) mapping concretely lands for compute assets, and is tagged Automate because tool-driven configuration scanning evaluates the live fleet against its baseline automatically, replacing manual host-by-host inspection; the drift it detects is surfaced for tracking by Compute Configuration Compliance Dashboard/Reporting. Its check is against the baseline Secure Compute Baselines (Baseline Configuration Standards) maintains rather than one it derives itself.
+
+##### Compute Configuration Compliance Dashboard/Reporting
+
+- **Description:** Build and maintain a dashboard that surfaces the compute fleet's configuration-compliance posture (per-asset baseline conformance, open drift findings, and remediation status) as a single view for the SETA ISSE and asset owners.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Visualize
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity is tagged Visualize because it presents the compute-configuration compliance posture as a dashboard view rather than performing the scanning itself; it reports the drift Compute Baseline Drift Detection and Alerting produces. It is Level 2 because the mandatory verify obligation is met by that detection activity, while the dashboard strengthens posture visibility and remediation tracking rather than independently gating ATO.
+
 #### Storage Configuration Monitoring
-##### Storage Baseline Drift Detection and Alerting [A]
-##### Storage Configuration Compliance Dashboard/Reporting [V]
+
+- **Description:** Storage Configuration Monitoring keeps the program's cloud object storage, file storage, and managed database services measured against their secure baselines after provisioning, so that a bucket, share, or database instance reconfigured into a public or unlogged state is caught rather than silently exposed. Scan each storage and database service against its documented Secure Storage Baseline continuously, alert on drift away from the non-exposed, access-logged default, and report storage-configuration compliance through a dedicated dashboard. It is the storage-asset counterpart to the compute and platform-service drift monitoring in this capability, scoped to the storage and database service's own configuration surface rather than the data it holds.
+- **NIST Control Mapping:** CM-6(1) (partial)
+- **Deployment Type:** Cloud, Hybrid
+- **Affected Components:** Storage/Database
+- **Security Impact:** High
+- **Supplemental Guidance:** CM-6(1) (Automated Management, Application, and Verification of Configuration Settings) is cited at the enhancement level because continuously checking live storage and database services against their documented baseline and alerting on divergence is the automated management-and-verification the enhancement describes, which the CM-6 base does not capture as precisely. It is marked partial as the storage-and-database member of the four-way CM-6(1) joint claim that completes the enhancement's three functions (manage, apply, verify) across the asset classes: Secure Resource Provisioning (Asset Lifecycle) owns the provisioning-time apply dimension, and this outcome sits alongside Compute Configuration Monitoring and Platform Services and Application Configuration Monitoring, which carry the post-provisioning manage-and-verify dimension for the compute and platform-service asset classes respectively while this outcome carries it for storage and managed-database services. The four are tracked jointly rather than independently, separate from Endpoint Compliance's own independently-tracked CM-6(1) claim on end-user devices, and this outcome does not reopen the CM-2 baseline-definition obligation Secure Storage Baselines (Baseline Configuration Standards) carries. This outcome's scope is the storage and database service's own configuration surface (public-access exposure, network isolation, and audit logging), the same surface Secure Storage Baselines defines, not encryption of the stored data, which remains the Data domain's Default Data at Rest Encryption concern. Deployment Type is scoped to Cloud and Hybrid, mirroring Secure Storage Baselines, because both of this outcome's activities target cloud-native storage and database services; On-Premises-only and Air-Gapped/Isolated storage would be a separate concern outside these cloud-service activities, and Cyber-Physical System (OT/ICS) does not apply to this asset class.
+
+##### Storage Baseline Drift Detection and Alerting
+
+- **Description:** Continuously scan the program's cloud object storage, file storage, and managed database services against their documented Secure Storage Baselines and alert whenever a service has drifted toward public exposure, lost network isolation, or had audit logging disabled.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity is where the verify dimension of the outcome's CM-6(1) (partial) mapping lands for storage and database services, and is tagged Automate because cloud-native configuration scanning evaluates each service against its baseline automatically, replacing manual per-service review; the drift it flags is surfaced by Storage Configuration Compliance Dashboard/Reporting. It checks against the baseline Secure Storage Baselines (Baseline Configuration Standards) maintains rather than one it derives, and its scope is the service's configuration surface rather than the encryption of the data it holds.
+
+##### Storage Configuration Compliance Dashboard/Reporting
+
+- **Description:** Build and maintain a dashboard that surfaces the configuration-compliance posture of the program's storage and database services (per-service baseline conformance, public-exposure and logging findings, and remediation status) as a single view for the SETA ISSE and service owners.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Visualize
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity is tagged Visualize because it presents storage- and database-configuration compliance as a dashboard view rather than performing the scanning; it reports the findings Storage Baseline Drift Detection and Alerting produces. It is Level 2 because the mandatory verify obligation is carried by that detection activity, while the dashboard strengthens exposure visibility and remediation tracking rather than gating ATO on its own.
+
 #### Platform Services and Application Configuration Monitoring
-##### Platform/Application Baseline Drift Detection and Alerting [A]
-##### Platform/Application Configuration Compliance Dashboard/Reporting [V]
+
+- **Description:** Platform Services and Application Configuration Monitoring watches the program's managed platform services, PaaS and serverless offerings, and application-hosting configuration for drift away from the secure baselines those services were deployed with, so that a re-enabled public endpoint or a loosened platform-service setting surfaces as a finding rather than an unnoticed weakness. Scan each platform service and application-hosting configuration against its documented Secure Platform Services and Application Baseline on an ongoing basis, alert when a live configuration has drifted, and present the compliance posture through a platform and application configuration dashboard. This outcome covers the platform-service and application-hosting slice of ongoing configuration enforcement, complementing rather than duplicating the Application domain's code-level SDLC controls.
+- **NIST Control Mapping:** CM-6(1) (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
+- **Affected Components:** Application/API, Compute
+- **Security Impact:** High
+- **Supplemental Guidance:** CM-6(1) (Automated Management, Application, and Verification of Configuration Settings) is cited at the enhancement level because automatically evaluating live platform services and application-hosting configuration against their documented baseline and alerting on drift is exactly the enhancement's automated management-and-verification, more precise than the CM-6 base. It is marked partial as the platform-service-and-application member of the four-way CM-6(1) joint claim: Secure Resource Provisioning (Asset Lifecycle) holds the provisioning-time apply dimension for compute, storage, and platform-service resources, while this outcome, Compute Configuration Monitoring, and Storage Configuration Monitoring each hold the post-provisioning manage-and-verify dimension for their own asset class, the four together completing CM-6(1) across its three functions (manage, apply, verify). Those four are jointly tracked, distinct from Endpoint Compliance's independently-tracked CM-6(1) claim on the UEM-managed end-user device fleet, and this outcome does not reopen the CM-2 baseline obligation or the CM-7 least-functionality obligation that Secure Platform Services and Application Baselines (Baseline Configuration Standards) and Unapproved Service Usage Monitoring and Alerting carry. The baseline this outcome measures against is the one Secure Platform Services and Application Baselines establishes: the secure default configurations for managed platform services, PaaS and serverless offerings, and application-hosting runtimes, and its scope is that infrastructure- and runtime-configuration surface, not application code, which the Application domain owns. Cyber-Physical System (OT/ICS) is excluded from Deployment Type because these are configurable platform-service and application-hosting assets rather than OT or legacy equipment, whose passive drift detection is owned by OT Baseline Configuration Drift Detection later in this capability.
+
+##### Platform/Application Baseline Drift Detection and Alerting
+
+- **Description:** Continuously scan the program's managed platform services, PaaS and serverless offerings, and application-hosting configuration against their documented Secure Platform Services and Application Baselines and alert whenever a live configuration has drifted, such as a re-enabled public endpoint or a loosened platform-service setting.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This activity is where the verify dimension of the outcome's CM-6(1) (partial) mapping lands for platform services and application-hosting configuration, and is tagged Automate because configuration scanning evaluates each live service against its baseline automatically, replacing manual review; the drift it flags is surfaced by Platform/Application Configuration Compliance Dashboard/Reporting. It checks against the baseline Secure Platform Services and Application Baselines (Baseline Configuration Standards) maintains, scoped to the infrastructure- and runtime-configuration surface rather than application code.
+
+##### Platform/Application Configuration Compliance Dashboard/Reporting
+
+- **Description:** Build and maintain a dashboard that surfaces the configuration-compliance posture of the program's platform services and application-hosting configuration (per-service baseline conformance, open drift findings, and remediation status) as a single view for the SETA ISSE and service owners.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Visualize
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity is tagged Visualize because it presents platform-service and application-hosting configuration compliance as a dashboard view rather than performing the scanning; it reports the drift Platform/Application Baseline Drift Detection and Alerting produces. It is Level 2 because the mandatory verify obligation is met by that detection activity, while the dashboard strengthens posture visibility and remediation tracking rather than independently gating ATO.
+
 #### OT Baseline Configuration Drift Detection (Passive/Read-Only)
+
+- **Description:** OT Baseline Configuration Drift Detection is the OT and legacy counterpart to the compute, storage, and platform-service drift monitoring in this capability, constrained to passive, read-only observation because non-agentable OT and legacy devices cannot be actively scanned or automatically remediated. Passively capture the live configuration state of each OT and legacy device from the network, compare it against the vendor-hardening and compensating-control baselines Secure OT/Legacy Device Baselines documents, and alert a human operator when a device has drifted, never remediating it automatically. This is the drift-detection arm for the one asset class the active, agent-based monitoring outcomes deliberately exclude, drawing on the passive network monitoring Asset Management already established rather than standing up new collection on the devices themselves.
+- **NIST Control Mapping:** CM-6 (partial)
+- **Deployment Type:** On-Premises, Cyber-Physical System (OT/ICS), Air-Gapped/Isolated
+- **Affected Components:** OT/ICS Device, Network Infrastructure, Endpoint/Workstation
+- **Security Impact:** High
+- **Supplemental Guidance:** CM-6 (Configuration Settings) is cited at the base rather than the CM-6(1) enhancement that the compute, storage, and platform-service monitoring outcomes carry, because CM-6(1) requires automated management, application, and verification of configuration settings, and the non-agentable OT and legacy asset class supports none of the automated management-and-application dimension: this outcome can only passively observe and alert, never automatically apply or remediate settings, so claiming the enhancement would overclaim a capability the devices cannot provide. This mirrors how Secure OT/Legacy Device Baselines (Baseline Configuration Standards) claims CM-2 alone rather than CM-2 plus CM-7 for the same non-agentability reason. It is marked partial and tracked as an independent claim, deliberately not joined to the four-way CM-6(1) joint claim that Compute, Storage, and Platform Services and Application Configuration Monitoring share with Secure Resource Provisioning, because that group's obligation is the automated triad this outcome cannot satisfy; the OT and legacy asset class instead receives the honest, base-level configuration verification this passive path can actually deliver. The baseline this outcome measures against is the one Secure OT/Legacy Device Baselines establishes (the vendor hardening baselines, compensating-control baselines, and firmware/patch-level baselines for the OT and legacy asset class), and the passive collection it relies on is the network monitoring OT/Legacy Passive Protocol-Aware Discovery (Asset Management) already stood up rather than new agents or scanners on the devices. This is one of two outcomes in Endpoint Policy Orchestration whose Deployment Type includes Cyber-Physical System (OT/ICS), alongside Unpatchable/Legacy Asset Compensating Controls, scoped to On-Premises, Cyber-Physical System (OT/ICS), and Air-Gapped/Isolated to match Secure OT/Legacy Device Baselines because OT and legacy equipment runs in those environments rather than being cloud-hosted, and every active drift-monitoring sibling excludes OT/ICS precisely because it defers the asset class here.
+
 ##### Passive Configuration State Capture
+
+- **Description:** Passively capture the live configuration state of the program's OT and legacy devices from the network using the passive protocol-aware monitoring OT/Legacy Passive Protocol-Aware Discovery (Asset Management) already established, without installing agents on or actively scanning the devices.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This activity carries the observe dimension of the outcome's CM-6 (partial) mapping, tagged Automate because the passive sensors capture device configuration state automatically rather than through the manual, device-by-device inspection that the fragility of OT and legacy equipment often forbids. It reuses the passive collection OT/Legacy Passive Protocol-Aware Discovery (Asset Management) stands up rather than redefining that mechanism, and it is strictly read-only: it never queries, probes, or writes to the devices, which is what keeps it safe for the non-agentable asset class.
+
 ##### Drift Alerting and Operator Notification (human-in-the-loop, no auto-remediation)
+
+- **Description:** Compare each OT and legacy device's captured configuration state against its documented Secure OT/Legacy Device Baseline and, on detecting drift, raise an alert that notifies a human operator for disposition rather than remediating the device automatically.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the verify dimension of the outcome's CM-6 (partial) mapping and is tagged Automate for the automated comparison and alert generation that replaces manual baseline review, not for any automated response: the disambiguation qualifier is literal, drift routes to a human operator who decides the disposition, and no configuration is ever pushed back to the device. It checks captured state against the baseline Secure OT/Legacy Device Baselines (Baseline Configuration Standards) maintains rather than one it derives, and the absence of the automated management-and-application response is exactly why the outcome claims CM-6 at the base rather than CM-6(1).
+
 #### Vulnerability and Patch Management
+
+- **Description:** Vulnerability and Patch Management governs the program's vulnerability and patch lifecycle across the compute, storage, platform-service, and endpoint asset classes: how fast flaws must be remediated, how discovered vulnerabilities are prioritized, how remediation status is tracked, and how un-remediable flaws are formally risk-accepted. Set the remediation service-level policy, define the risk-based prioritization criteria, track and report patch-compliance status against that policy, and run the exception workflow for vulnerabilities that cannot be remediated on the standard schedule. This outcome owns the governance and tracking of the lifecycle, consuming the findings the Vulnerability Scanning activity (Endpoint Detection, Endpoint Security) produces rather than performing the scanning itself, and it is the flaw-remediation counterpart to the configuration-drift monitoring that precedes it in this capability.
+- **NIST Control Mapping:** SI-2 (partial), SI-2(2) (partial), SI-2(3) (partial), RA-5 (partial), RA-7 (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
+- **Affected Components:** Compute, Storage/Database, Application/API, Endpoint/Workstation
+- **Security Impact:** High
+- **Supplemental Guidance:** This outcome maps to a cluster of flaw-remediation and risk-response controls, each activity carrying a distinct slice. SI-2 (Flaw Remediation) is the anchor for the program's flaw-remediation policy: the Patch/Vulnerability Remediation SLA Policy sets the organization-defined time period within which flaws must be corrected (the base control's core parameter), and SI-2(3) (Time to Remediate Flaws and Benchmarks for Corrective Actions) is cited alongside it because that same policy establishes the severity-tiered benchmarks for corrective actions SI-2(3) names, a split explained in that activity's guidance. SI-2(2) (Automated Flaw Remediation Status) is cited at the enhancement level for Patch Compliance Tracking and Reporting because automatically determining whether components have applicable updates installed is precisely what the enhancement describes, more so than the base. RA-5 (Vulnerability Monitoring and Scanning) is claimed only in part, for the Risk-Based Prioritization Criteria activity that ranks discovered vulnerabilities in accordance with an organizational assessment of risk (RA-5(d)); the scanning-and-monitoring dimension of RA-5 is deliberately not claimed here because the scan itself is owned by the Vulnerability Scanning activity (Endpoint Detection, Endpoint Security), whose results this outcome consumes as an input. RA-7 (Risk Response), which has no enhancements in SP 800-53 Rev 5, carries the Exception and Risk Acceptance Workflow: formally accepting the risk of a vulnerability that cannot be remediated on the standard SLA is a risk response taken in accordance with organizational risk tolerance, exactly RA-7's scope. Cyber-Physical System (OT/ICS) is excluded from Deployment Type because active, SLA-driven patch management targets the agentable IT asset classes; for the non-agentable OT and legacy asset class, drift is surfaced by OT Baseline Configuration Drift Detection (Passive/Read-Only) and un-patchable devices fall to Unpatchable/Legacy Asset Compensating Controls rather than to this outcome's standard remediation schedule.
+
 ##### Patch/Vulnerability Remediation SLA Policy
+
+- **Description:** Define the program's remediation service-level policy (the maximum time allowed to remediate a flaw at each severity tier, measured from discovery) and document it as the authoritative remediation-timeframe standard in the vulnerability and patch management plan (VPMP).
+- **Control Type:** Documentation
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's SI-2 (partial) and SI-2(3) (partial) mappings, split between them: it sets the organization-defined time period within which flaws must be corrected, which is the SI-2 base parameter, and in expressing that as severity-tiered benchmarks for corrective actions it satisfies SI-2(3), cited as the enhancement because establishing those benchmarks is more precise than the base's general remediation obligation. It is a definition activity, so it is not tagged Automate; the automated status tracking against these timeframes lives in Patch Compliance Tracking and Reporting. It is event-driven because the remediation SLAs are revised as the program's risk tolerance and threat environment change.
+
 ##### Risk-Based Prioritization Criteria
+
+- **Description:** Define the criteria for ranking discovered vulnerabilities for remediation (severity scoring, exploitability, asset criticality, and exposure) so that scan findings are prioritized in accordance with an organizational assessment of risk, and document the criteria in the VPMP.
+- **Control Type:** Documentation
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's RA-5 (partial) mapping, specifically the prioritization dimension RA-5 requires when it calls for legitimate vulnerabilities to be remediated in accordance with an organizational assessment of risk; it ranks the findings rather than producing them. The scanning-and-monitoring dimension of RA-5 is owned by the Vulnerability Scanning activity (Endpoint Detection, Endpoint Security), whose output feeds these criteria, which is why RA-5 is claimed only in part here. It is a definition activity rather than an automated one, and it is event-driven because the prioritization criteria are revised as scoring systems and mission-impact judgments change.
+
 ##### Patch Compliance Tracking and Reporting
+
+- **Description:** Track and report each asset class's patch-compliance status against the remediation SLAs by consuming vulnerability scan and patch-status data, surfacing which components are within or past their remediation deadline.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This activity carries the outcome's SI-2(2) (partial) mapping and is tagged Automate because it uses automated mechanisms to determine whether system components have applicable security-relevant updates installed, which is exactly what SI-2(2) names and what replaces manual, per-asset patch auditing. It consumes the findings the Vulnerability Scanning activity (Endpoint Detection, Endpoint Security) produces and measures them against the SLAs the Patch/Vulnerability Remediation SLA Policy sets, rather than performing the scan or the patch push itself.
+
 ##### Exception and Risk Acceptance Workflow
+
+- **Description:** Establish the workflow for formally accepting the risk of a vulnerability or missing patch that cannot be remediated within the standard SLA, capturing the justification, compensating controls, approval authority, and review date, and document it in the VPMP.
+- **Control Type:** Documentation
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's RA-7 (partial) mapping: formally accepting the risk of an un-remediable flaw in accordance with organizational risk tolerance is a risk response, which is RA-7's scope, and RA-7 is cited at the base because it has no enhancements in SP 800-53 Rev 5. It is the disposition path for flaws whose Patch/Vulnerability Remediation SLA Policy timeframe cannot be met, and it ties into the compensating-control content of Unpatchable/Legacy Asset Compensating Controls for the assets whose accepted risk is offset by controls around them rather than by a fix. It is event-driven because a risk-acceptance decision is raised per flaw or per asset as exceptions arise rather than on a fixed cadence.
+
 #### Unpatchable/Legacy Asset Compensating Controls
+
+- **Description:** Unpatchable/Legacy Asset Compensating Controls is the terminal disposition for any asset that cannot receive a security patch at all, whether an OT or legacy device, an IT system past end-of-life, an unsupported operating-system version, or a legacy application, where the standard remediation SLA can never be met because no fix exists to apply. Wrap the asset in compensating controls that lower its exploitability in place of the patch it cannot take: constrain its network reachability through segmentation and isolation, shield its known vulnerabilities with IPS/WAF-based virtual patching, and watch it more closely than a patchable asset through enhanced monitoring. The two network-facing responses are largely inherited from the network pillar rather than reinvented here, while this outcome owns the risk-response decision to apply them and the heightened monitoring that compensates for the unfixable exposure.
+- **NIST Control Mapping:** RA-7 (partial), SI-4 (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Cyber-Physical System (OT/ICS), Air-Gapped/Isolated
+- **Affected Components:** Compute, Endpoint/Workstation, Application/API, OT/ICS Device, Network Infrastructure
+- **Security Impact:** High
+- **Supplemental Guidance:** RA-7 (Risk Response) is cited at the base, and marked partial, because this outcome carries the mitigate-in-place slice of risk response for un-remediable flaws: where a fix cannot be applied, compensating controls are the risk response taken in accordance with organizational risk tolerance that RA-7 names, and RA-7 has no enhancements in SP 800-53 Rev 5. This is a distinct slice from the RA-7 (partial) that Vulnerability and Patch Management's Exception and Risk Acceptance Workflow carries: that activity formally accepts the residual risk of an un-remediable flaw, while this outcome supplies the compensating controls that offset it, and the two close a loop, since that workflow names this outcome as where accepted risk is offset by controls around the asset rather than by a fix, and this outcome is that offset. SI-4 (System Monitoring) is claimed in part for Enhanced Monitoring for Unpatchable Assets, the heightened monitoring that watches an asset which cannot be fixed more closely than a patchable one; it is cited at the base rather than an enhancement because the compensating measure is a general elevation of monitoring attention on this asset subset rather than any one enhancement's specific mechanism, and it is partial because the program-wide monitoring apparatus lives in the Operate pillar's Detect domain, which this activity leans on rather than reproduces. The outcome deliberately claims no boundary-protection or malicious-code control of its own for its two network-facing activities: Network Segmentation and Isolation Enforcement applies the network pillar's segmentation controls and Virtual Patching applies the network pillar's WAF and IDPS controls, so SC-7 (Boundary Protection) and the IPS/WAF shielding those activities rely on are owned by the network pillar's own outcomes and are inherited here rather than re-claimed, consistent with the cross-pillar convention. This outcome's scope is the compensating-control response for any asset that cannot be patched, OT or otherwise (an IT system past end-of-life, an unsupported operating-system version, or a legacy application, as well as a non-agentable OT or legacy device), whereas Secure OT/Legacy Device Baselines (Baseline Configuration Standards) and OT Baseline Configuration Drift Detection own baseline definition and drift detection for the OT and ICS asset class specifically, regardless of whether a given OT device is patchable; an unpatchable OT device falls under both, drawing its baseline and passive drift monitoring from those outcomes and its compensating-control response from here. Cyber-Physical System (OT/ICS) is included in this outcome's Deployment Type, making it one of only two outcomes in Endpoint Policy Orchestration to include it alongside OT Baseline Configuration Drift Detection, because unpatchable assets concentrate in exactly the OT, legacy, and air-gapped environments the active, SLA-driven remediation siblings exclude; Virtual Patching is the one activity whose applicability is narrower than that footprint, as noted in its own guidance.
+
 ##### Network Segmentation and Isolation Enforcement (applies network pillar segmentation controls)
+
+- **Description:** Constrain each unpatchable asset's network reachability by placing it behind the network pillar's segmentation and isolation controls (dedicated zones and conduits and restrictive allow/deny rules) so that a flaw which cannot be fixed cannot be reached from outside the asset's enforced boundary.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This activity applies the network pillar's segmentation and isolation controls to the unpatchable asset rather than defining new ones, which is why the outcome claims no independent SC-7 boundary-protection citation for it: the zone, conduit, and micro-segmentation machinery it leans on is owned by the network pillar's own outcomes, and this activity is the act of placing an unpatchable asset behind that machinery as its primary compensating control. It is the mandatory floor of this outcome's response, since isolation applies to every unpatchable asset regardless of environment, and it is not tagged Automate because it is ongoing boundary enforcement rather than a pipeline-integrated gate that replaces a manual review step.
+
 ##### Virtual Patching (IPS/WAF-based vulnerability shielding, applies network pillar WAF/IDPS controls)
+
+- **Description:** Shield the unpatchable asset's known vulnerabilities in transit by deploying the network pillar's IPS and WAF signatures to block or neutralize exploit traffic targeting those flaws, standing in for the code-level fix the asset cannot receive.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Moderate
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This activity applies the network pillar's WAF and IDPS controls to shield an unpatchable flaw at the network layer rather than defining new signature machinery, which is why the outcome claims no independent SI-3 or boundary-protection citation for it: the IPS and WAF apparatus it drives is owned by the network pillar's own outcomes, and this activity is the act of authoring and maintaining a virtual patch for a specific unfixable vulnerability on it. It is Level 2 rather than Level 1 because it is an additional shielding layer above the mandatory isolation floor Network Segmentation and Isolation Enforcement provides, and because its applicability is narrower than the outcome's Deployment Type: virtual patching requires a network chokepoint with an IPS or WAF in the traffic path, so it applies less to fully air-gapped assets and non-IP OT protocols where no such inspection point exists, an exception called out at the outcome level per the Deployment Type union rule. It is not tagged Automate because it is ongoing inherited network enforcement rather than a pipeline-integrated gate that replaces a manual review step.
+
 ##### Enhanced Monitoring for Unpatchable Assets
+
+- **Description:** Subject each unpatchable asset to a heightened level of monitoring beyond the fleet baseline (tighter alert thresholds, closer traffic and behavior scrutiny, and priority triage) so that attempted exploitation of the unfixable flaw is detected quickly even though it cannot be prevented by a patch.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Moderate
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This activity carries the outcome's SI-4 (partial) mapping and is the compensating control this outcome owns outright rather than inherits: it elevates monitoring on an asset that cannot be fixed so that exploitation is caught in detection when it cannot be stopped by remediation. It is tagged Automate because the heightened watch is tool-driven detection and alerting on the asset that replaces manual observation, and it leans on the Operate pillar's Detect apparatus to do so rather than standing up a separate monitoring stack. Unlike Virtual Patching, it applies across the outcome's full Deployment Type including air-gapped and OT environments, since an asset can be watched more closely wherever it runs.
 ### Endpoint Security
 #### Endpoint Protection
 ##### Attack Surface Reduction
