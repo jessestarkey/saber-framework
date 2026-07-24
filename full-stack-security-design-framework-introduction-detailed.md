@@ -30,13 +30,13 @@ The SADD becomes the Security Implementation Plan once the SETA ISSE and perform
 
 The FSSDF occupies a narrow position in the security engineering lifecycle, between the point where a program's requirements are selected and the point where they are implemented. The NIST Risk Management Framework (RMF) provides the recognizable scaffold for that position:
 
-**RMF Step 2: Select (requirements tailored by the AO and/or SCA under JSIG) → RMF Step 2.5: Design (architecture tailored by the SETA ISSE, using the FSSDF) → RMF Step 3: Implement (tools selected and rollout finalized by the SETA ISSE and performer engineers)**
+**RMF Step 2: Select (requirements tailored by the AO and/or SCA under JSIG) → RMF Step 2.5: Design (the SADD, produced by the SETA ISSE using the FSSDF) → RMF Step 3: Implement (the Security Implementation Plan, finalized by the SETA ISSE and performer engineers)**
 
 RMF names Step 2 and Step 3 but not the design work between them. The subsections below place the FSSDF against each of the three stages.
 
 ### 2.1 RMF Step 2: Select
 
-In the NIST Risk Management Framework, Step 2 selects the security controls for a system and tailors them to its categorization. For DoW special access programs and other national security systems, JSIG is the real-world instantiation of that step. The SETA ISSE uses the FSSDF to translate the requirements JSIG establishes, as scoped by the AO, into an implementable architecture tailored to a specific program. The scoping qualifier carries real consequences. The same NIST SP 800-53 control catalog, categorized and tailored under CNSSI 1253, yields different tailored baselines depending on system categorization, applicable SAP-specific overlays, and AO risk-acceptance decisions. The FSSDF is built to accommodate that variability rather than assume a single fixed baseline.
+In the NIST Risk Management Framework, Step 2 selects the security controls for a system and tailors them to its categorization. For DoW special access programs and other national security systems, JSIG is the real-world instantiation of that step. The SETA ISSE uses the FSSDF to translate the requirements JSIG establishes, as scoped by the AO, into the program's SADD. The scoping qualifier carries real consequences. The same NIST SP 800-53 control catalog, categorized and tailored under CNSSI 1253, yields different tailored baselines depending on system categorization, applicable SAP-specific overlays, and AO risk-acceptance decisions. The FSSDF is built to accommodate that variability rather than assume a single fixed baseline.
 
 A framework whose shape changed with each program's tailoring decisions would not hold the durability described earlier. The FSSDF's structure holds without modification regardless of how the JSIG's tailoring and overlay decisions land for a given program. That variability is absorbed by the Control Mapping Methodology described later, which describes how a given AO-tailored control set is mapped onto the FSSDF's leaf outcomes, rather than by the pillar and domain structure.
 

@@ -6,7 +6,7 @@ Manage covers the mission assurance functions that hold the security program acc
 
 ## Governance
 
-Governance establishes the policies, organizational structures, and authorization artifacts that determine how the security program is designed and who is accountable for its decisions. It makes the technical choices in Protect and Operate traceable to a named authority rather than to implicit engineering convention. The domain spans five areas of scope. The security governance structure and policy and awareness capabilities define the policy hierarchy, roles and responsibilities, steering committee, and training that set expectations across the program. Third-party and supply chain governance extends that oversight to vendors and the software and hardware supply chain, including the supply chain risk management plan, and AI/ML governance adds a dedicated approval layer for machine learning use cases, responsible AI principles, and a governance review board. Authorization management carries the program toward an authorization to operate, producing the system security plan, categorization, traceability matrix, and body of evidence that an AO adjudicates. These capabilities fit together as one accountable line from policy through authorization.
+Governance establishes the policies, organizational structures, and authorization artifacts that determine how the security program is designed and who is accountable for its decisions. It makes the technical choices in Protect and Operate traceable to a named authority rather than to implicit engineering convention. The domain spans five areas of scope. The security governance structure and policy and awareness capabilities define the policy hierarchy, roles and responsibilities, steering committee, and training that set expectations across the program. Third-party and supply chain governance extends that oversight to vendors and the software and hardware supply chain, including the supply chain risk management plan, and AI/ML governance adds a dedicated approval layer for machine learning use cases, responsible AI principles, and a governance review board. Authorization management carries the program toward an Authorization to Operate, producing the Security Architecture and Design Document, the Security Implementation Plan, the System Security Plan, categorization, traceability matrix, and Body of Evidence that an AO adjudicates. These capabilities fit together as one accountable line from policy through authorization.
 
 ### Security Governance Structure
 #### Security Policy Framework
@@ -79,6 +79,14 @@ Governance establishes the policies, organizational structures, and authorizatio
 ##### Vendor AI/ML Risk Tiering and Organizational Risk Acceptance Workflow
 ##### Governance-Level Risk Assessment Findings Escalation and Remediation Tracking
 ### Authorization Management
+#### Security Architecture and Design Document (SADD)
+##### SADD Development and Authoring
+##### SADD Review and Approval
+##### SADD Periodic Review and Revision
+#### Security Implementation Plan
+##### Security Implementation Plan Development and Authoring
+##### Security Implementation Plan Review and Approval
+##### Security Implementation Plan Periodic Review and Revision
 #### System Security Plan (SSP)
 ##### SSP Development and Authoring
 ##### SSP Review and Approval
@@ -136,10 +144,10 @@ Risk analyzes threats and vulnerabilities, processes findings from across the pr
 ##### Risk Acceptance Request and Approval Workflow (authority-tiered by risk level)
 ##### Risk Acceptance Documentation and Expiration Tracking
 ##### Risk Acceptance Periodic Re-Review
-#### Security Assessment Plan (SAP)
-##### SAP Development and Authoring
-##### SAP Review and Approval
-##### SAP Periodic Review and Revision
+#### Security Assessment Plan
+##### Security Assessment Plan Development and Authoring
+##### Security Assessment Plan Review and Approval
+##### Security Assessment Plan Periodic Review and Revision
 #### Security Assessment Report (SAR)
 ##### SAR Development and Authoring (assessor findings documentation)
 ##### SAR Review and Validation
