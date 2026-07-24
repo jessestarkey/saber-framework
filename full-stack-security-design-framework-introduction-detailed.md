@@ -176,55 +176,55 @@ Control Type, Cross-Cutting Discipline, Maturity Model, ConMon Activity, Level o
 - **Description** (outcome and activity) is free text, a concise statement of what the outcome or activity requires beyond what its title alone conveys.
 - **NIST Control Mapping** (outcome) records the control or controls and control enhancements this outcome addresses, per the Control Mapping Methodology, for example `AC-2(1) (full)` or `SC-28 (partial)`.
 - **Control Type** (activity) classifies the activity, determining what kind of evidence an assessor should expect to see for it:
-    - `Technical` — enforced by a system
-    - `Process` — a workflow or procedure performed by people
-    - `Documentation` — an artifact or record requirement
+    - `Technical`: enforced by a system
+    - `Process`: a workflow or procedure performed by people
+    - `Documentation`: an artifact or record requirement
 - **Cross-Cutting Discipline** (activity) is a structured field that records whether the activity is an instance of one of POMAV's cross-cutting disciplines, so the designation survives import into an issue tracker as a proper label rather than staying embedded in prose:
-    - `Automate` — the activity is an instance of Program Engineering Automation: scripting, tooling, pipelines, or engineering practice that eliminates manual effort and enforces consistency
-    - `Visualize` — the activity is an instance of Security Posture Visualization: a dashboard, metric, or report that surfaces status, health, or posture in a consumable, actionable form
-    - `None` — the activity is not an instance of either cross-cutting discipline
+    - `Automate`: the activity is an instance of Program Engineering Automation: scripting, tooling, pipelines, or engineering practice that eliminates manual effort and enforces consistency
+    - `Visualize`: the activity is an instance of Security Posture Visualization: a dashboard, metric, or report that surfaces status, health, or posture in a consumable, actionable form
+    - `None`: the activity is not an instance of either cross-cutting discipline
 - **Deployment Type** (outcome) records which environments the outcome applies to, letting the SETA ISSE and performer engineers filter the outline down to what applies to their deployment footprint, since a program is unlikely to need every leaf outcome in every environment it operates:
-    - `Cloud` — hosted on a commercial or Government cloud service provider's infrastructure
-    - `On-Premises` — hosted on infrastructure the program owns and operates directly, outside any cloud provider
-    - `Hybrid` — spans both cloud and on-premises infrastructure, with the outcome applying across the boundary between them
-    - `Cyber-Physical System (OT/ICS)` — a system that monitors or controls physical processes and equipment, such as SCADA, PLCs, industrial control systems, and aerial or space vehicles
-    - `Air-Gapped/Isolated` — physically or logically disconnected from external networks, with no routine external connectivity
+    - `Cloud`: hosted on a commercial or Government cloud service provider's infrastructure
+    - `On-Premises`: hosted on infrastructure the program owns and operates directly, outside any cloud provider
+    - `Hybrid`: spans both cloud and on-premises infrastructure, with the outcome applying across the boundary between them
+    - `Cyber-Physical System (OT/ICS)`: a system that monitors or controls physical processes and equipment, such as SCADA, PLCs, industrial control systems, and aerial or space vehicles
+    - `Air-Gapped/Isolated`: physically or logically disconnected from external networks, with no routine external connectivity
 - **Affected Components** (outcome) records which technical surfaces the outcome touches, supporting the same kind of filtering as Deployment Type at a finer grain:
-    - `Compute` — servers, virtual machines, and containers that execute workloads
-    - `Storage/Database` — data-at-rest repositories, including file storage and database systems
-    - `Network Infrastructure` — routers, switches, firewalls, and the connectivity fabric between systems
-    - `Identity Platform` — the centralized identity, authentication, and access management system
-    - `Endpoint/Workstation` — the devices end users directly operate, such as laptops and desktops
-    - `Application/API` — custom or third-party software and the interfaces it exposes
-    - `ML Model/Artifact` — the trained model itself along with its associated training artifacts, such as weights, checkpoints, or datasets
-    - `OT/ICS Device` — a physical device that monitors or controls an operational or industrial process, such as a PLC, sensor, or aerial or space vehicle
+    - `Compute`: servers, virtual machines, and containers that execute workloads
+    - `Storage/Database`: data-at-rest repositories, including file storage and database systems
+    - `Network Infrastructure`: routers, switches, firewalls, and the connectivity fabric between systems
+    - `Identity Platform`: the centralized identity, authentication, and access management system
+    - `Endpoint/Workstation`: the devices end users directly operate, such as laptops and desktops
+    - `Application/API`: custom or third-party software and the interfaces it exposes
+    - `ML Model/Artifact`: the trained model itself along with its associated training artifacts, such as weights, checkpoints, or datasets
+    - `OT/ICS Device`: a physical device that monitors or controls an operational or industrial process, such as a PLC, sensor, or aerial or space vehicle
 - **Security Impact** (outcome) is rated, capturing how significant the outcome is to the program's overall security posture so the SETA ISSE and performer engineers can weigh its priority accordingly:
-    - `Low` — the outcome strengthens defense-in-depth or closes a narrow gap where other controls provide meaningful compensating coverage
-    - `Moderate` — the outcome closes a real gap that materially increases risk if missing, with only partial compensating coverage elsewhere
-    - `High` — the outcome addresses a foundational or high-consequence control whose absence creates a largely uncompensated path to compromise, or that is required for baseline compliance
-- **Maturity Model** (activity) classifies an activity into one of three tiers. The scale stays deliberately narrow rather than expanding to make large numbers of mandatory activities feel more incrementally achievable — that achievability problem is real, but the Implementation Schedule solves it, rather than intermediate tiers that would blur the near-binary question a maturity tier answers, whether an activity is required for ATO:
-    - `Level 1` — Mandatory, required for ATO
-    - `Level 2` — Recommended, strengthens ATO posture
-    - `Level 3` — Optimal, best practice beyond minimum ATO requirements
+    - `Low`: the outcome strengthens defense-in-depth or closes a narrow gap where other controls provide meaningful compensating coverage
+    - `Moderate`: the outcome closes a real gap that materially increases risk if missing, with only partial compensating coverage elsewhere
+    - `High`: the outcome addresses a foundational or high-consequence control whose absence creates a largely uncompensated path to compromise, or that is required for baseline compliance
+- **Maturity Model** (activity) classifies an activity into one of three tiers. The scale stays deliberately narrow rather than expanding to make large numbers of mandatory activities feel more incrementally achievable (that achievability problem is real, but the Implementation Schedule solves it), rather than intermediate tiers that would blur the near-binary question a maturity tier answers, whether an activity is required for ATO:
+    - `Level 1`: Mandatory, required for ATO
+    - `Level 2`: Recommended, strengthens ATO posture
+    - `Level 3`: Optimal, best practice beyond minimum ATO requirements
 - **ConMon Activity** (activity) classifies an activity as:
-    - `One-Time` — performed once, with no recurring cadence
-    - `Periodic` — further qualified with a cadence of `Annual`, `Semi-Annual`, `Quarterly`, `Monthly`, or `Event-Driven`, the last covering trigger-based review patterns already used throughout the document, such as an ITCSC update that occurs on system change rather than on a fixed calendar
-    - `Continuous` — performed on an ongoing, always-on basis rather than at discrete intervals
+    - `One-Time`: performed once, with no recurring cadence
+    - `Periodic`: further qualified with a cadence of `Annual`, `Semi-Annual`, `Quarterly`, `Monthly`, or `Event-Driven`, the last covering trigger-based review patterns already used throughout the document, such as an ITCSC update that occurs on system change rather than on a fixed calendar
+    - `Continuous`: performed on an ongoing, always-on basis rather than at discrete intervals
 - **Level of Effort** (activity) is rated, reflecting engineering and labor intensity independent of calendar time. The scale is qualitative by choice, rather than numeric story-point-style estimation, because when this framework is populated the SETA ISSE is triaging effort across hundreds of activities at a planning level, not doing sprint-level estimation:
-    - `Low` — a single, well-understood change executable by one person or a small team using existing tools with no new infrastructure
-    - `Moderate` — a scoped build requiring some new configuration, integration, or cross-team coordination within an existing platform's capabilities
-    - `High` — a substantial build spanning multiple systems or teams that may require new tooling or custom integration work
-    - `Extensive` — a large-scale, multi-team effort requiring new infrastructure, platform adoption, or organization-wide process change
+    - `Low`: a single, well-understood change executable by one person or a small team using existing tools with no new infrastructure
+    - `Moderate`: a scoped build requiring some new configuration, integration, or cross-team coordination within an existing platform's capabilities
+    - `High`: a substantial build spanning multiple systems or teams that may require new tooling or custom integration work
+    - `Extensive`: a large-scale, multi-team effort requiring new infrastructure, platform adoption, or organization-wide process change
 - **Cost** (activity) uses the same four-tier scale as Level of Effort, assessed separately for `One-Time (implementation/capital)` and `Recurring (licensing/operational)` costs, since many activities, particularly tooling and vault/HSM services, carry an ongoing cost distinct from their initial build-out:
-    - `Low` — negligible new spend, reusing existing tooling or budget with no new procurement
-    - `Moderate` — a modest new line item, such as a small tool subscription or limited-scope services engagement
-    - `High` — a significant new line item requiring budget approval, such as a new platform license or a meaningful services engagement
-    - `Extensive` — a major capital or recurring commitment requiring program-level budget planning, such as a new platform acquisition, enterprise licensing, or a sustained staffing commitment
+    - `Low`: negligible new spend, reusing existing tooling or budget with no new procurement
+    - `Moderate`: a modest new line item, such as a small tool subscription or limited-scope services engagement
+    - `High`: a significant new line item requiring budget approval, such as a new platform license or a meaningful services engagement
+    - `Extensive`: a major capital or recurring commitment requiring program-level budget planning, such as a new platform acquisition, enterprise licensing, or a sustained staffing commitment
 - **Time Estimation** (activity) is a calendar-time bucket, independent of Level of Effort, since an activity can be high-effort but fast when enough people are assigned, or low-effort but slow because of approval bottlenecks:
-    - `Immediate` — less than one sprint
-    - `Short-term` — 1–3 months
-    - `Medium-term` — 3–6 months
-    - `Long-term` — 6+ months
+    - `Immediate`: less than one sprint
+    - `Short-term`: 1–3 months
+    - `Medium-term`: 3–6 months
+    - `Long-term`: 6+ months
 - **Supplemental Guidance** (outcome and activity) is optional free text for implementation notes, caveats, or references that do not belong in the Description field itself.
 
 ### 6.4 The Implementation Schedule (Future Work)
