@@ -15,6 +15,11 @@ Detect converts the Protect pillar's defensive posture into active situational a
 ##### Addressing Detection Gaps
 ##### Alert Quality Optimization
 ##### Detection Coverage/MITRE ATT&CK Mapping Visualization Dashboard [V]
+#### Adversary Emulation and Detection Validation
+##### Breach and Attack Simulation Platform Deployment
+##### Adversary Emulation Exercise Planning and Execution
+##### Purple Team Exercise Coordination
+##### Detection Efficacy Findings and Remediation Tracking
 #### Correlated Threat Detection and Analytics
 ##### Security Telemetry Centralization
 ##### Unified XDR Platform Deployment (detection/correlation layer; complements endpoint pillar XDR response capability)
@@ -22,6 +27,14 @@ Detect converts the Protect pillar's defensive posture into active situational a
 ##### Threat Intelligence Enrichment
 ##### Indicator of Compromise (IOC) Feed Management
 ##### Detection-Rule-as-Code / Version-Controlled Rule Deployment Pipeline [A]
+#### Enterprise Threat Hunting Program (cross-source, hypothesis-driven; complements endpoint pillar's endpoint-scoped Advanced Threat Hunting)
+##### Hunt Hypothesis Development and Prioritization
+##### Cross-Source Hunt Execution (SIEM-wide)
+##### Hunt Finding-to-Detection-Rule Conversion
+#### Deception Technology (Honeytokens, Canary Accounts, Honeypots)
+##### Honeytoken and Canary Credential Deployment
+##### Decoy System/Honeypot Deployment
+##### Deception Trigger Alerting and Investigation Routing
 #### User/Entity Behavior Analytics (UEBA) / Insider Threat Detection (enterprise behavioral layer; complements data pillar's DLP insider-risk exfiltration analytics)
 ##### Behavioral Baseline Profiling (users, service/workload accounts)
 ##### Anomalous Behavior Alerting and Risk Scoring
@@ -95,6 +108,10 @@ Detect converts the Protect pillar's defensive posture into active situational a
 ##### Long-Term/Archive Retention Policy Configuration
 ##### External Forwarding (to downstream systems, e.g., data lake, third-party archive)
 ##### Security Alert and Detection Data Retention/Archival Policy
+#### Audit Log Integrity Protection
+##### Write-Once/Immutable Log Storage Configuration
+##### Log Administrator and System Administrator Duty Separation
+##### Audit Processing Failure and Silent-Source Alerting
 #### Time Synchronization
 ##### Windows Time Sync
 ##### Linux Time Sync
@@ -112,6 +129,10 @@ Respond takes the findings that Detect produces and turns them into coordinated 
 #### Incident Response Team Structure and Training
 ##### Organize Team Structure
 ##### Develop Team Training
+#### Incident Response Plan Testing and Exercises
+##### Tabletop Exercise Planning and Facilitation
+##### Functional Incident Response Exercise Execution
+##### Exercise Findings and Plan Update Tracking
 #### Security Contact Information
 ##### Cloud-Native Threat Protection Platform Security Contact Configuration
 ##### Security Contact Information Review and Update Cadence
@@ -158,6 +179,11 @@ Respond takes the findings that Detect produces and turns them into coordinated 
 ##### Malware/Attacker-Artifact Removal and Persistence Eradication
 ##### Post-Compromise Credential and Secret Reset/Rotation (references identity pillar secret rotation)
 ##### Exploited-Vulnerability Closure Verification (prevent reinfection)
+#### Classified Data Spillage Response
+##### Spillage Identification and Scope Determination
+##### Spillage Containment and Access Suspension
+##### Contaminated Media and System Sanitization
+##### Spillage Reporting and Authority Notification
 #### Recovery and Return-to-Operations Validation (incident-specific; complements recover domain's backup/DR restoration)
 ##### Pre-Restoration Clean-State Verification
 ##### Post-Incident Heightened Monitoring (reinfection watch)
@@ -219,6 +245,9 @@ Recover returns affected systems and capabilities to a known good state after an
 #### Disaster Recovery Capabilities
 ##### Full-Scale Disaster Recovery/Failover Exercise (system/site-level)
 ##### DR Exercise Findings Remediation and Plan Update
+#### Alternate Site and Telecommunications Readiness
+##### Alternate Processing/Work Site Designation and Agreement
+##### Alternate Telecommunications Service Agreement and Redundancy
 #### Manual/Fail-Safe Operational Fallback Readiness
 ##### Manual Operational Procedure Documentation (per critical system/process)
 ##### Fail-Safe/Degraded-Mode Operational Training and Drills

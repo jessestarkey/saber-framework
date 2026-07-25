@@ -26,6 +26,10 @@ Governance establishes the policies, organizational structures, and authorizatio
 ##### Meeting Cadence and Decision-Authority Definition
 ##### Governance Decision/Action Item Tracking
 ##### Security Program Metrics/Posture Dashboard for Leadership Reporting [V]
+#### Zero Trust Maturity Assessment and Roadmap
+##### Zero Trust Maturity Self-Assessment (DoD ZT reference architecture pillars)
+##### Target-Level Gap Identification and Roadmap Development
+##### Roadmap Progress Tracking and Reassessment
 ### Policy and Awareness
 #### Policy Lifecycle Management
 ##### Policy Drafting/Authoring Workflow
@@ -41,6 +45,10 @@ Governance establishes the policies, organizational structures, and authorizatio
 ##### Baseline Security Awareness Training (annual, all personnel)
 ##### Role-Based Specialized Training (privileged users, developers, OT operators)
 ##### Training Completion Tracking and Enforcement
+#### Rules of Behavior and Acceptable Use Policy
+##### Rules of Behavior Drafting and Publication
+##### User Acknowledgment Collection and Tracking (initial and periodic re-acknowledgment)
+##### Non-Acknowledgment/Violation Escalation Workflow
 ### Third-Party and Supply Chain Governance
 #### Vendor Security Risk Assessment (general vendor population; AI/ML vendors receive additional scrutiny under AI/ML governance)
 ##### Vendor Security Questionnaire/Assessment Process
@@ -54,6 +62,10 @@ Governance establishes the policies, organizational structures, and authorizatio
 ##### Software/Hardware Supply Chain Risk Assessment
 ##### Critical Component/Vendor Dependency Mapping
 ##### Supply Chain Risk Finding Remediation Tracking
+#### Hardware and Firmware Provenance Verification
+##### Trusted Supplier and Authorized Reseller Sourcing Requirements
+##### Counterfeit and Tamper Detection at Receipt
+##### Firmware Provenance and Integrity Verification
 #### Supply Chain Risk Management Plan (SCRM)
 ##### SCRM Development and Authoring
 ##### SCRM Review and Approval
@@ -104,6 +116,10 @@ Governance establishes the policies, organizational structures, and authorizatio
 ##### Validation Letter Drafting and Evidence Compilation
 ##### Validation Letter AO/DAO Submission and Tracking
 ##### Validation Letter Renewal on System Change
+#### System Interconnection Agreements (ISA/MOU/MOA)
+##### Interconnecting System Identification and Boundary Documentation
+##### ISA/MOU/MOA Development and Signatory Approval
+##### Interconnection Agreement Periodic Review and Renewal
 #### Authorization to Operate (ATO) Process
 ##### ATO Package Assembly and Submission
 ##### AO Risk Determination and Adjudication Tracking
