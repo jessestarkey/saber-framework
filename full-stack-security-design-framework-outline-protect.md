@@ -1461,7 +1461,7 @@ Privileged Access Management governs the smaller set of identities and sessions 
 - **Deployment Type:** Cloud, On-Premises, Hybrid
 - **Affected Components:** Identity platform
 - **Security Impact:** High
-- **Supplemental Guidance:** PS-7 (External Personnel Security) is cited partial because this outcome owns only the access-granting, approval-routing, and monitoring slice of external-provider personnel security (establishing and enforcing the access requirements a vendor's support personnel must meet per engagement and monitoring their compliance while access is active), while the broader external-personnel security program (background-investigation and contractual personnel-security terms, transfer/termination notification obligations) is owned by the PSO under JSIG and the Manage pillar's governance content rather than any Protect-pillar outcome. AC-17(1) (Remote Access — Monitoring and Control) is cited partial because vendor support is characteristically remote and Vendor Support Access Monitoring and Audit Logging employs automated mechanisms to monitor and control that remote session, while the general remote-access policy, enforcement, and logging fabric is owned by the Network domain's remote-access controls and tracked jointly. This outcome is distinct from External PKI Trust and Sponsorship (Identity Platform and Management): that outcome admits a standing, sponsored external identity that persists for the life of a partner relationship, whereas third-party vendor support is a short-lived, case-bound engagement stood up for a specific support case and torn down when it closes. A vendor engagement may still ride the same underlying external-identity binding that capability establishes rather than defining a parallel one, but its approval and lifecycle are per-case, not standing. It is likewise distinct from Just in Time Access, which elevates an internal identity's own privileged role, and from Emergency Access, which provisions break-glass accounts for outage scenarios. Cyber-Physical System (OT/ICS) is excluded because vendor maintenance of OT and legacy equipment rides the escorted, window-bound path of OT/Legacy Scheduled Maintenance-Window Access, and Air-Gapped/Isolated is excluded because an isolated enclave has no routine external connectivity for a remote vendor session to operate over.
+- **Supplemental Guidance:** PS-7 (External Personnel Security) is cited partial because this outcome owns only the access-granting, approval-routing, and monitoring slice of external-provider personnel security (establishing and enforcing the access requirements a vendor's support personnel must meet per engagement and monitoring their compliance while access is active), while the broader external-personnel security program (background-investigation and contractual personnel-security terms, transfer/termination notification obligations) is owned by the PSO under JSIG and the Manage pillar's governance content rather than any Protect-pillar outcome. AC-17(1) (Remote Access — Monitoring and Control) is cited partial because vendor support is characteristically remote and Vendor Support Access Monitoring and Audit Logging employs automated mechanisms to monitor and control that remote session, an independent partial claim disjoint from the general remote-access-session monitoring fabric that Virtual Desktop Monitoring and Alerting (Secure Remote Access, Network Boundary Security) owns: this outcome's claim covers only the narrower, case-bound population of vendor support sessions, and the two claims are not jointly tracked since each covers its own disjoint session population under the same enhancement. This outcome is distinct from External PKI Trust and Sponsorship (Identity Platform and Management): that outcome admits a standing, sponsored external identity that persists for the life of a partner relationship, whereas third-party vendor support is a short-lived, case-bound engagement stood up for a specific support case and torn down when it closes. A vendor engagement may still ride the same underlying external-identity binding that capability establishes rather than defining a parallel one, but its approval and lifecycle are per-case, not standing. It is likewise distinct from Just in Time Access, which elevates an internal identity's own privileged role, and from Emergency Access, which provisions break-glass accounts for outage scenarios. Cyber-Physical System (OT/ICS) is excluded because vendor maintenance of OT and legacy equipment rides the escorted, window-bound path of OT/Legacy Scheduled Maintenance-Window Access, and Air-Gapped/Isolated is excluded because an isolated enclave has no routine external connectivity for a remote vendor session to operate over.
 
 ##### Vendor Support Access Approval
 
@@ -3203,62 +3203,630 @@ Network Management and Segmentation establishes how the network is centrally gov
 - **Cost:** One-Time: Moderate; Recurring: Low
 - **Time Estimation:** Short-term (1–3 months)
 - **Supplemental Guidance:** This activity carries no independent control citation: the quarantine it performs is the enforcement consequence of the outcome's IA-3 admission decision, isolating devices that fail 802.1X authentication or the NAC posture policy rather than establishing a control of its own, and it deliberately does not reopen the CM-8(3) two-way joint claim held by Asset Inventory and Discovery and OT/Legacy Passive Protocol-Aware Discovery, exactly as the Endpoint pillar's Unmanaged/Rogue Device Discovery declined to as a third member. Per the heading annotation it complements that Endpoint EDR-based discovery, which surfaces devices lacking an enrolled sensor and feeds this admission-layer quarantine, the two forming the network-admission and agent-coverage views of the same unmanaged-device problem without either performing the other's function. It is tagged Automate because the NAC platform quarantines failed or non-compliant devices automatically on detection, replacing manual isolation, and it is Level 2 because the mandatory authenticate-and-deny obligation is met by 802.1X Port-Based Authentication Deployment while automated quarantine strengthens the containment of admission failures.
+
 ### Network Boundary Security
+
+Network Boundary Security is the layered perimeter standing between the segments Network Management and Segmentation establishes internally and the networks a program does not control, whether that boundary faces the public internet, a connected partner enclave, or an OT/ICS environment with categorically different data-flow rules than IT. It covers cloud-native and platform-managed boundary mechanisms (private connectivity, platform service network integration, and each service's native firewall) alongside the traditional stack of network firewalls, DDoS protection, and web application firewalls, then extends into the access paths and one-way or mediated transfer mechanisms a program's most sensitive boundaries require: secure remote access, unidirectional gateways for the IT/OT boundary, cross domain solution transfer procedures, industrial protocol filtering, and the ports, protocols, and services matrix that governs what may legitimately cross any of these boundaries.
+
 #### Private Connectivity
+
+- **Description:** Private Connectivity keeps traffic to the program's PaaS, serverless, and other provider-managed services off the public internet by reaching each service through a private endpoint projected into the program's own address space. Deploy those private endpoints, disable each service's public network path so the endpoint becomes the only route in, and monitor the endpoints to confirm the private-only posture continues to hold. This is the cloud-native counterpart to the physical managed interfaces the dedicated network firewall and segmentation outcomes enforce for conventional traffic.
+- **NIST Control Mapping:** SC-7(4) (partial)
+- **Deployment Type:** Cloud, Hybrid, Air-Gapped/Isolated
+- **Affected Components:** Network Infrastructure, Compute, Storage/Database, Application/API
+- **Security Impact:** High
+- **Supplemental Guidance:** SC-7(4) (External Telecommunications Services) is claimed partial for routing provider-managed service traffic through a controlled interface instead of the public internet: Private Network Endpoint Deployment implements the managed interface that projects each external service into the program's address space, and Public Network Access Disablement enforces the traffic flow policy that makes that interface the only path by removing the public alternative. It is cited at the enhancement level because a private endpoint is precisely the managed interface for an otherwise externally-reached service that SC-7(4) names, more specific than SC-7's general boundary-protection intent. This is an independent SC-7-family claim scoped to the platform-managed, cloud-native service boundary, deliberately disjoint from Network Macro Segmentation's IT-topology-scoped SC-7 base claim and IT/OT Zone and Conduit Segmentation's OT-zone-scoped SC-7 base claim, and distinct from the SC-7(11) restriction Service Native Firewall Configurations makes for residual public access; no existing claim is reopened. Private Network Endpoint Monitoring carries no independent citation because it consumes the Centralized Network Telemetry and Analytics Platform that Network Centralization and Standardization's SI-4 claim established rather than standing up a new monitoring capability. On-Premises and Cyber-Physical System (OT/ICS) are excluded from Deployment Type because private endpoints are a cloud/PaaS construct with no pure on-premises or OT-network equivalent; Air-Gapped/Isolated is included because disconnected and sovereign cloud regions expose the same private-endpoint mechanism, and Deployment Type is the union across the outcome's activities.
+
 ##### Private Network Endpoint Deployment
+
+- **Description:** Deploy a private endpoint for each in-scope PaaS, serverless, and provider-managed service, projecting the service into the program's private address space so it is reachable over the internal network rather than a public address.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This activity carries the managed-interface dimension of the outcome's SC-7(4) (partial) mapping, projecting each external service into the program's address space as the controlled interface, while Public Network Access Disablement enforces that it is the only path. It is event-driven because endpoints are provisioned as services are onboarded rather than on a fixed cadence, and it is the standing deployment action itself rather than a pipeline-integrated scan or gate, so it is not tagged Automate.
+
 ##### Public Network Access Disablement (private-only enforcement)
+
+- **Description:** Disable the public network access setting on each service that has a private endpoint so that the endpoint becomes the only ingress path and the service rejects all connections arriving over its public address.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the traffic-flow-policy dimension of the outcome's SC-7(4) (partial) mapping, removing the public path so the managed interface Private Network Endpoint Deployment provides is the only route into the service. It is deliberately distinct from the residual-public-access allow-listing Service Native Firewall Configurations performs under SC-7(11): where a service can be made private-only it is disabled here, and only where public reachability must remain is it constrained to an allow-list there.
+
 ##### Private Network Endpoint Monitoring
+
+- **Description:** Monitor the deployed private endpoints for connection health, DNS resolution correctness, and any regression that would re-expose a service to the public network, surfacing deviations for investigation.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries no independent control citation because it consumes the Centralized Network Telemetry and Analytics Platform that Network Centralization and Standardization's SI-4 (partial) claim established rather than standing up a new monitoring capability; its focus is confirming that the private-only posture the other two activities set continues to hold. It is tagged Automate because tool-driven, continuous endpoint monitoring replaces manual inspection, and it is Level 2 because the mandatory private-only obligation is met by the deployment and disablement activities while this monitoring strengthens assurance that the posture is not silently regressed.
+
 #### Platform Service Network Integration (e.g., PaaS compute/serverless services)
+
+- **Description:** Platform Service Network Integration brings provider-managed PaaS and serverless services into the program's virtual network topology so that services which run outside the program's compute yet operate inside its trust boundary participate in the same routing, segmentation, and inspection as program-owned workloads. Inject or delegate each managed service into a designated virtual network and subnet, then configure how it communicates across that network so its traffic follows the program's approved paths rather than a default provider route. This complements Private Connectivity: private endpoints pull a service's inbound path onto the private network, while this outcome places the service's own runtime into that network.
+- **NIST Control Mapping:** CA-9 (partial), SA-9(2) (partial)
+- **Deployment Type:** Cloud, Hybrid, Air-Gapped/Isolated
+- **Affected Components:** Network Infrastructure, Compute, Application/API, Storage/Database
+- **Security Impact:** High
+- **Supplemental Guidance:** CA-9 (Internal System Connections) is claimed partial for Service Virtual Network Deployments, which authorizes and documents the connection of each provider-managed service into a designated virtual network and subnet: once a managed service is injected or delegated into the program's network it is an internal connection whose interface characteristics and information flows must be authorized and recorded, which is precisely CA-9's obligation. SA-9(2) (External System Services, Identification of Functions, Ports, Protocols, and Services) is claimed partial for Service Communication Configuration, cited at the enhancement level because configuring a managed service's network communication requires identifying the specific functions, ports, protocols, and services the externally-operated service needs, exactly the enhancement's mechanism, rather than SA-9's general provider-compliance intent, which the framework's provider-agreement traceability records separately. The two controls are disjoint: CA-9 governs admitting the service into the network, SA-9(2) governs which of its ports and protocols are then permitted. This outcome makes no SC-7-family claim: flow enforcement between these integrated services and other workloads is delivered by the already-populated Network Micro Segmentation (AC-4, SC-7(5)) once the services sit inside the network, so that claim is not reopened here. On-Premises and Cyber-Physical System (OT/ICS) are excluded from Deployment Type because virtual-network injection of managed services is a cloud/PaaS construct; Air-Gapped/Isolated is included for disconnected and sovereign cloud regions, and Deployment Type is the union across the outcome's activities.
+
 ##### Service Virtual Network Deployments
+
+- **Description:** Inject or delegate each in-scope PaaS and serverless service into its designated virtual network and subnet, and document the resulting internal connection's interface characteristics and permitted information flows.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This activity carries the outcome's CA-9 (partial) mapping, authorizing and documenting each managed service's connection into the program's virtual network as an internal connection. It is event-driven because services are integrated as they are onboarded rather than on a fixed cadence.
+
 ##### Service Communication Configuration
+
+- **Description:** Configure how each network-integrated service communicates, identifying and permitting only the functions, ports, protocols, and destinations the service requires and recording them alongside the service's network integration.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's SA-9(2) (partial) mapping, identifying the functions, ports, protocols, and services each externally-operated service needs so its communication can be constrained to them. It is distinct from the workload-to-workload allow and deny enforcement Network Micro Segmentation performs, scoping only the managed service's own required communication, and it is event-driven because the configuration is revised as a service's communication dependencies change rather than on a fixed cadence.
+
 #### Service Native Firewall Configurations
+
+- **Description:** Service Native Firewall Configurations governs the firewall each cloud service exposes on its own resource (the storage account, database, key vault, or messaging-service firewall) as opposed to a dedicated network firewall appliance, so that a service enforces a boundary at its own edge even for traffic that never traverses the central network path. Turn on the native firewall each in-scope service offers, author the rules that decide which sources reach it, and, where a service must remain reachable over public addresses, pin that access to an explicit allow-list rather than leaving it open to the internet. This is the service-edge layer beneath the dedicated Network Firewall outcome: the network firewall governs the shared traffic path, while this outcome hardens each service's own boundary.
+- **NIST Control Mapping:** SC-7 (partial), SC-7(11) (partial)
+- **Deployment Type:** Cloud, Hybrid, Air-Gapped/Isolated
+- **Affected Components:** Storage/Database, Compute, Application/API, Network Infrastructure
+- **Security Impact:** High
+- **Supplemental Guidance:** SC-7 (Boundary Protection) is claimed partial at the base for Service Native Firewall Capability Enablement, which turns on the boundary-protection mechanism each service exposes at its own edge: this is the general boundary-protection intent the base control describes, applied to the platform-managed service boundary. It is the third independent SC-7 base claim in this domain and is deliberately disjoint in scope from the two existing claimants, Network Macro Segmentation's IT-network-topology scope and IT/OT Zone and Conduit Segmentation's OT-zone scope; because it is an independent claim scoped to a cleanly distinct boundary (the individual cloud service's native firewall rather than a network segment or OT zone), neither existing claim is reopened, following the independent-claim pattern those two outcomes use to disambiguate their shared SC-7 base. SC-7(11) (Restrict Incoming Communications Traffic) is claimed partial for Service Firewall Rules and Service Public Access Allow-List Configuration, which together permit incoming traffic only from authorized sources: the rules define the authorized sources and destinations at the service edge, and the allow-list pins any residual public reachability to explicitly enumerated addresses, exactly the enhancement's restrict-incoming-to-authorized-sources mechanism and more specific than SC-7's general intent. SC-7(11) is a single, cleanly-owned claim held only by this outcome, distinct from the SC-7(4) managed-interface claim Private Connectivity makes: Private Connectivity removes public access where a service can be private-only, while this outcome constrains public access where it must remain. On-Premises and Cyber-Physical System (OT/ICS) are excluded from Deployment Type because service-native firewalls are a cloud/PaaS construct; Air-Gapped/Isolated is included for disconnected and sovereign cloud regions, and Deployment Type is the union across the outcome's activities.
+
 ##### Service Native Firewall Capability Enablement
+
+- **Description:** Enable the native firewall capability on each in-scope cloud service so the service enforces a default-deny boundary at its own resource edge before any allow rules are added.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's SC-7 (partial) base claim, establishing the service-edge boundary-protection mechanism that Service Firewall Rules and Service Public Access Allow-List Configuration then constrain. It is event-driven because the capability is enabled as services are onboarded rather than on a fixed cadence.
+
 ##### Service Firewall Rules
+
+- **Description:** Author the native firewall rules for each service that define which networks, private endpoints, and trusted service identities may reach it, denying every source not explicitly permitted.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries part of the outcome's SC-7(11) (partial) mapping, defining the authorized sources and destinations permitted through each service's native firewall from a default-deny base. It is the standing rule-enforcement layer itself rather than a pipeline-integrated scan or gate, so it is not tagged Automate.
+
 ##### Service Public Access Allow-List Configuration
+
+- **Description:** Where a service must remain reachable over public addresses, pin that reachability to an explicit allow-list of authorized source IP ranges, remove any open-to-the-internet access, and document each retained public exception.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the residual-public-access portion of the outcome's SC-7(11) (partial) mapping, restricting any retained public reachability to explicitly enumerated authorized sources. It is the complement to Private Connectivity's Public Network Access Disablement: that activity removes public access where a service can be private-only, while this one constrains it where public reachability must remain, so the two do not overlap. It is event-driven because the allow-list is revised as authorized public sources change rather than on a fixed cadence.
+
 #### Network Firewall
+
+- **Description:** Network Firewall positions the program's dedicated, centrally-managed firewall on the shared cloud network path, deployed at the hub of a hub-and-spoke topology so that spoke-to-external and spoke-to-spoke traffic is forced through one inspecting boundary rather than routed directly. Build the hub-and-spoke topology and its peerings, steer all spoke traffic through the hub with custom routes, deploy the cloud-native firewall there, and author the policies, URL filtering, and TLS inspection that decide and inspect what crosses. This is the dedicated network-firewall-appliance layer the sibling Service Native Firewall Configurations defers to as the governor of the shared traffic path, distinct from each service hardening its own resource edge.
+- **NIST Control Mapping:** SC-7(3) (partial), SC-7(8) (partial), SC-7(10) (partial)
+- **Deployment Type:** Cloud, Hybrid, Air-Gapped/Isolated
+- **Affected Components:** Network Infrastructure, Compute, Application/API
+- **Security Impact:** High
+- **Supplemental Guidance:** SC-7(3) (Access Points) is claimed partial because the hub-and-spoke topology reduces the program's external and inter-spoke network connections to a single managed access point, the hub, and the firewall deployed there controls traffic at that consolidated point: Hub and Spoke Cloud Network Topology designs the consolidation, Cloud-Native Firewall Deployment places the boundary component at the access point, and Firewall Policies and Filtering Rules control the traffic crossing it. The enhancement is cited rather than the SC-7 base because limiting external connections to a managed access point is precisely SC-7(3)'s mechanism, and a fourth independent SC-7 base claim is deliberately avoided: the base is already independently held at three disjoint scopes in this domain (Network Macro Segmentation's IT topology, IT/OT Zone and Conduit Segmentation's OT zones, and Service Native Firewall Configurations' service edges), so this outcome maps to unused enhancements that match its mechanisms more precisely instead. SC-7(8) (Route Traffic to Authenticated Proxy Servers) is claimed partial for HTTP/HTTPS Traffic URL Filtering, cited at the enhancement level because routing outbound web traffic through the firewall's filtering proxy at the managed interface to permit or deny by URL and site category is exactly this enhancement's mechanism. SC-7(10) (Prevent Exfiltration) is claimed partial for TLS Inspection Advanced Filtering, which decrypts outbound TLS so the firewall can inspect otherwise-opaque encrypted content for policy violations and data exfiltration, the enhancement's core purpose; SC-8 (Transmission Confidentiality and Integrity) is deliberately not claimed, because this activity terminates and inspects TLS rather than protecting it in transit, and the transmission-protection obligation is carried elsewhere by the framework's cryptography controls. SC-7(3), SC-7(8), and SC-7(10) are each unused anywhere else in the file, so no existing claim is reopened. Spoke Cloud Network Peering and Custom Routing Configuration carry no independent citation: they realize the hub-and-spoke topology and force traffic through the SC-7(3) access point rather than establishing controls of their own. Firewall Policies and Filtering Rules builds on the approved firewall baseline Network Centralization and Standardization's Firewall Standardization and Routing Management defines under CM-2 and its sibling Firewall/Routing Configuration Drift Detection and Alerting verifies under CM-6(1); it does not re-claim those configuration-management controls, which govern the network-infrastructure baseline, but authors the boundary-enforcement rules that baseline permits. On-Premises and Cyber-Physical System (OT/ICS) are excluded from Deployment Type because the hub-and-spoke topology and cloud-native firewall are cloud constructs (on-premises perimeter-firewall configuration is governed by Network Centralization and Standardization's central firewall baseline, and OT boundaries by IT/OT Zone and Conduit Segmentation); Air-Gapped/Isolated is included for disconnected and sovereign cloud regions that expose the same hub-and-spoke and firewall mechanisms, and Deployment Type is the union across the outcome's activities.
+
 ##### Hub and Spoke Cloud Network Topology
+
+- **Description:** Design a hub-and-spoke topology in which a central hub network hosts the shared firewall and security services and each workload spoke connects only through that hub, consolidating the program's external and inter-spoke connections to a single managed access point, and record the design in the CMP.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** High
+- **Cost:** One-Time: High; Recurring: Low
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This activity carries the design dimension of the outcome's SC-7(3) (partial) mapping, establishing the single managed access point that Cloud-Native Firewall Deployment sits at and Firewall Policies and Filtering Rules control. It is documented in the CMP alongside the network topology records rather than deriving a separate plan, and it is event-driven because the topology is revised when the network architecture changes rather than on a fixed cadence.
+
 ##### Spoke Cloud Network Peering
+
+- **Description:** Peer each workload spoke network to the hub so that spoke traffic transits the hub rather than reaching external or peer destinations directly, realizing the hub-and-spoke topology as concrete network peerings.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries no independent control citation because it is the topology plumbing that realizes the hub-and-spoke design Hub and Spoke Cloud Network Topology defines rather than a control obligation of its own. It is event-driven because peerings are added as spokes are onboarded rather than on a fixed cadence.
+
 ##### Custom Routing Configuration
+
+- **Description:** Configure user-defined routes that force all spoke egress, ingress, and inter-spoke traffic through the hub firewall, leaving no path that bypasses the inspecting boundary.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries no independent control citation because it steers traffic to the SC-7(3) consolidated access point and the SC-7(8) filtering proxy rather than establishing a control of its own; without it the hub firewall could be bypassed. It is event-driven because routes are revised as spokes and destinations change rather than on a fixed cadence.
+
 ##### Cloud-Native Firewall Deployment
+
+- **Description:** Deploy the cloud-native firewall in the hub so that a managed, scalable boundary component sits at the consolidated access point and inspects every flow the routing steers to it.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** High
+- **Cost:** One-Time: High; Recurring: Moderate
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This activity carries the enforcement dimension of the outcome's SC-7(3) (partial) mapping, placing the boundary-protection component at the single managed access point the topology consolidates traffic to. It is the standing firewall appliance itself rather than a pipeline-integrated scan or gate, so it is not tagged Automate.
+
 ##### Firewall Policies and Filtering Rules
+
+- **Description:** Author the firewall's network and application rule collections that permit only the approved source, destination, port, and protocol combinations and deny all other traffic at the hub boundary.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the traffic-control dimension of the outcome's SC-7(3) (partial) mapping, expressing what may cross the consolidated access point. It builds on the approved firewall baseline Network Centralization and Standardization's Firewall Standardization and Routing Management maintains under CM-2 rather than re-claiming that configuration-management control, and it is the standing rule-enforcement layer itself rather than a pipeline-integrated scan or gate, so it is not tagged Automate.
+
 ##### HTTP/HTTPS Traffic URL Filtering
+
+- **Description:** Route outbound HTTP and HTTPS traffic through the firewall's filtering proxy and permit or deny each request by URL and site category, blocking access to disallowed and known-malicious web destinations.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's SC-7(8) (partial) mapping, routing egress web traffic through the firewall's filtering proxy at the managed interface so requests can be permitted or denied by URL and category. It is the standing content-filtering enforcement layer itself rather than a pipeline-integrated scan or gate, so it is not tagged Automate, and it is Level 2 because the mandatory boundary-control obligation is met by Firewall Policies and Filtering Rules while URL-level egress filtering strengthens that control.
+
 ##### TLS Inspection Advanced Filtering
+
+- **Description:** Terminate and decrypt outbound TLS at the firewall, inspect the plaintext for policy violations and data exfiltration, and re-encrypt before forwarding, so that content filtering is not blind to encrypted traffic.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** High
+- **Cost:** One-Time: High; Recurring: Moderate
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This activity carries the outcome's SC-7(10) (partial) mapping, decrypting otherwise-opaque TLS so the firewall can inspect content for exfiltration and policy violations before re-encrypting and forwarding. SC-8 is not claimed here because the activity terminates and inspects TLS rather than protecting it in transit; it is the standing inspection enforcement layer rather than a pipeline scan or gate, so it is not tagged Automate, and it is Level 2 because it strengthens the mandatory boundary control that Firewall Policies and Filtering Rules provides.
+
 #### DDoS Protection
+
+- **Description:** DDoS Protection defends the same boundary against volumetric and application-layer denial-of-service attacks, absorbing or filtering flood traffic before it exhausts the capacity of the program's internet-facing services. Enable network-layer protection sized to absorb volumetric floods, engage application-layer protection against request-flood attacks on HTTP and HTTPS endpoints, and monitor the mitigation service so operators are alerted when an attack is detected or under way. It sits alongside Network Firewall at the perimeter, guarding availability where the firewall governs what may cross.
+- **NIST Control Mapping:** SC-5 (partial), SC-5(2) (partial), SC-5(3) (partial)
+- **Deployment Type:** Cloud, Hybrid
+- **Affected Components:** Network Infrastructure, Application/API
+- **Security Impact:** High
+- **Supplemental Guidance:** SC-5 (Denial of Service Protection) is unused anywhere else in the file, so this outcome opens a clean, independent SC-5-family claim. SC-5 is claimed partial at the base for Application Layer DDoS Protection, which protects HTTP and HTTPS endpoints against request-flood denial-of-service events, the general protect-against-or-limit-the-effects intent the base control names, without matching the capacity-and-bandwidth mechanism of a specific enhancement. SC-5(2) (Capacity, Bandwidth, and Redundancy) is claimed partial for Network Layer DDoS Protection, cited at the enhancement level because absorbing volumetric layer-3 and layer-4 floods by managing capacity, bandwidth, and redundancy is precisely this enhancement's mechanism. SC-5(3) (Detection and Monitoring) is claimed partial for DDoS Protection Monitoring and Alerts, which employs monitoring tools to detect denial-of-service indicators and alert operators, and watches resource utilization to confirm sufficient headroom remains, exactly the enhancement's two-part detection obligation. The three activities carry the three citations one to one. This outcome is scoped to denial-of-service availability protection and is distinct from the sibling Web Application Firewall outcome, which filters application-layer exploit traffic rather than flood-based DoS; the DDoS alert status the monitoring activity produces is a fed input to Network Centralization and Standardization's Network Security Posture Dashboard, which already reserves that status as an input from this outcome. On-Premises and Cyber-Physical System (OT/ICS) are excluded from Deployment Type because the managed DDoS-mitigation services are cloud-edge constructs, and Air-Gapped/Isolated is excluded because a disconnected network presents no internet- or external-network-facing surface for a volumetric denial-of-service attack to reach; Deployment Type is the union across the outcome's activities, all of which defend an externally-reachable boundary.
+
 ##### Network Layer DDoS Protection
+
+- **Description:** Enable network-layer (layer 3 and 4) DDoS protection on the program's public-facing address space and load balancers, sized with the capacity, bandwidth headroom, and redundancy to absorb volumetric floods without exhausting the protected services.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Moderate
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's SC-5(2) (partial) mapping, managing capacity, bandwidth, and redundancy to absorb volumetric layer-3 and layer-4 floods. It is tagged Automate because the managed protection continuously detects volumetric attacks and triggers mitigation automatically, replacing manual traffic scrubbing and response rather than being a one-time configuration.
+
 ##### Application Layer DDoS Protection
+
+- **Description:** Engage application-layer DDoS protection on the program's HTTP and HTTPS endpoints to detect and rate-limit request-flood attacks that mimic legitimate traffic and would exhaust application resources below the volumetric threshold.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Moderate
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's SC-5 (partial) base mapping, protecting application endpoints against request-flood denial-of-service events that the network-layer capacity mechanism does not address. It is tagged Automate because the protection automatically detects and rate-limits anomalous request patterns, replacing manual intervention, and it is Level 2 because the mandatory volumetric-protection obligation is met by Network Layer DDoS Protection while application-layer protection strengthens that defense against lower-rate, resource-exhausting attacks.
+
 ##### DDoS Protection Monitoring and Alerts
+
+- **Description:** Monitor the DDoS mitigation service for attack detections and protected-resource utilization, and alert operators when an attack begins so the response and availability impact can be tracked through to mitigation.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's SC-5(3) (partial) mapping, employing monitoring tools to detect denial-of-service indicators and alert operators while watching protected-resource utilization to confirm sufficient headroom remains. It is tagged Automate because tool-driven detection and alerting replaces manual observation, its alerts feed Network Centralization and Standardization's Network Security Posture Dashboard, and it is Level 2 because the mandatory protection obligation is met by the mitigation activities while this monitoring strengthens assurance and response.
+
 #### Web Application Firewall
+
+- **Description:** Web Application Firewall inspects the HTTP and HTTPS requests reaching the program's web-facing applications and rejects those carrying exploit payloads: SQL injection, cross-site scripting, and the rest of the OWASP Top 10 attack classes that operate at the application layer rather than the network or transport layer. Deploy the WAF service in front of each internet- and enclave-facing application endpoint, configure the managed and custom rule sets that decide which requests are malicious, set each policy to actively block rather than merely log, and attach the policy to the front-facing endpoints it protects. This is the application-layer inspection tier of the boundary, distinct from the sibling Network Firewall's network- and transport-layer filtering and DDoS Protection's availability defense.
+- **NIST Control Mapping:** SI-10 (partial)
+- **Deployment Type:** Cloud, Hybrid, Air-Gapped/Isolated
+- **Affected Components:** Application/API, Network Infrastructure
+- **Security Impact:** High
+- **Supplemental Guidance:** SI-10 (Information Input Validation) is claimed partial because a web application firewall checks the validity of the HTTP and HTTPS request inputs (headers, query strings, cookies, and body) reaching each protected application and rejects those matching known-malicious or malformed patterns, exactly SI-10's check-the-validity-of-information-inputs mechanism applied at the network edge rather than inside application code. SI-10 is unused anywhere else in the file, so this outcome opens a clean, independent claim; the base is cited rather than an enhancement because none of SI-10's enhancements (manual override, review and resolution of errors, predictable behavior, timing interactions) describe edge WAF filtering more precisely than the base's general input-validation intent. The outcome deliberately does not reopen the SC-7 base, which is already independently held at three disjoint scopes in this domain (Network Macro Segmentation's IT topology, IT/OT Zone and Conduit Segmentation's OT zones, and Service Native Firewall Configurations' service edges) and whose matching enhancements are taken (SC-7(5) by Network Micro Segmentation and, as its second independent claimant, IT/OT Zone and Conduit Segmentation; SC-7(8) by Network Firewall), nor does it reopen the host-level SI-3 malicious-code claim the Endpoint domain holds, since WAF payload filtering is an application-layer boundary function distinct from host anti-malware. It is the application-layer complement to the sibling Network Firewall (network- and transport-layer SC-7 enhancements) and DDoS Protection (SC-5-family availability), each defending the same perimeter at a different layer. WAF Service Selection and WAF Policy and Service Endpoint Associations carry no independent citation because they deploy and attach the mechanism that WAF Policy Configurations and Custom Rules and WAF Policy Mode then enforce. On-Premises and Cyber-Physical System (OT/ICS) are excluded from Deployment Type because the WAF services in scope are cloud-edge constructs fronting web applications; Air-Gapped/Isolated is included because disconnected and sovereign cloud regions expose the same WAF services in front of their internal and enclave-facing web applications, and Deployment Type is the union across the outcome's activities.
+
 ##### WAF Service Selection
+
+- **Description:** Select and deploy the web application firewall service appropriate to each web-facing application's fronting resource (application gateway, load balancer, or content-delivery edge), so a policy-enforcement point exists in the request path ahead of the application.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries no independent control citation because it stands up the WAF enforcement point that WAF Policy Configurations and Custom Rules then populates with rules. It is event-driven because a WAF is deployed as each web-facing application is onboarded rather than on a fixed cadence.
+
 ##### WAF Policy Configurations and Custom Rules
+
+- **Description:** Configure the managed rule sets (the provider's OWASP core rule set and known-exploit signatures) and author any application-specific custom rules so the WAF inspects each HTTP and HTTPS request and blocks SQL injection, cross-site scripting, and other application-layer exploit payloads.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's SI-10 (partial) mapping, defining the input-validity checks that reject malicious HTTP payloads at the edge. It is the standing rule-enforcement layer itself rather than a pipeline-integrated scan or gate, following the sibling Network Firewall's Firewall Policies and Filtering Rules, so it is not tagged Automate.
+
 ##### WAF Policy Mode
+
+- **Description:** Set each WAF policy to prevention (active blocking) mode once its rules have been tuned, using detection-only mode solely as a temporary tuning stage so that in steady state malicious requests are rejected rather than merely logged.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the enforcement dimension of the outcome's SI-10 (partial) mapping, determining whether an input that fails validation is blocked or only recorded: prevention mode is what makes the rule set an active reject rather than a passive log. It is event-driven because a policy's mode is changed as rules move from tuning into enforcement rather than on a fixed cadence.
+
 ##### WAF Policy and Service Endpoint Associations
+
+- **Description:** Associate each configured WAF policy with the specific front-facing service endpoints (application gateway listeners, front-door routes, or load-balancer frontends) it protects, so every web-facing entry point is bound to an enforcing policy and none is left uncovered.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries no independent control citation because it binds the SI-10 policy that WAF Policy Configurations and Custom Rules authors to the endpoints in the request path rather than establishing a control of its own; without it a configured policy would inspect no traffic. It is event-driven because associations are added as web-facing endpoints are onboarded rather than on a fixed cadence.
+
 #### Secure Remote Access
+
+- **Description:** Secure Remote Access establishes the mediated, monitored paths by which legitimate human operators (administrators, remote workers, and third-party support personnel) reach the internal environment from outside it, without exposing internal systems directly to the operator's own endpoint or to the public network. Provide a private access broker rather than public RDP or SSH, manage the keys and certificates that authenticate those sessions, interpose an isolated virtual desktop or a clientless browser session so the user endpoint never joins the internal network directly, and monitor and alert on the resulting sessions. This is the human-access concern of the boundary, distinct from the machine-traffic filtering the firewall, WAF, and DDoS outcomes perform.
+- **NIST Control Mapping:** AC-17 (partial), AC-17(1) (partial), AC-17(2) (partial), AC-17(3) (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid
+- **Affected Components:** Identity platform, Network Infrastructure, Endpoint, Compute
+- **Security Impact:** High
+- **Supplemental Guidance:** This outcome is the Network domain's owner of the general remote-access control fabric. AC-17 (Remote Access) is claimed partial at the base for Virtual Desktop Isolation and Browser Based Access, each of which is a distinct authorized type of remote access whose usage restrictions and configuration requirements must be established, documented, and authorized before connections are allowed, exactly AC-17 base's per-type obligation. AC-17(3) (Managed Access Control Points) is claimed partial for Private Remote Access, cited at the enhancement level because routing all remote access through a private broker instead of publicly exposed RDP or SSH is precisely the managed-access-control-point mechanism, more specific than the base's general intent. AC-17(2) (Protection of Confidentiality and Integrity Using Encryption) is claimed partial for Remote Access Key Management, which manages the keys and certificates that establish the encrypted remote-access sessions, while the key lifecycle itself (generation, rotation, revocation) is governed by the Key Management Plan (KMP) rather than restated here. AC-17(1) (Monitoring and Control) is claimed partial for Virtual Desktop Monitoring and Alerting, employing automated mechanisms to monitor and control remote-access sessions: this is the general remote-access-session monitoring fabric, an independent partial claim disjoint in scope from the Identity domain's Access Process for Third-Party Support, whose Vendor Support Access Monitoring and Audit Logging activity cites AC-17(1) partial only for the narrower, case-bound population of vendor support sessions; the two claims cover disjoint session populations under the same enhancement and neither reopens the other. OT/Legacy Scheduled Maintenance-Window Access (Privileged Access Management) draws on AC-17 as background for its own session-recording activity but does not itself cite AC-17 in its NIST Control Mapping, so it is not a co-claimant here. AC-17(4) (Privileged Commands and Access) is deliberately not claimed here because privileged remote actions are governed by the Identity domain's Privileged Access Management rather than this network-path outcome. Air-Gapped/Isolated is excluded from Deployment Type because an isolated enclave has no routine external connectivity for a remote session to traverse, and Cyber-Physical System (OT/ICS) is excluded because remote maintenance of OT and legacy equipment rides the escorted, window-bound path of the Identity domain's OT/Legacy Scheduled Maintenance-Window Access; On-Premises is included because virtual-desktop and private-broker access apply to on-premises target systems, and Deployment Type is the union across the outcome's activities.
+
 ##### Private Remote Access
+
+- **Description:** Stand up a private remote-access broker (a bastion or private-link-fronted jump service) as the single managed access control point for administrative and remote-worker access, and remove any publicly exposed RDP or SSH so no internal system is reachable directly from the internet.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This activity carries the outcome's AC-17(3) (partial) mapping, funneling remote access through a managed access control point instead of publicly exposed listeners. It is the standing broker itself rather than a pipeline-integrated scan or gate, so it is not tagged Automate.
+
 ##### Remote Access Key Management
+
+- **Description:** Manage the SSH keys, client certificates, and other credentials that authenticate remote-access sessions, enrolling them into the program's secret store and binding their generation, rotation, and revocation to the Key Management Plan (KMP).
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's AC-17(2) (partial) mapping, ensuring the keys and certificates that protect remote-session confidentiality and integrity are managed rather than static or shared. The governing lifecycle policy (algorithms, rotation intervals, revocation triggers) is documented in the KMP rather than duplicated here, and it is event-driven because keys and certificates are enrolled and revoked as operators and access paths change rather than on a fixed cadence.
+
 ##### Virtual Desktop Isolation
+
+- **Description:** Provision a virtual desktop infrastructure (VDI) tier that remote operators connect into, so the internal network is reached only from the managed virtual desktop and never directly from the operator's own, potentially untrusted, endpoint, and document its usage restrictions and connection requirements as an authorized remote-access type.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** High
+- **Cost:** One-Time: High; Recurring: Moderate
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This activity carries part of the outcome's AC-17 (partial) base mapping, establishing the isolated virtual desktop as a documented, authorized type of remote access whose configuration keeps the user endpoint off the internal network. It is event-driven because the VDI tier and its access requirements are revised as the remote-workforce footprint changes rather than on a fixed cadence.
+
 ##### Browser Based Access
+
+- **Description:** Offer a clientless, browser-based access option for lower-assurance or unmanaged-endpoint scenarios where a full VDI or installed client is not warranted, and document its permitted scope and connection requirements as a separate authorized remote-access type.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries part of the outcome's AC-17 (partial) base mapping as a second documented, authorized remote-access type, distinct from Virtual Desktop Isolation in that access is mediated entirely through the browser with no installed client. It is Level 2 because the mandatory isolated-access obligation is met by Virtual Desktop Isolation while clientless browser access strengthens coverage for scenarios a full virtual desktop does not fit, and it is event-driven for the same onboarding-driven reason.
+
 ##### Virtual Desktop Monitoring and Alerting
+
+- **Description:** Monitor the remote-access and virtual-desktop sessions for connection activity, anomalous behavior, and policy violations, and alert operators so active remote sessions are observable while under way and reviewable afterward.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's AC-17(1) (partial) mapping, employing automated mechanisms to monitor and control remote-access sessions, and it is the general remote-session monitoring fabric that the Identity domain's per-case vendor-session monitoring defers to. It is tagged Automate because tool-driven session monitoring and alerting replaces manual observation, and it is Level 2 because the mandatory access-mediation obligations are met by the private-broker and isolation activities while this monitoring strengthens assurance over the sessions.
+
 #### Unidirectional Gateways (IT/OT boundary)
+
+- **Description:** Unidirectional Gateways enforce strictly one-way data movement across the IT/OT boundary using hardware data diodes whose physics permit transmission in a single direction and make return traffic impossible, a stronger guarantee than a firewall rule that could be misconfigured or bypassed. Identify where each diode must sit on the boundary, deploy the diode hardware, define the specific data and protocols permitted to cross in the sanctioned direction, and monitor the gateway's own health and integrity. This is the OT-boundary transfer mechanism used where telemetry must leave a control environment but nothing may flow back into it, complementing the zone-and-conduit boundaries IT/OT Zone and Conduit Segmentation draws inside the OT estate.
+- **NIST Control Mapping:** AC-4(21) (partial)
+- **Deployment Type:** On-Premises, Cyber-Physical System (OT/ICS), Air-Gapped/Isolated
+- **Affected Components:** OT/ICS Device, Network Infrastructure
+- **Security Impact:** High
+- **Supplemental Guidance:** AC-4(21) (Physical or Logical Separation of Information Flows) is claimed partial because a hardware data diode accomplishes a required separation of information flows by physical means, permitting transmission in one direction and making the reverse flow electrically impossible, exactly the enhancement's separate-information-flows mechanism: Data Diode/Gateway Hardware Deployment provides the physical separation itself, and Allowed Data Flow/Protocol Definition specifies the required separations by information type that the diode enforces, the two carrying the mechanism and definition dimensions of the single claim. The enhancement is cited rather than the AC-4 base because physical one-way separation is precisely AC-4(21)'s mechanism, more specific than the base's general flow-enforcement intent; this is a clean, previously-unused AC-4(21) claim that deliberately does not reopen the AC-4 base already held independently by Network Micro Segmentation (IT workload flows) and IT/OT Zone and Conduit Segmentation (OT conduit flows), keeping the diode's physical-separation guarantee distinct from those rule-based flow controls. Gateway Placement and Boundary Identification carries no independent citation because it is the boundary-design foundation the hardware deployment then physically enforces rather than a control of its own, and Gateway Health and Integrity Monitoring carries none because its observation is passive and consistent with the framework's other OT observation paths, confirming the diode continues to operate as designed rather than standing up a new monitoring control. Cyber-Physical System (OT/ICS), On-Premises, and Air-Gapped/Isolated are the Deployment Type because data diodes are physical OT-boundary hardware; Cloud and Hybrid are excluded because there is no cloud-hosted equivalent of a one-way hardware diode, matching IT/OT Zone and Conduit Segmentation's OT-scoped footprint, and Deployment Type is the union across the outcome's activities.
+
 ##### Gateway Placement and Boundary Identification
+
+- **Description:** Identify each point on the IT/OT boundary where telemetry must leave a control environment while no return path may exist, specify the placement of a unidirectional gateway at each such point, and document the boundary and its required data direction in the CMP.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This activity carries no independent control citation because it is the boundary-design foundation that Data Diode/Gateway Hardware Deployment then physically enforces, and it is documented in the CMP alongside the OT zone-and-conduit records rather than deriving a separate plan. It is event-driven because boundary placements are revised as the OT architecture changes rather than on a fixed cadence.
+
 ##### Data Diode/Gateway Hardware Deployment
+
+- **Description:** Deploy the data diode or unidirectional gateway hardware at each identified boundary point so that data is transmitted in the single sanctioned direction and return traffic is physically impossible rather than merely rule-restricted.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** High
+- **Cost:** One-Time: High; Recurring: Moderate
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This activity carries the physical-separation dimension of the outcome's AC-4(21) (partial) mapping, providing the hardware that separates information flows by physical means so the reverse direction is electrically impossible. It is the standing diode hardware itself rather than a pipeline-integrated scan or gate, so it is not tagged Automate, and it is event-driven because diodes are installed as boundary points are identified rather than on a fixed cadence.
+
 ##### Allowed Data Flow/Protocol Definition (one-way permitted traffic)
+
+- **Description:** Define the specific data types, files, and protocols permitted to traverse the gateway in the sanctioned direction, deny everything else, and record the permitted one-way flows as the required information-type separations the diode enforces.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the definition dimension of the outcome's AC-4(21) (partial) mapping, specifying the required separations by information type that the deployed diode physically enforces. It is event-driven because the permitted one-way flows are revised as the telemetry a control environment must export changes rather than on a fixed cadence.
+
 ##### Gateway Health and Integrity Monitoring
+
+- **Description:** Monitor each unidirectional gateway's operational health and hardware integrity from the receiving side, and alert operators if a diode fails, degrades, or shows any indication that its one-way guarantee is compromised.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries no independent control citation because its observation is passive and confirms that the AC-4(21) physical-separation guarantee the other activities establish continues to hold rather than standing up a new control, consistent with the framework's other OT observation paths. It is tagged Automate because tool-driven, continuous health and integrity monitoring replaces manual inspection, and it is Level 2 because the mandatory one-way-enforcement obligation is met by the deployment and flow-definition activities while this monitoring strengthens assurance that the diode has not silently failed.
+
 #### Cross Domain Solution (CDS) Transfer Procedures
+
+- **Description:** Cross Domain Solution (CDS) Transfer Procedures mediate the movement of data between security domains of differing classification or sensitivity level through accredited cross domain products and a human-governed workflow, so that no data crosses a domain boundary without authorization, inspection, and an audit record. Route each transfer through a request-and-approval gate, inspect and filter the content against the domain's transfer policy before it is released, log the filtering actions and their results for review, and reaccredit the CDS itself on a recurring cycle. This is the multi-level, differing-classification counterpart to the single-direction Unidirectional Gateways mechanism: where a diode enforces direction by physics at the IT/OT boundary, a CDS enforces domain-crossing policy on data whose sensitivity, not just its direction, is the boundary.
+- **NIST Control Mapping:** SC-46 (partial), AC-4(8) (partial), AC-4(26) (partial)
+- **Deployment Type:** On-Premises, Air-Gapped/Isolated
+- **Affected Components:** Network Infrastructure, Application/API, Storage/Database
+- **Security Impact:** High
+- **Supplemental Guidance:** SC-46 (Cross Domain Policy Enforcement) is claimed partial for CDS Transfer Request and Approval Workflow, which operates the accredited cross domain product as the policy enforcement mechanism between the connecting security domains, gating every transfer on an authorization decision before data crosses the boundary, exactly SC-46's implement-a-policy-enforcement-mechanism-between-security-domains intent. SC-46 has no enhancements in SP 800-53 Rev 5, so the base is cited, and it is unused anywhere else in the file, opening a clean independent claim. AC-4(8) (Security and Privacy Policy Filters) is claimed partial for Content Inspection/Filtering Prior to Transfer, cited at the enhancement level because inspecting and filtering transfer content against defined policy filters, and blocking or quarantining it on a filter failure, is precisely this enhancement's mechanism rather than the general flow-enforcement intent of the AC-4 base. AC-4(26) (Audit Filtering Actions) is claimed partial for Transfer Audit Logging and Review, which records and audits the content-filtering actions and their results for information transferred between security domains, exactly the enhancement's obligation. These two AC-4-family enhancement claims, together with the SC-46 base above, are each previously unused and deliberately do not reopen the AC-4 base already held independently by Network Micro Segmentation (IT workload flows) and IT/OT Zone and Conduit Segmentation (OT conduit flows), nor the sibling Unidirectional Gateways' AC-4(21) physical-separation claim: a CDS enforces policy on data of differing sensitivity, distinct from the diode's direction-by-physics guarantee. CDS Accreditation and Periodic Reassessment carries no independent citation because accreditation and reaccreditation are the authorization and assessment of the SC-46 mechanism the other activities operate, and the framework records ATO and authorization evidence in the separately-maintained JSIG traceability artifact rather than as a design-intent control mapping here. On-Premises and Air-Gapped/Isolated are the Deployment Type because accredited cross domain solutions bridge classified and multi-level enclaves that run on the on-premises and disconnected estate; Cloud and Hybrid are excluded because the in-scope CDS products are on-premises and isolated-enclave constructs, Cyber-Physical System (OT/ICS) is excluded because the IT/OT boundary is served by Unidirectional Gateways rather than a differing-classification CDS, and Deployment Type is the union across the outcome's activities.
+
 ##### CDS Transfer Request and Approval Workflow
+
+- **Description:** Route every cross-domain transfer through a request-and-approval workflow in which a human authority validates the requester, the data, and the destination domain against the transfer policy and authorizes the transfer before the CDS releases it.
+- **Control Type:** Process
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Moderate
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's SC-46 (partial) mapping, operating the accredited CDS as the cross-domain policy enforcement mechanism whose authorization gate every transfer must pass before crossing the boundary. It is not tagged Automate because the cross-domain release decision fundamentally requires human review and approval of the data leaving or entering a classified domain, consistent with how the framework treats other human-led work, and it is Process rather than Technical because it is the human governance workflow wrapping the technical CDS product.
+
 ##### Content Inspection/Filtering Prior to Transfer
+
+- **Description:** Inspect and filter each transfer's content against the domain's transfer policy (format checks, dirty-word and pattern filters, and structure validation) before release, and block, strip, or quarantine any content that fails a filter.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** High
+- **Cost:** One-Time: High; Recurring: Moderate
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This activity carries the outcome's AC-4(8) (partial) mapping, enforcing flow control through defined security policy filters and blocking or quarantining content that fails a filter before it crosses the domain boundary. It is not tagged Automate because the filters supplement rather than replace the human content review the cross-domain release requires: automated filtering narrows what a reviewer must examine but does not stand in for the human inspection of data moving between classified domains.
+
 ##### Transfer Audit Logging and Review
+
+- **Description:** Record every transfer's filtering actions, results, and disposition in a tamper-evident audit log, and review those logs on a defined cadence to detect policy violations, filter failures, and attempted unauthorized transfers.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Moderate
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's AC-4(26) (partial) mapping, recording and auditing the content-filtering actions and their results for information transferred between security domains. The automated capture of filtering actions produces the audit record while the periodic human review of that record detects violations and filter failures; it is not tagged Automate because the review that gives the record its value is human, and the logging itself is inherent record generation rather than a gate replacing manual review.
+
 ##### CDS Accreditation and Periodic Reassessment
+
+- **Description:** Accredit the cross domain solution product against the governing cross-domain and connection-approval requirements before it enters operation, and reassess and reaccredit it on the mandated recurring cycle to confirm the CDS remains authorized and effective.
+- **Control Type:** Process
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Annual)
+- **Level of Effort:** High
+- **Cost:** One-Time: High; Recurring: Moderate
+- **Time Estimation:** Long-term (6+ months)
+- **Supplemental Guidance:** This activity carries no independent control citation because accreditation and reaccreditation are the authorization and assessment of the SC-46 mechanism the sibling activities operate, and the framework records authorization and ATO evidence in the separately-maintained JSIG traceability artifact rather than as a design-intent control mapping here. It is Process rather than Technical because it is the recurring assessment and authorization workflow governing the CDS, and Periodic (Annual) reflects the recurring reassessment cadence within the CDS's authorization period.
+
 #### Industrial Protocol Filtering (DPI)
+
+- **Description:** Industrial Protocol Filtering (DPI) reaches past the addresses and ports of an OT flow into the industrial protocol payload itself, so that traffic a conduit already permits is judged on the specific command it carries rather than on where it came from. Deploy inspection that parses the protocols the environment actually runs (Modbus, DNP3, EtherNet/IP, and OPC-UA among them), allow-list the function codes each source is sanctioned to issue, block and alert on every command outside that list, and tune the rules so operators are not buried in false positives. This is the command-layer control operating inside the conduits IT/OT Zone and Conduit Segmentation authorizes, a different guarantee than the one-way physics of Unidirectional Gateways.
+- **NIST Control Mapping:** SC-7(17) (partial), SI-4(4) (partial)
+- **Deployment Type:** On-Premises, Cyber-Physical System (OT/ICS), Air-Gapped/Isolated
+- **Affected Components:** OT/ICS Device, Network Infrastructure
+- **Security Impact:** High
+- **Supplemental Guidance:** SC-7(17) (Automated Enforcement of Protocol Formats) is claimed partial because the enhancement's discussion names deep packet inspection firewalls as the component class that verifies adherence to protocol formats and specifications at the application layer, catching what devices operating at the network and transport layers cannot see, which is exactly what protocol-aware inspection of industrial traffic does: Protocol-Aware DPI Deployment provides the parsing engine, Allowed Function Code/Command Allow-Listing expresses the sanctioned specification each conversation must adhere to, and Unauthorized Command Blocking and Alerting enforces it. The enhancement is cited rather than the SC-7 base, which is already held independently at three disjoint scopes in this domain (Network Macro Segmentation's IT topology, IT/OT Zone and Conduit Segmentation's OT zones, and Service Native Firewall Configurations' service edges) and is deliberately not reopened, following the same discipline the sibling Network Firewall applies; SC-7(17) is unused elsewhere in the file. SI-4(4) (Inbound and Outbound Communications Traffic) is claimed partial for the detection dimension: the function-code allow-list is the criteria for unauthorized activity that the enhancement's first part obliges an organization to determine, DPI Rule Tuning and False-Positive Management refines those criteria as legitimate process behavior is learned, and Unauthorized Command Blocking and Alerting monitors traffic against them and alerts when a command falls outside. This claim does not reopen the SI-4 base or the SI-4(2), SI-4(7), and SI-4(24) enhancements held elsewhere in the framework, none of which address inbound and outbound communications traffic criteria. The outcome deliberately claims nothing in the AC-4 family: the AC-4 base is held independently by Network Micro Segmentation and IT/OT Zone and Conduit Segmentation for the flow decisions that admit traffic to a conduit in the first place, and AC-4(8), AC-4(21), and AC-4(26) are held by the sibling Cross Domain Solution (CDS) Transfer Procedures and Unidirectional Gateways outcomes, whereas this outcome judges the command carried inside a flow those controls have already permitted. It is also distinct from OT/Legacy Passive Protocol-Aware Discovery (Asset Management), which parses the same industrial protocols to fingerprint devices into the inventory without ever acting on the traffic, where this outcome sits inline and blocks. Cyber-Physical System (OT/ICS), On-Premises, and Air-Gapped/Isolated are the Deployment Type because industrial protocol traffic exists only on the OT and legacy estate, matching the footprint of IT/OT Zone and Conduit Segmentation and Unidirectional Gateways; Cloud and Hybrid are excluded, and Deployment Type is the union across the outcome's activities.
+
 ##### Protocol-Aware DPI Deployment
+
+- **Description:** Deploy inline deep packet inspection at each IT/OT conduit and boundary point carrying industrial traffic, loaded with parsers for the specific protocols in use so that every flow can be decoded and evaluated at the application layer rather than by address and port alone.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** High
+- **Cost:** One-Time: High; Recurring: Moderate
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This activity carries the mechanism dimension of the outcome's SC-7(17) (partial) mapping, standing up the application-layer inspection component the enhancement's discussion describes, which the allow-listing and blocking activities then give content to. Because inline inspection sits in the path of a live physical process, the fail-open or fail-closed disposition of each inspection point is decided with the process owner and recorded in the CMP alongside the zone-and-conduit records. It is the standing inspection component itself rather than a pipeline-integrated scan or gate, so it is not tagged Automate, and it is event-driven because inspection points are added as conduits and protocols come into scope rather than on a fixed cadence.
+
 ##### Allowed Function Code/Command Allow-Listing
-##### Unauthorized Command Blocking and Alerting [A]
+
+- **Description:** Enumerate, per protocol and per source, the function codes and commands each communicating party is sanctioned to issue (supervisory polling reads without the write, program-download, and device-mode codes, for example), permit only those, and record the resulting allow-list in the CMP.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** High
+- **Cost:** One-Time: High; Recurring: Moderate
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This activity carries the specification dimension of the outcome's SC-7(17) (partial) mapping, defining the protocol specification the inspection engine holds each conversation to, and it supplies the criteria half of the SI-4(4) (partial) mapping that the blocking and alerting activity then monitors against. The sanctioned command set is derived with the control and process engineers who know which commands are operationally required, and it is documented in the CMP rather than deriving a separate plan, following the sibling OT boundary outcomes. It is event-driven because the allow-list is revised as control logic, devices, and operational procedures change rather than on a fixed cadence.
+
+##### Unauthorized Command Blocking and Alerting
+
+- **Description:** Configure the inspection to drop any industrial protocol command falling outside the allow-list and to alert both the security operations team and the control-room operators, so an unsanctioned write, program download, or device-mode change is stopped at the conduit and surfaced while it is happening.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the enforcement dimension of the outcome's SC-7(17) (partial) mapping and the monitoring-and-alert dimension of its SI-4(4) (partial) mapping, rejecting commands that violate the sanctioned specification and reporting the attempt. It is tagged Automate because the block-and-alert decision is made by the inspection engine at line rate against the allow-list, replacing any prospect of human review of individual protocol commands. Alerts are routed to control-room operators as well as security operations because an attempted unsanctioned command carries a physical-process consequence that a security analyst alone cannot assess.
+
 ##### DPI Rule Tuning and False-Positive Management
+
+- **Description:** Review the blocks and alerts the inspection produces against observed legitimate process behavior, refine the rules to eliminate false positives without widening the sanctioned command scope, and record each tuning decision in the CMP.
+- **Control Type:** Process
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Periodic (Quarterly)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Moderate
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the criteria-refinement dimension of the outcome's SI-4(4) (partial) mapping, keeping the definition of unauthorized activity accurate as the process baseline is learned. A false positive in an OT environment can halt a physical process, so new and revised rules are observed in detection-only mode before they are set to block, and persistent noise is treated as a defect to be fixed rather than tolerated, since operators who learn to work around the inspection defeat it. It is not tagged Automate because the tuning judgment belongs to engineers who understand the process, and it is Level 2 because the mandatory allow-listing and blocking obligations are met by the sibling activities while tuning sustains their effectiveness.
+
 #### Ports, Protocols, and Services Matrix (PPSM)
+
+- **Description:** Ports, Protocols, and Services Matrix (PPSM) is the register of record for every port, protocol, and service permitted to cross a program boundary, holding each entry to its DoD Category Assurance List (CAL) assurance category and to a documented, approved justification. Register each boundary-crossing PPS and align it to its CAL category, publish the approved baseline, validate automatically that the firewalls, gateways, and service-edge policies actually deployed agree with that baseline, and recertify the matrix on a recurring cycle. This is the governing layer above the enforcement mechanisms the rest of the capability builds: those mechanisms decide traffic case by case, while the matrix decides what was ever permitted to be reachable at all.
+- **NIST Control Mapping:** CM-7(3) (partial), SI-4(22) (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Cyber-Physical System (OT/ICS), Air-Gapped/Isolated
+- **Affected Components:** Network Infrastructure, Application/API, Compute, OT/ICS Device
+- **Security Impact:** High
+- **Supplemental Guidance:** CM-7(3) (Registration Compliance) is claimed partial because the enhancement requires compliance with defined registration requirements for functions, ports, protocols, and services, and its discussion describes registration as the process by which an organization manages, tracks, and provides oversight of them: the DoD PPSM process, with its CAL categories and per-boundary registration, is that registration requirement made concrete, so PPSM Registration and CAL Alignment, PPS Baseline Documentation and Approval, and PPSM Periodic Review and Recertification carry the registration, approval, and oversight dimensions of the single claim. The enhancement is cited rather than the CM-7 base or CM-7(1), both of which are held in the Endpoint domain at a deliberately disjoint scope: Policy Service Restrictions owns the base for which services may run on live assets, and Unapproved Service Usage Monitoring and Alerting owns CM-7(1) for the periodic review of those assets, whereas this outcome governs what may cross a boundary rather than what may run on a host. The recertification activity here is the oversight dimension of the registration process, not a second CM-7(1) claim, so the endpoint-scoped claim is not reopened. SI-4(22) (Unauthorized Network Services) is claimed partial for Boundary Enforcement Validation Against PPSM, which detects services reachable at a boundary that the registration and approval process never authorized and alerts on them, exactly the enhancement's detect-and-alert mechanism; SI-4(22) is unused elsewhere in the file, and it is disjoint from the SI-4(4) traffic-criteria claim the sibling Industrial Protocol Filtering (DPI) outcome makes. This outcome records the ports, protocols, and services that the capability's enforcement outcomes implement (Network Firewall's rule collections, Service Native Firewall Configurations' service rules, Unidirectional Gateways' permitted one-way flows, and Industrial Protocol Filtering's sanctioned commands) without re-claiming their boundary-protection controls; it likewise does not reopen CM-2, held by Network Centralization and Standardization for the network-infrastructure baseline, or SA-9(2), held by Platform Service Network Integration for a provider-managed service's own required ports and protocols. Deployment Type spans the full estate because every boundary a program operates has ports, protocols, and services crossing it; Cyber-Physical System (OT/ICS) is included because the industrial protocols permitted across the IT/OT conduits are registered entries like any others, though the registration covers the boundary-crossing protocol rather than the services running on an individual OT device, and Deployment Type is the union across the outcome's activities.
+
 ##### PPSM Registration and CAL (category assurance list) Alignment
-##### Pps Baseline Documentation and Approval
-##### Boundary Enforcement Validation Against PPSM [A]
+
+- **Description:** Register every port, protocol, and service that crosses a program boundary, record each entry's CAL assurance category together with the mitigation or configuration that category requires, and remediate or retire any entry the CAL restricts or prohibits in the program's usage context.
+- **Control Type:** Process
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Moderate
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This activity carries the registration dimension of the outcome's CM-7(3) (partial) mapping, establishing the tracked, per-boundary record of each port, protocol, and service and the assurance category governing it. It is Process rather than Technical because registration is a governance workflow performed against the enterprise PPSM authority, and it is event-driven because entries are registered and amended as boundary crossings are introduced, changed, or retired rather than on a fixed cadence.
+
+##### PPS Baseline Documentation and Approval
+
+- **Description:** Publish the approved PPS baseline listing each registered port, protocol, and service with its boundary, its mission justification, and its approving authority, route it through the program's approval chain, and maintain it in the CMP as the authoritative statement of what may cross.
+- **Control Type:** Documentation
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the approved-baseline dimension of the outcome's CM-7(3) (partial) mapping, turning the registered entries into a single authorized document that the validation and recertification activities measure against. It is documented in the CMP rather than deriving a separate plan, and it does not restate the CM-2 network-infrastructure baseline Network Centralization and Standardization maintains: that baseline governs how devices are configured, while this one governs which ports, protocols, and services those devices may expose across a boundary. It is event-driven because the baseline is reissued as registrations change rather than on a fixed cadence.
+
+##### Boundary Enforcement Validation Against PPSM
+
+- **Description:** Compare the rules actually deployed on the program's firewalls, gateways, and service-edge policies against the approved PPS baseline on a continuous automated cycle, and alert on any port, protocol, or service found reachable at a boundary that the matrix does not authorize.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's SI-4(22) (partial) mapping, detecting services present at a boundary that the registration and approval process never authorized and alerting on them. It is tagged Automate because tool-driven comparison of live enforcement against the approved baseline replaces rule-by-rule manual review across every boundary device. It is complementary to Network Centralization and Standardization's Firewall/Routing Configuration Drift Detection and Alerting rather than a duplicate of it: that activity compares device configurations against the approved firewall baseline under CM-6(1), while this one compares what is actually reachable against the registered PPS entries, so an unregistered but correctly-configured service is still caught.
+
 ##### PPSM Periodic Review and Recertification
+
+- **Description:** Revalidate every PPSM entry on the mandated cycle with its owning system or mission stakeholder, confirming the port, protocol, or service remains required, still satisfies its CAL category's mitigation, and still carries current approval, and remove the entries no longer justified.
+- **Control Type:** Process
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Annual)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Moderate
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the oversight dimension of the outcome's CM-7(3) (partial) mapping, keeping the registration current rather than letting the matrix accumulate entries that no longer reflect the mission. It is not a second CM-7(1) claim: the periodic review of services running on live assets is owned by the Endpoint domain's Unapproved Service Usage Monitoring and Alerting, and this review covers the boundary-crossing register instead. It is not tagged Automate because recertification turns on a stakeholder confirming the entry is still mission-required, a judgment the automated validation activity cannot supply, and Periodic (Annual) reflects the baseline recertification cadence, which the AO may shorten for higher-risk boundaries.
+
 ### Network Visibility
+
+Network Visibility supplies the telemetry and detection layer that watches what the rest of the Network domain permits, rather than deciding what crosses a boundary in the first place. It spans intrusion detection and prevention tuned to the traffic Network Boundary Security's firewalls already inspect, resolution-layer visibility and protection across the trusted, private, and threat-protected DNS tiers, discovery and retirement of legacy insecure protocols still running on the estate, and passive, non-interfering anomaly detection for the OT and legacy segments a network tap can observe but never touch. Where Network Management and Segmentation governs the topology and Network Boundary Security governs the perimeter, this capability is the sensing layer that feeds the Operate pillar's detection and response work with what is actually happening on the wire.
+
 #### IDPS
 ##### Cloud-Native Firewall Advanced Threat Protection (IDPS-Tier) Deployment
 ##### IDPS Signature Rules Selection
