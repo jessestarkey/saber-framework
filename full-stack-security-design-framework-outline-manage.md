@@ -71,13 +71,13 @@ Governance establishes the policies, organizational structures, and authorizatio
 ##### SCRM Review and Approval
 ##### SCRM Periodic Review and Revision
 ### AI/ML Governance
-#### AI/ML Use Case Inventory (risk tiering) (governance/approval layer; consumes model pillar's technical model registration and inventory)
+#### AI/ML Use Case Inventory (risk tiering) (governance/approval layer; consumes machine learning domain's technical model registration and inventory)
 ##### AI/ML System/Use-Case Discovery and Inventory Intake Process
 ##### Risk Tiering Methodology and Criteria Definition
 ##### Inventory Periodic Review and Reassessment
 #### Responsible AI Policy and Principles
 ##### Responsible AI Policy Development (fairness, transparency, accountability, safety)
-##### Principle-to-Control Mapping (linking policy to model pillar technical controls)
+##### Principle-to-Control Mapping (linking policy to machine learning domain technical controls)
 ##### Policy Publication and Awareness
 #### AI/ML Governance Review Board
 ##### Review Board Charter and Membership Definition
@@ -87,7 +87,7 @@ Governance establishes the policies, organizational structures, and authorizatio
 ##### Regulatory/Framework Requirement Mapping and Gap Analysis
 ##### Control-to-Requirement Traceability Maintenance
 ##### Regulatory Landscape Monitoring and Update Process
-#### AI/ML Vendor/Model Risk Assessment (AI/ML-specific governance/approval layer; complements third-party governance's general vendor security risk assessment and model pillar's technical model/API risk assessment)
+#### AI/ML Vendor/Model Risk Assessment (AI/ML-specific governance/approval layer; complements third-party governance's general vendor security risk assessment and machine learning domain's technical model/API risk assessment)
 ##### Vendor AI/ML Risk Tiering and Organizational Risk Acceptance Workflow
 ##### Governance-Level Risk Assessment Findings Escalation and Remediation Tracking
 ### Authorization Management
@@ -204,7 +204,7 @@ Risk analyzes threats and vulnerabilities, processes findings from across the pr
 ##### BIA Periodic Review and Update (system/mission change-driven)
 ## Compliance
 
-Compliance continuously collects evidence, assesses control effectiveness, and monitors the program's security posture to demonstrate that requirements are met on an ongoing basis. It produces the evidentiary record that shows the design decisions made across Protect, Operate, and the rest of Manage are implemented and operating as intended. The domain covers four areas of scope. Regulatory and framework compliance maps external obligations such as FISMA, DFARS, and CMMC to controls and runs automated technical control monitoring alongside evidence collection and retention. The continuous monitoring program maintains the ConMon plan, the formal control assessment cadence, and the annual security review that feed authorization posture. Audit management coordinates internal and external audits and tracks their findings to closure, and privacy compliance adds program-level privacy management and privacy impact assessments that complement the model pillar's technical privacy controls. These capabilities keep the program's compliance state current between formal assessments rather than reconstructing it only when an audit arrives.
+Compliance continuously collects evidence, assesses control effectiveness, and monitors the program's security posture to demonstrate that requirements are met on an ongoing basis. It produces the evidentiary record that shows the design decisions made across Protect, Operate, and the rest of Manage are implemented and operating as intended. The domain covers four areas of scope. Regulatory and framework compliance maps external obligations such as FISMA, DFARS, and CMMC to controls and runs automated technical control monitoring alongside evidence collection and retention. The continuous monitoring program maintains the ConMon plan, the formal control assessment cadence, and the annual security review that feed authorization posture. Audit management coordinates internal and external audits and tracks their findings to closure, and privacy compliance adds program-level privacy management and privacy impact assessments that complement the machine learning domain's technical privacy controls. These capabilities keep the program's compliance state current between formal assessments rather than reconstructing it only when an audit arrives.
 
 ### Regulatory and Framework Compliance
 #### Regulatory Compliance Mapping
@@ -242,7 +242,7 @@ Compliance continuously collects evidence, assesses control effectiveness, and m
 ##### External Audit Request/Notification Intake Process
 ##### Audit Evidence Packaging and Response Coordination
 ##### External Audit Findings Tracking and Closure
-### Privacy Compliance (governance/program layer; complements model pillar's technical privacy controls, e.g. PII handling, differential privacy, privacy-attack testing)
+### Privacy Compliance (governance/program layer; complements machine learning domain's technical privacy controls, e.g. PII handling, differential privacy, privacy-attack testing)
 #### Privacy Program Management
 ##### Privacy Program Charter and Policy Development
 ##### Privacy Roles and Responsibilities Definition (privacy officer, data stewards)
