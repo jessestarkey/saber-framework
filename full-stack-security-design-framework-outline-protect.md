@@ -5503,7 +5503,7 @@ Testing and Continuous Delivery begins where the build ends, with a finished art
 
 ##### STIG Finding Remediation Within CD Gate
 
-- **Description:** Set the finding severity at which the CD pipeline refuses to promote the artifact, and correct or formally except every finding at or above that line before deployment proceeds.
+- **Description:** Set the finding severity at which the CD pipeline refuses to promote the artifact, and correct or formally exempt every finding at or above that line before deployment proceeds.
 - **Control Type:** Technical
 - **Cross-Cutting Discipline:** Automate
 - **Maturity Model:** Level 1 (Mandatory, required for ATO)
@@ -5522,7 +5522,7 @@ Testing and Continuous Delivery begins where the build ends, with a finished art
 - **Security Impact:** High
 - **Supplemental Guidance:** SA-11(6) is claimed partial for the review of exposed interfaces that schema-driven testing performs, enumerating every declared operation and the authorization each one is supposed to enforce; it is partial rather than full because the enhancement also reaches interfaces the schema never declares, and runtime discovery of those belongs to Runtime API Inventory and Governance in Operations and Continuous Monitoring, which this outcome supplies a pre-deployment view to rather than duplicating. SI-10 is claimed partial for the pre-deployment verification that the application's own input validation rejects malformed and injected input, an independent slice from the runtime edge filtering Web Application Firewall applies to the same request classes: the two are the test and the enforcement of one property rather than two claims on the same work, and the base control is cited for the same reason that outcome cites it, none of SI-10's enhancements describing pre-deployment verification more precisely than the base's check-the-validity-of-inputs intent. Authorization abuse testing opens no AC-3 or AC-6 claim, since it verifies enforcement the Identity domain's outcomes establish rather than establishing any of it, and a broken-object-authorization result is an application defect routed to the application's own remediation rather than an identity control failure. Rate limiting testing likewise verifies rather than re-claims the SC-5-family availability protections Network and Environment holds. Cyber-Physical System (OT/ICS) is excluded from Deployment Type on the capability-wide basis set out under DAST.
 
-##### API Schema/Contract Security Testing (OpenAPI/Swagger-Based)
+##### API Schema/Contract Security Testing
 
 - **Description:** Generate and execute security test cases directly from the application's OpenAPI or Swagger definition so that every declared operation, parameter, and response is exercised, and flag each divergence between the deployed API's actual behavior and the contract it publishes.
 - **Control Type:** Technical
@@ -5637,26 +5637,231 @@ Testing and Continuous Delivery begins where the build ends, with a finished art
 - **Supplemental Guidance:** Deduplication is what keeps a fuzzing program alive, because a single defect reached by a thousand mutated inputs arrives as a thousand crashes and a queue in that condition is abandoned inside a week. Exploitability assessment separates an availability-only crash from a memory-corruption path worth treating as critical, and it stays human judgment even where the tooling offers a verdict. The minimized reproducer is the deliverable a developer actually needs, since a crash reported without one is a defect the team cannot confirm it has fixed, which is the same closure problem Retest/Closure Verification solves for penetration test findings.
 
 ### Continuous Certification to Field (CCTF)
+
+Continuous Certification to Field is where the program decides whether a particular build is fit to field, which makes it the only capability in this domain whose deliverable is a decision rather than a finding. Its outcomes establish the conditions that decision rests on (a protected source, approvals that were real and separated, a deployable bundle identical to what the build produced, and a known runtime configuration) and then weigh the findings Development and Continuous Integration and Testing and Continuous Delivery already produced against a threshold the program set in advance. Certification is continuous because that judgment is made again for every candidate release rather than granted once and inherited by everything shipped afterward.
+
 #### Branch Protection Policy Report
-##### Branch Protection Rule Enforcement Scanning [A]
+
+- **Description:** Branch Protection Policy Report establishes that every repository feeding the pipeline is configured so no change reaches a protected branch without review and passing checks, and that it has stayed configured that way. Scan the program's repositories against the required protection settings, drive each non-conforming repository back into conformance through a defined workflow, and report standing conformance across the portfolio. A gate any repository owner can switch off from a settings page is not a gate the program can claim in an authorization package.
+- **NIST Control Mapping:** CM-5 (partial), CM-5(1) (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
+- **Affected Components:** Application/API
+- **Security Impact:** High
+- **Supplemental Guidance:** CM-5 is claimed partial for the logical access restrictions governing who and what may change the program's source, a second independent slice of the base control alongside the build-infrastructure boundary Least-Privilege CI/Build Infrastructure Access holds: that outcome restricts what the build system can reach, and this one restricts what can enter the branch the build system builds from. CM-5(1) is claimed partial for the automated enforcement of those restrictions by the source platform itself and for the enforcement record the scanning and reporting activities keep current, scoped to the source repository rather than to every system where change access is enforced. CM-3(1) is deliberately not claimed here: the automated documentation, notification, and hold-until-reviewed dimension at the repository surface is already held by Pre-Merge Sensitive Repo File Change Detection, and this outcome supplies the enforcement configuration that makes that hold unavoidable rather than a second claim on it. Cyber-Physical System (OT/ICS) is excluded from Deployment Type here and throughout this capability: these outcomes govern the source repositories, approval records, and release gate of the same application delivery path Development and Continuous Integration and Testing and Continuous Delivery run through, and control-system firmware and control logic reach the field by a path none of that machinery touches, so control-system software a program does build through this pipeline is certified as ordinary application code rather than as a separate deployment type.
+
+##### Branch Protection Rule Enforcement Scanning
+
+- **Description:** Enumerate every repository directly from the source platform and evaluate each against the program's required branch protection settings, emitting a machine-readable finding for every rule that is missing, weakened, or exempts administrators.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's CM-5(1) (partial) mapping. Whether administrators and repository owners are themselves subject to the rules decides whether any of the other settings matter, because a protection that exempts the people most likely to be asked to bypass it under release pressure is documentation rather than enforcement. Enumeration comes from the platform rather than from a maintained list of repositories, since a scan covering only the repositories it was told about reports a clean portfolio while the repository created last week merges unreviewed.
+
 ##### Non-Compliant Repository Remediation Workflow
+
+- **Description:** Route each non-conforming repository to its owner with the specific settings to restore, apply the required configuration centrally wherever the platform supports organization-level policy, and hold any repository that cannot conform under a recorded, expiring exception.
+- **Control Type:** Process
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the deviation-handling dimension of the outcome's CM-5 (partial) mapping. Central application of the settings is preferable to a request sent to the owner wherever the platform offers organization-level policy, because a finding whose closure depends on a human is reopened at the same repository every scan cycle. A repository that genuinely cannot carry the standard configuration, such as a vendor mirror or a read-only import, is dispositioned as an exception with an owner and an expiration under the same waiver discipline Hardening Exception and Waiver Tracking applies, rather than removed from the scan's scope, which is how an exception becomes permanent and invisible at the same time.
+
 ##### Branch Protection Compliance Reporting
+
+- **Description:** Publish the portfolio's branch protection conformance as a standing report showing which repositories conform, which do not, which are operating under exception, and how long each open deviation has been outstanding.
+- **Control Type:** Documentation
+- **Cross-Cutting Discipline:** Visualize
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Periodic (Monthly)
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** Deviation age is the field that makes the report useful, because a portfolio at ninety percent conformance every month is either steadily correcting different repositories or permanently failing the same ones, and a point-in-time percentage cannot tell an assessor which. The report is the evidence artifact an assessor asks for when the control question is whether change restrictions were enforced over the assessment period rather than on the day of the review, which is why it is retained rather than regenerated on request.
+
 #### Artifact Bundle Integrity Verification
-##### Build-to-Deploy Artifact Hash/Signature Verification [A]
+
+- **Description:** The artifact that gets deployed and the artifact that was built and tested are the same thing only if something checks, and Artifact Bundle Integrity Verification is that check applied to the whole deployable bundle rather than to any single member of it. Record the cryptographic digest of every bundle member at the moment the build produces it, covering container images, deployment manifests, charts, configuration, database migrations, and the attestations that travel with them, re-verify the full set at the deployment boundary, and refuse the deployment when any member fails to match or arrives unaccounted for. The window between a passed test and a started deployment is the one place in the delivery path where an artifact changes hands without being re-examined.
+- **NIST Control Mapping:** SI-7(6) (partial), CM-14 (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
+- **Affected Components:** Application/API, Compute, Storage/Database
+- **Security Impact:** High
+- **Supplemental Guidance:** SI-7(6) is claimed partial for the cryptographic detection of unauthorized change to the software and configuration a release consists of, evaluated across the composed bundle between the build that produced it and the deployment that consumes it; it is deliberately a different enhancement from the SI-7 base claim Endpoint Protection holds for agent self-protection and the SI-7(1), SI-7(9), and SI-7(10) claims Endpoint Detection holds for file and boot integrity, whose subject is a live host rather than a release in transit. CM-14 is claimed partial for the bundle members outside the container image, the manifests, charts, configuration, and migration scripts installed alongside it that no upstream signature covers; the image itself is held by Image Signing and the pipeline definition by Signed/Verified Pipeline Definitions, and the three slices are tracked together. This outcome does not re-verify what those outcomes already verify: the image signature check and the attestation check Provenance Verification at Deploy Gate performs run through the admission engine as their own conditions, and what is added here is the completeness and consistency of the set, since an artifact that individually passes every check and was never part of the tested release is the failure no per-component check can see. Cyber-Physical System (OT/ICS) is excluded from Deployment Type on the capability-wide basis set out under Branch Protection Policy Report.
+
+##### Build-to-Deploy Artifact Hash/Signature Verification
+
+- **Description:** Record the digest and signature of every bundle member at build time in a signed release manifest, and re-compute and re-verify each member against that manifest at the deployment boundary.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's SI-7(6) and CM-14 (partial) mappings. The release manifest is the control rather than the hashing, because a digest re-computed at deploy and compared against a value the deployment process itself supplied proves only that the file was read twice; the manifest has to be produced by the build, signed, and stored where the deployment path cannot rewrite it. Air-gapped delivery makes this the highest-value check in the capability, since the bundle crosses a transfer boundary and physical media between the two points and the manifest is the only evidence that what arrived is what left.
+
 ##### Artifact Bundle Tamper Detection and Blocking
+
+- **Description:** Halt the deployment on any digest mismatch, missing member, or unexpected addition, and raise the failure as a security event routed into the program's incident response process rather than as a pipeline error.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** A bundle integrity failure is not a build defect and should not be dispositioned as one. The benign explanations (a rebuilt artifact, a hand-patched manifest, an out-of-band configuration edit) are themselves control failures worth knowing about, and the malicious explanation is an adversary holding write access to the release path. Treating a mismatch as flaky and retrying is precisely the response this activity exists to prevent, which is why the block is unconditional and the disposition runs through incident response rather than through the release gate's own override workflow.
+
 #### Approver and Reviewer Audit Log
-##### Approval/Review Event Capture and Immutable Logging [A]
-##### Separation-of-Duties Validation (approver ≠ author)
+
+- **Description:** Approver and Reviewer Audit Log preserves who approved each change that reached the field, what they approved, and whether they were entitled to approve it at all. Capture every review, approval, dismissal, and override event from the source platform into a store that platform's own administrators cannot rewrite, and validate on each merge that the approving identity is not the authoring one. An approval record held only in the system that produced it is evidence for exactly as long as nobody with administrative access has a reason to change it.
+- **NIST Control Mapping:** AC-5 (partial), AU-12 (partial), AU-9(3) (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
+- **Affected Components:** Application/API, Identity Platform, Storage/Database
+- **Security Impact:** Moderate
+- **Supplemental Guidance:** AC-5 is claimed partial for the one separation this outcome enforces, that the identity approving a change is not the identity that authored it; identifying and documenting the full set of duties requiring separation across the program's roles is a governance obligation outside this capability, and the administrative role separations the Identity domain establishes are claimed there under least privilege rather than here. AU-12 is claimed partial for generating audit records covering code review and approval events, a narrow event class rather than a claim on the program's audit record generation capability generally, which the Operate pillar owns. AU-9(3) is claimed partial for the cryptographic protection of those records once generated, since the threat this outcome addresses is modification by someone holding administrative rights in the platform that produced them, which access control alone does not answer. Security Impact is Moderate rather than High because the preventive enforcement of the review requirement is held by Branch Protection Policy Report, and what is added here is the durable record and the approver check on top of that existing compensating coverage. Cyber-Physical System (OT/ICS) is excluded from Deployment Type on the capability-wide basis set out under Branch Protection Policy Report.
+
+##### Approval/Review Event Capture and Immutable Logging
+
+- **Description:** Export every review submission, approval, dismissal, and protection-override event from the source platform to an append-only store outside that platform's administrative control, binding each record cryptographically so later modification is detectable.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's AU-12 and AU-9(3) (partial) mappings. Override and dismissal events matter more to an assessment than approvals do, because a merge that proceeded after an administrator dismissed a required review is the event the record exists to make findable, and it is the one a summary of approvals will never show. The destination is the program's own log pipeline rather than a second bespoke store, so retention, protection, and search are inherited from the Operate pillar's aggregation rather than reimplemented for this event class.
+
+##### Separation-of-Duties Validation
+
+- **Description:** Verify on every merge to a protected branch that no approving identity also authored a commit in the change, and refuse the merge where the two resolve to the same person or the same non-person identity.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's AC-5 (partial) mapping. The comparison has to resolve to the person rather than to the account, since an engineer holding a second identity, a bot account acting on their behalf, or a machine identity they control all satisfy an account-level check while satisfying none of the control's intent, which is why it runs against the identities the Identity domain's account records already reconcile to a single person. A program small enough that some changes have no eligible second approver documents that condition and its compensating review arrangement rather than disabling the check, because the exception is a staffing fact the AO should see rather than a configuration setting.
+
 #### Runtime Security Baseline
+
+- **Description:** Runtime Security Baseline names the security-relevant settings a release is required to actually run with, then holds the assembled release to them before it ships rather than after it is live. Define the baseline as a versioned artifact covering workload identity, privilege and filesystem posture, resource limits, exposed interfaces, transport settings, telemetry, and the diagnostic features that must be off in a fielded environment, and evaluate every candidate release against it at the certification gate. The upstream checks each hold one component to its own standard, and none of them looks at the release as the single running thing it becomes.
+- **NIST Control Mapping:** CM-2 (partial), CM-6(1) (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
+- **Affected Components:** Application/API, Compute
+- **Security Impact:** Moderate
+- **Supplemental Guidance:** CM-2 is claimed partial for the baseline configuration of a deployed application release, an asset class none of the existing CM-2 (partial) claimants reaches: Secure Configurations holds the framework and methodology, and the compute, storage, platform-service, and OT and legacy device baselines each hold their own class, the nearest of them, Secure Platform Services and Application Baselines, defining how an application is configured on its hosting platform once per platform rather than what a specific release must run with. CM-6(1) is claimed partial for the automated conformance evaluation of the composed release against that baseline, an independent slice alongside the per-component automated verifications ASD STIG Compliance, Container Hardening Verification, IaC Scanning, and the Endpoint domain's configuration monitoring perform: those evaluate an image, a template, or a running host against its own standard, while this evaluates the release as assembled, where a conforming image deployed with an overriding manifest is the ordinary way compliant components become a non-compliant deployment. CM-6 is deliberately not claimed at the base, since the deviation identification, documentation, and approval dimension for application configuration is already held by ASD STIG Compliance and Container Hardening Verification, and deviations found here are dispositioned through the same Hardening Exception and Waiver Tracking record rather than a second one. Security Impact is Moderate because those per-component checks already cover most of the same settings individually, leaving this outcome to close the composition gap between them. Cyber-Physical System (OT/ICS) is excluded from Deployment Type on the capability-wide basis set out under Branch Protection Policy Report.
+
 ##### Runtime Configuration Baseline Definition
-##### Pre-Deployment Baseline Conformance Check [A]
+
+- **Description:** Define and version the security-relevant runtime settings every release must satisfy, covering workload identity, privilege and filesystem posture, resource limits, exposed interfaces, transport configuration, logging, and disabled diagnostic features, and publish the result where the conformance check reads it.
+- **Control Type:** Documentation
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** The baseline is worth writing only at the level a check can evaluate, so each entry states a setting and its required value rather than an intent such as running with least privilege, which no gate can act on and no assessor can dispute. It is derived from the standards the program has already adopted, the hosting platform's application baseline, the container benchmark, and the applicable ASD STIG requirements, and adds only the settings specific to this application that none of those name, since duplicating the ones they do name creates two records that drift apart. The cadence is event-driven because a baseline changes when the application's architecture, hosting platform, or adopted standard changes rather than on a calendar.
+
+##### Pre-Deployment Baseline Conformance Check
+
+- **Description:** Evaluate each candidate release as composed for deployment against the runtime baseline, and fail the certification gate on any deviation the program has not formally accepted.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's CM-6(1) (partial) mapping. The evaluation runs against the rendered deployment, after templating, overlays, and environment-specific values have been applied, because the settings that weaken a release are usually introduced by the environment overlay rather than by the artifact the overlay decorates. Rules are expressed through the engine Policy-as-Code Evaluation deploys rather than as a separate checker, which is what keeps the same baseline enforceable at admission as well as at the gate.
+
 #### Deployment Risk Threshold Evaluation
-##### Risk Scoring Model Definition (aggregate findings-to-score)
-##### Automated Go/No-Go Gate Enforcement [A]
+
+- **Description:** Deployment Risk Threshold Evaluation is the point where everything the pipeline learned about a build becomes one score and one answer. Aggregate the structured findings the build-time and deploy-time capabilities produced, spanning container, malware, IaC, secret, and dependency results, SAST and DAST output, STIG and API testing results, and open penetration test findings, into a composite risk score for the candidate release, gate promotion on a threshold the program set and documented in advance, and route any release above the line through a recorded acceptance decision rather than a quiet override. Scoring here is a one-time computation about one release, not a standing view of program risk.
+- **NIST Control Mapping:** RA-3 (partial), RA-7 (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
+- **Affected Components:** Application/API, Compute
+- **Security Impact:** High
+- **Supplemental Guidance:** RA-3 is claimed partial for the system-level risk assessment this outcome performs on each candidate release and updates whenever the release changes, which is the base control's assess, document, and update-on-significant-change obligation applied at release granularity; the base is cited because RA-3's enhancements address supply chain assessment, all-source intelligence, dynamic threat awareness, and predictive analytics rather than the assessment itself. RA-7 is claimed partial for responding to assessment and scanning findings in accordance with the program's risk tolerance, the release-level slice alongside the remediation prioritization Vulnerability and Patch Management holds and the compensating-control disposition Unpatchable/Legacy Asset Compensating Controls holds. The separation between this outcome and Unified Vulnerability Dashboard in Operations and Continuous Monitoring is deliberate and worth preserving in implementation: both aggregate findings from the same scanning and testing tools, but this one produces a score bound to a specific candidate release and consumed once by the gate deciding whether to field it, while Vulnerability Data Aggregation Across Scanning Tools maintains the continuing, post-deployment view of what is open across the fielded portfolio. Building the gate on top of that dashboard's data model is sensible, and treating the dashboard as the gate is not, because a view that changes as findings arrive cannot serve as the record of what was known at the moment a release was certified. CA-6 is deliberately not claimed: the go/no-go decision here is an engineering gate operating inside an authorization the AO has already granted, and treating a per-build promotion as the authorization act would misstate who authorized what. Cyber-Physical System (OT/ICS) is excluded from Deployment Type on the capability-wide basis set out under Branch Protection Policy Report.
+
+##### Risk Scoring Model Definition
+
+- **Description:** Define how the structured output of each upstream scanning and testing outcome is normalized, weighted, and combined into a single release risk score, and document the model, its weights, and its inputs alongside the program's other gate criteria.
+- **Control Type:** Documentation
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** High
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This activity carries the outcome's RA-3 (partial) mapping. Normalization is the real work, because severity means different things to a dependency scanner, a STIG evaluation, and a penetration tester, and a model that sums raw severities across tools produces a number that moves with which tool ran rather than with how risky the release is. The weights encode program judgment, favoring exploitability and reachability over raw count and findings on externally reachable paths over internal ones, and they should be set with the AO's expectations in view, since the threshold derived from them is what the program will be held to. A tool that cannot emit machine-readable results cannot participate in the score at all, which is a constraint on tool selection upstream rather than a limitation to work around here.
+
+##### Automated Go/No-Go Gate Enforcement
+
+- **Description:** Enforce the promotion decision automatically by comparing each release's computed score and its individually disqualifying findings against the documented threshold, and stop the deployment when either is exceeded.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's RA-7 (partial) mapping. A composite score alone is not a sufficient gate condition, since a release can stay under an aggregate threshold while carrying a finding no program would knowingly field, so the gate also holds a short list of individually disqualifying conditions (an unremediated critical on an externally reachable path, an unsigned artifact, a failed integrity check) that block regardless of score. The decision, its inputs, and the score at the moment of promotion are recorded with the release, because the certification claim is about what was known then and the same query run a month later will not reproduce it.
+
 ##### Risk Acceptance and Exception Workflow for Threshold Overrides
+
+- **Description:** Route every request to field a release above the threshold through a recorded decision carrying the accepting authority, the specific findings accepted, the compensating controls, and an expiration, and hold promotion until that record exists.
+- **Control Type:** Process
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Moderate
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the risk-tolerance dimension of the outcome's RA-7 (partial) mapping. A sanctioned override path is what keeps the threshold honest, because a gate with no exception is lowered instead, and a lowered threshold is a permanent decision made to solve a temporary problem. Acceptances expire and are re-decided rather than inherited by the next release, and one that persists past its expiration becomes a POA&M item through the Manage pillar rather than a standing allowance in the gate's configuration. The accepting authority is the PMO ISSE or above per the program's delegation, and it is never the engineer whose release is blocked.
+
 #### App Registration and Inventory Logging
+
+- **Description:** An application the program cannot name, locate, or attribute to an owner is one nobody will patch, assess, or decommission, and App Registration and Inventory Logging closes that gap at the moment of fielding. Register each application in the program's authoritative inventory as a condition of its deployment, keep the record current as versions and environments change, and enrich it with the ownership, criticality, and data classification downstream security processes read. Registration belongs at the certification gate because that is the last moment the information is known with certainty and the first moment anyone else needs it.
+- **NIST Control Mapping:** CM-8 (partial), CM-8(1) (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
+- **Affected Components:** Application/API, Storage/Database
+- **Security Impact:** Moderate
+- **Supplemental Guidance:** CM-8 is claimed partial for the application as an inventoried component in its own right, a subject distinct from the compute, storage, and platform-service assets Asset Inventory and Discovery holds, the OT and legacy equipment OT/Legacy Passive Protocol-Aware Discovery holds, and the removal side Resource Decommissioning Governance holds: an application spans several of those assets and is none of them, and a host inventory that lists the servers without naming what runs on them cannot answer which system a finding affects. CM-8(1) is claimed partial for updating that inventory as part of the deployment itself rather than on a discovery cycle, which is what makes the record current by construction. CM-8(4) is deliberately not claimed even though this outcome records ownership, because the accountability enhancement is held full by Resource Tagging and Ownership Strategy; the application record carries the owner and classification values that taxonomy already defines and reconciles to them rather than establishing a competing set. Deployment Inventory Report in Operations and Continuous Monitoring consumes this record as its expected state, so an application registered here with the wrong version or environment is what that outcome reports as drift. Cyber-Physical System (OT/ICS) is excluded from Deployment Type on the capability-wide basis set out under Branch Protection Policy Report.
+
 ##### Application Registration in Authoritative Inventory
-##### Inventory Record Enrichment (ownership, criticality, data classification)
+
+- **Description:** Create or update the application's record in the program's authoritative inventory as a required step of the deployment, capturing its identity, version, environment, exposed endpoints, and the source repository and build that produced it.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's CM-8(1) (partial) mapping. Registration performed by the deployment rather than requested from the team is the whole point, since an inventory maintained by asking is accurate for the applications whose teams answer and silent about the rest, and the deployment already holds every value the record needs. Linking the record back to the source repository and the build that produced it is what makes the inventory usable during an incident, because the question asked under time pressure is which running things contain a given component, and only that link answers it.
+
+##### Inventory Record Enrichment
+
+- **Description:** Populate each application record with its accountable owner, mission criticality, and the classification of the data it processes, drawing those values from the taxonomies the program already maintains rather than defining new ones.
+- **Control Type:** Documentation
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** The values are drawn from the classification the Data domain assigns and the owner taxonomy Resource Tagging and Ownership Strategy defines, so the application record points at those rather than restating them, which keeps a reclassification from having to be made in two places. Criticality is the field programs guess at and then rely on, since it drives incident prioritization and recovery sequencing, so it is set from the mission dependency the program has already documented rather than from the owning team's estimate of its own importance. The cadence is event-driven because ownership, criticality, and classification change on reassignment, mission change, or a change in what data the application handles rather than on a schedule.
+
 ### Operations and Continuous Monitoring
 #### Architecture Risk Tracking
 ##### Architecture Risk Register Maintenance
