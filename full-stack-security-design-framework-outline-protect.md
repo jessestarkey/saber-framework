@@ -1070,7 +1070,7 @@ Non-Person Entity Identity Protection extends the same proofing-to-continuous-tr
 - **Level of Effort:** Moderate
 - **Cost:** One-Time: Low; Recurring: Moderate
 - **Time Estimation:** Short-term (1–3 months)
-- **Supplemental Guidance:** This activity carries the outcome's IA-5(7) (partial) mapping and is the scanning mechanism Native/Local Credential Elimination (Cloud Workload Identities) names as the source it draws on to locate embedded credentials; its agentless, pipeline-integrated model lets it cover source and repositories broadly without an agent on every system. It is the code-and-repository counterpart to Secrets Exposure Monitoring, which covers the non-code surfaces this scan does not reach. It was carried as an `[A]` bracket tag in the outline; that tag is now dropped because this Cross-Cutting Discipline field records the Automate designation directly.
+- **Supplemental Guidance:** This activity carries the outcome's IA-5(7) (partial) mapping and is the scanning mechanism Native/Local Credential Elimination (Cloud Workload Identities) names as the source it draws on to locate embedded credentials; its agentless, pipeline-integrated model lets it cover source and repositories broadly without an agent on every system. It is the code-and-repository counterpart to Secrets Exposure Monitoring, which covers the non-code surfaces this scan does not reach.
 
 ##### Secrets Exposure Monitoring (non-code surfaces)
 
@@ -1115,7 +1115,7 @@ Non-Person Entity Identity Protection extends the same proofing-to-continuous-tr
 - **Level of Effort:** Moderate
 - **Cost:** One-Time: Moderate; Recurring: Low
 - **Time Estimation:** Medium-term (3–6 months)
-- **Supplemental Guidance:** This activity contributes to the outcome's IA-5(6) (partial) mapping by keeping each authenticator short-lived, and it delivers the rotation that Client Secret Fallback (Application and Service Account Identities) names alongside NPE Credential Vault Integration as what vaults and rotates the client secret it issues. It was carried as an `[A]` bracket tag in the outline; that tag is now dropped because this Cross-Cutting Discipline field records the Automate designation directly.
+- **Supplemental Guidance:** This activity contributes to the outcome's IA-5(6) (partial) mapping by keeping each authenticator short-lived, and it delivers the rotation that Client Secret Fallback (Application and Service Account Identities) names alongside NPE Credential Vault Integration as what vaults and rotates the client secret it issues.
 
 ##### Developer Workflow for Secrets
 
@@ -4561,79 +4561,831 @@ Planning, Requirements, and Design covers the work that has to be finished befor
 - **Supplemental Guidance:** The program exists to make the design-review gate survivable at scale, since a security engineering team small enough to be affordable cannot sit in every design review a multi-team program holds, and a gate that cannot be staffed is a gate that gets waived. Escalation criteria are the part to get right: the champion's authority should stop at designs introducing new trust boundaries, new external interfaces, or new handling of the program's most sensitive data, which stay with security engineering. Champion designation is a defined role with allocated time rather than a title added to an existing workload, and the role-based training that qualifies a champion is delivered through the Manage pillar's training program rather than duplicated here.
 
 ### Development and Continuous Integration
+
+Development and Continuous Integration is where the design decisions of the preceding stage become conditions that every commit and every build has to satisfy. Its outcomes install the scanning, gating, signing, and attestation machinery inside the pipeline so that a flaw, an embedded secret, a vulnerable dependency, or an unhardened image is caught while the artifact is still being assembled rather than after it is fielded. The capability also hardens the pipeline itself, on the reasoning that a build system an adversary can reach compromises every artifact it produces no matter how carefully the source was reviewed.
+
 #### IDE Security Tools (code security assistant)
+
+- **Description:** IDE Security Tools puts static analysis in front of the developer at the moment code is written, where a flaw costs minutes to fix instead of a pipeline cycle. Select and roll out the security plugins that cover the program's supported development environments, deploy the assistant that flags vulnerable patterns inline and proposes a correction alongside each flag, and define how a developer dispositions a finding without leaving the editor. Treat what this layer catches as a reduction in what reaches the pipeline rather than as a substitute for the authoritative scan SAST performs.
+- **NIST Control Mapping:** SA-11(1) (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
+- **Affected Components:** Application/API, Endpoint/Workstation
+- **Security Impact:** Moderate
+- **Supplemental Guidance:** SA-11(1) is claimed partial and split by execution point with SAST, which owns the pipeline-integrated half: the analysis performed here shortens the developer's feedback loop, while the reproducible, retained results the enhancement's documentation obligation depends on are produced by the pipeline scan, and the two are tracked together before the enhancement is satisfied. Findings raised in the editor are advisory by design, because an analysis a developer can dismiss without record cannot carry an assessment obligation. AI-Powered Code Security Assistant Deployment is narrower in applicability than the outcome as a whole, since an assistant backed by a vendor-hosted model has no path into an isolated enclave without an accredited in-enclave deployment, and the outcome-level Deployment Type is the union across its activities. Cyber-Physical System (OT/ICS) is excluded from Deployment Type here and throughout this capability: control-system firmware and control logic are not typically delivered through a conventional CI pipeline, so the tooling this capability specifies has no delivery path to instrument, and where a program does build control-system software through this pipeline it is treated as ordinary application source rather than as a separate deployment type.
+
 ##### IDE Plugin/Tool Selection and Rollout
-##### AI-Powered Code Security Assistant Deployment (real-time inline vulnerability detection and remediation suggestions) [A]
+
+- **Description:** Evaluate the security plugins available for the program's supported development environments, select the set that covers the languages and frameworks actually in use, and distribute them through the managed workstation configuration developers already receive.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** One-Time
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** Distribution through managed configuration rather than developer self-installation is what makes coverage measurable, since an optional plugin installed by part of a team produces an analysis surface nobody can characterize. Language and framework coverage is the selection criterion that outweighs the rest, because a plugin blind to the program's primary language contributes nothing regardless of how it rates on other grounds.
+
+##### AI-Powered Code Security Assistant Deployment
+
+- **Description:** Deploy the AI-assisted code security assistant into the developer's editor so that vulnerable patterns are flagged inline as code is typed and a candidate remediation is offered with each flag.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 3 (Optimal, best practice beyond minimum ATO requirements)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Moderate
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** A suggested remediation is a draft the developer stays accountable for, and accepting one without understanding it trades an unreviewed flaw for an unreviewed fix. Applicability is narrower than the outcome's Deployment Type suggests: an assistant backed by a vendor-hosted model cannot reach an air-gapped enclave, so a program operating there either stands up an accredited in-enclave deployment or defers this activity while the outcome's others proceed. It is Level 3 because the mandatory static analysis obligation is met in the pipeline by SAST.
+
 ##### Developer Real-Time Finding Triage Workflow
+
+- **Description:** Define how a developer confirms, fixes, or dismisses an inline finding, and require that every dismissal be recorded with a stated reason rather than silently cleared from the editor.
+- **Control Type:** Process
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** Recorded dismissals are what make the ruleset improvable, because a rule dismissed by every developer who encounters it is a false-positive source that belongs in SAST's tuning baseline instead of in front of the next developer. The workflow deliberately stops at disposition and does not create a tracked remediation item, since a finding significant enough to track will surface again in the pipeline scan that does carry a gate.
+
 #### SAST
-##### SAST Tool Integration Into CI Pipeline [A]
+
+- **Description:** SAST is the authoritative static analysis of the program's source, run inside the pipeline where its results are reproducible and its verdict can stop a build. Integrate the scanner into the CI workflow so that every commit and merge request is analyzed, tune the ruleset against the program's languages and frameworks until the output is credible enough to act on, and set the severity thresholds at which a build fails rather than warns. The retained results this outcome produces are the documented static code analysis the program's developer testing obligations rest on.
+- **NIST Control Mapping:** SA-11(1) (partial), SA-15(7) (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
+- **Affected Components:** Application/API
+- **Security Impact:** High
+- **Supplemental Guidance:** SA-11(1) is claimed partial as the pipeline-integrated half of the split with IDE Security Tools (code security assistant): this outcome produces the reproducible, retained results the enhancement's documentation obligation depends on, and the two are tracked jointly. SA-15(7) is claimed partial for the automated vulnerability analysis the scanner performs against each build and the outputs it delivers to the program, with the exploitation-potential judgment the enhancement also names carried in part by Rule/Ruleset Tuning and False-Positive Baseline and in part by the remediation workflows the Testing and Continuous Delivery capability owns. Tuning precedes gating for a practical reason: a threshold enforced against an untuned ruleset teaches developers that the gate is noise, and a gate developers learn to route around has negative value. Cyber-Physical System (OT/ICS) is excluded from Deployment Type on the capability-wide basis set out under IDE Security Tools (code security assistant).
+
+##### SAST Tool Integration Into CI Pipeline
+
+- **Description:** Wire the static analysis scanner into the CI workflow so that it runs automatically against every commit and merge request, publishing its findings to the pipeline result the developer already reads.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Moderate
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's SA-11(1) and SA-15(7) (partial) mappings, since the scan the pipeline runs is what produces the documented analysis both citations rest on. Publishing findings into the pipeline result rather than a separate console is a deliberate choice: a finding a developer has to log into another tool to see is a finding that waits until someone else notices it.
+
 ##### Rule/Ruleset Tuning and False-Positive Baseline
+
+- **Description:** Tune the scanner's ruleset to the program's languages, frameworks, and coding patterns, and record each confirmed false positive in a reviewed baseline so that it is suppressed with justification rather than ignored by habit.
+- **Control Type:** Process
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Quarterly)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** A suppression baseline is a security artifact and needs the same review discipline as a waiver, because a suppression added to unblock a release and never revisited is how a real finding disappears permanently. It is not tagged Automate because tuning a ruleset and adjudicating false positives is analytic judgment applied to the tool's output rather than a check the tool performs. The quarterly cadence keeps the baseline aligned with the codebase as frameworks and patterns change, with off-cycle revision expected whenever the scanner's rule content is updated.
+
 ##### Build-Gate Threshold Enforcement
+
+- **Description:** Set the finding severity and count at which the pipeline fails the build rather than warning, and enforce that threshold automatically so a build carrying findings above it cannot produce a promotable artifact.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** The threshold is a documented risk decision the PMO ISSE owns, not a tool default, and it should be recorded alongside the program's other gate criteria so an assessor can see what the pipeline was configured to allow through. Tightening the threshold over time is expected: a program that gates on critical findings at the outset and never lowers the bar has converted a maturing control into a fixed one. It is tagged Automate because the gate blocks the build without a human deciding each time, which is the enforcement step tuning alone does not provide.
+
 #### Secret Scanning
-##### Secret Scanning Tool Integration Into CI Pipeline [A]
+
+- **Description:** Secret Scanning keeps credentials out of the program's source at three separate points: before a commit is created, when the pipeline evaluates it, and retroactively across everything already committed. Deploy the scanner into the CI workflow so that no merge carries a detected secret forward, sweep the full repository history and drive every historical exposure to rotation, and enforce pre-commit hooks so that the most common exposures never reach the server at all. Treat a detected secret as compromised from the moment it was written, because history rewriting removes the record and not the exposure.
+- **NIST Control Mapping:** IA-5(7) (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
+- **Affected Components:** Application/API, Storage/Database
+- **Security Impact:** High
+- **Supplemental Guidance:** IA-5(7) is claimed partial for the prevention-at-source dimension: this outcome stops an unencrypted static authenticator from entering the codebase and removes the ones already there, joining the group the Identity domain already tracks jointly against this enhancement, where Secrets and Credentials Detection owns standing detection across code and non-code surfaces, Secrets and Credentials Protection owns the vaulted destination, and Native/Local Credential Elimination (Cloud Workload Identities) owns removing the need for the credential at all. The overlap with Agentless Scanning is deliberate and divided by function rather than by surface: that activity is a continuous safety net across repositories, while this outcome is the developer-workflow gate that refuses the commit and the build. SA-11(1) is not re-claimed here even though a secret in source is a common flaw a static analyzer detects, because the static code analysis obligation is owned by SAST and this outcome's obligation is the authenticator requirement instead. Rotation of a discovered secret is executed through the Identity domain's vault and rotation machinery rather than reimplemented here. Cyber-Physical System (OT/ICS) is excluded from Deployment Type on the capability-wide basis set out under IDE Security Tools (code security assistant).
+
+##### Secret Scanning Tool Integration Into CI Pipeline
+
+- **Description:** Integrate the secret scanner into the CI workflow so that every commit and merge request is inspected for credentials, keys, tokens, and connection strings before the change can be merged.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Moderate
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's IA-5(7) (partial) mapping at the point where it is enforceable, since the pipeline can refuse the merge in a way a pre-commit hook running on a developer's own machine cannot. Detection patterns need to cover the program's own credential formats and not only the vendor-recognized ones, because an internally issued token that matches no published pattern is exactly the secret that survives a default configuration.
+
 ##### Historical Repository Scan and Remediation
+
+- **Description:** Sweep the full commit history of every program repository for secrets committed before scanning was in place, and drive each confirmed exposure to rotation and revocation rather than to deletion from history alone.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** One-Time
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** Rewriting history is remediation theater on its own: a clone taken before the rewrite still holds the secret, and so does any mirror, fork, or backup, which is why rotation through the Identity domain's secrets machinery is the remediating action and history cleanup is optional hygiene on top of it. It is tagged Automate for the tool-driven sweep across the full history, which replaces a manual review no team would ever complete, and it is one-time because the backfill runs once per repository with the CI integration covering everything committed afterward.
+
 ##### Pre-Commit Hook Enforcement
+
+- **Description:** Distribute and enforce pre-commit hooks that scan staged changes on the developer's workstation and refuse the commit when a credential pattern matches, so the most common exposures never reach the server.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** A pre-commit hook is a convenience control and not a boundary, because a developer can bypass it and any hook distribution mechanism depends on the workstation honoring it, which is why the mandatory obligation sits with the pipeline integration and this activity is Level 2. Its value is that it prevents the exposure rather than detecting it, sparing the rotation that a secret reaching the server always requires.
+
 #### Container Scanning (pre-deploy; complements endpoint pillar configuration compliance scanning)
-##### Container Image Vulnerability Scanning Integration [A]
-##### Scan-Gate Threshold Enforcement (build/push blocking) [A]
+
+- **Description:** Container Scanning examines each image the pipeline builds for known-vulnerable operating system packages and application libraries before the image is ever pushed or deployed. Integrate the image scanner into the build so that every layer of every image is analyzed against current vulnerability data, and set the severity thresholds at which the build fails or the push to the trusted registry is refused. This is the pre-deploy half of container vulnerability management, complementing the runtime posture that Device and Infrastructure's compliance scanning and workload protection maintain once the image is running.
+- **NIST Control Mapping:** RA-5 (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
+- **Affected Components:** Compute, Application/API
+- **Security Impact:** High
+- **Supplemental Guidance:** RA-5 is claimed partial for the pre-deployment container image scanning surface specifically, an independent slice alongside Endpoint Detection's Vulnerability Scanning, which covers live endpoints and compute hosts, and Vulnerability and Patch Management (Endpoint Policy Orchestration), which owns risk-based prioritization; this outcome is the claimant that Container/Workload Runtime Protection (CWPP) names when it defers pre-deployment image vulnerability scanning to the Application domain. The base control is cited because RA-5's enhancements address update cadence, breadth and depth, privileged scanning access, and trend analysis rather than the pre-deployment scanning surface this outcome establishes. Air-Gapped/Isolated is retained because the scanner runs inside the enclave against locally mirrored vulnerability data, which makes feed currency the operational constraint rather than applicability, and a program in that posture should document the mirror's refresh cadence alongside its thresholds. Cyber-Physical System (OT/ICS) is excluded from Deployment Type on the capability-wide basis set out under IDE Security Tools (code security assistant).
+
+##### Container Image Vulnerability Scanning Integration
+
+- **Description:** Integrate the container image scanner into the build so that every image and every layer it inherits is analyzed against current vulnerability data as part of producing the image, not as a separate step afterward.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Moderate
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's RA-5 (partial) mapping. Scanning inherited layers rather than only the application layer is what makes the result meaningful, since most of an image's vulnerable surface arrives from the base image the program did not write, which is the same surface Base Image Lineage Report tracks over time.
+
+##### Scan-Gate Threshold Enforcement
+
+- **Description:** Define the vulnerability severity and count at which an image is refused, and enforce that threshold automatically so a failing image neither completes its build nor reaches the trusted registry.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** Blocking the push to the trusted registry matters more than failing the build, because the registry is what downstream deployment draws from and an image that never lands there cannot be deployed by mistake. Where a vulnerability has no available fix, the exception belongs in the waiver record that Hardening Exception and Waiver Tracking maintains rather than in a lowered threshold, so that the gate stays a statement of the program's standard rather than of its current worst image.
+
 #### Malware Scanning
-##### Artifact/Dependency Malware Scanning Integration [A]
+
+- **Description:** Malware Scanning inspects the artifacts and third-party packages the pipeline is about to ship for malicious code, catching a poisoned dependency or a trojanized binary before it becomes part of a deliverable. Integrate anti-malware scanning of build artifacts and fetched dependencies into the pipeline, and define what happens when something is found: the artifact quarantined, the build stopped, and the security organization notified. This is build-time inspection of what is about to run, separate from the on-host and runtime engines Device and Infrastructure operates against what is already running.
+- **NIST Control Mapping:** SI-3 (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
+- **Affected Components:** Compute, Application/API, Storage/Database
+- **Security Impact:** High
+- **Supplemental Guidance:** SI-3 is claimed partial as the build-time slice of the program's malicious code protection, joining the five runtime slices Endpoint Protection already holds across its anti-malware, ransomware, network, web, and container workload activities; the base control is cited for the same reason those activities cite it, none of SI-3's Rev 5 enhancements describing artifact and dependency scanning more precisely than the base control's malicious-code-protection intent. The distinction from those runtime slices is the object scanned: this outcome inspects the artifact the pipeline produced and the packages it pulled in, which no on-host engine has seen yet because nothing has executed them. Detection here is treated as a supply chain event and not only as a build failure, since a malicious package that reached this build reached every other consumer of the same package. Cyber-Physical System (OT/ICS) is excluded from Deployment Type on the capability-wide basis set out under IDE Security Tools (code security assistant).
+
+##### Artifact/Dependency Malware Scanning Integration
+
+- **Description:** Integrate anti-malware scanning into the pipeline so that every build artifact and every externally fetched dependency is scanned before the artifact is published or the dependency is cached for reuse.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Moderate
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's SI-3 (partial) mapping. Scanning the dependency at fetch rather than only the finished artifact matters because a malicious install script executes during the build itself, on the build runner, long before there is an artifact to inspect, which is part of why Ephemeral/Isolated Build Environments treats the runner as untrusted after every job.
+
 ##### Quarantine and Alerting Workflow
+
+- **Description:** Move any artifact or package flagged as malicious into an isolated quarantine location, fail the build that produced or consumed it, and alert the security organization with the artifact, its source, and the build that pulled it.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the response dimension of the outcome's SI-3 (partial) mapping, since SI-3 requires action on detection and not detection alone. Quarantine rather than deletion preserves the sample the incident response process needs to determine what else consumed the same package, and the alert is routed into the Operate pillar's incident handling rather than resolved inside the pipeline, because a malicious dependency in the build system is an incident and not a failed test. It is tagged Automate for the automatic isolation and notification that follow detection without a human deciding each time; the disposition that follows is human work owned by the incident process.
+
 #### Dependency Review
-##### Automated Dependency Review Integration (PR-Level) [A]
+
+- **Description:** Dependency Review evaluates each third-party component at the moment a developer proposes adding or upgrading it, when substituting a different version still costs nothing. Run automated review against every pull request that changes a dependency manifest, surfacing known-vulnerable versions, and enforce the program's policy on which licenses and which component provenance are acceptable. The decision this outcome makes is whether a component is allowed in at all, distinct from the composition record SBOM Generation and Enrichment produces once it is.
+- **NIST Control Mapping:** RA-5 (partial), SR-3 (partial), SR-5(2) (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
+- **Affected Components:** Application/API
+- **Security Impact:** High
+- **Supplemental Guidance:** SR-5(2) is the closest fit in the catalog and is claimed partial because assessing a component before it is selected, accepted, or updated is exactly what a pull-request-level dependency review performs, scoped here to software components rather than to the full range of systems and services the enhancement covers. SR-3 is claimed partial for the acceptance policy and process this outcome enforces on incoming components, one of several supply chain slices in this capability alongside Vendor SBOM Intake's supplier-manifest process. RA-5 is claimed partial for the identification of known-vulnerable dependency versions at review time, a distinct surface from the container image scanning Container Scanning (pre-deploy; complements endpoint pillar configuration compliance scanning) performs and from the live-host scanning Endpoint Detection performs. Provenance policy here is a gate condition and not a provenance record: what a component's declared origin has to satisfy is decided in this outcome, while documenting the provenance of what was actually built is owned by SBOM Generation and Enrichment and Build Provenance and Attestation (SLSA). Cyber-Physical System (OT/ICS) is excluded from Deployment Type on the capability-wide basis set out under IDE Security Tools (code security assistant).
+
+##### Automated Dependency Review Integration (PR-Level)
+
+- **Description:** Integrate automated dependency review into the pull request workflow so that any change to a dependency manifest is analyzed and its findings posted to the review before a human approves the merge.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Moderate
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's RA-5 and SR-5(2) (partial) mappings, performing the pre-acceptance assessment at the one moment the reviewer is already looking at the change. Reviewing the transitive graph rather than only the directly declared dependency is what gives the check its value, since the component a developer adds is rarely the one that carries the vulnerability.
+
 ##### License and Provenance Policy Enforcement
+
+- **Description:** Define which software licenses the program accepts and what origin, publisher, and repository evidence a component must carry to be admissible, and document the policy the review gate evaluates each dependency against.
+- **Control Type:** Process
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Annual)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's SR-3 (partial) mapping, establishing the acceptance criteria the automated review then applies. It is not tagged Automate because the deliverable is the policy decision itself, following the same separation the framework draws elsewhere between defining compliance criteria and the tool-driven evaluation of them; enforcement runs through the sibling integration activity. License policy is a legal and mission-suitability judgment made with program counsel rather than a security determination the PMO ISSE makes alone, which is why the cadence follows an annual review rather than a technical trigger.
+
 #### Adversarial Code Review
+
+- **Description:** Adversarial Code Review applies human judgment to the changes no scanner will reason about correctly, reading high-risk code the way an attacker would rather than checking it against a rule set. Define the review process and who performs it, establish objective criteria for which changes qualify as high-risk enough to require it, and track every finding through to a verified fix. The review itself is the manual counterpart to the automated analysis the rest of this capability performs, and it exists because authorization logic, cryptographic use, and trust boundary handling fail in ways that pattern matching does not detect.
+- **NIST Control Mapping:** SA-11(4) (full)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
+- **Affected Components:** Application/API
+- **Security Impact:** High
+- **Supplemental Guidance:** SA-11(4) is claimed full because this outcome supplies every element the enhancement requires: a documented manual code review process, the specified techniques the reviewers apply, and the defined body of code subject to review, which High-Risk Change Identification Criteria establishes. No other outcome in the framework contributes to the manual code review obligation, so the claim is not split. The three human activities are deliberately not tagged Automate, consistent with the framework's exclusion of human-led adversarial work such as penetration testing and red teaming from that discipline, and the enhancement's manual review obligation rests on those three alone: AI-Assisted Adversarial Analysis Generation is tagged Automate and carries no independent control citation, because an analysis a model produced is not a manual review however good it is. No tooling substitution should be read into the outcome, since tools may assemble the diff, the context, and even a first pass at the reasoning, but the judgment is the deliverable. Scoping is what makes the practice affordable, since a program that adversarially reviews everything reviews nothing carefully. AI-Assisted Adversarial Analysis Generation is narrower in applicability than the outcome as a whole, since submitting program source to a model requires an accredited in-enclave deployment in an isolated environment and may be constrained by the program's data handling rules in any environment; the outcome-level Deployment Type is the union across its activities, and the other three apply everywhere it lists. Cyber-Physical System (OT/ICS) is excluded from Deployment Type on the capability-wide basis set out under IDE Security Tools (code security assistant).
+
 ##### Adversarial/Red-Team Code Review Process Definition
+
+- **Description:** Document how an adversarial code review is conducted, who is qualified to perform it, what the reviewer is expected to attempt against the change, and what a completed review must record.
+- **Control Type:** Documentation
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** One-Time
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the documented-process dimension of the outcome's SA-11(4) (full) mapping. Reviewer independence from the change's author is the structural requirement worth stating explicitly, because a developer reviewing an adversarial case against their own design tests the same assumptions that produced it. The record a review produces should state what was attempted and found sound as well as what failed, since a review that documents only findings cannot later demonstrate coverage.
+
 ##### High-Risk Change Identification Criteria
+
+- **Description:** Establish objective, checkable criteria for which changes require adversarial review, naming the code paths, data classes, and design surfaces that qualify, and document them alongside the review process.
+- **Control Type:** Documentation
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Annual)
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity defines the specified code the outcome's SA-11(4) (full) mapping applies to, and its quality determines whether the practice is a control or a formality. Authentication and authorization logic, cryptographic operations, deserialization and parsing of untrusted input, changes that cross a trust boundary the threat model names, and anything touching the program's most sensitive data classes are the durable qualifying categories; the criteria should be checkable from the change itself rather than requiring a judgment call about whether the reviewer has time. Criteria are revisited annually and whenever a threat model revision introduces a new trust boundary.
+
+##### AI-Assisted Adversarial Analysis Generation
+
+- **Description:** Run an AI agent across each change that meets the high-risk criteria to produce a written adversarial analysis of the complete change set, and deliver that analysis to the human reviewer as preparatory input rather than as the review itself.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 3 (Optimal, best practice beyond minimum ATO requirements)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** High
+- **Cost:** One-Time: Moderate; Recurring: Moderate
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This activity carries no independent control citation, since the outcome's SA-11(4) (full) claim rests on the three human activities and a generated analysis strengthens the review's quality without being a manual review. It differs from AI-Powered Code Security Assistant Deployment (IDE Security Tools) in scope and timing rather than in technology: that assistant reacts to a single edit as it is typed, while this agent reasons across a complete change set with the threat model and the surrounding architecture as context, which is the analysis a per-edit assistant is structurally unable to produce. The failure mode to design against is a reviewer who reads the generated analysis and signs, so the review record should capture what the reviewer attempted independently, and a review whose findings are entirely the agent's has not been performed. Its value is coverage more than depth: because the marginal cost per change is near zero, the program can extend adversarial attention to changes falling below the human review threshold without lengthening the reviewer queue, which is the same staffing argument Security Champion Program for Threat Modeling rests on. Applicability is narrower than the outcome's Deployment Type suggests, since submitting program source to a model requires an accredited in-enclave deployment in an air-gapped environment and may be limited by the program's data handling rules regardless of environment; where neither condition can be met the activity is deferred while the outcome's other three proceed unaffected. It is Level 3 because the mandatory manual review obligation is fully met without it.
+
 ##### Findings Tracking and Remediation
+
+- **Description:** Convert every accepted adversarial review finding into a tracked item with an owner, a severity, and a target date, and verify the fix by re-review rather than closing the item on the developer's assertion.
+- **Control Type:** Process
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the flaw-tracking dimension of the outcome's SA-11(4) (full) mapping and mirrors the conversion discipline Threat-Model-Finding-to-Backlog Conversion applies in the Planning, Requirements, and Design capability, for the same reason: a finding that lives only in a review document is indistinguishable from a finding nobody had. Re-review closure is what distinguishes this from ordinary defect tracking, because an adversarial finding is usually a reasoning error and a plausible-looking fix can leave the underlying assumption intact.
+
 #### SBOM Generation and Enrichment
-##### Automated SBOM Generation in Build Pipeline [A]
-##### SBOM Enrichment (vulnerability/license data correlation)
+
+- **Description:** SBOM Generation and Enrichment produces the authoritative record of what the program's own software is actually made of, emitted by the build that assembled it rather than reconstructed afterward. Generate a machine-readable bill of materials for every build in a standard format, correlate its component list against vulnerability and license data so the record answers questions rather than merely listing names, and store and distribute it so downstream consumers and assessors can retrieve the SBOM for any given artifact. An SBOM generated anywhere other than the build that produced the artifact is an assertion about the software rather than a record of it.
+- **NIST Control Mapping:** SR-4 (partial), SR-4(1) (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
+- **Affected Components:** Application/API, Storage/Database
+- **Security Impact:** High
+- **Supplemental Guidance:** SR-4 is claimed partial for documenting and maintaining the provenance of the software the program builds, one of three provenance slices in this capability alongside Base Image Lineage Report, which covers the inherited container base layers, and Build Provenance and Attestation (SLSA), which covers how the artifact was produced; the three are tracked together against the control. SR-4(1) is claimed partial for the unique identification of each component the bill of materials names, which is what allows a component in one artifact to be recognized as the same component in another. Vulnerability correlation performed during enrichment carries no independent RA-5 claim, since it queries the same vulnerability data the scanning outcomes already claim rather than establishing a scanning mechanism of its own. This is the produced side of the bill of materials pairing; the consumed side, covering software the program acquires rather than builds, is Vendor SBOM Intake. Cyber-Physical System (OT/ICS) is excluded from Deployment Type on the capability-wide basis set out under IDE Security Tools (code security assistant).
+
+##### Automated SBOM Generation in Build Pipeline
+
+- **Description:** Emit a machine-readable bill of materials in a standard format as an output of every build, capturing the resolved component set and versions the build actually used rather than the ones the manifest declared.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's SR-4 and SR-4(1) (partial) mappings. Resolved versions matter more than declared ones because a manifest that permits a version range describes a set of possible builds, while the SBOM has to describe the one that shipped. Format choice should follow whatever the program's consumers and the Government customer can ingest, since an SBOM in a format nobody downstream parses satisfies the letter of the requirement and none of its purpose.
+
+##### SBOM Enrichment
+
+- **Description:** Correlate each generated bill of materials against vulnerability and license data sources so that the record carries the known exposures and license obligations of its components rather than component names alone.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Moderate
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** Enrichment is what converts the bill of materials from a compliance deliverable into an operational one, because the question a program actually asks of an SBOM is whether a newly published vulnerability affects anything it has fielded, and that question needs correlation rather than a component list. Re-correlating stored SBOMs as new vulnerability data is published is the part that carries lasting value, since a component judged clean at build time does not stay clean. It is Level 2 because the mandatory obligation is that an accurate bill of materials exists, which generation alone satisfies.
+
 ##### SBOM Storage and Distribution
+
+- **Description:** Store every generated bill of materials in a retrievable repository keyed to the artifact it describes, and establish how it is distributed to the Government customer, downstream consumers, and assessors on request.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** Keying the SBOM to the artifact digest rather than to a version string is what keeps the pairing reliable, since two builds of the same version can differ and the SBOM has to follow the bytes that were fielded. Retention needs to outlast the artifact's deployment, because the question an SBOM answers most often arrives after the software has been in the field for some time. It is not tagged Automate because the deliverable is the repository and distribution path itself rather than a check or gate that replaces manual review.
+
 #### Vendor SBOM Intake
-##### Vendor SBOM Ingestion and Validation Process [A]
+
+- **Description:** Vendor SBOM Intake handles the composition records for software the program integrates but does not build, where the supplier is the only party who knows what is inside. Establish the process by which a supplier bill of materials is requested, received, validated for format and completeness, and recorded against the product it describes, then correlate its declared components against vulnerability data so that a third-party product's exposure is visible on the same terms as the program's own. A vendor SBOM accepted without validation records the supplier's claim and nothing more.
+- **NIST Control Mapping:** SR-3 (partial), SR-4(4) (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
+- **Affected Components:** Application/API, Storage/Database
+- **Security Impact:** Moderate
+- **Supplemental Guidance:** SR-4(4) is claimed partial because validating the internal composition of an acquired product against its supplier's declaration is precisely the pedigree analysis the enhancement describes, applied to the software the program integrates rather than to the software it writes. SR-3 is claimed partial for the intake process itself, the defined supply chain procedure by which composition data is obtained from and validated against a supplier, a distinct slice from the component acceptance policy Dependency Review holds under the same control. The vulnerability correlation this outcome performs carries no independent RA-5 claim, consistent with the treatment of enrichment under SBOM Generation and Enrichment, since it consumes vulnerability data rather than establishing a scanning mechanism. Contractual authority to require an SBOM from a supplier is established through the Manage pillar's third-party and supply chain governance rather than negotiated here; this outcome assumes that requirement exists and operates the intake behind it. Security Impact is Moderate rather than High because the record informs risk decisions about acquired software without itself preventing anything, and the program's compensating position is that acquired components still pass the same scanning gates as anything else it deploys. Cyber-Physical System (OT/ICS) is excluded from Deployment Type on the capability-wide basis set out under IDE Security Tools (code security assistant).
+
+##### Vendor SBOM Ingestion and Validation Process
+
+- **Description:** Define and operate the process that receives a supplier bill of materials, validates its format and completeness against the program's acceptance criteria, and records it against the specific product version it describes.
+- **Control Type:** Process
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This activity carries the outcome's SR-3 and SR-4(4) (partial) mappings. Completeness validation is the substantive check: an SBOM listing a supplier's top-level components without their transitive dependencies conceals exactly the layer where third-party risk usually sits, and it should be rejected rather than filed. It is tagged Automate for the tool-driven format and completeness validation that replaces manual inspection of a document format no reviewer can meaningfully read by eye, and it is event-driven because intake runs on delivery of a product or product update.
+
 ##### Vendor SBOM Vulnerability Correlation
+
+- **Description:** Correlate the components a validated vendor bill of materials declares against vulnerability data, and route each material exposure to the program's risk process rather than treating it as a supplier-side concern.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Moderate
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** A vulnerability in an integrated product is the program's operational risk regardless of who has to write the patch, which is why correlation output goes to the program's risk process and produces a supplier action rather than stopping at the supplier's door. Correlation is re-run against stored vendor SBOMs as new vulnerability data is published, on the same reasoning that makes re-correlation the durable half of the program's own SBOM enrichment. It is tagged Automate for the tool-driven correlation across component lists no analyst could maintain manually.
+
 #### Image Signing
+
+- **Description:** Image Signing binds each container image the pipeline produces to a cryptographic signature, so that what runs in the environment can be proven to be what the program's own build system created. Stand up the signing keys and infrastructure, sign every image automatically as a build step rather than as a manual release action, and refuse to admit an unsigned or invalidly signed image at deployment. Signing without verification is a record nobody checks, which is why the enforcement half belongs to this outcome and not to a later stage.
+- **NIST Control Mapping:** CM-14 (partial), SI-7(15) (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
+- **Affected Components:** Compute, Application/API, Storage/Database
+- **Security Impact:** High
+- **Supplemental Guidance:** CM-14 is claimed partial for container images specifically, preventing the deployment of an image that has not been signed with a key the program recognizes; the remaining CM-14 scope for this capability, covering pipeline definitions, is held by Signed/Verified Pipeline Definitions, and the two are tracked together. SI-7(15) is claimed partial because the deploy-time check authenticates a software component cryptographically before it is installed, which is the enhancement's mechanism, scoped to the container form factor; it is deliberately kept distinct from the SI-7 base claim Endpoint Protection's Tamper Protection holds for agent self-protection and from the SI-7(1), SI-7(9), and SI-7(10) claims Endpoint Detection holds for file and boot integrity. The signing keys themselves are issued and protected through the Data domain's key management and the KMP rather than provisioned independently here, following the same deferral the Identity domain applies to certificate issuance. Cyber-Physical System (OT/ICS) is excluded from Deployment Type on the capability-wide basis set out under IDE Security Tools (code security assistant).
+
 ##### Signing Key Management and Infrastructure
-##### Automated Image Signing in Build Pipeline [A]
-##### Signature Verification Enforcement at Deploy [A]
+
+- **Description:** Establish the signing identity, key protection, and transparency or attestation storage the image signing scheme depends on, drawing the keys and their protection from the program's key management infrastructure and documenting the arrangement in the KMP.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** One-Time
+- **Level of Effort:** High
+- **Cost:** One-Time: High; Recurring: Moderate
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** A signing key reachable by the same automation that builds the image reduces the signature to a statement that the build system ran, which is why the key needs protection independent of the pipeline that uses it and short-lived or workload-bound signing identities are preferred over a long-lived key held in CI configuration. Key revocation and rotation planning belongs here and not after an incident, because a compromised signing key invalidates the trust in every artifact signed with it and the program needs a rebuilt-and-resigned path defined in advance.
+
+##### Automated Image Signing in Build Pipeline
+
+- **Description:** Sign every image as an automatic step of the build that produced it, recording the signature and its attestation alongside the image in the trusted registry.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** Signing inside the build rather than at a release step is what makes the signature meaningful, because a signature applied later attests to whatever was handed to the signer instead of to what the build produced.
+
+##### Signature Verification Enforcement at Deploy
+
+- **Description:** Configure the deployment path to verify each image's signature against the program's recognized keys and to refuse any image whose signature is absent, invalid, or signed by an unrecognized identity.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's CM-14 and SI-7(15) (partial) mappings, since both citations turn on refusing an unverified component rather than on producing the signature. Enforcement is exercised through the same admission and policy engine Policy-as-Code Evaluation deploys, so the verification rule is expressed and version controlled like every other admission policy rather than configured as a one-off.
+
 #### Base Image Lineage Report
+
+- **Description:** Base Image Lineage Report keeps a standing record of which base images the program's containers were built from and how far each has fallen behind its upstream. Capture the base image identity and digest at build time for every image produced, and report the resulting lineage so that an aging, end-of-life, or unpatched base can be found across the portfolio and its consumers alerted before the drift becomes a fielded exposure. Most of a container's vulnerable surface is inherited rather than written, which is what makes lineage worth tracking separately from the image's own scan results.
+- **NIST Control Mapping:** SR-4 (partial), SR-4(2) (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
+- **Affected Components:** Compute, Application/API, Storage/Database
+- **Security Impact:** Moderate
+- **Supplemental Guidance:** SR-4 is claimed partial for the provenance of the inherited container layers, the slice tracked jointly with SBOM Generation and Enrichment, which covers the components the program assembles, and Build Provenance and Attestation (SLSA), which covers how the build itself was performed. SR-4(2) is claimed partial because recording each base image's unique digest and following it through successive derived images is the tracking and tracing the enhancement describes, applied to the container layer chain. SI-2 is deliberately not claimed for the staleness alerting: the framework scopes the flaw remediation obligation to the two-way claim Endpoint Protection's Patching and Updates and Vulnerability and Patch Management (Endpoint Policy Orchestration) hold, and this outcome supplies a signal into that process rather than a third slice of it. Security Impact is Moderate because the lineage record informs and accelerates remediation without blocking anything itself, and the blocking function is held by Container Scanning (pre-deploy; complements endpoint pillar configuration compliance scanning). Cyber-Physical System (OT/ICS) is excluded from Deployment Type on the capability-wide basis set out under IDE Security Tools (code security assistant).
+
 ##### Base Image Provenance Tracking
+
+- **Description:** Record the identity, digest, and source registry of every base image each build inherits from, and store that lineage against the produced image so the chain can be resolved later without rebuilding.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's SR-4 and SR-4(2) (partial) mappings. Recording the digest rather than the tag is the whole of the control's value, because a mutable tag resolves to different content over time and a lineage record built on tags cannot answer which base a fielded image actually contains. The authoritative base images this tracking resolves back to are the ones Container Golden Images maintains in Device and Infrastructure's Baseline Configuration Standards, so a lineage entry pointing outside that set is itself a finding. It is tagged Automate for the pipeline-integrated capture that replaces any expectation of developers recording it by hand.
+
 ##### Lineage Reporting and Staleness Alerting
+
+- **Description:** Report base image lineage across the program's image portfolio and alert the owning teams when a base image has been superseded, has passed its end-of-life date, or has exceeded the program's defined age threshold.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** The age threshold at which a base image is called stale is a documented program decision rather than a tool default, and it should be recorded with the program's other pipeline gate criteria so an assessor can see what the program considers current. Alerting the consuming teams rather than only the platform team is what makes the report actionable, since the rebuild that resolves staleness happens in each consuming application's pipeline. It is tagged Automate for the tool-driven evaluation and notification rather than Visualize, because the deliverable is a generated lineage record and an alert rather than a dashboard view.
+
 #### IaC Scanning (pre-deploy; complements endpoint pillar baseline configuration standards)
-##### IaC Scanning Tool Integration Into CI Pipeline [A]
+
+- **Description:** IaC Scanning evaluates infrastructure-as-code templates for insecure settings while the infrastructure is still a text file, before a misconfiguration becomes a provisioned resource with data in it. Integrate the template scanner into the CI workflow so that every change to infrastructure code is checked, and tune the policy rules and misconfiguration baseline so the findings reflect the program's own approved configuration rather than a generic default. What this outcome checks is the declared intent; the runtime state of the resources that intent produces is watched by Device and Infrastructure's baselines and drift detection.
+- **NIST Control Mapping:** CM-6(1) (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
+- **Affected Components:** Compute, Storage/Database, Network Infrastructure, Application/API
+- **Security Impact:** High
+- **Supplemental Guidance:** CM-6(1) is claimed partial for the automated verification of configuration settings performed before those settings are applied, an independent pre-deployment slice distinct from the four-way compute, storage, and platform-service joint claim in Baseline Configuration Standards, from Endpoint Compliance's end-user-device claim, and from Network Centralization and Standardization's network-infrastructure claim, all of which verify configuration on resources that already exist. The settings this scan measures against are the ones those baseline outcomes define, so the rules encode the program's approved baseline rather than restating it: a divergence between the two is a defect in this outcome, not a competing standard. CM-3(2) is deliberately not claimed, since the framework scopes that enhancement to Asset Lifecycle Change Control's full claim over change testing and validation for provisioned assets, and this outcome checks a proposed template rather than validating an implemented change. Cyber-Physical System (OT/ICS) is excluded from Deployment Type on the capability-wide basis set out under IDE Security Tools (code security assistant).
+
+##### IaC Scanning Tool Integration Into CI Pipeline
+
+- **Description:** Integrate the infrastructure-as-code scanner into the CI workflow so that every change to a template is evaluated against the policy rule set before the change can be merged or applied.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Moderate
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's CM-6(1) (partial) mapping. Scanning the rendered plan in addition to the source template is what catches the misconfiguration that only appears once variables, modules, and defaults resolve, which is where template scanning most often produces a false sense of coverage.
+
 ##### Policy Rule Tuning and Misconfiguration Baseline
+
+- **Description:** Tune the scanner's policy rules to the program's approved baseline configurations, and record each accepted deviation in a reviewed misconfiguration baseline so that a suppression carries a justification and an owner.
+- **Control Type:** Process
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Quarterly)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** Tuning here means aligning the rules to the baselines Baseline Configuration Standards already publishes rather than inventing a second, pipeline-local definition of a secure configuration, since two authorities on the same setting guarantee that one of them is wrong. It is not tagged Automate because rule tuning and deviation adjudication are judgment applied to the tool's output, following the same separation the framework draws between defining compliance criteria and evaluating them. The quarterly cadence keeps rules current as cloud provider services and the baselines themselves change.
+
 #### Container Hardening Verification (pre-deploy; complements endpoint pillar container orchestration secure baselines)
-##### CIS/Benchmark Hardening Check Integration [A]
+
+- **Description:** Container Hardening Verification checks each image and its declared runtime configuration against the program's hardening benchmark before the image is allowed to ship. Integrate benchmark checks into the pipeline so that privileged execution, root users, writable filesystems, missing resource limits, and the rest of the benchmark's criteria are evaluated on every build, and maintain the record of any deviation the program has formally accepted. The benchmark this outcome verifies against is the orchestration and image baseline Device and Infrastructure defines, which owns the cluster's running configuration while this outcome owns the pre-ship check.
+- **NIST Control Mapping:** CM-6 (partial), CM-6(1) (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
+- **Affected Components:** Compute, Application/API
+- **Security Impact:** High
+- **Supplemental Guidance:** The claim is split across the two citations rather than resting on the enhancement alone: CM-6(1) is claimed partial for the automated verification of configuration settings the benchmark check performs, and CM-6 is claimed partial for the base control's requirement that deviations from established configuration settings be identified, documented, and approved, which Hardening Exception and Waiver Tracking supplies. This is an independent pre-deployment slice of both, distinct from the container baseline definitions Container Golden Images and Container Orchestration Secure Baselines hold under CM-2 and CM-7 and from the runtime compliance verification Endpoint Policy Orchestration performs. The benchmark itself is adopted rather than authored here: the program selects a recognized container and orchestration benchmark and reconciles it with the baselines Device and Infrastructure publishes, and this outcome verifies conformance to the result. Cyber-Physical System (OT/ICS) is excluded from Deployment Type on the capability-wide basis set out under IDE Security Tools (code security assistant).
+
+##### CIS/Benchmark Hardening Check Integration
+
+- **Description:** Integrate the container and orchestration benchmark checks into the pipeline so that every image and its declared runtime configuration are evaluated against the adopted benchmark as part of the build.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's CM-6(1) (partial) mapping. Checking the declared runtime configuration alongside the image is what gives the verification reach, since privilege escalation, host mounts, and capability grants are properties of how the container is asked to run rather than of what is inside it.
+
 ##### Hardening Exception and Waiver Tracking
+
+- **Description:** Record every accepted deviation from the hardening benchmark with its justification, approving authority, compensating control, and expiration, and re-review each waiver when it expires rather than letting it stand indefinitely.
+- **Control Type:** Documentation
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Quarterly)
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's CM-6 (partial) mapping, supplying the identification, documentation, and approval of deviations the base control requires. An expiration date is what separates a waiver from a silent baseline change, because a deviation accepted once and never revisited becomes the program's real configuration standard without anyone deciding that it should. The same waiver record is the right home for a vulnerability the program has accepted because no fix exists, so that Scan-Gate Threshold Enforcement's thresholds continue to describe the program's standard rather than being relaxed to accommodate one image.
+
 #### Network Policy Verification (pre-deploy; complements network and environment domain micro segmentation allow/deny rules)
-##### Default-Deny Network Policy Validation [A]
-##### Policy Drift Detection Pre-Deploy [A]
+
+- **Description:** Network Policy Verification confirms that the network policy shipping with a workload actually denies by default and matches what was approved, checked before the workload is admitted rather than discovered from flow logs afterward. Validate that every workload's declared policy denies unmatched traffic and permits only the flows the approved communication baseline authorizes, and detect where a proposed policy has drifted from that baseline while the change is still a reviewable diff. Enforcement of these policies at runtime stays with Network and Environment's micro segmentation; this outcome is the pre-deploy check that the policy being enforced is the right one.
+- **NIST Control Mapping:** AC-4 (partial), SC-7(5) (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
+- **Affected Components:** Compute, Network Infrastructure, Application/API
+- **Security Impact:** High
+- **Supplemental Guidance:** AC-4 and SC-7(5) are each claimed partial as a third independent, pre-deployment slice, following the pattern the framework already established when IT/OT Zone and Conduit Segmentation took an independent claim on both controls alongside Network Micro Segmentation: the earlier claimants enforce approved flows and deny-by-default at runtime for the IT and OT estates respectively, while this outcome verifies before admission that the policy about to be enforced carries that posture and matches the authorized flows. The approved-flow baseline this verification measures against is the one Communication Requirements Mapping produces, so this outcome consumes that definition rather than maintaining a second one, and a workload whose declared policy is not derivable from that baseline is a finding here. Cyber-Physical System (OT/ICS) is excluded from Deployment Type on the capability-wide basis set out under IDE Security Tools (code security assistant), and OT conduit policy remains the province of IT/OT Zone and Conduit Segmentation regardless.
+
+##### Default-Deny Network Policy Validation
+
+- **Description:** Validate that every workload ships with a network policy that denies unmatched ingress and egress by default and permits only the flows the approved communication baseline authorizes, failing the pipeline when no policy is present at all.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's AC-4 and SC-7(5) (partial) mappings at the pre-deployment point. Treating a missing policy as a failure rather than as nothing to check is the case worth being explicit about, because most orchestration platforms default to permitting all traffic when no policy is attached, so silence is the most permissive configuration available.
+
+##### Policy Drift Detection Pre-Deploy
+
+- **Description:** Compare each proposed network policy against the approved communication baseline and surface every added, broadened, or removed rule in the change review so that a widened flow is an explicit decision rather than an unnoticed edit.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** Presenting the diff to a reviewer rather than blocking on it is the deliberate design, since a legitimate new flow and an over-permissive one look identical to a rule engine and differ only in whether the communication baseline was updated to authorize it. Where the diff shows a flow the baseline does not cover, the correction is to update the baseline through Communication Requirements Mapping, not to approve the policy and leave the two out of agreement. It is Level 2 because the mandatory obligation is met by the default-deny validation, while drift detection keeps the deployed policy set converging on the approved model over time.
+
 #### Pre-Merge Sensitive Repo File Change Detection
-##### Sensitive File/Path Change Detection Rules (pre-merge, repo-scoped) [A]
+
+- **Description:** Pre-Merge Sensitive Repo File Change Detection watches the small set of files whose modification changes what the pipeline itself enforces, rather than what the application does. Define the paths that qualify as sensitive, including pipeline definitions, infrastructure code, admission policy, dependency manifests, and security configuration, detect any pull request that touches them, and route those changes for security review before the merge completes. A change that quietly weakens a gate is worth more to an adversary than a vulnerability in the application the gate protects.
+- **NIST Control Mapping:** CM-3(1) (partial), CM-3(4) (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
+- **Affected Components:** Application/API, Compute
+- **Security Impact:** High
+- **Supplemental Guidance:** CM-3(1) is claimed partial for the automated mechanism that documents a proposed change to a security-relevant configuration item, notifies the approval authority, and holds the change until the review is complete, scoped to the repository surface rather than to the full change control process; the change control process itself for provisioned assets remains Asset Lifecycle Change Control's CM-3 (full) claim, which this outcome supplies a repository-level detection path into rather than competing with. CM-3(4) is claimed partial because routing sensitive-path changes to security personnel for review before merge places a security representative in the change decision, which is the enhancement's intent applied to the code review gate instead of a convened change control board. The sensitive path list is the deliverable that determines whether the outcome works, and it is deliberately kept short: a list broad enough to catch most merges retrains reviewers to approve without reading. Cyber-Physical System (OT/ICS) is excluded from Deployment Type on the capability-wide basis set out under IDE Security Tools (code security assistant).
+
+##### Sensitive File/Path Change Detection Rules (pre-merge, repo-scoped)
+
+- **Description:** Define the repository paths whose modification requires security review, and configure the pull request checks that detect and flag any change touching them before the merge is permitted.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the detection dimension of the outcome's CM-3(1) (partial) mapping. Protecting the detection rules themselves as a sensitive path closes the obvious circumvention, since a change that removes a path from the list is otherwise the one change nobody is notified about. It is tagged Automate because the path matching runs on every pull request without a person deciding which changes to examine.
+
 ##### Alert Routing and Review Workflow
-#### Policy-as-Code Evaluation [A]
-##### Admission/Policy-as-Code Engine Deployment [A]
+
+- **Description:** Route each flagged change to the designated security reviewer, require that reviewer's explicit approval before the merge can complete, and record the disposition with the pull request.
+- **Control Type:** Process
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Moderate
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's CM-3(4) (partial) mapping and the approval-blocking dimension of CM-3(1). A notification without a blocking approval requirement is a log entry, so the review has to be a required check on the merge rather than a message the reviewer may read later. Where the volume of flagged changes makes a dedicated security reviewer impractical, the security champion role established in the Planning, Requirements, and Design capability is the intended first-line reviewer, with escalation reserved for changes that relax a gate rather than adjust one.
+
+#### Policy-as-Code Evaluation
+
+- **Description:** Policy-as-Code Evaluation gives the program one engine where deployment and admission rules are expressed as code, evaluated automatically, and changed only through review. Deploy the admission and policy engine into the pipeline and the deployment path, author the program's rules as version-controlled policy alongside the code they govern, and define how a violation blocks and how an exception is granted and expires. This is the shared enforcement layer several other outcomes in this capability express their specific rules through rather than a separate set of checks.
+- **NIST Control Mapping:** CM-3(1) (partial), SA-15 (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
+- **Affected Components:** Compute, Application/API, Network Infrastructure
+- **Security Impact:** High
+- **Supplemental Guidance:** CM-3(1) is claimed partial for the automated prohibition of a change that has not satisfied the program's policy, together with the exception path that records what was permitted and by whom; the claim is scoped to the deployment and admission decision and shares the enhancement with Pre-Merge Sensitive Repo File Change Detection, which holds the repository-side slice. SA-15 is claimed partial for the base control's requirement that the development process identify its tools and document, manage, and ensure the integrity of changes to their configuration, which version-controlled policy rules satisfy directly; this is a distinct slice from the methodology and completeness standard Application Threat Modeling holds under the same base control. Signature verification, network policy validation, and hardening checks are enforced through this engine rather than duplicating it, which is why those outcomes describe rules and this one describes the machinery. Cyber-Physical System (OT/ICS) is excluded from Deployment Type on the capability-wide basis set out under IDE Security Tools (code security assistant).
+
+##### Admission/Policy-as-Code Engine Deployment
+
+- **Description:** Deploy the policy engine into the pipeline and into the cluster admission path so that a single evaluation point decides whether a build artifact or a workload is permitted to proceed.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** High
+- **Cost:** One-Time: Moderate; Recurring: Moderate
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** The engine's own availability becomes a program dependency once admission depends on it, so the fail-closed or fail-open behavior when the engine is unreachable is a decision the PMO ISSE makes deliberately and documents rather than inheriting from a default. Placing the engine at admission as well as in the pipeline matters because a workload can reach a cluster by paths the pipeline does not own, and an evaluation point only the pipeline enforces is one an operator can walk around.
+
 ##### Policy Rule Authoring and Version Control
+
+- **Description:** Author the program's admission and deployment rules as policy code held in version control, reviewed through the same pull request process as application code, and tested against known-good and known-bad inputs before release.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This activity carries the outcome's SA-15 (partial) mapping, since version-controlled, reviewed policy is what documents the tool's configuration and ensures the integrity of changes to it. It is tagged Automate as an instance of the named policy-as-code engineering practice rather than for any scan it performs. Testing a rule against inputs it should reject as well as inputs it should permit is the step most often skipped, and a rule that permits everything is indistinguishable from a rule that is working until something bad is presented to it. Policy rule files belong on the sensitive path list Pre-Merge Sensitive Repo File Change Detection maintains.
+
 ##### Policy Violation Blocking and Exception Workflow
+
+- **Description:** Configure the engine to block anything that violates policy, and define the exception path by which a documented, time-limited, approved waiver permits a specific violation without weakening the rule for everyone else.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Moderate
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's CM-3(1) (partial) mapping, both the prohibition and the recorded approval path the enhancement describes. An exception is scoped to a named artifact or workload and carries an expiration, because the alternative a team under schedule pressure will otherwise reach for is a permanent relaxation of the rule itself, which converts one accepted risk into a standing one. It is tagged Automate for the blocking enforcement the engine performs; the adjudication of an exception request is human work performed within that recorded path.
+
 #### Threat Model Staleness Check
-##### Architecture-Change-to-Threat-Model Diffing [A]
-##### Staleness Alerting and Re-Review Trigger [A]
+
+- **Description:** Threat Model Staleness Check detects when an application's architecture has moved away from the threat model that was reviewed at its design gate. Compare architecture-affecting changes against the model of record, and alert the owning team and trigger a re-review when the divergence crosses the program's threshold or the model has simply aged past it. A threat model is only as good as its currency, and an unrevised model quietly becomes a record of an architecture the program no longer runs.
+- **NIST Control Mapping:** SA-11(2) (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
+- **Affected Components:** Application/API
+- **Security Impact:** Moderate
+- **Supplemental Guidance:** SA-11(2) is already split by subject between Application Threat Modeling, which owns the threat modeling half, and the Testing and Continuous Delivery capability, which owns the vulnerability analysis half. This outcome takes a third, narrower slice, claimed partial for keeping the model current as the system evolves, which is what makes the enhancement's modeling obligation continuous rather than satisfied once at design review; all three are tracked together. Everything downstream of the trigger belongs to Application Threat Modeling: the re-review itself is performed under that outcome's methodology and gate, and any resulting requirement change is reconciled by Security Requirements Definition. CM-4 is deliberately not claimed even though the diffing resembles a change impact analysis, because the framework scopes that control to Asset Lifecycle Change Control's full claim over pre-change security impact analysis for provisioned assets, and this outcome analyzes an application design rather than a change to a deployed resource. Security Impact is Moderate because the outcome sustains a control rather than enforcing one, with the mandatory design-gate obligation held by Application Threat Modeling. Cyber-Physical System (OT/ICS) is excluded from Deployment Type on the capability-wide basis set out under IDE Security Tools (code security assistant).
+
+##### Architecture-Change-to-Threat-Model Diffing
+
+- **Description:** Compare each change touching the application's trust boundaries, authentication paths, external interfaces, or data flows against the threat model of record, and record where the implemented architecture and the modeled one no longer agree.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** High
+- **Cost:** One-Time: Moderate; Recurring: Moderate
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** Detection quality depends on the model repository Threat Modeling Tool Selection and Deployment established, because a diff needs a machine-readable model of record to compare against and a threat model kept as a diagram in a document cannot be one. The change categories checked here are deliberately the same three the design-review gate scopes on, so that the same class of change triggers a first model and a revised one. It is tagged Automate for the tool-driven comparison that replaces an expectation that developers will notice their change invalidated a model.
+
+##### Staleness Alerting and Re-Review Trigger
+
+- **Description:** Alert the owning team and open a re-review item whenever the diff exceeds the program's divergence threshold or the model has gone unreviewed longer than the program's defined interval.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** The age-based trigger exists to catch what the diff cannot, since an architecture can be overtaken by a changed threat picture without a single line of its own code moving. Both the divergence threshold and the maximum model age are documented program decisions recorded with the threat modeling methodology rather than tool defaults. It is tagged Automate for the automatic evaluation and item creation; the re-review it opens is human work performed under Application Threat Modeling.
+
 #### Ephemeral/Isolated Build Environments
-##### Ephemeral, Containerized Build Runner Provisioning [A]
+
+- **Description:** Ephemeral/Isolated Build Environments makes every build run in a fresh, disposable environment that no previous build has touched and no subsequent build inherits. Provision containerized runners on demand for each job, enforce isolation between concurrently running builds, and destroy the environment and its filesystem when the job completes. A long-lived shared build host accumulates credentials, caches, and whatever the last compromised dependency left behind, and it turns one poisoned build into a foothold across every project that runs there afterward.
+- **NIST Control Mapping:** SA-3(1) (partial), SC-39 (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
+- **Affected Components:** Compute, Application/API
+- **Security Impact:** High
+- **Supplemental Guidance:** SA-3(1) is claimed partial because the build environment is the preproduction environment the enhancement requires be protected commensurate with risk, and this outcome supplies the isolation and disposability half of that protection while Least-Privilege CI/Build Infrastructure Access and CI Credential and Secrets Management supply the access and credential halves; the three are tracked together against the enhancement. SC-39 is claimed partial because maintaining a separate execution domain for each build job is process isolation applied to the build system, a first and independent claim on this control cited at the base since neither the hardware separation nor the per-thread enhancement describes container-level job isolation. SC-7(21) is deliberately not claimed: the framework's two existing claimants isolate components at the network layer, in Network Macro Segmentation and IT/OT Zone and Conduit Segmentation, while this outcome isolates concurrently executing processes on shared compute, a different mechanism that SC-39 names precisely. Cyber-Physical System (OT/ICS) is excluded from Deployment Type on the capability-wide basis set out under IDE Security Tools (code security assistant).
+
+##### Ephemeral, Containerized Build Runner Provisioning
+
+- **Description:** Provision a fresh containerized runner from a known image for each build job, and configure the CI system so that no job ever executes on a runner a previous job has used.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** High
+- **Cost:** One-Time: High; Recurring: Moderate
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This activity carries the outcome's SA-3(1) (partial) mapping. The runner image is itself a program artifact subject to this capability's scanning and hardening gates, since a runner built from an unscanned image reintroduces at the infrastructure layer exactly what the pipeline refuses at the application layer. Persistent build caches are the usual exception teams request for speed, and where one is granted it should be content-addressed and read-only to the job rather than a writable directory the next build inherits.
+
 ##### Build Environment Isolation and Teardown Enforcement
+
+- **Description:** Enforce that concurrent build jobs cannot reach each other's processes, filesystems, or networks, and that each environment and its storage are destroyed when the job ends whether it succeeded or failed.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's SC-39 (partial) mapping. Teardown on failure is the case that needs stating, because a failed job is the one an engineer wants to keep alive for debugging and is also the one most likely to have failed because something hostile ran in it. Where debugging access to a failed environment is genuinely required, it belongs behind the same privileged access path the Identity domain governs, with the environment destroyed on a timer regardless. It is tagged Automate for the enforced isolation and unconditional teardown the platform performs rather than a human remembering to clean up.
+
 #### Least-Privilege CI/Build Infrastructure Access
+
+- **Description:** Least-Privilege CI/Build Infrastructure Access constrains what the build system itself can reach, on the premise that a CI service account is one of the most powerful identities a program operates and is rarely treated that way. Scope every CI service account to the specific repositories, registries, and deployment targets its pipelines actually require, and review both those grants and the human administrative access to build infrastructure on a defined cadence. A pipeline that can deploy anywhere is a single credential away from being an adversary that can deploy anywhere.
+- **NIST Control Mapping:** AC-6 (partial), CM-5 (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
+- **Affected Components:** Identity Platform, Compute, Application/API
+- **Security Impact:** High
+- **Supplemental Guidance:** AC-6 is claimed partial for the least-privilege scoping of the non-person identities the build system authenticates as, an independent slice alongside the several AC-6 base claims the Identity domain already holds for human and workload access; the base control is cited because the enhancements that would otherwise apply address security-function authorization, non-privileged accounts, and privilege review rather than the scoping of a service identity to its pipeline's targets. CM-5 is claimed partial as a first use, for the logical access restrictions on who and what may change the system through the build path, which is exactly the change-access boundary the control names and which the build system holds more of than any individual engineer. AC-6(7) is deliberately not re-claimed for the review activity: the framework scopes the privilege review obligation to Access Reviews' AC-6(7) (full) claim in the Identity domain, and the reviews this outcome performs are executed as campaigns within that machinery rather than as a competing claim. Cyber-Physical System (OT/ICS) is excluded from Deployment Type on the capability-wide basis set out under IDE Security Tools (code security assistant).
+
 ##### CI Service Account Least-Privilege Scoping
+
+- **Description:** Scope each CI service account to the specific repositories, registries, artifact stores, and deployment targets its pipelines require, replacing shared organization-wide build identities with per-pipeline or per-project identities.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This activity carries the outcome's AC-6 and CM-5 (partial) mappings. The single organization-wide build identity is the pattern worth naming as the thing being replaced, because it is both the default in most CI platforms and the reason a compromise of any one project's pipeline reaches every other project's targets. Write access to a production deployment target is the grant that deserves the most scrutiny, and where a pipeline needs it, the short-lived credential model CI Credential and Secrets Management establishes is what should carry it. It is not tagged Automate because the deliverable is the scoping decision and its configuration rather than a check or gate that replaces manual review.
+
 ##### Build Infrastructure Access Review
+
+- **Description:** Review the human administrative access to the CI platform, build runners, and artifact registries alongside the standing service account grants, and remove every entitlement the reviewer cannot justify against a current need.
+- **Control Type:** Process
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Semi-Annual)
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This review is run as a campaign inside the Identity domain's Access Reviews machinery rather than as a separate process, which is why it opens no independent AC-6(7) claim and why its scope definition, assignment, and outcome actions follow that capability's activities. Administrative access to the CI platform is privileged access in the fullest sense, since it can alter what every gate in this capability enforces, and it should be held through the privileged access path the Identity domain governs rather than as a standing role. The semi-annual cadence reflects the volatility of build infrastructure access relative to the annual application review cycle.
+
 #### Signed/Verified Pipeline Definitions
-##### Pipeline-as-Code Signing and Verification [A]
+
+- **Description:** Signed/Verified Pipeline Definitions protects the pipeline configuration itself, so that the sequence of steps a build executes cannot be altered without detection. Sign pipeline-as-code definitions and verify those signatures before the CI system executes them, and detect any modification to a pipeline definition that did not arrive through the reviewed, signed path. Every gate in this capability is expressed as steps in a pipeline definition, which makes that file the shortest route to disabling all of them at once.
+- **NIST Control Mapping:** CM-14 (partial), SA-10 (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
+- **Affected Components:** Compute, Application/API
+- **Security Impact:** High
+- **Supplemental Guidance:** CM-14 is claimed partial for the pipeline definition surface, preventing the CI system from executing a definition that has not been signed with a recognized key; this is the second of the capability's two CM-14 slices, tracked together with Image Signing, which holds the container image slice. SA-10 is claimed partial as a first use, for the developer configuration management the control requires: the pipeline definition is a configuration item whose changes have to be controlled for integrity and limited to approved changes, and signing plus verification is how that integrity is established for a file the build system reads on every run. Detection of an out-of-band modification complements Pre-Merge Sensitive Repo File Change Detection rather than duplicating it, since that outcome governs the reviewed path into the definition while this one covers changes that never used it. Cyber-Physical System (OT/ICS) is excluded from Deployment Type on the capability-wide basis set out under IDE Security Tools (code security assistant).
+
+##### Pipeline-as-Code Signing and Verification
+
+- **Description:** Sign each pipeline definition when it is approved, and configure the CI system to verify the signature against a recognized key before executing the definition, refusing to run an unsigned or invalidly signed pipeline.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** High
+- **Cost:** One-Time: Moderate; Recurring: Moderate
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This activity carries the outcome's CM-14 and SA-10 (partial) mappings. It draws on the signing identity and key protection Signing Key Management and Infrastructure established rather than standing up a second signing arrangement, and the same warning applies with more force here: a key the CI system itself can use to sign a pipeline definition defeats the purpose of verifying one. It is Level 2 because the mandatory obligation for controlling pipeline changes is met by the reviewed merge path and the sensitive-path review gate, while signing raises the assurance that what executes is what was reviewed.
+
 ##### Unauthorized Pipeline Modification Detection
+
+- **Description:** Compare the pipeline definitions the CI system is actually configured to run against the approved, version-controlled definitions, and alert on any divergence that did not arrive through the reviewed merge path.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the change-integrity dimension of the outcome's SA-10 (partial) mapping. The divergence that matters most is a pipeline edited through the CI platform's own console or API rather than through the repository, because that path bypasses code review entirely and leaves no pull request for anyone to have flagged. Alerts route into the Operate pillar's incident handling rather than to the pipeline owner alone, since an unexplained pipeline change is a build system integrity event and not a configuration drift item.
+
 #### Build Provenance and Attestation (SLSA)
-##### Build Provenance Attestation Generation [A]
+
+- **Description:** Build Provenance and Attestation (SLSA) makes each artifact carry a signed statement of how it was produced: which source revision, which builder, which pipeline definition, and which inputs went into it. Generate that attestation as an output of the build itself, and verify it at the deployment gate so an artifact whose provenance is missing, unverifiable, or inconsistent with the expected builder is refused. Provenance is what turns the rest of this capability's controls into a claim that can be checked at deploy time rather than a set of steps someone asserts were run.
+- **NIST Control Mapping:** SR-4 (partial), SR-4(3) (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
+- **Affected Components:** Compute, Application/API, Storage/Database
+- **Security Impact:** High
+- **Supplemental Guidance:** SR-4 is claimed partial for documenting and maintaining the provenance of how the artifact was produced, the third of the capability's three provenance slices alongside SBOM Generation and Enrichment, which covers what the artifact contains, and Base Image Lineage Report, which covers what it was built on top of; the three are tracked together. SR-4(3) is claimed partial because verifying an attestation at the deployment gate is precisely the validation that a component is genuine and has not been altered, performed against the build's own signed statement rather than against a supplier's assurance. The SLSA reference in the heading names the model the attestation format and its level definitions follow; the program selects the level it is building toward rather than inheriting one, and that decision is recorded with the pipeline's other gate criteria. This outcome and Image Signing answer different questions and neither substitutes for the other: a signature establishes who produced the artifact, while an attestation establishes how. Cyber-Physical System (OT/ICS) is excluded from Deployment Type on the capability-wide basis set out under IDE Security Tools (code security assistant).
+
+##### Build Provenance Attestation Generation
+
+- **Description:** Emit a signed provenance attestation as an output of every build, recording the source revision, the builder identity, the pipeline definition, and the inputs the build consumed.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** High
+- **Cost:** One-Time: Moderate; Recurring: Moderate
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This activity carries the outcome's SR-4 (partial) mapping. The attestation has to be generated by the build platform rather than by a step inside the build, because a step the build itself controls can assert whatever the build was told to assert, which is the distinction that separates a meaningful provenance level from a self-reported one. Its trustworthiness rests on the isolation Ephemeral/Isolated Build Environments provides, since an attestation produced on a runner a previous job could have tampered with describes a build nobody can vouch for.
+
 ##### Provenance Verification at Deploy Gate
+
+- **Description:** Verify each artifact's provenance attestation at the deployment gate against the expected builder, source repository, and pipeline definition, and refuse any artifact whose attestation is absent, unverifiable, or inconsistent with those expectations.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's SR-4(3) (partial) mapping and is the point at which generated provenance becomes a control rather than metadata. Verification runs through the same admission engine Policy-as-Code Evaluation deploys, alongside the signature check Image Signing enforces, so an artifact has to satisfy both identity and production-history conditions before it is admitted. Expectations are expressed as policy against the specific source repository and builder rather than as a general requirement that some attestation exist, since an attestation from an unexpected builder is exactly what a compromised pipeline would produce.
+
 #### CI Credential and Secrets Management
-##### Short-Lived/Ephemeral CI Credential Issuance [A]
-##### CI Secrets Vault Integration (no hardcoded secrets in pipeline config)
+
+- **Description:** CI Credential and Secrets Management removes standing, long-lived credentials from the build system and replaces them with short-lived ones retrieved at the moment a job needs them. Issue ephemeral, workload-bound credentials to each pipeline run, and integrate the pipeline with the program's secrets vault so that no credential is written into pipeline configuration, environment variables held in the CI platform, or the repository. A static token in a CI configuration is a credential with no expiry, held by a system that logs verbosely and is read by everyone who can see the build.
+- **NIST Control Mapping:** IA-5(6) (partial), IA-5(7) (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
+- **Affected Components:** Identity Platform, Compute, Application/API
+- **Security Impact:** High
+- **Supplemental Guidance:** IA-5(6) is claimed partial for the protection of the build system's authenticators through vaulted storage and a lifetime short enough that a leaked credential expires before it is useful, an independent CI-scoped slice alongside the claim Secrets and Credentials Protection holds for non-person-entity secrets generally. IA-5(7) is claimed partial for keeping unencrypted static authenticators out of pipeline configuration, joining the group already tracked jointly against that enhancement, where Secret Scanning holds the source-repository prevention slice and the Identity domain holds detection, protection, and elimination. The vault, the workload identity federation, and the rotation machinery this outcome consumes are owned by the Identity and Data domains rather than provisioned here; what this outcome owns is the pipeline's use of them. Together with Ephemeral/Isolated Build Environments and Least-Privilege CI/Build Infrastructure Access, it supplies the credential dimension of the joint SA-3(1) preproduction environment protection those outcomes track. Cyber-Physical System (OT/ICS) is excluded from Deployment Type on the capability-wide basis set out under IDE Security Tools (code security assistant).
+
+##### Short-Lived/Ephemeral CI Credential Issuance
+
+- **Description:** Issue each pipeline run a short-lived, workload-bound credential obtained through federation with the program's identity platform, so that the credential expires with the job rather than persisting as a stored secret.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** High
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This activity carries the outcome's IA-5(6) (partial) mapping and is what the least-privilege scoping in Least-Privilege CI/Build Infrastructure Access actually issues at runtime, so the two are designed together: a tightly scoped identity backed by a permanent token still leaves the token, and a short-lived token attached to an over-scoped identity still reaches everything. Federation with the identity platform is preferred over vault-issued tokens where the target supports it, because it removes the bootstrap secret entirely rather than reducing it to one.
+
+##### CI Secrets Vault Integration
+
+- **Description:** Integrate the pipeline with the program's secrets vault so that every secret a job needs is retrieved at run time and none is written into pipeline definitions, CI platform variables, or the repository.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's IA-5(7) (partial) mapping and connects to the vault NPE Credential Vault Integration established rather than standing up a CI-specific store. The CI platform's own secret variable feature is the alternative worth rejecting explicitly: it is better than a plaintext file and still leaves a long-lived secret held by the build system, visible to anyone who can edit a pipeline to print it. Masking secrets in build logs is a necessary complement and not a substitute, since a masked value that a job base64-encodes before printing is no longer masked. It is not tagged Automate because the deliverable is the integration path itself rather than a scan or gate replacing manual review.
+
 ### Testing and Continuous Delivery
 #### DAST
 ##### DAST Tool Integration Into CD Pipeline [A]
