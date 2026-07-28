@@ -4734,7 +4734,7 @@ Development and Continuous Integration is where the design decisions of the prec
 
 #### Malware Scanning
 
-- **Description:** Malware Scanning inspects the artifacts and third-party packages the pipeline is about to ship for malicious code, catching a poisoned dependency or a trojanized binary before it becomes part of a deliverable. Integrate anti-malware scanning of build artifacts and fetched dependencies into the pipeline, and define what happens when something is found: the artifact quarantined, the build stopped, and the security organization notified. This is build-time inspection of what is about to run, separate from the on-host and runtime engines Device and Infrastructure operates against what is already running.
+- **Description:** Malware Scanning inspects the artifacts and third-party packages the pipeline is about to ship for malicious code, catching a poisoned dependency or a trojanized binary before it becomes part of a deliverable. Integrate anti-malware scanning of build artifacts and fetched dependencies into the pipeline, and define what happens when something is found: the artifact quarantined, its push to the trusted registry refused, and the security organization notified. This is build-time inspection of what is about to run, separate from the on-host and runtime engines Device and Infrastructure operates against what is already running.
 - **NIST Control Mapping:** SI-3 (partial)
 - **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
 - **Affected Components:** Compute, Application/API, Storage/Database
@@ -4755,7 +4755,7 @@ Development and Continuous Integration is where the design decisions of the prec
 
 ##### Quarantine and Alerting Workflow
 
-- **Description:** Move any artifact or package flagged as malicious into an isolated quarantine location, fail the build that produced or consumed it, and alert the security organization with the artifact, its source, and the build that pulled it.
+- **Description:** Move any artifact or package flagged as malicious into an isolated quarantine location, fail the build that produced or consumed it and refuse its push to the trusted registry, and alert the security organization with the artifact, its source, and the build that pulled it.
 - **Control Type:** Technical
 - **Cross-Cutting Discipline:** Automate
 - **Maturity Model:** Level 1 (Mandatory, required for ATO)
@@ -4763,7 +4763,7 @@ Development and Continuous Integration is where the design decisions of the prec
 - **Level of Effort:** Moderate
 - **Cost:** One-Time: Low; Recurring: Low
 - **Time Estimation:** Short-term (1–3 months)
-- **Supplemental Guidance:** This activity carries the response dimension of the outcome's SI-3 (partial) mapping, since SI-3 requires action on detection and not detection alone. Quarantine rather than deletion preserves the sample the incident response process needs to determine what else consumed the same package, and the alert is routed into the Operate pillar's incident handling rather than resolved inside the pipeline, because a malicious dependency in the build system is an incident and not a failed test. It is tagged Automate for the automatic isolation and notification that follow detection without a human deciding each time; the disposition that follows is human work owned by the incident process.
+- **Supplemental Guidance:** This activity carries the response dimension of the outcome's SI-3 (partial) mapping, since SI-3 requires action on detection and not detection alone. Blocking the push to the trusted registry matters as much as failing the build, because the registry is what downstream deployment draws from and an artifact that never lands there cannot be deployed by mistake, the same enforcement Container Scanning's Scan-Gate Threshold Enforcement applies to vulnerability findings. Quarantine rather than deletion preserves the sample the incident response process needs to determine what else consumed the same package, and the alert is routed into the Operate pillar's incident handling rather than resolved inside the pipeline, because a malicious dependency in the build system is an incident and not a failed test. It is tagged Automate for the automatic isolation and notification that follow detection without a human deciding each time; the disposition that follows is human work owned by the incident process.
 
 #### Dependency Review
 
@@ -5011,7 +5011,7 @@ Development and Continuous Integration is where the design decisions of the prec
 - **Time Estimation:** Medium-term (3–6 months)
 - **Supplemental Guidance:** The age threshold at which a base image is called stale is a documented program decision rather than a tool default, and it should be recorded with the program's other pipeline gate criteria so an assessor can see what the program considers current. Alerting the consuming teams rather than only the platform team is what makes the report actionable, since the rebuild that resolves staleness happens in each consuming application's pipeline. It is tagged Automate for the tool-driven evaluation and notification rather than Visualize, because the deliverable is a generated lineage record and an alert rather than a dashboard view.
 
-#### IaC Scanning (pre-deploy; complements endpoint pillar baseline configuration standards)
+#### IaC Scanning
 
 - **Description:** IaC Scanning evaluates infrastructure-as-code templates for insecure settings while the infrastructure is still a text file, before a misconfiguration becomes a provisioned resource with data in it. Integrate the template scanner into the CI workflow so that every change to infrastructure code is checked, and tune the policy rules and misconfiguration baseline so the findings reflect the program's own approved configuration rather than a generic default. What this outcome checks is the declared intent; the runtime state of the resources that intent produces is watched by Device and Infrastructure's baselines and drift detection.
 - **NIST Control Mapping:** CM-6(1) (partial)
@@ -5044,7 +5044,7 @@ Development and Continuous Integration is where the design decisions of the prec
 - **Time Estimation:** Short-term (1–3 months)
 - **Supplemental Guidance:** Tuning here means aligning the rules to the baselines Baseline Configuration Standards already publishes rather than inventing a second, pipeline-local definition of a secure configuration, since two authorities on the same setting guarantee that one of them is wrong. It is not tagged Automate because rule tuning and deviation adjudication are judgment applied to the tool's output, following the same separation the framework draws between defining compliance criteria and evaluating them. The quarterly cadence keeps rules current as cloud provider services and the baselines themselves change.
 
-#### Container Hardening Verification (pre-deploy; complements endpoint pillar container orchestration secure baselines)
+#### Container Hardening Verification
 
 - **Description:** Container Hardening Verification checks each image and its declared runtime configuration against the program's hardening benchmark before the image is allowed to ship. Integrate benchmark checks into the pipeline so that privileged execution, root users, writable filesystems, missing resource limits, and the rest of the benchmark's criteria are evaluated on every build, and maintain the record of any deviation the program has formally accepted. The benchmark this outcome verifies against is the orchestration and image baseline Device and Infrastructure defines, which owns the cluster's running configuration while this outcome owns the pre-ship check.
 - **NIST Control Mapping:** CM-6 (partial), CM-6(1) (partial)
@@ -5077,7 +5077,7 @@ Development and Continuous Integration is where the design decisions of the prec
 - **Time Estimation:** Short-term (1–3 months)
 - **Supplemental Guidance:** This activity carries the outcome's CM-6 (partial) mapping, supplying the identification, documentation, and approval of deviations the base control requires. An expiration date is what separates a waiver from a silent baseline change, because a deviation accepted once and never revisited becomes the program's real configuration standard without anyone deciding that it should. The same waiver record is the right home for a vulnerability the program has accepted because no fix exists, so that Scan-Gate Threshold Enforcement's thresholds continue to describe the program's standard rather than being relaxed to accommodate one image.
 
-#### Network Policy Verification (pre-deploy; complements network and environment domain micro segmentation allow/deny rules)
+#### Network Policy Verification
 
 - **Description:** Network Policy Verification confirms that the network policy shipping with a workload actually denies by default and matches what was approved, checked before the workload is admitted rather than discovered from flow logs afterward. Validate that every workload's declared policy denies unmatched traffic and permits only the flows the approved communication baseline authorizes, and detect where a proposed policy has drifted from that baseline while the change is still a reviewable diff. Enforcement of these policies at runtime stays with Network and Environment's micro segmentation; this outcome is the pre-deploy check that the policy being enforced is the right one.
 - **NIST Control Mapping:** AC-4 (partial), SC-7(5) (partial)
