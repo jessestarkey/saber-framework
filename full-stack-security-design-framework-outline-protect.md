@@ -5829,9 +5829,9 @@ Continuous Certification to Field is where the program decides whether a particu
 - **Time Estimation:** Short-term (1–3 months)
 - **Supplemental Guidance:** This activity carries the risk-tolerance dimension of the outcome's RA-7 (partial) mapping. A sanctioned override path is what keeps the threshold honest, because a gate with no exception is lowered instead, and a lowered threshold is a permanent decision made to solve a temporary problem. Acceptances expire and are re-decided rather than inherited by the next release, and one that persists past its expiration becomes a POA&M item through the Manage pillar rather than a standing allowance in the gate's configuration. The accepting authority is the PMO ISSE or above per the program's delegation, and it is never the engineer whose release is blocked.
 
-#### App Registration and Inventory Logging
+#### Application Registration and Inventory Logging
 
-- **Description:** An application the program cannot name, locate, or attribute to an owner is one nobody will patch, assess, or decommission, and App Registration and Inventory Logging closes that gap at the moment of fielding. Register each application in the program's authoritative inventory as a condition of its deployment, keep the record current as versions and environments change, and enrich it with the ownership, criticality, and data classification downstream security processes read. Registration belongs at the certification gate because that is the last moment the information is known with certainty and the first moment anyone else needs it.
+- **Description:** An application the program cannot name, locate, or attribute to an owner is one nobody will patch, assess, or decommission, and Application Registration and Inventory Logging closes that gap at the moment of fielding. Register each application in the program's authoritative inventory as a condition of its deployment, keep the record current as versions and environments change, and enrich it with the ownership, criticality, and data classification downstream security processes read. Registration belongs at the certification gate because that is the last moment the information is known with certainty and the first moment anyone else needs it.
 - **NIST Control Mapping:** CM-8 (partial), CM-8(1) (partial)
 - **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
 - **Affected Components:** Application/API, Storage/Database
@@ -5863,37 +5863,354 @@ Continuous Certification to Field is where the program decides whether a particu
 - **Supplemental Guidance:** The values are drawn from the classification the Data domain assigns and the owner taxonomy Resource Tagging and Ownership Strategy defines, so the application record points at those rather than restating them, which keeps a reclassification from having to be made in two places. Criticality is the field programs guess at and then rely on, since it drives incident prioritization and recovery sequencing, so it is set from the mission dependency the program has already documented rather than from the owning team's estimate of its own importance. The cadence is event-driven because ownership, criticality, and classification change on reassignment, mission change, or a change in what data the application handles rather than on a schedule.
 
 ### Operations and Continuous Monitoring
+
+Operations and Continuous Monitoring turns the Application domain's attention from the release being assembled to the software already fielded, where the questions are what is running, what is still open against it, and whether the assumptions the build and certification gates made about it still hold. Every capability before this one answers its question once, at a fixed point in the delivery path, and those answers begin decaying the moment the artifact ships. This capability maintains the standing registers, inventories, reports, and evidence feeds that keep them current, and routes what they surface into the Manage pillar's risk, POA&M, and compliance processes rather than resolving it here.
+
 #### Architecture Risk Tracking
+
+- **Description:** A design weakness the program knowingly accepted stays accepted only for as long as someone can still name it, and Architecture Risk Tracking is what keeps that memory in a form the AO can read a year later. Maintain a standing register of the architecture-level risks the program's threat models identified and then accepted, partially mitigated, or deferred, carry each entry forward across releases with its current disposition and accountable owner, and report how that population moves so a risk quietly aging past its review date becomes visible before something else surfaces it. The register tracks what the design process already produced rather than re-deriving it.
+- **NIST Control Mapping:** RA-7 (partial), CA-7(4) (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Cyber-Physical System (OT/ICS), Air-Gapped/Isolated
+- **Affected Components:** Application/API
+- **Security Impact:** Moderate
+- **Supplemental Guidance:** RA-7 is claimed partial for the response and disposition tracking applied to architecture and design-level findings, a slice distinct in both subject and time horizon from the remediation prioritization Vulnerability and Patch Management holds, the release-level disposition Deployment Risk Threshold Evaluation holds, and the compensating-control disposition Unpatchable/Legacy Asset Compensating Controls holds: those three respond to findings about an implemented thing, while these are properties of the design that survive every release built on it. CA-7(4) is claimed partial for the risk monitoring dimension of continuous monitoring, the effectiveness and change monitoring of accepted design risk over time, and it is unclaimed elsewhere in the framework; it is partial rather than full because the compliance monitoring the enhancement also names is carried by the technical compliance outcomes in this capability and by the Manage pillar's compliance capabilities. SA-11(2), SA-15, SA-15(2), and SA-15(8) are deliberately not reopened: Application Threat Modeling holds them for the practice that produces these risks, and this outcome consumes its output rather than performing any modeling of its own, which is also why an entry here points at the model that identified it instead of restating its analysis. RA-3 is likewise not reclaimed, the release-level assessment belonging to Deployment Risk Threshold Evaluation and the program-level risk register to the Manage pillar's risk capabilities, which this register feeds as the application-architecture contribution to it. Cyber-Physical System (OT/ICS) is included in Deployment Type, unlike most of this capability, on the same basis Application Threat Modeling includes it: trust boundary and data flow risk applies squarely to software that runs on or manages control systems, and a risk accepted about that software needs tracking wherever it was accepted.
+
 ##### Architecture Risk Register Maintenance
+
+- **Description:** Record every accepted, partially mitigated, or deferred architecture risk the program's threat models produce as a register entry carrying its affected component, current disposition, compensating controls, accountable owner, and review date, and keep those entries current as later releases change the design they describe.
+- **Control Type:** Documentation
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Moderate
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's RA-7 (partial) mapping. Every entry gets a review date and an owner or it is not an entry, because an architecture risk with neither is indistinguishable from a note somebody wrote once, and the population of unowned, undated items is what a register accumulates when nothing forces the question. Entries reference the threat model finding that produced them rather than restating the analysis, so a re-modeled component updates one record instead of leaving two accounts of the same weakness to diverge. The cadence is event-driven because the trigger is a threat model, a design change, or a review date coming due rather than a calendar.
+
 ##### Risk Trend Reporting and Escalation
+
+- **Description:** Report the register's movement on a fixed cadence, showing what opened, what closed, and what has aged past its review date, and escalate any risk that crosses the program's documented tolerance to the PMO ISSE and the AO.
+- **Control Type:** Process
+- **Cross-Cutting Discipline:** Visualize
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Periodic (Quarterly)
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's CA-7(4) (partial) mapping. Movement is the reportable quantity rather than count: a register holding the same twelve risks for two years and one that closed nine and opened nine look identical as a total and describe opposite programs. Escalation needs a defined trigger written down in advance, since a risk that only escalates when someone feels strongly about it escalates according to who is in the room. The quarterly cadence suits a population that changes on design decisions rather than on scan results, and an escalation-worthy item does not wait for it.
+
 #### STIG Risk Tracking
+
+- **Description:** An ASD STIG evaluation describes the build that was scanned, and the findings it left open become the program's standing compliance debt the moment that build is fielded. Maintain the register of open STIG findings against the deployed application, bind each one to the POA&M item that carries its remediation milestone, and report how the population moves so a finding drifting past its milestone is escalated rather than inherited by the next release. This is the post-deployment counterpart to the pre-deployment gate check ASD STIG Compliance performs, which decides one release and keeps no register.
+- **NIST Control Mapping:** CA-5 (partial), CA-7(3) (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
+- **Affected Components:** Application/API
+- **Security Impact:** High
+- **Supplemental Guidance:** CA-5 is cited at the base because it carries no active enhancement in SP 800-53 Rev 5, CA-5(1) having been withdrawn with its content incorporated into PM-4, and it is claimed partial because this outcome owns the application-layer STIG finding register and its linkage into the plan of action, while the program-level POA&M process, milestone monitoring, and closure verification belong to the Manage pillar's Plan of Action and Milestones (POA&M) capability; the two are tracked jointly. CA-7(3) is claimed partial for the trend analysis over successive evaluation results that tells the program whether its application-layer control implementations and the cadence at which it checks them need to change, scoped to the STIG finding population rather than to the program's continuous monitoring process as a whole. CM-6 and CM-6(1) are deliberately not reopened: ASD STIG Compliance holds both for establishing the settings and evaluating conformance, and this outcome runs no second checklist evaluation, populating its register from the machine-readable result that outcome already emits. Findings tracked here also feed Unified Vulnerability Dashboard, which performs the automated cross-tool comparison of successive scan results under RA-5(6); what is added here is the POA&M binding and the reporting of that population against the program's tolerance rather than a second comparison engine. Cyber-Physical System (OT/ICS) is excluded from Deployment Type here and for the registry, deployment, dashboard, API, and evidence outcomes that follow, on the same basis Testing and Continuous Delivery and Continuous Certification to Field set out: these outcomes monitor the applications, registries, gateways, and release records of the delivery path those capabilities run, and control-system firmware and control logic reach the field by a path none of that machinery touches, so control-system software a program does build through this pipeline is monitored as ordinary application code rather than as a separate deployment type.
+
 ##### STIG Finding Register and Ongoing ConMon POA&M Linkage (Post-Deployment)
+
+- **Description:** Maintain the register of every open ASD STIG finding on the fielded application, carrying its severity, the release it was found in, its accepted deviation record where one exists, and the identifier of the POA&M item that owns its remediation.
+- **Control Type:** Documentation
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Moderate
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's CA-5 (partial) mapping. The linkage is the substance of the activity rather than the register: a finding that appears in the scan result and nowhere in the plan of action is the failure this exists to make impossible, and it is the ordinary result of two systems maintained by two people. Populate the register from the machine-readable evaluation output rather than by transcription, since a hand-kept register is accurate on the day it is built and diverges from the next scan onward. A finding closed by a code change and a finding closed by an accepted deviation are both closed and are not the same thing, so the register records which, because an assessor asked how many findings were fixed is asking about the first.
+
 ##### STIG Risk Trend Reporting and Escalation
+
+- **Description:** Report on a fixed cadence how the open STIG finding population changed since the last period, and escalate to the PMO ISSE and the ISSM any finding that passes its POA&M milestone or any severity band that accumulates above the program's documented tolerance.
+- **Control Type:** Process
+- **Cross-Cutting Discipline:** Visualize
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Periodic (Monthly)
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's CA-7(3) (partial) mapping, the reported trend being useful precisely because it answers whether the program's application-layer implementations and its checking cadence are keeping up rather than only how many items are open. Age is the field that carries the signal, since a stable count of open findings conceals whether the same items are being carried indefinitely or a steady flow is being worked and replaced. Escalation goes to the ISSM as well as the PMO ISSE because a milestone slip on an ATO condition is a change in the program's authorization posture, not an engineering scheduling matter.
+
 #### Trusted Registry ConMon Report
+
+- **Description:** Every push gate in this domain rests on an assumption nothing downstream verifies, that the environment pulls what it runs from the registry those gates protect. Verify continuously that deployed workloads resolve to the program's trusted registry and alert when an image arrives from anywhere else, because an operator deploying a manually pulled image bypasses container scanning, malware scanning, and signature verification in one step without failing any of them. What this report answers is where an artifact came from, not what is wrong with it.
+- **NIST Control Mapping:** SR-4 (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
+- **Affected Components:** Application/API, Compute, Storage/Database
+- **Security Impact:** High
+- **Supplemental Guidance:** SR-4 is claimed partial for the monitoring verb the base control names alongside documenting and maintaining provenance, applied to the deployed artifact at runtime; it is a fourth slice alongside Base Image Lineage Report, which captures the inherited base layers, SBOM Generation and Enrichment, which covers the components the program assembles, and Build Provenance and Attestation (SLSA), which covers how the build was performed, and it is distinct from all three in that those record provenance when the artifact is produced while this one checks that the thing actually running still has the provenance recorded for it. SR-4(2) is not reopened, the tracking and tracing of the base image chain being held by Base Image Lineage Report. CM-14 is deliberately not claimed: the signed-component obligation is already split across three slices held by Image Signing, Signed/Verified Pipeline Definitions, and Artifact Bundle Integrity Verification, and an image from an untrusted registry that happens to carry a valid signature is still the finding this outcome exists to raise, which is a source question rather than a signature question. CM-7(5) is not claimed either, software allowlisting being owned by Endpoint Protection, nor is CM-8(3), which Deployment Inventory Report holds for the deployed-component axis. Air-Gapped/Isolated is retained because the trusted registry in that posture is a mirror inside the enclave and the same verification applies, with the added failure mode of an image hand-carried across the transfer boundary and loaded directly onto a host, which is exactly the bypass this outcome is positioned to catch. Cyber-Physical System (OT/ICS) is excluded from Deployment Type on the capability-wide basis set out under STIG Risk Tracking.
+
 ##### Trusted Registry Source Validation
+
+- **Description:** Resolve the registry source of every running workload's image against the program's list of approved registries on an ongoing basis, and record each result against the deployment it describes.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's SR-4 (partial) mapping. Resolution has to be by registry host and image digest rather than by tag, since a tag is a mutable pointer that can be made to read like a trusted-registry reference while resolving to content the trusted registry never held. Where the platform supports an admission controller that enforces the registry allowlist, enforce there and treat this report as the assurance that the enforcement is switched on and covers every namespace, because a preventive control nobody verifies is indistinguishable from one that was disabled for a migration and never restored. Mirrored and proxy registries need an explicit decision recorded in the approved list, as a pull-through cache is a trusted registry only if the program says which upstreams it may cache from.
+
 ##### Non-Trusted Registry Usage Detection and Alerting
+
+- **Description:** Alert the security organization whenever a workload resolves to a registry outside the approved list, identifying the image, the namespace or host running it, and the identity that deployed it.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** The deploying identity is the field that determines what happens next, because the same alert means a broken pipeline configuration when it names a build service account and something else entirely when it names a person with cluster access. The alert routes into the Operate pillar's incident handling rather than into a build queue: an untrusted image running in a fielded environment has already bypassed every build-time control the program relies on, and treating it as a pipeline defect defers the only question worth asking, which is what else that path was used for. Suppressing repeat alerts for a known-benign source is a request to add that source to the approved list, decided and recorded there rather than in the alerting rule.
+
 #### Registry Hygiene Report
+
+- **Description:** Registries accumulate, since every build leaves an image behind and the ones nothing references any longer are still perfectly deployable. Detect stale and orphaned images against the program's retention rules, remove what has passed its window, and report standing conformance to those rules so the registry's contents remain a bounded and explainable set. Retention has a floor as well as a ceiling, because the prior versions a rollback depends on are precisely the ones an age-based cleanup takes first.
+- **NIST Control Mapping:** CM-2(3) (partial), SI-12 (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
+- **Affected Components:** Storage/Database, Application/API, Compute
+- **Security Impact:** Low
+- **Supplemental Guidance:** CM-2(3) is claimed partial for retaining a defined number of prior deployable versions to support rollback, the container-registry analogue of the enhancement's baseline-configuration-file subject, and it is partial because the versioned baseline and template artifacts themselves are retained in the source platform under the change-control outcomes of Development and Continuous Integration rather than in the registry. Citing the enhancement is deliberately not a reopening of CM-2, which is held at several disjoint scopes across Device and Infrastructure and by Runtime Security Baseline for the application release: the enhancement's subject is how many prior versions survive, which none of those claims addresses. SI-12 is claimed partial for managing and retaining the registry's stored content in accordance with the program's retention requirements and removing what has passed them; the control is unclaimed elsewhere in the framework and this outcome takes only the build-artifact slice, program-wide records management remaining the Manage pillar's. SI-12(3) is deliberately not cited: the disposal enhancement's techniques address sanitization to the point that recovery is infeasible, which is the Data domain's media and data disposal subject, whereas cleanup here is ordinary lifecycle deletion of build artifacts, and MP-6 is not claimed for the same reason. Security Impact is Low because an image left in the registry is not thereby deployable into a fielded environment, the deployment gates and admission checks standing between the two, but it is not negligible either, since an orphaned image can carry embedded credentials and unpatched libraries indefinitely and no scanner reports on what nothing references. Cyber-Physical System (OT/ICS) is excluded from Deployment Type on the capability-wide basis set out under STIG Risk Tracking.
+
 ##### Stale/Orphaned Image Detection and Cleanup
+
+- **Description:** Identify images that no running deployment or tagged release references and that fall outside the retention window, and delete them on a scheduled basis once no rollback target depends on them.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Periodic (Monthly)
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the disposal half of the outcome's SI-12 (partial) mapping. The check is reference-based first and age-based second, because deleting by age alone is how a program discovers during an incident that the version it needs to roll back to is gone. Reachability is computed from the observed deployment state Deployment Inventory Report collects rather than from what the pipeline believes it deployed, since an image still running somewhere the pipeline has forgotten about is the one case where the two answers differ and the only case that matters. An image and the signature, SBOM, and attestations that reference it are removed together, as an attestation whose subject no longer exists is a dangling record that will eventually be read as evidence of something.
+
 ##### Registry Retention Policy Compliance Reporting
+
+- **Description:** Report registry contents against the program's documented retention rules, showing which repositories exceed their window, which have fallen below the minimum rollback depth, and what was removed in the period.
+- **Control Type:** Documentation
+- **Cross-Cutting Discipline:** Visualize
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Periodic (Quarterly)
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's CM-2(3) (partial) mapping, the rollback-depth column being the part of the report the enhancement is actually about. The retention rules are a documented program decision recorded alongside the other release and gate criteria rather than a setting discovered by reading the registry's configuration, since a rule that exists only as a tool setting cannot be assessed against and gets changed to make a cleanup job finish. Reporting what was removed matters as much as reporting what remains, because a deletion of something still referenced is the failure mode of this capability and it is silent unless the report names it.
+
 #### Deployment Inventory Report
+
+- **Description:** Knowing what the program authorized for deployment is a different question from knowing what is deployed, and only the second one can be put to a running environment. Collect the application versions actually running in each environment directly from the platforms running them, compare that observed state against the record the certification gate created, and raise every difference as drift. A version nobody authorized, an environment nobody expected, and a release still serving traffic months after its successor shipped are all invisible in the authorized record and obvious in the observed one.
+- **NIST Control Mapping:** CM-8(2) (partial), CM-8(3) (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
+- **Affected Components:** Application/API, Compute
+- **Security Impact:** Moderate
+- **Supplemental Guidance:** CM-8(2) is claimed partial for the automated maintenance of inventory currency and accuracy from observed runtime state, a dimension none of the existing CM-8 claimants holds: Application Registration and Inventory Logging records under CM-8(1) what the deployment declared it was installing, and Asset Inventory and Discovery and OT/Legacy Passive Protocol-Aware Discovery hold the base-control obligation for the device and platform estate, so what is added here is the environment's own account of which application release it is running. It is partial because that account covers the application-deployment axis rather than the full component inventory the enhancement contemplates. CM-8(3) is claimed partial as a third independent slice of automated unauthorized-component detection, split by subject rather than by mechanism from the active discovery Asset Inventory and Discovery performs and the passive protocol-aware fingerprinting its OT sibling performs: an unauthorized application version running on a fully inventoried, fully managed, fully compliant host is invisible to both of those and is precisely what drift detection here surfaces. CM-8 base and CM-8(1) are deliberately not reopened, and CM-8(4) is held full by Resource Tagging and Ownership Strategy, so the ownership attribution on a drift finding is resolved through that taxonomy. CM-2 and CM-6(1) are likewise not reclaimed: Runtime Security Baseline evaluates a candidate release against the baseline before it ships, which is a settings-conformance question about a specific release, while this outcome asks which release is present at all, and a release that passed that check remains drift if it is running where it was never authorized to run. CA-7 is not claimed here, the application status reporting slice of the base control being held by Unified Vulnerability Dashboard. Cyber-Physical System (OT/ICS) is excluded from Deployment Type on the capability-wide basis set out under STIG Risk Tracking.
+
 ##### Deployed Version/Environment Inventory Collection
-##### Inventory Drift Detection (expected vs. actual deployment state)
-#### Unified Vulnerability Dashboard [V]
+
+- **Description:** Collect the running application version, image digest, environment, and host or namespace from each deployment platform continuously, and write the result into the program's authoritative inventory as observed state held alongside the authorized record.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's CM-8(2) (partial) mapping. Observed and authorized state are stored as separate fields on the same inventory record rather than one overwriting the other, because an inventory that accepts whatever the environment reports as the truth has stopped being able to detect drift and has become a mirror of it. Collection reads the platform's own API rather than the pipeline's record of what it deployed, since the pipeline can only report what it believes it did and every interesting divergence is a case where that belief is wrong. In an air-gapped enclave the collection runs inside the boundary and its output crosses out with the program's other reporting, which makes collection frequency the constraint rather than reachability.
+
+##### Inventory Drift Detection
+
+- **Description:** Compare observed deployment state against the authorized record on every collection cycle, and raise each unmatched version, unexpected environment, and missing deployment as a drift finding routed for disposition.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's CM-8(3) (partial) mapping. Three drift classes deserve different handling and are worth separating in the finding: a version running that was never authorized, an authorized version running somewhere it was not authorized to run, and an authorized deployment that has silently disappeared. The first is a potential incident and routes to incident handling, the second is a configuration failure that routes to the owning team, and the third is an availability question the program may already know about. The disposition that must never be available is closing a drift finding by updating the authorized record to match what was found, which converts a drift detector into an inventory refresher and produces a permanently clean report.
+
+#### Unified Vulnerability Dashboard
+
+- **Description:** Each scanning and testing outcome in this domain reports truthfully about one narrow surface, and none of them describes the application, which is why an engineer asked what is currently open against a fielded system has to visit eight consoles to answer. Aggregate the findings those outcomes produce into one continuously updated store, correlate them so that one weakness reported by three tools is one item and an exposure path that exists only across tools becomes visible, and present the result as a prioritized view the program's stakeholders read instead of the individual tools. What this outcome holds is the standing posture of the fielded portfolio rather than a certification decision about any single release.
+- **NIST Control Mapping:** RA-5(6) (full), RA-5(10) (full), CA-7 (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
+- **Affected Components:** Application/API, Compute, Storage/Database
+- **Security Impact:** Moderate
+- **Supplemental Guidance:** RA-5(6) is claimed full for the automated comparison of the results of successive scans, which this outcome centralizes for the whole domain, and RA-5(10) is claimed full for correlating the output of the program's scanning tools to determine the presence of multi-vulnerability and multi-hop exposure, which is the substance of the aggregation activity rather than a byproduct of it. Both enhancements are unclaimed elsewhere in the framework, so this outcome opens them cleanly: the several RA-5 base claimants, Container Scanning, DAST, Dependency Review, Endpoint Detection, and Vulnerability and Patch Management, each cite the base explicitly on the grounds that RA-5's enhancements address cadence, breadth and depth, privileged access, and trend analysis rather than the scanning surface they establish, and RA-5(4) is held full by External Attack Surface Management and is not reopened. No RA-5 base claim is taken here, because this outcome performs no scanning of its own and claiming the base would double-count surfaces its inputs already hold. CA-7 is claimed partial for the security status reporting element of the base control, scoped to the application portfolio's vulnerability posture, an independent slice alongside the identity and account-management slice AMP Compliance Verification holds, with program-wide continuous monitoring across all control families remaining the Operate pillar's. The separation from Deployment Risk Threshold Evaluation is stated from that outcome's side and holds from this one: both read the same tool output, but that outcome computes a score bound to one candidate release and consumed once by the gate deciding whether to field it, while this one maintains the continuing view of what is open across everything already fielded, and a view that changes as findings arrive cannot serve as the record of what was known at the moment a release was certified. STIG results reach this view through the register STIG Risk Tracking maintains, and this outcome determines nothing about a finding that its sources did not already determine. Cyber-Physical System (OT/ICS) is excluded from Deployment Type on the capability-wide basis set out under STIG Risk Tracking.
+
 ##### Vulnerability Data Aggregation Across Scanning Tools
-##### Unified Risk Scoring and Prioritization View [V]
-##### Dashboard Access and Stakeholder Reporting [V]
+
+- **Description:** Ingest the machine-readable output of every scanning and testing outcome in the domain into a common finding schema, deduplicate the findings that describe the same weakness in the same component, and correlate across sources so that exposure paths no single tool reports become visible.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** High
+- **Cost:** One-Time: High; Recurring: Moderate
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This activity carries the outcome's RA-5(6) and RA-5(10) mappings. Normalization is where the build succeeds or fails, and the hard part is component identity: without a common identifier such as a package URL, a CPE, or an image digest, the same vulnerable library reported by the dependency scanner, the image scanner, and the SBOM tooling stays three findings, and a count that triples when a tool is added measures tool coverage rather than risk. Scan results are stored per run and appended rather than overwritten, because the trend comparison the outcome claims requires the prior run to still exist. A tool that cannot emit machine-readable output cannot participate at all, the same constraint the release gate's scoring model imposes upstream, which makes it a tool-selection requirement rather than a problem to be solved here. It is Automate rather than Visualize because this is the ingestion and correlation pipeline underneath the views its sibling activities present, and it produces no view of its own.
+
+##### Unified Risk Scoring and Prioritization View
+
+- **Description:** Present the aggregated findings as a ranked view driven by exploitability, reachability, asset criticality, and remediation-clock status, so that the order the list is worked in reflects program risk rather than raw severity counts.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Visualize
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** The weighting reuses the model Risk Scoring Model Definition documents for the release gate rather than introducing a second one, because a program with two risk scores that disagree has neither, and the difference between the two uses is what the score is computed over and when, not how a finding is weighed. Ranking has to be actionable to be worth building, which means the top of the list resolves to a component, an owner, and a fix rather than to a severity band; a view whose first screen is a set of counts sends every reader back to the tool that produced them. Criticality is read from the application records Application Registration and Inventory Logging maintains rather than estimated here.
+
+##### Dashboard Access and Stakeholder Reporting
+
+- **Description:** Give the PMO ISSE, ISSM, development teams, and the AO scoped access to the cut of the view each one needs, and issue a recurring posture report generated from the same data so the program's written status statements and its dashboard cannot disagree.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Visualize
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Periodic (Monthly)
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's CA-7 (partial) mapping, the reporting element of the base control being what turns an available view into a delivered status. Audiences need genuinely different cuts, a development team wanting its own components with fixes attached and the AO wanting the portfolio's aging and trend, and serving both from one screen produces a screen neither reads. Access is scoped rather than open, because a complete, current, ranked list of what is exploitable in a fielded system is a targeting document, and the same aggregation that makes it useful to the program makes it useful to anyone else who reaches it. The recurring report is generated from the store rather than assembled by hand, so the figures briefed and the figures displayed have one source.
+
 #### Runtime API Inventory and Governance
+
+- **Description:** Schema-driven testing can only attack the interfaces a schema declares, so the endpoints that matter most are often the ones no contract mentions: the debug route left enabled, the internal service quietly reachable from outside, the version-one API nobody retired. Discover the APIs actually answering requests in the running environment, reconcile them against the declared contract, and enrich every surviving entry with the owner, data classification, and authentication method that determine how it must be governed. Then hold the environment to that inventory at the gateway, so an interface that is not in it does not remain reachable.
+- **NIST Control Mapping:** SA-11(6) (partial), CM-7(1) (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
+- **Affected Components:** Application/API, Network Infrastructure
+- **Security Impact:** High
+- **Supplemental Guidance:** SA-11(6) is claimed partial as the completion of the forward reference API Security Testing makes: that outcome reviews the exposed interfaces a schema declares before deployment and defers the undeclared ones here, and the two are tracked jointly before the enhancement can be treated as satisfied. CM-7(1) is claimed partial as a third independent claimant of the review-and-disposition function, disjoint in surface from both existing ones: Unapproved Service Usage Monitoring and Alerting enumerates running services on agentable hosts against the permitted-service policy, and Insecure Services and Protocols observes protocols on the wire, while an undeclared HTTP route inside an authorized application, served by an authorized process over an approved protocol, is invisible to both and is exactly what this outcome identifies; the retire-or-govern disposition is owned here, following the independent-claim pattern those two outcomes established. AC-3 and AC-6 are deliberately not claimed for the gateway enforcement, since the gateway enforces authorization the Identity domain establishes rather than establishing any of it, the same position API Security Testing takes, and the SC-5 family is not reopened for rate limiting. CM-8(4) is not claimed for the ownership field, the accountability enhancement being held full by Resource Tagging and Ownership Strategy, which the API record reconciles to rather than duplicating. AC-4 and its enhancements are not claimed either: the Network domain's data-flow claims govern flows between security domains, whereas this outcome's subject is which interfaces exist, who owns them, and whether they were ever declared. Cyber-Physical System (OT/ICS) is excluded from Deployment Type on the capability-wide basis set out under STIG Risk Tracking.
+
 ##### Shadow/Undocumented API Discovery
-##### API Inventory Enrichment (ownership, data classification, authentication method)
+
+- **Description:** Discover the API endpoints actually serving traffic by observing gateway, service-mesh, and load-balancer telemetry, and flag every route no published schema declares as an undocumented interface requiring disposition.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** High
+- **Cost:** One-Time: High; Recurring: Moderate
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This activity carries both of the outcome's mappings. Discovery works by observation rather than interrogation, because an endpoint that answers only its own callers, is reachable only from inside the mesh, or responds only to an undocumented header will never appear in a crawl and will appear in traffic the first time it is used. Superseded API versions are the most common finding and the easiest to wave through, and they are also where the weakest authorization logic in the application usually lives, since the reason the version was replaced is frequently the reason it should not still be answering. A route seen once and never again is still a finding, as an endpoint used annually is exposed continuously.
+
+##### API Inventory Enrichment
+
+- **Description:** Record for each inventoried API its accountable owner, the classification of the data it carries, and the authentication and authorization method it enforces, drawing those values from the taxonomies the program already maintains rather than defining new ones.
+- **Control Type:** Documentation
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** These three fields are recorded because each answers a different question asked under time pressure: who to call, what was exposed, and whether it was exposed to anyone at all. Classification comes from the Data domain's assignment and ownership from the taxonomy Resource Tagging and Ownership Strategy defines, so the API record points at those rather than restating them. An API whose authentication method is recorded as unknown is not an API with no authentication, it is an API nobody has looked at, and the two are worth distinguishing in the record because the second is a task and the first is a finding. The cadence is event-driven because these values change when ownership moves, when the data handled changes, or when the authentication method is altered, none of which follows a calendar.
+
 ##### API Gateway Runtime Policy Enforcement
+
+- **Description:** Enforce at the gateway that every reachable route is an inventoried one, applying the authentication, authorization, and rate-limiting policy its inventory record specifies and refusing traffic to routes with no record.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** High
+- **Cost:** One-Time: High; Recurring: Moderate
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** Default-deny at the gateway is what converts the inventory from a report into a control, since without it the discovery activity produces a list that grows faster than anyone retires from it. Roll out in observe-then-enforce order, running the policy in report mode long enough to find the legitimate routes the inventory is missing, because a default-deny switched on against an incomplete inventory takes production down and teaches the program to leave it off. Policies are expressed through the same engine Policy-as-Code Evaluation deploys rather than as gateway-specific configuration, which keeps one statement of the rule rather than one per gateway. It is Level 2 because the mandatory obligation is that undeclared interfaces be found and dispositioned, which discovery and enrichment satisfy, while enforcement is what makes their recurrence structurally difficult; an application reached without a gateway in front of it satisfies the outcome through discovery and disposition alone and records that architectural fact rather than leaving the activity open.
+
 #### Vulnerability Disclosure Program
+
+- **Description:** Someone outside the program will eventually find a weakness in something the program fields, and the only variable is whether they have a way to report it. Publish a disclosure policy stating what the program authorizes a researcher to test, what it commits to in return, and where a report goes, then triage what arrives against a defined clock and coordinate publication with the reporter. A finding that arrives through an unclear or unanswered channel does not disappear, it goes somewhere else.
+- **NIST Control Mapping:** RA-5(11) (full)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Cyber-Physical System (OT/ICS)
+- **Affected Components:** Application/API
+- **Security Impact:** Moderate
+- **Supplemental Guidance:** RA-5(11) is claimed full because the enhancement's obligation, establishing a public reporting channel for vulnerabilities in the organization's systems and components, maps onto this outcome part for part, and it is unclaimed elsewhere in the framework, so this outcome opens it cleanly. RA-7 is deliberately not claimed: a validated report is dispositioned through the remediation prioritization Vulnerability and Patch Management holds and the risk-acceptance path Deployment Risk Threshold Evaluation holds, and this outcome supplies the finding rather than a third slice of the response. This is distinct from Penetration Testing, which holds CA-8 for testing the program commissions against a scope it defined and scheduled, whereas reports here arrive unscheduled from parties under no engagement, which is what makes the intake channel and the response clock the substance of the control. IR-6 is not claimed for the intake channel either, since an externally reported weakness is a finding until validation shows it was exploited, at which point handling transfers to the Operate pillar's incident process rather than remaining here. Applicability is worth deciding explicitly during tailoring: a program whose entire footprint is isolated from public networks offers a researcher nothing to discover or test, and the AO is likely to tailor RA-5(11) out on that basis, which is why Air-Gapped/Isolated is excluded from Deployment Type and is the one exclusion in this capability resting on external reachability rather than on the delivery path. Cyber-Physical System (OT/ICS) is included, unlike the rest of this capability, because a researcher's report is not bounded by the delivery path the program's own tooling instruments: a finding concerning fielded control-system software arrives through the same channel and is triaged through the same workflow as any other.
+
 ##### Vulnerability Disclosure Policy Publication and Researcher Intake Channel
+
+- **Description:** Publish a disclosure policy naming the systems in scope, the testing a researcher is authorized to perform, the program's response commitments, and a monitored intake channel, and operate that channel so a report reaches a named recipient rather than an unread mailbox.
+- **Control Type:** Documentation
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's RA-5(11) (full) mapping. The safe-harbor statement determines whether the channel is ever used, because a researcher weighing whether to report a finding to a Government program is weighing legal exposure, and a channel published without that assurance collects very little. Where researchers look is where the policy has to be, which in practice means a security.txt file at the well-known path and the program's public site rather than a page reachable only from an internal portal. Scope and authorization language is settled with counsel and the PSO before publication, since stating what testing is authorized against a Government system is not a determination the PMO ISSE makes alone. The channel is continuous because it is operated rather than issued, and the policy itself is revised when the program's external footprint changes.
+
 ##### Reported Finding Triage and Disposition Workflow
+
+- **Description:** Validate each received report against the fielded system within a defined acknowledgment and triage window, rate it using the program's existing severity scheme, and route confirmed findings into the same remediation and POA&M path an internally discovered finding takes.
+- **Control Type:** Process
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Moderate
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** The clock is the commitment the program is judged on, and a published five-day acknowledgment answered in six weeks has produced a finding about the program rather than closed one about the system. Duplicate, out-of-scope, and non-reproducible reports receive a written disposition too, because the reporter cannot tell the difference between a report that was assessed and rejected and one that was never read, and only one of those outcomes keeps the channel working. Confirmed findings enter the existing remediation register rather than a parallel one, so a researcher-reported issue and a scanner-reported issue compete for the same capacity on the same terms instead of being worked on urgency of embarrassment.
+
 ##### Researcher Acknowledgment and Coordinated Disclosure Timeline
-#### Compliance Evidence Collection Automation [A]
-##### Automated Evidence Artifact Collection and Control Tagging [A]
+
+- **Description:** Agree a disclosure date with the reporter at triage, keep them informed as remediation proceeds, and credit them at publication unless they decline.
+- **Control Type:** Process
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** The timeline is negotiated rather than imposed, since the reporter is under no obligation to wait and the only leverage the program has is the credibility of its own progress reporting. A classified or otherwise restricted program will be unable to confirm details publicly, which is a reason to agree early what can and cannot be said rather than to go quiet, because silence is what converts a coordinated disclosure into an uncoordinated one. Credit costs the program nothing and is most of what a researcher is working for, and a program that withholds it will find its next finding published before it is reported.
+
+#### Compliance Evidence Collection Automation
+
+- **Description:** The artifacts an assessor asks for already exist across this domain as scan results, gate decisions, approval records, attestations, and conformance reports, scattered across the tools that produced them and accurate only as of the day each was generated. Collect those artifacts automatically as they are produced, tag each to the control or controls it supports, and track how current each one is so an expired artifact surfaces before an assessor finds it. This is the Application domain's feed into the Manage pillar's program-level evidence repository rather than a second repository standing beside it.
+- **NIST Control Mapping:** CA-7(6) (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
+- **Affected Components:** Application/API, Storage/Database
+- **Security Impact:** Moderate
+- **Supplemental Guidance:** CA-7(6) is claimed partial for ensuring the accuracy, currency, and availability of monitoring results through automated mechanisms, scoped to the evidence the Application domain's capabilities produce; the Manage pillar's Compliance Evidence Collection and Retention capability aggregates this and the other pillars' feeds into the program-level repository and owns retention, and the two are tracked jointly. The control tagging performed here records which control an artifact was produced in support of, in the same design-intent sense the NIST Control Mapping field carries throughout the outline (Section 5.4); it does not make the artifact compliance evidence on its own, and the implementation statements, assessment results, and control status that constitute the evidentiary record remain in the separately maintained JSIG traceability artifact and the SSP this pipeline feeds. CA-5 and PM-4 are not claimed, the plan of action being the Manage pillar's process with the application-layer STIG slice held by STIG Risk Tracking, and CA-7(1) is not claimed because collecting an artifact automatically is not an independent assessment of it. SI-12 is not claimed here either: the retention half of the evidence lifecycle belongs to the Manage pillar's repository, and the SI-12 slice this capability does hold is the registry housekeeping under Registry Hygiene Report. Cyber-Physical System (OT/ICS) is excluded from Deployment Type on the capability-wide basis set out under STIG Risk Tracking.
+
+##### Automated Evidence Artifact Collection and Control Tagging
+
+- **Description:** Collect each evidence artifact the domain's capabilities emit at the moment it is produced, store it with the release, environment, and timestamp it describes, and tag it to the control or controls that artifact supports.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** High
+- **Cost:** One-Time: High; Recurring: Moderate
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This activity carries the outcome's CA-7(6) (partial) mapping. Collecting at production time is the whole distinction between this and an evidence drill: an artifact regenerated the week before an assessment demonstrates that the tool still runs, not that the control operated across the period being assessed, and the second is what was asked. Tags are derived from the NIST Control Mapping values the outline's outcomes already carry rather than assigned by hand per artifact, which keeps one statement of what supports what and makes a mapping change propagate instead of being re-entered. Artifacts are stored immutably with their generating context, since an evidence record that can be edited after the fact is worth exactly what its weakest write permission allows.
+
 ##### Evidence Freshness/Staleness Tracking
+
+- **Description:** Assign each evidence type a validity window derived from the cadence of the activity that produces it, and flag every artifact and every control whose most recent artifact has passed that window.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the currency dimension of the outcome's CA-7(6) (partial) mapping. The signal worth acting on is at the control rather than at the artifact, because a control whose most recent evidence is nine months old is indistinguishable, from outside, from a control that stopped operating nine months ago, and that is the finding the program wants to reach before an assessor does. Validity windows are read from each producing activity's own ConMon Activity value rather than set independently, so a quarterly review produces evidence that expires quarterly and nobody has to maintain a second schedule. A control with no artifact at all is a distinct and more serious state than one with a stale artifact, and the tracking reports the two separately.
+
 ##### Evidence Export Pipeline (feeds separately-maintained RMF traceability artifact)
+
+- **Description:** Export the tagged, current evidence set in a structured format the program's traceability artifact and its assessors consume directly, on a defined cadence and on demand ahead of an assessment.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Periodic (Quarterly)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** The export exists because the FSSDF is not the traceability artifact and is not becoming one: this pipeline hands design-intent mappings and the artifacts behind them to the record that carries implementation statements and control status, and the boundary is what keeps the outline architectural. OSCAL is where the format decision earns its keep, since a structured control-oriented export is consumable by the traceability artifact, the SSP tooling, and an assessor's own tools without a transcription step at each hop. The flow is one-way: a correction belongs in the system that produced the artifact and re-exports from there, because an evidence set edited downstream and an evidence set exported upstream will disagree, and the disagreement will be found during an assessment.
+
 ## Machine Learning
 
 Machine Learning addresses the security of machine learning systems across their full lifecycle, carrying the development-to-deployment discipline established for conventional software into risks that are specific to ML. Threats such as data poisoning, model extraction, adversarial inputs, and membership inference are not covered by a conventional application security program, so this domain treats them directly. Its scope spans scoping and design, data engineering, experimentation, training pipeline security, continuous training, model serving, validation, certification to field, and operational monitoring. Data-engineering and training controls guard the integrity of training data and pipelines through poisoning detection, label and dataset lineage verification, and signed artifacts and AI bills of materials, while several controls inherit provenance and classification decisions from the data pillar rather than redefining them. Serving and validation controls protect the deployed model through input and output validation, extraction and abuse monitoring, jailbreak and prompt-injection testing, adversarial robustness testing, and red teaming. Operational monitoring then tracks model and data drift and sustains registry hygiene, closing the loop back to retraining when the model's behavior moves away from its validated baseline. Where an AI system acts autonomously on the program's behalf rather than only answering a request, the bounded, attributable identity that governs what it may do is an identity concern rather than a model concern, and lives in the Identity domain's AI Agent Identities (complements machine learning domain's serving and validation controls) rather than being redefined here.
