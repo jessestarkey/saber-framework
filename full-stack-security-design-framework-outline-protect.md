@@ -6421,19 +6421,153 @@ Scoping, Requirements, and Design settles what an ML system is allowed to be bef
 - **Supplemental Guidance:** This activity carries the outcome's SA-15(2) (partial) mapping. ML findings route to owners in more directions than their application counterparts do, which is the practical difference from the equivalent activity in the Application domain: a poisoning finding lands on the data engineering work, an extraction finding on whoever controls the serving interface, and a base model trust finding on the selection decision, so an unassigned finding here usually means the owner has not been worked out rather than that the finding is low severity. Findings that change what the model must withstand, rather than how it is built, are also routed to Robustness Requirements Definition.
 
 ### Data Engineering
+
+Data Engineering is where the decisions the preceding capability recorded stop being requirements and start being enforced, applied to the corpus itself as it is sourced, ingested, and staged for training. Its outcomes guard four properties of that corpus: that the samples come from origins the program has agreed to trust and carry no adversarially seeded content, that the labels attached to them are what a legitimate labeling process produced, that the personal information the privacy baseline restricted is transformed before a model can learn it, and that the exact dataset state behind any given training run can be identified afterward. All of it runs upstream of the training run, because a defect admitted at this stage is not repaired by anything the training, validation, or serving capabilities do later: it is fitted into the weights, and removing it means retraining from a clean corpus.
+
 #### Data Poisoning Prevention and Detection
+
+- **Description:** A poisoned corpus yields a model that behaves correctly on everything an evaluator thinks to test and incorrectly on the one input the adversary selected, so training data has to be handled as untrusted input rather than as program data. Restrict ingestion to sources inside a declared trust boundary, screen candidate datasets for the statistical signatures that seeded or manipulated samples leave behind, and hold suspect samples out of the run instead of letting a scheduled retrain consume them. Detection alone is not the control here: the boundary that limits what can reach the pipeline at all is what makes the screening tractable.
+- **NIST Control Mapping:** SI-7(1) (partial), SI-7(5) (partial), SI-10(5) (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Cyber-Physical System (OT/ICS), Air-Gapped/Isolated
+- **Affected Components:** ML Model/Artifact, Storage/Database, Compute
+- **Security Impact:** High
+- **Supplemental Guidance:** SI-10(5) is claimed partial for restricting training data ingestion to registered sources and approved serialization formats, and it is the first SI-10 enhancement claimed anywhere in the framework. It deliberately does not reopen the SI-10 base, which is already held at two runtime scopes, Web Application Firewall for edge request filtering and API Security Testing for pre-deployment verification of an application's own validation: training data ingestion is a third and entirely separate input surface, arriving as bulk datasets on a pipeline schedule rather than as requests on a socket, and the enhancement's trusted-source-and-approved-format mechanism describes it more precisely than the base's general intent. SI-7(1) is claimed partial for the integrity check performed on a candidate corpus before it is admitted to a run, split by subject from the Device and Infrastructure domain's Endpoint File Integrity Monitoring, which carries the same enhancement for a host's file, directory, and registry surface; the two share the enhancement and share nothing operationally, and both are tracked together. SI-7(5) is claimed partial for the automated quarantine and run-halt that follow a discovered integrity violation, an enhancement unclaimed elsewhere in the framework. SI-4 is deliberately not claimed despite the family's superficial fit: every SI-4 slice in this file monitors a live system for events and indicators as they occur, whereas this outcome inspects a static dataset at rest before it is used, and stretching the family to cover corpus screening would blur a distinction the Operate pillar depends on. This outcome is also distinct from the Validation and Continuous Delivery capability's Data Poisoning Testing, which measures how susceptible a trained model is to poisoning as an attack technique, and from the Continuous Training capability's Retraining Data Integrity Checks, which applies to the feedback data of an already fielded model. Cyber-Physical System (OT/ICS) is included on the domain-wide basis set out under Privacy Requirements Definition, which extends cleanly to this capability because training happens upstream of and independently of where the resulting model is fielded.
+
 ##### Training Data Source Validation and Trust Boundary Definition
+
+- **Description:** Draw the trust boundary around the training data pipeline, register every approved source with its owner and ingestion path, and reject at ingestion any dataset that does not resolve to a registered source in an approved serialization format.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's SI-10(5) (partial) mapping and is tagged Automate because the source check runs as an enforced condition in the ingestion path rather than as a review someone performs on a dataset request. It consumes rather than duplicates the Data domain's Data Provenance and Lineage Verification: that outcome establishes where a dataset came from, and this one decides which origins the ML pipeline will accept and enforces the decision. Scraped and community-hosted corpora are the case worth deciding explicitly rather than by default, since a dataset anyone can contribute to is a source with no owner to hold accountable. Format restriction belongs here alongside source restriction because a dataset serialized in a format that executes code on load is a compromise of the pipeline itself before it is ever a poisoning question.
+
 ##### Statistical/Anomaly-Based Poisoning Detection
+
+- **Description:** Screen each candidate corpus for the distributional, nearest-neighbor, and duplication signatures that seeded or manipulated samples produce, and flag the individual samples and clusters that fall outside the expected profile for adjudication.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** High
+- **Cost:** One-Time: Moderate; Recurring: Moderate
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This activity carries the outcome's SI-7(1) (partial) mapping, and its cadence is driven by the assembly of a candidate corpus rather than by a calendar. It is Level 2 rather than Level 1 because the detection is probabilistic and a clean baseline is needed before any deviation means anything, whereas the source restriction its sibling performs is deterministic and is the mandatory floor. A negative result is not evidence of a clean corpus: a well-constructed backdoor trigger can occupy a fraction of a percent of the samples and sit comfortably inside the expected distribution, which is why this screen is a second layer behind the trust boundary rather than a substitute for one.
+
 ##### Poisoned Sample Quarantine and Retraining Trigger
+
+- **Description:** Hold flagged samples out of the training set automatically and fail the run rather than training on a corpus pending adjudication, and open a retraining decision for any already-trained model whose corpus a later screen finds contaminated.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's SI-7(5) (partial) mapping, the automated-response dimension that separates a detection capability from a control. The backward-looking half is the one programs omit: excluding a sample from the next run does nothing about the model already serving traffic that learned from it, and answering which models those are depends on Dataset Lineage and Version Control's record of which snapshot fed which run. Quarantined samples are retained rather than deleted, since a suspected poisoning attempt is evidence and its pattern is what tunes the screen that missed the rest of it.
+
 #### Label Integrity Verification
+
+- **Description:** Labels are the supervision signal, so a corrupted label set teaches the wrong answer as effectively as a corrupted sample does, and it costs an adversary or an underperforming vendor considerably less to produce. Establish which labeling services, tools, and annotator populations the program accepts label output from and how their submissions are authenticated, then audit each labeled dataset for the schema violations, annotator disagreement, and class-level anomalies that degraded or manipulated labeling leaves behind. This is also the failure most likely to arrive without an attacker, since an annotation contract measured on throughput erodes quietly and the model absorbs the result either way.
+- **NIST Control Mapping:** SI-10 (partial), SR-6 (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Cyber-Physical System (OT/ICS), Air-Gapped/Isolated
+- **Affected Components:** ML Model/Artifact, Storage/Database
+- **Security Impact:** Moderate
+- **Supplemental Guidance:** SI-10 is claimed partial for checking the validity of the label values entering the training pipeline, a third slice of the base control alongside Web Application Firewall's edge request filtering and API Security Testing's pre-deployment verification, all three tracked together. The base is cited rather than an enhancement because SI-10(5) is held by the sibling outcome Data Poisoning Prevention and Detection for the source-and-format dimension of the same ingestion path, and none of the remaining enhancements, which address manual override, error resolution, predictable behavior, timing interactions, and injection prevention, describe semantic label validity more precisely than the base's check-the-validity-of-information-inputs intent. SR-6 is claimed partial for the assessment of an external labeling supplier, a second slice alongside the model-supplier assessment Model Selection and Justification holds, with the base cited for the reason that outcome already recorded, SR-6(1) addressing testing and analysis of delivered elements rather than review of the supplier. Security Impact is Moderate rather than High because most label corruption degrades measured accuracy in ways evaluation surfaces on its own, whereas the targeted case designed to survive evaluation is a poisoning pattern the sibling outcome screens for; the two screens run over the same corpus and neither subsumes the other, since one asks whether a sample belongs and the other whether its label does. Cyber-Physical System (OT/ICS) is included on the basis set out under Data Poisoning Prevention and Detection.
+
 ##### Labeling Source/Pipeline Trust Verification
+
+- **Description:** Establish which labeling services, tools, and annotator populations the program accepts labels from, assess each external labeling supplier against the program's supply chain criteria, and authenticate label submissions to the source that produced them.
+- **Control Type:** Process
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Annual)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Moderate
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's SR-6 (partial) mapping. Outsourced and crowdsourced annotation is the normal case for anything at corpus scale, which puts an anonymous, high-turnover population in direct control of what a model is taught, and the assessment records what the supplier will attest to about its annotators and its own access controls rather than assuming an answer. Authenticating the submission path matters as much as vetting the supplier, because without it a relabeling performed by an unauthorized party is indistinguishable from a legitimate correction, and label edits arrive continuously in a way the original delivery does not.
+
 ##### Label Consistency/Anomaly Auditing
+
+- **Description:** Audit each labeled dataset for values outside the declared label schema, disagreement between annotators on the same item, and class distributions that deviate from the expected baseline, and return the failures for relabeling before the dataset is released to training.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's SI-10 (partial) mapping and is tagged Automate because the audit runs as a gate on dataset release rather than as a sampling review an engineer performs by hand. Overlapping a portion of items across annotators, and seeding a holdout of items whose correct label is already known, are what make disagreement and degradation measurable at all; an audit run only against the delivered labels can find schema violations but cannot find a labeler who is consistently and confidently wrong. Class distribution deviation is the cheapest of the three signals and the one most likely to catch a label-flipping attempt, since flipping enough labels to move a model's decision boundary also moves the class balance it was expected to have.
+
 #### Training Data Privacy Controls
+
+- **Description:** The privacy requirements baselined during design take effect here, at the point where records become training inputs and remain recoverable only until the weights are fitted. Apply the de-identification, masking, generalization, or differential privacy technique that baseline assigned to each data category before a corpus reaches a training run, and restrict the raw, pre-transformation stores to the narrow population with a demonstrated need to work with unredacted records. Those raw stores are the highest-value target in the pipeline, since they hold the originals of everything every downstream consumer only ever sees transformed.
+- **NIST Control Mapping:** AC-3(11) (partial), SI-19 (partial), SI-19(4) (partial), SI-19(6) (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Cyber-Physical System (OT/ICS), Air-Gapped/Isolated
+- **Affected Components:** ML Model/Artifact, Storage/Database, Identity Platform
+- **Security Impact:** High
+- **Supplemental Guidance:** The three SI-19 citations are the applying half of the joint claim Privacy Requirements Definition opened from the deciding side: that outcome determines which technique and which parameters apply to each data category, and this one executes them against the corpus. SI-19 is partial for the de-identification actually performed, SI-19(4) partial for the removal, masking, or replacement of direct identifiers as executed, and SI-19(6) partial for the differential privacy mechanism applied at the parameters the baseline set; neither outcome is independently sufficient for any of the three, and both are tracked together before any of them can be treated as satisfied. AC-3(11) is claimed partial for restricting access to the repositories holding raw, pre-transformation training data as a designated information type, which is the enhancement's exact mechanism, and it is the first AC-3(11) claim in the framework, distinct from AC-3(2) held by AI Agent Identities, AC-3(7) held by the privileged and non-privileged access control outcomes, and AC-3(13) held by Adaptive, Risk-Based Access Control. AC-6 is deliberately not reopened: the framework's least-privilege joint claim governs which entitlements a principal holds in general, whereas the claim here is the designation of a specific repository class as restricted, which is what the enhancement addresses. SC-28 is likewise not claimed, encryption of these stores at rest being the Data domain's, and the detection patterns and sensitivity labels this outcome's scanning consumes come from that domain's DLP and classification tooling rather than from a second stack fielded here, which is what the heading annotation on the first activity records. Cyber-Physical System (OT/ICS) is included on the basis set out under Data Poisoning Prevention and Detection, and it is not a marginal case: imagery and telemetry captured from a fielded sensor carry identifiable content as readily as an enterprise dataset does.
+
 ##### PII Detection and Redaction/Anonymization in Training Data (complements data pillar DLP/classification)
+
+- **Description:** Scan each dataset entering the training pipeline for the personal information categories the privacy baseline identified, and apply that baseline's assigned redaction, masking, generalization, or differential privacy technique to each category before the dataset is released for training.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** High
+- **Cost:** One-Time: Moderate; Recurring: Moderate
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This activity carries the outcome's SI-19 (partial), SI-19(4) (partial), and SI-19(6) (partial) mappings and closes the applying half of the joint claim with Privacy Requirements Definition's Differential Privacy/Anonymization Requirement Definition, which selected the technique and set the parameters this activity has to hit. The transformation runs before the first copy into any training store rather than on the way out of one, because a redaction applied downstream leaves the untransformed original sitting in whatever intermediate storage the pipeline used to get there. Free text, imagery, and audio are where detection degrades: pattern matching finds a structured identifier reliably and finds an identifying description or a face in the background of a training image far less so, so the residual is recorded as accepted risk against the baseline rather than reported as full coverage.
+
 ##### Access Control on Raw Training Data Stores
+
+- **Description:** Restrict access to the raw, pre-transformation training data repositories to a named minimum population with a documented need for unredacted records, and re-attest that population on a defined cadence.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Quarterly)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's AC-3(11) (partial) mapping. The entitlements themselves are issued and revoked through the Identity domain's lifecycle outcomes rather than through a mechanism built here; what this activity owns is designating the raw stores as a restricted information type and deciding who may be near them. Broad exploratory access for the data science team is the failure this addresses, since access granted for a legitimate feature-engineering question rarely gets removed when that question is answered, and the population with standing access to unredacted records drifts upward until it is indistinguishable from the whole program. It is not tagged Automate because standing access enforcement is configuration of the access control plane rather than a pipeline-integrated gate that replaces a manual review.
+
 #### Dataset Lineage and Version Control
+
+- **Description:** Reproducing a training run a year later requires the exact dataset state that fed it, not the source it was drawn from, and those two stop being the same thing the moment the source is updated. Snapshot each dataset immutably at the state a training run consumes it, identify the snapshot by its content, and record which snapshot fed which run so any fielded model traces back to the precise data it learned from. This is deliberately narrower than data provenance: provenance answers where a dataset came from, and this outcome answers which frozen state of it produced a specific set of weights.
+- **NIST Control Mapping:** AU-10(1) (partial), AU-10(2) (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Cyber-Physical System (OT/ICS), Air-Gapped/Isolated
+- **Affected Components:** ML Model/Artifact, Storage/Database
+- **Security Impact:** Moderate
+- **Supplemental Guidance:** This outcome is not a second claim on general data provenance. The chain of custody from a dataset back to its declared origin is owned and enforced by the Data domain's Data Provenance and Lineage Verification, which this capability inherits rather than restates, as the preceding capability's opening paragraph records; what is defined locally here is the training-run binding, which no data-domain control produces because it does not exist until an ML pipeline consumes a dataset. AU-10(1) is claimed partial for binding the identity of the producing source and pipeline run to the snapshot at a strength sufficient to make the association non-repudiable, and AU-10(2) partial for the means by which an authorized reviewer later determines and validates that binding. Both enhancements are available precisely because the Identity domain's AI Agent Identities cites AU-10 at the base level for agent action attribution and records that its enhancements narrow to binding an information producer's identity to produced data, which is not that outcome's subject and is exactly this one's; the two are different subjects under one family rather than a shared slice. SR-4 is deliberately not claimed: the framework's four provenance slices all concern supply chain artifacts entering or produced by a build, and a fifth slice for datasets would restate the inherited Data domain dependency instead of describing the reproducibility concern this outcome actually owns. SI-12 is likewise not claimed, the build-artifact retention slice being held by Registry Hygiene Report and program-wide records management belonging to the Manage pillar; snapshot retention here is an implementation detail of the binding rather than a separate claim. Security Impact is Moderate because the outcome blocks nothing on its own and its value is realized during investigation and remediation, though the retraining trigger under Data Poisoning Prevention and Detection cannot identify which fielded models consumed a contaminated corpus without it. Cyber-Physical System (OT/ICS) is included on the basis set out under Data Poisoning Prevention and Detection.
+
 ##### Dataset Versioning and Immutable Snapshotting
+
+- **Description:** Snapshot each dataset at the state a training run consumes it, store the snapshot under a content-derived identifier in a repository that permits no in-place modification, and bind the producing pipeline run's identity to the snapshot as it is written.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Moderate
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's AU-10(1) (partial) mapping. A content-derived identifier is what makes the version claim checkable rather than asserted: a dataset edited in place under a name someone assigned it still answers to that name, while the same edit under content addressing produces a different identifier and announces itself. Storage cost is the real reason programs skip snapshotting, so the retention window is set against the service life of the models trained on a snapshot rather than a flat calendar, which keeps the copies that could still be needed and expires the ones that cannot. It complements the Development and Continuous Integration capability's Reproducibility Controls, which pin the code, dependencies, and environment of a run, and neither delivers reproducibility without the other.
+
 ##### Lineage Tracking (source-to-training-run traceability)
+
+- **Description:** Record for every training run which dataset snapshots it consumed and which upstream sources and transformations produced them, and make that record queryable in both directions, from a fielded model back to its data and from a suspect source forward to the models it reached.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** High
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This activity carries the outcome's AU-10(2) (partial) mapping. The heading's qualifier is a permanent disambiguation rather than a scope hint: it distinguishes this record, which runs from a source through a snapshot to a specific training run, from the Data domain's data lineage, and dropping it would invite exactly the confusion the outcome exists to avoid. The forward query is the one that earns the build: any program can eventually reconstruct what a single model was trained on, but answering which of forty fielded models touched a source that turned out to be compromised, on the day that is asked, is only possible if the edges were recorded as they were created. It is not tagged Visualize, since the deliverable is a queryable record consumed by investigation and retraining decisions rather than a dashboard.
+
 ### Experimentation
 #### Secure Experimentation Environment
 ##### Isolated/Sandboxed Experimentation Compute Provisioning
