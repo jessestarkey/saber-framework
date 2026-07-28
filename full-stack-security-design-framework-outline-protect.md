@@ -5387,28 +5387,255 @@ Development and Continuous Integration is where the design decisions of the prec
 - **Supplemental Guidance:** This activity carries the outcome's IA-5(7) (partial) mapping and connects to the vault NPE Credential Vault Integration established rather than standing up a CI-specific store. The CI platform's own secret variable feature is the alternative worth rejecting explicitly: it is better than a plaintext file and still leaves a long-lived secret held by the build system, visible to anyone who can edit a pipeline to print it. Masking secrets in build logs is a necessary complement and not a substitute, since a masked value that a job base64-encodes before printing is no longer masked. It is not tagged Automate because the deliverable is the integration path itself rather than a scan or gate replacing manual review.
 
 ### Testing and Continuous Delivery
+
+Testing and Continuous Delivery begins where the build ends, with a finished artifact and somewhere to run it, on the reasoning that analysis of source can only report what code appears to do while an exercised, running instance shows what it actually does. Its outcomes stand up the dynamic, protocol-level, and adversarial testing the program performs against a deployed or deployment-like target, and they audit the configuration and credential posture the artifact carries into the environment it will run in. Everything here happens after a promotable artifact exists and before it is fielded, which is what separates this capability from the build-time scanning of Development and Continuous Integration and from the release decision Continuous Certification to Field makes on the result.
+
 #### DAST
-##### DAST Tool Integration Into CD Pipeline [A]
-##### Authenticated Scan Configuration (logged-in application states)
+
+- **Description:** DAST attacks the running application from the outside, exercising it over HTTP the way an anonymous and then an authenticated client would rather than reading the source that produced it. Integrate the dynamic scanner into the CD pipeline so that every candidate build is scanned against a deployed instance, configure it to reach the post-login functionality where most of the application's real attack surface lives, and set the severity thresholds and remediation clock its findings are worked against. This is the deployed-artifact counterpart to the build-time analysis SAST performs: the two reach different classes of flaw, and neither substitutes for the other.
+- **NIST Control Mapping:** SA-11(8) (partial), RA-5 (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
+- **Affected Components:** Application/API
+- **Security Impact:** High
+- **Supplemental Guidance:** SA-11(8) is claimed partial for the run-time verification of application behavior the scanner performs against a deployed instance, split by technique with Fuzz Testing, which carries the malformed-input half of the same enhancement, and the two are tracked together. RA-5 is claimed partial for the deployed-application scanning surface, an independent slice alongside the pre-deployment image scanning Container Scanning (pre-deploy; complements endpoint pillar configuration compliance scanning) holds, the live host scanning Endpoint Detection holds, the component-review slice Dependency Review holds, and the prioritization dimension Vulnerability and Patch Management holds; the base control is cited for the same reason those slices cite it, since RA-5's enhancements address update cadence, breadth and depth, privileged scanning access, and trend analysis rather than the scanning surface a scan establishes. A DAST result is only as good as the target it ran against, so the scanned instance should be the artifact the pipeline is about to promote, deployed to an environment configured the way the fielded one is, rather than a developer instance carrying debug settings and seeded data the real system will not have. Cyber-Physical System (OT/ICS) is excluded from Deployment Type here and throughout this capability: the testing and audit mechanisms specified across these outcomes target applications and the interfaces they expose over conventional protocols, and control-system firmware and control logic reach the field through a delivery path none of this tooling has anything to instrument, so where a program does build control-system software through this pipeline it is tested as ordinary application code rather than as a separate deployment type.
+
+##### DAST Tool Integration Into CD Pipeline
+
+- **Description:** Wire the dynamic scanner into the CD pipeline so that each candidate build is deployed to a scan target and exercised automatically before it can be promoted toward production.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Moderate
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's SA-11(8) and RA-5 (partial) mappings, since the scan run against a deployed instance is what both citations rest on. Scan duration is the constraint that decides whether the integration survives contact with the pipeline, because a full crawl and attack of a large application does not fit inside a normal deployment window; the workable pattern is a bounded scan on every build and a full scan on a scheduled cadence, rather than a choice between an unusable pipeline and no scan at all.
+
+##### Authenticated Scan Configuration
+
+- **Description:** Configure the scanner with credentials, session handling, and coverage for each of the application's user roles so that the functionality behind the authentication boundary is exercised rather than only the pages an anonymous client can reach.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** An unauthenticated scan of an application whose function sits almost entirely behind a login returns a clean result about the small part of it an attacker was never going to bother with. Session handling is where this configuration fails silently: a scanner that loses its session partway through a crawl keeps reporting results, and the lost coverage is invisible unless the program verifies that authenticated views were actually reached. Scan accounts are non-person entities issued through the Identity domain's credential machinery and scoped to the test environment, since a scanner holding a production credential is an attack path of its own. It is not tagged Automate because the deliverable is the scanner's configuration rather than a scan or gate that displaces manual review, and the cadence is event-driven because the configuration is revised when the application's authentication flows or roles change.
+
 ##### Finding Triage and Remediation SLA
+
+- **Description:** Set the severity-tiered timeframes a confirmed dynamic finding must be corrected within, triage each result to separate real findings from scanner noise, and track every confirmed finding to closure against that clock.
+- **Control Type:** Process
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Moderate
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** The timeframes set here are the application-testing instance of the schedule the Vulnerability and Patch Management Plan (VPMP) already establishes rather than a competing clock, so the program adopts those tiers and documents only the deviations its release cadence requires. Triage is not a maturity step the program grows into: dynamic scanners report reflected content, error-page differences, and version banners that are not vulnerabilities, and a queue nobody trusts gets worked at the speed of a queue nobody trusts. A confirmed finding that cannot be corrected within its tier is dispositioned through the Exception and Risk Acceptance Workflow (Vulnerability and Patch Management) rather than left to age.
+
 #### Secrets Management Audit
+
+- **Description:** Secrets Management Audit answers a question source scanning cannot: which credentials a deployed workload actually holds, where each one came from, and whether anything is still calling it. Enumerate the secrets present in every deployed environment, reconcile that inventory against what the program's vault issued, and audit usage so that an orphaned or idle credential is retired rather than left live. Drive each finding to rotation and revocation, treating any secret found outside the vault as compromised from the moment it was placed there.
+- **NIST Control Mapping:** IA-5(7) (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
+- **Affected Components:** Application/API, Compute, Identity Platform
+- **Security Impact:** High
+- **Supplemental Guidance:** IA-5(7) is claimed partial for the deployed-runtime dimension: this outcome finds unencrypted static authenticators embedded in the environment an application actually runs in, its image layers, environment variables, mounted configuration, orchestration secret objects, and scheduled job definitions, none of which the source-level gate sees once the artifact has left the repository. It joins the group already tracked jointly against this enhancement, where Secret Scanning owns the developer-workflow gate over source, CI Credential and Secrets Management owns the pipeline's own credentials, and the Identity domain's Secrets and Credentials Detection, Secrets and Credentials Protection, and Native/Local Credential Elimination own standing detection, the vaulted destination, and removing the need for a credential at all. Rotation and revocation execute through the Identity domain's vault and rotation machinery rather than being reimplemented here, which is why no IA-5 base claim is opened. The correctly vaulted but unused credential is the finding programs most often skip: it is an authenticator with a live blast radius and nobody watching it, and retiring it costs nothing. Cyber-Physical System (OT/ICS) is excluded from Deployment Type on the capability-wide basis set out under DAST.
+
 ##### Runtime Secrets Inventory and Usage Audit
+
+- **Description:** Enumerate every secret present in each deployed environment, reconcile the result against what the vault issued, and correlate each entry with vault access records so that unvaulted, orphaned, and idle credentials all become visible in one inventory.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's IA-5(7) (partial) mapping. Reconciliation against the vault is what turns a list into a finding, because a credential the vault has no record of issuing is by definition one nobody can rotate on request and one whose owner is unknown. The surfaces worth enumerating are the ones deployment adds rather than the ones the repository already carried, which is what keeps this distinct from the source-level sweep Secret Scanning performs. It is tagged Automate because the enumeration and reconciliation run continuously across every deployed environment, replacing an audit no team performs by hand at that frequency.
+
 ##### Audit Finding Remediation and Rotation
+
+- **Description:** Close each audit finding by rotating and revoking the exposed credential through the program's vault, moving the consuming workload onto a vault-issued reference, and retiring the credentials the usage audit shows nothing is calling.
+- **Control Type:** Process
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Moderate
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** Deleting the exposed copy is not remediation, since the credential's value was disclosed the moment it was written somewhere unvaulted and every clone, image layer, backup, and log of that environment still holds it; rotation is the remediating action and cleanup is hygiene on top of it, the same position Historical Repository Scan and Remediation takes toward rewritten commit history. The rotation itself runs through the Identity domain's vault machinery, so what this activity owns is the disposition and the verification that the consuming workload still functions once the credential changes, which is the step programs skip and then learn about during a release. Retiring an idle credential needs that same verification, because "nothing is calling it" is a statement about the observation window rather than about the credential.
+
 #### Application Security Development (ASD) STIG Compliance
+
+- **Description:** Application Security Development (ASD) STIG Compliance holds the program's application to DISA's application-layer security requirements and demonstrates conformance before the artifact is fielded. Map each applicable STIG requirement to the concrete application control, setting, or design element that satisfies it, evaluate the checklist automatically against every candidate build, and correct the findings the CD gate refuses to promote past. The mapping is what makes the checklist assessable, since a requirement with no named implementation behind it is an open finding no matter how the application behaves.
+- **NIST Control Mapping:** CM-6 (partial), CM-6(1) (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
+- **Affected Components:** Application/API
+- **Security Impact:** High
+- **Supplemental Guidance:** The claim is split across the two citations the same way Container Hardening Verification splits its own: CM-6(1) is claimed partial for the automated verification of configuration settings the checklist evaluation performs, and CM-6 is claimed partial for the base control's requirement that the settings be established and that deviations be identified, documented, and approved, which the checklist mapping and the gate's exception path supply. This is the application-layer slice of both, distinct in subject from the operating system, compute, and platform-service baselines Baseline Configuration Standards holds, from the end-user-device verification Endpoint Compliance performs, from the container and orchestration benchmark Container Hardening Verification checks, and from the declared infrastructure IaC Scanning evaluates; the ASD STIG governs how the application itself is built and configured, which none of those reach. Scope ends at deployment: the standing register of open STIG findings, their POA&M linkage, and their risk trend belong to STIG Risk Tracking in Operations and Continuous Monitoring, and the aggregation of these results with the program's other technical scan output belongs to the Manage pillar's automated technical control compliance monitoring, so this outcome feeds both rather than maintaining a second register. Cyber-Physical System (OT/ICS) is excluded from Deployment Type on the capability-wide basis set out under DAST.
+
 ##### ASD STIG Checklist Mapping to Application Controls
-##### Automated STIG Compliance Scanning [A]
-##### STIG Finding Remediation Within CD Gate (Pre-Deployment)
+
+- **Description:** Map every applicable ASD STIG requirement to the specific application control, configuration setting, or design element that satisfies it, and record each requirement the application cannot meet with its justification and compensating control.
+- **Control Type:** Documentation
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** High
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This activity carries the settings-establishment and deviation-documentation dimensions of the outcome's CM-6 (partial) mapping. Mapping to a named implementation rather than to an assertion of compliance is what lets the checklist survive assessment, because "the application validates input" is not evidence while a reference to the numbered requirement Control-to-Requirement Traceability Mapping already maintains is; the mapping should reconcile against that requirement set rather than standing up a parallel one. Requirements that do not apply are dispositioned here with a written rationale rather than left blank, since an unanswered item and a justified not-applicable one look identical in a scan result and entirely different to an assessor. The cadence is event-driven because a new STIG release or a change to the application's architecture is what triggers a remapping, not a calendar.
+
+##### Automated STIG Compliance Scanning
+
+- **Description:** Evaluate the ASD STIG checklist automatically against every candidate build and its deployed configuration, emitting a machine-readable result that the pipeline gate and the program's compliance reporting both consume.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Moderate
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's CM-6(1) (partial) mapping. The machine-readable format matters as much as the evaluation, because the same output has to serve the gate, the finding register Operations and Continuous Monitoring keeps, and the Manage pillar's technical compliance aggregation, and a result that exists only as a rendered report is retyped into each of them with a transcription error at every hop. Manual-review items do not disappear because the evaluation is automated: they are dispositioned through the checklist mapping, and a program that counts them as passing because the tool could not evaluate them has automated a false result rather than a control.
+
+##### STIG Finding Remediation Within CD Gate
+
+- **Description:** Set the finding severity at which the CD pipeline refuses to promote the artifact, and correct or formally except every finding at or above that line before deployment proceeds.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Moderate
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** Halting the promotion matters more than recording the failure, because deployment is the last point at which an open finding is cheaper to fix than to carry: an artifact that reaches production takes its findings into the ATO package and into the register STIG Risk Tracking maintains, where the same defect becomes a POA&M item with a milestone instead of a build that gets corrected. The threshold is a documented risk decision the PMO ISSE owns rather than a tool default, and it belongs alongside the program's other gate criteria so an assessor can see what the pipeline was configured to allow through. An accepted deviation is recorded with its justification, approving authority, compensating control, and expiration under the same waiver discipline Hardening Exception and Waiver Tracking applies, rather than accommodated by lowering the threshold. It is tagged Automate because the gate refuses the promotion without a human deciding each time.
+
 #### API Security Testing
-##### API Schema/Contract Security Testing (OpenAPI/Swagger-Based) [A]
+
+- **Description:** An API exposes the program's data and operations directly, without the user interface that shapes how everyone else reaches them, and API Security Testing exercises that surface on its own terms. Drive test cases from the application's published schema so that every declared operation, parameter, and response is attacked as an authorized client, as an unauthorized one, and as one sending input the contract does not permit. Cover the three failure modes this surface produces most reliably: authorization enforced at the endpoint but not at the object, throttling that never engages, and input that reaches a query, a command, or a parser unvalidated.
+- **NIST Control Mapping:** SA-11(6) (partial), SI-10 (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
+- **Affected Components:** Application/API
+- **Security Impact:** High
+- **Supplemental Guidance:** SA-11(6) is claimed partial for the review of exposed interfaces that schema-driven testing performs, enumerating every declared operation and the authorization each one is supposed to enforce; it is partial rather than full because the enhancement also reaches interfaces the schema never declares, and runtime discovery of those belongs to Runtime API Inventory and Governance in Operations and Continuous Monitoring, which this outcome supplies a pre-deployment view to rather than duplicating. SI-10 is claimed partial for the pre-deployment verification that the application's own input validation rejects malformed and injected input, an independent slice from the runtime edge filtering Web Application Firewall applies to the same request classes: the two are the test and the enforcement of one property rather than two claims on the same work, and the base control is cited for the same reason that outcome cites it, none of SI-10's enhancements describing pre-deployment verification more precisely than the base's check-the-validity-of-inputs intent. Authorization abuse testing opens no AC-3 or AC-6 claim, since it verifies enforcement the Identity domain's outcomes establish rather than establishing any of it, and a broken-object-authorization result is an application defect routed to the application's own remediation rather than an identity control failure. Rate limiting testing likewise verifies rather than re-claims the SC-5-family availability protections Network and Environment holds. Cyber-Physical System (OT/ICS) is excluded from Deployment Type on the capability-wide basis set out under DAST.
+
+##### API Schema/Contract Security Testing (OpenAPI/Swagger-Based)
+
+- **Description:** Generate and execute security test cases directly from the application's OpenAPI or Swagger definition so that every declared operation, parameter, and response is exercised, and flag each divergence between the deployed API's actual behavior and the contract it publishes.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Moderate
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's SA-11(6) (partial) mapping. Divergence from the contract is the finding worth chasing rather than a documentation defect, because an endpoint that accepts a parameter the schema does not declare, returns a field it does not document, or answers without appearing in the schema at all is an interface nobody reviewed, and the contract is the only artifact that makes its absence noticeable. Generating cases from the definition is also what keeps coverage current, since an API that gains an operation without gaining a test is the ordinary way test coverage decays.
+
 ##### Authentication/Authorization Abuse Testing
+
+- **Description:** Attempt each API operation as an unauthenticated client, as an authenticated client holding lower privilege, and as one requesting another user's or tenant's objects, and record every request the API serves that it should have refused.
+- **Control Type:** Process
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** High
+- **Cost:** One-Time: Moderate; Recurring: Moderate
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** Object-level authorization is the failure this activity exists to find and the one tooling is worst at, because a scanner can establish that an endpoint requires a token while only a case built with knowledge of which identity owns which object can establish that the endpoint hands that object to the wrong holder of a valid one. The cases are therefore designed from the application's authorization model and refreshed when that model changes, which is why the cadence is event-driven, and it is not tagged Automate because the cases are human-designed even where a harness executes them. Results are application defects worked under the same clock Finding Triage and Remediation SLA sets for dynamic findings.
+
 ##### Rate Limiting and Injection Testing
+
+- **Description:** Send request volumes above the API's declared limits and payloads carrying SQL, command, template, and deserialization injection patterns into every parameter the schema exposes, and record where throttling fails to engage or a payload reaches an interpreter.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's SI-10 (partial) mapping and tests the application's own validation rather than the edge filter in front of it, which is why the payloads are sent to the application directly and not through the Web Application Firewall: a payload the WAF absorbs says nothing about whether the application would have executed it, and the WAF is a compensating layer rather than the control under test. Rate limiting is tested for engagement and for behavior on engagement, since a limiter that returns a distinguishable error, discloses its threshold, or counts per connection instead of per identity is only partly a limiter. Volume testing runs against a test environment on a schedule the program controls, because an uncoordinated throughput test against a shared environment is indistinguishable from the denial of service it is checking for.
+
 #### Penetration Testing
+
+- **Description:** Penetration Testing puts a skilled human adversary against the fielded system under agreed rules of engagement, to reach the chained, business-logic, and assumption-level weaknesses no scanner is built to reason about. Define the target set, rules, and cadence for each engagement, carry every finding through remediation with an owner and a date, and confirm closure by retest instead of by the developer's assertion that the issue is fixed. A test whose findings are recorded and never retested has measured the system once and improved it not at all.
+- **NIST Control Mapping:** CA-8 (full), CA-8(1) (partial), SA-11(5) (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
+- **Affected Components:** Application/API, Compute, Identity Platform
+- **Security Impact:** High
+- **Supplemental Guidance:** CA-8 is claimed full and maps onto this outcome part for part: Penetration Test Scoping and Scheduling establishes the frequency and the systems tested, and the tracking and retest activities carry the corrective action the control's results are only useful through. The control is unclaimed elsewhere in the framework, so this outcome opens it cleanly rather than taking a slice. CA-8(1) is claimed partial for the requirement that the testing agent be independent of the organizations that built and operate the system, which the scoping activity establishes; the contractual mechanics of engaging an external assessor run through the Manage pillar's third-party and supply chain governance rather than being negotiated here. CA-8(2) is deliberately not claimed, since a red team exercise is an adversary-emulation campaign measuring detection and response, which is the Operate pillar's subject rather than a scheduled assessment of an application, and CA-8(3) covers facility testing the PSO owns under JSIG. SA-11(5) is claimed partial for the developer penetration testing dimension, this outcome covering the testing the program commissions against the system it fields while the equivalent obligation on a performer for the software it delivers is flowed down contractually through the Manage pillar. Findings enter the program's plan of action through the Manage pillar's Plan of Action and Milestones (POA&M) capability rather than a register kept here, and a finding that cannot be remediated is dispositioned through the Exception and Risk Acceptance Workflow (Vulnerability and Patch Management). This is distinct from the researcher-reported findings Vulnerability Disclosure Program handles, which arrive unscheduled and from outside the program, whereas these are commissioned against a scope the program itself defined. Cyber-Physical System (OT/ICS) is excluded from Deployment Type on the capability-wide basis set out under DAST; a program whose assessment scope reaches control-system segments tests them under the rules of engagement their asset owners set, this outcome's target being the application and the interfaces it exposes.
+
 ##### Penetration Test Scoping and Scheduling
+
+- **Description:** Define the target set, rules of engagement, permitted techniques, and testing frequency for each engagement, and schedule tests so that a major release or architecture change is followed by one rather than covered by an expired result.
+- **Control Type:** Process
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Annual)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: High; Recurring: High
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the frequency and target dimensions of the outcome's CA-8 (full) mapping and the independence requirement of its CA-8(1) (partial) mapping. The rules of engagement decide whether the result is worth what it costs: a scope that excludes production, forbids the credential theft a real adversary would attempt, and rules out the third-party integrations the application depends on has measured a system the program does not operate. The annual cadence is a floor rather than the plan, since a release that changes the authentication model or exposes a new external interface has already invalidated the last test's conclusions about that surface. It is not tagged Automate for the reason the framework excludes human-led assessment work generally, the deliverable being a scoped engagement rather than a tool-driven check.
+
 ##### Findings Remediation Tracking and Validation
+
+- **Description:** Convert every accepted penetration test finding into a tracked item carrying an owner, a severity, and a remediation date, and validate each proposed fix against the technique that produced the finding rather than against its written description.
+- **Control Type:** Process
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Moderate
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the corrective-action dimension of the outcome's CA-8 (full) mapping, the control being satisfied by what the program does with the result rather than by having commissioned the test. A finding that cannot be closed within the program's remediation timeframes becomes a POA&M item through the Manage pillar rather than aging inside a test report, and the tracked item is where those two records are joined. A penetration test finding usually names one exploited instance of a pattern, so the tracking should record whether the program fixed the instance or the pattern, because fixing only the instance leaves the next engagement to find the same weakness at a different endpoint.
+
 ##### Retest/Closure Verification
+
+- **Description:** Have the tester re-execute the original attack path against the remediated system, and close the finding only on a documented failed exploitation attempt.
+- **Control Type:** Process
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Moderate
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** Retest by the original tester is worth its coordination cost because the person who found the path knows which of its preconditions the fix had to remove, and a fix that blocks the exact request sent during the test while leaving the underlying weakness reachable by a variant is the usual result when closure rests on code review alone. The failed attempt is the evidence: a closure record stating that a finding was remediated, without stating what was retried and what happened, is an assertion rather than a verification. Where a finding is closed by compensating control instead of by fix, the retest establishes what that control actually blocks, which is the input the risk acceptance decision needs.
+
 #### Fuzz Testing
-##### Fuzz Testing Tool Integration (coverage-guided, API/parser targets) [A]
+
+- **Description:** Fuzz Testing drives malformed, mutated, and unexpected input into the application's parsers, deserializers, and interfaces until something crashes, hangs, or corrupts state, reaching failure modes that cases written from the specification never produce. Stand up coverage-guided fuzzing against the targets that consume untrusted structured input, seed it with a corpus representative of real traffic, and run it continuously rather than as a one-time campaign. Treat every crash as a defect with a reproducer attached, and assess exploitability before the defect is prioritized.
+- **NIST Control Mapping:** SA-11(8) (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
+- **Affected Components:** Application/API
+- **Security Impact:** Moderate
+- **Supplemental Guidance:** SA-11(8) is claimed partial as the malformed-input half of the enhancement, whose SP 800-53 Rev 5 discussion names fuzz testing directly as a dynamic analysis technique; DAST carries the other half by exercising the running application over its normal protocol surface, and the two are tracked together. Security Impact is Moderate rather than High because the flaw classes fuzzing reaches best, memory corruption and parser state confusion, are partly compensated by the memory-safe runtimes much of a modern application is written in and by the validation API Security Testing verifies; a program whose software parses untrusted binary formats, implements its own protocol, or links native code should treat this outcome as High and its activities as mandatory rather than optimal. Target selection determines the return more than tool choice does, since a fuzzer aimed at code that never receives untrusted input consumes machine time and finds nothing, while the same effort against a file parser, a deserializer, or a protocol decoder is the highest-yield testing the program can automate. Cyber-Physical System (OT/ICS) is excluded from Deployment Type on the capability-wide basis set out under DAST.
+
+##### Fuzz Testing Tool Integration
+
+- **Description:** Deploy coverage-guided fuzzing against the application's parsers, deserializers, and API entry points, build a harness and seed corpus for each selected target, and run the campaign continuously against the current build rather than as a scheduled pass.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 3 (Optimal, best practice beyond minimum ATO requirements)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** High
+- **Cost:** One-Time: Moderate; Recurring: Moderate
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This activity carries the outcome's SA-11(8) (partial) mapping. Harness quality rather than fuzzer choice decides whether a campaign finds anything: a harness that reaches its target only through a validating wrapper is fuzzing the wrapper, and a corpus of hand-written examples explores a fraction of the input space a corpus drawn from real traffic reaches immediately. Coverage instrumentation is what makes a run converge instead of wander, which is why the fuzzed build is compiled with it and is never the artifact that ships. Continuous operation matters because yield is a function of machine time, and a campaign cut short by a pipeline timeout has sampled the shallow input space and concluded nothing from it.
+
 ##### Crash/Finding Triage and Remediation Workflow
+
+- **Description:** Deduplicate each crash to the underlying defect, attach a minimized reproducer, assess exploitability, and route the result into the development backlog with a severity and an owner.
+- **Control Type:** Process
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 3 (Optimal, best practice beyond minimum ATO requirements)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** High
+- **Cost:** One-Time: Low; Recurring: Moderate
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** Deduplication is what keeps a fuzzing program alive, because a single defect reached by a thousand mutated inputs arrives as a thousand crashes and a queue in that condition is abandoned inside a week. Exploitability assessment separates an availability-only crash from a memory-corruption path worth treating as critical, and it stays human judgment even where the tooling offers a verdict. The minimized reproducer is the deliverable a developer actually needs, since a crash reported without one is a defect the team cannot confirm it has fixed, which is the same closure problem Retest/Closure Verification solves for penetration test findings.
+
 ### Continuous Certification to Field (CCTF)
 #### Branch Protection Policy Report
 ##### Branch Protection Rule Enforcement Scanning [A]
