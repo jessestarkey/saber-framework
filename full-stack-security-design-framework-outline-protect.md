@@ -4362,23 +4362,204 @@ Network Visibility supplies the telemetry and detection layer that watches what 
 Application ensures that software is developed, deployed, and maintained securely, extending zero trust principles into the delivery pipeline that produces a program's applications. The domain holds the software supply chain to the same verification standard applied to the runtime environment, so that trust in an application derives from evidence rather than assumption. Its scope follows the software lifecycle: planning, requirements, and design; development and continuous integration; testing and continuous delivery; continuous certification to field; and operations and continuous monitoring. Early stages establish security requirements and threat models, while the build and test stages add automated controls such as static and dynamic analysis, secret and dependency scanning, software bills of materials, image signing, and build provenance attestation. The continuous certification to field stage evaluates deployment risk against defined thresholds and verifies artifact integrity before release, and the operations stage sustains that assurance through inventory, registry hygiene, and consolidated vulnerability reporting. Many of these leaf outcomes are pipeline-integrated checks and gates that carry the Automate discipline, reflecting the engineering discipline this domain depends on.
 
 ### Planning, Requirements, and Design
+
+Planning, Requirements, and Design covers the work that has to be finished before a line of application code is written: knowing what application security capability the program actually has, turning the AO-tailored control set into requirements a developer can build and a tester can verify, and reasoning about how a design could be attacked while it is still cheap to change. Its three outcomes feed one another, with the gap assessment sizing the capability and funding the program will need, threat modeling surfacing the design weaknesses no downstream scanner will ever find, and requirements definition binding both into a signed baseline the later lifecycle stages measure against. Nothing in this capability is a pipeline control: the automated gates that enforce these decisions belong to Development and Continuous Integration and the stages that follow it.
+
 #### Capability Gap Identification and Planning
+
+- **Description:** Capability Gap Identification and Planning establishes where the program's application security capability stands today and what reaching the target state will take. Assess the tooling, processes, and skills already in place, record the distance from that target as a ranked gap register, sequence the entries into a roadmap, and secure the funding and staffing each one needs. Treat the result as the planning input the rest of the Application domain draws on, not as an assessment of whether controls are implemented.
+- **NIST Control Mapping:** PM-11 (partial), SA-2 (partial), SA-3 (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Cyber-Physical System (OT/ICS), Air-Gapped/Isolated
+- **Affected Components:** Application/API
+- **Security Impact:** Moderate
+- **Supplemental Guidance:** The target this outcome measures against is the Application domain's own leaf outcomes as tailored for the program, read together with the AO-tailored control set the Control Mapping Methodology (Section 5 of the introduction) produces, so that the gap register is expressed in the same terms the rest of the domain is built in. SA-2 is claimed partial and split by subject with Security Requirements Definition: the resource determination and the discrete application security line item in the program's budget submission are produced here by Resourcing and Budget Planning for Gap Closure, while the high-level security requirements determination the same control names is produced there, and the two are tracked together before SA-2 can be treated as satisfied. SA-3 is claimed partial because this outcome supplies the planning and resourcing stage of the secure development lifecycle the control requires the program to define, with the remaining stages carried by the Application domain's later capabilities; the base control is cited because SA-3's enhancements address preproduction environment management, live data use, and technology refresh, none of which this outcome performs. PM-11 is claimed partial for the determination of what protection the program's software development process actually needs, which is what the current-state assessment and gap analysis together produce. Neither PM-11 nor SA-2 has enhancements defined in SP 800-53 Rev 5, so those base-control citations are already the maximum available specificity. This outcome is a capability assessment and not a control assessment: the formal assessment of implemented controls against the tailored baseline is the Manage pillar's compliance work, and a gap recorded here is a missing capability rather than an assessment finding. Cyber-Physical System (OT/ICS) is included because the planning work applies wherever the program develops software, including software that runs on or manages control systems, and Air-Gapped/Isolated is included on the same basis, the constraint in those environments falling on tooling availability rather than on the planning itself.
+
 ##### Current-State Security Capability Assessment
+
+- **Description:** Inventory the application security tooling, processes, and skills the program has in place today, and record the assessed state of each against the target capability the tailored Application domain defines.
+- **Control Type:** Process
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Periodic (Annual)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** Assess what is actually operating rather than what is procured or documented, since a purchased scanner nobody runs and a written process nobody follows both read as present on a paper inventory and as absent to an attacker.
+
 ##### Gap Analysis Against Control/Requirement Baseline
+
+- **Description:** Compare the assessed current state against the AO-tailored control set and the Application domain's tailored leaf outcomes, and record each shortfall as a discrete, owned entry in the gap register.
+- **Control Type:** Documentation
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Periodic (Annual)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** Keeping each gap discrete and separately owned is what makes the register usable downstream: a single entry reading "application security is immature" cannot be sequenced, costed, or closed, whereas an entry naming one missing capability can be. This is the activity that carries the PM-11 dimension of the outcome's mapping, since determining what protection the development process needs is what the comparison produces.
+
 ##### Capability Roadmap and Prioritization
+
+- **Description:** Rank the gap register by security impact and dependency order, and sequence the entries into a dated roadmap showing when each capability is expected to be in place.
+- **Control Type:** Documentation
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Periodic (Annual)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** Dependency order constrains the ranking as much as impact does, because several application security capabilities are worthless out of sequence: finding-triage workflow before any scanner produces findings, or build-gate thresholds before a build pipeline exists. Where the program has populated the metadata schema across its tailored outcomes, this roadmap is the Application domain's contribution to the program-level Implementation Schedule described in Section 6.4 of the introduction rather than a competing artifact.
+
 ##### Resourcing and Budget Planning for Gap Closure
+
+- **Description:** Determine the staffing, tooling, and licensing each roadmap item requires, and establish a discrete application security line item in the program's budget submission to fund it.
+- **Control Type:** Process
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Annual)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the resource determination and budget line item dimensions of the outcome's SA-2 (partial) mapping, and it is the outcome's only Level 1 activity because the control requires a discrete, identifiable security line item rather than security funding absorbed into general engineering. Its Cost rating reflects the planning work itself, not the funding it allocates: the cost of the capabilities being funded is carried by the activities that build them. The annual cadence follows the program's budget cycle, so the roadmap has to be current before the submission window rather than after it.
+
 #### Security Requirements Definition
+
+- **Description:** Security Requirements Definition converts the AO-tailored control set into application-level requirements a developer can implement and a tester can verify, so that a team building to the requirements is building to the controls without ever reading the FSSDF. Trace each applicable control to one or more concrete requirements, specify the non-functional security behavior the application must exhibit, check the resulting set against the threats App Threat Modeling identifies, and baseline it under formal sign-off before design proceeds. The approved requirements baseline, rather than this framework, is what the performer's design and test artifacts are written against.
+- **NIST Control Mapping:** SA-2 (partial), SA-4 (partial), SA-8 (partial), SA-17 (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Cyber-Physical System (OT/ICS), Air-Gapped/Isolated
+- **Affected Components:** Application/API, Identity Platform, Storage/Database
+- **Security Impact:** High
+- **Supplemental Guidance:** This outcome is the leaf-level mechanism that makes the outcome-level NIST Control Mapping usable by people who never read the FSSDF: a developer building to a numbered requirement is, by construction, building to the control that requirement was derived from. Threat model content is consumed here, not owned here. App Threat Modeling produces the models and owns their quality, this outcome owns only the requirement changes that follow from them, and sign-off of the requirements baseline stays here rather than being re-claimed by the modeling practice. SA-2 is claimed partial for the determination of high-level application security requirements, the counterpart to the resource and budget determination Capability Gap Identification and Planning holds, and the two are tracked jointly. SA-4 is claimed partial for the security functional, strength-of-mechanism, and assurance requirements this outcome produces, which are the substance that acquisition language later carries; the contractual mechanics of flowing those requirements down to a performer belong to the Manage pillar's third-party and supply chain governance, and the base control is cited because SA-4's enhancements govern what a developer must deliver back rather than how the requirements themselves are specified. SA-8 is claimed partial for the security engineering principles applied in deriving requirements from controls, with the base control cited because each SA-8 enhancement names one specific principle and none of them describes the derivation work more precisely than the control's general intent. SA-17 is claimed partial for the allocation of controls to application components that the traceability mapping performs, the developer-produced design specification and security architecture the control otherwise requires being a performer deliverable measured against this baseline rather than an artifact this outcome writes. Deployment Type spans all five environments because requirements definition is design-time work that precedes any hosting decision, including for software destined for control systems or air-gapped operation.
+
 ##### Control-to-Requirement Traceability Mapping
-##### Non-Functional Security Requirements Definition (authN/authZ, logging, encryption, etc.)
+
+- **Description:** Trace each control in the AO-tailored baseline that an application implements to one or more numbered application requirements, and maintain the mapping so that a control with no requirement standing behind it is visible.
+- **Control Type:** Documentation
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This mapping runs in the opposite direction from the Control Mapping Methodology's outcome-level mapping and at a finer grain: Section 5 maps controls to leaf outcomes for the PMO ISSE, while this activity maps controls to numbered requirements for the engineers who build the application. It records design intent and is not the program's Security Controls Traceability Matrix, which remains the evidentiary record maintained alongside the SSP. The event-driven cadence is triggered by a change to the tailored baseline or to the application's control allocation, not by a calendar.
+
+##### Non-Functional Security Requirements Definition
+
+- **Description:** Specify the authentication, authorization, session management, input validation, output encoding, logging, and cryptographic behavior the application must exhibit, in terms concrete enough that a test case can be written directly from each requirement.
+- **Control Type:** Documentation
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** Testability is the acceptance criterion for a requirement written here. "The application shall encrypt data at rest" cannot be failed by a test, whereas a requirement naming the algorithm, the key length, the key source, and the data classes in scope can be. Requirements in this set are written to consume the identity, cryptographic, and logging services the other Protect pillar domains provide rather than to have each application build its own, so an authentication requirement should name integration with the program's identity platform instead of specifying a local credential store.
+
 ##### Requirements Validation Against Threat Model
+
+- **Description:** Check the drafted requirement set against the threats and design weaknesses App Threat Modeling produced, and add or revise requirements wherever a modeled threat has no requirement that mitigates it.
+- **Control Type:** Process
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity is the consuming half of the dependency on App Threat Modeling: it takes that outcome's accepted findings as input and produces requirement changes as output, without taking ownership of the models themselves. Validation is what catches the requirements a control-derived set will never contain, since the tailored baseline describes obligations the program owes while a threat model describes what an adversary would actually attempt against this specific design. It re-runs whenever a threat model is revised, which is why the cadence is event-driven rather than tied to the requirements drafting effort.
+
 ##### Security Requirements Sign-Off and Baseline
-#### App Threat Modeling
-##### Threat Modeling Methodology Standardization (STRIDE/PASTA/etc.)
+
+- **Description:** Route the completed requirement set through PMO ISSE and stakeholder review, secure the accountable authority's approval, and place the approved set under version control as the baseline that subsequent design work is measured against.
+- **Control Type:** Process
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** Baselining matters more than the signature itself, because an unbaselined requirement set silently loses requirements under schedule pressure and leaves no record that it did. Once baselined, a change to a security requirement is a tracked change with an approver rather than an edit, which is what lets a later assessor establish that a control the design was supposed to satisfy was not quietly dropped during development.
+
+#### Application Threat Modeling
+
+- **Description:** Application Threat Modeling stands up the practice through which design weaknesses are found by reasoning about the architecture rather than by scanning code that has already committed to them. Select and document a modeling methodology, deploy the tooling that supports it, require a threat model as a condition of passing design review, and route every accepted finding into the development backlog as a tracked item. Grow the practice beyond the security team through trained champions embedded in development teams, so that design review does not stall waiting on a security engineer.
+- **NIST Control Mapping:** SA-11(2) (partial), SA-15 (partial), SA-15(2) (partial), SA-15(8) (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Cyber-Physical System (OT/ICS), Air-Gapped/Isolated
+- **Affected Components:** Application/API
+- **Security Impact:** High
+- **Supplemental Guidance:** SA-11(2) is claimed partial and split by subject: the threat modeling half of the enhancement is satisfied here, and the vulnerability analysis half is carried by the Application domain's later testing capability, so both are tracked together before the enhancement can be treated as fully satisfied. SA-15(4) covered developer threat modeling in earlier revisions and is withdrawn in SP 800-53 Rev 5 with its content incorporated into SA-11(2), which is why the threat modeling claim is cited there rather than under the SA-15 family. What remains of SA-15 is cited separately by dimension: SA-15 partial for the documented methodology and the standards a completed model must meet, SA-15(2) partial for the modeling tooling and the tracked path from finding to backlog item, and SA-15(8) partial for the requirement that teams draw on the program's prior models rather than model each system from a blank page. Findings leave this outcome in two directions, as tracked backlog items owned by the development team and as inputs to Security Requirements Definition, which owns any resulting requirement change and the sign-off of the requirements baseline. Automated/AI-Assisted Threat Model Generation is narrower in applicability than the outcome as a whole, since an air-gapped program needs an accredited offline model to run it and may have none available; the outcome-level Deployment Type is the union across its activities, and the other five apply in every environment listed. Cyber-Physical System (OT/ICS) is included because trust boundary and data flow reasoning applies squarely to software that runs on or manages control systems, where a design weakness carries physical consequence.
+
+##### Threat Modeling Methodology Standardization
+
+- **Description:** Select one threat modeling methodology such as STRIDE or PASTA, document how it is applied and what a completed model must contain, and require teams to draw on the program's library of prior models rather than starting from a blank page.
+- **Control Type:** Documentation
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** One-Time
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries both the SA-15 (partial) mapping, for the documented process and the completeness standard a model must meet, and the SA-15(8) (partial) mapping, for the reuse requirement. Which methodology is chosen matters far less than that one is chosen and applied consistently, since models built under different methods cannot be compared to each other or reviewed against a common standard. The completeness standard is the substantive half of the deliverable: naming the trust boundaries, data flows, external entities, and assumptions a model must document is what keeps the design-review gate from being satisfied by a diagram with no analysis behind it.
+
 ##### Threat Modeling Tool Selection and Deployment
+
+- **Description:** Evaluate and deploy the threat modeling tooling that supports the chosen methodology, including its model repository, and make it reachable from every environment in which design work is performed.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** One-Time
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Moderate
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** The model repository is the part of the tooling decision with lasting consequence, because it is what makes prior models retrievable for the reuse the methodology requires and what lets an assessor see coverage across the application portfolio rather than one model at a time. This is Level 2 rather than Level 1 because the mandatory obligation is that threat models exist and are reviewed at the design gate, which a documented template can satisfy, while dedicated tooling makes the practice scale.
+
 ##### Threat Model Creation at Design-Review Gate
-##### Automated/AI-Assisted Threat Model Generation (from architecture/design artifacts) [A]
-##### Threat-Model-Finding-to-Backlog Conversion (tracked remediation items)
+
+- **Description:** Make a completed, reviewed threat model a condition of passing the design review gate for every new application and for every change to an existing application's trust boundaries, authentication paths, or data flows.
+- **Control Type:** Process
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Moderate
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the threat modeling half of the outcome's SA-11(2) (partial) mapping and is the one place the practice becomes non-optional. The gate is a design review conducted by people, not a pipeline check, which is why it carries no Automate discipline: the later Development and Continuous Integration capability owns the automated gates, and none of them can evaluate a design that has not been written down yet. Scoping the trigger to trust boundary, authentication, and data flow changes rather than to every change keeps the gate proportionate, since a change that touches none of those three does not alter the model's conclusions.
+
+##### Automated/AI-Assisted Threat Model Generation
+
+- **Description:** Generate draft threat models automatically from the program's architecture diagrams, data flow definitions, and design documents, and route each draft to a human reviewer for correction and acceptance before it is treated as the design's model.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 3 (Optimal, best practice beyond minimum ATO requirements)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** High
+- **Cost:** One-Time: Moderate; Recurring: Moderate
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** The human acceptance step is what keeps this activity from undermining the gate it feeds: a generated draft is an input that saves a team the blank-page effort, never the reviewed model that Threat Model Creation at Design-Review Gate requires, and it does not satisfy SA-11(2) on its own. Generation quality is bounded by the quality of the architecture artifacts it reads, so a program whose design documentation is thin will see little benefit until that is fixed. Applicability is narrower than the outcome's Deployment Type suggests: an air-gapped program needs an accredited model hosted inside the enclave, and where none is available this activity is deferred while the outcome's other activities proceed unaffected.
+
+##### Threat-Model-Finding-to-Backlog Conversion
+
+- **Description:** Convert every accepted threat model finding into a tracked backlog item carrying an owner, a severity, and a remediation target date, rather than leaving it recorded only inside the model.
+- **Control Type:** Process
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the tracking dimension of the outcome's SA-15(2) (partial) mapping and is what separates threat modeling as a practice from threat modeling as an exercise, since an unconverted finding is indistinguishable from a finding nobody had. Findings that call for a change in what the application must do, rather than in how it is built, are also routed to Security Requirements Definition, where they are reconciled against the requirements baseline through Requirements Validation Against Threat Model.
+
 ##### Security Champion Program for Threat Modeling
+
+- **Description:** Train and designate a security champion on each development team to facilitate threat modeling sessions and perform first-pass model review, escalating to security engineering only the cases the champion is not equipped to judge.
+- **Control Type:** Process
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** High
+- **Cost:** One-Time: Moderate; Recurring: Moderate
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** The program exists to make the design-review gate survivable at scale, since a security engineering team small enough to be affordable cannot sit in every design review a multi-team program holds, and a gate that cannot be staffed is a gate that gets waived. Escalation criteria are the part to get right: the champion's authority should stop at designs introducing new trust boundaries, new external interfaces, or new handling of the program's most sensitive data, which stay with security engineering. Champion designation is a defined role with allocated time rather than a title added to an existing workload, and the role-based training that qualifies a champion is delivered through the Manage pillar's training program rather than duplicated here.
+
 ### Development and Continuous Integration
 #### IDE Security Tools (code security assistant)
 ##### IDE Plugin/Tool Selection and Rollout
