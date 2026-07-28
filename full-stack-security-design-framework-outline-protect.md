@@ -6216,26 +6216,210 @@ Operations and Continuous Monitoring turns the Application domain's attention fr
 Machine Learning addresses the security of machine learning systems across their full lifecycle, carrying the development-to-deployment discipline established for conventional software into risks that are specific to ML. Threats such as data poisoning, model extraction, adversarial inputs, and membership inference are not covered by a conventional application security program, so this domain treats them directly. Its scope spans scoping and design, data engineering, experimentation, training pipeline security, continuous training, model serving, validation, certification to field, and operational monitoring. Data-engineering and training controls guard the integrity of training data and pipelines through poisoning detection, label and dataset lineage verification, and signed artifacts and AI bills of materials, while several controls inherit provenance and classification decisions from the data pillar rather than redefining them. Serving and validation controls protect the deployed model through input and output validation, extraction and abuse monitoring, jailbreak and prompt-injection testing, adversarial robustness testing, and red teaming. Operational monitoring then tracks model and data drift and sustains registry hygiene, closing the loop back to retraining when the model's behavior moves away from its validated baseline. Where an AI system acts autonomously on the program's behalf rather than only answering a request, the bounded, attributable identity that governs what it may do is an identity concern rather than a model concern, and lives in the Identity domain's AI Agent Identities (complements machine learning domain's serving and validation controls) rather than being redefined here.
 
 ### Scoping, Requirements, and Design
-#### Data Provenance Verification (inherited from data pillar)
+
+Scoping, Requirements, and Design settles what an ML system is allowed to be before a dataset is assembled or a training run is launched: whose data may be used and under what privacy constraints, which model the program will build on and what is actually known about where it came from, how well that model has to hold up under adversarial pressure, and which ML-specific threats the design has to answer for. Two prerequisites this capability depends on are inherited rather than restated here: every dataset entering an ML training or evaluation pipeline must carry a chain of custody back to its declared origin, and every such dataset must carry classification and sensitivity labels that are present and current before use, since a substituted or poisoned training set is an origin problem before it is a model problem and a model trained on mislabeled data inherits the wrong handling requirements for the rest of its service life. Both controls are defined and enforced in the Data domain, respectively under Data Provenance and Lineage Verification and Data Discovery, Labeling, and Classification, and are not restated as outcomes of their own here. No enforcement lives here: the pipelines, gates, and runtime protections that carry the remaining decisions out belong to Data Engineering and the capabilities that follow it.
+
 #### Privacy Requirements Definition
+
+- **Description:** Privacy Requirements Definition establishes what the program is permitted to do with personal information in an ML context, where the usual assumption that data can be deleted on request breaks down because a trained model retains what it learned from a record long after the record itself is gone. Determine the authority and purpose limits governing the personally identifiable information in scope, specify which de-identification, anonymization, or differential privacy techniques the training and inference paths must apply and at what parameters, and baseline the resulting requirement set under formal approval. Later capabilities implement these requirements; this outcome decides what they are.
+- **NIST Control Mapping:** PT-2 (partial), PT-3 (partial), RA-8 (partial), SI-19 (partial), SI-19(4) (partial), SI-19(6) (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Cyber-Physical System (OT/ICS), Air-Gapped/Isolated
+- **Affected Components:** ML Model/Artifact, Storage/Database
+- **Security Impact:** High
+- **Supplemental Guidance:** This is the first outcome in the framework to claim the PT family, and it is claimed here rather than in the Data domain because the privacy question an ML system raises is not the one conventional data handling answers: a record can be removed from a store, and what a model learned from it cannot. PT-2 is claimed partial for the determination of the authority under which the information in scope may be processed at all, and PT-3 partial for the purpose limits that determination carries, since data lawfully collected for one purpose is not automatically available to train a model serving another. Both cite the base control because the enhancements under each address data tagging and automated enforcement, mechanisms the Data domain's classification and ABAC outcomes provide rather than work this requirements outcome performs. RA-8 is claimed partial for the privacy risk assessment that establishes which regulatory regimes and data categories are in scope, and it has no enhancements in SP 800-53 Rev 5, so the base citation is already the maximum available specificity. SI-19 is claimed partial for the de-identification requirement this outcome sets, SI-19(4) partial for the removal, masking, or replacement of direct identifiers, and SI-19(6) partial for the differential privacy parameters where the program elects that technique; all three cover the deciding half of the control, the applying half being carried by the Data Engineering capability's PII Detection and Redaction/Anonymization in Training Data, and the two are tracked together. Data minimization is deliberately not claimed here: it is held by the Data domain's Data Minimization Requirement Definition under the DMP, and this outcome consumes that decision rather than issuing a competing one. Cyber-Physical System (OT/ICS) is included in Deployment Type on the domain-wide basis that ML models are routinely fielded to sensor, imaging, and autonomy stacks on or adjacent to control systems, where a computer vision model's training corpus carries identifiable imagery as readily as an enterprise dataset does; every outcome in this capability is design-time reasoning that precedes and does not depend on the hosting decision, which is why all five environments are listed throughout, and the siblings below cite this basis rather than restating it.
+
 ##### Privacy Requirement Derivation from Data Classification and Regulatory Scope
+
+- **Description:** Determine which regulatory regimes and data categories apply to the datasets and inference inputs in scope, and derive from the Data domain's assigned classifications a numbered set of privacy requirements the ML system must satisfy.
+- **Control Type:** Documentation
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's PT-2 (partial), PT-3 (partial), and RA-8 (partial) mappings, and its cadence is triggered by a new data source entering scope or a change in the model's intended use rather than by a calendar. Purpose compatibility is the question most often skipped: a dataset the program already holds and is already authorized to store is not thereby authorized to train a model serving a different mission, and settling that in writing costs far less before the training run than after it.
+
 ##### Differential Privacy/Anonymization Requirement Definition
+
+- **Description:** Specify which de-identification technique applies to each data category in scope, whether removal or masking of direct identifiers, generalization, or differential privacy, and state the parameters and the utility floor the chosen technique has to meet.
+- **Control Type:** Documentation
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's SI-19 (partial), SI-19(4) (partial), and SI-19(6) (partial) mappings. It is Level 2 as written and rises to Level 1 for any program whose tailored baseline includes SI-19 because the system processes personally identifiable information, since the technique decision is then a precondition for training rather than an improvement on it. Stating a utility floor alongside the privacy parameter is what keeps the requirement enforceable: a privacy budget set without regard to the accuracy the mission needs gets relaxed under schedule pressure, and a budget no achievable model can meet is indistinguishable from no budget at all. The technique named here is applied by the Data Engineering capability, so a parameter written without consulting the engineers who have to hit it is a requirement in name only.
+
 ##### Privacy Requirement Sign-Off and Baseline
-#### Data Classification Verification (inherited from data pillar)
+
+- **Description:** Obtain approval of the completed privacy requirement set from the accountable authority and the program's privacy stakeholders, then place it under version control as the baseline that data engineering, training, and serving work is measured against.
+- **Control Type:** Process
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** Baselining carries more weight for privacy requirements than for most requirement classes, because a dropped one does not produce a defect that can be patched: a model trained on data it should never have seen has to be retrained from a clean corpus, and the cost of that discovery scales with how long the model has been in service. Where the program has a privacy office or a designated privacy official, that reviewer is a required signatory rather than an optional one, since confirming the PT-2 authority determination is theirs to do.
+
 #### Model Selection and Justification
+
+- **Description:** Model Selection and Justification records why the program is building on one particular model rather than another, and what it knowingly accepted in choosing it. Define the security criteria a candidate architecture, vendor, or pretrained checkpoint has to meet, assess each candidate against its supply chain exposure, its licensing terms, and what its producer discloses about training corpus and origin, then document the resulting choice and its residual risks for approval. A model adopted without this record leaves the program unable to answer, later, what it was relying on when it decided to trust the weights.
+- **NIST Control Mapping:** RA-3(1) (partial), SA-4 (partial), SR-5(2) (partial), SR-6 (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Cyber-Physical System (OT/ICS), Air-Gapped/Isolated
+- **Affected Components:** ML Model/Artifact
+- **Security Impact:** Moderate
+- **Supplemental Guidance:** RA-3(1) is claimed partial for the supply chain risk assessment performed on a candidate model, its producer, and its declared training corpus, a distinct claim from the base RA-3 mapping Deployment Risk Threshold Evaluation holds, which scores a candidate release of the program's own software rather than an externally sourced component. SR-5(2) is claimed partial for assessing a model prior to selection, acceptance, or update, the same enhancement Dependency Review claims for software components in a manifest, split here by artifact class: a set of foundation model weights is not resolvable from a package index, exposes no dependency graph a scanner can walk, and is assessed against its producer's disclosures rather than its contents, so the two assessments share the enhancement and share nothing operationally, and both are tracked before it can be treated as satisfied. SR-6 is claimed partial for the assessment of the model supplier itself, distinct from the assessment of the artifact, with the base control cited because SR-6(1) addresses testing and analysis of delivered elements rather than review of the supplier. SA-4 is claimed partial for the security functional and assurance criteria a candidate model must satisfy to be eligible, a separate slice from the Application domain's Security Requirements Definition claim under the same control, which produces those criteria for software the program specifies and has built rather than for a model it adopts; the base control is cited on the reasoning that outcome already records, its enhancements governing what a developer must deliver back rather than how criteria are specified. Contractual flow-down of any of these criteria to a vendor belongs to the Manage pillar's third-party and supply chain governance rather than to this outcome. Security Impact is Moderate rather than High because the record informs and constrains the choice without verifying anything itself, and the verifying function is held by Model Provenance and Integrity Verification. Cyber-Physical System (OT/ICS) is included on the domain-wide basis set out under Privacy Requirements Definition.
+
 ##### Model Architecture/Vendor Selection Criteria Definition
-##### Model Risk Assessment (supply chain, license, foundation-model provenance)
+
+- **Description:** Define, before candidates are shortlisted, the security criteria a model architecture, vendor, or pretrained checkpoint must satisfy to be eligible, covering disclosed training data, licensing terms, update and support commitments, and the evidence the producer is willing to provide.
+- **Control Type:** Documentation
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** One-Time
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's SA-4 (partial) mapping. Writing the criteria before candidates are on the table is the whole point, since criteria drafted after a team has already prototyped against a particular model reliably describe that model. Evidence availability deserves to be an explicit criterion rather than an assumed one, because a great many capable models ship with no disclosed corpus, no signed artifacts, and no support commitment, and a program that discovers this after selecting one has already given up its leverage.
+
+##### Model Risk Assessment
+
+- **Description:** Assess each shortlisted model against its supply chain exposure, its license terms and the obligations those impose on derived models, and what its producer discloses about the origin and composition of the corpus it was trained on.
+- **Control Type:** Process
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's RA-3(1) (partial), SR-5(2) (partial), and SR-6 (partial) mappings. Licensing is a security question here and not only a legal one, because several widely used open-weight licenses impose use restrictions and derived-model obligations that constrain what the program may field and to whom, and discovering that after fine-tuning is expensive. An undisclosed training corpus is the normal case rather than the exception for foundation models, so the assessment records what the producer will and will not attest to and treats the unattested portion as accepted risk, rather than stalling on evidence that is not going to arrive.
+
 ##### Selection Justification Documentation and Approval
+
+- **Description:** Record the selected model, the alternatives considered, the criteria each was measured against, and the residual risks accepted in choosing it, and route that record for the accountable authority's approval.
+- **Control Type:** Documentation
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** The alternatives considered are the part of the record that retains value over time: a justification naming only the winner cannot be reassessed when the chosen model is later found to carry a defect or its license changes, whereas one naming the runners-up and why they lost tells the program where to go next. This record is also the input to any later decision to replace the model, which is why it is versioned alongside the model rather than filed once at selection and forgotten.
+
 #### Model Provenance and Integrity Verification
+
+- **Description:** Where Model Selection and Justification decides which model to trust, this outcome checks that trust against the bytes the program actually received. Validate that a pretrained or foundation model came from the publisher it claims and through the distribution path the program approved, and verify the artifact's hash or signature against the publisher's declared value before the checkpoint is loaded anywhere. Model weights are an executable-equivalent input to the systems that load them, so a checkpoint pulled from a public hub without either check is unreviewed third-party content admitted straight into the inference path.
+- **NIST Control Mapping:** SI-7(15) (partial), SR-4 (partial), SR-4(3) (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Cyber-Physical System (OT/ICS), Air-Gapped/Isolated
+- **Affected Components:** ML Model/Artifact, Storage/Database
+- **Security Impact:** High
+- **Supplemental Guidance:** SR-4 is claimed partial for documenting and maintaining the provenance of an externally sourced model artifact, a fourth provenance slice alongside the three the Application domain's Development and Continuous Integration capability holds: SBOM Generation and Enrichment for what an artifact contains, Base Image Lineage Report for what it was built on, and Build Provenance and Attestation (SLSA) for how it was produced. The slice is distinct because a model's provenance question concerns a corpus and a training run the program did not perform and usually cannot inspect, not a build it controls, and all four are tracked together against the control. SR-4(3) is claimed partial for validating that the received artifact is genuine and unaltered, the same enhancement Build Provenance and Attestation (SLSA) claims for the program's own builds, split here by artifact class: the check runs against a publisher's declared digest or detached signature rather than against a builder identity the program's own pipeline asserted. SI-7(15) is claimed partial because a model checkpoint is cryptographically authenticated before it is loaded, which is the enhancement's mechanism, split by artifact class from the container image claim Image Signing holds. CM-14 is deliberately not claimed: preventing the installation of an unsigned component is enforcement this design-stage outcome specifies but does not perform, and the enforcing claims belong to the Experimentation capability's Signed/Hashed Reference Models and the Development and Continuous Integration capability's Training Artifact Signing, for models the program itself produces. Air-Gapped/Isolated is listed because both checks apply inside an enclave, with the caveat that a publisher's transparency log or revocation endpoint is unreachable there, so the trusted digest and public key have to be carried in and pinned as part of the artifact's approved import rather than resolved at verification time. Cyber-Physical System (OT/ICS) is included on the domain-wide basis set out under Privacy Requirements Definition.
+
 ##### Model Source/Provenance Validation (pretrained/foundation model origin)
+
+- **Description:** Establish that a pretrained or foundation model originates from the publisher it claims and reached the program through an approved distribution path, and record that origin against the specific checkpoint version in use.
+- **Control Type:** Process
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's SR-4 (partial) mapping. The heading's qualifier is doing real work: this is provenance for models the program obtained rather than trained, and the lineage of models the program produces itself is tracked by the Experimentation and Development and Continuous Integration capabilities. Naming the approved distribution path matters as much as naming the publisher, because the common failure is not a forged model but a legitimate one pulled from a mirror, a community re-upload, or a fine-tune of the original that carries the same name.
+
 ##### Model Artifact Hash/Signature Verification
+
+- **Description:** Verify the model artifact's cryptographic hash or signature against the publisher's declared value before the checkpoint is loaded into any training, evaluation, or serving environment, and refuse the artifact on mismatch.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's SR-4(3) (partial) and SI-7(15) (partial) mappings, and it is tagged Automate because the check runs as an enforced step in the artifact intake and load path rather than as a comparison someone performs by hand at download time. Verifying at load rather than only at first download is what closes the interval in which a substituted file in a shared artifact store would go unnoticed. Serialization format is a related exposure the hash does not address, since a checkpoint in a format that executes code on load is dangerous even when it verifies correctly; the program's approved formats are named alongside the verification requirement here, and the scanning that enforces them is held by the Development and Continuous Integration capability's Model Artifact Malware/Unsafe-Deserialization Scanning.
+
 #### Robustness Requirements Definition
+
+- **Description:** Robustness Requirements Definition sets the standard a model has to meet under adversarial and degraded conditions, stated concretely enough that a later test can pass or fail against it. Derive the required robustness properties from the ML threat model and from how much the mission depends on the model's output being correct, then write the acceptance criteria and the testing scope that will demonstrate them. A model held only to accuracy on clean data has been measured against the one condition an adversary will not present it with.
+- **NIST Control Mapping:** RA-9 (partial), SA-15(1) (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Cyber-Physical System (OT/ICS), Air-Gapped/Isolated
+- **Affected Components:** ML Model/Artifact, Application/API
+- **Security Impact:** Moderate
+- **Supplemental Guidance:** RA-9 is claimed partial for the criticality analysis that establishes how much the mission depends on a given model's output being correct, which is what sets the robustness bar; it has no enhancements in SP 800-53 Rev 5, so the base citation is already the maximum available specificity. SA-15(1) is claimed partial because defining measurable quality metrics at the start of development and requiring evidence they are met is exactly what a robustness acceptance criterion is, applied to adversarial and degraded-input performance rather than to defect density. This outcome writes the criteria and defines what testing must cover, while the testing itself is performed by the Validation and Continuous Delivery capability, whose Robustness Threshold Validation Against Acceptance Criteria consumes this baseline directly; the two are tracked together before either control is treated as satisfied. Robustness is deliberately kept separate from accuracy, because a model can meet every clean-data performance target the program set and still fail on inputs perturbed in ways a human would not notice, and only a criterion written against perturbed inputs will surface that before fielding. Security Impact is Moderate rather than High because the criteria constrain and enable testing without blocking anything themselves, the blocking function being held by the validation capability that tests against them. Cyber-Physical System (OT/ICS) is included on the domain-wide basis set out under Privacy Requirements Definition, and it carries more weight here than elsewhere in this capability, since a robustness failure in a model driving a physical process has consequences a retraining cycle cannot undo.
+
 ##### Robustness Requirement Derivation from Threat Model and Use Case Criticality
+
+- **Description:** Derive the robustness properties the model must exhibit from the threats ML Threat Modeling identified and from an assessment of how much the mission depends on that model's output being correct.
+- **Control Type:** Documentation
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's RA-9 (partial) mapping and is the consuming half of a dependency on ML Threat Modeling, which owns the threats themselves and their quality. Criticality is the variable that keeps the requirement proportionate: a model ranking search results and a model classifying a target do not warrant the same robustness investment, and deriving both from one blanket standard either overbuilds the first or underbuilds the second.
+
 ##### Robustness Acceptance Criteria and Testing Scope Definition
+
+- **Description:** State the measurable thresholds the model must meet under adversarial perturbation, distribution shift, and degraded input, and define the attack classes, perturbation budgets, and datasets the robustness testing has to cover.
+- **Control Type:** Documentation
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's SA-15(1) (partial) mapping. Naming the attack classes and perturbation budgets in advance is what makes a later test result interpretable, since robustness measured against an unbounded or unspecified attacker is a number with no meaning, and a model can be made to look robust by testing it only against the attacks it happens to resist. The criteria are handed to the Validation and Continuous Delivery capability as its testing scope rather than re-derived there, which is why they are versioned with the requirements baseline.
+
 #### ML Threat Modeling
-##### ML-Specific Threat Taxonomy Adoption (data poisoning, model extraction, adversarial examples, membership inference)
+
+- **Description:** An ML system's attack surface includes moves with no analogue in conventional software: an adversary who poisons a training corpus, reconstructs a model by querying it, crafts an input that flips its output, or infers whether a specific record was in its training set. Adopt a threat taxonomy that names these classes explicitly, require a threat model built on that taxonomy as a condition of passing design review, and convert every accepted finding into a tracked remediation item with a named owner. This outcome is the ML counterpart to the Application domain's threat modeling practice, scoped to the threats that practice's taxonomy does not reach rather than replacing it.
+- **NIST Control Mapping:** SA-11(2) (partial), SA-15 (partial), SA-15(2) (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Cyber-Physical System (OT/ICS), Air-Gapped/Isolated
+- **Affected Components:** ML Model/Artifact, Application/API, Storage/Database
+- **Security Impact:** High
+- **Supplemental Guidance:** SA-11(2) is claimed partial for the threat modeling of the ML system, a third slice of the enhancement alongside the two the Application domain holds: Application Threat Modeling covers the threat modeling half for conventional software, the Application domain's testing capability covers the vulnerability analysis half, and this outcome covers threat classes neither reaches, since no application threat model built on STRIDE or PASTA produces a data poisoning or membership inference finding. SA-15 is claimed partial for the documented ML threat taxonomy and the standard a completed ML threat model must meet, split by subject from the conventional-software process definition Application Threat Modeling holds and from the policy-authoring process Policy-as-Code Evaluation holds under the same control. SA-15(2) is claimed partial for the tracked path from an ML threat model finding to an owned backlog item, split by finding class from that enhancement's claim under Application Threat Modeling; all three splits are tracked together before the respective controls can be treated as satisfied. SA-15(8) is deliberately not claimed here: reuse of prior threat and vulnerability information is one practice the program runs across both taxonomies, Application Threat Modeling holds it, and ML models are added to that same repository rather than to a separate one. Findings leave this outcome in two directions, as tracked remediation items owned by the ML engineering team and as inputs to Robustness Requirements Definition, which owns any resulting change to what the model must withstand. Where the program fields AI systems that act on its behalf rather than only answering queries, the threats arising from that agency are modeled here, while the bounded, attributable identity constraining what such a system may do is the Identity domain's AI Agent Identities. Cyber-Physical System (OT/ICS) is included on the domain-wide basis set out under Privacy Requirements Definition.
+
+##### ML-Specific Threat Taxonomy Adoption
+
+- **Description:** Adopt and document a threat taxonomy covering the ML-specific attack classes, including training data poisoning, model extraction, adversarial examples, membership and attribute inference, and model supply chain compromise, and define what a completed ML threat model must contain.
+- **Control Type:** Documentation
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** One-Time
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's SA-15 (partial) mapping. Adopting a published taxonomy such as MITRE ATLAS or the OWASP machine learning and large language model risk lists is preferable to authoring one, because a program-written taxonomy tends to enumerate the threats its authors already know and the value of the exercise lies in the ones they do not. What a completed model must contain carries more weight than which taxonomy is named: an ML threat model has to identify the training data sources and who can influence them, the query interface and who can reach it, the trust placed in any pretrained base, and the consequence of a wrong output, or the design review has nothing to evaluate against.
+
 ##### Threat Model Creation at Design-Review Gate
-##### Threat-Model-Finding-to-Backlog Conversion (tracked remediation items)
+
+- **Description:** Require a completed ML threat model built on the adopted taxonomy before an ML system passes design review, and require it to be revisited whenever the training data sources, the base model, or the exposure of the inference interface changes.
+- **Control Type:** Process
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Moderate
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's SA-11(2) (partial) mapping and is the point at which the practice becomes non-optional. Each re-review trigger is chosen because it moves the threat picture rather than only the model's performance: a new data source moves the poisoning surface, a swapped base model moves the supply chain surface, and a widened inference interface moves the extraction and inference surface. Where an ML system is a component of a larger application, this model is reviewed at that application's design gate rather than at a separate one, so a team is not asked to attend two design reviews for one design.
+
+##### Threat-Model-Finding-to-Backlog Conversion
+
+- **Description:** Open a tracked backlog item for each accepted ML threat model finding, assigning it an owner, a severity, and a remediation target date before the design review is recorded as passed.
+- **Control Type:** Process
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's SA-15(2) (partial) mapping. ML findings route to owners in more directions than their application counterparts do, which is the practical difference from the equivalent activity in the Application domain: a poisoning finding lands on the data engineering work, an extraction finding on whoever controls the serving interface, and a base model trust finding on the selection decision, so an unassigned finding here usually means the owner has not been worked out rather than that the finding is low severity. Findings that change what the model must withstand, rather than how it is built, are also routed to Robustness Requirements Definition.
+
 ### Data Engineering
 #### Data Poisoning Prevention and Detection
 ##### Training Data Source Validation and Trust Boundary Definition
