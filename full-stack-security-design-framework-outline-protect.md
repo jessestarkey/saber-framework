@@ -6705,63 +6705,636 @@ Experimentation is the exploratory stage that precedes the pipeline, where candi
 - **Supplemental Guidance:** This activity carries the outcome's SI-4 (partial) mapping and is tagged Automate because the correlation across repository access, transfer volume, and destination is not something an analyst performs by inspection. It runs on the Data domain's DLP and insider risk analytics rather than a stack fielded here, and the local contribution is the content classification that makes ML source artifacts visible to those tools plus the pattern definitions that describe their misuse. Departure is the trigger worth naming explicitly: the highest-signal pattern is a researcher cloning repositories they have not touched in months shortly before leaving the program, and that is a correlation only the behavioral analytics can make, not the repository log on its own. It is Level 2 because the mandatory obligation is satisfied by the access restriction its sibling performs, while monitoring reaches the abuse committed by people who legitimately hold that access.
 
 ### Development and Continuous Integration
+
+Development and Continuous Integration is where an approach that survived experimentation stops being a researcher's script and becomes a pipeline the program runs on demand, under gates it can point an assessor at. Its outcomes install the scanning, signing, attestation, and alerting machinery inside the training pipeline and harden the infrastructure that pipeline executes on, so that a flaw in training code, a vulnerable framework, a booby-trapped checkpoint, or an unnoticed edit to a hyperparameter is caught while the model is still being built rather than after it is fielded. It mirrors the Application domain's capability of the same name in intent and in structure, applied to a build whose inputs are a corpus and a base model and whose output is a set of weights rather than an executable.
+
 #### Ephemeral, Containerized Training Environments
-##### Ephemeral, Containerized Training Runner Provisioning [A]
+
+- **Description:** A training node that persists between jobs carries forward the corpus, the credentials, and the framework state of whatever ran on it last, on hardware the next team's run has no reason to trust. Provision each training run its own containerized runner from an approved image, keep concurrent runs in separate execution domains on shared accelerator capacity, and destroy the runner along with its scratch storage and device memory when the job ends. The runner executes a defined training job and exits, which is what separates it from the interactive workspaces Secure Experimentation Environment provisions.
+- **NIST Control Mapping:** SA-3(1) (partial), SC-4 (partial), SC-39 (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Cyber-Physical System (OT/ICS), Air-Gapped/Isolated
+- **Affected Components:** Compute, Storage/Database, ML Model/Artifact
+- **Security Impact:** High
+- **Supplemental Guidance:** SA-3(1) is claimed partial for the training runner as a preproduction environment protected commensurate with risk, the slice Secure Experimentation Environment reserved when it took the interactive research workspace; the remaining ML slice, the post-training evaluation environment, is held by Continuous Training's Secure Model Evaluation Environment, the conventional software build runner is held by the Application domain's Ephemeral/Isolated Build Environments, and all four are tracked together. The distinction from that build runner is the payload rather than the pattern: both execute a defined job and exit, but a training job mounts the corpus, holds it in accelerator memory for hours or days, and writes weights, so the environment being protected here is one that has read every record the program collected. SC-39 is claimed partial on the same split, for maintaining a separate execution domain per training job on shared accelerator capacity, where the concurrency problem is sharper than on a build fleet because device partitioning is a comparatively recent capability and the default posture on much accelerator hardware is a shared device. SC-4 is claimed partial as a first use in the framework, for the residual information the control addresses: framework caches, memory-mapped dataset shards, and tensors resident in device memory are not cleared by a container exiting, and the next job scheduled onto that device is an unauthorized recipient of them. The base is cited because SC-4(2) addresses periods processing across security domains rather than resource reuse between jobs at one classification. It is distinct from the MP-6 sanitization claim Resource Decommissioning Governance holds, which wipes a resource being retired rather than one being handed to the next tenant, and the Application domain's build runner does not reach it because a build workspace's residue is source and intermediate objects on a filesystem rather than a corpus resident in shared accelerator memory. Cyber-Physical System (OT/ICS) is included on the basis set out under Data Poisoning Prevention and Detection.
+
+##### Ephemeral, Containerized Training Runner Provisioning
+
+- **Description:** Provision a fresh containerized runner from an approved training image for each training job, place concurrent jobs in separate execution domains on the shared accelerator fleet, and release the runner when the job terminates.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** High
+- **Cost:** One-Time: High; Recurring: High
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This activity carries the outcome's SA-3(1) (partial) and SC-39 (partial) mappings, and it is tagged Automate because runners are provisioned and reclaimed by the scheduler rather than requested and configured for each run. Accelerator scarcity is what pushes programs toward long-lived shared nodes, so the design question is how to make per-job runners fast enough that nobody asks for a standing one: a warmed image cache and pre-attached datasets buy most of the difference. Where the hardware or the driver stack cannot partition a device between concurrent jobs, the honest answer is exclusive device assignment for the duration of a run rather than a claimed isolation the platform does not provide.
+
 ##### Environment Teardown and Residual-Data Wipe Enforcement
+
+- **Description:** Destroy the runner's scratch volumes, dataset caches, and accelerator device memory as an enforced step of job termination, and confirm the wipe before the node is returned to the schedulable pool.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's SC-4 (partial) mapping and is tagged Automate because the wipe runs as an enforced termination step rather than as housekeeping someone schedules. The failure mode worth designing for is the abnormal exit: a run that crashes, is preempted, or is cancelled skips whatever cleanup the job script was going to perform, so the wipe belongs to the platform's node lifecycle rather than to the training code. Confirming the wipe matters as much as issuing it, since device memory clearing depends on driver and runtime behavior the program does not control, and a node returned to the pool on an unverified assumption is the case this activity exists to prevent.
+
 #### Least-Privilege Training Infrastructure Access
-##### Training Infrastructure Role/Scope Definition (least privilege)
+
+- **Description:** The identities that drive a training platform hold more than the researchers who use it, since a pipeline service account typically reads every registered corpus, writes to the model registry, and schedules work across the whole accelerator fleet. Scope each training service account and each human administrative role to the specific clusters, data stores, registries, and job queues its function requires, and re-attest both populations on a defined cadence. Standing broad access here is what turns one compromised pipeline credential into control over what every model the program fields learned.
+- **NIST Control Mapping:** AC-6 (partial), CM-5 (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Cyber-Physical System (OT/ICS), Air-Gapped/Isolated
+- **Affected Components:** Identity Platform, Compute, ML Model/Artifact, Storage/Database
+- **Security Impact:** High
+- **Supplemental Guidance:** CM-5 is claimed partial as a third slice of the control's logical-access-restriction intent, alongside Least-Privilege CI/Build Infrastructure Access, which holds the conventional build infrastructure, and the Continuous Certification to Field capability's Branch Protection Policy Report, which holds the source branch surface at CM-5 and CM-5(1). The resource class here is the training platform's control plane, its accelerator fleet, and its model registry, through which a change reaches a fielded model without passing through either of the other two, and all three are tracked together. AC-6 is claimed partial for the least-privilege scoping of training service accounts and administrative roles, an independent slice alongside the base claims the Identity domain holds, the one Least-Privilege CI/Build Infrastructure Access holds for build identities, and the one Secure Experimentation Environment holds for researcher workspace identities; the base is cited for the reason those outcomes recorded, the enhancements addressing security-function authorization, non-privileged accounts, and privilege review rather than the scoping of a service identity to its targets. AC-6(7) is deliberately not claimed for the review activity, the framework scoping the privilege review obligation to Access Reviews' full claim in the Identity domain, and the reviews performed here run as campaigns inside that machinery. The entitlement most often left unscoped is dataset breadth rather than platform capability: a service account correctly restricted to one cluster and still able to mount every registered corpus has the access that matters. Cyber-Physical System (OT/ICS) is included on the basis set out under Data Poisoning Prevention and Detection.
+
+##### Training Infrastructure Role/Scope Definition
+
+- **Description:** Define the scope of every training service account and administrative role against the specific clusters, corpora, registries, and job queues it requires, and remove the standing entitlements that scope does not justify.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's AC-6 (partial) and CM-5 (partial) mappings. Managed MLOps platforms ship with a small number of coarse built-in roles, most of which grant the whole workspace, so the work is usually authoring custom roles rather than assigning provided ones, and a program that accepts the defaults has not performed this activity however carefully it assigned them. It is not tagged Automate because the deliverable is scoping configuration on the access control plane rather than a pipeline-integrated gate that replaces a manual review, the same allocation Access Control on Raw Training Data Stores recorded.
+
 ##### Periodic Training Infrastructure Access Review
+
+- **Description:** Re-attest on a defined cadence which identities hold access to the training platform, its accelerator fleet, and its model registry, and revoke the grants their current owners can no longer justify.
+- **Control Type:** Process
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Semi-Annual)
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries no independent control citation, since it is executed as a campaign within the Identity domain's Access Reviews rather than as a separate review mechanism. Service accounts deserve the same scrutiny as people in this review and rarely get it, because nobody leaves the program when a pipeline is retired and its identity keeps its grants indefinitely; pairing the review with the platform's own record of which accounts actually authenticated in the period is what makes an unused grant visible.
+
 #### Training Cluster Network Segmentation and Egress Control
+
+- **Description:** Everything an adversary would want from an ML program is resident on the training cluster at once, the assembled corpus on one side and the finished weights on the other, which makes that cluster's outbound path the shortest route out for both. Place the training cluster in its own segment with no route into fielded systems, permit outbound connections only to the enumerated package indexes, model hubs, and dataset sources a run legitimately needs, and watch what crosses that boundary for volumes and destinations consistent with a corpus or a checkpoint leaving. A training cluster with general internet egress is an exfiltration channel that also happens to fetch dependencies.
+- **NIST Control Mapping:** SC-7(5) (partial), SC-7(10) (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Cyber-Physical System (OT/ICS), Air-Gapped/Isolated
+- **Affected Components:** Network Infrastructure, Compute, ML Model/Artifact, Storage/Database
+- **Security Impact:** High
+- **Supplemental Guidance:** SC-7(5) is claimed partial for the default-deny posture of the training cluster's boundary, permitting only the peers and destinations a run is enumerated to require, a third independent claimant alongside Network Micro Segmentation's workload allow and deny rules and IT/OT Zone and Conduit Segmentation's conduit allow-listing; the scope here is the boundary of one cluster rather than the flow fabric either of those governs. SC-7(10) is claimed partial for the prevention of exfiltration across that boundary, a second slice alongside the Network and Environment domain's Network Firewall, which holds the enhancement at the shared cloud network path. The content class is what separates the two: bulk movement of a training corpus or a set of model weights out of a cluster whose only legitimate outbound traffic is package and artifact retrieval is a distinguishable pattern in a way general egress from an application segment is not. AC-4 is deliberately not claimed, following the declination Secure Experimentation Environment recorded, the flow policy separating the training enclave from production zones being enforced by the Network and Environment domain's segmentation outcomes, inside which this cluster is placed rather than restating them; SC-7 at the base and SC-7(21) are likewise not reopened, both being cleanly owned by Network Macro Segmentation and IT/OT Zone and Conduit Segmentation. This outcome is the cluster-side counterpart to Experimentation's Training Script and Feature-Engineering IP Protection, whose SI-4 monitoring watches the source repositories and the people holding them; that outcome names this one for the same reason, and neither covers the other's surface. Air-Gapped/Isolated is listed because the allow-list there resolves to internal mirrors rather than public indexes, which narrows the destination set instead of removing the requirement. Cyber-Physical System (OT/ICS) is included on the basis set out under Data Poisoning Prevention and Detection.
+
 ##### Training Cluster Network Isolation/Segmentation
+
+- **Description:** Place the training cluster in a dedicated network segment carrying no route into fielded systems, and admit inbound traffic only from the pipeline control plane and the artifact and data stores a run depends on.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the inbound and placement dimension of the outcome's SC-7(5) (partial) mapping, realized within the segments the Network and Environment domain defines rather than through a parallel segmentation scheme. The route worth checking explicitly is the one nobody designed: a training cluster placed for convenience in the same segment as an inference endpoint so that a scoring service can reach a checkpoint directly is one lateral hop from the fielded system to the corpus. It is event-driven because the segment definition changes when the platform's topology does rather than on a calendar, and it is not tagged Automate because the deliverable is network configuration rather than a gate replacing a manual review.
+
 ##### Egress Allow-Listing and Data-Exfiltration Monitoring
+
+- **Description:** Restrict the cluster's outbound connections to an enumerated allow-list of package indexes, model hubs, and dataset sources, and alert on transfer volumes and destinations consistent with a corpus or a set of weights leaving the cluster.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** High
+- **Cost:** One-Time: Moderate; Recurring: Moderate
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This activity carries the egress dimension of the outcome's SC-7(5) (partial) mapping and its SC-7(10) (partial) mapping, and it is tagged Automate because the correlation of destination, volume, and job context is enforced and evaluated by the boundary and its telemetry rather than read out of logs. Model hubs are the destination that makes this hard, because the same host a run legitimately pulls a base checkpoint from is a perfectly good place to push one to, so the allow-list is paired with a direction and a volume expectation rather than a hostname alone. Detection thresholds are set against what a run actually needs to fetch, which is why this activity is worth building after the dependency and artifact paths are pinned rather than before.
+
 #### Training Code Static Analysis
-##### SAST Tool Integration Into Training Pipeline [A]
+
+- **Description:** Training code runs with the pipeline's credentials against the program's whole corpus, and it is written by people whose profession is modeling rather than secure coding. Run static analysis over the training scripts, data-loader code, and feature-engineering modules on every commit and merge request, tune the ruleset to the Python and ML framework idioms that generate most of the noise, and set the severity at which the pipeline fails rather than warns. This code reaches the cluster through a path conventional application analysis was never pointed at.
+- **NIST Control Mapping:** SA-11(1) (partial), SA-15(7) (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Cyber-Physical System (OT/ICS), Air-Gapped/Isolated
+- **Affected Components:** Application/API, ML Model/Artifact, Compute
+- **Security Impact:** High
+- **Supplemental Guidance:** SA-11(1) is claimed partial for static analysis of the ML source class, a third slice alongside IDE Security Tools, which holds the developer's editor, and SAST, which holds pipeline-integrated analysis of conventional application source; the split here is by code class rather than by execution point, since the artifacts scanned are training scripts, data loaders, and feature-engineering modules that never enter the application build, and all three are tracked together. SA-15(7) is claimed partial for the automated vulnerability analysis the scanner performs on each pipeline run and the outputs it returns, split by the same code class from SAST's claim. What justifies a separate scanner configuration rather than pointing the existing one at another repository is the finding set: unsafe deserialization calls, dynamic code execution in a data-loading path, remote code fetched at import time, and shell invocation from a notebook cell are the patterns that matter here, and a ruleset tuned for a web application reports few of them and buries those in framework noise. Notebooks require the analyzer to read a serialized document rather than a source file, so a program whose researchers work in notebooks confirms its tool covers that format rather than silently skipping it. Cyber-Physical System (OT/ICS) is included on the basis set out under Data Poisoning Prevention and Detection.
+
+##### SAST Tool Integration Into Training Pipeline
+
+- **Description:** Integrate the static analyzer into the training pipeline so every commit and merge request against the training, data-loader, and feature-engineering repositories is scanned, and fail the run at the severity threshold the program sets.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's SA-11(1) (partial) and SA-15(7) (partial) mappings. Scanning the repository is not sufficient on its own where research code is executed from a notebook server that reads files the pipeline never sees, so the scanned set is defined as everything the pipeline is permitted to execute, and anything outside it is refused rather than left unscanned.
+
 ##### Rule/Ruleset Tuning and False-Positive Baseline
+
+- **Description:** Tune the analyzer's ruleset against the program's ML frameworks and notebook idioms, and record the baseline of accepted findings so that a scan result reflects new risk rather than accumulated noise.
+- **Control Type:** Process
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Quarterly)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the exploitation-potential judgment dimension of the outcome's SA-15(7) (partial) mapping, deciding which reported patterns represent real exposure in a training context. Numeric and array-handling code triggers a great many generic rules that mean nothing in a tensor pipeline, which is the noise source specific to this code class, while the rules worth keeping strict are the ones covering deserialization, subprocess invocation, and network fetches during import. The accepted-finding baseline is versioned with the ruleset so that an accepted finding is a recorded decision rather than a silence, and it is reviewed on the same cadence rather than accumulating unexamined.
+
 #### Training Code Secret Scanning
-##### Secret Scanning Tool Integration Into Training Pipeline [A]
+
+- **Description:** Credentials for object stores, feature stores, model registries, and labeling vendors accumulate in training code faster than in application code, because a research script is written to work once and is rarely reviewed before it is committed. Scan the training repositories on every commit so that no merge carries a detected credential forward, and sweep their full history so that the tokens already committed are found and rotated instead of left in place. A credential in a training repository usually unlocks the corpus itself, which is the one asset the program cannot rotate.
+- **NIST Control Mapping:** IA-5(7) (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Cyber-Physical System (OT/ICS), Air-Gapped/Isolated
+- **Affected Components:** Application/API, ML Model/Artifact, Storage/Database
+- **Security Impact:** High
+- **Supplemental Guidance:** IA-5(7) is claimed partial for keeping unencrypted static authenticators out of the ML source class, joining the group already tracked jointly against this enhancement: the Identity domain's Secrets and Credentials Detection, Secrets and Credentials Protection, and Native/Local Credential Elimination (Cloud Workload Identities), the Application domain's Secret Scanning for conventional application source, CI Credential and Secrets Management for pipeline configuration, and Secrets Management Audit for runtime secret usage. The training repositories are a distinct surface within that group rather than a restatement of Secret Scanning's, since they are frequently held outside the application source organization, are cloned into researcher workspaces the application repositories never reach, and hold credentials for the data stores rather than for the deployment targets. This capability's Training Credential Secrets Management is the other new member of the joint claim, and the two divide the problem the way their Application counterparts do: this outcome removes the credential that was committed, and that one removes the reason to commit it. SA-11(1) is not re-claimed for the scan even though an embedded secret is a flaw a static analyzer detects, following the allocation Secret Scanning recorded, the static analysis obligation for this code class being held by Training Code Static Analysis. Rotation of a discovered credential runs through the Identity domain's vault and rotation machinery rather than a mechanism built here. Cyber-Physical System (OT/ICS) is included on the basis set out under Data Poisoning Prevention and Detection.
+
+##### Secret Scanning Tool Integration Into Training Pipeline
+
+- **Description:** Integrate the secret scanner into the commit and merge path of the training and feature-engineering repositories so that a detected credential blocks the merge and opens a rotation request.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's IA-5(7) (partial) mapping. Detector coverage is the part to verify rather than assume, since the credential formats that matter here, object store keys, feature store tokens, experiment tracking API keys, and model hub tokens, are not all in a stock detector set, and a scanner that finds cloud provider keys and nothing else will report a clean repository that is not one.
+
 ##### Historical Repository Scan and Remediation
+
+- **Description:** Sweep the full commit history of every training and feature-engineering repository for previously committed credentials, and drive each finding to rotation rather than to deletion from history.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** One-Time
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** A committed credential is compromised from the moment it was written, so rewriting history removes the record and not the exposure, and rotation is the remediation in every case. Notebooks make the sweep wider than it looks: a stored output cell can hold a printed token or a connection string long after the code line that produced it was edited away, and a scan that reads only source cells will miss it.
+
 #### ML Dependency Vulnerability Scanning
-##### ML Framework/Library Dependency Scanning Integration [A]
+
+- **Description:** An ML stack pulls in a deep and fast-moving tree of frameworks, tokenizers, serialization libraries, and accelerator toolkits, much of it maintained by research groups rather than by vendors with a security response process. Scan the resolved dependency set of every training environment against current vulnerability data continuously, and enforce the program's policy for how quickly a vulnerable framework or library version has to be replaced. The versions in question are pinned for reproducibility, which is precisely why they do not update themselves.
+- **NIST Control Mapping:** RA-5 (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Cyber-Physical System (OT/ICS), Air-Gapped/Isolated
+- **Affected Components:** Compute, Application/API, ML Model/Artifact
+- **Security Impact:** High
+- **Supplemental Guidance:** RA-5 is claimed partial for the ML dependency surface, an independent scanning slice alongside Container Scanning's pre-deployment images, Endpoint Detection's live hosts, DAST's deployed applications, Dependency Review's pull-request-time component review, and Vulnerability and Patch Management's prioritization dimension; the base control is cited for the reason each of those slices records, RA-5's enhancements addressing update cadence, breadth and depth, privileged scanning access, and trend analysis rather than the surface a scan establishes. The distinction from Dependency Review is when the question is asked rather than what is scanned: that outcome decides whether a proposed component may be adopted at the moment a developer proposes it, while this one keeps asking about the versions already pinned into training environments, which is the harder problem here because reproducibility requirements hold those versions still while advisories continue to arrive against them. SR-5(2) and SR-3 are deliberately not claimed for that reason, the acceptance decision belonging to Dependency Review for software components and to Model Selection and Justification for model artifacts. SI-2 is likewise not claimed: the framework scopes the flaw remediation obligation to the joint claim Endpoint Protection's Patching and Updates and Vulnerability and Patch Management hold, and the update policy enforced here is an ML-specific input to that process rather than a third slice of it, the same deferral Base Image Lineage Report recorded. Cyber-Physical System (OT/ICS) is included on the basis set out under Data Poisoning Prevention and Detection.
+
+##### ML Framework/Library Dependency Scanning Integration
+
+- **Description:** Scan the resolved dependency set of every training image and environment against current vulnerability data as a pipeline step, covering native and accelerator-toolkit components alongside the Python packages.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's RA-5 (partial) mapping. The resolved set is the one to scan rather than the declared one, because an ML environment's declared requirements name a handful of frameworks and resolve to hundreds of transitive packages plus vendored native libraries the package manager does not describe. Air-gapped programs run the scanner against a mirrored advisory feed, which makes the mirror's refresh cadence the operational constraint and something to document alongside the policy its sibling activity sets.
+
 ##### Dependency Update/Patch Policy Enforcement
+
+- **Description:** Set by severity the maximum time a known-vulnerable ML framework or library version may remain pinned in a training environment, document it in the VPMP, and enforce that clock against the pins Reproducibility Controls maintains.
+- **Control Type:** Process
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Monthly)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** The policy this activity writes is an ML-specific supplement to the remediation service levels the VPMP already holds rather than a competing timetable, and it exists because a framework upgrade here is not a drop-in replacement: a version bump changes numerics, so the model may need to be retrained and revalidated before the patched environment can be promoted, and the schedule has to allow for that rather than assume a rebuild. The tension with Dependency Pinning Enforcement is real and is the reason both activities name each other, since pinning is what makes a vulnerable version durable and only an enforced clock moves it.
+
 #### Model Artifact Malware/Unsafe-Deserialization Scanning
-##### Pretrained/Base Model Artifact Scanning (pickle/h5/safetensors unsafe deserialization detection) [A]
-##### Scan-Gate Enforcement Before Training/Serving Pipeline Ingestion [A]
+
+- **Description:** A model checkpoint in several widely used formats is not data but a program: loading a pickle-backed artifact executes whatever the serializer was instructed to reconstruct, and an HDF5 model can carry a layer whose body is arbitrary code. Scan every pretrained, base, and third-party model artifact for embedded malicious content and for the constructs that execute on deserialization, and refuse an artifact that fails the scan or arrives in a format the program has not approved before any pipeline loads it. The mechanism is not a payload someone hid inside a file but the file format's own documented behavior, which is why conventional artifact malware scanning does not reach it.
+- **NIST Control Mapping:** SI-3 (partial), SI-10(5) (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Cyber-Physical System (OT/ICS), Air-Gapped/Isolated
+- **Affected Components:** ML Model/Artifact, Compute, Storage/Database
+- **Security Impact:** High
+- **Supplemental Guidance:** SI-3 is claimed partial as a second build-time slice of the program's malicious code protection, split by artifact class from the Application domain's Malware Scanning, which inspects build artifacts and fetched software packages, and distinct again from the five runtime slices Endpoint Protection holds; the base is cited for the reason each of those records, none of SI-3's Rev 5 enhancements describing artifact scanning more precisely than the base control's malicious-code-protection intent. The split is worth stating in mechanism and not only in file type: Malware Scanning looks for a payload someone embedded in an artifact, while the exposure here is that the artifact's format specifies code execution as part of loading it, so a checkpoint no anti-malware engine flags still runs an attacker's constructor the moment a framework opens it. SI-10(5) is claimed partial for restricting model artifact ingestion to approved serialization formats, a second slice of the enhancement alongside Data Poisoning Prevention and Detection's training data ingestion claim, split by input class: that outcome governs the datasets a run consumes and this one the weights it starts from, and this is the scanning Model Provenance and Integrity Verification names when it records that a hash check says nothing about serialization format. Preferring a format that cannot express executable content is the durable answer and scanning is the compensating one, since a scanner that recognizes today's malicious opcodes is a detection rule while the format is a property. Cyber-Physical System (OT/ICS) is included on the basis set out under Data Poisoning Prevention and Detection.
+
+##### Pretrained/Base Model Artifact Scanning
+
+- **Description:** Scan every pretrained, base, and third-party model artifact for embedded malicious content and for the constructs that execute on deserialization, covering pickle-backed and HDF5 checkpoints and confirming that an artifact presented as safetensors conforms to that format.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's SI-3 (partial) mapping. Format confirmation is not a formality: a checkpoint's extension and its declared format are attacker-controlled strings, and an archive presented under a safe-format name whose members are pickle streams defeats a check performed on the declaration rather than the bytes. Scanning inside archives and sharded checkpoints matters for the same reason, since a multi-file model is admitted or refused as a whole and one member is enough.
+
+##### Scan-Gate Enforcement Before Training/Serving Pipeline Ingestion
+
+- **Description:** Refuse any model artifact that has not passed the scan, or that arrives in a serialization format the program has not approved, at the boundary where it is admitted to a training or serving pipeline.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's SI-10(5) (partial) mapping. Both boundaries are named deliberately, because the same artifact reaches training and serving by different paths and a program that gates only the fine-tuning entrance still loads unscanned weights into the endpoint that faces users. Refusal is the default rather than a warning an engineer can acknowledge, and a format the program needs but has not approved is handled by an approval decision with a recorded rationale rather than by an exception to the gate.
+
 #### Training Infrastructure IaC Scanning
-##### IaC Scanning Tool Integration for Training Infrastructure [A]
+
+- **Description:** The clusters, object stores, feature stores, and registries a training pipeline runs on are provisioned from templates, and a public bucket or an over-permissive cluster role written into a template provisions itself into every environment that template is applied to. Scan the infrastructure-as-code defining training infrastructure on every change, and encode the program's approved training-platform configuration as the policy baseline the scan measures against rather than accepting a generic default. What is checked is declared intent, before the resource it describes exists and has a corpus in it.
+- **NIST Control Mapping:** CM-6(1) (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Cyber-Physical System (OT/ICS), Air-Gapped/Isolated
+- **Affected Components:** Compute, Storage/Database, Network Infrastructure, ML Model/Artifact
+- **Security Impact:** High
+- **Supplemental Guidance:** CM-6(1) is claimed partial for the automated pre-provisioning verification of training infrastructure configuration, an independent slice split by template subject from the Application domain's IaC Scanning, which holds the same enhancement for conventional application infrastructure, and distinct again from the four-way compute, storage, and platform-service joint claim in Baseline Configuration Standards, Endpoint Compliance's end-user-device claim, and Network Centralization and Standardization's network-infrastructure claim, all of which verify configuration on resources that already exist. The subject split is substantive rather than administrative: the settings that matter in a training template are accelerator node pools with host-level device access, cluster roles able to read every registered corpus, object stores holding raw datasets, and feature and model registries, none of which appear in an application's infrastructure and none of which a stock policy pack has rules for. The rules encode the baseline Device and Infrastructure's Baseline Configuration Standards publishes plus the training-specific additions this outcome contributes, so a divergence between them is a defect here rather than a competing standard, the same relationship the Application domain's IaC Scanning records. Hyperparameter Change Alerting is deliberately not folded in despite both citing a CM-6 enhancement, since this outcome checks the infrastructure a run executes on and that one checks the values the run was given. Cyber-Physical System (OT/ICS) is included on the basis set out under Data Poisoning Prevention and Detection.
+
+##### IaC Scanning Tool Integration for Training Infrastructure
+
+- **Description:** Integrate the template scanner into the change path for training infrastructure code so that every proposed change to cluster, storage, registry, and network definitions is evaluated before it is applied.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's CM-6(1) (partial) mapping. Managed training platforms are frequently provisioned through a vendor module or a console wizard rather than through templates the program authors, which places most of the interesting configuration outside what a scanner can read, so the first task is often bringing that provisioning under infrastructure-as-code at all rather than pointing a tool at what already exists.
+
 ##### Misconfiguration Policy Baseline and Gating
+
+- **Description:** Author the policy rules expressing the program's approved training-platform configuration, set the severity at which a template change is blocked rather than reported, and record each accepted deviation with an expiry.
+- **Control Type:** Process
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Quarterly)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** The rules worth writing first are the ones with no generic equivalent: privileged and host-device access on accelerator node pools, network exposure of the notebook and pipeline endpoints, public reachability of dataset and checkpoint stores, and role bindings granting registry write. An expiry on every accepted deviation is what keeps the baseline from decaying into a record of what the program gave up on, since a training platform's exceptions are usually taken during a capacity crunch and never revisited afterward.
+
 #### Training Pipeline Fuzz Testing
-##### Fuzz Testing Tool Integration (data-loader/parser targets) [A]
+
+- **Description:** A data loader is a parser, and a training pipeline points its parsers at files the program did not write: datasets from external sources, annotation exports from a vendor, and checkpoints from a public hub. Fuzz the loaders, deserializers, and preprocessing code that consume those inputs with malformed and mutated files until they crash, hang, or exhaust the node, and carry each crash through triage with a reproducer attached. A malformed sample that crashes a loader is a defect, and one that gets the loader to execute is a path into the cluster holding the corpus.
+- **NIST Control Mapping:** SA-11(8) (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Cyber-Physical System (OT/ICS), Air-Gapped/Isolated
+- **Affected Components:** ML Model/Artifact, Compute, Application/API
+- **Security Impact:** Moderate
+- **Supplemental Guidance:** SA-11(8) is claimed partial as a third member of the enhancement's technique-and-subject split, alongside DAST, which exercises a running application over its normal protocol surface, and the Application domain's Fuzz Testing, which drives malformed input into an application's own parsers; the subject here is the training pipeline's ingestion path, which the Rev 5 discussion's dynamic analysis intent covers and which neither of the other two reaches, and all three are tracked together. The case for fuzzing this surface is stronger than for a typical application, because the highest-value targets, image and audio decoders, tensor deserializers, tokenizers, and archive readers, are native code reached through thin bindings, and they are handed files from sources Data Poisoning Prevention and Detection admitted as trusted for content without asserting anything about whether they parse safely. Security Impact is Moderate rather than High because the trust boundary and the format restrictions its sibling outcomes enforce narrow what reaches these parsers, and a program that ingests externally supplied binary formats or implements a dataset format of its own should treat this outcome as High and its activities as mandatory. Cyber-Physical System (OT/ICS) is included on the basis set out under Data Poisoning Prevention and Detection.
+
+##### Fuzz Testing Tool Integration
+
+- **Description:** Stand up coverage-guided fuzzing against the pipeline's data loaders, deserializers, and preprocessing code, seed it with a corpus representative of the dataset and checkpoint formats the program actually ingests, and run it continuously rather than as a campaign.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** High
+- **Cost:** One-Time: Moderate; Recurring: Moderate
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This activity carries the outcome's SA-11(8) (partial) mapping. Target selection is what determines the return, and here it means fuzzing the harness the pipeline actually calls rather than the library in isolation, since the interesting bugs sit in how a loader configures a decoder rather than in the decoder's own well-fuzzed entry points. Sanitizer builds of the native components are what turn a silent memory error into a reportable finding, and standing them up is usually the larger share of the effort.
+
 ##### Crash/Finding Triage and Remediation Workflow
+
+- **Description:** Triage each crash, hang, and sanitizer report with its reproducing input attached, assess exploitability before priority is assigned, and route the resulting defects to the owning team with a remediation date.
+- **Control Type:** Process
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** High
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** Most findings will land on an upstream project rather than on the program's own code, which is the practical difference from triaging application fuzzing results: the disposition is an upstream report plus a local mitigation, usually a format restriction or a pre-parse validation step, rather than a patch the program merges. A crash reproducible from a file an approved dataset source could plausibly deliver is prioritized above one requiring an input no legitimate path produces, and recording that reasoning is what keeps the backlog from filling with unreachable defects.
+
 #### Training Pipeline API/Interface Testing
-##### Pipeline API/Interface Security Test Integration [A]
+
+- **Description:** The training platform exposes a control plane of endpoints that submit jobs, mount datasets, register models, and read run metadata, reachable by every researcher and every automation token the program has issued. Drive security tests against those interfaces from their published schema, exercising each operation as an authorized caller, as an unauthorized one, and as a caller submitting a job specification the contract does not permit. An interface that lets any authenticated researcher mount any registered corpus is an authorization defect with the blast radius of the entire data estate.
+- **NIST Control Mapping:** SA-11(6) (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Cyber-Physical System (OT/ICS), Air-Gapped/Isolated
+- **Affected Components:** Application/API, Compute, ML Model/Artifact, Identity Platform
+- **Security Impact:** High
+- **Supplemental Guidance:** SA-11(6) is claimed partial for the review of the training platform's exposed interfaces, a third slice alongside the Application domain's API Security Testing, which holds a fielded application's declared API surface, and Operations and Continuous Monitoring's Runtime API Inventory and Governance, which holds runtime discovery of interfaces no schema declares; the surface here is a control plane the program operates rather than one it fields, and all three are tracked together. SI-10 is deliberately not claimed alongside it, unlike API Security Testing's pairing: the inputs these interfaces accept are job specifications, dataset references, and hyperparameter sets rather than mission data, and the validity of what enters this pipeline as data is already held by Label Integrity Verification at the SI-10 base and Data Poisoning Prevention and Detection at SI-10(5). AC-3 and AC-6 are not claimed for the authorization testing, following the allocation API Security Testing recorded, since the test verifies enforcement the Identity domain and Least-Privilege Training Infrastructure Access establish rather than establishing any of it, and a permitted cross-team operation is routed as a platform defect. Where the platform is a commercial or managed MLOps product rather than one the program assembled, the testable surface is its configuration rather than its implementation, and the scope is set accordingly rather than the outcome being dropped. Cyber-Physical System (OT/ICS) is included on the basis set out under Data Poisoning Prevention and Detection.
+
+##### Pipeline API/Interface Security Test Integration
+
+- **Description:** Drive schema-derived security tests against every training control-plane operation as part of the platform's own release process, covering job submission, dataset mount, model registration, and run metadata retrieval.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's SA-11(6) (partial) mapping. The operations that reward testing most are the ones taking a reference to something the caller does not own, a dataset path, a registry entry, or another team's run identifier, because those are where the platform decides on the caller's behalf what it is allowed to touch. Platform upgrades are the trigger to re-run rather than program releases, since the interface belongs to the vendor or the platform team and changes on their schedule.
+
 ##### Authentication/Authorization Abuse Testing
+
+- **Description:** Attempt each control-plane operation as an unauthenticated caller, as an authenticated caller outside the owning team, and with another team's job, dataset, and model identifiers substituted, and record every case the platform permits.
+- **Control Type:** Process
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** High
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the object-level dimension of the outcome's SA-11(6) (partial) mapping. Object-level authorization is where these platforms fail rather than endpoint-level authorization, because most of them authenticate well and then treat every workspace member as entitled to every artifact in it, which is the condition Least-Privilege Training Infrastructure Access is trying to prevent and this test is the way to find out whether it holds. It is not tagged Automate because the substitution cases are constructed from knowledge of the program's own team and artifact boundaries rather than generated from a schema.
+
 #### Training Pipeline Misuse/Abuse Case Testing
-##### Misuse/Abuse Case Scenario Definition (Pipeline-Specific)
+
+- **Description:** Every finding an ML threat model produces is a hypothesis about how the pipeline can be made to do something it should not, and until someone attempts it the hypothesis is untested. Write the concrete abuse scenarios the program's ML threat model implies for its own pipeline, execute them against a representative environment, and record what each one actually achieved. Results from this exercise are usually the strongest evidence the program has that the rest of this capability's gates hold.
+- **NIST Control Mapping:** SA-11(2) (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Cyber-Physical System (OT/ICS), Air-Gapped/Isolated
+- **Affected Components:** ML Model/Artifact, Compute, Application/API, Storage/Database
+- **Security Impact:** Moderate
+- **Supplemental Guidance:** SA-11(2) is claimed partial for the testing and evaluation the enhancement requires be informed by threat modeling and vulnerability analysis, applied to the ML training pipeline. It is a fifth slice alongside Application Threat Modeling, which holds the threat modeling half for conventional software, the Application domain's testing capability, which holds the vulnerability analysis half, Threat Model Staleness Check, which holds the currency dimension, and ML Threat Modeling, which holds the ML threat classes, and all five are tracked together. The division from ML Threat Modeling is that it identifies the attacks and this outcome performs them: a poisoning finding recorded in a threat model asserts that a contaminated corpus would reach the weights, and only running a seeded sample through the real pipeline shows whether the trust boundary, the statistical screen, and the quarantine behaved as designed. SA-15(2) is deliberately not claimed for the findings tracking, ML Threat Modeling holding the tracked path from an ML finding to an owned backlog item, and results here entering that path rather than a register kept separately. CA-8 is likewise not claimed: a commissioned test against a fielded system under rules of engagement is Penetration Testing's full claim, whereas this is the engineering team executing named scenarios against its own pipeline, and neither the independence requirement nor the engagement structure that control assumes applies. Scenarios requiring a model to be trained to completion are expensive to run, so the program sets a scope and a cadence rather than treating every scenario as continuously testable. Cyber-Physical System (OT/ICS) is included on the basis set out under Data Poisoning Prevention and Detection.
+
+##### Misuse/Abuse Case Scenario Definition
+
+- **Description:** Write, from the ML threat model's findings, the concrete abuse scenarios that apply to the program's own training pipeline, stating for each one the attacker's position, the action attempted, and the result that would count as a failure.
+- **Control Type:** Documentation
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** The scenarios worth writing are the ones an insider could attempt, since the threat model's external attacker is largely handled by the access and segmentation outcomes while a researcher with legitimate pipeline access is the position most of these controls are actually defending against: submitting a job that mounts another team's corpus, promoting a checkpoint that never ran through the gates, and altering a run's configuration after review are the recurring three. Naming the failure condition in advance is what makes a scenario testable, because an exercise without one ends in a discussion of whether what happened was bad.
+
 ##### Abuse Case Test Execution and Findings Tracking
+
+- **Description:** Execute the defined scenarios against a representative pipeline environment on the cadence the program sets, and record for each one what the pipeline permitted, what it blocked, and what it failed to detect.
+- **Control Type:** Process
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Periodic (Semi-Annual)
+- **Level of Effort:** High
+- **Cost:** One-Time: Low; Recurring: Moderate
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This activity carries the outcome's SA-11(2) (partial) mapping. What the pipeline failed to detect is the column that repays the exercise, because a scenario the gates blocked and nobody was alerted to is a control that works exactly once, until an attacker with more patience tries the variant it does not cover. It is deliberately not tagged Automate, consistent with the framework's exclusion of human-led adversarial work from that discipline, and a representative environment rather than the production pipeline is specified because several scenarios are indistinguishable from the attack they model.
+
 #### Signed/Verified Pipeline Definitions
-##### Pipeline-as-Code Signing and Verification [A]
+
+- **Description:** A training pipeline definition names the dataset a run mounts, the base checkpoint it starts from, the hyperparameters it applies, and the registry it publishes to, so an unnoticed edit to that file changes what the program's next model learned without touching a line of training code. Sign the pipeline-as-code definitions and verify the signature before the orchestrator executes one, and detect any definition that changed outside the reviewed, signed path. The gates the rest of this capability installs are steps in these files, and so is the identity of the corpus the run consumes.
+- **NIST Control Mapping:** CM-14 (partial), SA-10 (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Cyber-Physical System (OT/ICS), Air-Gapped/Isolated
+- **Affected Components:** Compute, ML Model/Artifact, Application/API
+- **Security Impact:** High
+- **Supplemental Guidance:** CM-14 is claimed partial for the training pipeline definition surface, preventing the orchestrator from executing a definition not signed with a key the program recognizes. It is a further member of the framework's CM-14 group, whose other members are Image Signing for container images, the Application domain's Signed/Verified Pipeline Definitions for conventional CI pipeline definitions, Artifact Bundle Integrity Verification for the bundle members no upstream signature covers, Signed/Hashed Reference Models for experiment checkpoints, and Training Artifact Signing for the trained artifacts this capability emits; all are tracked together. The split from the Application domain's identically named outcome is by pipeline class and by what a definition controls: a CI definition determines which checks run against a build, while a training definition additionally determines which data the model sees and under which hyperparameters, so an edit to it changes the model rather than only the assurance around it. SA-10 is claimed partial on the same split, for the developer configuration management the control requires over a configuration item the orchestrator reads on every run. CM-3(1) is deliberately not claimed even though the detection resembles the repository-side change hold Pre-Merge Sensitive Repo File Change Detection performs: that outcome governs the reviewed path into a definition and this one covers a change that never used it, and the reviewed path for these files is that same repository gate extended to the training pipeline's paths rather than reimplemented here. Cyber-Physical System (OT/ICS) is included on the basis set out under Data Poisoning Prevention and Detection.
+
+##### Pipeline-as-Code Signing and Verification
+
+- **Description:** Sign each training pipeline definition as it is merged, and verify the signature against the program's recognized keys before the orchestrator executes it, refusing execution on a missing or invalid signature.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's CM-14 (partial) and SA-10 (partial) mappings, and it draws on the signing identity Training Artifact Signing's key management activity establishes rather than provisioning a second one. Whether the orchestrator can be made to verify before it executes is the constraint to settle early, because several managed pipeline services will happily run whatever their stored definition says; where the platform offers no verification hook, the practical arrangement is a signed definition rendered into the platform by a controlled deploying identity nobody else holds.
+
 ##### Unauthorized Pipeline Modification Detection
-#### Reproducibility Controls (pinned dependencies, environment hashing)
+
+- **Description:** Compare the definition the orchestrator is about to execute against the signed version of record, and alert on any definition altered through the platform's console, API, or a local override rather than through the reviewed path.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** Console and API edits are the path this activity exists for, and they are not exotic: fixing a failing run by editing the pipeline in place is the normal habit on most platforms, which makes the alert volume an early indicator of how far the reviewed path has been routed around rather than a queue of suspected attacks. Runtime parameter overrides at submission deserve the same comparison as edits to the stored definition, since a definition can be left untouched while the run it produced consumed something else entirely.
+
+#### Reproducibility Controls
+
+- **Description:** Two training runs from the same code and the same data produce different models when the libraries underneath them have moved, which makes an unpinned environment an unrecorded input to every model the program fields. Pin the dependency set and the container image of every training environment to exact, content-addressed versions, and verify at the start of each run that the environment the job is about to execute in hashes to the approved baseline, halting the run when it does not. Reproducibility is a security property rather than an engineering nicety here, because an investigation into a misbehaving model has nowhere to begin if the conditions that produced it cannot be recreated.
+- **NIST Control Mapping:** CM-2(2) (partial), SI-7(1) (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Cyber-Physical System (OT/ICS), Air-Gapped/Isolated
+- **Affected Components:** Compute, ML Model/Artifact, Storage/Database
+- **Security Impact:** Moderate
+- **Supplemental Guidance:** CM-2(2) is claimed partial for maintaining the training run's baseline configuration, its pinned dependency set and environment image digest, through automated mechanisms rather than through what an engineer remembers to record, a second slice split by lifecycle stage from Experimentation's Experiment Tracking and Reproducibility. That outcome records what an exploratory run happened to use, after the fact and so the result can be explained; this one fixes what every pipeline run is permitted to use, before the fact and as a condition of the run starting, which is the difference between a record and a control. SI-7(1) is claimed partial for the integrity check performed on the environment at run start, a third slice alongside Endpoint File Integrity Monitoring's host file and registry surface and Data Poisoning Prevention and Detection's candidate corpus, split by the object checked; the enhancement is cited rather than the SI-7 base because the check is performed at a defined transitional state, the start of a training run, which is the enhancement's own mechanism. SA-15 is not re-claimed, the experimentation standard and the determination that its tooling satisfies it being held by Experiment Tracking and Reproducibility. This outcome is one half of a pair with Dataset Lineage and Version Control, which pins the data a run consumed while this pins the code and environment, and neither delivers a reproducible run without the other. Security Impact is Moderate because the outcome mainly enables investigation and verification, though the hash check does refuse a run whose environment has drifted. Cyber-Physical System (OT/ICS) is included on the basis set out under Data Poisoning Prevention and Detection.
+
 ##### Dependency Pinning Enforcement
+
+- **Description:** Require every training environment to declare its dependencies as exact, content-addressed versions including transitive ones, and reject a pipeline run whose environment resolves any dependency at build or run time.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's CM-2(2) (partial) mapping. Pinning to a version string is not pinning, since a version can be republished and a mirror can serve something else under the same name, which is why the requirement is a content hash for every resolved package and a digest rather than a tag for the image. The accelerator toolkit and driver stack belong in the pinned set even though they are usually treated as part of the node rather than the environment, because a driver change moves numerics as readily as a framework upgrade does. Its counterpart is Dependency Update/Patch Policy Enforcement, which supplies the clock that moves these pins when a vulnerability requires it.
+
 ##### Environment Hash Verification at Training Run Start
+
+- **Description:** Compute the hash of the assembled training environment at the start of each run, compare it against the approved baseline recorded for that pipeline, and halt the run on mismatch rather than recording the difference and proceeding.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's SI-7(1) (partial) mapping. Verifying at run start rather than at image build is what closes the interval in which a package installed by a startup script, a mounted overlay, or a helpful side-loaded wheel changes the environment after it was approved. The verified hash is recorded into the run record and carried into the AI-BOM, which is what lets a later investigation establish that a given model was produced in an environment the program had approved rather than one that merely shared its name.
+
 #### Training Artifact Signing
+
+- **Description:** The weights a training run emits are the artifact everything downstream trusts, and between the pipeline that produced them and the serving stack that loads them they are an ordinary file in an ordinary store. Sign each trained artifact as the final step of the pipeline that produced it, bind the signature to that run's record, and verify the signature before the artifact is admitted to serving, refusing anything unsigned or signed by an identity the program does not recognize. This is the pipeline's closing act, and it is what makes every gate the pipeline ran mean something to the system that eventually loads the result.
+- **NIST Control Mapping:** CM-14 (partial), SI-7(15) (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Cyber-Physical System (OT/ICS), Air-Gapped/Isolated
+- **Affected Components:** ML Model/Artifact, Storage/Database, Compute
+- **Security Impact:** High
+- **Supplemental Guidance:** CM-14 is claimed partial and closes the reservation Signed/Hashed Reference Models recorded when it took the experiment checkpoint slice: this is the fifth and final ML slice, scoped to the finished artifact the training pipeline emits, and it also closes the enforcement reservation Model Provenance and Integrity Verification opened at the design stage for models the program itself produces. SI-7(15) is claimed partial as a further artifact-class split of an enhancement whose mechanism, cryptographic authentication of a component before it is loaded, describes all of its claimants and distinguishes none of them: Image Signing holds container images, Model Provenance and Integrity Verification holds externally sourced pretrained models checked against a publisher's declared digest, Signed/Hashed Reference Models holds experiment checkpoints, and this outcome holds the weights the program's own pipeline produced, verified at admission to serving; all are tracked together. The lifecycle split from Signed/Hashed Reference Models is the one to keep clear: that outcome signs an input to this pipeline, at the point a checkpoint leaves exploratory work and far more often, while this one signs the pipeline's output at the point it becomes a candidate for the field. The pattern follows Image Signing, and the artifact class is what separates the two: a container image is verified by an admission controller against a registry reference at deployment, while a model artifact is verified by the serving stack against a registry entry at load, and a program holding the first does not thereby hold the second. Signing keys are issued and protected through the Data domain's key management and the KMP rather than provisioned independently, and the ML signing identity established here is the one Signed/Hashed Reference Models uses rather than standing up a second arrangement. SR-4(3) is deliberately not claimed, following the reasoning that outcome recorded, the framework's genuineness slices concerning artifacts arriving from a supply chain the program does not control. Cyber-Physical System (OT/ICS) is included on the basis set out under Data Poisoning Prevention and Detection.
+
 ##### Signing Key Management and Infrastructure
-##### Automated Training Artifact Signing and Verification Enforcement [A]
+
+- **Description:** Establish the ML artifact signing identity, its key material, and its issuance, rotation, and revocation arrangements against the program's key management infrastructure, and record them in the KMP.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** One-Time
+- **Level of Effort:** High
+- **Cost:** One-Time: High; Recurring: Moderate
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This activity carries no independent control citation, the key management obligation belonging to the Data domain's cryptographic management outcomes and the KMP, and it serves both this outcome and Signed/Hashed Reference Models, which uses the identity established here rather than provisioning its own. A signing key the pipeline can read is a signing key an adversary who reaches the pipeline can use, so the key stays in the hardware or managed key service and the pipeline holds a workload identity permitted to request a signature rather than the key itself. Revocation deserves a decided answer before the first signature is issued, because a compromised signing identity means every artifact it ever signed has to be re-evaluated and a program with no verification-time revocation path has no way to act on that.
+
+##### Automated Training Artifact Signing and Verification Enforcement
+
+- **Description:** Sign each trained artifact as the terminal step of the pipeline that produced it, bind the signature to that run's record, and verify the signature before the serving stack loads the artifact, refusing an unsigned or unrecognized one.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's CM-14 (partial) and SI-7(15) (partial) mappings, both turning on the refusal rather than on the production of the signature, following the allocation Image Signing uses between its signing and enforcement activities. Signing at the pipeline's terminal step rather than at registry upload is deliberate, because an artifact signed after it has been copied into a shared store attests to what was in that store rather than to what the pipeline produced. Binding the signature to the run record is what makes verification useful to the receiving engineer, since it answers which run, which corpus, and which environment produced these weights rather than only that nobody has altered them since.
+
 #### AI-BOM Generation
-##### Automated AI-BOM Generation (training data references, hyperparameters, base-model lineage, dependencies) [A]
+
+- **Description:** A software bill of materials answers what an artifact is made of, and for a model that question has answers no package manifest holds: which dataset snapshots it learned from, which base checkpoint it was fine-tuned from, which hyperparameters shaped it, and which frameworks computed it. Emit that manifest from the training run that produced the model rather than assembling it afterward, and store and distribute it so that any fielded model's composition can be retrieved on demand. When a dataset is later found to be poisoned or a framework is found to be backdoored, this manifest is what makes the question of which models are affected answerable in an afternoon rather than a quarter.
+- **NIST Control Mapping:** SR-4 (partial), SR-4(1) (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Cyber-Physical System (OT/ICS), Air-Gapped/Isolated
+- **Affected Components:** ML Model/Artifact, Storage/Database, Application/API
+- **Security Impact:** High
+- **Supplemental Guidance:** SR-4 is claimed partial for documenting and maintaining the provenance of the models the program trains, a fifth slice in the framework's provenance group alongside SBOM Generation and Enrichment for what a software artifact contains, Base Image Lineage Report for what it was built on, Build Provenance and Attestation (SLSA) for how it was produced, and Model Provenance and Integrity Verification for externally sourced models; all five are tracked together. The slice is distinct because the manifest's component classes have no software equivalent: a dataset snapshot identifier, a base checkpoint digest, and the hyperparameter set that shaped the weights are inputs a software bill of materials has no field for, and a model whose SBOM lists only its Python dependencies has documented the least interesting third of what went into it. SR-4(1) is claimed partial for the unique identification of those components, a second slice alongside SBOM Generation and Enrichment's claim over software components, and the identifiers used are the ones upstream outcomes already established, Dataset Lineage and Version Control's content-derived snapshot identifiers and the checkpoint digests Model Provenance and Integrity Verification and Signed/Hashed Reference Models verify, rather than a numbering scheme invented here. The manifest is assembled from the run record Experiment Tracking and Reproducibility defines rather than re-derived, which is why that outcome records settling its schema as a prerequisite for this one. Where the program's software supply chain tooling emits an SBOM for the container a model is served in, the AI-BOM is carried alongside it rather than merged into it, since the two answer different questions for different consumers. Cyber-Physical System (OT/ICS) is included on the basis set out under Data Poisoning Prevention and Detection.
+
+##### Automated AI-BOM Generation
+
+- **Description:** Emit a machine-readable bill of materials from every training run, listing the dataset snapshot identifiers consumed, the base model and its digest, the hyperparameter set, the pinned dependency and environment hashes, and the resulting artifact digest.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's SR-4 (partial) and SR-4(1) (partial) mappings. Emission from the run is the control rather than a convenience, on the same reasoning SBOM Generation and Enrichment records: a manifest assembled afterward from what a team believes it used is an assertion about the model rather than a record of it. Standard formats for AI bills of materials are still settling, so the program picks one and records the fields it adds beyond it rather than waiting, since a manifest in a program-specific schema is worth considerably more than none and can be re-emitted when a standard stabilizes.
+
 ##### AI-BOM Storage and Distribution
+
+- **Description:** Store each bill of materials keyed to the artifact digest it describes, and make it retrievable by the serving, validation, and assessment consumers that need it without requiring access to the training platform itself.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** Keying to the artifact digest rather than to a model name and version is what keeps the pairing reliable, since two runs of the same pipeline produce two different sets of weights that a version string will not distinguish. The query that has to work is the reverse one, from a compromised dataset snapshot or a vulnerable framework version to the list of models built on it, so the store is indexed on components rather than only on artifacts, and a manifest retrievable only one model at a time will not answer it on the day it is asked.
+
 #### Training Job Audit Logging
-##### Training Job Event Capture and Immutable Logging [A]
+
+- **Description:** A training run is a privileged action: it reads a corpus, consumes accelerator capacity, and produces an artifact the program may field, and on most platforms the record that it happened lives in the same platform whose administrators could alter it. Capture every job submission, configuration, data mount, completion, failure, and cancellation event with the identity behind it into a store the training platform's own administrators cannot rewrite, and set the retention and review workflow those records are worked through. The record's value arrives during an investigation, at which point it either exists in a form that can be relied on or it does not.
+- **NIST Control Mapping:** AU-9(3) (partial), AU-12 (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Cyber-Physical System (OT/ICS), Air-Gapped/Isolated
+- **Affected Components:** Compute, ML Model/Artifact, Storage/Database, Identity Platform
+- **Security Impact:** Moderate
+- **Supplemental Guidance:** AU-12 is claimed partial for generating audit records over training job execution events, a narrow event class split by subject from the code review and approval events the Continuous Certification to Field capability's Approver and Reviewer Audit Log covers, and not a claim on the program's audit record generation capability generally, which the Operate pillar owns. AU-9(3) is claimed partial for the cryptographic protection of those records once generated, a second slice alongside that same outcome and taken against the same threat: the party best placed to alter the record of a training run is an administrator of the platform that produced it, which access control alone does not answer. AU-11 and AU-6 are deliberately not claimed for the retention and review activity, program-wide audit retention and audit review being the Operate pillar's subject, and what is contributed locally is the retention period appropriate to the service life of the models a run produced rather than a competing obligation. The event set is what makes the record useful rather than merely voluminous: a submission naming a corpus the submitter does not normally use, a run cancelled and immediately resubmitted with a changed configuration, and a completion writing to a registry path outside the pipeline's usual target are the sequences an investigation looks for, and none are visible in a log recording only that a run succeeded. Security Impact is Moderate rather than High because the preventive coverage sits with Least-Privilege Training Infrastructure Access and the two alerting outcomes below, and what is added here is the durable record those are reconstructed from. Cyber-Physical System (OT/ICS) is included on the basis set out under Data Poisoning Prevention and Detection.
+
+##### Training Job Event Capture and Immutable Logging
+
+- **Description:** Capture every training job submission, configuration, data mount, completion, failure, and cancellation event with its initiating identity, and write it to a store the training platform's administrators can neither modify nor delete.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Moderate
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's AU-12 (partial) and AU-9(3) (partial) mappings. The identity to record is the human behind the submission and not only the service account that carried it, because a platform logging every run as its own pipeline identity has captured that a run occurred and nothing about who caused it. Automated retraining runs are recorded on the same terms as researcher-initiated ones, since a scheduled retrain is exactly the path an attacker would prefer to use.
+
 ##### Audit Log Retention and Review Workflow
+
+- **Description:** Set the retention period for training job records against the service life of the models those runs produced, and define who reviews them, on what cadence, and what a reviewer escalates.
+- **Control Type:** Process
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Quarterly)
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Moderate
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries no independent control citation, program-wide audit retention and review being the Operate pillar's subject and this activity contributing the period and the review scope specific to training records. A retention window shorter than a model's service life leaves a fielded model with no surviving record of its own creation, which is the failure to design against, and it is the common one because retention is usually set from a platform default measured in weeks. The review is a targeted look at the sequences the outcome names rather than a read of every record, since a training platform emits far more events than anyone will read and a review defined as reading them all is a review that does not happen.
+
 #### Privileged Config Change Alerting
-##### Privileged Training-Config Change Detection Rules [A]
+
+- **Description:** The settings deciding what the training platform will do, its cluster role bindings, service-account grants, artifact store policies, admission rules, and the gate thresholds themselves, are edited through a control plane rather than through a pull request, which is where the reviewed path this capability built stops covering them. Detect changes to that privileged configuration as they are made, route each one to a reviewer who can tell an authorized change from an unauthorized one, and record the disposition. An adversary who reaches this surface does not need to attack any model, because they can arrange for the pipeline to do it instead.
+- **NIST Control Mapping:** CM-3(1) (partial), CM-3(4) (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Cyber-Physical System (OT/ICS), Air-Gapped/Isolated
+- **Affected Components:** Compute, Identity Platform, Storage/Database, ML Model/Artifact
+- **Security Impact:** High
+- **Supplemental Guidance:** CM-3(1) is claimed partial for the automated mechanism that documents a change to a security-relevant training-platform configuration item and notifies the approval authority, scoped to the control-plane surface, a third slice alongside Pre-Merge Sensitive Repo File Change Detection, which holds the repository surface, and Policy-as-Code Evaluation, which holds the deployment and admission decision. The surface split is the reason for a separate claim: those two govern changes arriving as a proposed commit or a deployment, while a cluster role binding or a registry policy is typically changed live through a console or an API call and never becomes a reviewable artifact unless something is watching for it. CM-3(4) is claimed partial for placing a security reviewer in that decision, a second slice alongside the pre-merge routing that outcome performs, applied here after the fact rather than before, since the change has usually taken effect by the time it is observable; where the platform supports holding a privileged change pending approval the program uses that path instead, and the outcome accommodates both. The distinction from the sibling Hyperparameter Change Alerting is by subject rather than by mechanism: this outcome watches the configuration governing what the platform and its identities may do, while that one watches the values a specific training run was given, and they would be one outcome only if the same people changed both through the same interface. The change control process for provisioned assets remains Asset Lifecycle Change Control's full claim, into which this outcome supplies a detection path rather than competing with it. Cyber-Physical System (OT/ICS) is included on the basis set out under Data Poisoning Prevention and Detection.
+
+##### Privileged Training-Config Change Detection Rules
+
+- **Description:** Define and deploy the rules that fire on change to the training platform's privileged configuration, covering cluster role bindings, pipeline service-account grants, artifact store and registry policies, admission rules, and the gate thresholds this capability's other outcomes set.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the detection dimension of the outcome's CM-3(1) (partial) mapping. The rule set is kept short for the reason Pre-Merge Sensitive Repo File Change Detection records about its sensitive path list, since a definition broad enough to fire on routine platform activity retrains reviewers to dismiss without reading. The rules and their own configuration are themselves privileged configuration and are covered by the set, because the first move against a detection capability is to turn off the rule that would report it.
+
 ##### Alert Routing and Review Workflow
+
+- **Description:** Route each detected privileged configuration change to a reviewer able to confirm it against an approved request, record the disposition, and escalate as a potential incident any change with no corresponding request.
+- **Control Type:** Process
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's CM-3(4) (partial) mapping and the notification dimension of CM-3(1). The reviewer has to be someone who can independently establish whether the change was authorized, which in practice means routing away from the platform team that most often makes these changes rather than to it. Escalation into the program's incident response process is the part worth deciding in advance, because an unexplained privileged change discovered during an alert review is either a process failure or an intrusion and the difference is not determined by the person who noticed it.
+
 #### Hyperparameter Change Alerting
-##### Hyperparameter Change Detection and Baseline Diffing [A]
+
+- **Description:** Hyperparameters look like tuning knobs and behave like a control surface, since a learning rate, an epoch count, a loss weighting, or a regularization term can be adjusted to leave a model measurably fine on its evaluation set and reliably wrong where an attacker wants it to be. Diff each run's hyperparameter set against the approved baseline for that pipeline, and alert on any deviation no experiment or change request accounts for, halting the run where the deviation exceeds what the program permits unattended. The change costs an insider one number in a configuration file and leaves no trace in the training code.
+- **NIST Control Mapping:** CM-6(1) (partial), CM-6(2) (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Cyber-Physical System (OT/ICS), Air-Gapped/Isolated
+- **Affected Components:** ML Model/Artifact, Compute
+- **Security Impact:** Moderate
+- **Supplemental Guidance:** CM-6(1) is claimed partial for the automated verification of a run's hyperparameter settings against the approved baseline, an independent slice split by subject from every other claimant of the enhancement, all of which verify the configuration of infrastructure or endpoints: the setting here is a value shaping what a model learns rather than how a resource is configured, and the sibling Training Infrastructure IaC Scanning holds the infrastructure half for this same pipeline. CM-6(2) is claimed partial for the response to an unauthorized deviation, the alert and, where the deviation is large enough, the halt, a second slice alongside Endpoint Policy Orchestration's device-drift response and split by the same subject. CM-2(2) is deliberately not claimed: the pinned and recorded configuration of a run is held by Experiment Tracking and Reproducibility for experiments and by Reproducibility Controls for pipeline runs, and this outcome consumes the baseline those establish rather than maintaining a second one. The practical difficulty is that hyperparameters legitimately change constantly during tuning, so a baseline alerting on every difference is abandoned within a week; the baseline is set per pipeline and per promotion track rather than per run, and the alert fires on runs bound for promotion or scheduled retraining rather than on the exploratory work Experimentation deliberately leaves uncontrolled. Security Impact is Moderate rather than High because a deviation reaches the field only through the gates the Validation and Continuous Delivery capability holds, which measure the resulting model rather than trusting its configuration. Cyber-Physical System (OT/ICS) is included on the basis set out under Data Poisoning Prevention and Detection.
+
+##### Hyperparameter Change Detection and Baseline Diffing
+
+- **Description:** Diff the hyperparameter set of every promotion-bound and scheduled retraining run against the approved baseline for that pipeline, and record the difference as a first-class field of the run record.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's CM-6(1) (partial) mapping. The diff has to reach the values the run actually used rather than the values its configuration file declared, since parameters are routinely overridden at submission, computed from an environment variable, or set by a tuning sweep, and a comparison performed against the file will report agreement in exactly the case that matters. Recording the difference on the run record rather than only in an alert is what lets a later review of a promoted model see what it was trained with without reconstructing it.
+
 ##### Unauthorized/Anomalous Hyperparameter Change Alerting
+
+- **Description:** Alert on any hyperparameter deviation that no change request or tracked experiment accounts for, and halt the run where the deviation exceeds the bounds the program permits without review.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's CM-6(2) (partial) mapping. It is Level 2 rather than Level 1 because the detection its sibling performs is the mandatory floor while automatically halting a run carries a real cost of its own, and a halt threshold set carelessly on a multi-day job is expensive enough that teams will campaign to remove it. Parameters affecting the training data a run sees, the sampling weights, class balancing, and augmentation settings, deserve tighter bounds than the optimizer settings, because those are the ones an attacker would move to change what the model learns rather than how well it converges.
+
 #### Training Credential Secrets Management
-##### Short-Lived/Ephemeral Training Credential Issuance [A]
-##### Training Secrets Vault Integration (no hardcoded secrets)
+
+- **Description:** A training job authenticates to object stores, feature stores, model registries, and labeling services, and the convenient place to keep those credentials is a notebook cell, an environment variable, or the pipeline definition itself. Issue each run short-lived, workload-bound credentials at the moment it needs them, and retrieve every remaining secret from the program's vault so that nothing durable is written into training code, run configuration, or the platform's stored settings. A static token here reads the corpus, and it is held by a system that logs what its jobs print.
+- **NIST Control Mapping:** IA-5(6) (partial), IA-5(7) (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Cyber-Physical System (OT/ICS), Air-Gapped/Isolated
+- **Affected Components:** Identity Platform, Compute, ML Model/Artifact, Storage/Database
+- **Security Impact:** High
+- **Supplemental Guidance:** IA-5(6) is claimed partial for the protection of the training system's authenticators through vaulted storage and a lifetime short enough that a leaked credential expires before it is useful, an independent training-scoped slice alongside CI Credential and Secrets Management's build-scoped claim and the claim Secrets and Credentials Protection holds for non-person-entity secrets generally. IA-5(7) is claimed partial for keeping unencrypted static authenticators out of training run configuration and platform settings, joining the group tracked jointly against that enhancement with the Identity domain's detection, protection, and elimination outcomes, the Application domain's Secret Scanning, CI Credential and Secrets Management, and Secrets Management Audit, and this capability's Training Code Secret Scanning. This outcome and that sibling divide the problem the way their Application counterparts do: the scanner removes the credential that was committed, and this one removes the reason to commit it, and a program fielding only the first is rotating credentials forever. What is scoped here rather than to the build pipeline is the set of targets a training job reaches, the raw and derived data stores, the feature store, the labeling service, and the model registry, a different and generally more sensitive set than a build's registries and deployment targets. The vault, the workload identity federation, and the rotation machinery are owned by the Identity and Data domains rather than provisioned here; what is owned locally is the training pipeline's use of them. Cyber-Physical System (OT/ICS) is included on the basis set out under Data Poisoning Prevention and Detection.
+
+##### Short-Lived/Ephemeral Training Credential Issuance
+
+- **Description:** Issue each training run workload-bound credentials scoped to the stores and registries that run requires, with a lifetime short enough to expire before a leaked token is useful and a refresh path that covers multi-day runs.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** High
+- **Cost:** One-Time: High; Recurring: Low
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This activity carries the outcome's IA-5(6) (partial) mapping. Long-running training jobs are the case that breaks a naive design, since a run lasting days outlives any credential lifetime worth setting, and the answer is in-run refresh against the workload identity rather than a lifetime stretched until it is indistinguishable from a static token. Scoping the credential to the run rather than to the pipeline is what makes the audit record useful, because a token shared by every run of a pipeline attributes an access to the pipeline and to nobody in particular.
+
+##### Training Secrets Vault Integration
+
+- **Description:** Retrieve every secret a training job needs from the program's vault at run time, and prohibit credentials in training code, notebooks, run configuration, and the training platform's own stored settings.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's IA-5(7) (partial) mapping. The platform's own secret store is the surface most often mistaken for a vault: many training platforms offer a workspace-scoped secrets feature readable by every member of the workspace and visible in job logs, which is a convenience rather than a control, and routing through the program's vault is the point of this activity. Notebook output cells deserve explicit attention here as well as in the scanning outcome, since a secret retrieved correctly from a vault and then printed while debugging has been written to an artifact the vault does not govern.
+
 ### Continuous Training
 #### Automated Retraining Pipeline Security Assessments and Patching [A]
 ##### Scheduled Retraining Pipeline Vulnerability Assessment
