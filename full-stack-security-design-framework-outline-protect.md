@@ -7472,45 +7472,440 @@ Continuous Training governs what happens to a model after it has been fielded, w
 - **Supplemental Guidance:** This activity carries the outcome's SI-4 (partial) mapping and is tagged Automate because the correlation across submitter, rate, and window share is not a judgment an analyst makes by inspection. Influence rather than raw volume is what the threshold has to express: a thousand submissions into a channel receiving a million a day is noise, and fifty into a channel receiving two hundred is control of the cycle, so the alert is written against a submitter's or a cohort's share of the retraining window instead of a fixed count. Distribution across many low-rate identities is the evasion to expect, which is why this activity depends on its sibling: correlating submissions back to a bounded set of registered principals is what makes a coordinated cohort visible, and an unauthenticated channel offers nothing to correlate. A cap on any one submitter's contribution to a single retraining window is the cheap structural mitigation to pair with the detection, and it is set as a recorded program decision rather than left to the alert to catch after the fact.
 
 ### Model Serving
+
+Model Serving governs the model once it is actually answering inference requests, which is the broadest and most externally exposed surface anywhere in the ML lifecycle. Every capability before this one protected an artifact, a corpus, or a pipeline the program held end to end, whereas what is protected here is a running system that end users, partner systems, and fielded devices address directly, and an adversary reaching it needs neither the training data nor the pipeline that produced the weights. Its outcomes bound what a caller may ask and how often, screen what crosses the inference path in both directions, govern the vendor-hosted models and retrieval corpora the serving stack has come to depend on, protect the weights wherever they come to rest, and preserve a way to take the model out of service when any of that fails.
+
 #### Extraction Abuse Monitoring (serving-layer, model-stealing-specific; complements API abuse protection's general rate limiting)
-##### Query Pattern Anomaly Detection (model-stealing/extraction attempts)
+
+- **Description:** A model that answers questions teaches its answers, and enough answers reconstruct it: an adversary with no route to the weights can approximate them by querying the endpoint systematically and fitting a substitute to what comes back. Baseline the query behavior of legitimate callers, detect the input-space coverage, synthetic-diversity, and decision-boundary-probing patterns that separate a reconstruction campaign from ordinary use, and throttle or suspend the caller once those patterns pass the threshold the program sets. Request volume alone will not find this, because a patient extraction campaign is indistinguishable by count from a busy customer.
+- **NIST Control Mapping:** SI-4 (partial), SI-4(7) (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Cyber-Physical System (OT/ICS), Air-Gapped/Isolated
+- **Affected Components:** Application/API, ML Model/Artifact, Identity Platform
+- **Security Impact:** High
+- **Supplemental Guidance:** SI-4 is claimed partial for the monitoring of live inference traffic for extraction indicators, a further disjoint scope of a base control the framework holds at several, and it meets the criterion Data Poisoning Prevention and Detection set for when the family applies in this pillar, since the subject is requests as they arrive rather than a corpus inspected at rest. It is distinct in subject from the two nearest ML claims: Training Script and Feature-Engineering IP Protection watches repository access and egress for the recipe, and Continuous Authentication of Feedback/Retraining Data watches the write path into the next model, while this outcome watches the read path out of the current one. SI-4(7) is claimed partial for the automated throttle or suspension a detection drives, a third disjoint slice alongside Endpoint Detection's EDR Blocking/Enforcement Mode and Network Boundary Security's IDPS deny disposition, split by enforcement point and by subject: those two terminate a malicious process or session at a host or a firewall, and this one degrades a caller's service at an inference gateway on evidence accumulated across a query history rather than on a single event. No SI-4 enhancement naming a collection point is cited, for the reason Continuous Authentication of Feedback/Retraining Data recorded, and SI-4(2) is not reopened, Identity Platform Protection holding it for per-event real-time analysis while the signal here only exists across a window. The split from the sibling API Abuse Protection is the one the two headings annotate against each other and it is a split of mechanism, not of layer: that outcome enforces a per-principal ceiling on consumption and needs no theory of what the caller is doing, while this one is a behavioral detector that will fire on a caller comfortably inside every quota and will not fire on a caller who exceeds them for ordinary reasons. Findings escalate into Operations and Continuous Monitoring's Production Abuse Monitoring, which aggregates the serving-layer abuse signals for the SOC rather than duplicating them. Cyber-Physical System (OT/ICS) is included, and the basis differs from the one earlier ML capabilities cite: those outcomes are design-time or pipeline work that precedes the hosting decision, whereas serving is where that decision has taken effect, so the environment is listed because a model fielded onto or adjacent to a control system is genuinely answering requests there, from process clients and operator stations rather than from the open internet. Siblings in this capability cite this basis rather than restating it, and the two whose deployment profile genuinely narrows, On-Device Extraction Resistance and Offline/Air-Gapped Model Integrity Verification, record their own.
+
+##### Query Pattern Anomaly Detection
+
+- **Description:** Baseline each caller's normal query distribution and alert on the input-space coverage, synthetic or near-duplicate perturbation sequences, and decision-boundary probing that characterize an attempt to reconstruct the model from its responses.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** High
+- **Cost:** One-Time: Moderate; Recurring: Moderate
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This activity carries the outcome's SI-4 (partial) mapping and is tagged Automate because the correlation across a caller's query history, input coverage, and response confidence is not an inspection an analyst performs. The confidence and probability values returned alongside a prediction are what make extraction cheap, since a substitute fitted on scored outputs needs orders of magnitude fewer queries than one fitted on labels alone, so trimming the response to what the mission actually consumes is the structural mitigation to decide before building the detector. It is Level 2 because the detection is probabilistic and rests on a legitimate-use baseline the program may not have yet, while the mandatory bound on consumption is held by the sibling outcome's quota enforcement.
+
 ##### Rate-Based Extraction Abuse Alerting and Throttling
+
+- **Description:** Set the query-budget and pattern-score thresholds at which a caller is throttled, degraded to reduced response detail, or suspended, and wire those thresholds to fire automatically on the detector's output rather than through an analyst's decision.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's SI-4(7) (partial) mapping and is tagged Automate because the response executes at the gateway on the detector's signal in place of a triage decision. Graduated response is worth more here than a binary block, because the false positive on this detector is a legitimate high-volume consumer whose service the program has just terminated, and reducing response granularity degrades an extraction campaign far more than it degrades a normal caller. A cumulative per-principal query budget over the model's service life is the cheap structural companion to the detection, since extraction is bounded by total queries answered rather than by their rate, and a campaign slowed to stay under a rate threshold still completes.
+
 #### API Abuse Protection (serving-gateway layer, general-purpose; complements extraction abuse monitoring's model-stealing-specific detection)
+
+- **Description:** An inference request costs orders of magnitude more compute than an ordinary API call, so a serving endpoint without a ceiling is a resource-exhaustion target that needs no exploit and no malice to bring down. Enforce per-principal rate limits and consumption quotas at the serving gateway sized to what each class of caller is entitled to, and detect and block the clients that repeatedly exhaust or attempt to evade them. What is bounded here is consumption by an identified caller, which is a different question from whether that caller's traffic is hostile.
+- **NIST Control Mapping:** SC-5 (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Cyber-Physical System (OT/ICS), Air-Gapped/Isolated
+- **Affected Components:** Application/API, Compute, ML Model/Artifact, Identity Platform
+- **Security Impact:** High
+- **Supplemental Guidance:** SC-5 is claimed partial as a second, disjoint slice of the base control alongside the Network and Environment domain's DDoS Protection, which holds it for absorbing anonymous request floods against HTTP and HTTPS endpoints at the cloud edge. The split is by mechanism and by scope rather than by layer: that outcome protects availability against volume the program did not authorize and cannot attribute, while this one bounds what an authenticated, entitled caller may consume from a named inference endpoint, which is enforced as a per-principal budget rather than as capacity and bandwidth. Two earlier outcomes recorded that they were not reopening the SC-5 family for rate limiting, API Security Testing and Runtime API Inventory and Governance, and neither allocated the enforcement claim, both being outcomes that test or enumerate an interface rather than bound it; this outcome is the enforcing claimant and the three are consistent, with both citations tracked together against the base. SC-5(2) and SC-5(3) are not reopened, the capacity, bandwidth, and redundancy mechanism and the denial-of-service detection and headroom monitoring both being cleanly held by that same outcome's activities. SI-4 is deliberately not claimed, the behavioral detection of an abusive caller's intent being the sibling Extraction Abuse Monitoring's, and what is contributed here is a ceiling that applies without any theory of what the caller wants. AC-3 and AC-6 are likewise not claimed for the entitlement tiers: which principals exist and what class each belongs to is established by the Identity domain, and this outcome consumes that classification to size a quota rather than issuing an authorization decision of its own. Cyber-Physical System (OT/ICS) is included on the basis set out under Extraction Abuse Monitoring, and the ceiling matters more rather than less there, since an inference endpoint sized for a fixed set of process clients has no elasticity to absorb an unexpected caller at all.
+
 ##### API Rate Limiting and Quota Enforcement
+
+- **Description:** Define the request-rate, concurrency, and total-consumption limits for each class of caller the serving endpoint recognizes, and enforce them at the gateway per authenticated principal rather than per source address.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the enforcement dimension of the outcome's SC-5 (partial) mapping. It is not tagged Automate for the reason the Network and Environment domain's WAF Policy Configurations and Custom Rules records, the deliverable being a standing rule-enforcement layer in the request path rather than a gate that displaces a manual review. Counting per authenticated principal rather than per address is the part that decides whether the limit means anything, since callers behind a shared gateway, a proxy, or a NAT boundary all present one address, and an address-keyed limit either throttles the whole population or exempts every one of them. Token or compute cost rather than request count is the right unit for a generative endpoint, because a single request with a very long context consumes what hundreds of ordinary ones do, and it is event-driven because limits are resized as caller classes and capacity change rather than on a calendar.
+
 ##### Abusive Client Detection and Blocking
+
+- **Description:** Identify the callers that repeatedly exhaust their quota, retry against enforcement, or rotate credentials and endpoints to evade it, and block them automatically at the gateway under a documented reinstatement path.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the persistent-abuser dimension of the outcome's SC-5 (partial) mapping and is tagged Automate because the block is applied by the gateway on accumulated enforcement events rather than by an operator reading a report. Evasion is what distinguishes an abuser from a caller who is merely over budget: a client that spreads the same workload across several issued credentials or several regional endpoints is defeating the quota rather than exceeding it, and correlating consumption back to an owning organization instead of to a key is what makes that visible. A reinstatement path has to exist and be written down, because the alternative in practice is an engineer removing the block under pressure with no record of why, and the block list is a configuration item the program can be asked to account for.
+
 #### Third-Party/Foundation Model API Dependency Governance
-##### Third-Party Model API Data Governance (sensitive data transmission restrictions, data residency/retention terms)
+
+- **Description:** Building on a vendor-hosted foundation model relocates part of the system outside the authorization boundary, where the program controls neither the weights, the infrastructure, nor the retention of what it sends. Restrict which data classes may be transmitted to that API and under what residency and retention terms, manage and rotate the credentials that reach it, and monitor the vendor's security posture and incident-notification performance for as long as the dependency lasts. This is the operating discipline around a decision already taken, not the decision itself.
+- **NIST Control Mapping:** IA-5(6) (partial), IA-5(7) (partial), SA-9 (partial), SA-9(5) (partial), SR-6 (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid
+- **Affected Components:** Application/API, ML Model/Artifact, Identity Platform, Network Infrastructure
+- **Security Impact:** High
+- **Supplemental Guidance:** SA-9 is claimed partial at the base and is the framework's first claim on it, for the ongoing monitoring of an external service provider's control compliance that the base control's third element requires; SA-9(2) is not reopened, Platform Service Network Integration holding it for the functions, ports, and protocols a provider-managed service needs inside the program's network, which is a connection-time scoping question rather than a continuing oversight one. SA-9(5) is claimed partial for restricting where the vendor processes and stores what the program sends, which is the enhancement's exact mechanism applied to prompts, retrieved context, and completions, and it is unclaimed elsewhere. SR-6 is claimed partial for the recurring supplier review the posture monitoring performs, a third slice alongside Model Selection and Justification's pre-adoption assessment of a model supplier and Label Integrity Verification's assessment of a labeling supplier, all three tracked together; the base is cited for the reason both of those recorded, SR-6(1) addressing testing and analysis of a delivered element rather than review of the supplier. IA-5(6) is claimed partial for protecting the vendor API credential commensurate with what it grants access to, and IA-5(7) partial for keeping it out of serving code, container images, and platform settings, joining the groups tracked jointly against those enhancements with the Identity domain's credential-protection outcomes, the Application domain's CI Credential and Secrets Management and Secrets Management Audit, and this pillar's Training Credential Secrets Management; the scope split from that last one is the target set, a training job reaching the program's own data stores and registries versus a serving path reaching an external commercial endpoint whose credential is also a spending instrument. The lifecycle split from Model Selection and Justification is the same one the framework draws between a one-time decision and its continuing operation, the pattern Runtime API Inventory and Governance uses against API Security Testing: that outcome performs a bounded selection, records the residual risks accepted, and closes, whereas the obligations here recur for as long as the API is in the serving path and are what a program discovers it never built when a vendor changes a retention term or discloses a breach. Contractual flow-down of any of these terms is the Manage pillar's third-party and supply chain governance rather than work performed here, and RA-3(1) is not reopened, the supply chain risk assessment of the model and its producer belonging to that selection outcome. Air-Gapped/Isolated is excluded from Deployment Type because a disconnected enclave has no route to a vendor-hosted API, and Cyber-Physical System (OT/ICS) is excluded because a control system's inference path does not reach a commercial endpoint over the open internet; a program that has genuinely placed a vendor API in an OT-adjacent path has a boundary problem the Network and Environment domain's IT/OT Zone and Conduit Segmentation addresses before this outcome applies.
+
+##### Third-Party Model API Data Governance
+
+- **Description:** Determine which data classifications, personal information categories, and mission content may be transmitted to each vendor-hosted model API, and record the residency, retention, deletion, and training-use terms the vendor is contractually held to for that content.
+- **Control Type:** Documentation
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's SA-9(5) (partial) mapping. Whether the vendor trains on submitted content is the term to settle first and in writing, because a default-on setting turns every prompt into a permanent contribution to a model the program does not control and cannot have anything removed from. Retrieved context is the transmission most often overlooked, since a retrieval-augmented prompt sends document content the classification review never examined as a prompt, which is why the permitted classes are stated against what leaves the boundary rather than against what a user typed. Enforcement of the decision belongs to the sibling Inference-Time PII Handling and Output Validation controls and to the Data domain's DLP, and what is owned here is the determination itself, recorded against the DMP's retention and disposition schedule rather than in a separate register.
+
 ##### Vendor Model API Credential Management and Rotation
-##### Vendor Security Posture Monitoring (SOC 2/attestation review, incident notification requirements)
+
+- **Description:** Retrieve every vendor model API key from the program's vault at request time, prohibit it from appearing in serving code, container images, or platform settings, and rotate it on a defined cadence and immediately on any suspected exposure.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's IA-5(6) (partial) and IA-5(7) (partial) mappings and is tagged Automate because the retrieval and the rotation execute against the vault and the vendor's key API rather than through a ticket someone files. The vault, the workload identity federation, and the rotation machinery are the Identity and Data domains' rather than provisioned here, following the deferral Training Credential Secrets Management recorded, and what is owned locally is the serving path's use of them. Vendor key models are the constraint to design around, since many providers issue long-lived keys with no short-lived alternative and no scoping beyond an account, which makes rotation cadence and per-workload key separation the only levers available and makes spend alerting a genuine compromise detector rather than only a budget control.
+
+##### Vendor Security Posture Monitoring
+
+- **Description:** Review each model API vendor's current SOC 2 or equivalent attestation, published subprocessor and architecture changes, and incident-notification commitments on a defined cadence, and record any lapse as a risk item against the dependency.
+- **Control Type:** Process
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Periodic (Annual)
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's SA-9 (partial) and SR-6 (partial) mappings. An attestation is evidence about a period that has ended, so the review that matters is of the exceptions and the scope statement rather than of the opinion, and a report whose scope excludes the model-serving product the program actually uses is not evidence about that product. Notification timelines deserve to be checked against observed behavior rather than against the contract, because the failure a program actually experiences is learning about a vendor incident from a news article, and that is a finding this review is positioned to raise. It is Level 2 and rises to Level 1 wherever the tailored baseline includes SA-9 for an external service in the authorization boundary, since the monitoring is then the control rather than an improvement on it.
+
 #### Retrieval-Augmented Generation (RAG) and Vector Store Security
+
+- **Description:** Retrieval augmentation lets documents the model was never trained on reach its context at request time, which moves a live document corpus and its embedding index into the inference path with the model's own trust attached to whatever they contain. Define which corpora and sources the retrieval layer may draw from and under what trust assumptions, screen indexed content for the injected instructions and fabricated authority that constitute a poisoned corpus, carry each source document's access restrictions through to its embeddings, and test whether those embeddings disclose the text they were derived from. Retrieved content is attacker-controlled input arriving with the presentation of a program record.
+- **NIST Control Mapping:** AC-3 (partial), AC-16(3) (partial), SI-7(1) (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Cyber-Physical System (OT/ICS), Air-Gapped/Isolated
+- **Affected Components:** ML Model/Artifact, Storage/Database, Application/API, Identity Platform
+- **Security Impact:** High
+- **Supplemental Guidance:** AC-3 is claimed partial for enforcing approved authorizations over the retrieval corpora and the vector index built from them, a third base-control slice alongside Identity Platform Protection's application-consent scope and Training Script and Feature-Engineering IP Protection's ML source artifact class, and cited at the base for the reason that outcome recorded, no AC-3 enhancement describing read-restriction of a content class more precisely than the base's general intent; AC-3(11) is not reopened, Training Data Privacy Controls holding it for the raw pre-transformation training stores as a designated information type. AC-16(3) is claimed partial and is the framework's first AC-16 citation, for the system-maintained association between a source document's access and classification attributes and the embeddings derived from it, which is the enhancement's exact mechanism applied to a derived representation; the general attribute and policy schema, the decision point, and the enforcement points are the Data domain's Attribute-Based Data and Application Access Enforcement (ABAC), which this outcome consumes rather than duplicating, and what is claimed here is the propagation of those attributes across a transformation that ordinarily discards them. SI-7(1) is claimed partial for the integrity screen on indexed retrieval content, a third ML lifecycle slice alongside Data Poisoning Prevention and Detection's initial training corpus and Retraining Data Integrity Checks' accumulated feedback set, all tracked together with the enhancement's other disjoint holders; the split is substantive because a poisoned retrieval corpus never touches the weights and takes effect the moment a chunk is retrieved, so a screen run at training time cannot see it and a model that passed every pre-deployment test is compromised by a document edit. SI-10(5) is not reopened for the indexing path, the enhancement's three input-class slices already being allocated to training datasets, model artifacts, and feedback records, and the trust boundary defined here being a statement of which sources may be indexed rather than a format-and-registration check on an ingestion mechanism. Prompt injection delivered through retrieved content is tested rather than defined here, by the Validation and Continuous Delivery capability's Prompt Injection Testing, and the runtime screen on what the retrieved chunk contains is this outcome's while the screen on what the model then emits is Output Validation's. Cyber-Physical System (OT/ICS) is included on the basis set out under Extraction Abuse Monitoring, the concrete case being a maintenance or diagnostic assistant retrieving from procedure and equipment documentation on an OT-adjacent workstation.
+
 ##### Retrieval Corpus Access Control and Source Trust Boundary Definition
+
+- **Description:** Enumerate the corpora and document sources the retrieval layer is permitted to draw from, classify each as trusted or untrusted according to who can write to it, and restrict read and write access to the corpora and their vector indexes to the populations that require them.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's AC-3 (partial) mapping. Writability is the criterion that decides trust rather than ownership: an internal wiki any employee can edit and a shared drive a partner can deposit into are untrusted sources by this test even though both sit inside the boundary, and treating them as trusted because they are internal is the mistake this classification exists to prevent. Content retrieved from an untrusted source is marked as such through to the prompt so the model and the surrounding guardrails can treat it as data rather than as instruction, which is the design decision that makes the sibling screening tractable. It is event-driven because sources are added and reclassified as the corpus grows rather than on a calendar, and it is not tagged Automate because the deliverable is a documented boundary and its access configuration rather than a check replacing manual review.
+
 ##### Retrieval Corpus Poisoning Detection
+
+- **Description:** Screen documents entering the retrieval index for embedded instruction text, invisible or encoded content, implausible authority claims, and near-duplicate chunks crafted to dominate retrieval for a target query, and hold the flagged content out of the index for adjudication.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** High
+- **Cost:** One-Time: Moderate; Recurring: Moderate
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This activity carries the outcome's SI-7(1) (partial) mapping and is tagged Automate because the screen runs as an enforced condition on the indexing path rather than as a review of a delivered corpus. Retrieval poisoning is cheaper than training poisoning by a wide margin and that is the reason to build this: an adversary needs one document rather than a meaningful share of a corpus, and needs it only to rank highly for the queries that matter rather than to move a decision boundary. Documents already in the index deserve rescreening on change, since the ordinary attack is an edit to a page the program indexed years ago rather than a new upload, and the screen runs against the extracted text the chunker actually produces rather than the rendered document, because content hidden from a human reader by styling or layout is exactly what reaches the model.
+
 ##### Source-Document-to-Embedding Access Control Preservation
+
+- **Description:** Carry each source document's classification and access-control attributes onto the chunks and embeddings derived from it, and filter retrieval results against the requesting principal's entitlements before any chunk reaches the model's context.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** High
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This activity carries the outcome's AC-16(3) (partial) mapping. The failure it prevents is structural rather than exotic: an indexing job runs with an identity that can read everything, the resulting vectors carry no attributes at all, and the retrieval layer then answers every user out of one flat index, so a principal who could not open a document receives its contents summarized. Filtering before retrieval rather than after is what makes the control real, because a post-filter that discards a chunk the model has already been given has protected nothing, and re-indexing on an access-control change has to be part of the design, since an entitlement revoked in the source system stays in the index until something removes it. Attribute definitions and the policy engine come from the Data domain's ABAC outcome rather than a second scheme, and it is not tagged Automate because the deliverable is attribute propagation and filter configuration in the retrieval path rather than a gate displacing a manual review.
+
 ##### Embedding Inversion Resistance Testing
+
+- **Description:** Attempt to reconstruct source text and identify contributing documents from the stored embeddings using inversion and membership-inference techniques, and record the recoverable content as a disclosure exposure of the vector store against the program's classification requirements.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 3 (Optimal, best practice beyond minimum ATO requirements)
+- **ConMon Activity:** Periodic (Annual)
+- **Level of Effort:** High
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This activity carries no independent control citation, and the honest reason is that SP 800-53 Rev 5 has nothing addressing whether a derived numeric representation discloses its source: the SA-11 family's enhancements name static analysis, dynamic analysis, penetration testing, threat modeling, manual review, and attack surface review, none of which describes an inversion attack against an index, and CA-8 is held full by the Application domain's Penetration Testing for the system-level exercise this is not part of. The finding it produces is nonetheless what determines whether the vector store has been classified correctly, which is the practical value: an index built from controlled documents is frequently stored and backed up at a lower tier than the documents themselves on the assumption that embeddings are opaque, and this test is the evidence for or against that assumption. It is tagged Automate for the tool-driven reconstruction runs and Level 3 because the exposure it measures is bounded by the access controls the sibling activities establish, and it is scheduled annually or on a change to the embedding model rather than continuously. The closely related attacks against the model's own weights are held by Validation and Continuous Delivery's Privacy-Attack Testing, and the results of the two are read together.
+
 #### Input Validation
+
+- **Description:** What arrives at an inference endpoint is untrusted content that a model will attempt to process no matter what shape it is in, and a serving stack has no equivalent of a compiler to reject nonsense before it costs anything. Validate every inference request against the declared input schema, types, dimensions, and value ranges the deployed model expects, and reject the payloads whose size, encoding, or structure is designed to exhaust or destabilize the serving path rather than to be answered. Rejection at the boundary is cheaper than any downstream handling of a malformed request, and considerably cheaper than a prediction produced from one.
+- **NIST Control Mapping:** SI-10 (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Cyber-Physical System (OT/ICS), Air-Gapped/Isolated
+- **Affected Components:** Application/API, ML Model/Artifact, Compute
+- **Security Impact:** High
+- **Supplemental Guidance:** SI-10 is claimed partial for checking the validity of inference requests at the serving boundary, a fifth slice of the base control tracked together with the four existing ones and distinguished from each by lifecycle position and by input class: Web Application Firewall filters HTTP request components at the network edge against malicious patterns, API Security Testing verifies before deployment that an application's own validation rejects malformed input, Label Integrity Verification checks label values entering the training pipeline, and Retraining Data Integrity Checks validates feedback records against the deployed model's schema. The nearest of the four is that last one, and the split from it is the direction of travel: it validates records on their way into the next training cycle against the schema the deployed model was fitted on, while this outcome validates requests on their way into that same deployed model at the moment it is asked to answer them, so one governs what the model learns and the other what it is asked. The base is cited rather than an enhancement for the reason the earlier slices record, SI-10's enhancements addressing manual override, error resolution, predictable behavior, timing interactions, and trusted-source ingestion rather than boundary validation of a request, and SI-10(5) is not reopened, its three input-class slices being allocated to training datasets, model artifacts, and feedback records. This outcome is structural rather than semantic and does not overlap the sibling Content Filtering, which judges what a well-formed request says, or the Validation and Continuous Delivery capability's adversarial and out-of-distribution testing, which measures how the model behaves on inputs that are valid by every check here. Cyber-Physical System (OT/ICS) is included on the basis set out under Extraction Abuse Monitoring, and the range and dimension checks are the ones that carry weight there, since a sensor reading outside its physically possible range is a fault or a spoof and is not a question to put to a model.
+
 ##### Input Schema/Type Validation
-##### Adversarial Input Filtering (out-of-bounds/malformed payloads)
+
+- **Description:** Validate every inference request against the input schema, feature types, tensor shapes, and value ranges the deployed model version declares, and reject requests that fail rather than padding, truncating, or coercing them into acceptance.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Immediate (less than one sprint)
+- **Supplemental Guidance:** This activity carries the outcome's SI-10 (partial) mapping and is tagged Automate because the check is an enforced condition in the request path rather than a review of what was submitted. Silent coercion is the same failure Retraining Dataset Content Validation names on the training side and it is worse here, because a request padded to the expected shape produces a confident prediction from data the model never saw the real version of, and nothing in the response indicates that. The schema is bound to the model version rather than to the service, since a request valid for the version now serving may be invalid for the one that replaces it, and a rollback that reverts the weights without reverting the schema leaves the endpoint validating against a contract nothing implements.
+
+##### Adversarial Input Filtering
+
+- **Description:** Reject inference payloads whose size, encoding, nesting depth, context length, or content type is outside the bounds the serving path is engineered for, and cap the per-request compute a single caller can demand.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's SI-10 (partial) mapping and is tagged Automate on the same basis as its sibling. It is the structural complement to the sibling's semantic check, catching what is well formed enough to pass a schema and still hostile: a maximum-length context submitted to consume the endpoint's memory, a deeply nested or compressed payload that expands on parse, or a media file whose declared type does not match its contents. The output-token or generation-length ceiling belongs here rather than with the sibling outcome's quota because it bounds what one request may cost rather than what one caller may consume in aggregate, and an endpoint enforcing only the second can still be stalled by a single request. It is deliberately not a robustness control: an adversarial example that is correctly shaped, correctly typed, and within every range is invisible to this filter by construction, and it is Validation and Continuous Delivery's Adversarial Evasion Robustness Testing that measures what the model does with one.
+
 #### Output Validation
+
+- **Description:** Nothing in a model's construction obliges it to return what the calling system expects, and a generative model will return the contents of its context and its training data as readily as an answer. Check every response against the declared output schema, type, and format contract before the calling system receives it, and scan responses for the secrets, internal system detail, verbatim training content, and classified or sensitive markings that must not leave the boundary. A downstream system that parses model output without this check is executing on attacker-influenced content.
+- **NIST Control Mapping:** SI-15 (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Cyber-Physical System (OT/ICS), Air-Gapped/Isolated
+- **Affected Components:** Application/API, ML Model/Artifact, Storage/Database
+- **Security Impact:** High
+- **Supplemental Guidance:** SI-15 is claimed partial and is the framework's first citation of the control, for validating that what the serving path emits is consistent with the expected content, which is the control's exact language; it has no enhancements in SP 800-53 Rev 5, so the base is already the maximum available specificity. The claim is disjoint from the sibling Content Filtering's slice of the same base and the two are tracked together: this outcome asks whether the response conforms to its contract and whether it carries information that must not leave, both answerable against the program's schemas and sensitivity definitions, while that one asks whether the response says something the program's use policy prohibits, which is a judgment about meaning. SI-19 is deliberately not claimed for the leakage scanning, the privacy family belonging to the three-way join Inference-Time PII Handling completes, and the split between that outcome and this one is the content class rather than the direction: personal information in a prompt or a log is that outcome's throughout, and this one covers the wider set of things a response should not contain, program secrets, internal hostnames and stack detail, verbatim passages from a controlled corpus, and classification markings. AU-13 is not reopened either, External Attack Surface Management holding it with AU-13(1) for the monitoring of external public sites where the program's information may have surfaced, an outside-in posture with no relation to filtering a response before it is sent. Detection patterns and sensitivity labels are consumed from the Data domain's Data Loss Prevention (DLP) and Monitoring and its classification tooling rather than fielded again here, the same deferral Training Script and Feature-Engineering IP Protection recorded, and what is contributed locally is the designation of model output as a monitored egress channel. Cyber-Physical System (OT/ICS) is included on the basis set out under Extraction Abuse Monitoring, and the schema half is the mandatory one there, since a control-system client acting on a malformed or out-of-range inference has a physical consequence rather than a parsing error.
+
 ##### Output Schema/Format Validation
+
+- **Description:** Validate every model response against the declared output schema, type, range, and format contract before it is returned, and fail the request to a defined safe default rather than passing a nonconforming response to the calling system.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Immediate (less than one sprint)
+- **Supplemental Guidance:** This activity carries the outcome's SI-15 (partial) mapping and is tagged Automate because the check executes in the response path rather than as a review of sampled outputs. Generative endpoints are where this stops being trivial, since a model asked for structured output produces something close to it most of the time and the surrounding code is usually written against the successful case, and a downstream consumer that renders or executes the response without validation is a stored injection path the model has been persuaded to write into. Defining the safe default is the substantive part rather than the check itself: refusing, returning a null result, or falling back to a deterministic path are different decisions with different mission consequences, and the choice is recorded with the model's interface contract rather than left to whatever the exception handler happens to do.
+
 ##### Sensitive-Data Leakage Output Scanning
+
+- **Description:** Scan model responses before release for credentials and keys, internal hostnames and infrastructure detail, classification and handling markings, and verbatim passages from controlled corpora, and block or redact the response when a pattern matches.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** High
+- **Cost:** One-Time: Moderate; Recurring: Moderate
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This activity carries the outcome's SI-15 (partial) mapping and is tagged Automate because the scan is an enforced condition on the response rather than a sampling review. It runs on the Data domain's DLP detection engine and classification labels rather than a second stack, and the local contribution is the pattern set specific to model output: retrieved context echoed back past the entitlement filter, system prompt and tooling detail recited on request, and long verbatim spans from a controlled corpus, which is the signal that distinguishes regurgitation from generation. Marking-based detection is the case that behaves differently from ordinary DLP, since a model can reproduce controlled content without reproducing its markings, so span-similarity checking against the indexed corpora is the mechanism rather than a marking match alone. It is High effort because the false-positive cost lands on the mission rather than on the security team, and a scanner tuned without the mission's own output distribution in front of it blocks legitimate answers until somebody turns it off.
+
 #### Inference-Time PII Handling
+
+- **Description:** Personal information reaches a fielded model on two paths the training-time controls never touched: a caller puts it in a prompt, and the serving stack writes it into an inference log that will outlive the request by whatever the retention schedule says. Detect and redact the personal information categories the privacy baseline identified from inference inputs before the model processes them, and minimize what is retained in inference logs and telemetry to the elements the program can justify keeping and for no longer than the schedule allows. The privacy baseline that governs both was set during design and applied to the training corpus by data engineering; this outcome is where it takes effect on the live request path.
+- **NIST Control Mapping:** SI-12(1) (partial), SI-19 (partial), SI-19(4) (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Cyber-Physical System (OT/ICS), Air-Gapped/Isolated
+- **Affected Components:** Application/API, ML Model/Artifact, Storage/Database
+- **Security Impact:** High
+- **Supplemental Guidance:** SI-19 and SI-19(4) are claimed partial as the third member of the joint claim Privacy Requirements Definition opened from the deciding side and Training Data Privacy Controls answered from the training-data applying side: that outcome determines which technique and parameters apply to each data category, the Data Engineering outcome executes them against the corpus, and this one executes them against inference inputs, so SI-19's de-identification obligation and SI-19(4)'s removal, masking, or replacement of direct identifiers each now have one deciding and two applying holders, none independently sufficient, all three tracked together. SI-19(6) is deliberately not joined and the fit is the reason: differential privacy is a training-time mechanism applied while the weights are fitted, the two-way claim between Privacy Requirements Definition and Training Data Privacy Controls covers it completely, and nothing in the two activities here perturbs a distribution or spends a privacy budget, so extending the join to that enhancement would claim a mechanism this outcome does not implement. SI-12(1) is claimed partial and is the framework's first SI-12 enhancement citation, for limiting the personal information retained in the inference log and telemetry life cycle to the elements the privacy risk assessment identified, distinct from the SI-12 base slice Model Registry Hygiene Report holds for registry housekeeping. The split from the sibling Output Validation is the content class rather than the direction of travel: personal information anywhere on the request path is this outcome's, on the way in and in what is retained, while the wider set of things a response must not contain, secrets, infrastructure detail, and controlled-corpus content, is that outcome's. The Data domain's DLP detection patterns, classification labels, and the DMP's retention and disposition schedule are consumed rather than reissued here, following the deferral Training Data Privacy Controls recorded, and AC-3(11) is not reopened, that outcome holding it for the raw training stores. Cyber-Physical System (OT/ICS) is included on the basis set out under Extraction Abuse Monitoring, and the retention half is the one that carries there, since a fielded sensor platform's inference log holds imagery and telemetry as identifying as any enterprise record.
+
 ##### Input-Side PII Detection and Redaction (Pre-Inference)
+
+- **Description:** Detect the personal information categories the privacy baseline identified in each inference input and apply that baseline's assigned redaction or masking technique before the request reaches the model or any vendor-hosted API.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** High
+- **Cost:** One-Time: Moderate; Recurring: Moderate
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This activity carries the outcome's SI-19 (partial) and SI-19(4) (partial) mappings and is the inference-time half of the applying side of the three-way join, the training-time half being Training Data Privacy Controls' PII Detection and Redaction/Anonymization in Training Data. The heading's qualifier stays because it distinguishes this activity from its sibling by lifecycle point rather than by mechanism, and both would otherwise read as PII handling on the serving path. Redaction has to happen before the request leaves the boundary rather than before it is logged, which is why the vendor API is named explicitly: a prompt sent to an external model and redacted only on the way into the local log has already been disclosed. Free text is the whole problem here in a way it is not for a structured training corpus, since a caller describes a person in prose rather than filling in a field, and the residual is recorded as accepted risk against the privacy baseline rather than reported as full coverage, the same disposition the Data Engineering half records.
+
 ##### Inference Log PII Minimization/Retention Controls
+
+- **Description:** Limit the personal information written into inference logs, traces, and telemetry to the elements the privacy risk assessment identified as necessary, and enforce the DMP's retention and disposition schedule on those records automatically.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's SI-12(1) (partial) mapping and is tagged Automate because both the field-level minimization and the disposition run as enforced properties of the logging path rather than as periodic cleanup somebody schedules. Full-fidelity prompt and response logging is the default in every serving framework and observability stack in common use, and it is enabled for a legitimate reason, since debugging a model without seeing what it was asked is nearly impossible, which is exactly why the decision has to be made deliberately rather than inherited. The tension with Continuous Training is real and worth naming: logged inference records are the raw material that capability's feedback path consumes, so the retention decision is taken jointly with it rather than unilaterally, and the honest resolutions are to retain redacted records, to retain full records under a shortened schedule with the access restriction that implies, or to record the exposure. Retention periods are drawn from the DMP rather than set here.
+
 #### Content Filtering
-##### Harmful/Policy-Violating Content Filtering (Moderation)
+
+- **Description:** A generative model will produce whatever its training and its context make probable, including content the program is prohibited from producing, and the model has no concept of a use policy to consult. Filter inputs and outputs against the harm and policy categories the program has defined for its mission and user population, with the action on a match and the escalation path recorded, and test the filter against the evasion techniques that defeat it in practice. What counts as prohibited is a program decision that no control catalog supplies.
+- **NIST Control Mapping:** SI-15 (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Cyber-Physical System (OT/ICS), Air-Gapped/Isolated
+- **Affected Components:** Application/API, ML Model/Artifact
+- **Security Impact:** Moderate
+- **Supplemental Guidance:** SI-15 is claimed partial for the output-channel filtering the control describes, applied to the content categories the program prohibits, and it is the second of the base control's two disjoint slices, tracked together with Output Validation's; that outcome measures a response against a schema and a sensitivity definition, and this one against a harm taxonomy, which is a judgment about meaning rather than a check against a contract. The honest caveat is that SP 800-53 Rev 5 predates generative content policy and has no control for harmful-content moderation: SI-15 is the nearest mechanism and its consistent-with-expected-content language does cover the filtering itself, but nothing in the catalog speaks to the taxonomy, the thresholds, or the disposition, all of which are program decisions recorded with the model's use policy rather than derived from a control. Security Impact is Moderate rather than High because the exposure is mission, legal, and reputational rather than a path into the system, and because the input side of the filter is one layer among several: the Validation and Continuous Delivery capability's Jailbreak Testing and Prompt Injection Testing measure the model's own resistance before it is fielded, and this outcome is the runtime layer in front of whatever resistance the model turned out to have. SA-11 and CA-8 are not claimed for the bypass testing, the framework's developer-testing and penetration-testing claims being allocated to the Application domain and the pre-deployment ML validation capability, and the testing here validating a filter this outcome installs rather than assessing the system. Cyber-Physical System (OT/ICS) is included on the basis set out under Extraction Abuse Monitoring, though it is the environment where this outcome matters least, since a control-system inference path with no natural-language interface and a bounded set of process clients presents little of the surface the filter addresses; that narrower applicability is noted at both activities.
+
+##### Harmful/Policy-Violating Content Filtering
+
+- **Description:** Define the harm and policy categories prohibited for this system's mission and user population, screen both inference inputs and model responses against them, and set the action on a match to block, redact, or flag with the escalation path each implies.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Moderate
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's SI-15 (partial) mapping and is tagged Automate because the screen is an enforced condition on the request and response path. A general-purpose moderation service tuned for a consumer product is usually the wrong starting point for a mission system, since the categories that matter to a program are frequently mission-specific and the categories a commercial filter enforces frequently block legitimate analytical work, which makes the taxonomy definition the substantive deliverable and the tool selection the easy part. Filtering the input as well as the output is what keeps the record useful, because a request that was refused is the evidence of attempted misuse and a system that logs only what it emitted has none of it. It is Level 2 and rises to Level 1 for any system with an open or public-facing natural-language interface, and it applies thinly on a control system for the reason the outcome records.
+
 ##### Filter Bypass/Evasion Testing
+
+- **Description:** Exercise the deployed filter against encoding, transliteration, role-play framing, multi-turn decomposition, and language-switching evasions on a defined cadence, and feed every successful bypass back into the filter's rules or classifier.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Periodic (Quarterly)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Moderate
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries no independent control citation, testing the mechanism its sibling installs rather than establishing one, and it is tagged Automate for the tool-driven test suite rather than for any human-led exercise. The distinction from Validation and Continuous Delivery's Jailbreak Testing is the subject and the moment: that outcome measures the model's own susceptibility before it is certified to field, and this one measures whether the runtime filter in front of the fielded model still holds, which is a different question that has to be re-asked whenever the filter, the model version, or the prompt scaffolding changes. Its cadence is quarterly with an event-driven trigger on any of those three changes, and the corpus is versioned so a regression is distinguishable from a new technique. A filter that is never tested against evasion is measured only by the attacks that were not trying, which is the most common way this control is fielded and the reason it appears as its own activity.
+
 #### Model Artifact Encryption and Watermarking
+
+- **Description:** Trained weights are the most concentrated asset the program produces, embodying the corpus, the compute, and the engineering that went into them in a file that copies in seconds. Require every model artifact to be encrypted at rest under program-controlled keys wherever it comes to rest, including the registry, the serving node's local cache, and any device it is delivered to, and embed a recoverable mark in the artifact so that a copy found outside the program can be attributed to the recipient it was released to. Encryption addresses the copy that has not happened yet, and the mark addresses the one that already has.
+- **NIST Control Mapping:** SC-28(1) (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Cyber-Physical System (OT/ICS), Air-Gapped/Isolated
+- **Affected Components:** ML Model/Artifact, Storage/Database, Compute, OT/ICS Device
+- **Security Impact:** High
+- **Supplemental Guidance:** SC-28(1) is claimed partial for the model artifact class specifically, and the framing follows the artifact-class splits the framework already uses for SI-7(15) and CM-14 rather than reopening the base: the Data domain's Default Data at Rest Encryption holds the SC-28 baseline for the storage services the program operates, and this outcome states the requirement for an artifact whose copies propagate past those services onto serving-node caches, edge devices, and offline transfer media that the storage-tier default does not reach. This is a narrower position than the SC-28 declinations Training Data Privacy Controls and Training Script and Feature-Engineering IP Protection recorded, and it is consistent with them: both declined the base for repositories that sit inside the Data domain's storage tier, whereas the propagation of the artifact beyond that tier is what the heading annotation on the first activity commits to as locally distinct. The base and the remaining enhancements are not reopened, and the key hierarchy, the customer-managed-key decision, and the rotation machinery come from the Data domain's Encryption Key Ownership and Control and the KMP rather than being derived again here. Watermarking carries no citation, and the reason is worth stating plainly rather than papering over: SP 800-53 Rev 5 contains no control addressing the marking of an artifact for later attribution of an unauthorized copy. The nearest family is SR-4, whose provenance and genuineness slices are held across the Application domain's build outcomes and this pillar's Model Provenance and Integrity Verification, and it is not reopened because every one of those concerns establishing what an artifact received from a supply chain is, while a watermark marks an artifact leaving the program and is read only after control of it has been lost. The gap is recorded here rather than resolved by a citation that would not survive an assessor asking which control language it satisfies. Cyber-Physical System (OT/ICS) is included on the basis set out under Extraction Abuse Monitoring, and OT/ICS Device is listed under Affected Components because a model delivered to a fielded device comes to rest on that device's storage.
+
 ##### Model Artifact Encryption at Rest (complements data pillar default data at rest encryption)
+
+- **Description:** Require every model artifact to be encrypted at rest under the program's key management arrangements in the registry, in object storage, in each serving node's local cache, and on any device it is delivered to, and verify that requirement wherever an artifact is stored outside the platform's default-encrypted services.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Quarterly)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's SC-28(1) (partial) mapping. The heading annotation is permanent and records the relationship precisely: the Data domain's Default Data at Rest Encryption supplies the mechanism and the baseline, and what is added here is the requirement that it follow the artifact past the storage tier, which is where model weights differ from ordinary data. The serving node's cache is the copy that usually escapes, because a model server pulls the artifact once and holds it decrypted on local disk for as long as the pod lives, and an inventory of where a given version physically exists is the prerequisite to claiming the control at all. Customer-managed keys are worth insisting on for this artifact class even where the program accepts platform-managed keys elsewhere, and that decision is recorded through the Data domain's Encryption Key Ownership and Control rather than made here. It is not tagged Automate because the deliverable is encryption configuration and scope, following the allocation Training Script and Feature-Engineering IP Protection used.
+
 ##### Model Watermarking for Provenance/Theft Attribution
+
+- **Description:** Embed a recoverable, per-recipient mark in released model artifacts using weight-space or output-space watermarking, and maintain the extraction procedure and the release register needed to attribute a recovered copy to the recipient it was issued to.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 3 (Optimal, best practice beyond minimum ATO requirements)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** High
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This activity carries no control citation for the reason the outcome records, and it is Level 3 because it deters and attributes rather than prevents, and because nothing in a tailored baseline will require it. It is worth building where the model is released to a partner, a subcontractor, or a fielded device the program does not physically control, and worth skipping where the artifact never leaves an enclave the program operates. The mark is useless without the register, since attribution requires knowing which mark went to whom, and that register is maintained alongside the model registry rather than as a separate list. Watermark durability against fine-tuning, quantization, and distillation is the property to test rather than assume, since an adversary who can run the model can usually perturb it, and output-space watermarks in particular survive weight modification but disappear when the output is paraphrased. It is event-driven because a mark is applied at each release rather than on a cadence, and it is not tagged Automate because the deliverable is a marking technique applied at release and a register maintained alongside it rather than a check displacing manual review.
+
 #### On-Device Extraction Resistance (secure enclave/TEE)
+
+- **Description:** Fielding a model onto hardware an adversary can physically hold removes every assumption the rest of this capability rests on, since the host operating system, the filesystem, and the memory the model executes in are all under the holder's control. Deploy on-device inference inside a trusted execution environment or secure enclave so that the weights are decrypted and executed in hardware-isolated memory the host cannot read, and validate that a holder of the device cannot recover them from storage, from memory, or through the debug and side-channel paths the hardware exposes. On a device in an adversary's hands, software isolation is a request rather than a control.
+- **NIST Control Mapping:** SC-39(1) (partial)
+- **Deployment Type:** On-Premises, Hybrid, Cyber-Physical System (OT/ICS), Air-Gapped/Isolated
+- **Affected Components:** OT/ICS Device, Endpoint/Workstation, Compute, ML Model/Artifact
+- **Security Impact:** High
+- **Supplemental Guidance:** SC-39(1) is claimed partial and closes a reservation the framework left open explicitly: Ephemeral/Isolated Build Environments cited SC-39 at the base and recorded that neither the hardware separation enhancement nor the per-thread enhancement describes container-level job isolation, and the three ML outcomes that joined that base claim, Secure Experimentation Environment, Ephemeral Containerized Training Environments, and Secure Model Evaluation Environment, all took the base on the same reasoning. A trusted execution environment is the hardware separation mechanism that reservation named, so this outcome claims the enhancement rather than adding a fifth voice to the base, and the mechanism is genuinely different in kind from the other four: those maintain execution domains the platform enforces and a sufficiently privileged host can inspect, while this one places the model's memory outside the reach of a host the adversary may already own. The base is not reopened. SC-28(1) is not claimed here, the sibling Model Artifact Encryption and Watermarking holding it for the artifact at rest including on the device's own storage, and what is added by this outcome is that the decryption and the execution both occur inside the isolated region rather than in host memory after the file is opened. The cloud analogue of this mechanism is the Data domain's Confidential Computing and Column Level Encryption activity, which is why Cloud is excluded from Deployment Type rather than the two being merged: a model served from a cloud tenancy is not on a device an adversary can hold, and the confidential-computing case is that outcome's. On-Premises and Hybrid are retained for edge nodes in physically uncontrolled locations, Cyber-Physical System (OT/ICS) is the central case rather than an inherited one, and Air-Gapped/Isolated is retained because a fielded disconnected platform is precisely a device nobody is watching. Physical protection of the device itself is the PSO's under JSIG rather than this outcome's, and this outcome assumes that protection has failed.
+
 ##### Secure Enclave/TEE Deployment for on-Device Inference
+
+- **Description:** Deploy the on-device inference runtime inside the platform's trusted execution environment or secure enclave, seal the model artifact to that hardware so it decrypts only inside it, and attest the enclave's measurement before the weights are released to it.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Extensive
+- **Cost:** One-Time: High; Recurring: Moderate
+- **Time Estimation:** Long-term (6+ months)
+- **Supplemental Guidance:** This activity carries the outcome's SC-39(1) (partial) mapping. Effort is Extensive because it is a hardware and platform decision rather than a configuration one: the enclave has to exist on the target device, the inference runtime has to be portable into it, and accelerator access from inside an enclave is limited or absent on much of the hardware programs actually field, which frequently forces a smaller or quantized model and makes this a design constraint on the model rather than a wrapper around it. Sealing the artifact to the hardware is what distinguishes this from encrypting it, since a key held anywhere the host can reach is recoverable by whoever holds the host. Attestation is the part most often skipped and the part that makes the rest meaningful, because an enclave whose measurement nobody checks will happily run a substituted runtime. It is Level 2 rather than Level 1 because it is required only where the deployment is genuinely on uncontrolled hardware, and event-driven because it is settled at platform selection and revisited when the hardware changes.
+
 ##### Model Weight Extraction Resistance Validation
+
+- **Description:** Attempt to recover the model weights from a representative fielded device through its storage, memory, debug and JTAG interfaces, and the timing and power side channels its hardware exposes, and record what proved recoverable as residual risk against the deployment decision.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Periodic (Annual)
+- **Level of Effort:** High
+- **Cost:** One-Time: High; Recurring: Moderate
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This activity validates the mechanism its sibling deploys and carries no independent citation, following the allocation the framework uses wherever a test verifies a control another activity establishes. It is not tagged Automate because the work is human-led laboratory analysis against physical hardware, which the cross-cutting discipline criteria exclude in the same way they exclude penetration testing and red teaming. The realistic finding is partial rather than binary, since a determined holder with the device on a bench and unlimited time will usually get something, and the useful output is what it cost them and what fraction of the model it yielded, which is what an accountable authority actually needs to weigh against the mission benefit of fielding it. Where the enclave is a vendor's, the program's leverage is the vendor's own published evaluation and certification rather than an independent teardown, and citing that evidence with its scope stated is the honest position rather than implying an assessment the program did not perform. It is annual and re-run on a hardware revision or a change to the model's format.
+
 #### Offline/Air-Gapped Model Integrity Verification
+
+- **Description:** Inside an enclave there is no transparency log to query and no revocation endpoint to reach, so every trust decision about a model has to be made from material that crossed the boundary with it. Assemble each model destined for a disconnected environment as a signed offline package carrying its weights, configuration, tokenizer and preprocessing assets, and a digest manifest, and verify that package at load time inside the enclave against a public key pinned as part of its approved import. This is the pattern Model Provenance and Integrity Verification described as the air-gapped exception, built out as its own mechanism and generalized to every artifact loaded there rather than only externally sourced ones.
+- **NIST Control Mapping:** SI-7(6) (partial)
+- **Deployment Type:** On-Premises, Cyber-Physical System (OT/ICS), Air-Gapped/Isolated
+- **Affected Components:** ML Model/Artifact, Storage/Database, Compute, OT/ICS Device
+- **Security Impact:** High
+- **Supplemental Guidance:** This outcome is the implementation of the caveat Model Provenance and Integrity Verification recorded when it listed Air-Gapped/Isolated, that a publisher's transparency log or revocation endpoint is unreachable inside an enclave so the trusted digest and public key have to be carried in and pinned as part of the artifact's approved import rather than resolved at verification time. It generalizes that pattern past externally sourced checkpoints to every model artifact loaded in a disconnected environment, including the program's own. SI-7(6) is claimed partial for the cryptographic detection of unauthorized change to the composed offline package between the point it is assembled and the point it is loaded, a second slice split by artifact class from the Application domain's Artifact Bundle Integrity Verification, which holds the enhancement for a release bundle of images, manifests, charts, and configuration; the split is substantive because a model package's members are weights, tokenizer, preprocessing assets, and a serving configuration that must match each other exactly, and a package that verifies member by member while pairing a checkpoint with the wrong tokenizer is intact and wrong. CM-14 is deliberately not reopened: Training Artifact Signing recorded its claim as the fifth and final ML slice of that control, and reopening it would contradict a closure the framework stated rather than add a distinguishable one. SI-7(15) is likewise not reopened, its four artifact classes being allocated across container images, externally sourced models, experiment checkpoints, and the trained artifacts Training Artifact Signing holds, with that outcome expressly covering verification at admission to serving. This outcome consumes both of those signatures rather than re-signing over them, and what it adds is the package that carries them across a boundary and the pinned key material that lets them be checked where no issuing infrastructure is reachable. Media handling and transport across the boundary belong to the Data domain's Media Protection Policy and Procedures rather than here. Cloud and Hybrid are excluded from Deployment Type because a connected deployment resolves signatures and revocation against reachable infrastructure through the existing load-time verification, so the carried-in pinned-key pattern is not required there and would add a key-distribution burden with nothing to show for it; On-Premises is retained for networks with no route to public transparency infrastructure, and Cyber-Physical System (OT/ICS) for the disconnected control-system enclaves where a model reaches a device by hand-carried media.
+
 ##### Offline Model Package Signing
+
+- **Description:** Assemble each model destined for a disconnected environment into a single package containing the weights, configuration, tokenizer and preprocessing assets, and version metadata, generate a digest manifest over the whole set, and sign that manifest at the point the package is built.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's SI-7(6) (partial) mapping and is tagged Automate because the package and its manifest are produced by the release pipeline rather than assembled by hand before a transfer. It draws on the ML signing identity Training Artifact Signing's key management activity established rather than provisioning a second one, and it signs the package rather than the weights, since the weights already carry that outcome's signature and re-signing them would assert nothing new. The manifest is the control for the reason Artifact Bundle Integrity Verification records, that a digest recomputed at load and compared against a value the loading process itself supplied proves only that a file was read twice, so it is produced at build time and travels signed. Public key material and any revocation state the enclave will need are packaged and transferred through the program's approved import process rather than alongside the artifact as ordinary content, since a key carried in the same untrusted package it is meant to authenticate establishes nothing.
+
 ##### Air-Gapped Integrity Verification at Load Time
+
+- **Description:** Verify the offline package's signature and every manifest digest against the public key pinned during the approved import before the serving stack loads any member, and refuse the load rather than warning when verification fails or the pinned key is absent.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's SI-7(6) (partial) mapping and is tagged Automate because the verification is an enforced condition in the load path rather than a check an operator performs before starting a service. Refusal has to be the default for the reason every signing outcome in this framework records, and the exception worth designing for is the pinned key's own expiry, since a key that lapses inside an enclave with no route to a renewal service turns a verification control into an outage; the rotation and re-pinning schedule is set as a program decision at import rather than discovered when a load fails. Verifying at every load rather than once at import is what closes the interval in which a substituted file in the enclave's local artifact store would go unnoticed, the same reasoning Model Provenance and Integrity Verification applied to its own hash check. What the verification cannot establish is that the package was correct when it was signed, which is why the import process that pins the key is a reviewed decision rather than a file copy.
+
 #### Rollback/Kill-Switch Mechanism
-##### Model Version Rollback Capability (blue-green/canary serving cutover)
-##### Kill-Switch Trigger Integration (automated and manual invocation paths)
+
+- **Description:** Every other outcome in this capability assumes the model can be left running while a problem is investigated, and the ones that matter most are the cases where it cannot. Build the capability to cut serving traffic back to a previously validated model version within a defined recovery time, and wire a kill switch that takes the model out of the inference path entirely, invocable automatically by the monitoring that detects a failure and manually by an accountable operator. A program that discovers during an incident that reverting a model means rerunning a deployment pipeline has no rollback capability, only a deployment process.
+- **NIST Control Mapping:** CP-10(4) (partial), CP-12 (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Cyber-Physical System (OT/ICS), Air-Gapped/Isolated
+- **Affected Components:** Application/API, ML Model/Artifact, Compute, OT/ICS Device
+- **Security Impact:** High
+- **Supplemental Guidance:** CP-10(4) is claimed partial and is the framework's first CP-family citation, for restoring the serving path to a known, operational state within a defined time period from configuration-controlled and integrity-protected information, which is the enhancement's exact language applied to a model version whose artifact is held signed and versioned in the registry. The CP-10 base is not cited, since the recovery and reconstitution of the system as a whole after a disruption is a contingency-planning obligation the Operate pillar's recovery domain carries and this outcome performs one bounded component-level restoration within it; CP-10(2) and CP-10(6) are not claimed either, transaction recovery and component protection describing mechanisms this outcome does not implement. CP-12 is claimed partial for the safe mode the kill switch enters, and it has no enhancements in SP 800-53 Rev 5, so the base is the maximum available specificity; the enhancement-versus-base split between the two citations is deliberate and matches the two activities, one restoring a prior known-good state and one placing the system in a restricted mode of operation with the model removed from the path. SI-13 was considered and is deliberately not claimed: predictable failure prevention addresses mean time to failure of components and their substitution before failure occurs, which describes neither a version cutover nor an emergency stop, and citing it would put a control in the mapping that an assessor reading its language would not recognize in this outcome. The mechanism this outcome builds is validated before each deployment by Continuous Certification to Field's Rollback/Kill-Switch Readiness Check and triggered in operation by Operations and Continuous Monitoring's drift alerting and canary prompt testing, neither of which builds it. Cyber-Physical System (OT/ICS) is included on the basis set out under Extraction Abuse Monitoring, and it is the environment that most constrains the design, since a control system cannot simply stop receiving inferences and the safe mode there has to be a defined fallback behavior rather than an absence of one.
+
+##### Model Version Rollback Capability
+
+- **Description:** Maintain the previously validated model version in a loadable, integrity-protected state alongside the current one and provide a single operator action that cuts serving traffic back to it within the program's stated recovery time, without rerunning the deployment pipeline.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Moderate
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's CP-10(4) (partial) mapping and is tagged Automate because the cutover is executed by the serving platform on a single instruction rather than through a sequence of manual steps. Blue-green or canary serving is the ordinary way to hold the prior version warm and is what makes the recovery time achievable, since a rollback that has to pull, decrypt, and load an artifact takes as long as a deployment and is a rollback only in name. The dependencies around the model are what actually break a rollback: a reverted model paired with the current feature transformation, prompt template, or input schema is a configuration nobody validated, so the rollback unit is the serving configuration as a set rather than the weights alone. The recovery time is a documented program decision derived from the mission consequence of a bad model rather than from what the platform happens to achieve, and the exercise that proves it is held by Continuous Certification to Field's readiness check.
+
+##### Kill-Switch Trigger Integration
+
+- **Description:** Implement a kill switch that removes the model from the inference path and places the serving endpoint in its defined safe mode, and wire both an automated invocation path from the monitoring conditions the program specifies and a manual path an accountable operator can exercise without engineering assistance.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's CP-12 (partial) mapping and is tagged Automate for the monitoring-driven invocation path, though the manual path is deliberately a human decision and is not what the tag describes. Defining the safe mode is the substantive work and it is a mission decision rather than an engineering one: refusing the request, returning a deterministic fallback, or handing the decision to a human operator are different behaviors with different consequences, and a control system frequently cannot take the first, which is where this activity is hardest. Both paths need to be exercised rather than assumed, because a manual switch that turns out to require a platform engineer with production credentials at three in the morning is not a control an operator holds. The automated triggers are drawn from the conditions Operations and Continuous Monitoring's drift alerting and canary prompt testing already produce rather than defined again here, and the reinstatement path out of safe mode is documented alongside the switch, since a kill switch with no defined way back gets left unused.
 ### Validation and Continuous Delivery
 #### Jailbreak Testing
 ##### Jailbreak Prompt Corpus/Technique Testing [A]
