@@ -9404,49 +9404,517 @@ Every other control in this domain decides who may reach a record; encryption de
 - **Supplemental Guidance:** Expressing the requirement by classification tier rather than by named system is what lets it survive, because a system list is stale by the next resource provisioned while a tier mapping is evaluated against a label Data Discovery, Labeling, and Classification already assigns. This mapping is the input Encryption Compliance Monitoring and Enforcement reads when it reports a resource encrypted under the wrong tier, which is why it is published as data a check can consume rather than as prose in the plan alone. A tier with no classification assigned to it is worth removing, since an unused ownership tier accumulates the resources whose data class nobody wanted to decide.
 
 ### Cryptographic Management
+
+Encryption is only ever as trustworthy as the module that performs it, the key it runs on, and the certificate or vaulted secret that delivers that key to the workload needing it. This capability builds and operates that supporting infrastructure: the FIPS 140-validated modules and approved algorithm baseline every cryptographic use in the program draws from, the readiness work that will carry those algorithms through the post-quantum transition, the key management platform and hardware roots of trust that generate and hold key material, the lifecycle automation and duty separations governing how that material is used, the certificate issuance and revocation the program's PKI runs on, and the secrets vault those credentials live in. Where the sibling Data Encryption capability decides what must be encrypted and who must hold the key, this capability supplies the machinery those answers depend on, with the Key Management Plan (KMP) consolidating the determinations made across it into one governing artifact.
+
 #### FIPS 140 / Approved Cryptographic Module Baseline
+
+- **Description:** Left to their own defaults, platforms negotiate whatever their oldest client still understands, and a library nobody constrained will happily sign with an algorithm deprecated a decade ago. Select the validated cryptographic modules the program is permitted to use, publish the approved algorithms, key lengths, and protocols for each cryptographic use the program has (data at rest, data in transit, and key management), and find and retire the usages that fall outside them. This baseline is the single source every other outcome that encrypts, signs, or authenticates draws its algorithm choices from rather than deciding for itself.
+- **NIST Control Mapping:** SC-13 (full)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
+- **Affected Components:** Compute, Storage/Database, Application/API, Network Infrastructure
+- **Security Impact:** High
+- **Supplemental Guidance:** SC-13 is the framework's only citation of that control and is claimed full, the allocation the Data Encryption capability's Encryption Key Ownership and Control recorded when it declined the control and named this outcome by name: the control obliges the organization to determine its cryptographic uses and to implement the type of cryptography required for each, and the three activities here do exactly that, enumerating the uses, binding each to an approved algorithm set and a validated module, and measuring the estate against the result. SC-13 has no control enhancements defined in SP 800-53 Rev 5, so the base-control citation is already the maximum available specificity. Outcomes elsewhere consume this baseline rather than reopening the control: TLS Encryption Enforcement's Minimum TLS Version/Cipher Suite Enforcement Policy and Secure File Transfer and Management Protocols' SSH/RDP Hardening for Remote Management Access both draw their permitted suites from here, and the Application and Machine Learning domains' signing outcomes draw their signature algorithms from the same place. IA-7 is deliberately not claimed at this outcome: that control governs authentication of an operator to a cryptographic module rather than the selection or inventory of modules, so it is claimed by the sibling HSM and Hardware Root-of-Trust Management, where operator authentication to the module actually occurs. Cyber-Physical System (OT/ICS) is excluded from Deployment Type because fielded controllers and embedded devices generally expose no selectable algorithm set to configure against a baseline, matching the exclusion the Data Encryption capability's outcomes make for the same reason.
+
 ##### FIPS 140-Validated Module Selection and Inventory
-##### Approved Cryptographic Algorithm/Protocol Baseline Enforcement (data at rest, in transit, key management)
-##### Non-Compliant Cryptographic Usage Detection and Remediation [A]
+
+- **Description:** Identify every cryptographic module the program relies on, select those carrying a current FIPS 140 validation at the level the program's categorization requires, and maintain an inventory recording each module's certificate number, validated version, and the systems depending on it.
+- **Control Type:** Documentation
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Annual)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries part of the outcome's SC-13 (full) mapping. A validation certificate covers a specific module version in a specific operational configuration, so a product that ships with a validated module but runs it outside FIPS mode, or that has been patched past the validated version, is not validated in the sense an assessor means, and the inventory is more useful when it records that operating state alongside the certificate number. Validations also lapse on their own schedule as modules move to the historical list, which is why the annual review carries an event-driven trigger on any change to a module's validation status rather than waiting for the next cycle.
+
+##### Approved Cryptographic Algorithm/Protocol Baseline Enforcement
+
+- **Description:** Publish the approved algorithms, key lengths, modes, and protocol versions permitted for each of the program's cryptographic uses (data at rest, data in transit, and key management), record the baseline and its exception path in the KMP, and configure the platform, service, and application settings that hold each use to it.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Annual)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the substance of the outcome's SC-13 (full) mapping and is the authoritative baseline the rest of the framework cites rather than a restatement of vendor guidance. Writing the baseline by cryptographic use rather than as one estate-wide algorithm list is what keeps it applicable, since the key-wrapping algorithm a key management service supports and the cipher suites a web tier can negotiate are not the same decision. It is not tagged Automate because what is produced is the baseline and its configuration, with the tool-driven inspection that measures conformance to it belonging to the sibling Non-Compliant Cryptographic Usage Detection and Remediation.
+
+##### Non-Compliant Cryptographic Usage Detection and Remediation
+
+- **Description:** Scan the program's services, endpoints, certificates, and key stores for algorithms, key lengths, and protocol versions outside the approved baseline, and drive each finding to either remediation or a recorded, time-bounded exception.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity is what turns the baseline from a published statement into a measured one, and it is tagged Automate for the tool-driven inspection that replaces a per-service manual configuration review. Its highest-yield findings are rarely the services someone configured deliberately: they are the vendor appliance, the embedded library, and the internal test endpoint that were never in anyone's scope, which is why the scan runs against the estate rather than against a maintained list of in-scope systems. Findings it cannot remediate become the exception population the baseline's exception path governs, and that population is also the starting inventory the sibling Post-Quantum Cryptography Readiness works from.
+
 #### Post-Quantum Cryptography Readiness
+
+- **Description:** Public-key cryptography protecting data today is exposed to an adversary willing to capture that traffic now and decrypt it once a cryptographically relevant quantum computer exists, which makes the transition a present design obligation rather than a future one. Inventory where the program depends on quantum-vulnerable public-key algorithms and what the useful life of the data each protects is, plan the sequenced move to CNSA 2.0 algorithms against that inventory, and require new systems to be built so an algorithm can be replaced without rebuilding the system around it. The deliverable is a program that can change algorithms on notice, not a program that has already changed them.
+- **NIST Control Mapping:** None — see Supplemental Guidance
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
+- **Affected Components:** Application/API, Compute, Network Infrastructure, Storage/Database
+- **Security Impact:** Moderate
+- **Supplemental Guidance:** No SP 800-53 Rev 5 control cleanly covers post-quantum transition planning. The catalog predates NIST's post-quantum standards and the CNSA 2.0 timeline, and none of its controls describes an algorithm-migration program, an inventory of quantum-vulnerable dependencies, or a crypto-agility design requirement. Rather than force a plausible-sounding identifier onto scope it does not match, this outcome is left unmapped and recorded as forward-looking practice: SC-13 is not re-cited because the sibling FIPS 140 / Approved Cryptographic Module Baseline holds it full and this outcome changes what that baseline will say rather than adding a second determination of cryptographic uses, and SA-8 is not cited because the security-engineering-principles claim is held by the Application domain's system and services acquisition outcomes rather than reopened for one design property. The practical relationship between the two siblings is worth stating plainly: this outcome produces the migration sequence and the agility requirement, and the approved baseline is where each completed step becomes enforceable. Cyber-Physical System (OT/ICS) is excluded from Deployment Type for the same reason the sibling excludes it, fielded equipment offering no algorithm substitution path, though long-lived OT platforms are exactly the population a migration plan should record as unable to transition.
+
 ##### Cryptographic Inventory for PQC Migration
+
+- **Description:** Inventory every place the program depends on quantum-vulnerable public-key cryptography (key exchange, digital signatures, certificate chains, code signing, and key wrapping), and record for each the data it protects and how long that data must stay confidential.
+- **Control Type:** Documentation
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Periodic (Annual)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This inventory answers a different question from FIPS 140-Validated Module Selection and Inventory (FIPS 140 / Approved Cryptographic Module Baseline) and should not be merged into it: that one records which modules the program may use, while this one records where quantum-vulnerable algorithms are actually in use and what depends on them. The confidentiality lifetime recorded against each entry is what makes the inventory a prioritization tool rather than a list, since data whose sensitivity expires in months is not the harvest-now-decrypt-later target that data classified for decades is. Third-party and vendor-embedded cryptography belongs in scope even though the program cannot change it, because those entries become the vendor engagements the transition plan has to open earliest.
+
 ##### CNSA 2.0 Algorithm Transition Planning
+
+- **Description:** Sequence the program's move to CNSA 2.0 approved algorithms against the inventory's priorities and the timelines the transition guidance sets, identify the platform and vendor dependencies that gate each step, and record the resulting plan and milestones in the KMP.
+- **Control Type:** Documentation
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Periodic (Annual)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** Most of the plan's content is dependency management rather than cryptography, because a program rarely gets to choose when its hardware security modules, identity platform, and certificate authorities will support the new algorithms, and the sequence has to follow what those suppliers deliver. Hybrid and dual-algorithm modes are worth planning for explicitly as the interoperability bridge between transitioned and untransitioned components, along with the size and performance effects the new signature and key encapsulation algorithms bring to certificates, handshakes, and constrained links. Symmetric cryptography and hashing move on a simpler path, generally a key-length and digest-size increase the approved baseline can carry directly, so separating that work from the public-key migration keeps the plan from stalling on its hardest part.
+
 ##### Crypto-Agility Design Requirements
+
+- **Description:** Require that systems the program builds or acquires reference cryptographic algorithms through configuration rather than hardcoded identifiers, keep trust anchors and algorithm choices replaceable without a code change, and record the requirement so it is levied at design and acquisition rather than discovered at migration.
+- **Control Type:** Documentation
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 3 (Optimal, best practice beyond minimum ATO requirements)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** Agility is cheap when it is a design requirement and expensive when it is a retrofit, which is why this requirement is levied through the program's design reviews and acquisition language rather than raised as a finding against systems already built. The properties worth naming concretely are negotiated rather than fixed algorithm identifiers, certificate and trust-anchor stores that can hold more than one chain at a time, protocol implementations that tolerate larger keys and signatures, and no assumption anywhere that a key or signature fits a fixed-width field. This requirement outlives the post-quantum transition that motivates it, since the next algorithm deprecation will use the same path.
+
 #### Key Management Policies and Infrastructure
+
+- **Description:** Key material spread across per-service key stores gives the program as many key management practices as it has services, and none of them can be audited, rotated, or revoked centrally. Stand up the centralized key management service the program's workloads draw their keys from, and select the service tier that meets the protection level, availability, and throughput the program's key uses require. This outcome establishes and operates the key management infrastructure itself, leaving what runs on top of it to the sibling Key Lifecycle Automation.
+- **NIST Control Mapping:** SC-12 (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
+- **Affected Components:** Storage/Database, Compute, Application/API, Identity Platform
+- **Security Impact:** High
+- **Supplemental Guidance:** SC-12 is claimed partial for the establishment half of the control, the allocation the Data Encryption capability's Encryption Key Ownership and Control set out when it claimed the base partial for the requirements-determination half and named this outcome and the sibling Key Lifecycle Automation as holding the establishing and managing half; the three claims are tracked together and none is independently sufficient. The split between the two claims made in this capability is by subject: what is established here is the infrastructure keys are generated in, stored in, and served from, while the generation, rotation, distribution, and destruction that run against that infrastructure over a key's life are Key Lifecycle Automation's. The base is cited alongside, rather than in place of, the enhancements this capability claims elsewhere, since SC-12(1) belongs to Key Lifecycle Automation's Key Escrow and Recovery Procedures and SC-12(2), SC-12(3), and SC-12(6) to HSM and Hardware Root-of-Trust Management, each of which describes a property of the key material rather than the standing up of the service that holds it. Cyber-Physical System (OT/ICS) is excluded from Deployment Type because fielded control equipment holds no key material the program provisions through this service, the same exclusion Encryption Key Ownership and Control records.
+
 ##### Centralized Key Management Infrastructure
+
+- **Description:** Deploy the program's central key management service, integrate it with the identity platform for authentication and with the program's logging pipeline for key-operation records, and make it the single source workloads obtain and use keys through rather than local key stores.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** High
+- **Cost:** One-Time: High; Recurring: Moderate
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This activity carries the outcome's SC-12 (partial) mapping. Availability is the design constraint that decides the deployment rather than an operational afterthought, because a key management service every workload calls on every read is a dependency whose outage is indistinguishable from a total data outage, and the regional or enclave-level redundancy that prevents it is far cheaper to build in than to add later. Programs spanning multiple environments should settle early whether a single service serves all of them or each environment runs its own with a documented boundary, since an air-gapped enclave cannot reach an external key service at all and will otherwise acquire an undocumented second key management practice by necessity.
+
 ##### Vault Service Tier Selection
+
+- **Description:** Select the key management and secrets vault service tier that meets the program's required FIPS 140 validation level, hardware protection, availability, and transaction throughput, and record the selection and its rationale in the KMP.
+- **Control Type:** Documentation
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Annual)
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: High
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** Tier is the decision with the longest tail in this outcome, because the hardware protection level, the availability guarantee, and the per-operation throughput ceiling are all fixed by it, and migrating key material between tiers after the fact is a re-encryption exercise across every resource holding a key from the old one. Its recurring cost is rated High to reflect that dedicated and hardware-backed tiers are priced as standing capacity rather than per use, a cost the program pays continuously and should size against the protection level the FIPS 140 / Approved Cryptographic Module Baseline requires rather than against current transaction volume. Where that required protection level implies a dedicated hardware module, the tier decision made here is what commits the program to the sibling HSM and Hardware Root-of-Trust Management.
+
 #### HSM and Hardware Root-of-Trust Management
+
+- **Description:** A key generated in software can be copied by anyone who reaches the memory holding it, and no policy above that layer changes the fact. Deploy the hardware security modules that generate and hold the program's most consequential keys so the private material never exists outside the module's boundary, use hardware roots of trust to generate and attest keys where the platform provides them, and control and record who is authenticated to those modules and what they did there. This is the hardware floor beneath the rest of the capability's key management.
+- **NIST Control Mapping:** SC-28(3) (full), SC-12(2) (partial), SC-12(3) (partial), SC-12(6) (partial), IA-7 (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
+- **Affected Components:** Compute, Storage/Database, Application/API
+- **Security Impact:** High
+- **Supplemental Guidance:** SC-28(3) is claimed full and is the framework's only citation of that enhancement, the allocation the Data Encryption capability recorded twice: Default Data at Rest Encryption declined it on the stated reasoning that protected storage for key material is this capability's infrastructure rather than that outcome's default, and Encryption Key Ownership and Control repeated the reservation by name. It is full because the hardware-protected key store this outcome deploys is the protected storage the enhancement asks for, and the sibling Key Management Policies and Infrastructure's software key stores derive their protection from it through the tier selected in Vault Service Tier Selection rather than constituting a second, separately-claimed store. SC-12(2) and SC-12(3) are claimed partial for the production of symmetric and asymmetric keys inside validated hardware, the enhancements Encryption Key Ownership and Control left available to the capability implementing them; they are partial because the control and distribution those enhancements also require are exercised over a key's life by the sibling Key Lifecycle Automation, and the claims are tracked together. SC-12(6) is claimed partial for the program's physical retention of key material used by externally provided services, with the determination of which data held by an external provider requires program-controlled keys made by Encryption Key Ownership and Control under its own SC-12 (partial) claim, the two tracked together. IA-7 is the framework's only citation of that control and is claimed partial because HSM Access Control and Audit Logging implements exactly the authentication of an operator to a cryptographic module and the verification that the operator holds the role being assumed; it is partial because the program's software cryptographic modules authenticate their callers through the identity platform and the key management service's own access policy rather than through a module-level operator role, and the sibling FIPS 140 / Approved Cryptographic Module Baseline expressly declined the control for that reason. Cyber-Physical System (OT/ICS) is excluded from Deployment Type because fielded equipment does not participate in the program's hardware key infrastructure.
+
 ##### HSM Deployment and Provisioning
+
+- **Description:** Deploy the program's hardware security modules or dedicated cloud HSM instances, complete the initial provisioning ceremony that establishes their administrative roles and partitions, and bind the key management service to them so keys designated for hardware protection are generated and retained inside the module boundary.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** High
+- **Cost:** One-Time: High; Recurring: High
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This activity carries the outcome's SC-28(3) (full) and SC-12(6) (partial) mappings. The provisioning ceremony is the part most often underestimated: it is a scheduled, witnessed event with named role holders, split administrative credentials, and a written record, and redoing it after the fact because the roles were assigned informally means re-keying whatever the module has already protected. Backup and disaster recovery for the module deserve a decision at the same time, since a module whose key material cannot be cloned to a peer is a single point of total data loss, while one whose backup can be restored anywhere weakens the physical control the outcome claims, and the balance between those belongs in the KMP alongside the escrow arrangements the sibling Key Lifecycle Automation defines.
+
 ##### Hardware Root-of-Trust Key Generation and Attestation
+
+- **Description:** Generate the program's designated symmetric and asymmetric keys inside the hardware module or platform root of trust so private material is never exported in the clear, and require attestation evidence that a given key was generated in, and remains resident in, that hardware.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** High
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This activity carries the outcome's SC-12(2) and SC-12(3) (partial) mappings. Attestation is what separates a key that is hardware-protected from a key that is merely asserted to be, and without it the program has a configuration setting where it believes it has a control, the same distinction the Data Encryption capability's Confidential Computing and Column Level Encryption draws for enclave workloads. Non-exportability is a property set at key creation and cannot be added afterward, so a key generated exportable for convenience during integration stays exportable for its whole life unless it is regenerated, which makes the creation-time attribute worth verifying rather than assuming. The algorithms and key lengths generated here are the ones the sibling FIPS 140 / Approved Cryptographic Module Baseline permits rather than the module's defaults.
+
 ##### HSM Access Control and Audit Logging
-#### Key Lifecycle Automation [A]
-##### Automated Key Rotation [A]
+
+- **Description:** Authenticate every operator to the module in a defined administrative or cryptographic-user role, require quorum authorization for the module operations that would alter its configuration or its key material, and forward the module's own audit log to the program's central log store.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's IA-7 (partial) mapping, the module authenticating its operators and verifying the role each is entitled to assume being precisely what that control requires. Quorum, or M-of-N, authorization for destructive and configuration-changing operations is the mechanism worth insisting on, because a module whose administrative role one person can exercise alone reintroduces at the hardware layer exactly the concentration the sibling Key Access Separation of Duties exists to remove, and the split credentials that quorum depends on are established during the provisioning ceremony rather than added later. The module's log is exported rather than read in place because an HSM's internal log has finite capacity and no independent retention, and once forwarded it becomes an input to the sibling Key Access Monitoring rather than a second detection surface maintained here.
+
+#### Key Lifecycle Automation
+
+- **Description:** Rotation performed by hand happens late, happens inconsistently, and eventually stops happening altogether, while key material nobody can recover is a data loss waiting for the day it is needed. Automate rotation on the cadence each key's use requires, structure the program's keys into a hierarchy with a defined path for customer-supplied key material, provision and configure the customer-managed keys the encryption decisions call for, and establish the escrow and recovery procedures that keep encrypted information reachable when key material is lost. This is the operational life of the key material the sibling infrastructure outcomes create and hold.
+- **NIST Control Mapping:** SC-12 (partial), SC-12(1) (full)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
+- **Affected Components:** Storage/Database, Compute, Application/API
+- **Security Impact:** High
+- **Supplemental Guidance:** SC-12 is claimed partial for the managing half of the control, the second of the two claims the Data Encryption capability's Encryption Key Ownership and Control assigned to this capability when it named this outcome, its CMK Provisioning and Configuration activity, and the sibling Key Management Policies and Infrastructure as holding the establishing and managing side; the sibling holds the infrastructure and this outcome holds the rotation, distribution, and destruction that run against it, and all three claims are tracked together with the requirements-determination claim that outcome retains. SC-12(1) is claimed full and is the framework's only citation of that enhancement, left available by name in Encryption Key Ownership and Control's guidance: Key Escrow and Recovery Procedures is exactly the maintenance of information availability in the event of key loss the enhancement describes, and no part of that obligation is held elsewhere. The rotation this outcome performs is deliberately distinct from the Identity domain's Automated Secret Rotation (Secrets and Credentials Protection), which rotates non-person-entity authenticators stored in the vault under IA-5(6); what is rotated here is cryptographic key material, and the two run on separate cadences against separate objects even where they share a vault. Cyber-Physical System (OT/ICS) is excluded from Deployment Type on the same basis as the sibling outcomes.
+
+##### Automated Key Rotation
+
+- **Description:** Configure automatic rotation for every key the program manages, at the cadence its key use and classification tier require, so that a new key version is issued and adopted without an operator initiating it, and record the cadences in the KMP.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries part of the outcome's SC-12 (partial) mapping and is tagged Automate because the rotation is executed by the key service on a schedule rather than performed by an operator who has to remember it. Rotation is only safe where the consumers of a key follow it, so the prior condition is that applications resolve a key by its identifier rather than by a pinned version, and data encrypted under a superseded version stays decryptable until it is re-encrypted; a rotation policy enabled without checking both produces an outage on the first cycle rather than on the first incident. Rotation cadence and re-encryption of existing data are separate decisions worth recording separately, since rotating the key that wraps a data key is fast while re-encrypting the data itself is a bulk operation that has to be scheduled.
+
 ##### Key Hierarchy and BYOK
+
+- **Description:** Define the program's key hierarchy, separating root and key-encryption keys from the data-encryption keys they wrap, and establish the bring-your-own-key path by which externally generated key material is imported under that hierarchy where the program must originate its own keys.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** High
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This activity carries part of the outcome's SC-12 (partial) mapping. A hierarchy is what makes rotation affordable, because rotating a key-encryption key re-wraps a small number of data keys while rotating a data-encryption key directly touches everything it ever encrypted, and a flat key structure forecloses that difference permanently. The bring-your-own-key path carries a real obligation of its own: the program becomes responsible for generating that material securely, transporting it under an approved wrapping key, and retaining a copy, and a program that imports key material without a tested recovery path has taken on the availability risk of customer-managed keys without the recovery half that offsets it.
+
 ##### CMK Provisioning and Configuration
+
+- **Description:** Provision the customer-managed keys the classification-to-key-ownership mapping calls for, and configure each storage service, database, and workload to encrypt under the key its data class requires rather than under the platform default.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Moderate
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity is the implementation the Data Encryption capability's Encryption Key Ownership and Control names by name: that outcome decides which data classes require program-held keys, and this one provisions those keys and binds resources to them. Its results are what the Encryption Compliance Monitoring and Enforcement activity reads when it reports a resource encrypted under the wrong key ownership tier, so the key naming and tagging scheme used here is chosen to be machine-readable by that check rather than for operator convenience. Granularity is the decision to make deliberately, since one key per data class is auditable and one key per resource is precise, and the cost, rotation burden, and blast radius of a compromised or destroyed key all move with that choice.
+
 ##### Key Escrow and Recovery Procedures
+
+- **Description:** Establish and test the procedures by which escrowed key material is retained, protected, and recovered when an operational key is lost, destroyed, or rendered unusable, defining who may authorize a recovery and under what conditions, and record the procedures in the KMP.
+- **Control Type:** Process
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Annual)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's SC-12(1) (full) mapping. Escrow is the control most likely to be documented and never exercised, and an untested recovery procedure has the same value as no procedure on the day it is needed, which is why the annual cadence is a rehearsal against real escrowed material rather than a re-read of the document. Escrow also runs directly against the reason customer-managed keys were adopted, since key material a second party can recover is key material a second party can use, and the resolution is in the authorization conditions rather than in the storage: recovery requiring multiple named authorities under the separation the sibling Key Access Separation of Duties enforces preserves the property the escrow would otherwise give away. The Operate pillar's Backup Encryption Key Lifecycle Management draws its arrangements from these procedures rather than defining a parallel escrow for backup keys.
+
 #### Key Access Separation of Duties
+
+- **Description:** Concentrating the ability to authorize a key operation and the ability to perform it in one person makes every other key control conditional on that person's intent. Separate the roles that manage keys, use keys, and audit key use so no single identity holds more than one of them, and monitor key operations so that use of those privileged functions leaves a record independent of whoever performed it. The separation is what makes the record meaningful, since an operator who can also alter the logging configuration has not been audited.
+- **NIST Control Mapping:** AC-5 (partial), AC-6(9) (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
+- **Affected Components:** Identity Platform, Storage/Database, Compute
+- **Security Impact:** High
+- **Supplemental Guidance:** AC-5 is claimed partial for one specific separation, that the identity authorizing or requesting a cryptographic key operation is not the identity that performs it and neither is the identity that audits it. This is a further, distinct slice of a control the framework has already split by subject: the Application domain's Approver and Reviewer Audit Log holds AC-5 (partial) for the separation of the approving identity from the authoring identity on a code change, and its guidance records that the Identity domain's administrative role separations are claimed there under AC-6 rather than under AC-5; what is added here is the key custodian separation, which neither of those covers, and the claims are tracked together. AC-6(9) is the framework's only citation of that enhancement and is claimed partial for the logging of privileged key operations specifically, the estate-wide logging of privileged function execution across the program's other administrative surfaces being an Operate pillar obligation rather than one satisfied here. The role definitions this outcome binds to key permissions are drawn from the Identity domain's Privileged Access Control rather than defined again, and elevation into a key custodian role runs through Just in Time Access on that domain's existing terms. Cyber-Physical System (OT/ICS) is excluded from Deployment Type because the key roles this outcome separates exist only in the program's key management infrastructure.
+
 ##### Separation of Duties Enforcement
+
+- **Description:** Define the key management, key usage, and key audit roles, assign each to distinct identities in the key management service and the identity platform, and configure the permissions so that no identity can both authorize and perform a key operation.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's AC-5 (partial) mapping. The separation has to survive the platform's own escape hatches, since a subscription or tenant owner who can rewrite the key service's access policy holds every role at once regardless of what the role assignments say, and closing that path is usually the substantive work rather than defining the roles. A program too small to staff three distinct roles records that condition and its compensating arrangement rather than collapsing the roles silently, the same disposition the Application domain's Separation-of-Duties Validation takes for a change with no eligible second approver, because the exception is a staffing fact the AO should see.
+
 ##### Key Access Monitoring
+
+- **Description:** Log every key operation and administrative action against the key management service and its modules with the initiating identity, the key and operation invoked, and the result, and alert on the operations that indicate misuse, including bulk decryption, key export attempts, policy changes, and deletion.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's AC-6(9) (partial) mapping. Key use is high-volume and mostly uninteresting, so the alerting is written against changes in pattern and against the small set of operations that are rare by nature rather than against the operation count, and the operations worth naming individually are the ones that are irreversible or that would precede exfiltration. The records land in the program's central log store and are correlated by the Operate pillar rather than in a monitoring stack built here, and they include the module-level records the sibling HSM Access Control and Audit Logging forwards so administrative action taken at the hardware layer is visible alongside action taken through the service.
+
 #### Certificate Policies and Integration
+
+- **Description:** Every mutual TLS handshake, signed artifact, and certificate-authenticated service account in the program presupposes something that issued the certificate and can be trusted to have checked who was asking. Stand up the certificate management infrastructure that issues, stores, and distributes the program's certificates, and integrate it with the internal and external certificate authorities that anchor them, defining which authority issues for which purpose. This outcome is the source of the certificates other domains consume, and it establishes the issuance side of the program's PKI rather than any one relying party's trust configuration.
+- **NIST Control Mapping:** SC-17 (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
+- **Affected Components:** Identity Platform, Application/API, Compute, Network Infrastructure
+- **Security Impact:** High
+- **Supplemental Guidance:** SC-17 is claimed partial for the issuance and certificate-authority integration slice of the control, one of three the framework splits by subject: the Identity domain's Server and Services Authentication holds SC-17 (partial) through its Client Application Certificate Trust activity for the relying party's selection of trust anchors and acceptable client certificates, the sibling Certificate Lifecycle and Revocation holds it for revocation and status publication, and this outcome holds the issuing infrastructure and the authority relationships behind it; the three are tracked together and none is independently sufficient. That allocation was set by the Identity domain rather than assumed here: Server and Services Authentication's guidance states the issuance, distribution, and lifecycle of those certificates are owned by the data pillar's key management, and Certificate-Based Credentials (Application and Service Account Identities) makes the same statement for the service-account certificates it issues under IA-5(2). The private keys this infrastructure's certificate authorities sign with are held under the sibling HSM and Hardware Root-of-Trust Management rather than in the certificate service's own software store, and the signature algorithms and key lengths it issues under come from the approved cryptographic baseline. Cyber-Physical System (OT/ICS) is excluded from Deployment Type because the constrained certificate lifecycle for OT and legacy devices is owned by the Identity domain's OT/Legacy Device Identity Controls, which adapts issuance to what those devices can hold.
+
 ##### Certificate Management Infrastructure
+
+- **Description:** Deploy the certificate management service that requests, issues, stores, and distributes the program's certificates, integrate it with the key management service so private keys are generated and held under program key infrastructure, and define the certificate profiles and issuance policy each certificate purpose uses.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** High
+- **Cost:** One-Time: High; Recurring: Moderate
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This activity carries the issuance half of the outcome's SC-17 (partial) mapping. Certificate profiles are where the security properties actually live, since the validity period, key usage extensions, subject alternative name constraints, and permitted algorithms are all set there, and a program with one permissive profile serving every purpose has no meaningful issuance policy no matter how well its authorities are protected. Short validity periods are the design choice that makes the sibling Certificate Lifecycle and Revocation's job smaller, because a certificate that expires in weeks limits the damage of a compromise the revocation infrastructure never learns about, and they are only practical once the sibling Automated Certificate Renewal is running.
+
 ##### Certificate Authorities Integration
-#### Automated Certificate Renewal [A]
-##### Automated Renewal Configuration [A]
-##### Automatic Certificate Binding [A]
+
+- **Description:** Establish the program's trust relationships with its internal issuing authority and with the enterprise, Government, or commercial authorities it chains to or relies on, and define which authority issues for which certificate purpose.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Moderate
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the certificate-authority half of the outcome's SC-17 (partial) mapping. The purpose-to-authority assignment is worth settling explicitly rather than by habit, since internal service certificates, externally presented endpoints, code signing, and person-entity credentials each have a different correct answer, and the enterprise PKI the program's person credentials come from through the Identity domain's External PKI Trust and Sponsorship is generally not the authority that should be issuing short-lived workload certificates. An offline or hardware-protected root with online issuing authorities beneath it is the arrangement worth building, because a root whose key is reachable from a running service is a root whose compromise invalidates every certificate the program has issued.
+
+#### Automated Certificate Renewal
+
+- **Description:** Certificate outages are almost never caused by a decision; they are caused by a renewal nobody was assigned and a binding nobody updated. Automate the renewal of the program's certificates ahead of expiry and the rebinding of the renewed certificate into the services presenting it, so that neither step depends on an operator noticing a date. This is the mechanism that makes the short validity periods the program's issuance policy sets operationally survivable.
+- **NIST Control Mapping:** None — see Supplemental Guidance
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
+- **Affected Components:** Application/API, Compute, Network Infrastructure
+- **Security Impact:** Moderate
+- **Supplemental Guidance:** This outcome does not independently satisfy a distinct NIST control. SC-17 is held partial by the sibling Certificate Policies and Integration for issuance and certificate-authority integration and by the sibling Certificate Lifecycle and Revocation for revocation and status publication, and renewal is the mechanism that carries out what those two outcomes decide rather than a further slice of the control's substance; per the Full vs. Partial Satisfaction rule (Control Mapping Methodology §5.2.4), an outcome that delivers an already-claimed control's decisions rather than contributing new control satisfaction is not re-cited, the same disposition the Identity domain's Single Sign on (SSO) records. The Data Encryption capability's TLS Certificate Deployment Across Data Services names this outcome as owning the renewal and binding machinery for the certificates it installs, which is the relationship this outcome exists to serve. Cyber-Physical System (OT/ICS) is excluded from Deployment Type because certificate lifecycle for OT and legacy devices is bound to the maintenance windows the Identity domain's OT/Legacy Device Identity Controls governs rather than to an automated renewal agent.
+
+##### Automated Renewal Configuration
+
+- **Description:** Configure automated renewal for every certificate the program issues, triggered on a defined interval ahead of expiry, using the certificate service's native renewal or an ACME-style agent, so that renewal completes without an operator initiating it.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity is tagged Automate for the renewal the certificate service executes on schedule in place of an operator tracking expiry dates. The renewal lead time is set as a multiple of the certificate's validity period rather than as a fixed number of days, so that a certificate valid for weeks is not renewed on the same schedule as one valid for a year, and it is set wide enough that a failed renewal has room for several retries before expiry becomes an outage. Certificates the program does not issue itself, and certificates on appliances that accept no renewal agent, are the residual population this activity cannot reach, and they are handed to the sibling Certificate Lifecycle and Revocation's monitoring rather than left assumed covered.
+
+##### Automatic Certificate Binding
+
+- **Description:** Configure each service, load balancer, and gateway to pick up its renewed certificate and reload without manual intervention, so that a certificate renewed by the service is also the certificate actually presented on the wire.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity is tagged Automate for the rebinding and reload the platform performs on renewal, and it is separated from the renewal itself because the two fail independently: the classic certificate outage is a certificate that renewed correctly and was never rebound, leaving the expired copy in the service's memory while the valid one sits unread on disk. Verification belongs to this activity rather than to monitoring, meaning the binding is confirmed by observing what the endpoint actually presents after a reload rather than by the renewal job reporting success. Services that cannot reload without dropping connections are the ones to identify first, since their binding has to be sequenced through the program's change process rather than triggered on renewal.
+
 #### Certificate Lifecycle and Revocation
+
+- **Description:** A certificate is trusted until something authoritative says otherwise, and a program that cannot see what it has issued cannot know what it needs to withdraw. Watch the program's certificates for approaching expiry, unexpected issuance, and configuration that will fail validation, maintain an inventory and a view of that estate that shows what exists and what is at risk, and operate the procedures that revoke a certificate and publish its status where relying parties will actually check. Revocation is the half of the lifecycle that only matters after something has gone wrong, which is why it is built before it is needed.
+- **NIST Control Mapping:** SC-17 (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
+- **Affected Components:** Application/API, Compute, Network Infrastructure, Identity Platform
+- **Security Impact:** High
+- **Supplemental Guidance:** SC-17 is claimed partial for the revocation and status-publication slice, the third of the three subject slices the framework splits that control into alongside the sibling Certificate Policies and Integration's issuance and certificate-authority claim and the Identity domain's Server and Services Authentication claim for a relying party's trust-anchor configuration; the three are tracked together and none is independently sufficient. The status infrastructure this outcome publishes is what the Identity domain's Credential Status Checking (OCSP/CRL) queries and what External Credential Validation and Revocation Checking checks externally issued credentials against, so a revocation performed here is only effective to the extent those checks are enabled at the relying parties. IA-5(2) is not claimed: the public key-based authentication enhancement is held by the Identity domain's credential outcomes, and what is contributed here is the revocation state their validation consumes rather than a second claim on the authentication itself. Cyber-Physical System (OT/ICS) is excluded from Deployment Type on the same basis as the sibling issuance outcome, OT and legacy certificate lifecycle being owned by OT/Legacy Device Identity Controls.
+
 ##### Certificate Monitoring and Alerting
-##### Certificate Inventory and Dashboard Maintenance [V]
+
+- **Description:** Monitor the program's certificate estate for approaching expiry, unexpected or unauthorized issuance, weak or non-compliant profiles, and chain or hostname configurations that will fail validation, and alert the owning team with enough lead time to act.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries part of the outcome's SC-17 (partial) mapping. Monitoring runs against what endpoints actually present rather than against the issuing service's records, because the certificates that cause outages and findings are disproportionately the ones the program did not issue: self-signed certificates left on internal data services, vendor-supplied appliance certificates, and certificates a team obtained directly from a public authority. Unexpected issuance is worth alerting on independently of expiry, since a certificate issued for a program hostname by an authority the program did not authorize is a finding of a different kind entirely.
+
+##### Certificate Inventory and Dashboard Maintenance
+
+- **Description:** Maintain the authoritative inventory of the program's certificates with their owner, purpose, issuing authority, expiry, and binding location, and present it as a dashboard showing coverage, upcoming expirations, and non-compliant or unmanaged certificates.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Visualize
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity is tagged Visualize for the estate view it presents to the certificate owners and the security organization. Recorded ownership is the field that determines whether the dashboard produces action, since an expiry alert routed to a distribution list nobody reads has the same effect as no alert, and ownership is also the field most likely to be stale after a reorganization. The unmanaged population, meaning certificates observed on endpoints that the issuing service has no record of, is the most useful single number the view can carry, because it measures the gap between what the program manages and what it actually runs on.
+
 ##### Revocation Procedures
+
+- **Description:** Establish and exercise the procedures for revoking a certificate on compromise, decommissioning, or role change, defining who may authorize a revocation, and publish the resulting status through the program's CRL and OCSP responders within a defined time.
+- **Control Type:** Process
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the substance of the outcome's SC-17 (partial) mapping. Publication latency is the number that decides whether revocation is a control or a record, since a relying party caching a certificate revocation list for a day will accept a revoked certificate for that day, and the procedures state the maximum acceptable interval rather than leaving it at the responder's default. The procedure is exercised on decommissioning and role change as well as on compromise, because a program that only revokes during incidents accumulates valid certificates for systems that no longer exist, and those are the credentials an incident later uses. Revocation is coordinated with the sibling Automated Certificate Renewal so that a revoked certificate is replaced rather than simply withdrawn, and with the Operate pillar's incident response where the revocation is part of a containment action.
+
 #### Secrets Vault Access Controls
+
+- **Description:** The vault is where the program concentrates the credentials and key material that reach everything else, which makes its own access policy the highest-leverage authorization decision in the domain. Configure the vault's access policy so each principal reaches only the secrets and key operations its function requires, and give workloads a path to the vault based on platform-native identity and time-bounded elevation rather than a standing credential that has to be stored somewhere first. A vault reached by a long-lived credential in a configuration file has relocated the problem rather than solved it.
+- **NIST Control Mapping:** AC-6(1) (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
+- **Affected Components:** Identity Platform, Application/API, Compute
+- **Security Impact:** High
+- **Supplemental Guidance:** AC-6(1) is claimed partial for the authorization of access to the vault's security functions and to the cryptographic key management information it holds, which the control names expressly as security-relevant information. This is a further subject slice of an enhancement the framework already claims once, the Device and Infrastructure domain's Security Team Visibility holding it for the security organization's authorized access to asset inventory, discovery, and tagging information; the two are disjoint by subject and tracked together. AC-3(7) is deliberately not claimed: the Identity domain's Non-Privileged Access Control and Privileged Access Control hold that enhancement jointly for the two halves of the program's role model and state that they are tracked together to satisfy it, and what this outcome does is bind vault resources to roles that model already defines rather than establish a third role model. The identities this policy authorizes come from the Identity domain rather than from the vault's own user store, with workload identities from Cloud Workload Identities and elevation from Just in Time Access, so a vault maintaining a parallel local identity store is the condition to remove rather than to configure. Cyber-Physical System (OT/ICS) is excluded from Deployment Type because OT and legacy devices do not authenticate to the program's vault.
+
 ##### Secrets Vault Access Policy Configuration
+
+- **Description:** Configure the vault's access policy so that each principal is granted only the specific secrets, keys, and operations its function requires, separating the ability to manage a secret from the ability to read it and the ability to use a key from the ability to export or delete it.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's AC-6(1) (partial) mapping. The distinction that matters most is between managing a secret and reading it, because the two are commonly bundled into a single administrative permission and an operator who needs to rotate a credential rarely needs to see its value. Scope granularity is decided at the same time as the vault layout, since a policy can only be as precise as the boundaries the vault offers, and a single vault holding every secret in the program forces every policy to be written at that vault's granularity; separate vaults per environment and per trust boundary are what make the policy expressible. Where the same permission also grants a key operation, the duty separations the sibling Key Access Separation of Duties defines take precedence over convenience.
+
 ##### Secrets Vault Workload Identity and JIT Access
+
+- **Description:** Configure workloads to authenticate to the vault using their platform-native identity rather than a stored credential, and require human access to vault secrets and key operations to be obtained through time-bounded elevation rather than held as a standing assignment.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This activity consumes rather than rebuilds the Identity domain's mechanisms: the native workload identity a workload presents is established by Cloud Workload Identities and the time-bounded elevation a human obtains is Just in Time Access's, and what is delivered here is the vault-side configuration that will accept the first and require the second. It closes the bootstrapping problem the vault otherwise creates, where the credential used to reach the vault is itself a stored secret with nowhere protected to live, which is the same condition Native/Local Credential Elimination works to remove elsewhere in the estate. Standing human access to a production vault is the assignment to eliminate first, since it is both the most valuable target and the one least often exercised.
+
 #### Secrets Vault Network Security Hardening
+
+- **Description:** A vault whose access policy is correct but whose management endpoint answers from the public internet has left an attacker free to attempt authentication continuously from anywhere. Place the vault behind a private endpoint and restrict its firewall to the networks and services with a reason to reach it, then disable the public path entirely so the private route is the only route rather than the preferred one. Network isolation here is defense in depth beneath the access policy, not a substitute for it.
+- **NIST Control Mapping:** SC-7(21) (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
+- **Affected Components:** Network Infrastructure, Application/API, Identity Platform
+- **Security Impact:** High
+- **Supplemental Guidance:** SC-7(21) is claimed partial for the isolation of the program's key and secrets infrastructure as a system component, which is what the enhancement describes: employing boundary protection to isolate a defined component supporting a defined function. It is a second subject slice of an enhancement the Network and Environment domain's Network Topology Design and Subnet Allocation and Segmentation Plan already claims partial for the mission-differentiated isolation of high-risk workload classes into their own macro boundaries; that claim governs how the program's network is divided, this one governs the isolation of a single named service whose compromise reaches every other, and the two are tracked together. The general boundary-protection base SC-7 is not reopened, being held by that same outcome for the program's overall boundary architecture, and what is added here is specific to the vault rather than a further statement about the network. Cyber-Physical System (OT/ICS) is excluded from Deployment Type because OT network isolation is governed by the IT/OT zone and conduit segmentation the Network and Environment domain owns; Air-Gapped/Isolated is retained because a vault inside an enclave is still reachable from more of that enclave than it should be until its firewall says otherwise.
+
 ##### Secrets Vault Private Endpoint and Firewall
-##### Public Network Access Disablement (private-only enforcement)
+
+- **Description:** Provision a private endpoint for the vault inside the program's network and configure its firewall to accept traffic only from the subnets, services, and administrative networks with an established need, denying all other sources by default.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's SC-7(21) (partial) mapping. Private name resolution is the part that silently fails, because a client resolving the vault's hostname to its public address will route around the private endpoint while every firewall rule reads as correct, so the private DNS integration is verified from an actual client rather than assumed from the endpoint's provisioning state. Platform service exemptions in the vault firewall deserve individual scrutiny, since a broad trusted-services allowance is frequently wide enough to admit any tenant of that platform rather than only the program's own instances of it.
+
+##### Public Network Access Disablement
+
+- **Description:** Disable the vault's public network access entirely once private connectivity is verified, so the private endpoint is the only path to the service rather than an additional one, and confirm that the public endpoint no longer answers.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** A private endpoint added while the public one stays enabled changes nothing about the vault's exposure, which is why this is a separate activity with its own verification rather than a step inside the previous one. The administrative and break-glass path is established over the private network before the public path is disabled, since the operator who needs to re-enable it will otherwise be locked out by the same change, and that path is recorded in the KMP alongside the emergency access arrangements the Identity domain governs. Sequencing matters more than difficulty here: the setting itself is a single toggle, and every complication comes from a client or pipeline nobody knew was reaching the vault from outside.
+
 #### Secrets Vault Protection and Monitoring
-##### Secrets Vault Deletion Protection (recovery window, anti-purge safeguard)
-##### Secrets Vault Monitoring and Threat Detection (vault-infrastructure layer; complements identity pillar secrets consumption/rotation monitoring)
+
+- **Description:** The vault can be lost as completely by deletion as by compromise, and either loss takes with it the key material every encrypted store depends on. Enable the recovery window and purge protection that make deletion of the vault or its contents reversible for a defined period and resistant to an attacker or an operator acting alone, and monitor the vault service itself for the access patterns, configuration changes, and threat signals that indicate it is under attack. What is watched here is the vault infrastructure, not the behavior of the non-person entities consuming secrets from it.
+- **NIST Control Mapping:** SI-4 (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
+- **Affected Components:** Storage/Database, Application/API, Identity Platform
+- **Security Impact:** High
+- **Supplemental Guidance:** SI-4 is claimed partial for monitoring of the vault and key management infrastructure, a further subject slice of a control the framework splits across many domains by the surface each monitors rather than claiming once at the base. It completes a division the Identity domain stated in advance: Secrets and Credentials Protection's guidance assigns the monitoring of the vault infrastructure itself to the data pillar, and its Secrets Continuous Monitoring activity records that it is deliberately scoped to how non-person entities consume and rotate vaulted secrets rather than to the health and integrity of the vault and HSM system itself, which it describes as a cross-pillar outcome not yet reached at the time it was written; this outcome is that one, and the heading annotation on its monitoring activity carries the boundary permanently. No control claim is made for Secrets Vault Deletion Protection. SP 800-53 Rev 5 has no control describing an anti-purge or recovery-window safeguard on a service: CP-9 obliges backups of information and protection of the backup copies rather than a reversible-deletion property of the store itself, SC-12(1) is the availability of information when keys are lost and is claimed full by the sibling Key Lifecycle Automation's Key Escrow and Recovery Procedures, and forcing either onto this scope would misstate what the activity does, so following the practice the Device and Infrastructure domain's Security Team Visibility established for an unmappable dimension, that activity is left unmapped rather than assigned a plausible-sounding identifier. Cyber-Physical System (OT/ICS) is excluded from Deployment Type because the vault infrastructure is not fielded on OT and ICS equipment.
+
+##### Secrets Vault Deletion Protection
+
+- **Description:** Enable soft delete with a defined recovery window and purge protection on the vault and its secrets, keys, and certificates, so that a deletion is reversible for that period and cannot be made permanent within it by any single identity.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** Purge protection is the setting that carries the control weight rather than soft delete, because soft delete alone can be reversed by the same identity that performed the deletion and therefore stops an accident rather than an adversary. It is also generally irreversible once enabled, which is the point and also the reason it is enabled deliberately with the recovery window chosen up front: a window long enough to survive a weekend and a holiday is the practical floor, and the deleted material stays billable and, in a soft-deleted state, name-reserved for that period. This activity carries no NIST control claim of its own, for the reasons recorded in the outcome's guidance, and it is nonetheless Level 1 because losing the program's key material is an unrecoverable event rather than a finding.
+
+##### Secrets Vault Monitoring and Threat Detection (complements the Identity domain's Secrets Continuous Monitoring)
+
+- **Description:** Monitor the vault service for anomalous authentication and retrieval patterns, permission and policy changes, deletion and purge attempts, and provider threat-detection signals, and route the alerts into the program's security operations workflow.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's SI-4 (partial) mapping. Its heading annotation is permanent and marks a real division of labor rather than a scoping note: what is watched here is the vault as a system, meaning who authenticated to it, what changed in its configuration, and whether anything attempted to delete or exfiltrate its contents, while whether a given non-person entity is consuming and rotating its secrets as intended is Secrets Continuous Monitoring's (Secrets and Credentials Protection). The event worth alerting on above all others is an identity enumerating or reading many secrets in a short interval, since that is the shape of a credential-harvesting run and it is otherwise indistinguishable from ordinary use at the level of any single request. Alerts are correlated in the Operate pillar's monitoring rather than in a detection stack built here, and they are correlated alongside the key-operation records the sibling Key Access Monitoring produces.
+
 #### Key Management Plan (KMP)
+
+- **Description:** The Key Management Plan (KMP) is the governing plan-type deliverable for this capability and the destination for the cryptographic determinations made across the Data domain and beyond it. Approved algorithm baselines and exception paths, key ownership and hierarchy decisions, rotation cadences, escrow and recovery procedures, certificate and revocation policy, and the vault tier and access arrangements each record their determinations in this single authoritative document rather than leaving them in the outcome that produced them. It is the artifact an assessor reads to understand how the program manages cryptography, and the reference every outcome citing "the KMP" resolves to.
+- **NIST Control Mapping:** SC-1 (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
+- **Affected Components:** Storage/Database, Compute, Application/API
+- **Security Impact:** Moderate
+- **Supplemental Guidance:** SC-1 is mapped partial because this outcome operationalizes the cryptographic and key management slice of the system and communications protection policy-and-procedures requirement; the broader SC-family policy is satisfied across the Network and Environment domain's boundary and transmission outcomes and the program's governance outcomes. SC-1 has no control enhancements defined in SP 800-53 Rev 5, so the base-control citation is already the maximum available specificity, the same reasoning the Identity domain's Account Management Plan (AMP) records for AC-1. The KMP consolidates rather than originates: Minimum TLS Version/Cipher Suite Enforcement Policy (TLS Encryption Enforcement) and Customer-Managed-Key Adoption Decision and Requirements Definition (Encryption Key Ownership and Control) record their determinations here from the Data Encryption capability; Approved Cryptographic Algorithm/Protocol Baseline Enforcement, Vault Service Tier Selection, Automated Key Rotation, and Key Escrow and Recovery Procedures do so from within this capability; and Remote Access Key Management (Secure Remote Access), the zone-signing key material Trusted DNS Service depends on, the Application and Machine Learning domains' artifact-signing key arrangements, and the Operate pillar's Backup Encryption Key Lifecycle Management all name the KMP as the governing document for the key material they depend on. Cyber-Physical System (OT/ICS) is excluded from Deployment Type on the basis set out across this capability's outcomes.
+
 ##### KMP Development and Authoring
+
+- **Description:** Author the Key Management Plan, consolidating the approved algorithm baseline, key ownership and hierarchy decisions, rotation cadences, escrow and recovery procedures, certificate and revocation policy, and vault tier and access arrangements produced across the capability into a single governing document.
+- **Control Type:** Documentation
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** One-Time
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity captures determinations made both inside this capability and in the sibling Data Encryption capability, including Approved Cryptographic Algorithm/Protocol Baseline Enforcement, Vault Service Tier Selection, Key Escrow and Recovery Procedures, and Customer-Managed-Key Adoption Decision and Requirements Definition among others; it is authored once those determinations exist and depends on them rather than deciding them itself. Its One-Time issuance is thereafter kept current by KMP Periodic Review and Revision.
+
 ##### KMP Review and Approval
+
+- **Description:** Route the drafted KMP through stakeholder review and secure formal approval from the accountable authority before it takes effect.
+- **Control Type:** Process
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+
 ##### KMP Periodic Review and Revision
+
+- **Description:** Review the KMP on a defined cadence and revise it to reflect changes in the approved algorithm baseline, the key and certificate infrastructure, the post-quantum transition plan, or governing requirements.
+- **Control Type:** Documentation
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Annual)
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity supersedes the One-Time issuance produced by KMP Development and Authoring, keeping the plan current as the determinations it consolidates change. Its annual cadence carries an event-driven trigger on any change to the approved algorithm baseline or to a post-quantum transition milestone, since an algorithm deprecated centrally has to reach the plan before it can reach the services enforcing it.
