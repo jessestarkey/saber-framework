@@ -4363,7 +4363,7 @@ Application ensures that software is developed, deployed, and maintained securel
 
 ### Planning, Requirements, and Design
 
-Planning, Requirements, and Design covers the work that has to be finished before a line of application code is written: knowing what application security capability the program actually has, turning the AO-tailored control set into requirements a developer can build and a tester can verify, and reasoning about how a design could be attacked while it is still cheap to change. Its three outcomes feed one another, with the gap assessment sizing the capability and funding the program will need, threat modeling surfacing the design weaknesses no downstream scanner will ever find, and requirements definition binding both into a signed baseline the later lifecycle stages measure against. Nothing in this capability is a pipeline control: the automated gates that enforce these decisions belong to Development and Continuous Integration and the stages that follow it.
+Planning, Requirements, and Design covers the work that has to be finished before a line of application code is written: knowing what application security capability the program actually has, turning the AO-tailored control set into requirements a developer can build and a tester can verify, and reasoning about how a design could be attacked while it is still cheap to change. Its four outcomes feed one another, with the gap assessment sizing the capability and funding the program will need, intake and onboarding turning a team's request to build something into a recognized project that owes the per-project work the two outcomes after it define, threat modeling surfacing the design weaknesses no downstream scanner will ever find, and requirements definition binding those into a signed baseline the later lifecycle stages measure against. Nothing in this capability is a pipeline control: the automated gates that enforce these decisions belong to Development and Continuous Integration and the stages that follow it.
 
 #### Capability Gap Identification and Planning
 
@@ -4421,6 +4421,63 @@ Planning, Requirements, and Design covers the work that has to be finished befor
 - **Cost:** One-Time: Low; Recurring: Low
 - **Time Estimation:** Short-term (1–3 months)
 - **Supplemental Guidance:** This activity carries the resource determination and budget line item dimensions of the outcome's SA-2 (partial) mapping, and it is the outcome's only Level 1 activity because the control requires a discrete, identifiable security line item rather than security funding absorbed into general engineering. Its Cost rating reflects the planning work itself, not the funding it allocates: the cost of the capabilities being funded is carried by the activities that build them. The annual cadence follows the program's budget cycle, so the roadmap has to be current before the submission window rather than after it.
+
+#### Application Intake and Onboarding
+
+- **Description:** Security requirements and threat models attach only to projects the program knows exist, and Application Intake and Onboarding is the front door that establishes that knowledge before any design work begins. Stand up a single intake path through which a team proposes a new application or a major addition to an existing one, capture the purpose, the accountable owner and sponsor, and the team's own account of the data, exposure, and regulatory scope involved, and review the request into an approved, provisionally registered project. Keep the record deliberately thin: it is the trigger that starts the per-project work of this capability, not the authoritative inventory entry or the formal classification that later stages produce.
+- **NIST Control Mapping:** SA-3 (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Cyber-Physical System (OT/ICS), Air-Gapped/Isolated
+- **Affected Components:** Application/API
+- **Security Impact:** Moderate
+- **Supplemental Guidance:** SA-3 is claimed partial for the project-initiation stage of the secure development lifecycle. Capability Gap Identification and Planning claims the same control partial for the planning and resourcing stage and defers the remaining stages to the Application domain's later capabilities; this outcome is one of those stages, so the two partial claims are tracked jointly, alongside the domain's other contributions, before SA-3 can be treated as satisfied. The base control is cited for the same reason it is cited there, SA-3's enhancements addressing preproduction environment management, live operational data use, and technology refresh, none of which this outcome performs. The claim is split across two activities by which part of the control each carries: Intake Request Submission and Initial Project Registration assigns and identifies the security roles and responsibilities the control requires be defined and filled for a specific project, and Intake Review and Onboarding Approval is the point at which the program's risk management process first engages that project. What this outcome does not do bounds it as much as what it does. The provisional record it opens is not the authoritative application inventory entry, which Application Registration and Inventory Logging creates at the certification gate as a condition of fielding, when version, environment, and endpoints are known with certainty. The sensitivity a team reports at intake is self-declared and unverified: formal labeling remains the Data domain's Data Discovery, Labeling, and Classification and impact-level categorization of the system remains the Manage pillar's Security Categorization, with the reasons the associated controls are not claimed recorded on the questionnaire activity itself. Scaling threat-modeling rigor from those answers belongs to Application Threat Modeling's Risk-Based Threat Modeling Scoping and Triage, which consumes the questionnaire as input, and assessing the risk of a candidate release belongs to Deployment Risk Threshold Evaluation much later in the domain. Deployment Type spans all five environments on the same basis as the rest of the capability, since intake is administrative work performed before any hosting decision has been made.
+
+##### Intake Request Submission and Initial Project Registration
+
+- **Description:** Establish a single submission path through which a team proposes a new application or a major addition to an existing one, recording the application's purpose, the named application owner and program sponsor accountable for its security, and the expected delivery timeline as a provisional project record.
+- **Control Type:** Process
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the roles-and-responsibilities dimension of the outcome's SA-3 (partial) mapping, since naming an accountable owner and sponsor is where the security roles the control requires the program to define are filled for a specific project. A single path is the substance of the deliverable: a program with several informal ways to start a project has, in practice, no way to know a project started, and the requirements and threat-modeling obligations that follow attach only to the teams that happened to ask. The record opened here is provisional and holds only what is known before design begins, deliberately far short of the authoritative inventory entry Application Registration and Inventory Logging creates at fielding.
+
+##### Self-Reported Data Sensitivity, Exposure, and Regulatory Scope Questionnaire
+
+- **Description:** Have the requesting team answer a short, fixed questionnaire covering the kinds of data the application is expected to handle, the networks and user populations it will be reachable from, and any regulatory or contractual scope it falls under, and attach the answers to the intake record as self-reported, unverified input.
+- **Control Type:** Documentation
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** RA-2 is deliberately not claimed: categorizing the system and its information types at the impact level is the Manage pillar's Security Categorization, and what is collected here is a requesting team's expectation rather than a categorization issued against the program's information-type definitions, the same basis on which the Data domain's Data Discovery, Labeling, and Classification declines the control. RA-3 is deliberately not claimed either, because an unverified declaration made before a design exists is not a risk assessment in that control's sense; assessment at release granularity is held by Deployment Risk Threshold Evaluation and the model-side equivalent by the Machine Learning pillar, and claiming a self-reported questionnaire alongside them would blur a distinction the framework keeps clean. Marking the answers unverified on the record is what keeps a convenient early guess from being read months later as an authoritative classification. This activity is Level 2 rather than Level 1 because it carries no control claim of its own and its consumer, Application Threat Modeling's Risk-Based Threat Modeling Scoping and Triage, is itself Level 2: the mandatory floor is that a threat model exists and is reviewed at the design-review gate, which holds whatever a team reported at intake, so the questionnaire improves how well that effort is aimed rather than whether it happens at all.
+
+##### Intake Review and Onboarding Approval
+
+- **Description:** Review each submitted request with the PMO ISSE, confirm that the ownership and reported scope are complete and plausible enough to plan against, and record an approval, a rejection, or a request for more information as the decision that admits the project into the secure development lifecycle.
+- **Control Type:** Process
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the risk-management-integration dimension of the outcome's SA-3 (partial) mapping, being the first point at which the program's risk management process engages a specific project rather than the development process in general. Review turnaround is the design constraint that decides whether the front door is used: a decision returned in days is a step teams take, and one that takes weeks is an obstacle teams route around by starting work and asking afterward, which is the exact failure this outcome exists to prevent. Approval here admits a project into the lifecycle and is not an authorization decision, which remains the AO's under the RMF and JSIG process the introduction's Section 2 describes.
+
+##### Routing and Handoff to Requirements and Threat Modeling
+
+- **Description:** On approval, have the intake tooling open linked, tracked items for the project's Security Requirements Definition and Application Threat Modeling work, assign them to the named owner, and carry the intake record and questionnaire answers forward as their input.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries no control claim of its own, being the mechanical consequence of the approval decision rather than an independently control-bearing action, and it is Level 1 because a handoff that does not fire leaves the mandatory downstream outcomes attached to nothing. It is tagged Automate for the tool-driven creation of the linked items, which replaces a notification someone has to remember to send and an expectation that a team will open its own security work: an intake form that ends in an email is indistinguishable, a month later, from no intake at all. Carrying the questionnaire answers forward with the tracked items is what makes them usable by Risk-Based Threat Modeling Scoping and Triage without the receiving reviewer having to go find the intake record.
 
 #### Security Requirements Definition
 
@@ -4481,7 +4538,7 @@ Planning, Requirements, and Design covers the work that has to be finished befor
 
 #### Application Threat Modeling
 
-- **Description:** Application Threat Modeling stands up the practice through which design weaknesses are found by reasoning about the architecture rather than by scanning code that has already committed to them. Select and document a modeling methodology, deploy the tooling that supports it, require a threat model as a condition of passing design review, and route every accepted finding into the development backlog as a tracked item. Grow the practice beyond the security team through trained champions embedded in development teams, so that design review does not stall waiting on a security engineer.
+- **Description:** Application Threat Modeling stands up the practice through which design weaknesses are found by reasoning about the architecture rather than by scanning code that has already committed to them. Select and document a modeling methodology, deploy the tooling that supports it, triage each new project's required rigor from its data classification and exposure at initiation, require a threat model as a condition of passing design review, and route every accepted finding into the development backlog as a tracked item. Grow the practice beyond the security team through trained champions embedded in development teams, so that design review does not stall waiting on a security engineer.
 - **NIST Control Mapping:** SA-11(2) (partial), SA-15 (partial), SA-15(2) (partial), SA-15(8) (partial)
 - **Deployment Type:** Cloud, On-Premises, Hybrid, Cyber-Physical System (OT/ICS), Air-Gapped/Isolated
 - **Affected Components:** Application/API
@@ -4502,7 +4559,7 @@ Planning, Requirements, and Design covers the work that has to be finished befor
 
 ##### Threat Modeling Tool Selection and Deployment
 
-- **Description:** Evaluate and deploy the threat modeling tooling that supports the chosen methodology, including its model repository, and make it reachable from every environment in which design work is performed.
+- **Description:** Evaluate and deploy the threat modeling tooling that supports the chosen methodology, including a model repository that stores completed models as versioned, machine-readable artifacts in source control alongside the architecture documentation they describe, and make the tooling reachable from every environment in which design work is performed.
 - **Control Type:** Technical
 - **Cross-Cutting Discipline:** None
 - **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
@@ -4510,7 +4567,19 @@ Planning, Requirements, and Design covers the work that has to be finished befor
 - **Level of Effort:** Moderate
 - **Cost:** One-Time: Moderate; Recurring: Moderate
 - **Time Estimation:** Short-term (1–3 months)
-- **Supplemental Guidance:** The model repository is the part of the tooling decision with lasting consequence, because it is what makes prior models retrievable for the reuse the methodology requires and what lets an assessor see coverage across the application portfolio rather than one model at a time. This is Level 2 rather than Level 1 because the mandatory obligation is that threat models exist and are reviewed at the design gate, which a documented template can satisfy, while dedicated tooling makes the practice scale.
+- **Supplemental Guidance:** The model repository is the part of the tooling decision with lasting consequence, because it is what makes prior models retrievable for the reuse the methodology requires and what lets an assessor see coverage across the application portfolio rather than one model at a time. Tool selection favors platforms that ship pre-built templates for common architecture patterns, web applications, APIs, and microservices among them, since a team modeling a familiar pattern from a template starts from prior institutional knowledge rather than a blank page. Storing completed models as versioned, structured artifacts rather than static diagrams is what makes them machine-readable: Threat Model Staleness Check's Architecture-Change-to-Threat-Model Diffing depends on a model of record it can diff against, and a model that exists only as an image in a document cannot serve that purpose. This is Level 2 rather than Level 1 because the mandatory obligation is that threat models exist and are reviewed at the design gate, which a documented template can satisfy, while dedicated tooling makes the practice scale.
+
+##### Risk-Based Threat Modeling Scoping and Triage
+
+- **Description:** Assess each new application's data classification, external exposure, and regulatory scope at project initiation, and use that assessment to scale the required threat-modeling rigor and route the project to the appropriate review checkpoint.
+- **Control Type:** Process
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's SA-15 (partial) mapping as the part of the documented process governing how rigorously it is applied to a given project. The mandatory floor set by Threat Model Creation at Design-Review Gate does not vary: every new application and every trust-boundary-affecting change still requires a completed, reviewed model. What triage varies is how that requirement is met, sizing the review checkpoint, a self-service session a trained champion facilitates versus a security-engineering-led deep dive, to the risk the project actually carries, so a low-classification internal tool with no external exposure does not consume the same review bandwidth as a system handling the program's most sensitive data or exposed across an external boundary. The assessment runs at project initiation, ahead of the design work Threat Modeling Methodology Standardization's process governs, and its output determines which review path Threat Model Creation at Design-Review Gate routes the project through.
 
 ##### Threat Model Creation at Design-Review Gate
 
@@ -6217,7 +6286,64 @@ Machine Learning addresses the security of machine learning systems across their
 
 ### Scoping, Requirements, and Design
 
-Scoping, Requirements, and Design settles what an ML system is allowed to be before a dataset is assembled or a training run is launched: whose data may be used and under what privacy constraints, which model the program will build on and what is actually known about where it came from, how well that model has to hold up under adversarial pressure, and which ML-specific threats the design has to answer for. Two prerequisites this capability depends on are inherited rather than restated here: every dataset entering an ML training or evaluation pipeline must carry a chain of custody back to its declared origin, and every such dataset must carry classification and sensitivity labels that are present and current before use, since a substituted or poisoned training set is an origin problem before it is a model problem and a model trained on mislabeled data inherits the wrong handling requirements for the rest of its service life. Both controls are defined and enforced in the Data domain, respectively under Data Provenance and Lineage Verification and Data Discovery, Labeling, and Classification, and are not restated as outcomes of their own here. No enforcement lives here: the pipelines, gates, and runtime protections that carry the remaining decisions out belong to Data Engineering and the capabilities that follow it.
+Scoping, Requirements, and Design settles what an ML system is allowed to be before a dataset is assembled or a training run is launched: whose data may be used and under what privacy constraints, which model the program will build on and what is actually known about where it came from, how well that model has to hold up under adversarial pressure, and which ML-specific threats the design has to answer for. None of those questions gets asked about a use case nobody registered, which is why intake and onboarding comes first: it turns a request to build or repurpose a model into a recognized project, routed through the Manage pillar's AI/ML governance review, that owes the per-use-case work the outcomes after it define. Two prerequisites this capability depends on are inherited rather than restated here: every dataset entering an ML training or evaluation pipeline must carry a chain of custody back to its declared origin, and every such dataset must carry classification and sensitivity labels that are present and current before use, since a substituted or poisoned training set is an origin problem before it is a model problem and a model trained on mislabeled data inherits the wrong handling requirements for the rest of its service life. Both controls are defined and enforced in the Data domain, respectively under Data Provenance and Lineage Verification and Data Discovery, Labeling, and Classification, and are not restated as outcomes of their own here. No enforcement lives here: the pipelines, gates, and runtime protections that carry the remaining decisions out belong to Data Engineering and the capabilities that follow it.
+
+#### ML Use Case Intake and Onboarding
+
+- **Description:** AI and ML carry a governance obligation ordinary software does not, and the request that starts an ML project has to reach that governance before a corpus is assembled rather than after a model is trained. Stand up a single submission path through which a data scientist or product owner proposes a new model or a materially new use of one the program already fields, capture the purpose, the accountable owner and sponsor, and the team's own account of the data, model sourcing, exposure, and autonomy involved, then route the submission into the Manage pillar's AI/ML governance process and hold the use case open until that review records its decision. Keep the record thin and the authority external: what is built here is the single engineering-facing path in and the handoff out, not the risk tiering or the approval that gates it.
+- **NIST Control Mapping:** SA-3 (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Cyber-Physical System (OT/ICS), Air-Gapped/Isolated
+- **Affected Components:** ML Model/Artifact
+- **Security Impact:** Moderate
+- **Supplemental Guidance:** SA-3 is claimed partial for the project-initiation stage of the ML pipeline's own development lifecycle, a further slice of the claim the Application domain holds jointly across Capability Gap Identification and Planning and Application Intake and Onboarding, split by subject rather than by mechanism in the same way this pillar's Deployment Risk Threshold Evaluation splits RA-3 and RA-7 from its Application-domain namesake. Those two outcomes scope their claim to conventional software and defer the remaining stages to the Application domain's later capabilities, whereas the lifecycle initiated here runs from scoping through data engineering, experimentation, development and continuous integration, continuous training, model serving, validation and continuous delivery, certification to field, and operations, a different sequence of stages performed by a different team against a different deployable unit, and a program doing both needs the claims tracked together before the control is treated as satisfied. The base control is cited for the reason Application Intake and Onboarding records: SA-3's enhancements address preproduction environment management, live operational data use, and technology refresh, none of which this outcome performs. The claim is split across two activities by which part of the control each carries: Intake Request Submission and Initial Use-Case Registration fills the security roles and responsibilities the control requires be defined and identified for a specific use case, and Governance Risk-Tier Routing and Review Board Submission is the point at which the program's risk management process first engages that use case. The second of those is a cleaner fit for the control's risk-management-integration element than its Application-domain counterpart, which turns on an internal review with the PMO ISSE, because what happens here is a formal submission into a chartered governance process with a named membership and a gated decision. What this outcome does not hold bounds it as much as what it does. Both the tiering method and the approval authority sit in the Manage pillar: its AI/ML Use Case Inventory (risk tiering) owns the risk tiering methodology and criteria and the inventory these submissions populate, and its AI/ML Governance Review Board owns the charter and the Use-Case Review/Approval Workflow (gated by risk tier) that decides whether a use case proceeds. The provisional record opened here is likewise not the authoritative model inventory entry, which Model Registration and Inventory Logging writes at the certification gate once a specific trained model version exists to register. Everything the requesting team reports is self-declared and unverified, with the reasons the associated risk and privacy controls are not claimed recorded on the questionnaire activity itself. Deployment Type spans all five environments on the domain-wide basis set out under Privacy Requirements Definition, intake being administrative work performed before any hosting decision has been made.
+
+##### Intake Request Submission and Initial Use-Case Registration
+
+- **Description:** Establish a single submission path through which a data scientist or product owner proposes a new ML use case or a materially new use of a model the program already fields, recording the decision the model is meant to support, the named model owner and program sponsor accountable for its security, and the expected delivery timeline as a provisional use-case record.
+- **Control Type:** Process
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the roles-and-responsibilities dimension of the outcome's SA-3 (partial) mapping, since naming an accountable owner and sponsor is where the security roles the control requires the program to define get filled for a specific use case. A single path carries more weight here than it does for conventional software, because ML work characteristically begins in an analyst's notebook against data already on hand and can reach a fielded decision path without ever having looked like a project someone had to ask to start. Registering a materially new use of a model the program already fields is deliberately in scope, since repurposing an existing model moves the privacy authority, the threat picture, and the governance tier without producing any new code to review.
+
+##### Self-Reported ML Risk and Data Profile Questionnaire
+
+- **Description:** Have the requesting team answer a short, fixed questionnaire covering the data sources and personal information the use case expects to consume, whether the model will be trained from scratch, fine-tuned, or obtained from an external publisher or hosted service, who will be able to reach the inference interface, and whether the output is advisory or acted on automatically, and attach the answers to the intake record as self-reported, unverified input.
+- **Control Type:** Documentation
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** RA-2 is deliberately not claimed: categorizing the system and its information types at the impact level is the Manage pillar's Security Categorization, and what is collected here is a requesting team's expectation rather than a categorization issued against the program's information-type definitions, the same basis on which the Data domain's Data Discovery, Labeling, and Classification and the Application domain's own intake questionnaire both decline the control. RA-3 is not claimed either, the control being held twice in this pillar already at granularities a pre-development declaration does not reach: Deployment Risk Threshold Evaluation holds the base for the assessment of a candidate model version at release, and Model Selection and Justification holds RA-3(1) for the supply chain assessment of an externally sourced model and its producer, and an unverified answer given before either a design or a candidate exists is neither of those. PT-2, PT-3, and RA-8 are all held by Privacy Requirements Definition, the outcome immediately after this one, for the authority under which the information in scope may be processed, the purpose limits that determination carries, and the privacy risk assessment establishing which regimes and data categories are in scope; the data-sources answer collected here is the trigger for that work rather than a competing determination, and letting a checkbox stand as the authority finding would put the program's privacy position in the hands of whoever filled in the form. Marking the answers unverified on the record is what keeps a convenient early guess from being read months later as a settled fact. This activity is Level 1, where the Application domain's equivalent questionnaire is Level 2, because its consumers here are mandatory rather than discretionary: Privacy Requirements Definition's Privacy Requirement Derivation from Data Classification and Regulatory Scope and ML Threat Modeling's Threat Model Creation at Design-Review Gate are both Level 1 and both start from these answers, and the Manage pillar's risk tiering has nothing to tier a submission against without them, so an omitted questionnaire stops mandatory downstream work rather than only aiming it less well.
+
+##### Governance Risk-Tier Routing and Review Board Submission
+
+- **Description:** Submit each completed intake record and questionnaire into the Manage pillar's AI/ML governance process for risk tiering and review board adjudication, and hold the use case open, with no data engineering or training work authorized to begin, until that review's decision is recorded against the intake record.
+- **Control Type:** Process
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the risk-management-integration dimension of the outcome's SA-3 (partial) mapping, being the first point at which the program's risk management process engages a specific ML use case rather than the ML program in general. Two authorities are deliberately left outside it. CA-6 is not claimed, on the reasoning the Application domain's Intake Review and Onboarding Approval records: admitting a use case into the lifecycle is not an authorization to operate, which remains the AO's under the RMF and JSIG process the introduction's Section 2 describes. Neither is this activity the governance review board's approval decision, which belongs to the Manage pillar's AI/ML Governance Review Board and its Use-Case Review/Approval Workflow (gated by risk tier), adjudicated against a tier assigned by the criteria AI/ML Use Case Inventory (risk tiering) defines. What is built here is the submission, the routing, and the hold: every use case reaching that board through one path, in a form it can tier, and nothing proceeding to data engineering while the decision is outstanding. Review turnaround is the design constraint that decides whether the path is used, since a board that answers in weeks is one teams route around by prototyping first and submitting afterward, which is the exact failure this outcome exists to prevent.
+
+##### Routing and Handoff to Scoping, Requirements, and Design
+
+- **Description:** On the recorded approval, have the intake tooling open linked, tracked items for the use case's Privacy Requirements Definition and ML Threat Modeling work, assign them to the named model owner, and carry the intake record, the questionnaire answers, and the assigned risk tier forward as their input.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries no control claim of its own, being the mechanical consequence of the review board's decision rather than an independently control-bearing action, and it is Level 1 because a handoff that does not fire leaves the mandatory outcomes below it attached to nothing. It is tagged Automate for the tool-driven creation of the linked items, which replaces a notification someone has to remember to send and an expectation that a team will open its own security work: an approval that ends in an email is indistinguishable, a month later, from no intake at all. Carrying the answers forward is what lets Privacy Requirement Derivation from Data Classification and Regulatory Scope and Threat Model Creation at Design-Review Gate start from the profile the team already gave instead of asking for it a second time, and the assigned tier travels with them because it is what sets how much rigor each is scoped to.
 
 #### Privacy Requirements Definition
 
