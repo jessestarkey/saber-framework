@@ -490,49 +490,509 @@ Intelligent Detection Systems is the analytic layer the Detect domain's opening 
 - **Time Estimation:** Short-term (1–3 months)
 - **Supplemental Guidance:** This activity is tagged Visualize on the structured field's own definition, a metric that surfaces posture in a consumable, actionable form, notwithstanding that its heading carries no dashboard wording; it is the identity-posture counterpart to the coverage dashboard the sibling Platform-Native Threat Detection outcome publishes. It carries no independent control citation, presenting the state of controls the Identity domain owns rather than adding a detection obligation, and it deliberately reports rather than enforces: each component of the score is remediated through the Identity domain outcome that owns it. The trend is what makes the score worth computing, since an absolute posture number invites argument about its weighting while a number moving in the wrong direction invites the question that matters.
 ### Comprehensive Logging
+
+No detection is better than the record it reads, and that record either existed at the moment the event occurred or it did not. Comprehensive Logging is where those records come into being: it sets what each class of source in the program's estate emits, verifies that every instance of that class is actually emitting it, and translates the sources speaking nothing the enterprise understands into a schema that it does. The capability is organized by source class rather than by event type, spanning the infrastructure control plane and identity estate, the platform and data services, the applications and workloads running on them, the network fabric between them, and the OT and legacy equipment that predates all of it; what it generates is what the sibling Intelligent Detection Systems capability's analytics run against and what the sibling SIEM Platform capability centralizes, protects, and retains.
+
 #### Infrastructure and Identity Logging
+
+- **Description:** The control plane is where an intrusion does its most consequential work, since a change made there reaches every resource beneath it, and the identity estate is where the access to make that change was granted in the first place. Centralize the control-plane activity records from every cloud account, subscription, tenant, and management platform the program operates, capture the authentication and account-lifecycle events the identity estate produces, hold identity records long enough to cover the program's investigation window, and enforce that no account or tenant joins the estate without its logging already on. These are the two record classes a compromise is reconstructed from first, and the ones whose absence is discovered only once the reconstruction is attempted.
+- **NIST Control Mapping:** AU-12 (partial), AC-2(4) (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
+- **Affected Components:** Identity Platform, Compute, Storage/Database, Network Infrastructure, Application/API
+- **Security Impact:** High
+- **Supplemental Guidance:** AU-12 is claimed partial as the first of five subject-scoped slices this capability takes on the base control, one per source class, and the framework's practice of splitting AU-12 by disjoint event class is already established by four claimants that each recorded the same reservation: the Application domain's Approver and Reviewer Audit Log holds the code review and approval events, the Machine Learning domain's Training Job Audit Logging holds training job execution events and its Risk Acceptance and Approval Log holds risk-acceptance decision events, and the Data domain's Secure File Transfer and Management Protocols holds file-transfer events, all four stating that the program's audit record generation capability generally belongs to the Operate pillar. This slice covers the infrastructure control plane and the identity estate, an event class none of those four touches, and it is the claim the sibling Intelligent Detection Systems capability's Identity Threat Detection outcome declined AU-12 in favor of and named this outcome for by reference to its Authentication Events Capture, Identity Change Tracking, and Identity Log Retention Extension activities. Splitting one base control across nine claimants is consistent with how the framework already handles heavily-reused bases, the SI-4 base being held at a comparable number of disjoint monitoring scopes on the same reasoning, and the whole set is tracked jointly to demonstrate AU-12 satisfied in full. AC-2(4) is claimed partial for Identity Change Tracking and is otherwise unclaimed in the framework, the enhancement naming exactly the account creation, modification, enabling, disabling, and removal actions that activity records; it is partial because the review and alerting over those records is Identity Threat Detection's, and the two are tracked together. AU-6 is not reopened, that outcome holding it for the review and analysis of identity audit records, and AU-11, AU-9, and AU-12(1) are left to the sibling SIEM Platform capability, which owns retention, audit-log integrity, and the compilation of a time-correlated system-wide audit trail across all five source classes rather than any one of them. Cyber-Physical System (OT/ICS) is excluded from Deployment Type because control-system equipment takes no part in the enterprise identity estate and exposes no management control plane of this kind, matching the exclusion the Identity domain applies to its own outcomes; OT record generation is this capability's OT/Legacy Telemetry Ingestion and Normalization outcome.
+
 ##### Control-Plane Activity Log Collection Centralization
+
+- **Description:** Enable the control-plane activity log on every cloud account, subscription, tenant, and on-premises management platform the program operates, and route all of them to a single destination held outside the account that produced them.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Moderate
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries part of the outcome's AU-12 (partial) mapping and produces the first record class an investigation reaches for, which is also why the destination has to sit outside the account it describes: a control-plane log left where it was generated is deletable by whoever took that account. Regional and per-tenant coverage is where this is most often incomplete, because a provider that enables the trail per region records nothing in the region an intruder chose precisely for being empty. Retention and immutability of the centralized destination belong to the sibling SIEM Platform capability's Log Retention Strategy and Audit Log Integrity Protection outcomes, this activity ending at delivery.
+
 ##### Consistent Logging Coverage Enforcement (infrastructure/identity sources)
+
+- **Description:** Evaluate every account, subscription, and identity tenant continuously against the infrastructure and identity logging configuration the program requires, and remediate or block the ones that do not meet it.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the all-components dimension of the outcome's AU-12 (partial) mapping, the control obliging record generation across the system's components rather than across the ones somebody remembered to configure, and it is tagged Automate as a policy-as-code evaluation replacing a manual audit of logging settings that nobody performs at estate scale. Its heading parenthetical is a permanent disambiguation from the identically named activity under the sibling Platform and Data Service Logging outcome, which applies the same enforcement pattern to a different source class. The failure it exists to catch is the account stood up outside the landing zone, reliably both the least governed account in the estate and the most interesting one.
+
 ##### Authentication Events Capture
+
+- **Description:** Capture the successful, failed, and challenged authentication events from every identity provider, federated relying party, and legacy authentication path in the program's estate, preserving the principal, source, method, and outcome on each record.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Moderate
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries part of the outcome's AU-12 (partial) mapping and is the generation half of a pair whose analysis half is the sibling Intelligent Detection Systems capability's Authentication Activities Monitoring, which consumes these records rather than collecting them. Failed and challenged attempts matter as much as successful ones and are the pair most often dropped for volume, since a password spray is visible only in the failures and a multi-factor fatigue attack only in the challenges. The legacy and non-federated paths are in scope for the reason that monitoring activity states from the other side, that an adversary selects the authentication protocol which is least watched.
+
 ##### Identity Change Tracking
+
+- **Description:** Capture every account creation, modification, enabling, disabling, and removal event, together with the group membership, role assignment, entitlement grant, consent, and directory configuration changes the estate produces, recording the acting principal on each.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's AC-2(4) (partial) mapping and part of its AU-12 (partial) mapping, the enhancement naming exactly the five account actions the first half of this activity records. Consent grants to external applications and permissions added outside the entitlement process are the classes an identity platform most often leaves out of a default audit configuration, and they are the ones the sibling Intelligent Detection Systems capability's Comprehensive Audit Logging activity names as required present, which is the requirement this activity satisfies. Where the platform cannot emit a required change class at all, that limitation is recorded in the CMP rather than left as an unexplained absence from the record set.
+
 ##### Identity Log Retention Extension
+
+- **Description:** Determine how long identity audit records must remain queryable to cover the program's investigation window, configure retention beyond the identity platform's default period to meet it, and document the period and its basis in the CMP.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Annual)
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Moderate
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** AU-11 is deliberately not claimed here, program-wide audit record retention belonging to the sibling SIEM Platform capability's Log Retention Strategy, and what this activity contributes is the identity-specific period appropriate to how long a credential compromise typically goes unnoticed, on the same pattern the Machine Learning domain's Audit Log Retention and Review Workflow applies to training records. The default is the problem this activity exists for: several major identity platforms retain sign-in and audit records for thirty days at the licensing tier programs buy without thinking about it, a window shorter than the dwell time an investigation has to reach back through. Cost is recurring rather than one-time because extension is normally purchased as a licensing tier or paid for as an export destination rather than configured for free.
+
 #### Platform and Data Service Logging
+
+- **Description:** Beneath the control plane sits the layer where data is actually read, written, and taken: the storage accounts, relational and NoSQL engines, secrets vaults, message and analytics services, and the container platform scheduling the workloads that reach them. Turn on the data-plane audit stream each of those services offers, since on almost every one it is off by default and costs money to enable, and extend the same treatment to the cluster API server, the container runtime, and the image supply those workloads are built from. Deploy the settings as code rather than by hand, and check continuously that a service created yesterday emits what its class is required to emit.
+- **NIST Control Mapping:** AU-12 (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
+- **Affected Components:** Storage/Database, Compute, Application/API, Identity Platform
+- **Security Impact:** High
+- **Supplemental Guidance:** AU-12 is claimed partial as the second of this capability's five source-class slices, scoped to platform and data-service events and disjoint from the four subject slices the Protect pillar already holds and from the other four taken here, as set out under the sibling Infrastructure and Identity Logging outcome. The container and cluster activities are deliberately an audit-record-generation claim rather than a second claim on an asset class the Protect pillar already governs under other families: the Device and Infrastructure domain's Secure Compute Baselines holds CM-2 and CM-7 for container and orchestration baselines and its Endpoint Protection outcome holds SI-3 for workload runtime protection, while the Application domain's Container Scanning holds RA-5 for image vulnerabilities and its Base Image Lineage Report and Trusted Registry ConMon Report hold SR-4 for image provenance. None of those generates a record of what was requested, started, pulled, or executed, which is what this outcome adds. No SI-4-family claim is opened anywhere in this outcome: the Data domain's Database and Storage Threat Detection and Secrets Vault Protection and Monitoring outcomes analyze the records generated here, and this outcome does not reopen either. Cyber-Physical System (OT/ICS) is excluded from Deployment Type because the managed platform and data services in scope are not fielded on control-system equipment.
+
 ##### Resource Level Data Plane Logs
+
+- **Description:** Enable the data-plane audit stream on each storage account, object store, file service, and platform service the program operates, so that individual read, write, delete, and list operations are recorded rather than only the management operations performed against the resource.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: High
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries part of the outcome's AU-12 (partial) mapping and produces the record class that distinguishes an intrusion which reached a data store from one that merely reached the account holding it, a distinction no control-plane log can make. Recurring cost is rated High because data-plane logging is metered per operation on most providers and is commonly the largest single line item in a program's logging bill, which is exactly why it is the setting most often left off. The scope decision, meaning which stores warrant operation-level recording, is made against the Data domain's classification and documented in the CMP rather than settled by declining the cost everywhere.
+
 ##### Log Storage Operations
+
+- **Description:** Record every read, write, delete, retention-change, and export operation performed against the program's own log storage destinations, and route those records to a destination the log storage administrators do not control.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries part of the outcome's AU-12 (partial) mapping applied to the logging system itself, on the principle that the first thing an intruder holding sufficient privilege attends to is the record of having been there. Routing these records away from the store they describe is what gives the property any value, since an audit trail an administrator can edit alongside the data it protects records nothing an adversary cannot remove. Protection of the destination once the records arrive is the sibling SIEM Platform capability's Audit Log Integrity Protection outcome, and AU-9 is not claimed here.
+
 ##### Database Activity Auditing
-##### Secrets Access Monitoring (platform data-plane logging layer; complements data pillar vault-infrastructure monitoring and identity pillar consumption/rotation monitoring)
+
+- **Description:** Enable native database auditing on every relational engine the program operates, covering privileged operations, schema changes, permission grants, failed authorizations, and access to the tables holding the program's most sensitive data.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Moderate
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries part of the outcome's AU-12 (partial) mapping and generates the record set the Data domain's Database and Storage Threat Detection reads, which is why no SI-4-family claim is opened for it here. Auditing every statement against every table produces a volume no program retains and no analyst reads, so the audited object set is scoped against data classification and recorded in the CMP, with privileged and schema-changing operations audited everywhere regardless of what the tables hold. Failed authorization attempts are the class worth keeping in full, being small in volume and the clearest signal that a legitimate credential is reaching past what it was issued for.
+
+##### Secrets Access Monitoring (platform data-plane logging layer; complements the Data domain's Secrets Vault Monitoring and Threat Detection and the Identity domain's Secrets Continuous Monitoring)
+
+- **Description:** Enable the access log on every secrets, key, and certificate store the program operates, recording each secret read, write, list, rotation, and permission change with the requesting identity attached, so that retrieval of a credential is an event rather than an inference.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Moderate
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries part of the outcome's AU-12 (partial) mapping as the record-generation layer beneath two analysis activities that both already hold SI-4 slices and are not reopened here: the Data domain's Secrets Vault Monitoring and Threat Detection watches the vault as a system, and the Identity domain's Secrets Continuous Monitoring watches how non-person entities consume and rotate what is in it. The heading's annotation is permanent and records that three-way division of labor rather than acting as a scoping note; the wording names the Data and Identity domains rather than pillars, since the framework has three pillars and both of those are domains within Protect. The event both consumers depend on most, an identity enumerating or reading many secrets in a short interval, exists as a signal only if list and read operations are recorded individually rather than summarized, and that is the configuration decision this activity actually makes.
+
 ##### NoSQL Operations Tracking
+
+- **Description:** Enable operation-level auditing on the document, key-value, graph, and wide-column stores the program operates, covering the query, index, and administrative operations those engines expose in place of the statement-level audit a relational engine provides.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Moderate
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries part of the outcome's AU-12 (partial) mapping and is kept separate from Database Activity Auditing because the two engine classes present genuinely different auditing surfaces: a NoSQL store commonly records at the request or collection level with no statement text at all, so its event set has to be chosen from what the engine actually emits rather than mapped over from the relational model. The scoping decision follows the same classification-driven basis its relational sibling uses and is recorded in the same place, the CMP, so one store's coverage can be compared against another's rather than each being argued on its own terms.
+
 ##### Other Data Services Coverage
+
+- **Description:** Enumerate the remaining data-bearing services the program operates, including message queues, event streams, caches, search indexes, analytics and warehouse services, and data pipelines, and enable each one's audit stream on the same terms as the stores above.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Quarterly)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Moderate
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This activity carries part of the outcome's AU-12 (partial) mapping and exists because the services a program forgets are the ones no checklist names: a message queue carrying the same records as the database beside it is a data store by every measure except the one the logging standard was written against. It is periodic rather than continuous because the work is a recurring enumeration of what the program has adopted since the last pass, with the resulting configuration then held in place by the coverage-enforcement activity below. A service whose provider offers no audit stream at all is recorded in the CMP with whatever compensating record exists, rather than left as an unexplained absence in the coverage report.
+
 ##### Kubernetes Control Plane Logging
+
+- **Description:** Enable the API server audit log on every cluster the program operates under an audit policy that records authenticated requests, authorization decisions, exec and port-forward operations, secret access, and admission-controller outcomes, and ship it off the cluster.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Moderate
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries part of the outcome's AU-12 (partial) mapping for cluster control-plane events, the audit-record dimension the outcome's guidance separates from the configuration and vulnerability claims the Protect pillar already holds over the same asset class. The audit policy is the whole of the deliverable rather than the collection, since a cluster's default policy records almost nothing and a policy set to record everything produces a volume retention discards before anyone reads it. Exec and port-forward events are the ones to keep at full request detail, being the closest a cluster comes to handing an interactive shell to a workload.
+
 ##### Container Runtime Monitoring
+
+- **Description:** Collect the container runtime event stream from every node the program operates, covering container start, stop, image pull, mount, privilege, and process-execution events, and forward it with the pod, namespace, and node identity attached.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Moderate
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This activity carries part of the outcome's AU-12 (partial) mapping for runtime events on the container fleet and does not reopen the SI-3 (partial) claim the Device and Infrastructure domain's Container/Workload Runtime Protection (CWPP) activity holds for the sensor that detects and blocks on the workload itself; that sensor's findings are one input to this stream rather than the whole of it. Attaching workload identity at collection time is what makes the records usable, because a runtime event carrying only a container identifier cannot be joined to anything once the container is gone, which on an ephemeral fleet is a matter of minutes. It is Level 2 because the mandatory record is the cluster control-plane audit log above, and this adds the node-level view beneath it.
+
 ##### Container Image Tracking
-##### Platform Logging Automation [A]
+
+- **Description:** Record every image push, pull, tag, promotion, and deletion event the program's registries produce, alongside the digest actually deployed to each cluster, so the image running in production can be traced back to the build that produced it.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries part of the outcome's AU-12 (partial) mapping for registry and deployment events and is strictly the record-generation dimension: the CM-8-family inventory of what the program runs, the SR-4 provenance the Application domain's Base Image Lineage Report and Trusted Registry ConMon Report hold, and that domain's registry hygiene reporting are separate obligations this activity feeds rather than restates. Keying records to the image digest rather than the tag is what makes them worth generating, since a mutable tag repointed between the scan and the deployment describes two different images under one name. It is Level 2 because the pre-deployment supply-chain controls are the mandatory floor and what this adds is the after-the-fact answer to which build is actually running.
+
+##### Platform Logging Automation
+
+- **Description:** Express the required logging configuration for each platform and data-service class as policy-as-code and deploy it through the program's infrastructure pipeline, so a newly created resource inherits its audit settings at provisioning rather than acquiring them afterward.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This activity carries no independent control citation, being the deployment mechanism through which the outcome's other activities are actually applied rather than a record-generation obligation of its own, and it is tagged Automate as a named automation-engineering practice on the framework's substance-based test. The bracket tag its heading previously carried is dropped now that the structured field records the designation. Provisioning-time inheritance changes the shape of the problem rather than the effort spent on it: the coverage enforcement below detects the resource created without logging, and this activity is what leaves it nothing to detect.
+
 ##### Consistent Logging Coverage Enforcement (platform/data-service sources)
+
+- **Description:** Evaluate every platform and data service the program operates continuously against the audit configuration required for its class, and remediate or flag each instance that does not meet it.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the all-components dimension of the outcome's AU-12 (partial) mapping and is tagged Automate for the continuous policy evaluation it performs in place of a manual review across a service estate that changes daily. Its heading parenthetical is a permanent disambiguation from the identically named activity under the sibling Infrastructure and Identity Logging outcome; the two apply the same enforcement pattern to disjoint source classes and stay separate because the required configuration, the remediation action, and the owning team all differ between them. What this check can establish is that the setting is present and pointed somewhere, not that records are arriving, so detection of a source that has gone quiet is the sibling SIEM Platform capability's Audit Processing Failure and Silent-Source Alerting rather than a second check built here.
+
 #### Application and Workload Logging
+
+- **Description:** An application knows things about a request that no layer beneath it can see: which authenticated principal the session belonged to, which authorization decision was made, and which business transaction the request completed. Instrument the program's web applications, APIs, serverless functions, and workflows to emit that knowledge as structured records, gather the operating-system and endpoint-agent event streams from the hosts they run on, and capture the attack traffic the protective tier at the edge rejected so a blocked attempt remains an observable event. The record format is as much of the deliverable as the record itself, because a log nothing can parse is a log nothing will read.
+- **NIST Control Mapping:** AU-12 (partial), AU-3 (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
+- **Affected Components:** Application/API, Compute, Endpoint/Workstation, Network Infrastructure, Identity Platform
+- **Security Impact:** High
+- **Supplemental Guidance:** AU-12 is claimed partial as the third of this capability's five source-class slices, scoped to application, workload, host, and edge-tier events on the basis the sibling Infrastructure and Identity Logging outcome sets out. AU-3 is claimed partial for Structured Application Logging and is the framework's first citation of the control, which two Identity domain activities anticipated: Maintenance Session Monitoring and Recording and Vendor Support Access Monitoring and Audit Logging both record that they draw on audit-logging controls including AU-3 owned by the Network and Operate content rather than defining their own, and this is that claimant. The base is cited rather than an enhancement because AU-3(1) describes additional detail beyond the required element set rather than the establishment of it, AU-3(2) describes centralized configuration of audit content on system components rather than an application record format, and AU-3(3) addresses limiting personally identifiable information; the claim is partial because record content for the provider-emitted source classes elsewhere in this capability is a property of what those services emit rather than a program design decision, verified through the coverage-enforcement activities rather than taken as a second slice. The three edge-tier activities are the record-generation layer beneath enforcement outcomes whose claims are not reopened: the Network and Environment domain's Web Application Firewall holds SI-10 (partial) for the input validation and rejection the WAF performs, the Machine Learning domain's API Abuse Protection holds SC-5 (partial) for the per-principal consumption ceiling at the serving gateway, and the Application domain's Runtime API Inventory and Governance holds SA-11(6) and CM-7(1) for the interface inventory. No SI-4-family claim is opened either, the Device and Infrastructure domain's Endpoint Detection holding the base for the sensors whose output is forwarded here. Cyber-Physical System (OT/ICS) is excluded from Deployment Type because the host and application classes instrumented here are not fielded on control-system equipment, whose telemetry runs through this capability's OT/Legacy Telemetry Ingestion and Normalization outcome instead.
+
 ##### Web Application Activities Logging
+
+- **Description:** Instrument each of the program's web applications to record its request, session, authentication, authorization, and state-changing events, preserving the acting user, source, and outcome on every record.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries part of the outcome's AU-12 (partial) mapping for application-tier events, the class no infrastructure or network record can reconstruct because only the application knows which authenticated principal a request belonged to once the load balancer has terminated the session. The events that have to be present are the ones an investigation asks for and a developer rarely instruments unprompted: authorization denials, privilege changes made inside the application, and the state-changing transactions themselves rather than only the requests that carried them.
+
 ##### API Gateway Operations Monitoring
+
+- **Description:** Enable request and response logging on every API gateway the program operates, capturing the calling principal, route, method, status, latency, and policy decision for each call traversing the gateway.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Moderate
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries part of the outcome's AU-12 (partial) mapping and produces the record set the Application domain's Runtime API Inventory and Governance uses to discover which routes are actually in service, which is why no claim is opened here on that outcome's own mappings. The calling principal is the field that decides whether the log is worth keeping, since a gateway recording only a client address describes traffic rather than callers and cannot answer which consumer of a shared API changed its behavior.
+
 ##### Serverless Function Execution Tracking
+
+- **Description:** Enable invocation and execution logging on every serverless function and event-driven workload the program runs, recording the invoking principal or event source, the execution identity assumed, the duration, and the completion status.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Moderate
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries part of the outcome's AU-12 (partial) mapping and matters out of proportion to its footprint, because a serverless workload leaves no host to examine after it finishes and the execution record is the only artifact that persists. The invoking event source belongs on the record alongside the identity, since a function triggered by an object landing in a storage bucket is reached by controlling the bucket rather than by authenticating to the function, and a log recording only the execution role attributes that invocation to the program itself.
+
 ##### Business Process Workflows Logging
+
+- **Description:** Record the business-transaction events the program's workflow, orchestration, and approval systems produce, covering the initiation, approval, modification, and completion of each transaction with the principal responsible for each step.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This activity carries part of the outcome's AU-12 (partial) mapping and is what separates an intrusion that reached a system from one that used the system exactly as designed, a difference invisible in every record class beneath the business logic. It is the record class insider-threat and fraud investigations actually run on, feeding the sibling Intelligent Detection Systems capability's Insider Threat Indicator Correlation and Investigation rather than being analyzed here. It is Level 2 because the technical record set beneath it meets the mandatory detection floor, while this serves an investigative question a program may reasonably scope to its highest-consequence workflows.
+
 ##### VM Monitoring Agents Deployment
+
+- **Description:** Deploy the log-collection agent to every virtual machine and compute host in the program's fleet through the golden image and the provisioning pipeline, and treat enrollment as a property of the host rather than as a post-provisioning task.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Moderate
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries part of the outcome's AU-12 (partial) mapping as the collection substrate the two operating-system activities below depend on, and it opens no SI-4 claim: what is deployed here is a log-forwarding agent, while the detection sensor across the same fleet is the Device and Infrastructure domain's EDR Sensor Deployment. Building the agent into the image is the difference between a coverage figure that holds and one that decays with every host provisioned outside the standard path, which is the same reasoning that outcome applies to its own enrollment.
+
 ##### Windows Security Event Collection
+
+- **Description:** Collect the security, system, application, and PowerShell operational event logs from every Windows host under an audit policy that records the logon, privilege-use, process-creation, and object-access events detection content is written against.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Moderate
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries part of the outcome's AU-12 (partial) mapping, and the audit policy rather than the collection is the substantive deliverable, since a default Windows configuration does not record process creation with its command line and that single field is what most host-based detection content depends on. Script-block logging is included on the same basis and is where the volume concentrates, so its scope is set deliberately against the hosts most likely to be targeted and recorded in the CMP rather than enabled everywhere and then quietly reduced when the bill arrives.
+
 ##### Linux System Log Gathering
+
+- **Description:** Collect the authentication, audit subsystem, kernel, and service logs from every Linux host under an audit rule set that records privileged command execution, authentication events, and changes to the files and configurations the host's security posture rests on.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Moderate
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries part of the outcome's AU-12 (partial) mapping and is kept apart from its Windows counterpart because the audit subsystem, its rule syntax, and the events available differ enough that one merged activity would produce a rule set correct for neither platform. The rule set is the deliverable and is maintained as configuration alongside the host's hardening baseline, so a rule removed for performance is a reviewable change rather than the silent loss of an event class.
+
 ##### Endpoint Protection Monitoring
+
+- **Description:** Forward the detection, quarantine, policy-change, tamper, and agent-health events the program's endpoint protection and detection agents produce into the central log pipeline alongside the operating-system records from the same hosts.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries part of the outcome's AU-12 (partial) mapping and does not reopen the Device and Infrastructure domain's Endpoint Detection SI-4 (partial) claim, which covers the sensor and the detections it makes; what is added here is that those detections land where every other record class lands, so an endpoint alert can be read against the identity and network activity surrounding it. Agent health and tamper events are worth forwarding above the detections themselves, since an agent that has stopped reporting produces no detections at all and is otherwise indistinguishable from a quiet host.
+
 ##### Structured Application Logging
+
+- **Description:** Define the program's structured log schema, fixing the event type, timestamp, source, principal, outcome, and correlation identifier every application record must carry, and require the program's applications to emit machine-parseable records conforming to it.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This activity carries the outcome's AU-3 (partial) mapping, the control obliging audit records to establish what type of event occurred, when and where it occurred, its source, its outcome, and the identities associated with it, which is precisely the element set this schema fixes for the application estate. The correlation identifier is the field with the most leverage and the one added last if it is not required from the start, because without it a request crossing four services produces four records that cannot be shown to describe one transaction. Conformance is enforced through the shared logging library the program's applications build against rather than reviewed per application, since a schema maintained by convention diverges service by service until the fields it promised are present in name only.
+
 ##### APM Telemetry
+
+- **Description:** Collect the application performance telemetry the program's services produce, including distributed traces, dependency calls, error rates, and latency distributions, and carry the same request identifiers on it that the security records use.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 3 (Optimal, best practice beyond minimum ATO requirements)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: High
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This activity carries no independent control citation, performance telemetry not being an audit record class, and it is recorded here because the question that most often separates an attack from an outage, whether a service degraded under load or under what was being sent to it, is answerable only when both record sets share a request identifier. It is Level 3 as an enrichment above the audit record set the outcome's other activities establish, and its recurring cost is rated High because trace-volume pricing is how these platforms are sold and sampling is the lever a program will end up pulling.
+
 ##### Application Security Event Logging
+
+- **Description:** Emit an explicit security event from within each application for authentication failures, authorization denials, input-validation rejections, session anomalies, and administrative actions, distinct from the application's general request log.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries part of the outcome's AU-12 (partial) mapping and is separated from Web Application Activities Logging because a security event buried in a general request log at a ratio of thousands to one is present without being findable, and detection content written against it will not survive the first schema change. The events named are the ones only the application can observe: an authorization denial reflects a decision nothing outside the application made, and an input-validation rejection reflects a payload the edge tier had already allowed through.
+
 ##### Web Application Attack Monitoring
+
+- **Description:** Collect the web application firewall's request records, including the rule matched, the action taken, and enough of the request to characterize the payload, for every request the WAF evaluated rather than only for the ones it blocked.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Moderate
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries part of the outcome's AU-12 (partial) mapping for the WAF's event stream and sits beneath the Network and Environment domain's Web Application Firewall outcome, whose SI-10 (partial) claim covers the input validation and rejection the WAF performs and is not reopened here. Recording evaluated requests rather than only blocked ones is the substantive choice: a block is the end of one attempt, and the reconnaissance that preceded it is visible only in the requests that passed. Payload capture is bounded so the log does not become a store of the credentials and personal data attackers submit, and that bound is recorded in the CMP.
+
 ##### Layer 7 Attack Attempt Capturing
+
+- **Description:** Capture the application-layer attack attempts the edge tier observes beyond the WAF's own rule matches, including protocol abuse, request smuggling, bot and automation signatures, and credential-stuffing request shapes, as records carrying the source and the pattern matched.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Moderate
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This activity carries part of the outcome's AU-12 (partial) mapping and is separated from the WAF stream above because the attack classes it records are the ones a signature-matching rule set does not fire on: a credential-stuffing run is well-formed traffic in every individual request and exists only as a shape across many of them. It generates records rather than acting on them, so it opens no claim on the boundary controls the Network and Environment domain holds. It is Level 2 because the mandatory application-layer record floor is met by the WAF and application activities, and this adds the classes those two miss.
+
 ##### API Abuse Tracking
+
+- **Description:** Record the abuse signals the program's API tier observes, including quota and rate-limit rejections, enumeration and scraping access patterns, anomalous parameter and object-identifier sequences, and repeated authorization failures attributable to a single caller.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This activity carries part of the outcome's AU-12 (partial) mapping and is the record-generation layer beneath the two enforcement outcomes the outcome's guidance names, whose SC-5 and interface-inventory claims are not reopened. What is generated here is the record of the attempt, including every attempt a ceiling refused, without which an enforcement action leaves no evidence of what it stopped. Repeated authorization failures attributable to one caller are the highest-value pattern in the set, being the signature of object-identifier enumeration against an API whose authorization is otherwise working exactly as designed.
+
 #### Network Security Logging
+
+- **Description:** Every intrusion has to move, and movement leaves a record on the fabric it crossed whether or not anything on either end of the connection was instrumented. Collect the flow records, firewall allow and deny events, and resolver query logs the program's network estate produces, stitch the records describing a single connection into one coherent account of it, and derive the conversation-level analytics that make a record set of this size usable. What is owned here is the production of those records, not the detection performed over them.
+- **NIST Control Mapping:** AU-12 (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
+- **Affected Components:** Network Infrastructure, Compute, Application/API
+- **Security Impact:** High
+- **Supplemental Guidance:** AU-12 is claimed partial as the fourth of this capability's five source-class slices, scoped to network fabric events on the basis the sibling Infrastructure and Identity Logging outcome sets out, and the generation-versus-consumption boundary against the Network and Environment domain is the one worth stating plainly. That domain's Network Centralization and Standardization holds SI-4 (partial) for the Centralized Network Telemetry and Analytics Platform, meaning the monitoring mechanism itself, and its guidance records that the platform is protective infrastructure the Operate pillar later consumes; this outcome claims the records that platform carries rather than the platform, so SI-4 is not reopened. Its Flow Logs Monitoring and Optimization activity is a downstream consumer on the same terms, its guidance stating that it consumes that platform rather than standing up a new monitoring capability and carries no independent citation, and the two analytic activities in this outcome decline citations for the same reason. SI-4 and SI-4(18) are likewise not reopened for the resolver records, both being held by that domain's DNS Advanced Protection, and SI-4(16) is not reopened for the stitching activity, the sibling Intelligent Detection Systems capability's Correlated Threat Detection and Analytics holding it for detection-purpose correlation across the program's monitoring tools. Cyber-Physical System (OT/ICS) is excluded from Deployment Type because process-network telemetry is captured passively under this capability's OT/Legacy Telemetry Ingestion and Normalization outcome rather than through the flow, firewall, and resolver record sources instrumented here.
+
 ##### Network Flow Logs Capturing
+
+- **Description:** Enable flow record collection across the program's virtual networks, subnets, network interfaces, and physical routing and switching estate, capturing source, destination, port, protocol, byte and packet counts, and disposition for every conversation.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: High
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries part of the outcome's AU-12 (partial) mapping and turns on the record sources the Centralized Network Telemetry and Analytics Platform carries rather than establishing that platform, which is the boundary the outcome's guidance draws. Coverage of the internal east-west path is what decides the record set's value, since flow records collected only at the perimeter describe an intrusion's arrival and nothing about its movement afterward. Recurring cost is rated High because flow records are priced per record on most cloud providers and are, with data-plane logs, where a logging budget is actually spent, so sampling decisions are made deliberately and recorded in the CMP rather than inherited from a provider default.
+
 ##### Firewall Activity Monitoring
+
+- **Description:** Collect the allow, deny, session, and rule-change events from every firewall in the program's estate, cloud-native and physical alike, preserving the identity of the matched rule on each record.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Moderate
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries part of the outcome's AU-12 (partial) mapping. The matched rule identifier is what turns a firewall log into an answerable record, because a denial with no rule attached tells an investigator that something was stopped and nothing about which part of the policy stopped it, and it is also the field the Network and Environment domain's rule-tightening work depends on. Rule-change events are collected alongside the traffic events and are the class an investigation reaches for first, a permitted connection being unremarkable until the record shows the rule permitting it was added an hour earlier.
+
 ##### DNS Query Data Collection
+
+- **Description:** Collect the resolver query and response logs from every DNS resolution path the program operates, covering cloud-provider resolvers, on-premises servers, and endpoint-forwarded resolution, with the querying host or workload identity attached.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Moderate
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries part of the outcome's AU-12 (partial) mapping and generates the record set the Network and Environment domain's DNS Advanced Protection analyzes under its own claims, neither of which is reopened here. Attribution to the querying workload is what makes the records usable, since resolution through a forwarder chain that rewrites the source attributes every query to the resolver and leaves the record set answerable only in aggregate. An encrypted resolution path bypassing the program's resolvers is recorded as a coverage gap rather than read as an absence of queries, the enforcement that closes it belonging to that same domain.
+
 ##### Network Event Correlation
+
+- **Description:** Stitch the flow, firewall, resolver, and proxy records describing one connection into a single record before forwarding, resolving address, port, and identity fields to a common representation so downstream analysis reads one account of the connection rather than four fragments of it.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This activity carries no independent control citation and deliberately does not reopen the SI-4(16) (partial) claim the sibling Intelligent Detection Systems capability's Correlated Threat Detection and Analytics holds: that claim covers correlation across the program's monitoring tools for detection purposes, and what is performed here is source-side assembly of records describing the same connection before any detection logic reads them. Address translation is where the distinction becomes necessary rather than tidy, since a connection recorded at three points under three addresses is three unrelated events to any rule that reads it unstitched. It is Level 2 because the mandatory obligation is generating the underlying records, and this improves what they are worth once generated.
+
 ##### Network Traffic Flow Analytics
+
+- **Description:** Derive the conversation-level analytics the flow record set supports, including top talkers, protocol and volume baselines, first-seen conversations, and unexpected egress destinations, and publish them as a standing view of what the network is actually carrying.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Visualize
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This activity carries no independent control citation, consuming the Centralized Network Telemetry and Analytics Platform that Network Centralization and Standardization's SI-4 (partial) claim established rather than standing up a monitoring capability of its own, which is the basis on which that domain's Flow Logs Monitoring and Optimization declines a citation while working from the same records. It is tagged Visualize on the structured field's own definition, a report surfacing status in a consumable and actionable form, on the same reading the sibling Intelligent Detection Systems capability applies to its Identity Security Posture Scoring activity despite neither heading carrying dashboard wording. It stops deliberately at describing what is normal, the decision about what is malicious belonging to that capability's detection content rather than to this view.
+
 #### OT/Legacy Telemetry Ingestion and Normalization
-##### OT/Legacy Protocol Telemetry Collection (passive tap/span-based, non-disruptive)
+
+- **Description:** A programmable logic controller emits no audit record, a serial console emits a character stream, and a proprietary historian emits a format its vendor never documented, so on this estate the record has to be manufactured from outside rather than requested from within. Capture the process-network protocol telemetry from taps and span ports that place nothing on the segment, translate the output legacy IT systems produce in formats the enterprise pipeline cannot read, and map both onto the common schema the correlation surface expects. Nothing in this outcome writes to, polls, or otherwise reaches a controller.
+- **NIST Control Mapping:** AU-12 (partial)
+- **Deployment Type:** On-Premises, Cyber-Physical System (OT/ICS), Air-Gapped/Isolated
+- **Affected Components:** OT/ICS Device, Network Infrastructure, Compute, Endpoint/Workstation
+- **Security Impact:** High
+- **Supplemental Guidance:** AU-12 is claimed partial as the fifth and last of this capability's source-class slices, scoped to the OT and legacy telemetry-capture dimension on the basis the sibling Infrastructure and Identity Logging outcome sets out, and the boundary against the Network and Environment domain's OT/Legacy Passive Monitoring is the one that has to be exact because the two look adjacent and are not. That outcome holds SI-4(13) (partial) and SI-4(5) (partial) for the baseline profiling, model tuning, and control-room alerting it performs on the process segments themselves, and neither is reopened here; what this outcome adds is the raw protocol capture and schema normalization that feeds both that outcome's analysis and the enterprise correlation surface above it, which is exactly the division the sibling Intelligent Detection Systems capability's Network/OT Intrusion and Anomaly Detection outcome describes from the other side. This outcome is also what two activities in that capability were written to consume by name: Security Telemetry Centralization takes this normalized output as an input to the correlation surface, and OT/ICS-Aware Anomaly Detection applies enterprise detection content to it. AU-3 is deliberately not claimed even though normalization concerns record content, the control obliging a system to ensure its own audit records contain the required elements while a legacy protocol offers no ability to change what the source emits, so what happens here is reconstruction of those elements from outside rather than generation at the source; the AU-3 claim sits with the sibling Application and Workload Logging outcome, where record content is a design decision the program can actually make. Collection reuses the taps and sensors the Device and Infrastructure domain's OT/Legacy Passive Protocol-Aware Discovery placed rather than introducing new devices onto a segment whose fully enumerated asset inventory is itself a control. Cloud and Hybrid are excluded from Deployment Type because OT and legacy equipment runs on the on-premises, control-system, and isolated networks, matching every other OT-scoped outcome in the framework; the legacy translation activity is narrower still than its two siblings, applying wherever a legacy IT system exists rather than requiring a process segment.
+
+##### OT/Legacy Protocol Telemetry Collection
+
+- **Description:** Capture process-network protocol telemetry from the passive taps and span ports already positioned on the program's OT and legacy segments, decoding the industrial protocols in use into structured records without transmitting, polling, or otherwise placing anything on the segment.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** High
+- **Cost:** One-Time: High; Recurring: Moderate
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This activity carries part of the outcome's AU-12 (partial) mapping for the telemetry-capture dimension and produces the record stream both the Network and Environment domain's OT/Legacy Passive Monitoring and the enterprise correlation surface read, without reopening that outcome's own claims. The non-disruptive constraint its heading previously carried as a parenthetical is a design requirement rather than a preference, and the Description now states it: an active scan or a poll against a controller can itself produce the process consequence the monitoring exists to prevent, which is why collection reuses taps already placed rather than introducing a device onto the segment. Protocol decoding coverage is the practical limit worth stating up front, since a proprietary protocol the collector cannot decode yields a record of the conversation without its meaning, and that limitation is recorded in the CMP rather than presented as coverage.
+
 ##### Telemetry Normalization to Common Schema for SIEM Ingestion
-##### Legacy System Log Format/Protocol Translation (serial, proprietary historian, etc.)
+
+- **Description:** Map the decoded OT and legacy telemetry onto the program's common event schema, populating the event type, timestamp, source, asset, and outcome fields consistently so a process-network record can be joined to the identity, endpoint, and network records around it.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** High
+- **Cost:** One-Time: High; Recurring: Low
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This activity carries part of the outcome's AU-12 (partial) mapping and is the specific output the sibling Intelligent Detection Systems capability names twice by reference to this outcome, in its Security Telemetry Centralization and OT/ICS-Aware Anomaly Detection activities. It is tagged Automate for the transformation pipeline, which applies at stream volume a field mapping no operator could perform per record. Asset identity is the field most often underivable from the telemetry alone and is resolved against the OT inventory the Device and Infrastructure domain's OT/Legacy Passive Protocol-Aware Discovery maintains rather than inferred from an address, because an address on a process segment identifies a position in the topology and not reliably the device occupying it.
+
+##### Legacy System Log Format/Protocol Translation
+
+- **Description:** Translate the log output legacy IT systems produce in formats the enterprise pipeline cannot read, such as serial console streams, fixed-width mainframe records, and proprietary historian exports, into parseable records carried on the same common schema.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** High
+- **Cost:** One-Time: High; Recurring: Moderate
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This activity carries part of the outcome's AU-12 (partial) mapping and stays distinct from the OT protocol collection above because the problem is a different one: an industrial protocol is captured off the wire and decoded, while a legacy IT system emits a record it considers complete in a format written before the enterprise pipeline existed, so the examples its heading previously carried as a parenthetical now sit in the Description where the distinction is visible. Collection frequently needs a physical intermediary, a terminal server for a serial console or a scheduled export for a historian, and that intermediary becomes part of the audit path whose own availability has to be watched or the source goes quiet without anyone noticing. Its applicability is narrower than the outcome's other two activities, reaching wherever a legacy IT system exists rather than requiring a process segment, and it is Level 2 because the mandatory record classes are met by the modern estate's own logging while this recovers what the systems predating it would otherwise contribute nothing to.
 ### SIEM Platform
 #### SIEM Capabilities
 ##### SIEM Platform Deployment
