@@ -8661,41 +8661,405 @@ Operations and Continuous Monitoring closes the machine learning pillar's loop, 
 Data ensures that sensitive information is protected at rest, in transit, and in use, and it is the asset every other Protect domain ultimately exists to defend. Because identity, endpoint, network, application, and model controls all serve in the end to prevent unauthorized access to or disclosure of information, the integrity of this domain underwrites the rest of the pillar. Its scope covers three areas: data awareness and classification, data encryption, and cryptographic management. Awareness work establishes discovery, labeling, and classification, along with provenance and lineage verification, data loss prevention, data rights management, and media protection. Encryption applies classification-tied, transport, and at-rest protection and records the customer-managed-key decisions that determine who controls the keys. Cryptographic management then provides the supporting infrastructure, including FIPS-validated modules, key and certificate lifecycle automation, hardware security modules, and secrets vault access, hardening, and monitoring, all governed by a key management plan.
 
 ### Data Awareness and Classification
+
+Everything else in the domain applies a rule to a piece of data, and none of those rules can be applied selectively until the program knows what it holds, where that data sits, and what handling each class of it demands. This capability produces that knowledge and then spends it: discovery and labeling assign the classification attributes, attribute-based enforcement and rights management resolve access and release decisions against them, provenance verification establishes what a record is before it is trusted, threat detection and loss prevention watch the query and egress paths by which data is reached and removed, and the media procedures govern the copy that leaves on a physical article rather than over a network. The Data Management Plan (DMP) is where the retention, disposition, minimization, and policy determinations these outcomes each make are consolidated into one governing artifact rather than left in the outcome that produced them.
+
 #### Data Discovery, Labeling, and Classification
+
+- **Description:** Data the program cannot locate cannot be protected at the grain its sensitivity requires, and an unlabeled record is handled at whatever level the store it happens to sit in provides. Deploy discovery scanning across the program's file, object, and endpoint storage to find where sensitive information actually resides, apply classification labels to what is found according to the program's information-type definitions, and enable the native classification features of the database platforms so that column- and field-level sensitivity is recorded where the structured data lives. The labels this outcome assigns are the input every classification-driven control downstream of it reads.
+- **NIST Control Mapping:** CM-12 (partial), CM-12(1) (full), AC-16 (partial), AC-16(1) (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
+- **Affected Components:** Storage/Database, Compute, Application/API, Endpoint/Workstation
+- **Security Impact:** High
+- **Supplemental Guidance:** CM-12 is the framework's first citation of that control and is claimed partial for identifying and documenting where the program's sensitive information resides and on which components it is processed and stored; the partial is because the control also obliges documenting changes to those locations over time, which the DMP's retention and disposition schedule and the domain's own inventory practices carry alongside this outcome. CM-12(1) is claimed full: the enhancement asks for automated tools that identify information on system components, and the two activities here are exactly that tooling across unstructured and structured stores, with nothing in the enhancement's language left to another outcome. AC-16 is claimed partial at the base for providing the means to associate classification attributes with information in storage, and AC-16(1) partial for associating those attributes dynamically as data is created, ingested, or changed rather than only during a scheduled sweep; the base is not a reopening of any existing claim, since AC-16(3) is held by the Machine Learning pillar's Retrieval-Augmented Generation (RAG) and Vector Store Security for system-maintained attribute associations across an embedding transformation, and AC-16(7) and AC-16(10) are held by the sibling Attribute-Based Data and Application Access Enforcement (ABAC) for the schema those attributes are drawn from. RA-2 is deliberately not claimed: categorizing the system and its information types at the impact-level is the Manage pillar's Security Categorization, and this outcome consumes those information-type definitions to label instances of data rather than issuing the categorization itself. The Machine Learning pillar's Scoping, Requirements, and Design capability inherits this outcome rather than restating it, on the reasoning that a model trained on mislabeled data carries the wrong handling requirements for the rest of its service life. Cyber-Physical System (OT/ICS) is excluded from Deployment Type because control-system process data reaches conventional stores through the historian and transfer paths the Network and Environment domain governs, and it is labeled there rather than by a scanner deployed onto a controller.
+
 ##### Data Discovery and Classification
+
+- **Description:** Deploy discovery scanning across the program's file shares, object storage, collaboration platforms, and endpoints, and apply the program's classification labels to the sensitive information those scans locate.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** High
+- **Cost:** One-Time: High; Recurring: Moderate
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This activity carries the outcome's CM-12, CM-12(1), and AC-16(1) mappings, and it is tagged Automate because the scanner assigns labels at a scale and cadence no manual review of a file estate reaches. The first full pass is the expensive one and its findings are usually wrong at the margins, so the pattern that survives is to run it in report-only mode, tune the detection patterns against what it returns, and only then let it write labels, since a store mislabeled at scale is harder to recover from than one not yet labeled. Where a store's owner is unknown the label cannot be adjudicated, which makes the ownership records the Device and Infrastructure domain maintains a practical prerequisite rather than an unrelated concern.
+
 ##### Database Classification and Integration
+
+- **Description:** Enable the native sensitivity-classification features of the program's database and data-warehouse platforms, and feed the column- and field-level labels they produce into the same classification inventory the discovery scanner writes to.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's AC-16 (partial) mapping for structured data, where the attribute attaches to a column definition rather than to a file. It is Level 2 because the mandatory discovery floor is met by the sibling activity, while the value here is granularity: a table classified as a whole forces the strictest column's handling onto every column in it, which is what drives users toward the unmanaged extracts this capability then has to find. The integration half is what makes the activity worth doing, since a label held only inside a database engine is invisible to the DLP, rights-management, and access-policy tooling that needs to act on it.
+
 #### Attribute-Based Data and Application Access Enforcement (ABAC)
+
+- **Description:** Role membership alone cannot express a rule such as permitting cleared personnel on managed devices to read a specific program's controlled data, which is the class of rule classification labels exist to support. Stand up the attribute and policy schema, the decision point that evaluates it, and the enforcement points that consult that decision point on the program's data and application access paths, so an access request resolves against subject, resource, and environmental attributes instead of a static entitlement. Then test real classification-to-attribute cases against the deployed policy before it governs live access.
+- **NIST Control Mapping:** AC-3(13) (partial), AC-16(7) (partial), AC-16(10) (partial), AC-24 (partial), AC-24(1) (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
+- **Affected Components:** Application/API, Storage/Database, Identity Platform
+- **Security Impact:** High
+- **Supplemental Guidance:** AC-3(13) is claimed partial as the second half of the joint the Identity domain's Adaptive, Risk-Based Access Control opened, whose guidance expressly reserves attribute-based enforcement at the data and application layers for this outcome while holding the identity-layer, access-time slice itself; the two are tracked together and neither is independently sufficient. AC-16(10) is claimed partial for the capability to define and change the types and values of attributes available for association, which is what the schema activity produces, and AC-16(7) partial for the consistent interpretation of those attributes across a distributed decision point and its enforcement points, the failure mode the enhancement exists to address being two enforcement points reading the same clearance attribute differently. AC-24 and AC-24(1) are the framework's first citations of that control, claimed partial for the mechanism that applies an access control decision to each request before enforcement and for the transmission of the resulting authorization information to the components that enforce it: the decision-then-enforce split is the architecture this outcome is, and no other framework outcome describes it. AC-16 at the base is held by Data Discovery, Labeling, and Classification for associating attributes with information, and AC-16(3) by the Machine Learning pillar's Retrieval-Augmented Generation (RAG) and Vector Store Security, which consumes this outcome's schema and decision point rather than duplicating them. Subject attributes are read from the Identity domain's authoritative sources rather than maintained here, and a policy referencing an attribute with no authoritative source is the most common way an ABAC deployment silently degrades into a permissive default. Cyber-Physical System (OT/ICS) is excluded from Deployment Type because control-system access is governed by the zone and conduit boundaries the Network and Environment domain defines rather than by a request-time policy engine.
+
 ##### Attribute and Policy Schema Definition
+
+- **Description:** Define the subject, resource, action, and environmental attributes the program's access policies may reference, fix each attribute's permitted values and authoritative source, and document the schema and its change process in the DMP.
+- **Control Type:** Documentation
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Annual)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's AC-16(10) and AC-16(7) mappings, the naming of an authoritative source per attribute being what makes consistent interpretation achievable rather than aspirational. Attributes are worth constraining to those the program can actually populate and keep current: a schema that admits a citizenship or program-access attribute no system maintains produces policies that evaluate against stale values and fail in the permissive direction. The schema is versioned and its change process stated here because a policy set written against one vocabulary cannot be reasoned about after the vocabulary shifts underneath it.
+
 ##### Policy Decision Point/Policy Engine Deployment
+
+- **Description:** Deploy the policy decision point that evaluates access requests against the attribute schema, and configure it to return an explicit allow or deny decision, with any accompanying obligations, for every request routed to it.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** High
+- **Cost:** One-Time: High; Recurring: Moderate
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This activity carries the outcome's AC-24 (partial) mapping. Availability and latency are the design constraints that decide whether the deployment holds, because an engine consulted on every data read becomes a dependency of every application that consults it, and the failure behavior has to be chosen deliberately: failing closed denies access during an engine outage, failing open makes the outage indistinguishable from an unprotected system. Decision logging is configured at deployment rather than added later, since an ABAC deployment whose decisions are not recorded cannot answer why a specific access was permitted, which is the first question an assessor or an incident asks.
+
 ##### Policy Enforcement Point Integration at Data and Application Access Paths
+
+- **Description:** Integrate enforcement points into the program's application entry points, API gateways, and data access layers so that every path reaching a protected resource consults the policy decision point before data is returned.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** High
+- **Cost:** One-Time: High; Recurring: Moderate
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This activity carries the outcome's AC-3(13) and AC-24(1) mappings and is tagged Automate because enforcement is executed by the integrated component on every request rather than by a reviewer approving access. Coverage is the whole control here: a single path that reaches the data without consulting the decision point, typically a service account holding direct database credentials or a reporting tool connected outside the application tier, makes the policy advisory for anyone who finds it, which is why enumerating the access paths precedes integrating them. Application and data enforcement points are integrated as one effort rather than sequentially, since the paths cross, and an application-only deployment moves determined access to the data tier rather than preventing it.
+
 ##### Classification-to-Attribute Mapping and Policy Testing
+
+- **Description:** Map each classification label the discovery outcome assigns to the resource attributes the policy schema defines, and test the resulting policies against known allow and deny cases before they take effect.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity is tagged Automate for the policy-as-code test suite that runs against a policy change rather than for the mapping decision itself, and it is event-driven because the trigger is a change to the policy set, the schema, or the classification scheme rather than a calendar. Deny cases are the ones worth writing first: a policy set is typically validated by confirming that authorized users still work, which passes just as readily when the policy grants everyone access. Testing runs against the deployed decision point rather than a local evaluator, because the discrepancy that matters is between the policy as written and the attributes the engine can actually resolve at request time.
+
 #### Data Provenance and Lineage Verification
+
+- **Description:** A record's trustworthiness is a property of where it came from and what happened to it in transit, and neither is recoverable after the fact unless it was captured at ingest. Establish origin tracking for every external and internal feed the program ingests, capture provenance and transformation metadata as an append-only record the pipelines producing it cannot rewrite, and verify that record at the points where data is consumed rather than only where it arrives. This is the chain of custody other domains inherit rather than reconstruct.
+- **NIST Control Mapping:** SR-4 (partial), SR-4(2) (partial), SR-4(3) (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Cyber-Physical System (OT/ICS), Air-Gapped/Isolated
+- **Affected Components:** Storage/Database, Application/API, Compute, ML Model/Artifact, OT/ICS Device
+- **Security Impact:** High
+- **Supplemental Guidance:** SR-4 is claimed partial for the ingested-data slice of provenance, which SP 800-53 Rev 5 places within the control's scope alongside systems and components, and it is a fifth slice disjoint from the four supply-chain artifact slices already held by the Application domain's SBOM Generation and Enrichment, Vendor SBOM Intake, and Base Image Lineage Report and by the Machine Learning pillar's AI-BOM Generation and Model Provenance and Integrity Verification; all are tracked together. The Machine Learning pillar's Data Snapshot and Reproducibility Binding declined SR-4 on the express reasoning that a dataset slice would restate a Data domain dependency, and this outcome is that dependency rather than a competing claim. SR-4(2) is claimed partial for tracing a record through the transformations between its origin and its use, split by subject from the base-image ancestry the Application domain holds under the same enhancement, and SR-4(3) partial for validating at consumption that a record is genuine and unaltered, split by subject from the model-artifact validation Model Provenance and Integrity Verification holds. AU-10(1) and AU-10(2) are deliberately not reopened: the binding of a producing identity to produced data is held by Data Snapshot and Reproducibility Binding for the training-run case, and what is claimed here is the custody record itself rather than its non-repudiable attribution. The Machine Learning pillar's Scoping, Requirements, and Design capability inherits this outcome by name rather than restating it, since a substituted or poisoned training set is an origin problem before it is a model problem. Cyber-Physical System (OT/ICS) is included because sensor and telemetry feeds are ingested data whose declared origin is exactly what an attacker with access to the field device substitutes.
+
 ##### Data Source/Origin Tracking (chain of custody for ingested data)
+
+- **Description:** Register every feed, dataset, and external source the program ingests along with its owner, transfer mechanism, and authorization basis, and reject ingestion from any source absent from that register.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's SR-4 (partial) mapping and is tagged Automate for the enforced rejection at the ingestion path rather than for maintaining the register. The register earns its keep by making an unexpected feed visible: data arriving through a path nobody registered is the normal shape of both an unmanaged integration and a deliberate injection, and the two are indistinguishable until someone asks who owns the source. The Machine Learning pillar's Training Data Source and Format Restriction consumes this register and decides which of the registered origins an ML pipeline will additionally accept, which is a narrowing of this activity's output rather than a second copy of it.
+
 ##### Provenance Metadata Capture and Immutable Logging
+
+- **Description:** Capture origin, transfer, and transformation metadata at each ingestion and processing step, and write it to an append-only store the processing pipelines have no permission to modify or delete.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** High
+- **Cost:** One-Time: Moderate; Recurring: Moderate
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This activity carries the outcome's SR-4(2) (partial) mapping and is tagged Automate because the metadata is emitted by the pipeline as a property of processing rather than recorded by an operator. Immutability is the substance of the activity rather than a storage preference: a provenance record the transforming pipeline can rewrite proves only what that pipeline currently asserts, which is worth nothing precisely in the case where the pipeline is what was compromised. Retention of these records follows the DMP's disposition schedule, and the schedule for them is set long, since provenance is consulted during an investigation into something discovered much later than it happened.
+
 ##### Provenance Verification at Consumption/Use Points
+
+- **Description:** Check the provenance record where data is read for analysis, training, or operational use, and block or flag any record whose chain of custody is missing, incomplete, or unverifiable.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's SR-4(3) (partial) mapping and is tagged Automate for the check executed in the consumption path. It is what converts the preceding two activities from documentation into a control, on the reasoning that a custody record nothing ever reads constrains nobody. Whether an unverifiable record blocks or flags is a decision taken per consumption point and recorded in the DMP, since blocking an operational feed on a provenance gap has an availability cost that a training pipeline reading a historical corpus does not carry.
+
 #### Database and Storage Threat Detection
+
+- **Description:** Attacks on data services rarely look like malware, they look like queries: an account reading tables it has never touched, an export at a volume no report needs, a connection from a network the service has never been reached from. Enable the threat detection capability the program's database and storage platforms provide, tune it against the query and access patterns that indicate compromise or misuse for this program's data, and define the workflow by which each finding is triaged and escalated. Scope stays on the data services themselves, feeding rather than duplicating the program's enterprise monitoring.
+- **NIST Control Mapping:** SI-4 (partial), SI-4(2) (partial), SI-4(5) (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
+- **Affected Components:** Storage/Database, Compute, Application/API
+- **Security Impact:** High
+- **Supplemental Guidance:** SI-4 is claimed partial at the base as an independent claim scoped to the data-service layer, disjoint from the other base claims the framework enumerates at the resolution layer, the endpoint, the network, and the secrets-exposure surface, none of which observes what a query asks a database for. SI-4(2) is claimed partial for the automated tools performing near-real-time analysis of data-service events, a second slice alongside the identity-platform monitoring that holds the same enhancement, and SI-4(5) partial for alerting on system-generated indications of compromise, a second slice alongside the OT/Legacy Passive Monitoring claim, split by the class of system generating the indication. IR-4 is deliberately not claimed: the Operate pillar owns incident handling, and the investigation activity here defines the triage and handoff that precedes it rather than the response itself. This outcome is the data-layer analogue of the network and endpoint detection outcomes and is deliberately not a restatement of them, since the signal it acts on is the shape of data access rather than a process, a binary, or a packet. Cyber-Physical System (OT/ICS) is excluded from Deployment Type because process historians and control-system data stores are monitored through the passive, protocol-aware mechanisms the Network and Environment domain fields rather than by a detection service attached to a managed database platform.
+
 ##### Threat Detection Tool Deployment for Data Services
+
+- **Description:** Enable the native threat detection service on each managed database and storage platform the program operates, and deploy equivalent agent-based or log-based detection for the self-managed data services those native services do not reach.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Moderate
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's SI-4 and SI-4(2) mappings and is tagged Automate because detection runs as a continuous property of the service rather than as a review someone performs against query logs. The self-managed half is where coverage is actually lost, since a native service enabled with a checkbox on every managed instance leaves the legacy database on a virtual machine, which is frequently the one holding the oldest and most sensitive data, watched by nothing. Enabling detection is separate from routing its findings, and the findings are forwarded to the program's central monitoring so that a data-service alert is correlatable with the identity and network events surrounding it.
+
 ##### Anomalous Query/Access Pattern Alerting
+
+- **Description:** Tune the detection rules to alert on the access patterns that matter for this program's data, including bulk reads, unusual export volumes, privilege escalation against the data plane, and connections from unexpected principals or networks, and record the thresholds in the DMP.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's SI-4(5) (partial) mapping and is tagged Automate for the rule-driven alerting rather than for the tuning decision behind it. Default rule sets are written for a generic tenant and alert on the wrong things in both directions, which is why a baseline period precedes enforcement of any volume-based threshold: the analytics workload that legitimately reads whole tables nightly will otherwise generate the alert that trains everyone to ignore this source. Thresholds go in the DMP rather than staying in the tool's configuration so that the program can state what it considers anomalous without an assessor having to read a vendor console.
+
 ##### Threat Finding Investigation Workflow
+
+- **Description:** Define who triages each data-service threat finding, what evidence is collected before the finding is closed, and how a confirmed finding is escalated into the program's incident response process.
+- **Control Type:** Process
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** The workflow's value is in naming the data owner as a participant, because the question that decides most data-service findings, whether this account had a business reason to read this data, is one no security analyst can answer alone. Evidence is collected at triage rather than at escalation, since the query text and session context that make a finding interpretable age out of the platform's own logs on the vendor's retention schedule rather than the program's. Escalation hands the confirmed finding to the Operate pillar's incident response process, which owns the response from that point and is not restated here.
+
 #### Data Loss Prevention (DLP) and Monitoring
+
+- **Description:** Data leaves a program through mail, uploads, removable devices, and pasted text far more often than through a breached perimeter, and each of those paths is unexamined unless something inspects content against the classification it carries. Define the detection patterns and enforcement actions that constitute the program's DLP policy, deploy them across the egress paths the program actually uses, score the access behavior that precedes an exfiltration attempt, and present the resulting posture in a form the PMO ISSE and data owners can act on. Every enforcement decision here rests on the labels Data Discovery, Labeling, and Classification assigns.
+- **NIST Control Mapping:** AC-4 (partial), SI-4(18) (partial), AC-2(12) (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
+- **Affected Components:** Endpoint/Workstation, Application/API, Storage/Database, Network Infrastructure
+- **Security Impact:** High
+- **Supplemental Guidance:** AC-4 is claimed partial at the base for enforcing approved authorizations on information flow by the classification the content carries, a slice disjoint from the position-based flow enforcement the Network and Environment domain's Network Micro Segmentation, IT/OT Zone and Conduit Segmentation (IEC 62443), and Network Policy Verification hold under the same base, and cited at the base because the enhancements addressing filters and data-type identifiers are written for cross-domain transfer, which is the Cross Domain Solution's subject rather than this outcome's. SI-4(18) is claimed partial for the analysis of outbound content at the program's egress points, a second slice alongside DNS Advanced Protection's covert-channel claim at the resolution layer; that outcome's guidance records the enhancement as unused elsewhere in the file, which this slice supersedes rather than contradicts, and the two are disjoint because a DLP engine reads the content of a session the DNS claim never observes. AC-2(12) is claimed partial for the monitoring of accounts for atypical data-access usage that feeds the insider risk scoring, a second slice alongside the Identity domain's Emergency Access claim over break-glass account usage, split by the population and behavior monitored. PM-12 is deliberately not claimed: the program's insider threat program and its enterprise behavioral layer are the Operate pillar's User/Entity Behavior Analytics (UEBA) / Insider Threat Detection, which this outcome's analytics activity complements with a data-centric exfiltration-risk view rather than replacing. Cyber-Physical System (OT/ICS) is excluded from Deployment Type because content inspection presumes documents, mail, and file transfers rather than process telemetry, and the removable-media path onto a controller is governed by the sibling Media Protection Policy and Procedures.
+
 ##### DLP Policy/Rule Definition (exfiltration pattern detection)
+
+- **Description:** Define the content patterns, classification labels, and destination conditions that constitute a DLP violation for each data class, state the action each violation triggers, and record the rule set and its exception process in the DMP.
+- **Control Type:** Documentation
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Annual)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** Rules written against classification labels age better than rules written against content patterns, because a label survives reformatting, compression, and being pasted into a new document in a way a regular expression matching a program identifier does not; pattern rules remain necessary for the unlabeled residue the discovery sweep has not reached. The exception process deserves as much attention as the rules, since a program with no sanctioned path to send a legitimately releasable file trains its users to find an unmonitored one. Rules for the program's own controlled markings and nicknames are the ones a vendor's out-of-the-box content pack cannot supply and are worth defining first.
+
 ##### Insider Risk Behavioral Analytics (anomalous access/exfiltration risk scoring) (data-centric exfiltration-risk layer; complements detect pillar's enterprise UEBA/insider-threat detection)
+
+- **Description:** Score each principal's data-access behavior against its own history and its peer group to surface the staging patterns that precede exfiltration, including bulk collection, off-hours access, and reads outside an assigned scope.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** High
+- **Cost:** One-Time: High; Recurring: High
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This activity carries the outcome's AC-2(12) (partial) mapping and is tagged Automate for the scoring engine, which replaces a review of access logs nobody performs at this volume. Its distinction from the Operate pillar's enterprise behavioral layer is the subject rather than the technique: this scoring is over access to the program's classified data holdings and is consumed by the data owners who can adjudicate it, while the enterprise layer correlates a wider set of workforce signals and is consumed by the insider threat program. Monitoring individuals is a policy decision before it is a tooling decision, so the scope, the retention of the behavioral record, and who may see an individual's score are settled with the PSO and program counsel and recorded in the DMP rather than configured to a vendor default.
+
 ##### Monitoring and Response Configuration
-##### Data Security Posture Dashboard (classification coverage, DLP incidents, encryption compliance) [V]
+
+- **Description:** Deploy the DLP policy across the program's egress paths, covering mail, web and cloud upload, endpoint peripherals, and managed file transfer, and set each rule to monitor, warn, or block according to the action the policy assigns it.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** High
+- **Cost:** One-Time: High; Recurring: Moderate
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This activity carries the outcome's AC-4 and SI-4(18) mappings and is tagged Automate because the inspection and the blocking action are executed inline on every transfer. Enforcement is introduced in monitor mode and promoted to block per rule once its false-positive rate is known, since a rule that blocks a routine business workflow on its first day generates an exception that outlives the rule. The endpoint peripheral path is configured against the same policy as the network paths but enforced by the endpoint agent, which is what preserves coverage for a device off the program network, and it complements rather than duplicates the device-class restriction the Device and Infrastructure domain's Device Control enforces.
+
+##### Data Security Posture Dashboard
+
+- **Description:** Build a dashboard presenting classification coverage across the program's stores, DLP incident volume and disposition, and encryption compliance as one posture view for the PMO ISSE and data owners.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Visualize
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries no independent control citation, presenting what the capability's other outcomes produce rather than establishing a mechanism of its own, and it is Level 2 for the same reason. Classification coverage is the figure worth putting first, since it is the denominator every other number on the view depends on: a low DLP incident count against forty percent label coverage reports the state of the scanner rather than the state of the data. The encryption compliance figures are drawn from the Data Encryption capability's compliance monitoring rather than recomputed here.
+
 #### Data Rights Management (DRM)
+
+- **Description:** Any control that stops at the boundary stops working the moment a file legitimately crosses it, and a released document is thereafter governed by whatever the recipient's environment chooses to enforce. Decide which data classes warrant protection that stays attached to the file, bind the rights set and encryption to those files at creation or release so the protection travels with every copy, and keep the revocation and expiration path exercised so a released file can still be withdrawn. DRM is the persistent-rights complement to DLP: one watches the exits, the other governs the file that is already through them.
+- **NIST Control Mapping:** AC-3(8) (partial), AC-3(9) (partial), SC-28(1) (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
+- **Affected Components:** Endpoint/Workstation, Application/API, Storage/Database, Identity Platform
+- **Security Impact:** Moderate
+- **Supplemental Guidance:** AC-3(8) and AC-3(9) are the framework's first citations of those enhancements, claimed partial for the revocation of access authorizations following a change to an object's or subject's attributes and for the controlled release of information outside the system only where the receiving environment enforces the required protection; both fit DRM more precisely than the AC-3 base, whose slices are already held elsewhere for consent scope, ML source artifacts, and retrieval corpora. SC-28(1) is claimed partial for the encryption bound to the file itself, a slice disjoint from the storage-tier claims the sibling Data Encryption capability holds under Default Data at Rest Encryption and Classification-Tied Document/Field-Level Encryption, whose own heading records that its classification-keyed encryption carries no persistent rights or revocation, and disjoint again from the Machine Learning pillar's Model Artifact Encryption and Watermarking; all are tracked together. The practical limit of the control is that rights evaluation requires the recipient to reach the program's rights service and identity platform, which is why offline access windows exist and why they are the gap a revocation cannot close until the cached license expires. Security Impact is Moderate rather than High because DRM protects the file that has already been released legitimately, a narrower case than the exfiltration paths DLP covers, and because a program whose data never leaves its enclave gains defense-in-depth from it rather than an uncompensated control. Air-Gapped/Isolated is included on the condition that the rights service and its identity dependency are stood up inside the boundary, since a file bound to a rights service the enclave cannot reach is unreadable to its intended recipients as well as to everyone else.
+
 ##### DRM Policy Classification Mapping (which data classes require DRM protection)
+
+- **Description:** Decide which classification labels and document types require persistent rights protection, and record the mapping and the permitted rights sets, covering view, print, copy, forward, and offline access, in the DMP.
+- **Control Type:** Documentation
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Periodic (Annual)
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** Scoping this narrowly is what makes the outcome survive: applying persistent rights to everything produces a support burden and a user population that routes around it, whereas applying it to the small set of documents that are genuinely released outside the program's control keeps the protection where the risk is. The offline access window is set here rather than left to the tool's default, because it is simultaneously the usability parameter and the revocation gap.
+
 ##### Persistent Access Control/Encryption Binding (protection travels with the file)
+
+- **Description:** Configure the rights management service to encrypt each in-scope file and bind its assigned rights set to it at creation or release, so that opening the file anywhere requires a rights evaluation against the program's identity platform.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** High
+- **Cost:** One-Time: High; Recurring: Moderate
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This activity carries the outcome's AC-3(9) and SC-28(1) mappings and is tagged Automate because protection is applied by the service on the classification label rather than by an author choosing to apply it, which is the difference between a control and an option. File-format coverage is the constraint to establish before committing to the approach, since rights binding is strong for office and PDF formats and thin to absent for the engineering, imagery, and archive formats a technical program actually exchanges. Keys for the rights service are managed under the KMP alongside the program's other key material rather than as a separate arrangement owned by the DRM product.
+
 ##### DRM Revocation and Expiration Enforcement
+
+- **Description:** Configure the revocation and expiration paths so that a released file's rights can be withdrawn or allowed to lapse, and exercise both on a recurring basis to confirm a revoked file is unreadable at its next rights evaluation.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Periodic (Quarterly)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's AC-3(8) (partial) mapping, the revocation triggered by a change in a subject's or object's attributes being the enhancement's exact subject. It is exercised rather than assumed because revocation is the feature nobody uses until the day it matters, and the failure modes are quiet: a file cached with a valid offline license stays readable until that license expires regardless of the revocation, and a copy opened by an account that has since been deprovisioned reveals nothing about whether the revocation itself works. Expiration is worth configuring even where revocation exists, since a rights set that lapses on a date does not depend on anyone remembering to withdraw it.
+
 #### Media Protection Policy and Procedures
+
+- **Description:** Physical media is the one data path that leaves the program without traversing a network, and it is governed by procedure and marking rather than by anything a policy engine evaluates. Establish the marking and labeling conventions that make a piece of media's classification legible on sight, the handling, storage, and transport controls that govern removable media moving in and out of controlled areas, and the sanitization and destruction procedures applied when media is reused, transferred, or retired. These procedures attach to the physical article rather than to the data services the rest of this capability addresses.
+- **NIST Control Mapping:** MP-1 (partial), MP-2 (partial), MP-3 (partial), MP-4 (partial), MP-5 (partial), MP-5(3) (partial), MP-6 (partial), MP-6(1) (partial), MP-6(2) (partial), MP-7 (partial), SI-12(3) (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Cyber-Physical System (OT/ICS), Air-Gapped/Isolated
+- **Affected Components:** Endpoint/Workstation, Storage/Database, Compute, OT/ICS Device
+- **Security Impact:** High
+- **Supplemental Guidance:** MP-1 is claimed partial for the media-protection procedures this outcome issues, with the program's overarching policy issuance and review obligations remaining the Manage pillar's governance; MP-1 has no enhancements in SP 800-53 Rev 5, so the base citation is already the maximum available specificity, as is true of MP-2, MP-3, MP-4, and MP-7. MP-3 is carried by the marking activity, MP-2, MP-4, MP-5, and MP-5(3) by the handling and transport activity, the last for the identified custodian a program employs when media moves outside a controlled area. MP-7 is claimed partial as the procedural half of media use restriction, whose endpoint-enforced technical half is the Device and Infrastructure domain's Device Control under Endpoint Protection, and the two are tracked together. MP-6 and MP-6(1) are claimed partial as the physical-media slice of sanitization and of the review, approval, tracking, documentation, and verification around it, joint with the logical resource slice Resource Decommissioning Governance holds and expressly scoped there to compute, storage, and platform-service teardown rather than the media disposal claimed here; MP-6(2) is claimed partial for the periodic testing of sanitization equipment and procedures and is unheld elsewhere in the framework. SI-12(3) is claimed partial for the disposal techniques applied to information itself, which both the Application domain's Registry Hygiene Report and the Machine Learning pillar's Model Registry Hygiene Report declined and identified as the Data domain's media and data disposal subject. The PSO owns the physical security and personnel controls surrounding media under JSIG, and what is defined here is the system-side procedure the ISSE is accountable for rather than the facility controls it operates within. All five deployment types are listed because media handling is environment-independent and is most consequential in the two most often assumed exempt: an air-gapped enclave, where media is the only transfer path in or out, and an OT environment, where vendor maintenance laptops and update media reach devices no network control observes.
+
 ##### Media Marking and Labeling Procedures
+
+- **Description:** Define how each class of digital and non-digital media is marked with its classification, handling caveats, and accountability identifier, and state the exemptions permitted within designated controlled areas.
+- **Control Type:** Documentation
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Annual)
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's MP-3 (partial) mapping. Marking conventions are drawn from the program's security classification guide and the governing marking requirements rather than invented here, and the work is applying them to media types the guide does not enumerate, which is where an unlabeled drive full of exported data comes from. The exemption for controlled areas is stated explicitly rather than assumed, since an unmarked article inside the area becomes an unmarked article outside it the first time someone carries it out.
+
 ##### Removable Media Handling and Transport Controls
+
+- **Description:** Specify who may use, store, and transport removable media, under what accountability record, and with what protection in transit, and restrict use to media the program has issued and registered.
+- **Control Type:** Process
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's MP-2, MP-4, MP-5, MP-5(3), and MP-7 mappings, the custodian enhancement applying wherever media moves outside a controlled area under a person rather than a courier service. The procedure is what the Device and Infrastructure domain's Device Control enforces technically, and writing them against each other matters: an allowlist of registered devices with no procedure for issuing them produces standing exceptions, and a procedure with no technical restriction produces personally owned drives. Media used to bridge into an air-gapped or OT environment is the case to write explicitly, since it is the one where the media is knowingly carried across a boundary every other control exists to maintain.
+
 ##### Media Sanitization and Destruction Procedures
+
+- **Description:** Define the sanitization or destruction method required for each media type and classification prior to reuse, transfer, or disposal, and require verification and a signed record for every action performed.
+- **Control Type:** Process
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Moderate
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's MP-6, MP-6(1), MP-6(2), and SI-12(3) mappings. The method is chosen from the media type and the classification together rather than from either alone, and for high-classification media the answer is ordinarily destruction rather than sanitization, because clearing a device relies on the device honestly reporting what it overwrote and flash translation layers reallocate blocks the command never reaches. The verification and the signed record are the substance of MP-6(1): a sanitization nobody witnessed and nothing recorded is indistinguishable from a drive that went into a bin. Equipment used for degaussing or destruction is tested on a defined cadence under MP-6(2), since it fails silently and the failure is only observable on media already believed destroyed.
+
 #### Data Management Plan (DMP)
+
+- **Description:** The Data Management Plan (DMP) is the governing plan-type deliverable for the Data domain, the document into which the handling determinations made across the domain's capabilities are consolidated rather than left in the outcomes that produced them. Author it to cover the program's classification scheme and data inventory, the retention and disposition schedule for each data and classification type, the minimization requirements limiting what is collected and kept, and the attribute, detection, DLP, and rights-management decisions the preceding capabilities record against it. Route it for approval, then keep it current as the determinations it consolidates change.
+- **NIST Control Mapping:** SI-12 (partial), SI-12(1) (partial), SI-12(2) (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Cyber-Physical System (OT/ICS), Air-Gapped/Isolated
+- **Affected Components:** Storage/Database, Application/API, Compute, ML Model/Artifact, Endpoint/Workstation
+- **Security Impact:** Moderate
+- **Supplemental Guidance:** The DMP is a consolidation rather than a plan authored in isolation, and the determinations that land in it are produced elsewhere: Attribute and Policy Schema Definition records the attribute vocabulary, Anomalous Query/Access Pattern Alerting the detection thresholds, DLP Policy/Rule Definition the rule set and its exception process, Insider Risk Behavioral Analytics the behavioral monitoring scope, DRM Policy Classification Mapping the rights-protection mapping, and Provenance Verification at Consumption/Use Points its blocking decision per consumption point; the Machine Learning pillar's Inference-Time PII Handling and its third-party AI service determinations record against this plan's retention and disposition schedule as well. SI-12 is claimed partial for the retention and disposition of the program's data holdings, a slice alongside the build-artifact retention the Application domain's Registry Hygiene Report holds and the model-artifact retention the Machine Learning pillar's Model Registry Hygiene Report holds, with program-wide records management and compliance-evidence retention remaining the Manage pillar's. SI-12(1) is claimed partial for the deciding half of limiting the personal information the program retains, whose applying half at the inference log and telemetry path is held by Inference-Time PII Handling, and the two are tracked together; SI-12(2) is claimed partial for minimizing personal information in test, training, and research data, the requirement the Machine Learning pillar's Privacy Requirements Definition expressly defers here rather than issuing itself. SI-12(3) is not claimed at this outcome, the disposal techniques being held by Media Sanitization and Destruction Procedures. All five deployment types are listed because the plan governs the program's data wherever it is held, including the process and telemetry records an OT deployment accumulates and the holdings inside an isolated enclave.
+
 ##### DMP Development and Authoring
+
+- **Description:** Author the Data Management Plan, consolidating the classification scheme, provenance requirements, detection thresholds, DLP and rights-management policy, retention and disposition schedules, and minimization requirements produced across the domain's capabilities into a single governing document.
+- **Control Type:** Documentation
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** One-Time
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity is authored once the determinations it consolidates exist and depends on them rather than defining them from scratch, which makes its sequencing worth stating: a DMP written before the discovery sweep reports what the program actually holds documents an intended data estate rather than the real one. Its One-Time issuance is thereafter kept current by DMP Periodic Review and Revision.
+
 ##### Data Retention and Disposition Schedule Definition (per data/classification type)
+
+- **Description:** Set the retention period and the disposition action for each data and classification type the program holds, aligned to the governing records schedule, and document the result in the DMP.
+- **Control Type:** Documentation
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Annual)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's SI-12 (partial) mapping. The schedule states a disposition action and not only a period, and the action names the sanitization method Media Sanitization and Destruction Procedures defines rather than saying delete, since the two mean different things for a classified holding. Provenance and audit records are scheduled deliberately long and inference and telemetry records deliberately short, and both are decisions with a cost: the first is storage, the second is the investigation that finds the retention window closed before the question was asked.
+
 ##### Data Minimization Requirement Definition
+
+- **Description:** Determine what data the program is permitted to collect and retain for each stated purpose, and state the resulting minimization requirements, including the limits on personal information in test, training, and research data, in the DMP.
+- **Control Type:** Documentation
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Annual)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's SI-12(1) and SI-12(2) mappings and is the framework's single holder of the data minimization determination, which the Machine Learning pillar's Privacy Requirements Definition names and defers to rather than issuing a competing one. Test and training copies are where minimization is most often lost, since a production extract copied into a lower environment carries the full record set into a place with weaker access control and a longer effective retention. The requirement is stated as what may be collected and kept for a purpose rather than as what must be deleted later, because the second framing accumulates a backlog the first never creates.
+
 ##### DMP Review and Approval
+
+- **Description:** Route the drafted DMP through stakeholder review and secure formal approval from the accountable authority before it takes effect.
+- **Control Type:** Process
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** The data owners are stakeholders in this review in a way they are not for most plan-type deliverables, since the retention, minimization, and rights-protection determinations the plan carries constrain what their programs may keep and share.
+
 ##### DMP Periodic Review and Revision
+
+- **Description:** Review the DMP on a defined cadence and revise it to reflect changes in the program's data holdings, classification scheme, retention obligations, or the tooling that enforces them.
+- **Control Type:** Documentation
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Annual)
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity supersedes the One-Time issuance produced by DMP Development and Authoring, keeping the plan current as the determinations it consolidates across the domain's capabilities change. A new data source, a new classification tier, or a change in the enforcement tooling is a revision trigger in its own right rather than something held until the annual review.
+
 ### Data Encryption
 #### Classification-Tied Document/Field-Level Encryption
 ##### Classification-Label-to-Encryption-Policy Mapping (automatic encryption keyed to assigned classification, no persistent rights/revocation)
