@@ -9187,25 +9187,222 @@ Everything else in the domain applies a rule to a piece of data, and none of tho
 - **Supplemental Guidance:** This activity supersedes the One-Time issuance produced by DMP Development and Authoring, keeping the plan current as the determinations it consolidates across the domain's capabilities change. A new data source, a new classification tier, or a change in the enforcement tooling is a revision trigger in its own right rather than something held until the annual review.
 
 ### Data Encryption
+
+Every other control in this domain decides who may reach a record; encryption decides what that record is worth to someone who reached it anyway. This capability applies that protection at four grains, the individual document or field keyed to its classification label, the session carrying data between services, the transfer and management protocols administrators move it on, and the disk and database it comes to rest on, so that no single misconfigured layer leaves data readable to whoever is positioned to read it. It also settles the question those four mechanisms depend on and none of them answers, whether the program or the platform holds the key that would decrypt what they protect, leaving the infrastructure that generates and rotates that key material to Cryptographic Management.
+
 #### Classification-Tied Document/Field-Level Encryption
+
+- **Description:** A store encrypted as a whole protects everything in it at exactly one level, and that level is whatever its least sensitive record justified paying for. Bind an encryption requirement to each classification label the discovery outcome assigns, apply that requirement to individual documents and database fields as they are created, ingested, or relabeled rather than to the volume beneath them, and scan the result so an item carrying a label whose encryption never took effect becomes visible. The protection is applied automatically from the label and stops there: nothing here travels with the file or can be withdrawn once the file has been released.
+- **NIST Control Mapping:** SC-28(1) (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
+- **Affected Components:** Storage/Database, Application/API, Endpoint/Workstation
+- **Security Impact:** Moderate
+- **Supplemental Guidance:** SC-28(1) is claimed partial as the label-keyed, per-item slice of cryptographic protection at rest, one of four slices of that enhancement the framework holds rather than a reopening of any of them: Data Rights Management (DRM) holds the rights-bound protection that stays attached to a released file and can be revoked, the Machine Learning pillar's Model Artifact Encryption and Watermarking holds the model artifact class as it propagates past the storage tier, the sibling Default Data at Rest Encryption holds the volume, disk, and database tier beneath everything, and what is added here is protection whose scope is a single document or a single column and whose trigger is the classification label rather than the store. Data Rights Management (DRM)'s guidance names this outcome and the heading annotation on its first activity as the boundary between the two claims, and that annotation is permanent for exactly that reason: encryption applied here is keyed to a label and carries no persistent rights or revocation, which is precisely the property DRM exists to add. The SC-28 base is deliberately not claimed and stays with Default Data at Rest Encryption, the allocation both the Machine Learning pillar's Training Data Privacy Controls and its Training Script and Feature-Engineering IP Protection recorded when they declined it. The AC-16 family is likewise not reopened: the labels this outcome reads are produced by Data Discovery, Labeling, and Classification and the attribute vocabulary is Attribute-Based Data and Application Access Enforcement (ABAC)'s, so what is contributed here is the encryption consequence of an attribute rather than the attribute itself. Cyber-Physical System (OT/ICS) is excluded from Deployment Type because per-document and per-field encryption presumes documents and database columns rather than process telemetry, matching the exclusion the sibling capability's classification and loss-prevention outcomes make.
+
 ##### Classification-Label-to-Encryption-Policy Mapping (automatic encryption keyed to assigned classification, no persistent rights/revocation)
+
+- **Description:** Assign each classification label an encryption requirement naming the algorithm, the granularity it applies at, and the key ownership tier it draws from, and record the resulting mapping in the DMP.
+- **Control Type:** Documentation
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Periodic (Annual)
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** The mapping is worth writing as a small number of tiers rather than one rule per marking, since a policy carrying a distinct algorithm and key tier for every label the program uses produces exceptions faster than it produces coverage. The key tier each row names is taken from the sibling Encryption Key Ownership and Control decision rather than chosen here, which keeps one answer to who holds the key instead of two. What the mapping deliberately does not state is any right, expiration, or revocation condition, those being Data Rights Management (DRM)'s, and the heading annotation records that boundary permanently rather than as a note for whoever writes this description.
+
 ##### Document/Field-Level Encryption Enforcement at Creation/Ingestion
-##### Encryption Compliance Scanning (documents match required classification-tier encryption) [A]
+
+- **Description:** Configure the program's document platforms and database engines to apply the mapped encryption to an item at the moment it is created, ingested, or relabeled, so that protection does not wait for a scheduled sweep to find it.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** High
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This activity carries the outcome's SC-28(1) (partial) mapping and is tagged Automate because the platform applies the protection from the label rather than an author choosing to apply it, which is the difference between a control and an option. Field-level encryption inside a database is the half that constrains the application rather than the platform, since an encrypted column cannot be indexed, joined, or range-queried the way a plaintext one can, so the columns chosen for it are settled with the application owners before the policy is enabled rather than discovered during an outage. Relabeling is the trigger most often missed, because an item downgraded or upgraded after creation keeps whatever protection it was given at creation unless the change itself re-invokes the policy.
+
+##### Encryption Compliance Scanning
+
+- **Description:** Scan the program's document stores and database columns against the label-to-encryption mapping, and report each item whose applied encryption does not match what its classification tier requires.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity is what converts the mapping from a statement into a measurement, and it is tagged Automate for the tool-driven inspection that replaces any per-store manual check. Its findings divide into two populations worth reporting separately: items predating the policy, which are a remediation backlog, and items created after it, which are an enforcement failure and a defect in the sibling activity rather than in the estate. Scanning content in place requires the scanner to read what it inspects, so its own access is scoped and logged like any other privileged read of the program's classified holdings.
+
 #### TLS Encryption Enforcement
+
+- **Description:** Between any two components, data is readable by whatever sits on the path unless the session itself is encrypted, and a service that will still accept a plaintext connection when one is offered is effectively unencrypted regardless of what its documentation says. Set the minimum TLS version and cipher suites the program's data services may negotiate, deploy the certificates that let those services present a validatable identity, and refuse connections arriving without TLS rather than downgrading to serve them. The refusal is the control here, not the availability of an encrypted option alongside a plaintext one.
+- **NIST Control Mapping:** SC-8 (partial), SC-8(1) (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
+- **Affected Components:** Application/API, Storage/Database, Compute, Network Infrastructure
+- **Security Impact:** High
+- **Supplemental Guidance:** SC-8 and SC-8(1) are the framework's first citations of that control, and they land here by prior allocation rather than by default: the Network and Environment domain's Insecure Services and Protocols expressly declined SC-8 and recorded that the transmission-protection obligation belongs to the Data domain's encryption and cryptographic management outcomes, its Network Firewall outcome declined it again for TLS inspection on the reasoning that terminating a session is not protecting one, and the Identity domain's Server and Services Authentication holds TLS only for its endpoint-authentication use and states that the encryption of the resulting channel is not its claim. The base is claimed partial for the confidentiality and integrity of the program's data-service sessions and the enhancement partial for the cryptographic mechanism providing it, both split by subject from the sibling Secure File Transfer and Management Protocols, which carries the same pair for the file-transfer and interactive-management protocol surface; all four claims are tracked together and none is independently sufficient. SC-8(2) is not claimed, the program having no requirement to maintain confidentiality across a transmission interruption, and SC-8(3) and SC-8(4) address cryptographic protection of message externals and concealment of communication patterns, which no outcome in this framework implements and which a tailored baseline is unlikely to select. The approved algorithm and module baseline the version and suite policy selects from is issued by the sibling Cryptographic Management capability's Approved Cryptographic Algorithm/Protocol Baseline Enforcement rather than derived here, and the estate-wide retirement of deprecated TLS versions runs through Insecure Services and Protocols under least functionality rather than through this outcome. Cyber-Physical System (OT/ICS) is excluded from Deployment Type because control-system protocols largely predate TLS and cannot negotiate it at all, and the flows that cannot be encrypted are constrained instead by the zone and conduit boundaries and compensating controls the Network and Environment domain owns.
+
 ##### Minimum TLS Version/Cipher Suite Enforcement Policy
+
+- **Description:** Set the minimum TLS version, permitted cipher suites, and permitted key exchange and signature algorithms the program's data services may negotiate, drawn from the approved cryptographic baseline, and record the policy and its exception path in the KMP.
+- **Control Type:** Documentation
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Annual)
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** The exception path determines whether the policy holds, because there is always one appliance or vendor-supplied service that cannot negotiate the minimum, and a policy with no bounded way to record that case is quietly amended by whoever needs to keep the service running. Setting the floor above what the platform's default profile offers is the normal outcome rather than an aggressive one, since cloud and appliance defaults are chosen for interoperability with old clients rather than for a program's threat model. The annual review carries an event-driven trigger on any change to the approved algorithm baseline, since a suite deprecated centrally has to reach the services that enforce it.
+
 ##### TLS Certificate Deployment Across Data Services
-##### Non-TLS Connection Detection and Blocking [A]
+
+- **Description:** Issue and install a valid server certificate from the program's certificate authority on every database, storage, messaging, and API endpoint that terminates a client connection, and configure each to present it on all inbound sessions.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries part of the outcome's SC-8(1) (partial) mapping, a session encrypted under a certificate no client will validate being an encrypted session nobody has reason to trust. Renewal, binding, and revocation of these certificates are Cryptographic Management's Automated Certificate Renewal and Certificate Lifecycle and Revocation rather than this activity's, which is why it is not tagged Automate: what is delivered here is coverage across the data-service estate, and the machinery keeping that coverage current is built once for the program. Self-signed certificates left in place on internal data services are the residue to look for, since they satisfy a configuration check for TLS while training every client that connects to them to skip validation.
+
+##### Non-TLS Connection Detection and Blocking
+
+- **Description:** Configure each data service to refuse plaintext and downgraded connections outright, and monitor the connection logs for clients still attempting them so the dependency can be found and moved before the refusal breaks it.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's SC-8 (partial) mapping and is tagged Automate for the enforcement the service executes on every connection rather than for the policy decision behind it. Detection precedes blocking in practice, because turning off plaintext acceptance on a shared database is the change most likely to break an unrelated system nobody knew was connected, and the connection log names that system before the outage does. A service that accepts TLS but permits a downgrade is in scope here as much as one accepting plaintext, since an attacker on the path selects the weaker option and the client will not object.
+
 #### Secure File Transfer and Management Protocols
-##### SFTP/FTPS/HTTPS Enforcement (plaintext FTP/Telnet/TFTP disabling)
+
+- **Description:** Bulk movement of files and interactive administration of the systems holding them are the two paths where a single cleartext session hands over an entire data set or the credentials that reach it. Require an encrypted transfer protocol on every path files move along and turn off the plaintext listeners that would otherwise still answer, harden the SSH and RDP services administrators reach the program's data and infrastructure hosts through, and log transfers so that what moved, by whom, and to where remains answerable afterward. These are the protocol surfaces a general transport policy tends to skip, because they are operated by administrators and scheduled jobs rather than by applications.
+- **NIST Control Mapping:** SC-8 (partial), SC-8(1) (partial), AC-17(2) (partial), AU-12 (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
+- **Affected Components:** Compute, Storage/Database, Network Infrastructure, Application/API
+- **Security Impact:** High
+- **Supplemental Guidance:** SC-8 and SC-8(1) are claimed partial for the file-transfer surface, the second of the two slices the sibling TLS Encryption Enforcement opened and split by subject: that outcome governs the sessions applications and clients open against data services, this one governs the transfer and interactive-management protocols administrators and batch jobs use, and all four claims are tracked together. AC-17(2) is claimed partial for the cryptographic hardening of the SSH and RDP services themselves, a second slice alongside the Network and Environment domain's Secure Remote Access, whose Remote Access Key Management activity holds the enhancement for the keys and certificates that establish a remote session; the split is by subject, that claim covering the credential material and this one the ciphers, key exchanges, message authentication codes, and authentication methods the service will negotiate, and neither is independently sufficient. The AC-17 base, AC-17(1), and AC-17(3) are not reopened, Secure Remote Access owning the remote-access path, its broker, and its session monitoring, while this outcome hardens the protocol carried over that path once it reaches a data or infrastructure host. AU-12 is claimed partial for the file-transfer event class, a fourth subject slice alongside the code review and approval events, the training job execution events, and the risk acceptance records the framework already holds under the same base. CM-7(1) is deliberately not claimed for the plaintext-listener disabling: the Network and Environment domain's Insecure Services and Protocols holds that enhancement for the estate-wide review and retirement of nonsecure protocols on the wire, and what is added here is the requirement that the program's file transfer paths use an encrypted protocol in the first place, a transmission-protection obligation rather than a least-functionality one, with a listener that outcome's discovery finds still disabled under its claim rather than this one's. Cyber-Physical System (OT/ICS) is excluded from Deployment Type because vendor and maintenance access to control-system equipment runs through the escorted, window-bound path the Identity domain's OT/Legacy Scheduled Maintenance-Window Access governs rather than through a hardened SSH or RDP service.
+
+##### SFTP/FTPS/HTTPS Enforcement
+
+- **Description:** Require SFTP, FTPS, or HTTPS on every path files move along, migrate the transfers still running over plaintext FTP, Telnet, or TFTP onto one of them, and disable those listeners once nothing depends on them.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries part of the outcome's SC-8 and SC-8(1) (partial) mappings. The transfers that resist migration are the scheduled, scripted ones nobody currently owns, where the credential sits embedded in a job definition written years earlier, and finding the owner is the work rather than changing the protocol. It is not tagged Automate because moving a transfer path onto an encrypted protocol is engineering coordinated with the system owner rather than a tool-driven gate, matching the allocation Insecure Services and Protocols Disabling uses for the same kind of work.
+
 ##### SSH/RDP Hardening for Remote Management Access
+
+- **Description:** Harden the SSH and RDP services on the program's data and infrastructure hosts to the approved algorithm baseline, permitting only key or certificate authentication and network-level authentication and disabling the legacy ciphers, key exchanges, and message authentication codes each service still offers by default.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's AC-17(2) (partial) mapping. The hardened settings belong in the host baseline the Device and Infrastructure domain's Baseline Configuration Standards maintains rather than being applied host by host, so that drift is caught by the mechanism already watching that baseline instead of by a separate sweep fielded here. Password authentication over SSH is the setting worth naming explicitly, because disabling it is what makes the key management the Network and Environment domain's Remote Access Key Management performs load-bearing rather than optional.
+
 ##### File Transfer Audit Logging
+
+- **Description:** Log every file transfer with its initiating identity, source and destination, file name and size, and completion status, and forward those records to the program's central log store under the retention the DMP sets.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's AU-12 (partial) mapping and is tagged Automate because the records are emitted by the transfer service rather than compiled by an operator. The destination field is what makes the log usable in an exfiltration investigation, and it is also the field most transfer services omit by default in favor of recording only that a session occurred. These records are an input to the sibling capability's Data Loss Prevention (DLP) and Monitoring rather than a second detection stack: what is built here is the record, and whether a given transfer was anomalous is answered there.
+
 #### Default Data at Rest Encryption
+
+- **Description:** Encryption that has to be requested is encryption some workload will forget to request, which is why the useful form of this control is a default the platform applies to a resource whether or not anyone asked for it. Turn on at-rest encryption for every virtual machine disk, storage service, and database the program operates, extend it into hardware-isolated execution and column-level protection where the data warrants staying unreadable to the platform operator and the database administrator as well, and monitor for the resource created without it. This is the floor the rest of the capability builds on and the first thing an assessor checks.
+- **NIST Control Mapping:** SC-28 (partial), SC-28(1) (partial), SC-39(1) (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
+- **Affected Components:** Storage/Database, Compute, Application/API
+- **Security Impact:** High
+- **Supplemental Guidance:** SC-28 is claimed partial at the base as the framework's single holder of the general at-rest protection obligation for the storage tier, the allocation the Machine Learning pillar's Training Data Privacy Controls and Training Script and Feature-Engineering IP Protection both recorded when they declined the control and named this outcome; it is partial because the label-keyed per-item case and the rights-bound case are held elsewhere in the domain. SC-28(1) is claimed partial for the cryptographic mechanism applied at the volume, disk, and database tier, one of four slices of that enhancement, alongside Data Rights Management (DRM)'s file-bound protection, the sibling Classification-Tied Document/Field-Level Encryption's label-keyed per-item protection, and the Machine Learning pillar's Model Artifact Encryption and Watermarking; all four are tracked together, and Data Rights Management (DRM)'s own guidance already anticipates this split by naming both of this capability's outcomes. SC-28(2) is not claimed, offline storage of information being a media-handling disposition the sibling capability's Media Protection Policy and Procedures governs, and SC-28(3) is deliberately left to Cryptographic Management's HSM and Hardware Root-of-Trust Management, protected storage for key material being that capability's infrastructure rather than this outcome's default. SC-39(1) is claimed partial for the confidential-computing half, taking up a split the Machine Learning pillar's On-Device Extraction Resistance named expressly: that outcome holds the enhancement for a device an adversary can physically hold and excludes Cloud from its own footprint on the stated reasoning that the cloud analogue is this outcome's activity, so the two are disjoint by environment rather than competing. The SC-39 base is not reopened, being held at four disjoint execution-isolation scopes across the Application domain and the Machine Learning pillar. Confidential Computing and Column Level Encryption is narrower than the outcome's Deployment Type, hardware-isolated execution existing only where the platform offers it, an exception noted in that activity's own guidance per the Deployment Type union rule. Cyber-Physical System (OT/ICS) is excluded because fielded controllers and embedded storage generally expose no at-rest encryption capability to enable, and what they hold is protected physically under the PSO's controls or, for a model delivered onto such a device, by On-Device Extraction Resistance.
+
 ##### Encryption for VMs and Storage
+
+- **Description:** Enable at-rest encryption by default on every virtual machine disk, object and file storage service, and database instance the program operates, and set the platform policy so that a resource created without it is either encrypted automatically or refused.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's SC-28 and SC-28(1) (partial) mappings. It is not tagged Automate because the deliverable is encryption configuration and its scope rather than a check displacing manual review, the allocation the Machine Learning pillar's Model Artifact Encryption at Rest used for the same kind of work. Backups, snapshots, replicas, and temporary and swap volumes are the copies that fall outside a default set on the primary resource, and each of them is a full copy of the data sitting on storage the original's setting never reached. The key each service encrypts under is drawn from the tier the sibling Encryption Key Ownership and Control assigns rather than left at the platform default, which is where that outcome's decision takes physical effect.
+
 ##### Confidential Computing and Column Level Encryption
-##### Encryption Compliance Monitoring and Enforcement [A]
+
+- **Description:** Deploy confidential-computing instances for the workloads whose data must stay unreadable to the platform operator while it is being processed, and apply column-level or always-encrypted database features to the specific fields that warrant protection from a privileged database administrator.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** High
+- **Cost:** One-Time: High; Recurring: High
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This activity carries the outcome's SC-39(1) (partial) mapping for its hardware-isolated execution half, the column-level half sitting under the outcome's SC-28(1) claim. Its applicability is narrower than the outcome's Deployment Type: confidential computing exists only where the platform and the processor generation offer it, which in practice means particular cloud instance families and particular on-premises hardware, and it is unavailable in most isolated enclaves running older equipment. The two halves answer the same question about different adversaries, the enclave removing the platform operator's view of memory and column encryption removing the database administrator's view of a field, and both carry a performance and functionality cost worth measuring against the real workload before committing. Attestation is what makes the enclave a control rather than a claim, since a workload that never verifies it is running inside the hardware it expects gains nothing from that hardware being present.
+
+##### Encryption Compliance Monitoring and Enforcement
+
+- **Description:** Continuously evaluate the program's compute and storage resources against the required encryption configuration, alert on any resource found unencrypted or encrypted under the wrong key ownership tier, and apply the platform policy that remediates or blocks it.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity is tagged Automate for the policy-as-code evaluation and the automatic remediation it drives, both of which displace a periodic manual inventory of resource settings. Its results are the encryption compliance figures the sibling capability's Data Security Posture Dashboard presents rather than a second view assembled here. The wrong key tier is as much a finding as no encryption at all, because a resource holding data the classification mapping assigns to a customer-managed key while running on a platform-managed one is compliant with the setting and not with the policy, and only a check reading both catches it.
+
 #### Encryption Key Ownership and Control (customer-managed-key adoption decision; complements cryptographic management's key infrastructure)
-##### Customer-Managed-Key Adoption Decision and Requirements Definition (which workloads/data classes require CMK vs. platform-managed keys)
-##### Data Classification-to-Key-Ownership-Tier Mapping (mandatory CMK vs. platform-managed by classification tier)
+
+- **Description:** Each mechanism in this capability reduces to a question it cannot answer on its own: who holds the key, and who can therefore decrypt the data without asking the program. Decide which workloads and data classes require keys the program generates, holds, and can destroy on its own authority and which may run on keys the platform manages, then tie that answer to the classification tiers so the determination is made once per data class rather than repeatedly by whoever provisions the next resource. What is produced here is the requirement, and the infrastructure that generates, stores, rotates, and destroys the keys is the sibling Cryptographic Management capability's.
+- **NIST Control Mapping:** SC-12 (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
+- **Affected Components:** Storage/Database, Compute, Application/API, ML Model/Artifact
+- **Security Impact:** Moderate
+- **Supplemental Guidance:** SC-12 is the framework's first citation of that control and is claimed partial for the requirements-determination half: the control obliges keys to be established and managed in accordance with requirements for generation, distribution, storage, access, and destruction, and what this outcome produces is the access and control requirement itself, stated per data class. The establishing and managing half is Cryptographic Management's Key Management Policies and Infrastructure and its Key Lifecycle Automation, including the CMK Provisioning and Configuration activity that implements what is decided here, all governed by the Key Management Plan (KMP); the two halves are tracked together and neither is independently sufficient. The base is cited rather than an enhancement because none of them describes an ownership determination: SC-12(1) addresses availability and recovery, SC-12(2) and SC-12(3) the production of symmetric and asymmetric keys, and SC-12(6) physical control of key material, each of which is a property of the infrastructure rather than of the decision setting its requirements, and each is left available to the capability that will implement it. SC-13 is deliberately not claimed, the determination of cryptographic uses and the type of cryptography required for each being Cryptographic Management's Approved Cryptographic Algorithm/Protocol Baseline Enforcement, and SC-28(3) is likewise left to that capability's HSM and Hardware Root-of-Trust Management. The Machine Learning pillar's Model Artifact Encryption and Watermarking names this outcome as the source of its customer-managed-key decision rather than making a separate one for model artifacts, and the key tiers the sibling Classification-Tied Document/Field-Level Encryption and Default Data at Rest Encryption draw on are the tiers set here. The cost of customer-managed keys is worth stating alongside the benefit, since a program that loses or destroys its own key material has destroyed the data with it, and several managed services degrade or become unavailable when a customer-managed key is rotated or revoked without coordination. Air-Gapped/Isolated is retained because the decision still has content inside an enclave, where the choice runs between the program's own key infrastructure and the internal key stores appliances and storage arrays manage for themselves; Cyber-Physical System (OT/ICS) is excluded because fielded control equipment holds no key material the program provisions under this determination.
+
+##### Customer-Managed-Key Adoption Decision and Requirements Definition
+
+- **Description:** Determine which workloads and data classes require customer-managed keys and which may use platform-managed keys, state the availability, rotation, recovery, and separation-of-duties requirements each choice carries, and record the decision in the KMP.
+- **Control Type:** Documentation
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Annual)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's SC-12 (partial) mapping. The decision is a trade rather than a maximum: customer-managed keys remove the platform operator's ability to decrypt and give the program a unilateral destruction path, and they buy that with an availability dependency on the program's own key infrastructure and with a set of managed services that will not work with them at all. Which services those are is established before the requirement is written rather than after, since a blanket customer-managed-key requirement a needed platform service cannot honor produces a standing exception on the day it takes effect.
+
+##### Data Classification-to-Key-Ownership-Tier Mapping
+
+- **Description:** Map each classification tier to the key ownership tier its data must use, and publish that mapping so the provisioning policy and the encryption compliance checks evaluate against one source rather than two.
+- **Control Type:** Documentation
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Annual)
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** Expressing the requirement by classification tier rather than by named system is what lets it survive, because a system list is stale by the next resource provisioned while a tier mapping is evaluated against a label Data Discovery, Labeling, and Classification already assigns. This mapping is the input Encryption Compliance Monitoring and Enforcement reads when it reports a resource encrypted under the wrong tier, which is why it is published as data a check can consume rather than as prose in the plan alone. A tier with no classification assigned to it is worth removing, since an unused ownership tier accumulates the resources whose data class nobody wanted to decide.
+
 ### Cryptographic Management
 #### FIPS 140 / Approved Cryptographic Module Baseline
 ##### FIPS 140-Validated Module Selection and Inventory
