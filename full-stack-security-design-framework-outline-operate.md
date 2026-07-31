@@ -1698,32 +1698,299 @@ A response becomes tractable at the moment an incident stops being a scatter of 
 - **Supplemental Guidance:** This activity is the capability's Visualize instance, resolving the tag the heading previously carried, and it is distinct from the Detect domain's SIEM Capabilities Dashboard Monitoring activity, which renders the alert queue and ingestion health while these views render what the program did with the incidents that queue produced. Mean time to detect is only meaningful when the discovery timestamp was captured at record creation rather than reconstructed afterward, which is a direct dependency on this capability's Automated Incident Ticket Creation from Correlated Detection Alerts activity and the reason that field is named there. Age of open incidents by severity is the measure that exposes the failure the averages hide, a program with a good mean time to respond and three top-tier incidents open for a month having a staffing problem rather than a tooling one. These measures feed the systemic lessons learned process in the following capability and are kept separate from the exercise-derived measures Incident Response Plan Testing and Exercises produces under IR-3(3), the difference between them being whether the program found the defect or an adversary did.
 
 ### Incident Containment, Recovery, and Lessons Learned
-#### SOAR Capabilities [A]
-##### SOAR Playbook Development and Automation Configuration [A]
+
+Analysis that never converts into an action leaves the adversary exactly where the first alert found them, and this is the phase in which a program either stops an intrusion or narrates it. The capability owns what is done to the incident once its record, its scope, and its severity exist: the orchestration layer that executes a decided response the same way every time, the automated containment that separates a compromised host or account from everything it can still reach, the human-approved path reserved for assets where an automatic action could injure someone or halt a process, the eradication that removes an adversary's footholds rather than the one artifact that was detected, the spillage procedures that treat classified information itself as the contaminant, the verification that gates a restoration, and the review loop through which a real intrusion changes the program. The incident record, scope, and severity the preceding Incident Detection, Analysis, and Investigation capability produced are consumed here rather than re-derived, and the determinations reached below are consolidated by the domain's closing Incident Response Planning capability into the IRP rather than restated in it.
+
+#### SOAR Capabilities
+
+- **Description:** Executing a response from memory at three in the morning produces a different response each time, and the steps most often skipped are the ones nobody misses until the incident is over. Stand up the orchestration layer that runs the program's decided response as code, wire it to the detection platform it takes its triggers from and to the ticket it writes its actions back to, and put an explicit approval gate in front of every action whose blast radius exceeds what the program will let a machine decide alone. What this outcome owns is the execution engine and its authorization boundary; which containment actions exist and what they touch belong to the outcomes that follow.
+- **NIST Control Mapping:** IR-4(1) (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
+- **Affected Components:** Compute, Storage/Database, Identity Platform, Network Infrastructure, Endpoint/Workstation, Application/API
+- **Security Impact:** Moderate
+- **Supplemental Guidance:** IR-4(1) is claimed partial as a second slice of the enhancement, disjoint by scope from the slice the Protect pillar's Device and Infrastructure domain's Endpoint Response holds through its Automated Investigation and Response activity, which is scoped there to the automation-driven triage, context-gathering, and remediation one platform's own agent performs on the device and whose guidance names the program-wide orchestration and approval-workflow content of this domain as its counterpart. What is claimed here is that counterpart: automated support for the incident-handling process across the endpoint, identity, network, cloud, and ticketing mechanisms at once, which no single vendor's agent provides and which is the layer an action reaching four platforms in sequence is executed from. The two slices are tracked jointly to demonstrate the enhancement in full. No IR-4 base claim is opened here, this capability's base slices being taken one per phase by the outcomes that perform containment, eradication, recovery, and the lessons-learned loop, while an orchestration engine executes those phases rather than constituting one of them. IR-4(9) is deliberately not claimed even though it is unheld anywhere in the framework: the enhancement's subject is the timely deployment of new or replacement capabilities in response to an incident, an organizational agility measure, and nothing in this outcome fields one. Cyber-Physical System (OT/ICS) is excluded from Deployment Type because an orchestrated action against a control-system asset is not what this outcome executes, that path belonging to the sibling Human-in-the-Loop Containment outcome on the same basis Endpoint Response excludes the environment its agent cannot reach.
+
+##### SOAR Playbook Development and Automation Configuration
+
+- **Description:** Encode the program's decided response to each incident type as an ordered sequence of enrichment, containment, and notification actions spanning the endpoint, identity, network, and cloud platforms, and version each playbook alongside the runbook it automates.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 3 (Optimal, best practice beyond minimum ATO requirements)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** High
+- **Cost:** One-Time: High; Recurring: Moderate
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This activity carries the core of the outcome's IR-4(1) (partial) mapping and is the capability's first Automate instance, resolving the discipline tag both this heading and the outcome heading previously carried, since a playbook replaces the manual console sequence a responder would otherwise perform under time pressure. Scope the set to the incident types the environment actually produces, on the same basis Incident Preparation's Cloud Platform-Native Incident Response Runbook Development activity scopes its own, and build each playbook against a runbook that already exists rather than inventing the procedure inside the automation tool, where it becomes unreadable to anyone not maintaining it. A playbook that has not run since the platform it calls last changed its API is a liability rather than an asset, so exercise the set on the cycle the functional exercise runs on. It is Level 3 because the mandatory handling obligation is met by procedures a responder executes, orchestration raising the speed and consistency of that execution rather than substituting for its existence.
+
 ##### SOAR-to-SIEM/Ticketing Integration
-##### Automated Response Action Approval Workflow (human-in-the-loop for high-impact actions)
-#### Automated Containment and Isolation Procedures [A]
-##### Network Isolation Automation [A]
-##### Account and Access Control Automation [A]
+
+- **Description:** Connect the orchestration platform to the SIEM it takes its triggers from and to the ticketing system of record it writes back to, so a playbook fires from a correlated alert and every action it took lands in the incident record as an auditable entry.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the remainder of the outcome's IR-4(1) (partial) mapping by supplying the trigger the automation fires on and the record its actions are accountable to. Write-back is the half most often deferred and the one an assessor asks about, because an automated containment nobody can reconstruct afterward is indistinguishable from an outage of unknown cause. It is deliberately not tagged Automate, the framework excluding generic integration work from the discipline regardless of what the connected platforms then do, the same treatment the preceding capability's XDR/SIEM-to-ITSM Integration for Incident Record Creation activity receives. The record it writes to is the one that capability's Automated Incident Creation and Enrichment outcome raises, and no second record is opened here.
+
+##### Automated Response Action Approval Workflow
+
+- **Description:** Classify every automated response action by the disruption it can cause, let the low-impact ones execute unattended, and route the rest to a named approver with the incident context, a decision deadline, and a recorded outcome before the action runs.
+- **Control Type:** Process
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity is the authorization boundary the outcome's IR-4(1) (partial) mapping depends on, since an enhancement about automated support for incident handling is only tolerable where the program has decided in advance which actions a machine may take unattended. Set the boundary by consequence rather than by technology: quarantining a workstation and quarantining the domain controller are the same API call against different assets, so the classification is made per asset class rather than per action type. Give every request a deadline and a documented default, because an approval workflow with no timeout converts an automated response into a manual one that also waits for a notification to be read. It is not tagged Automate, the deliverable being a decision and routing policy rather than an enforcement mechanism, and the control-system instance of the same pattern is the sibling Human-in-the-Loop Containment outcome's, which routes to operations personnel rather than to the response team.
+
+#### Automated Containment and Isolation Procedures
+
+- **Description:** An adversary who reaches a second host during the twenty minutes it took to isolate the first has been handed the environment rather than denied it, and containment is the one phase of a response where elapsed time converts directly into scope. Implement the network-layer and identity-layer containment actions the program has authorized, invoking them through the enforcement points' own APIs so that a decision to contain becomes an enforced state in seconds rather than in a change ticket. Define for each action the condition that triggers it, the evidence it must not destroy, and the path by which it is reversed once the affected asset is clean.
+- **NIST Control Mapping:** IR-4 (partial), IR-4(2) (full), AC-2(3) (partial), AC-2(13) (full)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
+- **Affected Components:** Network Infrastructure, Identity Platform, Compute, Endpoint/Workstation, Application/API
+- **Security Impact:** High
+- **Supplemental Guidance:** IR-4 is claimed partial at the base as a fifth slice of the control, and every base slice this capability opens is scoped to exactly one phase of the control's own enumeration so the claims stay legible against each other; this one is the containment phase. It is disjoint from the four already held: the Protect pillar's Device and Infrastructure domain's Endpoint Response at the endpoint-mechanism dimension, this domain's Incident Response Development at the platform-specific procedure dimension, the preceding capability's Incident-Scoped Log Analysis and Investigation at the detection and analysis phase, and its Automated Severity Scoring and Escalation at the control's comparable-and-predictable clause. IR-4(2) is claimed full and is the framework's first citation of the enhancement, whose subject is dynamic reconfiguration of system components as part of incident response and whose own discussion names access control lists, filter rules for firewalls and gateways, and intrusion prevention parameters, which is what both activities reconfigure. IR-4(5) is deliberately not opened as a second slice: the enhancement's subject is a configurable capability to automatically disable the system when a security violation is detected, held at the endpoint-agent scope by Endpoint Response's Device Isolation, whereas what this outcome reconfigures is the set of enforcement points around a system that keeps running, which IR-4(2) describes exactly and IR-4(5) does not. AC-2(3) is claimed partial as a second slice, split by trigger from the slice the Identity domain's Account Lifecycle and Identity Data Quality outcome holds for termination and for inactivity or orphaning, and whose guidance already records that claim as deliberately partial; the trigger taken here is the enhancement's policy-violation condition applied to an account an incident has established as compromised, and the two are tracked jointly. AC-2(13) is claimed full and is unheld elsewhere, the enhancement obliging that accounts of individuals discovered to pose a significant risk be disabled within a defined period, which is the containment action an insider-threat incident calls for and which the Detect domain's User/Entity Behavior Analytics (UEBA) / Insider Threat Detection outcome produces the discovery for without acting on it. AC-12 is not reopened, session termination on inactivity and on defined conditions being held full by the Identity domain's Continuous Authentication, while what is performed here is an administrative revocation of live sessions during an incident. SC-7 and its enhancements are likewise untouched, boundary protection design being the Network and Environment domain's; this outcome operates those boundaries rather than architecting them. Cyber-Physical System (OT/ICS) is excluded from Deployment Type because an automatic containment action against a process-control asset is precisely what the sibling Human-in-the-Loop Containment outcome exists to prevent.
+
+##### Network Isolation Automation
+
+- **Description:** Implement the network-layer containment actions the program has authorized, moving a compromised host into a quarantine segment, revoking its cloud security group membership, and pushing block rules for adversary infrastructure to the firewall, network access control, and DNS enforcement points through their own APIs.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** High
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This activity carries the whole of the outcome's IR-4(2) (full) mapping and part of its IR-4 (partial) containment slice, and is tagged Automate on the framework's substance-based test, resolving the tag this heading previously carried. The mechanism is what separates it from the endpoint agent's own quarantine: the action is taken at the switch, the firewall, the network access control system, and the cloud security group, which is the only path that reaches an unmanaged host, an appliance, or a workload no agent runs on. Isolation has to preserve what the investigation still needs, so a quarantine segment that keeps the management and telemetry paths open is worth more than a port shutdown that also blinds the responder to what the host does next. Write the reversal path at the same time as the action, since containment rules pushed during an incident and never removed accumulate into a network nobody can explain a year later.
+
+##### Account and Access Control Automation
+
+- **Description:** Disable an account that an incident has established as compromised or whose holder it has identified as a significant risk, revoke its active sessions and refresh tokens, force reauthentication, strip the privileged role assignments an adversary would otherwise retain, and define the reinstatement path each of those actions is reversed through.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's AC-2(3) (partial) and AC-2(13) (full) mappings and the remainder of its IR-4 (partial) and IR-4(2) (full) coverage, and is tagged Automate on the same basis as its sibling, resolving the tag this heading previously carried. Disabling an account without revoking its live sessions and refresh tokens leaves the adversary authenticated for as long as the token lives, which is the most common gap between a containment action believed complete and one that was, and it is why revocation is named in the Description rather than assumed to follow. Privileged role assignments outlive the account they were granted to on several platforms, so the assignment is stripped as well as the account disabled. Reinstatement needs a defined path and an owner, because an account disabled during an incident and forgotten becomes a mission outage the response team is blamed for, while one reinstated informally undoes the containment.
+
 #### Human-in-the-Loop Containment (OT/safety-critical)
-##### OT/Safety-Critical Asset Containment-Action Risk Classification (which actions are safe to automate vs. require human approval)
+
+- **Description:** Isolating a controller mid-process can do more damage than the intrusion that prompted it, and no security argument survives an incident in which the response injured someone or destroyed a batch. Decide in advance, per asset class, which containment actions are safe to take at all and which of those a machine may take unattended, route everything else to the operations authority who owns the physical process, and hold a written isolation procedure that operations has already agreed to for each asset type. The slower path is the correct one for these assets rather than a concession to their limitations.
+- **NIST Control Mapping:** IR-4(3) (full)
+- **Deployment Type:** On-Premises, Hybrid, Cyber-Physical System (OT/ICS), Air-Gapped/Isolated
+- **Affected Components:** OT/ICS Device, Network Infrastructure, Endpoint/Workstation, Compute
+- **Security Impact:** High
+- **Supplemental Guidance:** IR-4(3) is claimed full and is the framework's first citation of the enhancement, whose obligation is to identify defined classes of incidents and take defined actions in response to them so that mission and business functions continue, and whose own discussion names orderly system degradation, system shutdown, and fallback to manual mode among those actions. The three activities satisfy it together: the classification identifies the asset and incident classes, the routing establishes who authorizes an action for each, and the runbook is the predefined action itself. No IR-4 base slice is opened here, the containment phase of the base control being held by the sibling Automated Containment and Isolation Procedures outcome while this outcome takes the enhancement that describes its scope more precisely, per the framework's preference for enhancement-level citation. The Protect pillar's Device and Infrastructure domain's Endpoint Response records from its own side that containment of the non-agentable OT and legacy asset class runs through a human-in-the-loop, operations-coordinated path rather than through an on-device response agent, which is the obligation this outcome takes up. No claim is opened against the safety engineering the program conducts around this equipment, that being a systems-engineering discipline outside the FSSDF's scope in the same way the personnel and physical controls are; what is defined here is the security response's deference to it. Cloud is excluded from Deployment Type because the safety-critical and process-control assets this outcome governs sit on program-operated infrastructure and inside isolated enclaves rather than on a provider's, and a cloud workload whose containment would be unacceptably disruptive is gated through the sibling SOAR Capabilities outcome's approval workflow instead.
+
+##### OT/Safety-Critical Asset Containment-Action Risk Classification
+
+- **Description:** Rate every available containment action against each class of safety-critical and process-control asset by the physical and mission consequence of taking it, and record in the IRP which actions may execute unattended, which require an operations approval, and which are prohibited outright.
+- **Control Type:** Process
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Annual)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the identification half of the outcome's IR-4(3) (full) mapping and is performed with the engineering and operations organizations rather than by the security organization alone, since the consequence of de-energizing a segment is knowledge they hold and the response team does not. The prohibited category is worth stating explicitly: some actions are never safe on some assets under any incident, and recording that is more useful than an approval workflow nobody will ever approve. Where an asset's classification cannot be established, treat it as requiring approval by default, because the assets whose behavior nobody could describe are the ones an automatic action is most likely to break.
+
 ##### Human Approval Workflow Routing to OT/Plant Operations Personnel
-##### Pre-Approved Manual Containment Runbook (safe isolation procedures per asset type, coordinated with OT operations)
+
+- **Description:** Route every containment action the classification marks as requiring approval to the control room or operations authority on shift, carrying the incident context and the specific action requested, and hold the action until that authority answers or the fallback the IRP records applies.
+- **Control Type:** Process
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the authorization half of the outcome's IR-4(3) (full) mapping and differs from the sibling SOAR Capabilities outcome's approval workflow in who answers: that path routes to the response team's own decision authority, while this one routes to whoever holds the process at that moment, which on a rotating shift is a role rather than a person. The request has to arrive over a path the control room actually watches, and an approval sitting in an enterprise mail queue nobody in the plant reads is the failure this activity exists to prevent. Record in the IRP what happens when no authority answers inside the window, since defaulting to no action at all is a decision the program should take deliberately rather than arrive at by silence.
+
+##### Pre-Approved Manual Containment Runbook
+
+- **Description:** Write, for each asset type in the process segment, the manual isolation procedure operations has already agreed to, naming the step sequence, the safe process state each step requires, and the fallback-to-manual-control mode the segment runs in while the isolation holds.
+- **Control Type:** Documentation
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Annual)
+- **Level of Effort:** High
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This activity carries the predefined-action core of the outcome's IR-4(3) (full) mapping, the enhancement's fallback-to-manual-mode and orderly-degradation language being what these procedures describe for the program's own equipment. Pre-approval is the substance of it: a procedure operations agreed to during a planning cycle is executable during an incident, while one drafted during the incident becomes a negotiation held with the adversary still resident. Rehearse the set through the discussion or simulator form Incident Preparation's Functional Incident Response Exercise Execution activity reserves for control-system segments, since live execution against process equipment is itself the risk this outcome addresses. It is classified Documentation rather than Process because the deliverable is the written procedure operations has countersigned, not the act of executing it.
+
 #### Eradication and Threat Removal
+
+- **Description:** Evicting an adversary from the host they were found on while leaving them a valid credential, an unpatched service, and a scheduled task inconveniences them rather than removes them, and their return will look like a new incident to everyone except them. Remove every foothold the incident's established scope accounts for, force the reset of every credential and secret that scope could have exposed, and close the vulnerability the intrusion entered through everywhere it exists rather than on the compromised host alone. None of it begins until the evidence the preceding capability preserves has been collected, since eradication destroys the artifacts an investigation still needs.
+- **NIST Control Mapping:** IR-4 (partial), IA-5 (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Cyber-Physical System (OT/ICS), Air-Gapped/Isolated
+- **Affected Components:** Compute, Storage/Database, Identity Platform, Network Infrastructure, Endpoint/Workstation, Application/API, OT/ICS Device
+- **Security Impact:** High
+- **Supplemental Guidance:** IR-4 is claimed partial at the base as a sixth slice, scoped under this capability's per-phase convention to the eradication phase of the control's first clause and disjoint from the containment slice the sibling Automated Containment and Isolation Procedures outcome holds. IA-5 is claimed partial as a slice scoped to the control's event-triggered clause, the changing or refreshing of authenticators when defined events occur, the event here being a confirmed compromise rather than the expiry of a cadence; it is disjoint from the two slices the Identity domain holds, Credential Management (person entities) at the PIV and CAC issuance, renewal, and revocation lifecycle and Secrets and Credentials Protection at the vaulted non-person-entity secret, and it is cited at the base because none of IA-5's Rev 5 enhancements describes an incident-triggered reset spanning every authenticator class at once. SI-3 is deliberately not claimed even though malicious code removal is nominally its subject: the control is already divided by mechanism across the Device and Infrastructure domain's Endpoint Protection and Malware Scanning and the Machine Learning domain's Model Artifact Malware/Unsafe-Deserialization Scanning, all of which are detection and removal mechanisms this outcome invokes rather than a second set it fields. SI-2 and RA-5 are likewise untouched, the disposition of a vulnerability an incident surfaced belonging to the Device and Infrastructure domain's Vulnerability and Patch Management, which is the same boundary Incident Preparation's Incident Reporting and External Communications outcome drew when it declined IR-6(2). Cyber-Physical System (OT/ICS) is included in Deployment Type because a compromised engineering workstation or controller has to be cleaned before its segment returns to service, though on process equipment the eradication is a vendor-supported reflash performed with operations concurrence rather than a remediation action a responder invokes, an exception recorded under that activity.
+
 ##### Malware/Attacker-Artifact Removal and Persistence Eradication
-##### Post-Compromise Credential and Secret Reset/Rotation (references identity pillar secret rotation)
-##### Exploited-Vulnerability Closure Verification (prevent reinfection)
+
+- **Description:** Remove from every affected system the adversary's implants, dropped artifacts, and persistence footholds, covering scheduled tasks, services, startup entries, container images, serverless function code, and the identity-side persistence of malicious application registrations and consent grants.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** High
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the core of the outcome's IR-4 (partial) eradication slice. Persistence is where eradication is ordinarily judged and ordinarily fails, because the mechanism found first is rarely the only one installed, and the identity-side footholds, a malicious application registration, a consented OAuth grant, an added federation trust, survive a rebuild of every host in the environment. Where the compromise reached the operating system's trust boundary, rebuild from a known-good image rather than clean in place, and make that a decision the program takes on stated criteria rather than one an engineer takes on confidence. On a control-system device the equivalent action is a vendor-supported firmware or project reflash scheduled into a maintenance window, which is the OT exception the outcome records. It is not tagged Automate, the removal being an analyst-directed action taken per incident rather than a standing enforcement mechanism, the same treatment the Protect pillar's Device Response activity receives.
+
+##### Post-Compromise Credential and Secret Reset/Rotation (references the Identity domain's secret rotation)
+
+- **Description:** Determine from the incident's established scope every credential, token, key, and secret the adversary could have reached, force the reset or rotation of each through the mechanisms the Identity domain already fields, and verify that no consumer of a rotated secret is still presenting the old one.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** High
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's IA-5 (partial) mapping and part of its IR-4 (partial) eradication slice. It executes through mechanisms that already exist, the Identity domain's Secrets and Credentials Protection for vaulted non-person-entity secrets, its Credential Management (person entities) for PIV and CAC revocation and reissue, and the Data domain's Key Lifecycle Automation for cryptographic keys, so what is defined locally is the blast radius, the ordering, and the verification rather than a second rotation mechanism. Scope by what the adversary could have reached rather than by what they were seen using, since a credential harvested and unused is the one they return with. Ordering matters wherever secrets are chained, a vault credential rotated before the workloads consuming it are updated producing a self-inflicted outage in the middle of an incident, which is the ordinary reason a program defers the rotation it most needs.
+
+##### Exploited-Vulnerability Closure Verification
+
+- **Description:** Identify the vulnerability, misconfiguration, or exposed service the intrusion entered through, drive its remediation to closure on every instance in the environment rather than on the compromised host alone, and verify by rescan or test before the affected systems return to service.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the remainder of the outcome's IR-4 (partial) eradication slice and is the step that decides whether the same intrusion happens twice. Remediating only the compromised instance is the common shortcut and leaves every identically configured host available, so closure is driven across the whole population the initial access vector exists in. Verification is by rescan or test rather than by a change record marked complete, because a patch deployed to a host that has not rebooted is a patch not yet in effect. Where no fix is available, the compensating control chosen instead is recorded against the incident and carried into the Device and Infrastructure domain's Vulnerability and Patch Management backlog rather than closed out here.
+
 #### Classified Data Spillage Response
+
+- **Description:** Classified information landing on a system not accredited to hold it is the one incident class in which the data itself is the contaminant, and its cost grows with every replica, index, and backup taken after it arrived. Establish what spilled and everywhere it propagated, isolate the contaminated systems and suspend the access paths that reached them, sanitize or destroy what cannot be cleaned in place, and report the spill to the authorities whose deadlines govern it over a path that does not run through the contaminated systems. Treat the sequence as ordered, since a spill contained after the nightly backup has replicated it has multiplied the sanitization work rather than reduced it.
+- **NIST Control Mapping:** IR-9 (full), IR-9(3) (full), IR-9(4) (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Cyber-Physical System (OT/ICS), Air-Gapped/Isolated
+- **Affected Components:** Storage/Database, Compute, Endpoint/Workstation, Identity Platform, Application/API, Network Infrastructure
+- **Security Impact:** High
+- **Supplemental Guidance:** IR-9 is claimed full and is the framework's first citation of the control, landing here by the reservation Incident Preparation's Incident Reporting and External Communications outcome recorded when it declined the control in favor of this one. The base control's clauses are carried activity by activity: Spillage Identification and Scope Determination carries the identification of the specific information involved and of the other systems subsequently contaminated, Spillage Containment and Access Suspension carries the isolation of the contaminated system or component, Contaminated Media and System Sanitization carries the eradication of the information from it, and Spillage Reporting and Authority Notification carries both the assignment of responsibility for spill response and the alerting of personnel over a communication method not associated with the spill. IR-9(1) is not cited because it is withdrawn in SP 800-53 Rev 5 and incorporated into the base control, whose responsibility-assignment clause the reporting activity already carries. IR-9(3) is claimed full for the procedures that keep personnel impacted by a spill able to carry out their assigned tasks while the contaminated systems are undergoing corrective action, which is the clean-replacement work the sanitization activity names. IR-9(4) is claimed partial for the controls applied to personnel exposed to information outside their access authorizations: the system-side half, suspending the accounts and access paths that reached the spilled information, is claimed here, while the personnel-security half, the debriefing and adjudication of the exposed individuals, is the PSO's under JSIG and falls outside the FSSDF's scope entirely rather than to another outcome. IR-9(2) is deliberately not claimed, no training activity existing under this outcome and the response team's own training being held full by Incident Preparation's Develop Team Training under IR-2; a program whose AO tailors IR-9(2) in should extend that curriculum rather than open a claim here. MP-6 and MP-6(1) are not opened as a third slice: both are already divided between the Device and Infrastructure domain's Resource Decommissioning Governance for logical resource teardown and the Data domain's Media Protection Policy and Procedures for physical media, and the control's own trigger set is disposal, release from organizational control, and reuse, none of which is the in-place remediation a spill calls for; where contaminated media is destroyed rather than remediated, the destruction is executed through that Data domain procedure rather than duplicated here. All five deployment types are listed because a spill is a transfer error rather than a hosting one, and it is most consequential in the air-gapped enclave, where the cross-domain transfer path is the ordinary way information arrives at the wrong classification.
+
 ##### Spillage Identification and Scope Determination
+
+- **Description:** Establish exactly what classified information was introduced, at what classification and under what caveats, and trace every system, mailbox, share, backup, index, and endpoint cache it reached after it arrived.
+- **Control Type:** Process
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** High
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the identification clauses of the outcome's IR-9 (full) mapping and is where a spill is either bounded or underestimated. The locations most often missed are the derived ones: the search index holding a snippet of the document, the backup taken after arrival, the replica in a second region, the endpoint cache of the user who opened it, and the mail item forwarded before anyone noticed, each of which is a separate sanitization action later. Determining the information's actual classification and caveats belongs to the original classification authority rather than to the response team, and the scope work proceeds on the conservative assumption while that determination is pending. Discovery runs against the labeling and classification the Protect pillar's Data domain maintains, which is what makes the search tractable rather than a manual sweep of every store.
+
 ##### Spillage Containment and Access Suspension
+
+- **Description:** Isolate every contaminated system and component from further replication, suspend the accounts and access paths that reached the spilled information, and hold both in place until the PSO and the AO authorize release.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Immediate (less than one sprint)
+- **Supplemental Guidance:** This activity carries the isolation clause of the outcome's IR-9 (full) mapping and the whole of its IR-9(4) (partial) mapping. Isolation is stricter here than in ordinary incident containment because the objective is to stop further replication rather than to cut an adversary's connectivity, which puts the backup job, the replication target, and the synchronization client first among the things stopped and none of them within reach of a network quarantine alone. Suspend rather than delete: an account or mailbox removed outright destroys the record of who was exposed, which the PSO's own determination depends on. Release of any suspended system or account is authorized by the PSO and the AO rather than by the response team, which is why the hold is stated in the Description as running until they act.
+
 ##### Contaminated Media and System Sanitization
+
+- **Description:** Sanitize or destroy every contaminated system, volume, and piece of media by the method the spilled information's classification requires, verify and record each action, and stand up the clean replacements affected personnel keep working from while the corrective action runs.
+- **Control Type:** Process
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** High
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the eradication clause of the outcome's IR-9 (full) mapping and the whole of its IR-9(3) (full) mapping, the clean replacements being what keeps impacted personnel working while corrective action runs and being the part programs discover they need on the second day of a spill rather than the first. Method follows the classification of the spilled information and the media type together, and for high-classification information on flash-backed media the answer is ordinarily destruction, for the reason the Data domain's media sanitization activity records: the device reports what it overwrote and the translation layer reallocates blocks the command never reached. Every action is verified and recorded, since an unwitnessed sanitization is indistinguishable from a drive that was set aside. The replacement hardware and the destruction of contaminated media are real per-event spend, which is what the one-time cost rating reflects.
+
 ##### Spillage Reporting and Authority Notification
+
+- **Description:** Report the spill to the PSO, the ISSM, the AO, and the original classification authority inside the deadline each imposes, using a communication path that does not traverse the contaminated systems, and record in the IRP the roles accountable for spill response and the notification path each uses.
+- **Control Type:** Process
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the responsibility-assignment and alerting clauses of the outcome's IR-9 (full) mapping. The out-of-band requirement is the enhancement-grade detail sitting inside the base control and the one most often violated in practice, since the reflex is to mail the details of the spill to the security officer over the system that is holding it, which spreads the contamination and creates a second reportable event. Reporting a spill is a different obligation from the incident reporting Incident Preparation's Regulatory/AO Incident Reporting Workflow and Timelines activity enumerates under IR-6, running to the PSO and the original classification authority on deadlines set by security policy rather than by the AO's incident expectations, and the two workflows are recorded side by side in the IRP so no responder is left to infer which applies. Name the accountable roles by position rather than by person, since a spill discovered outside business hours is reported by whoever is present.
+
 #### Recovery and Return-to-Operations Validation (incident-specific; complements recover domain's backup/DR restoration)
+
+- **Description:** Restoring a system from an image taken after the adversary was already inside returns the intrusion to production alongside the service, on a schedule the program chose itself. Verify before any restoration begins that its source predates the earliest confirmed adversary activity and carries none of the artifacts eradication removed, then watch the recovered systems, accounts, and paths at a raised monitoring level for a defined period after they return to service. What this outcome supplies is the incident-side gate and the post-return watch; the backup, restoration, and disaster recovery machinery itself is the Recover domain's.
+- **NIST Control Mapping:** IR-4 (partial), SI-4 (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Cyber-Physical System (OT/ICS), Air-Gapped/Isolated
+- **Affected Components:** Compute, Storage/Database, Identity Platform, Network Infrastructure, Endpoint/Workstation, Application/API, OT/ICS Device
+- **Security Impact:** High
+- **Supplemental Guidance:** IR-4 is claimed partial at the base as a seventh slice, and it is the only claim in this capability scoped to two of the control's clauses at once: the recovery phase of the first clause, and the whole of the second, the coordination of incident handling activities with contingency planning activities, which is what a verification gate placed in front of the Recover domain's restoration actually performs. It is disjoint from the containment and eradication slices its siblings hold and from the four opened before this capability. SI-4 is claimed partial as a clause-scoped slice rather than a surface-scoped one, taking the control's requirement that the level of system monitoring activity be adjusted when there is a change in risk; the several SI-4 base slices already held across both pillars are each scoped to a monitoring surface and none of them to the decision to raise and later lower the level, and the framework has divided a base control by clause once before in this domain, where the preceding capability's Automated Severity Scoring and Escalation took IR-4's comparable-and-predictable clause alone. No CP-family claim is opened, CP-2, CP-10, and the rest being reserved for the Recover domain's contingency planning capability, which owns the contingency plan (CP), the restoration procedures, and the business impact analysis behind them; the boundary is that this outcome decides whether a restoration may begin while that domain performs it. IR-3(2) is not extended here either, that enhancement being held by Incident Preparation for the coordination of response testing with related plan owners, while what is coordinated here is a live restoration rather than an exercise. All five deployment types are listed because return to service is validated wherever the incident reached, and in a control-system segment the validation is performed jointly with operations before the segment is handed back to automatic control.
+
 ##### Pre-Restoration Clean-State Verification
-##### Post-Incident Heightened Monitoring (reinfection watch)
+
+- **Description:** Verify before any restoration begins that the backup, image, or rebuild source predates the earliest confirmed adversary activity and carries none of the artifacts the eradication step removed, and gate the Recover domain's restoration on that verification rather than letting the two run in parallel.
+- **Control Type:** Process
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the coordination clause of the outcome's IR-4 (partial) mapping and is the reason that clause is claimed at all. The verification needs a date to compare against, which is the earliest confirmed adversary activity the preceding capability's investigation established, and a restoration authorized before that date exists is a guess dressed as a decision. Backups taken during an undetected dwell period are contaminated by definition, so the program needs a retention depth reaching behind its plausible dwell time, a requirement this activity raises against the Recover domain's backup coverage rather than one it can satisfy itself. Where no clean source exists, rebuilding from a golden image and restoring data selectively is the fallback, and settling that in advance is what keeps it from being invented during the outage.
+
+##### Post-Incident Heightened Monitoring
+
+- **Description:** Raise the monitoring level on the recovered systems, accounts, and network paths for a defined period after return to service, watching specifically for the indicators this incident produced, and return the level to baseline on a decision recorded against the incident record rather than by drift.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's SI-4 (partial) mapping and the recovery-phase portion of its IR-4 (partial) mapping. What distinguishes it from the program's standing detection coverage is specificity and duration: the indicators watched for are the ones this incident produced, promoted to alerting for a stated period rather than added to the permanent rule set, and the Detect domain's Indicator of Compromise (IOC) Feed Management outcome is where any that prove durable are carried afterward. Standing back down is a decision recorded against the incident record, because a heightened level nobody retired becomes the new normal and its alert volume is what eventually trains analysts to ignore the source. Reinfection inside this window is ordinarily a signal that eradication was incomplete rather than that a new intrusion occurred, and it reopens the original incident rather than opening a second one.
+
 #### Systemic Lessons Learned Process
+
+- **Description:** Every real incident is a paid assessment of the program's defenses, and most of what it bought is lost in the fortnight after the record closes. Convene a structured review after the incidents the program's criteria call for, produce findings against the detection that missed it, the procedure that slowed it, and the architecture that permitted it, and drive each finding to a closed change in a runbook, a playbook, a detection rule, a control, or the IRP. Findings that are not owned, dated, and tracked are observations, and a program that produces them without closing them has documented its defects rather than removed them.
+- **NIST Control Mapping:** IR-4 (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Cyber-Physical System (OT/ICS), Air-Gapped/Isolated
+- **Affected Components:** Compute, Storage/Database, Identity Platform, Network Infrastructure, Endpoint/Workstation, Application/API, OT/ICS Device
+- **Security Impact:** Moderate
+- **Supplemental Guidance:** IR-4 is claimed partial at the base as an eighth slice, scoped to the control's third clause alone, the incorporation of lessons learned from ongoing incident handling activities into response procedures, training, and testing together with the implementation of the resulting changes; no other outcome in the framework claims that clause, and the claim is partial only in the sense that the remainder of IR-4 sits with the seven slices around it. The boundary against Incident Preparation's Incident Response Plan Testing and Exercises is one that outcome's Exercise Findings and Plan Update Tracking activity and the preceding capability's Incident Response Metrics Dashboard both already state from their own side: the exercise-derived loop runs under IR-3(3) and this one runs over real incidents, the difference between them being whether the program found the defect or an adversary did. IR-3(3) is therefore not reopened here, and the two loops feed the same IRP without merging, since collapsing them would hide the measure that matters most, how often the program learns something only because it was attacked. CA-5 is deliberately not claimed, the plan of action and milestones being the vehicle for assessment findings and held partial by the Device and Infrastructure domain's STIG Risk Tracking, while a lessons-learned finding is an improvement the program elected rather than a control deficiency an assessment recorded; a finding that does turn out to be a control deficiency is entered there rather than tracked in two places. Security Impact is Moderate rather than High because the loop compounds the program's defenses over time without detecting, containing, or removing anything itself, its absence producing a program that responds to the same incident indefinitely rather than one that cannot respond at all.
+
 ##### Lessons Learned Framework
+
+- **Description:** Define the review that follows an incident, naming which severity tiers trigger one, how soon it convenes, who attends, and the blameless format it runs in, and require each review to produce findings against the detection, the procedure, and the architecture rather than against the responders.
+- **Control Type:** Process
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Annual)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the incorporation half of the outcome's IR-4 (partial) mapping. Two parameters decide whether the process runs at all: the severity threshold that triggers a review, set low enough that the program learns from more than its catastrophes, and the interval within which the review convenes, since recollection degrades quickly and a review held two months later reconstructs the incident rather than examining it. The blameless format is a mechanism rather than a courtesy, because the finding with the most value, the step a responder skipped because the runbook was wrong, is the one a review that assigns fault will never hear. Include the performer engineers who own the affected system alongside the response team, the architectural findings being theirs to act on. The severity tiers it keys to are the preceding capability's Severity Scoring Model Definition and are not redefined here.
+
 ##### Improvement Implementation Tracking
+
+- **Description:** Record every lessons-learned finding as an owned, dated item against the specific runbook, playbook, detection rule, control, or IRP section it changes, drive it to closure on the program's normal work-tracking path, and report closure rate and item age alongside the response measures the preceding capability publishes.
+- **Control Type:** Process
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the implement-the-resulting-changes half of the outcome's IR-4 (partial) mapping, which is the half the control names explicitly and the half programs most often leave undone. Route the items onto the same backlog the engineering organization already works rather than onto a security-only list, since a tracker only the security organization reads is a tracker only the security organization closes. Reporting closure rate and age next to response performance is what lets a program with a good mean time to respond and a year of open lessons-learned items see the two numbers together. It is not tagged Visualize despite that reporting, the measures being contributed to the preceding capability's Incident Response Metrics Dashboard rather than constituting a new view of their own.
 ### Incident Response Planning
 #### Incident Response Plan (IRP)
 ##### IRP Development and Authoring
