@@ -2046,31 +2046,288 @@ Incident Response Planning is where the determinations the domain's other three 
 Recover returns affected systems and capabilities to a known good state after an incident, minimizing mission disruption and preserving continuity of operations. The domain covers backup automation and coverage, backup data protection, recovery readiness, and contingency planning as a connected whole. Backup automation and coverage ensures that in-scope systems, including OT and legacy assets, are backed up on a defined schedule and monitored for health and completeness. Backup data protection secures those backups through access controls, encryption, immutability, and geographic redundancy so that recovery data itself cannot be corrupted or destroyed by an adversary. Recovery readiness validates that the program can actually restore within its defined RTO and RPO objectives, exercising disaster recovery and manual fallback procedures. Contingency planning consolidates the objectives, procedures, and test results the other three areas produce into the contingency plan (CP), the domain's governing document. The domain closes the Operate loop by restoring the defended baseline that the Protect pillar originally established.
 
 ### Backup Automation and Coverage
+
+A backup nobody scheduled, nobody verified, and nobody noticed had stopped running is the most common cause of a recovery that does not happen, and the failure is almost never in the restore technology. This capability owns the production side of that problem across three populations that behave nothing alike: the services the program's backup platform natively understands and enrolls on its own, the services it cannot enroll and which have to be captured through their own export mechanisms or through purpose-written jobs, and the OT and legacy assets whose configuration is the thing worth saving and whose backup mechanism can itself disturb a running process. Around those three it sets the scope and frequency, binds the schedule and retention standard to every resource that qualifies, and watches the arrangement for jobs that fail and for resources nothing ever covered. What becomes of a copy once it exists is not owned here: the access control, encryption, immutability, and geographic separation of backup data belong to the sibling Backup Data Protection capability, the recovery time and recovery point objectives the frequencies below are set against belong to Recovery Readiness, and the determinations this capability produces are consolidated by Contingency Planning into the contingency plan (CP) rather than restated there.
+
 #### Backup Coverage Strategy
-##### Backup Scope/Coverage Requirements Definition (which systems/data classes require backup, by criticality tier)
+
+- **Description:** Coverage drawn from what the tooling makes easy is a map of the platform rather than of the mission, and it is the map most programs are working from without having decided to. Determine which systems, data classes, and items of system and security documentation require backup and at what frequency, tier them by the consequence of losing what they hold, and record the determination as the standing reference the three execution workstreams and the policy standard are all built against. Re-derive that reference on a defined cycle and whenever the estate changes, since a coverage decision is a statement about an inventory that does not hold still.
+- **NIST Control Mapping:** CP-9 (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Cyber-Physical System (OT/ICS), Air-Gapped/Isolated
+- **Affected Components:** Compute, Storage/Database, Identity Platform, Network Infrastructure, Endpoint/Workstation, Application/API, ML Model/Artifact, OT/ICS Device
+- **Security Impact:** High
+- **Supplemental Guidance:** CP-9 is the framework's first citation of the control, and it is claimed partial here and by five siblings as one shared base claim divided by dimension, a convention stated on first use and referred to rather than restated below. The base control obliges backups of user-level information, system-level information, and system documentation including security-related documentation, at a defined frequency consistent with the program's recovery time and recovery point objectives, and no outcome in this capability performs that obligation alone: this one fixes what is in scope and how often, Automated Backup for Supported Services, Backup Unsupported Services, and OT/Legacy Configuration and Engineering Backup execute it across three disjoint asset populations, Backup Policy Enforcement binds the resulting parameters to resources, and Backup Compliance and Coverage Monitoring verifies that the binding held. The six are tracked jointly and none is independently sufficient, which is what distinguishes this arrangement from the per-phase IR-4 convention the Respond domain uses, where each phase named in the control's own enumeration is separately demonstrable and the slices are therefore disjoint claims rather than shares of one. CP-9(3), CP-9(5), CP-9(6), CP-9(7), and CP-9(8) are reserved for the sibling Backup Data Protection capability, which owns separate storage for critical information, transfer to an alternate storage site, redundant secondary storage, dual authorization for backup deletion, and cryptographic protection of backup data; the criticality tiering performed here is the closest tempting fit for CP-9(3) and is deliberately not it, that enhancement addressing the storage treatment of information already backed up rather than the decision about what to back up at all. CP-9(1) is held by this capability's Backup Health and Operations Monitoring, CP-9(2) is reserved for Recovery Readiness's Backup Recovery Testing on the reasoning that outcome's guidance records, and CP-9(4) was withdrawn in SP 800-53 Rev 5 and is not available to cite. CP-1, CP-2, and the rest of the family's policy and planning controls belong to the Contingency Planning capability that owns the CP and to Recovery Readiness, on the same allocation the Respond domain records for IR-1 and IR-8 and the Data domain's Cryptographic Management records for SC-1; CP-2(8) in particular is not claimed even though critical-asset identification is nominally its subject, since the Respond domain's Asset Criticality and Business Impact Assessment has already declined it on the ground that the Contingency Planning capability owns the CP and the availability-driven business impact analysis behind it, and that the two determinations should be drawn from one shared asset register rather than two; the tiers used here are read from that register rather than rated a third time on a third scale. All five deployment types and every component class are listed because the scoping question is asked of the whole estate before any workstream divides it, ML Model/Artifact included: the trained models, checkpoints, and dataset snapshots the Machine Learning domain holds are a data class with its own recovery consequence, and the Model Registry Hygiene Report that governs how long registry content is retained is not a backup of it.
+
+##### Backup Scope/Coverage Requirements Definition
+
+- **Description:** Determine which systems, data classes, and items of system and security documentation require backup and at what frequency, tier each against the criticality rating the program already holds, and record the result as the coverage baseline the CP consolidates.
+- **Control Type:** Documentation
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Annual)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the scoping dimension of the outcome's CP-9 (partial) mapping. System documentation is the element the control names explicitly and the one programs most reliably omit, and the omission is only discovered when a rebuilt system has to be reconfigured from memory because the diagrams, baselines, and security documentation lived on the file share that was lost with it. Frequency is derived from each tier's recovery point objective rather than chosen from the backup platform's default schedule menu, because a nightly job is a decision about how much work the program is willing to redo and should be made as one; where that objective is not yet fixed, this activity states the frequency it needs and Recovery Readiness confirms or revises it rather than the two settling on different numbers.
+
 ##### Coverage Gap Analysis across Supported, Unsupported, and OT/Legacy Backup Workstreams
+
+- **Description:** Compare the coverage baseline against what each of the three execution workstreams can actually protect, and record every asset that falls between them as a named gap with an owner and a disposition of protect, accept, or retire.
+- **Control Type:** Process
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Annual)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** The space between the three workstreams is where assets are lost, and the loss is structural rather than careless: a service the platform will not enroll and nobody wrote a job for is absent from both workstreams' own status views and looks fine from either one. This analysis is deliberately performed at the strategy level rather than inside any workstream, since no workstream can report on what it was never asked to cover. It is distinct from the continuous reconciliation the sibling Backup Compliance and Coverage Monitoring outcome runs, which compares the inventory against resources holding a policy; this one asks the prior question of whether a mechanism capable of protecting the asset exists anywhere in the program.
+
 ##### Backup Coverage Strategy Periodic Review and Update
-#### Automated Backup for Supported Services [A]
-##### Automated Backup Job Deployment and Scheduling [A]
+
+- **Description:** Review the coverage baseline on its defined cycle and revise it whenever a system is added or retired, a criticality tier changes, or a recovery point objective is revised, and reissue it to the workstreams and the policy standard that are built against it.
+- **Control Type:** Documentation
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Annual)
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** The annual cadence is a floor and the change triggers are what actually keep the baseline true, since a new system reaching production without a coverage decision is the ordinary failure and it does not wait for a review date. Reissuing matters as much as revising: a coverage baseline updated in place and never announced leaves the policy standard and the three workstreams building against the version they last read.
+
+#### Automated Backup for Supported Services
+
+- **Description:** Where the backup platform already understands a service, protection should be a property the resource acquires on creation rather than a ticket somebody files afterward. Deploy the platform's backup jobs across every supported service class the coverage baseline names, schedule them at the frequencies that baseline set, and configure each job's retention and capture scope so the copy it produces is the one a recovery would actually need. What this outcome owns is the jobs and their parameters; the policy object deciding which resources receive them belongs to Backup Policy Enforcement.
+- **NIST Control Mapping:** CP-9 (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
+- **Affected Components:** Compute, Storage/Database, Identity Platform, Application/API, ML Model/Artifact
+- **Security Impact:** High
+- **Supplemental Guidance:** This outcome carries the execution dimension of the shared CP-9 (partial) claim for the platform-supported population, under the convention Backup Coverage Strategy states. Supported is a property of the backup product the program chose rather than a fixed class of technology, so the boundary against the sibling Backup Unsupported Services outcome moves whenever the platform adds coverage and is re-drawn at each coverage review rather than treated as settled. CP-9(8) is not claimed for the encryption these jobs write under, that enhancement belonging to Backup Data Protection's encryption outcome, and the keys involved are drawn from the Data domain's KMP through that capability's Backup Encryption Key Lifecycle Management rather than decided here. Cyber-Physical System (OT/ICS) is excluded from Deployment Type because no enterprise backup platform enrolls a controller, that population being served by OT/Legacy Configuration and Engineering Backup; Air-Gapped/Isolated is included because the platform and its jobs run wholly inside an isolated enclave against its own resources, with only the alternate-site question the sibling capability owns crossing the boundary.
+
+##### Automated Backup Job Deployment and Scheduling
+
+- **Description:** Deploy and schedule the platform's backup jobs across every supported service class as code, so that a job is reproducible, reviewable, and recreated identically when a region, subscription, or enclave is stood up.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Moderate
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the core of the outcome's CP-9 (partial) mapping and is the capability's first Automate instance, resolving the discipline tag both this heading and the outcome heading previously carried. Deploying the jobs as code rather than through the console is what makes the second environment match the first, and the environment nobody remembered to configure by hand is reliably the disaster recovery region or the newly created enclave. Job definitions are versioned alongside the policy standard they implement, so a change to a tier's frequency propagates rather than being re-entered per environment.
+
 ##### Backup Schedule/Retention/Scope Parameter Configuration
+
+- **Description:** Set each job's frequency, retention period, and capture scope from the tier the coverage baseline assigned, and choose application-consistent capture wherever a crash-consistent copy would restore a database nobody can open.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Annual)
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Moderate
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** Consistency is the parameter that decides whether a copy is usable and the one most often left at its default, since a crash-consistent snapshot of a running database restores an artifact that has to be repaired before it can be read, and the repair is discovered during the recovery rather than before it. Retention length is where the recurring cost of this capability actually lives, which is why it is set per tier from the coverage baseline rather than uniformly, and where the program's records-management schedule imposes a longer floor, that floor is read from the Data domain's DMP rather than restated here. Scope also means what is deliberately excluded, since capturing scratch volumes, caches, and replicas inflates every subsequent restore without adding anything recoverable.
+
 #### Backup Unsupported Services
+
+- **Description:** Every estate holds services the backup platform cannot enroll: SaaS tenants, vendor appliances, niche databases, and systems whose vendor supports one export path and no agent. Cover them by enabling the service's own native backup or export capability where a usable one exists, and by building a purpose-written job where none does, landing the output in the same protected store the supported workstream writes to rather than in the service's own tenant. Give each of these a named owner and a signal the health monitoring can read, because these are the backups most likely to have quietly stopped.
+- **NIST Control Mapping:** CP-9 (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
+- **Affected Components:** Compute, Storage/Database, Identity Platform, Application/API, Network Infrastructure
+- **Security Impact:** High
+- **Supplemental Guidance:** This outcome carries the execution dimension of the shared CP-9 (partial) claim for the population no backup platform enrolls, under the convention Backup Coverage Strategy states, and it is the dimension most likely to be assumed rather than verified: a program can be fully compliant across everything its backup console displays and hold no copy at all of the ticketing system, the network appliance configurations, or the SaaS tenant that runs its engineering workflow. The credentials a custom job authenticates with are issued and vaulted through the Identity domain's Secrets and Credentials Protection rather than embedded in the job, and no IA-5(7) claim is reopened here, that enhancement being tracked jointly by the outcomes which detect, remove, and vault embedded authenticators. Cyber-Physical System (OT/ICS) is excluded from Deployment Type because the control-system population has its own workstream, whose constraint is safety rather than the absence of platform support; Air-Gapped/Isolated is included, and an isolated enclave increases this outcome's weight, since a vendor's cloud-hosted export capability is unavailable inside the boundary and the custom path is more often the only one.
+
 ##### Native Backups
+
+- **Description:** Enable and configure each unsupported service's own backup or export capability at the frequency its tier requires, and route the output into the program's protected backup store rather than leaving it in the service's own storage.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** A vendor's own retained copy held inside the vendor's own tenant shares a failure domain with the thing it protects and is not a backup against tenant deletion, account compromise, or the vendor itself, which is why the routing half of this activity matters more than the enabling half. Retention offered natively is usually shorter than the program's standard and is frequently not configurable, so the export lands where the program's own retention applies. Where a service offers export only through an interactive administrative action, it belongs in the custom path instead, since a backup that depends on someone remembering to click is a manual procedure with a backup-shaped name.
+
 ##### Custom Backups
+
+- **Description:** Build, schedule, and monitor a purpose-written export job for each in-scope service with no usable native capability, drawing its credentials from the vault and emitting an explicit success or failure signal the health monitoring can consume.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** High
+- **Cost:** One-Time: Moderate; Recurring: Moderate
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** Custom jobs are the least durable component in this capability and fail in the way that is hardest to notice, breaking on a vendor API version change or a rotated credential and continuing to exit cleanly while writing nothing, which is why the emitted signal reports what was actually produced rather than that the job ran. Each job carries a named owner rather than inheriting the backup team's, because the person who understands what the exported object means is the one who can tell whether it is complete. The output is validated for size and structure at write time, since a zero-byte export and a successful one are the same event to a scheduler.
+
 #### OT/Legacy Configuration and Engineering Backup
-##### Engineering Workstation/PLC Configuration Backup (passive/non-disruptive export)
+
+- **Description:** What is worth saving on a control system is rarely a filesystem: it is the controller logic, the HMI project, the engineering workstation's program files, and the firmware version each device is actually running. Capture those through vendor-supported offline and passive methods that never write to or interrogate a device carrying live process load, archive successive versions so a configuration known to have run correctly can be identified rather than merely possessed, and agree with operations in advance how and when a restoration may take place. The capture mechanism is itself a safety consideration here, which is what separates this workstream from the two beside it.
+- **NIST Control Mapping:** CP-9 (partial), CM-2(3) (partial)
+- **Deployment Type:** On-Premises, Hybrid, Cyber-Physical System (OT/ICS), Air-Gapped/Isolated
+- **Affected Components:** OT/ICS Device, Endpoint/Workstation, Storage/Database, Network Infrastructure
+- **Security Impact:** High
+- **Supplemental Guidance:** This outcome carries the execution dimension of the shared CP-9 (partial) claim for the control-system population, under the convention Backup Coverage Strategy states, and the information it conducts backups of is the system-level and configuration information the base control names rather than user data, which most of these devices do not hold. CM-2(3) is claimed partial as a third slice of the enhancement, split by artifact class from the build-artifact slice the Application domain's Registry Hygiene Report holds and the model-artifact slice the Machine Learning domain's Model Registry Hygiene Report holds, and tracked with them: the enhancement's subject is how many prior versions survive to support rollback, which is precisely what an archive of controller logic and firmware versions exists to provide. Citing it is not a reopening of CM-2, which the Protect pillar's Device and Infrastructure domain holds at several disjoint scopes including Secure OT/Legacy Device Baselines for this same asset class, that outcome establishing what the configuration should be while this one retains what it actually was. The asset list is read from that domain's OT/Legacy Passive Protocol-Aware Discovery rather than compiled here, and the drift signal that tells the program a captured version has diverged from the baseline is OT Baseline Configuration Drift Detection's; neither is duplicated. MA-2 is not claimed for the maintenance-window coordination, scheduling a restoration around an operational process being a safety agreement rather than the controlled maintenance that control governs. Cloud is excluded from Deployment Type because control-system equipment is never cloud-hosted, on the basis Secure OT/Legacy Device Baselines and OT/Legacy Device Identity Controls both record, while Hybrid is included because the archive these captures land in ordinarily sits outside the OT segment.
+
+##### Engineering Workstation/PLC Configuration Backup
+
+- **Description:** Export controller logic, HMI projects, and engineering workstation project files through the vendor's supported offline or passive method, never through an agent or poller that writes to or queries a device carrying live process load.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** High
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** An active upload or poll against a controller is how a program discovers which of its PLCs stops responding under unexpected traffic, and discovering it during a backup is no better than discovering it during a scan, so the capture is taken from the engineering workstation's own copy or performed within an agreed window rather than opportunistically. The workstation matters as much as the controller it programs, because the source project that compiled the running logic frequently exists in exactly one place, and a controller's uploaded binary is not equivalent to it: the symbols, comments, and structure an engineer needs to make a change are lost in the compiled form. The cadence is event-driven on configuration or firmware change rather than calendar-based, since these configurations are stable for long periods and every change to one is significant.
+
 ##### OT Asset Firmware and Configuration Version Archival
-##### OT Backup Restoration Coordination with Plant Operations (scheduled maintenance windows)
+
+- **Description:** Retain a defined number of prior firmware and configuration versions per asset, each recorded with the date and the change that produced it, so a restoration can target a version known to have run correctly rather than the most recent one captured.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's CM-2(3) (partial) mapping. The most recent capture is the wrong default precisely when it is needed, since the change that broke the process is the change that was captured, and an archive holding one version is a copy rather than a rollback capability. How many versions are kept is set from how far back a fault might plausibly have been introduced rather than from what storage happens to allow, which for a slowly changing controller estate is a small number of versions spanning a long period. Each version records what changed and who made it, because a list of dated binaries with no narrative forces an engineer to diff compiled logic under time pressure to find the one that was good.
+
+##### OT Backup Restoration Coordination with Plant Operations
+
+- **Description:** Agree with operations, in advance and in writing, which restorations may be performed only inside a scheduled maintenance window, who may authorize one outside a window, and what state the process must be placed in before a restoration begins.
+- **Control Type:** Process
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** Reloading a controller mid-process can do more damage than the fault being repaired, so the authority to permit it belongs with the people accountable for the physical process rather than with the team holding the archive, which is the same allocation the Respond domain's Human-in-the-Loop Containment makes for containment actions and the Identity domain's Credential Rotation via Maintenance Windows makes for credential changes. The agreement is written once and revisited when the process, the equipment, or the operating schedule changes, and it names the emergency path explicitly, because an agreement that only describes the planned case leaves the unplanned one to be negotiated during an outage. This activity is the reason the outcome's control-system deployment carries an operations dependency the other two execution workstreams do not have.
+
 #### Backup Policy Enforcement
-##### Automated Backup Policy Assignment/Binding to In-Scope Resources [A]
+
+- **Description:** Enrollment performed by hand is enrollment that stops during the first busy week, and the resource created that week is the one nobody discovers was unprotected until a restore is attempted. Express the coverage baseline as a small set of backup policy objects, each carrying a defined schedule, retention period, and capture scope for one criticality tier, and bind them to in-scope resources automatically from the resource's own tags and placement so that protection attaches at creation rather than after review. A resource that qualifies for a tier and holds no policy is a defect the binding mechanism reports rather than a state that persists quietly.
+- **NIST Control Mapping:** CP-9 (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
+- **Affected Components:** Compute, Storage/Database, Identity Platform, Application/API
+- **Security Impact:** High
+- **Supplemental Guidance:** This outcome carries the enforcement dimension of the shared CP-9 (partial) claim, under the convention Backup Coverage Strategy states, and its boundary against Automated Backup for Supported Services is deliberate and narrow: that outcome stands up and parameterizes the jobs, while this one owns the policy object those parameters are expressed in and the mechanism that decides, without a human, which resources receive it. The binding reads the ownership and classification taxonomy the Protect pillar's Device and Infrastructure domain maintains through Resource Tagging and Ownership Strategy rather than introducing a second tagging scheme, so a resource that is untagged is a gap in that outcome's taxonomy before it is a gap in this one's coverage. CM-6(1) is not claimed: the automated management, application, and verification of configuration settings is held at several scopes by that same domain for security configuration baselines, and a backup schedule is a data-protection parameter attached to a resource rather than a security setting on it. SI-12 is not claimed either, the retention and disposition schedule these policies must not undercut being the Data domain's DMP, alongside the build-artifact and model-artifact slices the Application and Machine Learning domains hold. Cyber-Physical System (OT/ICS) is excluded from Deployment Type because a controller presents no policy object to bind, its schedule being agreed within the OT workstream rather than assigned to it.
+
+##### Automated Backup Policy Assignment/Binding to In-Scope Resources
+
+- **Description:** Bind the tier-appropriate backup policy to every in-scope resource automatically from its tags, subscription, and placement, and report as an exception any resource that matches no rule rather than leaving it silently unbound.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the core of the outcome's CP-9 (partial) mapping and resolves the discipline tag its heading previously carried, the binding replacing a manual enrollment step that scales with the estate and is skipped exactly when the estate is growing fastest. Binding by rule rather than by explicit resource list is what makes the mechanism survive growth, and the unmatched-resource report is the part that makes it trustworthy, since a rule set that silently covers ninety percent looks identical from the console to one that covers everything. Assignment is enforced continuously rather than at creation only, because a resource whose tags change after provisioning changes tier without anything else happening.
+
 ##### Backup Policy Definition and Scope/Retention Standards
+
+- **Description:** Define the program's backup policy tiers, stating for each the schedule, retention period, and capture scope it guarantees, and record the standard in the CP as the reference the binding mechanism and the compliance monitoring both evaluate against.
+- **Control Type:** Documentation
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Annual)
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** Keep the tier count small enough that an engineer can hold the distinctions in mind, since three policies people can tell apart produce better placement than eleven that require a lookup, and a proliferation of near-identical tiers is usually a sign that exceptions are being granted as new policies. The standard states what each tier guarantees rather than what a platform happens to offer, so that a service which cannot meet its tier surfaces as a gap for the coverage strategy to disposition instead of quietly redefining the tier downward.
+
 #### Backup Health and Operations Monitoring
+
+- **Description:** Two jobs, one failing every night and one that never ran at all, look exactly the same at the moment of recovery, and both are ordinary outcomes when nothing watches. Monitor every backup across the three workstreams for completion, duration, and failure, alert a named owner when one fails or stops reporting, verify that the copies produced are readable and uncorrupted, and surface the resulting posture where the program can see it in one place. Success reported by a backup platform is a claim about the job rather than about the copy, which is why verification is a separate activity from monitoring rather than a property of it.
+- **NIST Control Mapping:** CP-9(1) (full), CA-7 (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Cyber-Physical System (OT/ICS), Air-Gapped/Isolated
+- **Affected Components:** Compute, Storage/Database, Identity Platform, Application/API, OT/ICS Device
+- **Security Impact:** High
+- **Supplemental Guidance:** CP-9(1) is claimed full for testing backup information to verify media reliability and information integrity, carried by Backup Integrity/Restorability Verification with the monitoring and alerting activities supplying the detection and notification path around it; the claim is full rather than partial because nothing else in the framework tests a backup copy's soundness, and this outcome does so across all three workstreams. CP-9(2) is deliberately not claimed and is reserved for Recovery Readiness's Backup Recovery Testing: that enhancement places a sampled restoration of selected system functions inside contingency plan testing, and a checksum proving a copy is readable establishes nothing about whether the system it came from can be brought back, so citing it here would put a test in the mapping that this outcome does not run. CA-7 is claimed partial for the ongoing monitoring of the program's backup and recovery measures and the security status reporting the dashboard delivers, a further subject slice alongside the identity and account-management slice AMP Compliance Verification holds, the application vulnerability slice Unified Vulnerability Dashboard holds, and the fielded-model slice Model Drift Detection and Alerting holds; the program's continuous monitoring strategy and its assessment cadence remain the Manage pillar's Continuous Monitoring Program, on the allocation the Detect domain's Platform-Native Threat Detection records. All five deployment types are listed because every workstream's output is watched on the same terms, including the OT captures, which report through the engineering path rather than a backup platform console and therefore have to be fed in deliberately, an exception recorded under the health monitoring activity.
+
 ##### Backup Health Monitoring
+
+- **Description:** Collect job outcome, duration, and age of last successful run for every backup across the three workstreams into a single view, and treat a job that has stopped reporting as a failure rather than as an absence of news.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** The missing signal is the case naive monitoring never catches, because a console that lists failures and shows none is indistinguishable from one whose collector stopped, and age of last successful run is the single field that makes both states visible. OT captures are the exception this outcome's deployment scope depends on: their signal is a record of the last successful export written by the engineering path rather than a job status the backup platform emits, so it is ingested deliberately, and a program that omits it is monitoring two of its three workstreams. Duration is worth collecting alongside outcome, since a job whose runtime has doubled is usually the first observable sign that it will soon stop completing inside its window.
+
 ##### Alert Configuration
-##### Backup Integrity/Restorability Verification (checksum/corruption detection) [A]
-##### Backup/DR Posture Dashboard (job success rate, RTO/RPO compliance, coverage gaps) [V]
+
+- **Description:** Route each failure and stale-backup condition to the owner recorded for the affected resource, with a severity taken from its criticality tier and a defined interval after which an unacknowledged alert escalates.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Immediate (less than one sprint)
+- **Supplemental Guidance:** Alerting uniformly across tiers is how a program teaches its engineers to ignore backup alerts, and the usual working shape is an immediate page for the top tier against a daily digest for everything below it. The owner is resolved through the ownership taxonomy rather than a shared distribution list, since a notice delivered to everyone is acted on by no one. Escalation needs a stated interval and a named recipient, because the failure worth escalating is the one nobody has looked at, and that is precisely the one no further notification of the same kind will fix.
+
+##### Backup Integrity/Restorability Verification
+
+- **Description:** Run the backup platform's own integrity, checksum, and catalog verification against stored copies on a defined cycle, and treat a copy that fails as an open finding against the resource it was meant to protect rather than as a job to rerun and forget.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Monthly)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Moderate
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's CP-9(1) (full) mapping and resolves the discipline tag its heading previously carried, the verification being a tool-driven pass across the whole copy population that no manual review could ever cover. Silent corruption is the failure this exists to catch, and it is invisible to job monitoring by construction, since the job that wrote a corrupt copy completed successfully. What is established here is that the copy is readable, catalogued, and internally consistent, which is a narrower claim than restorability in the operational sense: whether the system can actually be brought back from it is proven by Recovery Readiness's Backup Recovery Testing under CP-9(2), and the two are kept separate because this one runs continuously against everything while that one runs occasionally against a sample. A monthly cycle suits a population verified continuously in part by platforms that check each copy as it is written, and where the platform does that, the cycle covers the older copies it does not revisit.
+
+##### Backup/DR Posture Dashboard
+
+- **Description:** Present job success rate, age of the last good copy against each tier's recovery point objective, and outstanding coverage gaps in one view keyed to criticality tier, and scope access to the audiences that act on it.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Visualize
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's CA-7 (partial) mapping and resolves the discipline tag its heading previously carried. The view reports rather than determines: the recovery time and recovery point objectives it measures against are Recovery Readiness's, the results proving whether they are achievable come from that capability's testing, and the coverage-gap figures come from the sibling Backup Compliance and Coverage Monitoring, so a number that moves here traces to an owner elsewhere. Keying the whole view to criticality tier is what makes it readable, since an aggregate success rate of ninety-eight percent conceals whether the two percent is a lab environment or the mission system. Access is scoped rather than open, on the reasoning the Application domain's Dashboard Access and Stakeholder Reporting recorded, a current and accurate map of what the program cannot recover being at least as useful to an adversary as to the program. It is Level 2 because the mandatory floor is that failures are detected and acted on, which the monitoring and alerting activities satisfy without any view at all.
+
 #### Backup Compliance and Coverage Monitoring
+
+- **Description:** Protection decays gradually, one untagged resource and one locally shortened retention setting at a time, and none of those changes announces itself. Compare what is actually protected against what the coverage baseline and the policy standard require, report every resource that qualifies for a tier and holds no policy or holds one weaker than its tier demands, and drive each finding to protection, to a documented exception, or to retirement of the resource. What is measured here is conformance to the program's own standard rather than the health of any individual job.
+- **NIST Control Mapping:** CP-9 (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Cyber-Physical System (OT/ICS), Air-Gapped/Isolated
+- **Affected Components:** Compute, Storage/Database, Identity Platform, Application/API, ML Model/Artifact, OT/ICS Device
+- **Security Impact:** High
+- **Supplemental Guidance:** This outcome carries the verification dimension of the shared CP-9 (partial) claim, the last of the six under the convention Backup Coverage Strategy states, and it is what turns the other five from an intention into a demonstrable state. Its boundary against Backup Health and Operations Monitoring is the question each asks: that outcome asks whether the jobs that exist are running and producing sound copies, and this one asks whether the right things have jobs at all and are retained for as long as the standard says. CM-8 and CM-8(3) are not reopened, the inventory this reconciliation runs against being maintained by the Protect pillar's Device and Infrastructure domain through Asset Inventory and Discovery and its OT/Legacy Passive Protocol-Aware Discovery sibling, and an unprotected resource is not an unauthorized component; an asset no inventory holds is invisible here and is that domain's discovery problem rather than this outcome's. CA-7 is not claimed either, the status reporting slice for this domain being held by the sibling monitoring outcome, which reports this outcome's findings alongside its own. Findings feed Backup Coverage Strategy's gap analysis, and a resource that genuinely cannot be protected leaves an accepted risk recorded through the Manage pillar's risk capabilities rather than a finding carried open indefinitely. All five deployment types and both the model-artifact and control-system component classes are listed because conformance is asked of everything the coverage baseline named, including populations whose evidence arrives from the engineering path rather than from a backup console.
+
 ##### Backup Policy/Retention Compliance Monitoring
+
+- **Description:** Evaluate each protected resource's bound policy against the schedule, retention period, and capture scope its tier requires, and report every divergence identified by the tier it failed rather than as one undifferentiated list.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** Divergence almost always arrives as a local override made for a defensible reason and never reverted, usually to shorten retention during a storage squeeze or to suspend a job during a migration, so the report names the override's author and date and gives the exception process something concrete to act on. Retention shortened below the disposition schedule the Data domain's DMP sets is a records-management finding as much as a recovery one and is routed to both. Reporting by failed tier rather than by count keeps the output actionable, since a hundred divergences in a development tier and one in the mission tier are not the same finding and should not appear as a number that averages them.
+
 ##### Backup Coverage Gap Identification and Remediation
+
+- **Description:** Reconcile the asset inventory against the set of resources holding a backup policy, open an owned item for every qualifying resource with none, and close it by binding a policy, recording an approved exception, or retiring the resource.
+- **Control Type:** Process
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Monthly)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** Three dispositions and no fourth is the whole discipline of this activity, because the state it exists to prevent is an item that stays open across reconciliation cycles while everyone assumes somebody else owns it. The reconciliation inherits the inventory's blind spots and cannot exceed them, which is why an unmanaged asset is escalated to the owning discovery outcome rather than absorbed as a backup finding nobody can close. A monthly cadence matches the rate at which resources are created in an active environment and is short enough that a gap is found before its first restore is needed, which is the only deadline that matters.
+
 ### Backup Data Protection
 #### Backup Access and Operations Security
 ##### Access Control Configuration (complements identity pillar's privileged access management for backup admin roles)
