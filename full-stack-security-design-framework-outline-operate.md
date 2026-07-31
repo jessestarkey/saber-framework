@@ -1467,27 +1467,236 @@ Everything the rest of this domain does at speed rests on decisions made slowly 
 - **Cost:** One-Time: Low; Recurring: Low
 - **Time Estimation:** Short-term (1–3 months)
 - **Supplemental Guidance:** This activity carries the outcome's IR-6(3) (full) mapping, the supply chain notification the enhancement describes being one of the disclosure paths defined here. What may be told to an uncleared vendor about an incident on a classified system is a classification determination before it is a communications one, and it is made with the PSO and program counsel rather than by the response team under time pressure, which is the reason the procedure exists in advance at all. The agreements that create these notification paths are the Manage pillar's Third-Party and Supply Chain Governance capability's Contract Security Requirements, which this procedure executes against rather than negotiates. It is Level 2 because the mandatory reporting obligation is met by the sibling activity's authority-facing workflow, while the stakeholder and supply chain disclosure procedures strengthen the program's posture and its standing with the partners an incident touches.
+
 ### Incident Detection, Analysis, and Investigation
-#### Automated Incident Creation and Enrichment [A]
-##### Automated Incident Ticket Creation from Correlated Detection Alerts [A]
-##### Automated Context/Asset Enrichment (asset owner, criticality, prior incident history) [A]
+
+A response becomes tractable at the moment an incident stops being a scatter of alerts and becomes one record with a name, a scope, an owner, and a clock. This capability covers the live analytical phase between that declaration and the first containment action: raising and enriching the incident record, working the program's logs against it until the scope is genuinely known rather than assumed, preserving what a later investigation or proceeding will need in a form that survives handling, weighing the affected assets against what the mission actually depends on, and scoring the result into the severity that decides who is woken and how quickly. The readiness the preceding Incident Preparation capability built is consumed here rather than rebuilt, its runbooks, team structure, notification channels, and reporting deadlines all being inputs to the work below. Nothing in this capability takes a containment or eradication action, those belonging to the Incident Containment, Recovery, and Lessons Learned capability that follows, and nothing here re-fields the search and correlation machinery the Detect domain's SIEM Platform capability already owns, this capability being that platform's consumer during an incident rather than a second instance of it.
+
+#### Automated Incident Creation and Enrichment
+
+- **Description:** An incident record typed by hand is late, thin, and missing the timestamp that mattered, and the analyst who typed it spent the opening half hour of the response doing data entry. Raise the record automatically from the correlated alert that warrants it, attach the asset, ownership, and history context a responder would otherwise assemble by hand, and bind the security platforms to the ticketing system of record so that one incident exists once rather than three times under three identifiers. Carrying that record through every state change to closure is the tracking obligation this outcome puts on an automated footing.
+- **NIST Control Mapping:** IR-5 (full), IR-5(1) (full)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Cyber-Physical System (OT/ICS), Air-Gapped/Isolated
+- **Affected Components:** Compute, Storage/Database, Identity Platform, Network Infrastructure, Endpoint/Workstation, Application/API, OT/ICS Device
+- **Security Impact:** High
+- **Supplemental Guidance:** IR-5 is claimed full and is the framework's first citation of the control, whose obligation is to track and document incidents; the record raised here, carried from creation through every state change to closure, is the artifact that obligation is met through rather than an assertion that tracking happens. It lands in this outcome by prior reservation recorded in two places: the Protect pillar's Machine Learning domain's Production Abuse Monitoring, whose guidance states that IR-4, IR-5, and IR-6 belong to the Operate pillar's Respond domain, and the Detect domain's Network/OT Intrusion and Anomaly Detection outcome, which declines IR-4 and IR-5 for its triage activity on the same ground. IR-5(1) is claimed full and is likewise a first citation, the enhancement asking that incidents be tracked and incident information collected and analyzed through automated mechanisms, which is what the ticket-creation and enrichment automation performs end to end. No IR-4 claim is opened here, the handling capability itself being divided among this capability's other outcomes and Incident Preparation's, and no SI-4(12) claim is taken, the automated alert that precedes the record belonging to the Detect domain's SIEM Capabilities outcome. Deployment Type spans every environment because an incident is declared wherever the program operates; in an isolated enclave the record is raised in whatever tracking system exists inside the boundary rather than in the enterprise one, and a control-system incident is recorded in the same system as an enterprise incident so the program keeps one incident history rather than two that never reconcile.
+
+##### Automated Incident Ticket Creation from Correlated Detection Alerts
+
+- **Description:** Configure the detection platform to open an incident record on its own whenever a correlated alert meets the program's declaration criteria, populating it with the alert, its constituent events, the entities involved, and the discovery timestamp that starts the reporting clocks.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the creation half of the outcome's IR-5 (full) and IR-5(1) (full) mappings and is tagged Automate on the framework's substance-based test, replacing the manual transcription step between a detection and a tracked incident. The discovery timestamp is the field worth naming explicitly, because every external reporting deadline the sibling Incident Reporting and External Communications outcome enumerated is measured from it, and a timestamp reconstructed afterward from an analyst's recollection will be wrong in the program's favor. Not every alert warrants a record, so the declaration criteria are set deliberately rather than by pointing every rule at the ticket queue, an over-inclusive trigger producing a backlog that trains the response team to close records without reading them.
+
+##### Automated Context/Asset Enrichment
+
+- **Description:** Enrich each newly raised record automatically with the affected asset's owner, its criticality rating, its classification and enclave, and the incidents previously raised against it, drawing every field from the authoritative inventory rather than from whoever is on call.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the collection and analysis half of the outcome's IR-5(1) (full) mapping, the enhancement's concern being the information gathered around an incident rather than the bare fact of its existence. Enrichment inherits the quality of its sources, so an asset absent from the Protect pillar's Device and Infrastructure domain's inventory arrives with an empty owner field and a responder who has to go and ask, which is the ordinary reason enrichment is judged unreliable when the inventory is the actual defect. Prior incident history is the field that earns its place least obviously and pays back most, since it is what turns a series of individually unremarkable tickets against one host into a pattern somebody looks at. The criticality field it reads is produced by the sibling Asset Criticality and Business Impact Assessment outcome and is not defined here.
+
 ##### XDR/SIEM-to-ITSM Integration for Incident Record Creation
+
+- **Description:** Integrate the XDR and SIEM platforms with the program's IT service management system so an incident exists under one identifier across all of them, and keep state, ownership, and closure synchronized in both directions rather than in one.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Moderate
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the remainder of the outcome's IR-5 (full) mapping, a tracking obligation being met by one authoritative record rather than by several partial ones that disagree. A one-way integration is the common build and the common failure: the security platform creates the ticket, the analyst then works the incident in the security platform, and the service management record stays open at its initial severity forever, which is the state an assessor finds. It is deliberately not tagged Automate, the framework excluding generic integration and configuration work from the discipline regardless of what the connected systems then do. Where an enclave has no route to the enterprise service management system, the record of authority is that enclave's own tracker and reconciliation is a documented manual step rather than an assumed sync.
+
 #### Incident-Scoped Log Analysis and Investigation
+
+- **Description:** Knowing that a host was compromised is not knowing what the adversary did next, and the difference usually sits in records the program already holds but has not yet asked the right question of. Work the declared incident against the centralized log estate to establish what happened, in what order, and how far it reached, using the search and correlation platform the Detect domain already fields rather than a second one stood up for investigations. Where the default logging level cannot answer the question, raise it on the affected components for the duration of the incident and return it afterward.
+- **NIST Control Mapping:** IR-4 (partial), AU-12(3) (full)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Cyber-Physical System (OT/ICS), Air-Gapped/Isolated
+- **Affected Components:** Compute, Storage/Database, Identity Platform, Network Infrastructure, Endpoint/Workstation, Application/API, OT/ICS Device
+- **Security Impact:** High
+- **Supplemental Guidance:** IR-4 is claimed partial at the base as a third slice of the control, split by phase from the two already held: the Protect pillar's Device and Infrastructure domain's Endpoint Response owns the endpoint-mechanism dimension, and this domain's Incident Response Development owns the platform-specific procedure dimension and records in its own guidance that the live handling dimensions belong to this capability and the one after it. What this outcome takes up is the base control's detection and analysis phase performed against an incident already declared, which is the analytical work a procedure directs rather than the procedure itself, and the claim remains partial because containment, eradication, and recovery sit with the sibling Incident Containment, Recovery, and Lessons Learned capability while the control's comparable-and-predictable clause sits with this capability's own Automated Severity Scoring and Escalation. AU-12(3) is claimed full and is the framework's first citation of the enhancement, whose obligation is that authorized personnel be able to change what is logged on defined components, on selectable event criteria, within a defined time threshold; an investigation needing detail the default level does not produce is the operative case for that capability, and the time threshold is what makes it useful, since a logging change that waits three days for a change board has not helped the incident that asked for it. AU-7 and AU-7(1) are deliberately not reopened: the search, sort, filter, and report generation this outcome's investigation runs on are held full by the Detect domain's SIEM Platform capability's SIEM Capabilities outcome, and what is added here is the incident-scoped use of that platform rather than a second claim on the mechanism. AU-6 is likewise untouched, its two partial slices covering the routine review of audit records and the engine that performs it, neither of which is the same act as querying the scope of a known incident. Cyber-Physical System (OT/ICS) is included in Deployment Type because process-segment telemetry is part of an incident's scope wherever the incident reached it, though the logging-level change reaches control-system devices only where the vendor supports it, an exception recorded under that activity.
+
 ##### Alert-to-Incident Correlation and Deduplication
-##### Investigative Log Query and Collection (incident-scoped)
-##### SIEM-Based Investigation Workbench Usage (queries, timelines, entity graphs)
+
+- **Description:** Set the rules by which related alerts collapse into a single incident, naming the entity, time window, and detection-signature dimensions they are grouped along, and merge an alert that a second platform raised for the same activity into the existing record instead of opening another one.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries part of the outcome's IR-4 (partial) mapping, an adversary campaign fragmented across forty tickets having been detected without ever being understood. The boundary against the Detect domain's SIEM Capabilities and its Detection/Correlation Rule Configuration activity is one level of aggregation: that activity correlates raw events into an alert, while this one correlates alerts into an incident, and a program that builds only the first ends up with an incident queue whose length reflects its detection coverage rather than its adversary. Grouping too aggressively is the opposite failure and the harder one to notice, because two genuinely separate intrusions merged under one record get one scope, one severity, and one closure. It is not tagged Automate, the framework excluding generic rule definition and configuration work from the discipline.
+
+##### Investigative Log Query and Collection
+
+- **Description:** Query the centralized log platform for the entities, time windows, and record classes the incident's scope demands, preserve both the result sets and the queries that produced them with the incident record, and raise the logging level on affected components where the default cannot answer the question.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the whole of the outcome's AU-12(3) (full) mapping and part of its IR-4 (partial) mapping. Preserving the query alongside its result is the step most often skipped and the one that decides whether a finding can be reproduced six months later by someone who was not there, a result set with no query behind it being an assertion. The raised logging level is returned when the incident closes rather than left in place, both because the ingestion tier is billed on volume and because a permanently verbose source quietly rewrites the retention arithmetic the Detect domain's Log Retention Strategy outcome was sized against. On control-system devices the logging level is frequently not adjustable at all, and where it is, the change is made through the vendor's engineering path with operations concurrence rather than by a responder, which is the exception behind the outcome's inclusion of Cyber-Physical System (OT/ICS).
+
+##### SIEM-Based Investigation Workbench Usage
+
+- **Description:** Establish the working surface responders investigate from, supplying saved query sets for the incident types the program actually sees, event timelines assembled across sources onto one clock, and entity relationship views showing what a compromised account or host reached.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the remainder of the outcome's IR-4 (partial) mapping and depends entirely on the time synchronization the Detect domain's Time Synchronization outcome enforces, since a timeline assembled from sources whose clocks disagree by more than the interval between the adversary's steps will order those steps wrongly and read as a different intrusion. Saved query sets are what let a responder who is not the program's strongest analyst work a common incident type competently at three in the morning, which is when most of them are worked. It is deliberately not tagged Visualize despite the timeline and graph views: the discipline covers dashboards and reports that surface status, health, or posture in consumable form, while a workbench is an analytic working surface, and this capability's Visualize instance is the Incident Response Metrics Dashboard.
+
 #### Evidence Preservation and Forensic Capabilities
-##### Evidence Collection Automation [A]
+
+- **Description:** A finding an analyst is confident in but cannot show the derivation of has limited value at an inquiry and none at a proceeding, and the artifacts that would have shown it are usually the first casualties of the eradication step. Capture the volatile and non-volatile evidence an incident calls for before the systems holding it are remediated, hold it where nobody including the administrator of the store can alter it, field the tools that examine collected images and artifacts offline, and maintain the custody record and retention obligations that keep any of it usable later.
+- **NIST Control Mapping:** IR-4(12) (partial), AU-10 (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Cyber-Physical System (OT/ICS), Air-Gapped/Isolated
+- **Affected Components:** Compute, Storage/Database, Endpoint/Workstation, Network Infrastructure, Identity Platform, Application/API, OT/ICS Device
+- **Security Impact:** High
+- **Supplemental Guidance:** IR-4(12) is claimed partial as a second slice of the enhancement, disjoint by setting from the slice the Protect pillar's Device and Infrastructure domain's Endpoint Response holds through its Live Response activity, which owns the interactive remote-shell session examining malicious code and residual artifacts on the live device and states in its own guidance that the forensic-process and chain-of-custody territory belongs to this domain. What is claimed here is the other half of that enhancement's subject: the offline examination of images, memory captures, and artifacts after they have been taken off the system, performed on a workstation the adversary never touched and against a copy that can be examined again, which the live session neither provides nor attempts. AU-10 is claimed partial at the base as a third slice, disjoint by subject from the two already held, the Identity domain's AI agent action attribution and the Machine Learning domain's dataset provenance chain of custody; the actions this slice makes irrefutable are the collection, access, transfer, and release of an evidence item, so that nobody who handled it can afterward deny having done so. It is cited at the base because AU-10's enhancements bind producer and reviewer identities in an information review and release context rather than an evidence custody one, and none of them describes this scope more precisely than the base already does. AU-9, AU-9(2), and AU-11 are deliberately not reopened even though the evidence store is immutable and retained: those are held by the Detect domain's Audit Log Integrity Protection and Log Retention Strategy outcomes over the program's audit record estate, while an evidence repository is a separate store holding disk images, memory captures, and collected artifacts on a legal-hold clock rather than an audit-retention one. SI-12 is not claimed either, its slices sitting with the Protect pillar's Data domain and consolidating into that domain's Data Management Plan (DMP). Cyber-Physical System (OT/ICS) is included in Deployment Type because a control-system incident leaves evidence in controller memory, engineering workstation projects, and historian records, though collection from a running process device is a human-led and operations-coordinated act rather than an automated one, an exception recorded under the collection activity.
+
+##### Evidence Collection Automation
+
+- **Description:** Automate the capture of volatile and non-volatile evidence at incident declaration, covering memory, running process and network state, disk images, and the platform-side audit and configuration state of the affected resources, and write each capture into the evidence store with its hash before any remediation step executes.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** High
+- **Cost:** One-Time: Moderate; Recurring: Moderate
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This activity is tagged Automate because it replaces a manual collection sequence that has to run correctly under time pressure, in volatility order, before a containment action the same responders are being pressed to take. The window it protects is narrow and closes at that containment action: isolating a host preserves the disk and frequently loses the memory, and a program that discovers the ordering problem during its first real intrusion has already lost the evidence. On endpoints the on-device mechanism is the Protect pillar's Device and Infrastructure domain's Live Response session, which anticipates this use by name; in cloud environments the equivalent is a volume snapshot plus an API export of the control-plane and configuration state rather than a disk image, and on a running control-system device collection is manual, vendor-supported, and taken only with operations concurrence, which is the OT exception the outcome records.
+
 ##### Forensic Analysis Tools Integration
+
+- **Description:** Field and integrate the forensic toolchain that examines collected images, memory captures, and artifacts offline, and bind its findings back to the incident record so the analysis and the incident it belongs to do not live in separate systems.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** High
+- **Cost:** One-Time: High; Recurring: Moderate
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This activity carries the outcome's IR-4(12) (partial) mapping, the enhancement's analysis of malicious code and residual artifacts being performed here against a working copy rather than against the original or against a production host. The examination environment is isolated by construction, since detonating recovered malware to learn what it does is a legitimate forensic step and a catastrophic one to perform on a network the adversary can still reach. In a classified program the analysis environment has to sit inside the boundary at the classification of the highest evidence it may hold, which is the driver behind the one-time cost rating, because a commercial forensic lab service is not an option and the toolchain has to be procured, accredited, and staffed inside the enclave. It is not tagged Automate, the integration being generic and the examination itself analyst-led, the same exclusion the framework applies to threat hunting and penetration testing.
+
 ##### Immutable Evidence Storage
+
+- **Description:** Stand up the evidence repository under a retention lock that prevents modification and deletion for the duration of the hold, restrict access to named responders under separation from the administrators of the systems the evidence came from, and record a cryptographic hash at ingest that every later verification is checked against.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Moderate
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity supports the outcome's AU-10 (partial) mapping by making the custody record and the items it covers tamper-evident, a custody entry being deniable if the store it lives in can be edited by the party with the motive. The separation requirement is the substantive one and the one most often collapsed for convenience: evidence collected from a system must not be deletable by that system's administrator, who is among the populations an insider investigation would examine. Hash at ingest rather than at first examination, since a hash computed after the item has sat in a mutable staging location attests to nothing that happened before it. This store is deliberately not the centralized audit log repository the Detect domain's Audit Log Integrity Protection outcome hardens, and in a classified program it is accredited at the classification of the highest evidence it may hold, which ordinarily rules out the enterprise object storage tier.
+
 ##### Compliance and Legal Requirements
+
+- **Description:** Determine with program counsel, the PSO, and the AO how long each class of evidence must be held, what triggers a legal hold and who may release one, and what the custody record must capture, and maintain that record so every collection, access, transfer, and release of an item is bound to the identity that performed it.
+- **Control Type:** Documentation
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Annual)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's AU-10 (partial) mapping, the custody record being the mechanism that makes evidence handling non-repudiable rather than merely logged, which is why the binding to an authenticated identity is stated in the Description as a requirement rather than left to the store's default access log. Set the default retention on the evidence repository from the longest obligation the program carries, because a hold placed after a retention policy already expired the item is not a hold and the determination is normally made weeks after the incident closed. Evidence taken from a classified system carries its classification with it into the store and out to any recipient, so release is a classification determination made with the PSO before it is a records one, on the same basis the sibling capability's External Stakeholder and Authority Notification Procedures activity records. The determinations reached here are consolidated into the IRP rather than kept only in this outcome.
+
 #### Asset Criticality and Business Impact Assessment
+
+- **Description:** Identical malware on two hosts describes one incident where the host runs a development sandbox and quite another where it runs the mission's primary processing chain, and a response that treats the two alike will spend its scarcest hours in the wrong place. Establish what the program's systems, services, and data actually support, rate each accordingly, and carry that rating into the incident record so prioritization follows mission consequence rather than alert volume. Maintain the rating as a property of the asset inventory rather than assigning it during the incident, a criticality judgment made under time pressure by whoever is on call being the one least likely to be right.
+- **NIST Control Mapping:** RA-9 (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Cyber-Physical System (OT/ICS), Air-Gapped/Isolated
+- **Affected Components:** Compute, Storage/Database, Identity Platform, Network Infrastructure, Application/API, OT/ICS Device
+- **Security Impact:** Moderate
+- **Supplemental Guidance:** RA-9 is claimed partial as a slice disjoint by subject from the one the Protect pillar's Machine Learning domain already holds, where Robustness Requirements Definition and Robustness Threshold Validation Against Acceptance Criteria carry the writing and verifying halves of a single ML-scoped claim, namely how much the mission depends on a given model's output being correct. What is claimed here is the general criticality analysis across the program's systems, services, and data, performed to prioritize incident response rather than to set a model's robustness bar, and it is cited at the base because RA-9 has no enhancements in SP 800-53 Rev 5. CP-2 and CP-2(8) are deliberately not claimed even though identifying critical assets is nominally that enhancement's subject: the Recover domain's Contingency Planning capability owns the contingency plan (CP) and the availability-driven business impact analysis behind it, and the two determinations should be drawn from one shared asset register rather than two, a dependency stated here so the program does not rate the same asset twice on two scales that disagree. RA-2 is not claimed either, categorizing the system and its information types at the impact level being the Manage pillar's Security Categorization, whose determination bounds this rating rather than being replaced by it. Security Impact is Moderate rather than High because the rating enables correct prioritization without detecting, preventing, or containing anything itself, its absence producing a response that is slow in the wrong place rather than one that never happens.
+
 ##### Business Impact Classifications
+
+- **Description:** Rate every system, service, and data store in the inventory against a tiered criticality scheme that states for each tier the mission consequence it represents and the response commitment it carries, name an owner accountable for each rating, and record the scheme in the IRP.
+- **Control Type:** Process
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Annual)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's RA-9 (partial) mapping. Keep the scheme to three or four tiers with a stated expectation of how few assets belong in the top one, since a rating exercise in which every system owner declares their own system most critical has produced a flat list under a tiered name. The assets most consistently under-rated are the ones whose criticality is derivative rather than intrinsic, the identity platform, DNS, PKI, and the log pipeline itself doing nothing for the mission directly while everything the mission runs on stops without them. Ratings drift as the program changes, which is why the review is annual and keyed to the asset inventory rather than performed once at fielding, and it is coordinated with the Recover domain's contingency planning owner so both efforts read the same register.
+
 ##### Business Impact Scoring Integration into Incident Prioritization
-#### Automated Severity Scoring and Escalation [A]
-##### Severity Scoring Model Definition (impact × criticality × confidence)
-##### Automated Escalation Routing and Paging (severity-tiered) [A]
-##### Incident Response Metrics Dashboard (MTTD/MTTR, open incidents by severity, SLA compliance) [V]
+
+- **Description:** Expose the criticality rating as a field the incident platform reads from the asset inventory automatically, and make it an input the severity calculation consumes rather than a note in the record's body a responder is expected to notice.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity is the join between the rating its sibling produces, the enrichment that attaches it under Automated Context/Asset Enrichment, and the model that weighs it under Severity Scoring Model Definition, and none of the three delivers anything alone. A criticality scheme that lives in a spreadsheet is documentation rather than an input, and the distinction is what separates a program whose severities reflect mission consequence from one that agreed they should. Decide explicitly what an asset missing from the inventory scores, because defaulting an unknown asset to the lowest tier means the systems nobody tracked are also the ones nobody escalated. It is not tagged Automate, the framework excluding generic integration work from the discipline regardless of what the integrated systems then compute.
+
+#### Automated Severity Scoring and Escalation
+
+- **Description:** Severity assigned by whoever happens to be looking produces a queue ordered by analyst temperament, and it is why two structurally identical incidents draw a phone call at midnight and a ticket read on Tuesday. Compute severity from the incident's own attributes against a model the program agreed to in advance, route and page on the tier that model produces, and measure the outcome so response performance is a number the program can watch move rather than an impression it defends. What this outcome owns is the model, the routing decision, and the measurement; the channels a page travels over are fielded by the preceding Incident Preparation capability.
+- **NIST Control Mapping:** IR-4 (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Cyber-Physical System (OT/ICS), Air-Gapped/Isolated
+- **Affected Components:** Compute, Storage/Database, Identity Platform, Application/API
+- **Security Impact:** High
+- **Supplemental Guidance:** IR-4 is claimed partial at the base as a fourth slice, taken for the control's final clause alone, that the rigor of incident handling activities be comparable and predictable across organizational elements; a severity model fixed in advance and applied uniformly is what makes two structurally identical incidents receive the same handling whichever team received them, and no other outcome in the framework claims that clause. The three slices it is disjoint from each carry their own scope: the Protect pillar's Device and Infrastructure domain's Endpoint Response holds the endpoint-mechanism dimension, this domain's Incident Response Development holds the platform-specific procedure dimension, and the sibling Incident-Scoped Log Analysis and Investigation outcome holds the live detection and analysis phase. SI-4(12) is deliberately not reopened for the paging activity despite the enhancement's automated-alert language: it is already accounted for in full across two tracked-jointly partial slices, the Machine Learning domain's Production Abuse Monitoring and the Detect domain's SIEM Capabilities, the latter holding the program-wide alerting residual, and IR-6(1) is held by Incident Preparation's Automated Notification Workflows for the notification mechanism itself. What is added here is the determination of which tier an incident falls into and therefore which of those existing paths it takes, not a second alerting engine. IR-3(3) is likewise not extended to the metrics activity, that enhancement being held full by Incident Preparation's Incident Response Plan Testing and Exercises for exercise-derived measures, while what is measured here is live response performance. Deployment Type spans every environment because severity is a property of the incident rather than of the platform it occurred on, though in an isolated enclave the escalation path terminates inside the boundary and the dashboard is rendered from that enclave's own records.
+
+##### Severity Scoring Model Definition
+
+- **Description:** Define severity as an explicit function of the incident's assessed impact, the criticality of the assets it reaches, and the confidence that the detection is a true positive, fix the tier boundaries that function produces, and record the model, its thresholds, and its override path in the IRP.
+- **Control Type:** Process
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Annual)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's IR-4 (partial) mapping, the model being the instrument through which handling rigor becomes predictable rather than personal. Confidence earns its place as an explicit term because without one the model has no way to distinguish a high-impact certainty from a high-impact guess, and a program that omits it either pages on every unconfirmed detection or quietly discounts severity in ways nobody can audit. A model with no documented override will be overridden anyway, so name who may raise or lower a computed severity and require the reason on the record, which turns an override from a silent defeat of the model into evidence for revising it. Bind the top tier to the reporting deadlines the sibling capability's Regulatory/AO Incident Reporting Workflow and Timelines activity enumerated, so that declaring an incident at that tier starts the correct clock rather than leaving the two determinations to be reconciled later. The criticality term is supplied by the sibling Asset Criticality and Business Impact Assessment outcome and is not defined here.
+
+##### Automated Escalation Routing and Paging
+
+- **Description:** Wire the computed severity tier to the escalation path it selects so a scored record pages the on-call rotation, the response lead, or program leadership without a person deciding each time, and re-escalate automatically when a tier's acknowledgment window passes unanswered.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity is tagged Automate on the framework's substance-based test, resolving the discipline tag the outcome heading previously carried, because it removes the human relay between a scored incident and the person obliged to answer for it. It delivers over the channels Incident Preparation's Incident Notification Channel Configuration activity fields and through the integration its Monitoring Platform and Event Streaming Integration activity built, which is why no IR-6(1) or SI-4(12) claim is opened here and why what is configured is the tier-to-path mapping rather than a transport. Test the path for every tier rather than for one, since the highest tier is exercised least often in normal operation and is the one whose silent failure costs most, and verify it again after any change to the on-call roster or the paging vendor's configuration.
+
+##### Incident Response Metrics Dashboard
+
+- **Description:** Build the view the security organization and program leadership read incident performance from, covering mean time to detect and to respond, open incidents by severity and by age, and adherence to the acknowledgment and reporting commitments each tier carries.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Visualize
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity is the capability's Visualize instance, resolving the tag the heading previously carried, and it is distinct from the Detect domain's SIEM Capabilities Dashboard Monitoring activity, which renders the alert queue and ingestion health while these views render what the program did with the incidents that queue produced. Mean time to detect is only meaningful when the discovery timestamp was captured at record creation rather than reconstructed afterward, which is a direct dependency on this capability's Automated Incident Ticket Creation from Correlated Detection Alerts activity and the reason that field is named there. Age of open incidents by severity is the measure that exposes the failure the averages hide, a program with a good mean time to respond and three top-tier incidents open for a month having a staffing problem rather than a tooling one. These measures feed the systemic lessons learned process in the following capability and are kept separate from the exercise-derived measures Incident Response Plan Testing and Exercises produces under IR-3(3), the difference between them being whether the program found the defect or an adversary did.
+
 ### Incident Containment, Recovery, and Lessons Learned
 #### SOAR Capabilities [A]
 ##### SOAR Playbook Development and Automation Configuration [A]
