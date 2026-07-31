@@ -993,29 +993,263 @@ No detection is better than the record it reads, and that record either existed 
 - **Cost:** One-Time: High; Recurring: Moderate
 - **Time Estimation:** Medium-term (3–6 months)
 - **Supplemental Guidance:** This activity carries part of the outcome's AU-12 (partial) mapping and stays distinct from the OT protocol collection above because the problem is a different one: an industrial protocol is captured off the wire and decoded, while a legacy IT system emits a record it considers complete in a format written before the enterprise pipeline existed, so the examples its heading previously carried as a parenthetical now sit in the Description where the distinction is visible. Collection frequently needs a physical intermediary, a terminal server for a serial console or a scheduled export for a historian, and that intermediary becomes part of the audit path whose own availability has to be watched or the source goes quiet without anyone noticing. Its applicability is narrower than the outcome's other two activities, reaching wherever a legacy IT system exists rather than requiring a process segment, and it is Level 2 because the mandatory record classes are met by the modern estate's own logging while this recovers what the systems predating it would otherwise contribute nothing to.
+
 ### SIEM Platform
+
+Every detection rule and every log source in this domain rests on something underneath them that is already collecting, still holding what it collected, and unaltered since it arrived. SIEM Platform is that substrate: the aggregation platform and its source connections, the retention tiers and periods the program's investigation window requires, the tamper-evidence and duty separation that make a retained record worth reading, and the time discipline without which records drawn from different systems cannot be placed in order. What it owns is platform mechanics rather than detection content, which is why the sibling Intelligent Detection Systems and Comprehensive Logging capabilities each defer retention, audit-log integrity, cross-repository correlation, and time synchronization to this capability by name instead of solving them locally.
+
 #### SIEM Capabilities
+
+- **Description:** A program that has centralized its telemetry but connected only half of it, or connected all of it and written no rules over it, has bought storage rather than detection. Stand up the platform, connect each source class the sibling Comprehensive Logging capability generates, configure the correlation and alerting engine that reads across those sources into one time-ordered trail, automate the actions a matched rule triggers, present the result on the views the security organization actually works from, and integrate the platform's AI-assisted analysis where it reduces triage load rather than creating a second queue nobody reads. What is built here is the machinery; the detection content it executes belongs to the sibling Intelligent Detection Systems capability.
+- **NIST Control Mapping:** AU-6 (partial), AU-6(1) (full), AU-6(3) (full), AU-7 (full), AU-7(1) (full), AU-12(1) (partial), SI-4(12) (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Cyber-Physical System (OT/ICS), Air-Gapped/Isolated
+- **Affected Components:** Compute, Storage/Database, Identity Platform, Network Infrastructure, Application/API, Endpoint/Workstation, OT/ICS Device
+- **Security Impact:** High
+- **Supplemental Guidance:** AU-6(1) and AU-6(3) are claimed full and are claimed here by prior reservation recorded in three places: the sibling Intelligent Detection Systems capability's Identity Threat Detection, which holds AU-6 partial at the base for the identity record class and names this capability for the automated review integration and the cross-repository correlation; the Device and Infrastructure domain's Endpoint Response, whose Extended Detection and Response (XDR) activity declines AU-6(3) on the ground that program-wide audit-record correlation is this capability's; and the Machine Learning domain's Production Abuse Monitoring, which records the same reservation. AU-6(1) is carried by AI-Powered Analysis Integration together with Detection/Correlation Rule Configuration, the enhancement asking that review, analysis, and reporting be integrated through automated mechanisms rather than performed by hand over exported extracts, and AU-6(3) is carried by Data Source Connections and Detection/Correlation Rule Configuration, which together correlate records held in repositories that were never designed to be read against one another. AU-6 is additionally claimed partial at the base as the second slice of the control, split by record class in the same way this domain splits AU-12: Identity Threat Detection holds the identity record class, and this outcome holds the platform-executed review, analysis, and reporting across every other class the pipeline carries, the two tracked jointly to demonstrate AU-6 in full. That second claim does not reopen the detection-content boundary, since what is claimed is the review mechanism and its reporting path rather than the rules that say what unusual looks like, which the sibling capability authors. AU-7 and AU-7(1) are claimed full and are the framework's first citations of that control: AU-7(1) for the ability to process, sort, and search records by field, which is the query surface an investigation is actually conducted through, and the AU-7 base for the report generation built on it and for the preservation of the original record content and time ordering alongside the normalized copy, a property the sibling Audit Log Integrity Protection outcome then protects but does not itself create. AU-12(1) is claimed partial for the compilation half of the enhancement, the assembly of a system-wide audit trail from every source class, and it is the claim the sibling Comprehensive Logging capability's Infrastructure and Identity Logging outcome left open by name; the time-correlation-tolerance half sits with the sibling Time Synchronization outcome and the two are tracked jointly. SI-4(12) is claimed partial as the program-wide residual the Machine Learning domain's Production Abuse Monitoring explicitly reserved for the Operate pillar's SIEM alerting when it took the ML-serving slice, and it is disjoint from that claim by scope rather than by mechanism. No AU-12 base claim is opened, record generation being the sibling Comprehensive Logging capability's across all nine of its claimants, and no IR-family claim is opened either, incident handling belonging to this pillar's Respond domain and the endpoint response mechanisms to the Device and Infrastructure domain's Endpoint Response. Cyber-Physical System (OT/ICS) is included in Deployment Type because the normalized OT telemetry that capability's OT/Legacy Telemetry Ingestion and Normalization outcome produces is connected, correlated, and alerted on here alongside IT telemetry, an operation performed on collected records that touches no controller.
+
 ##### SIEM Platform Deployment
+
+- **Description:** Field the SIEM platform itself, sizing its ingestion, indexing, and query capacity against the daily volume the program's source classes actually produce and placing an instance wherever an enclave cannot route its records outward.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Extensive
+- **Cost:** One-Time: High; Recurring: Extensive
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This activity carries part of the outcome's AU-7 (full) and AU-7(1) (full) mappings, the platform being what provides the reduction, report generation, and field-level search capability those cite. Sizing is done against measured volume rather than an estimate, because the ingestion tier is licensed per unit of data on nearly every product and a program that under-sized it discovers the fact by having sources silently dropped at the point where it most needs them. An air-gapped or otherwise isolated enclave needs its own instance rather than a connection to the enterprise one, which makes the platform a per-boundary cost and is the single largest driver of the recurring rating here.
+
 ##### Data Source Connections
+
+- **Description:** Connect every source class the sibling Comprehensive Logging capability generates to the platform, and verify for each connection that records arrive parsed onto the common schema with their entity fields resolved rather than as unparsed text.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** High
+- **Cost:** One-Time: Moderate; Recurring: Moderate
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This activity carries part of the outcome's AU-6(3) (full) and AU-12(1) (partial) mappings, since records cannot be correlated across repositories or compiled into one trail until each repository has an active connection delivering them in a comparable form. A connector that ingests but does not parse is the failure that looks like success on a coverage report: the data is present, the volume is billed, and no rule can read it. Whether a connected source is still delivering is not this activity's to watch, the sibling Audit Log Integrity Protection outcome's Audit Processing Failure and Silent-Source Alerting owning that question for every connection made here.
+
 ##### Detection/Correlation Rule Configuration
-##### Response Action Automation [A]
-##### Dashboard Monitoring [V]
-##### AI-Powered Analysis Integration [A]
+
+- **Description:** Configure the platform's correlation engine, rule thresholds, suppression windows, and alert routing so that a matched rule raises an alert to the security organization with the records that produced it attached and the destination it is routed to already decided.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** High
+- **Cost:** One-Time: Moderate; Recurring: Moderate
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries part of the outcome's AU-6 (partial), AU-6(1) (full), and AU-6(3) (full) mappings and part of its SI-4(12) (partial) mapping, the engine performing the review across repositories and the routing being the automated alert to organizational personnel the enhancement names. The boundary against the sibling Intelligent Detection Systems capability is worth stating plainly because the two are adjacent: that capability's Correlated Threat Detection and Analytics authors the detection logic and deploys it through its own version-controlled pipeline, while what is configured here is the engine that runs it, the thresholds it evaluates against, and the path an alert takes once raised. It is not tagged Automate, the framework excluding generic configuration and definition activities from the discipline regardless of what the configured system then does automatically.
+
+##### Response Action Automation
+
+- **Description:** Enable the response actions a matched rule may take on its own, covering enrichment, ticket creation, tagging, suppression, and notification, and bound explicitly which of them are permitted to fire before an analyst has read the alert.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** High
+- **Cost:** One-Time: Moderate; Recurring: Moderate
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This activity carries the remainder of the outcome's SI-4(12) (partial) mapping and is tagged Automate on the framework's substance-based test, the actions replacing analyst effort that would otherwise be spent on the mechanical part of every alert. No IR-family citation is taken: the Device and Infrastructure domain's Endpoint Response holds IR-4(1) for the automated investigation and remediation its agent performs on a device, and the playbooks, containment procedures, and approval gates that decide when a response fires belong to this pillar's Respond domain, so the actions configured here stop at enrichment, ticketing, and notification unless that domain's procedures authorize more. Actions touching OT or safety-critical systems are excluded from automation outright and routed to the Respond domain's human-in-the-loop path, on the same basis the Network and Environment domain applies to containment of a process segment.
+
+##### Dashboard Monitoring
+
+- **Description:** Build the platform views the security organization works from, covering the live alert queue and its aging, ingestion health and volume per connected source, and the summary of detection and response posture that leadership reads.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Visualize
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the report-generation dimension of the outcome's AU-7 (full) mapping and part of its AU-7(1) (full) mapping, a saved view over searchable fields being the form audit record reduction actually takes on a modern platform. It is the capability's designated Visualize instance and is distinct from the sibling Intelligent Detection Systems capability's Detection Coverage/MITRE ATT&CK Mapping Visualization Dashboard, which renders what the program is able to detect while these views render what it is detecting and whether the data behind that is arriving. The ingestion-health view is the one that earns its place fastest, because it makes a source class that stopped delivering visible to the same people who would otherwise read its absence as quiet.
+
+##### AI-Powered Analysis Integration
+
+- **Description:** Integrate the platform's AI-assisted analysis into the triage path, scoping what it may summarize, correlate, and recommend, and requiring that every assertion it makes is traceable to the underlying records before an analyst acts on it.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 3 (Optimal, best practice beyond minimum ATO requirements)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: High
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the core of the outcome's AU-6(1) (full) mapping, the enhancement's concern being the integration of review and analysis through automated mechanisms, and it is tagged Automate as a named automation-engineering practice. A summary an analyst cannot trace back to the records it was drawn from is a second unreviewed queue rather than a reduction in one, which is why traceability is a scoping requirement here and not a preference. Where the assistant is a model the program hosts rather than a feature the platform vendor operates, it is governed as a fielded model under the Protect pillar's Machine Learning domain rather than as a SIEM setting, and where the enclave has no route to a vendor service the activity does not apply at all, which is why it is Level 3 and why the recurring cost is rated against consumption-metered pricing.
+
 #### Log Retention Strategy
-##### Tiered Storage Routing (hot/cold tier assignment)
+
+- **Description:** Records cost money every day they are held and are worth nothing on the day an investigation asks for one that was already deleted, and retention is where those two facts get reconciled deliberately rather than by whatever the platform's default was. Decide how long each record class must remain queryable, move records between hot, cold, and archive tiers as they age, forward to the downstream systems that need their own copy without letting the forwarded copy become the only one, and hold alerts and detection results on a clock of their own rather than the raw telemetry's. The periods themselves are AO-facing determinations and belong in the CMP alongside the program's other configuration decisions.
+- **NIST Control Mapping:** AU-4 (full), AU-4(1) (full), AU-11 (full), AU-11(1) (full)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Cyber-Physical System (OT/ICS), Air-Gapped/Isolated
+- **Affected Components:** Storage/Database, Compute, Application/API
+- **Security Impact:** High
+- **Supplemental Guidance:** AU-11 is claimed full and lands here by reservation from three outcomes that each declined it for the same reason: the sibling Comprehensive Logging capability's Infrastructure and Identity Logging outcome and its Identity Log Retention Extension activity, which contribute an identity-specific period and name this outcome for the program-wide obligation, and the Machine Learning domain's Training Job Audit Logging, which contributes a period matched to the service life of the models a run produced and records that program-wide audit retention is the Operate pillar's. Those source-specific periods are floors this outcome sets the program-wide policy above rather than competing claims, and they are the reason the claim can be full here without leaving them stranded. AU-11(1) is claimed full for the archive tier's retrieval capability, cited alongside the base per the framework's enhancement-preference rule because the base's obligation to retain and the enhancement's obligation to still be able to read what was retained fail independently of each other. AU-4 is claimed full for the allocation of storage capacity sufficient to meet those periods, which is what tiering is for, and AU-4(1) is claimed full for the off-load of records onto systems other than the ones audited; both are framework-first citations. The capacity warning that AU-5(1) requires is not claimed here, sitting with the sibling Audit Log Integrity Protection outcome's Audit Processing Failure and Silent-Source Alerting activity alongside the rest of the audit-failure alerting. Cyber-Physical System (OT/ICS) is included in Deployment Type because normalized OT telemetry is retained on these same tiers under these same periods, and OT record classes frequently carry the longest of them, a process-safety investigation reaching back further than an IT intrusion investigation typically does.
+
+##### Tiered Storage Routing
+
+- **Description:** Assign each record class to a hot, cold, or archive tier according to how long it stays worth querying interactively, configure the platform to move records between tiers automatically as they age, and document the tier boundaries and their basis in the CMP.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: High
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's AU-4 (full) mapping, tiering being the mechanism by which capacity is allocated to meet a retention requirement that hot storage alone could not fund. The boundary that matters is the hot-to-cold one, since it is set by how far back a live investigation reaches without an analyst having to ask for a restore, and a boundary drawn purely on cost reliably lands inside that window. Rehydration latency and per-query cost are properties of the cold and archive tiers to be measured before the boundary is chosen, not discovered during the first incident that needs them.
+
 ##### Long-Term/Archive Retention Policy Configuration
-##### External Forwarding (to downstream systems, e.g., data lake, third-party archive)
+
+- **Description:** Set the retention period each record class must meet against the program's investigation window and its AO-approved and regulatory obligations, configure the archive tier to enforce that period, and record each period and its basis in the CMP.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: High
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's AU-11 (full) and AU-11(1) (full) mappings. Long-term retrievability is a format and key-availability problem at least as much as a storage one: an archive written in a schema the current platform no longer parses, or encrypted under a key rotated out of existence, has been deleted by a slower route, so a periodic restore-and-read test is what turns the enhancement's claim into something demonstrable. Where the program's retention obligation exceeds the platform vendor's maximum configurable period, the residual is met through the sibling External Forwarding activity's destination rather than by shortening the period to what the product supports.
+
+##### External Forwarding
+
+- **Description:** Forward the record classes downstream systems require to their destinations, such as the program's data lake, a mission partner's archive, or a third-party retention service, and verify that each destination retains what it received before treating the forward as satisfying any retention obligation.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Moderate
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's AU-4(1) (full) mapping, the enhancement's point being that records held only on the system that produced them are within reach of whoever compromised it. A forwarding configuration is not a retention control until the destination's own retention has been confirmed, because a downstream analytics platform commonly keeps far less than the security pipeline does and the program discovers the difference only when both copies are gone. In an air-gapped or isolated enclave the forward is a reviewed transfer through the program's approved cross-domain path rather than a network route, which changes its cadence from continuous to whatever that path supports and makes the transfer itself an auditable event.
+
 ##### Security Alert and Detection Data Retention/Archival Policy
+
+- **Description:** Decide how long alerts, incident records, detection results, and analyst dispositions are kept independently of the raw telemetry that produced them, and document the period, its basis, and what each retained alert must carry in the CMP.
+- **Control Type:** Documentation
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Periodic (Annual)
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity contributes the detection-data dimension of the outcome's AU-11 (full) mapping and is separated from the raw-telemetry periods above because the two are answering different questions: an alert raised eighteen months ago is frequently the reason someone wants telemetry that was aged out at twelve, which means the alert record has to be readable on its own and carry enough context to stand without the records behind it. Detection data is also a fraction of the volume, so a longer period costs little and is the cheapest lever the program has on its own investigative reach. Incident case records are retained on the terms this pillar's Respond domain sets under the IRP rather than on this period, and where the two differ the longer governs.
+
 #### Audit Log Integrity Protection
+
+- **Description:** An audit record answers a question only if nobody with a reason to lie could have changed it first, and the party best placed to change it is an administrator of the system that holds it. Lock the centralized store so records can be neither modified nor deleted before their retention period expires, separate administration of the logging platform from administration of the systems it audits, and alert when the logging function itself fails, fills, or falls silent at a source that should still be reporting. These protections are applied at the destination the program's records converge on, which is the one place an adversary or an insider can reach in order to change the record everywhere at once.
+- **NIST Control Mapping:** AU-5 (full), AU-5(1) (full), AU-9 (partial), AU-9(2) (full), AU-9(3) (partial), AU-9(4) (full)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Cyber-Physical System (OT/ICS), Air-Gapped/Isolated
+- **Affected Components:** Storage/Database, Identity Platform, Compute, Application/API
+- **Security Impact:** High
+- **Supplemental Guidance:** AU-9 is claimed partial at the base, scoped to the centralized destination and to the logging tooling that manages it, and it is the claim the sibling Comprehensive Logging capability's Log Storage Operations activity declined and named this outcome for; the residual sits with the two Protect-pillar outcomes that protect their own source-side stores before records reach the pipeline, and the set is tracked jointly. AU-9(2) is claimed full for holding the repository on a system separate from the systems being audited, the framework's first citation of that enhancement and the completion of the routing those source-side activities begin. AU-9(3) is claimed partial as a third disjoint slice of the enhancement, the first two being the Application domain's Approver and Reviewer Audit Log for code review and approval records and the Machine Learning domain's Training Job Audit Logging for training-run records, both of which state that program-wide audit protection and retention are the Operate pillar's subject; this slice covers the cryptographic protection of the centrally held records for every other source class the sibling Comprehensive Logging capability generates, which is the general population those two narrow claims were carved out of. AU-9(4) is claimed full for the duty separation, the enhancement authorizing management of audit logging functionality to only a subset of privileged users, and AU-9(6) is deliberately not claimed: read-only access to audit information addresses who may read the records, while what is enforced here is who may administer the function, and a program tailoring AU-9(6) in would map it onto the same activity rather than a new one. AU-5 and AU-5(1) are claimed full for the audit-failure alerting and the storage-capacity warning, and the silent-source watch this outcome adds beyond the enhancements' literal text is what the sibling capability's two Consistent Logging Coverage Enforcement activities deferred here by name. AU-5(2) is not separately claimed, the alerting timeframe the AO sets on the base already carrying the program's near-real-time expectation. Cyber-Physical System (OT/ICS) is included in Deployment Type on the strength of the silent-source watch, which covers the OT collection path and is the most consequential place it applies: a terminal server or a scheduled historian export is a single point of failure with no error channel of its own, so its silence is indistinguishable from a quiet process segment until something asks.
+
 ##### Write-Once/Immutable Log Storage Configuration
+
+- **Description:** Configure the centralized log store with an immutability or retention lock that prevents modification and deletion of a record before its retention period expires, including by the account that administers the store itself, and bind stored records cryptographically so that later alteration is detectable.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Moderate
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's AU-9 (partial), AU-9(2) (full), and AU-9(3) (partial) mappings. A retention lock that a sufficiently privileged account can shorten is not immutability, which is why the distinction between a governance-mode and a compliance-mode lock is the substantive configuration decision here rather than a vendor detail: only the latter binds the account that set it. Cryptographic binding is what remains meaningful when the platform is operated by the same organization whose systems it audits, since an integrity property that depends on the operator not tampering answers nothing about the operator.
+
 ##### Log Administrator and System Administrator Duty Separation
+
+- **Description:** Restrict administration of the logging platform, its retention settings, and its collection configuration to a role held only by people who hold no administrative rights on the systems being audited, and record the separated roles and the break-glass exception in the CMP.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's AU-9(4) (full) mapping. The separation has to be verified as an effective-permissions question rather than a role-assignment one, because the ordinary cloud tenant grants its global administrator implicit authority over the log workspace as well as over everything the workspace watches, and a role diagram showing two distinct groups is silent about that path. Break-glass access to the logging platform is retained rather than eliminated, since a program that can lock itself out of its own audit trail has traded one integrity failure for an availability one, and every use of it alerts through the sibling Audit Processing Failure and Silent-Source Alerting activity.
+
 ##### Audit Processing Failure and Silent-Source Alerting
+
+- **Description:** Alert the security organization when the logging pipeline fails, when its allocated storage volume approaches capacity, and when a source that reported yesterday has stopped reporting today, and decide for each case what the platform does next.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's AU-5 (full) and AU-5(1) (full) mappings. The silent source is the harder of the two halves by a wide margin: a pipeline failure announces itself with an error, while a source that simply stopped emitting produces nothing at all, so detection has to be built as a per-source expectation of arrival with its own cadence rather than as an error to catch. The response that the AU-5 base's second part requires is a real decision and not a formality, since an isolated enclave whose log volume is full must choose between overwriting its oldest records and halting the function generating them, and that choice belongs in the CMP made deliberately in advance rather than by whoever is on shift. Every connection the sibling SIEM Capabilities outcome's Data Source Connections activity establishes becomes a source this activity is expected to watch, which is the coupling that keeps a decommissioned source from being indistinguishable from a suppressed one.
+
 #### Time Synchronization
+
+- **Description:** Two records of one event, drawn from two systems whose clocks differ by four minutes, describe two events, and no correlation rule written over them will ever conclude otherwise. Discipline every clock in the estate against a common authoritative source, operate the program's own time service where an external one cannot be reached or accredited, hold timestamps to a single format and granularity as records are written, and watch for the drift that returns quietly whenever a host loses its synchronization path. Without this outcome the platform's time ordering exists but means nothing, and the audit trail it produces cannot support the reconstruction it was retained for.
+- **NIST Control Mapping:** AU-8 (full), AU-12(1) (partial), SC-45 (full), SC-45(1) (full), SC-45(2) (full)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Cyber-Physical System (OT/ICS), Air-Gapped/Isolated
+- **Affected Components:** Compute, Endpoint/Workstation, Network Infrastructure, Identity Platform, OT/ICS Device
+- **Security Impact:** High
+- **Supplemental Guidance:** SC-45, SC-45(1), and SC-45(2) are the framework's first citations of that control and are where SP 800-53 Rev 5 relocated the synchronization obligation that Rev 4 carried as AU-8(1) and AU-8(2), which is why the synchronization activities cite the SC-45 family while AU-8 is cited only for the obligation its base still holds. AU-8 is claimed full and cited bare, its Rev 5 enhancements having been withdrawn and incorporated elsewhere, matching the framework's rule for a control with no current enhancements; what it obliges is that timestamps are generated from internal clocks, use UTC or an explicit offset, and meet a stated granularity, which is Timestamp Format Validation's whole subject. SC-45 and SC-45(1) are claimed full across the Windows, Linux, and NTP activities together with the drift monitoring that closes the enhancement's compare-and-synchronize loop, and SC-45(2) is claimed full for the designated secondary source; where an isolated enclave cannot place its secondary in a different geographic region, that parameter is tailored by the AO to separate power and network paths within the boundary rather than treated as unmet. AU-12(1) is claimed partial for the tolerance half of the enhancement, the compilation half sitting with the sibling SIEM Capabilities outcome, the two tracked jointly on the reasoning that an audit trail is time-correlated to within a tolerance only when a tolerance is enforced at the clocks and verified at the platform. Cyber-Physical System (OT/ICS) is included in Deployment Type because process equipment is precisely the population whose clocks drift furthest and are corrected least often; the controllers that cannot be disciplined at all are handled by recording the observed offset at ingest, which is the sibling Comprehensive Logging capability's OT/Legacy Telemetry Ingestion and Normalization outcome's work, rather than by treating an undisciplined timestamp as correct. The Windows and Linux activities are separate because the mechanisms and their failure modes genuinely differ, not because the operating systems do.
+
 ##### Windows Time Sync
+
+- **Description:** Configure the Windows estate to take time from the domain hierarchy's authoritative root, and configure that root to synchronize against the program's designated authoritative source rather than against its own virtualization host.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries part of the outcome's SC-45 (full) and SC-45(1) (full) mappings. The failure specific to this platform is the virtualized domain controller that holds the forest's time role while quietly taking its own time from the hypervisor's integration service, which produces a hierarchy that is perfectly self-consistent and wrong by whatever the host is wrong by. Domain-joined members inherit correctly once the root is right, so the whole of the effort here is at the root and in confirming that no member has been given a manual override.
+
 ##### Linux Time Sync
+
+- **Description:** Point the Linux and container-host estate at the program's designated authoritative source through a single managed client, and disable or remove the competing time daemons a distribution ships enabled by default.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries part of the outcome's SC-45 (full) and SC-45(1) (full) mappings. Two synchronization clients running against different sources on the same host is the characteristic defect here, and it presents as intermittent rather than constant offset, which makes it far harder to attribute than a host that is simply wrong. Containers take the host kernel's clock and cannot be synchronized independently, so coverage is counted per host rather than per workload, and a cloud instance defaulting to its provider's link-local time service satisfies this activity only where the program has designated that service authoritative.
+
 ##### Custom NTP Servers
+
+- **Description:** Stand up the program's own stratum time servers where an external or provider-operated source cannot be reached or accredited, designate a primary and a secondary on separate power and network paths, and point the estate's clients at both.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's SC-45(2) (full) mapping and part of its SC-45(1) (full) mapping. The isolated enclave is the case this activity exists for, since it has no route to an external time source and needs a locally disciplined reference such as a GPS-backed or oscillator-backed appliance to be authoritative at all. Authenticate the time protocol wherever the platform supports it, because unauthenticated synchronization is straightforward to spoof and a shifted clock defeats the audit trail's ordering and certificate validity checking at the same time. It is Level 2 rather than Level 1 because a program with a reachable accredited source meets the obligation through that source and needs no server of its own.
+
 ##### Timestamp Format Validation
+
+- **Description:** Verify that every source writes timestamps in UTC or with an explicit offset and at the granularity the program requires, and normalize at ingest the sources that do neither.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's AU-8 (full) mapping. Local time written without an offset is the most common defect by a wide margin and the most deceptive, because it is invisible in a single-site test and produces an hour of apparently reordered events at every daylight-saving boundary and between every pair of enclaves in different zones. Granularity matters wherever ordering within a second decides which of two events caused the other, which is most of what a lateral-movement reconstruction turns on, and a source recording only whole seconds is worth knowing about before an investigation depends on it.
+
 ##### Time Drift Monitoring
+
+- **Description:** Measure each host's clock offset against the authoritative source continuously, alert when a host exceeds the tolerance the program's correlation depends on, and record that tolerance and its basis in the CMP.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the compare-and-synchronize half of the outcome's SC-45(1) (full) mapping and the whole of its AU-12(1) (partial) mapping, a tolerance being a claim about the audit trail only once something measures against it. The tolerance is derived from what correlation actually needs rather than from what the synchronization protocol can achieve, and the two are rarely the same number. Drift returns quietly whenever a host loses its synchronization path, a firewall change blocking the time protocol being the ordinary cause, which is why this is a standing measurement rather than a verification performed once at fielding and treated as settled.
+
 ## Respond
 
 Respond takes the findings that Detect produces and turns them into coordinated actions that contain, investigate, and neutralize threats before they affect mission capability. The domain is organized around three phases — incident preparation, incident detection, analysis, and investigation, and incident containment, recovery, and lessons learned — governed throughout by the incident response plan (IRP). Preparation establishes the standing capability, including team structure and training, security contacts, and automated notification workflows. The middle phase handles live incidents through automated ticket creation and enrichment, incident-scoped log analysis, evidence preservation, impact assessment, and severity-based escalation. The final phase executes containment and eradication through SOAR automation and isolation procedures, while reserving human approval for OT and safety-critical actions where automated response carries operational risk. A systemic lessons learned process closes each cycle, feeding improvements back into preparation so the program's response capability matures over time; the IRP is where the procedures each phase produces are consolidated into one authoritative document.
