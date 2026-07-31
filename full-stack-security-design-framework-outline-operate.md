@@ -1255,25 +1255,218 @@ Every detection rule and every log source in this domain rests on something unde
 Respond takes the findings that Detect produces and turns them into coordinated actions that contain, investigate, and neutralize threats before they affect mission capability. The domain is organized around three phases — incident preparation, incident detection, analysis, and investigation, and incident containment, recovery, and lessons learned — governed throughout by the incident response plan (IRP). Preparation establishes the standing capability, including team structure and training, security contacts, and automated notification workflows. The middle phase handles live incidents through automated ticket creation and enrichment, incident-scoped log analysis, evidence preservation, impact assessment, and severity-based escalation. The final phase executes containment and eradication through SOAR automation and isolation procedures, while reserving human approval for OT and safety-critical actions where automated response carries operational risk. A systemic lessons learned process closes each cycle, feeding improvements back into preparation so the program's response capability matures over time; the IRP is where the procedures each phase produces are consolidated into one authoritative document.
 
 ### Incident Preparation
+
+Everything the rest of this domain does at speed rests on decisions made slowly and in advance: who leads, what the procedure says to do on which platform, which channel the page arrives on and who is obliged to answer it, and which clock started running the moment the incident was discovered. Incident Preparation is that standing readiness layer, spanning the platform-specific handling procedures and the tooling they execute through, the response team and the training that makes its members useful on this program's systems rather than on incident response in the abstract, the exercises that test both before an adversary does, the contact records external providers reach the program through, and the internal notification and external reporting paths a declared incident travels. Every determination made here is consolidated by the domain's final capability into the incident response plan (IRP), which is where the plan-and-policy obligations IR-1 and IR-8 carry are met, so no outcome in this capability restates them.
+
 #### Incident Response Development
+
+- **Description:** A responder opening a cloud provider's console for the first time during an incident is learning the platform and containing the intrusion at once, and will do neither well. Write the handling procedures for the incident types the program's cloud platforms actually generate, naming for each the console, API, and log actions that carry it from triage through containment, eradication, and recovery, and wire the provider's own threat protection service into that procedure so its findings and its response actions are reachable from where responders already work. What this outcome produces is the executable, platform-specific procedure; the platform-independent handling policy it runs under belongs to the domain's Incident Response Plan (IRP) outcome.
+- **NIST Control Mapping:** IR-4 (partial)
+- **Deployment Type:** Cloud, Hybrid
+- **Affected Components:** Compute, Storage/Database, Identity Platform, Network Infrastructure, Application/API
+- **Security Impact:** High
+- **Supplemental Guidance:** IR-4 is claimed partial at the base as a second slice of the control, split by dimension from the slice the Protect pillar's Device and Infrastructure domain already holds: that domain's Endpoint Response owns the endpoint-mechanism dimension and records in its own guidance that the process, orchestration, and program-wide incident lifecycle belong to the Operate pillar's Respond domain, which is the obligation this outcome takes up at the procedure layer. What the base control requires is an incident handling capability covering preparation, detection and analysis, containment, eradication, and recovery, and a procedure naming the actions each of those phases takes on the platform it will be executed against is the form that capability takes in practice rather than an assertion that one exists. The claim is partial because the live handling, containment, and lessons-learned dimensions sit with this domain's later capabilities, which are still bare, and none of the enhancements Endpoint Response holds, IR-4(1), IR-4(4), IR-4(5), and IR-4(12), is reopened here; IR-4(11) is claimed by the sibling Incident Response Team Structure and Training outcome as a distinct enhancement rather than as a second base claim. No SI-4 citation is taken for the integration activity, since enabling and tuning the provider's detection service is the Detect domain's Platform-Native Threat Detection, which holds SI-4 and SI-4(2) for exactly that, and what is added here is the path from a finding that service raises to the procedure that acts on it. Deployment Type is Cloud and Hybrid because both activities are written against a cloud service provider's own incident tooling, whose console actions, API calls, and log locations differ enough between providers that a generic runbook cannot be executed; the on-premises, isolated, and control-system estate responds through the mechanisms the Protect pillar's Device and Infrastructure and Network and Environment domains field, under procedures the IRP consolidates rather than through a second set of cloud-shaped runbooks.
+
 ##### Cloud Platform-Native Incident Response Runbook Development
+
+- **Description:** Write a runbook for each incident type the program's cloud platforms actually produce, naming in each the provider console and API actions that triage, contain, collect evidence from, eradicate on, and restore the affected resource, and version every runbook alongside the IRP it executes under.
+- **Control Type:** Documentation
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Annual)
+- **Level of Effort:** High
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This activity carries the core of the outcome's IR-4 (partial) mapping, the procedures being what a handling capability is demonstrated through. Scope the set by what the environment produces rather than by an exhaustive taxonomy: a compromised access key, an exposed storage container, an unauthorized compute workload, and a control-plane privilege escalation each earn a runbook, while a catalog covering every conceivable incident ages into a document nobody trusts. Each runbook names the account, role, and permission a responder needs to execute it, because finding out mid-incident that the engineer on call cannot perform the containment step is a preparation failure rather than a response one.
+
 ##### Cloud-Native Threat Protection Platform Integration
+
+- **Description:** Connect the cloud provider's native threat protection service into the response path by binding its findings and case objects to the program's incident record and enabling the response actions the runbooks invoke, so responders work from one place rather than from each provider's console in turn.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Moderate
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the remainder of the outcome's IR-4 (partial) mapping, supplying the tooling half of the handling capability whose procedural half the runbooks describe. The boundary against the Detect domain's Platform-Native Threat Detection is deliberate and narrow: that outcome turns the provider's detection service on and tunes what it reports, while this one connects what it reports to the procedure that acts on it, which is why no SI-4 claim is reopened. It is not tagged Automate, the framework excluding generic integration and configuration work from the discipline regardless of what the connected platform then does on its own, and it is Level 2 because a program whose responders open each provider console directly still satisfies the mandatory handling obligation, only more slowly and with more room for a missed step.
+
 #### Incident Response Team Structure and Training
+
+- **Description:** An incident worked by two people who each assume the other is leading produces discussion rather than decisions, and a responder taught incident response in the abstract still does not know where this program's logs live or who can approve isolating a production system. Name the response team as a standing structure with roles, decision authorities, on-call coverage, and escalation paths settled before they are needed, and train each role against the program's own systems, runbooks, and reporting deadlines. The structure and its authorities are recorded in the IRP; what this outcome owns is making the determination and building the training on top of it.
+- **NIST Control Mapping:** IR-2 (full), IR-4(11) (full)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Cyber-Physical System (OT/ICS), Air-Gapped/Isolated
+- **Affected Components:** Compute, Storage/Database, Identity Platform, Network Infrastructure, Endpoint/Workstation, Application/API, OT/ICS Device
+- **Security Impact:** High
+- **Supplemental Guidance:** IR-2 is claimed full and is the framework's first citation of the control, whose obligation is training consistent with assigned roles and responsibilities, delivered within a defined period of assuming a role, repeated on a defined cycle, and refreshed when the system changes; all four dimensions are carried by Develop Team Training. IR-4(11) is claimed full for the establishment and maintenance of an integrated incident response team, cited at the enhancement rather than as a second claim on the IR-4 base the sibling Incident Response Development outcome holds, because the enhancement's subject is the team itself rather than the handling of any particular incident. AT-3 is deliberately not claimed even though role-based training is nominally its subject: IR-2 is the purpose-built control for this population, and the Manage pillar's Policy and Awareness capability holds the program's general role-based training obligation through its Role-Based Specialized Training activity, which the training built here feeds rather than duplicates. Cyber-Physical System (OT/ICS) is included in Deployment Type because the operations and engineering staff who would act on a control-system incident are part of the team this outcome names and need training written against process equipment rather than against enterprise systems, which is the training gap programs discover during their first OT exercise.
+
 ##### Organize Team Structure
+
+- **Description:** Name the response team's roles, the authority each holds to direct containment, notification, or system shutdown, the on-call coverage that keeps every role reachable outside business hours, and the escalation path between them, and record the result in the IRP.
+- **Control Type:** Process
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Annual)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's IR-4(11) (full) mapping, and the enhancement is what makes it a control obligation rather than the uncited organizational scaffolding it would otherwise be. The deployability the enhancement asks for is worth reading literally in a program whose facilities are access-controlled: a responder who cannot be admitted to the facility holding the affected system is not deployable to it within any time period, so coverage is planned per facility and per enclave rather than as one roster. Authority is the part most often left implicit and the part an incident tests first, since the decision to isolate a production system or to notify outside the program is made under time pressure by whoever is present, and is defensible afterward only if it was assigned in advance. IR-4(14) is not claimed, a standing security operations center being an organizational construct broader than the team named here, and IR-8 is left to the domain's Incident Response Plan (IRP) outcome, which records this structure as one of the plan elements that control enumerates.
+
 ##### Develop Team Training
+
+- **Description:** Build and deliver role-specific incident response training against the program's own systems, runbooks, and reporting deadlines, require it of each responder before they take an on-call rotation, and repeat it on the program's defined cycle and whenever the response procedures materially change.
+- **Control Type:** Process
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Annual)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Moderate
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's IR-2 (full) mapping across all four of the control's dimensions, the before-assuming-the-role condition being the one programs most often miss, since a responder added to the rotation between annual cycles otherwise waits up to a year for training the control expects within days. Training written against the program's own runbooks, log locations, and reporting deadlines is what separates this from the general awareness curriculum, and it is the reason the material has to be revised whenever the sibling Incident Response Development outcome revises a runbook. IR-2(1) is not claimed here, the simulated events it names being delivered through the sibling Incident Response Plan Testing and Exercises outcome under IR-3, and IR-2(2) is not claimed either, an automated training environment being tooling a program of this scale is unlikely to have tailored in; IR-2(3) concerns breach of personally identifiable information and belongs with the Manage pillar's Privacy Compliance capability.
+
 #### Incident Response Plan Testing and Exercises
+
+- **Description:** A procedure nobody has executed is a hypothesis about what the program would do, and the exercise is where that hypothesis meets the people who would have to act on it. Run the response capability through discussion-based tabletops and through functional exercises that drive the actual tooling, bring in the owners of the plans an incident would run alongside so the handoffs between them are rehearsed rather than assumed, and drive every finding to a tracked change in a runbook, a procedure, or the IRP. The measures successive exercises produce are what tell the program whether its response capability is improving or is only being rehearsed.
+- **NIST Control Mapping:** IR-3 (full), IR-3(2) (full), IR-3(3) (full)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Cyber-Physical System (OT/ICS), Air-Gapped/Isolated
+- **Affected Components:** Compute, Storage/Database, Identity Platform, Network Infrastructure, Endpoint/Workstation, Application/API, OT/ICS Device
+- **Security Impact:** High
+- **Supplemental Guidance:** IR-3 is claimed full at the base and is the framework's first citation of the control, the two exercise activities together testing the effectiveness of the response capability on the program's defined cycle using both discussion-based and functional methods. IR-3(2) is claimed full for the coordination of that testing with the organizational elements responsible for related plans, which in this program are the Recover domain's Contingency Planning capability and the continuity and disaster recovery owners it serves; the enhancement is claimed here rather than there because it obliges the incident response testing to be coordinated, and the contingency side of the same relationship is the CP family's to claim when that capability is populated. IR-3(3) is claimed full for the use of qualitative and quantitative exercise data to determine effectiveness, improve the process, and produce reproducible response measures, carried by Exercise Findings and Plan Update Tracking. IR-3(1) is deliberately not claimed: both exercises here are human-led, which is the same basis on which the framework excludes penetration testing and threat hunting from the Automate discipline, and a program that later adds automated response testing would open that enhancement rather than stretch these activities into it. Cyber-Physical System (OT/ICS) is included in Deployment Type because a control-system incident is the scenario least like the others and most in need of rehearsal, though the functional exercise reaches it only in a discussion or simulator form, an exception recorded under that activity.
+
 ##### Tabletop Exercise Planning and Facilitation
+
+- **Description:** Assemble scenario packets from the incident types the program's threat model and detection coverage make most likely, facilitate the discussion-based exercise with the responders and decision-makers who would actually be in the room, and capture as a finding every decision the group could not reach.
+- **Control Type:** Process
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Annual)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries part of the outcome's IR-3 (full) mapping and is the cheapest test the program has, needing a room and the right people rather than a lab. Its value sits almost entirely in the decisions the group cannot make, since a scenario everyone answers confidently has tested recall rather than the procedure, and the questions that stall the room are the ones an incident would have stalled on for real. Include the AO's representative, the PSO, and program counsel in at least one scenario per cycle, because the disclosure, reporting, and classification decisions an incident forces are theirs and are not decisions the response team can rehearse on their behalf.
+
 ##### Functional Incident Response Exercise Execution
+
+- **Description:** Execute a functional exercise in which responders operate the real tooling against a seeded scenario, and invite the owners of the contingency, disaster recovery, and continuity plans an incident would run alongside so the handoffs between those plans are exercised rather than assumed.
+- **Control Type:** Process
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Periodic (Annual)
+- **Level of Effort:** High
+- **Cost:** One-Time: Moderate; Recurring: Moderate
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This activity carries the remainder of the outcome's IR-3 (full) mapping and the whole of its IR-3(2) (full) mapping, the presence of the related-plan owners being what the coordination enhancement actually asks for rather than a courtesy invitation. What a functional exercise finds that a tabletop cannot is the mechanical failure: the account whose permissions were revoked in a cleanup, the runbook step that references a console the provider has since redesigned, the paging integration that has been silently failing since a certificate rotated. Seed the scenario into a representative environment rather than production, and treat a control-system segment as out of scope for live execution, exercising it in simulator or discussion form instead, on the same basis the domain reserves automated containment of OT for a human-in-the-loop path; that exception is why the outcome's Deployment Type includes Cyber-Physical System (OT/ICS) while this activity's live execution does not reach it.
+
 ##### Exercise Findings and Plan Update Tracking
+
+- **Description:** Record each exercise finding as an owned, dated item against the specific runbook, procedure, or IRP section it changes, drive it to closure, and derive from successive exercises the measures that show whether response performance is improving.
+- **Control Type:** Process
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's IR-3(3) (full) mapping and part of its IR-3(2) (full) mapping, the enhancement requiring not only that findings be used to improve the process but that the resulting measures be accurate, consistent, and reproducible, which is why measurement is named in the Description rather than left to follow from good intentions. A finding with no owner and no date is an observation, and a program that runs an exercise every year without closing the previous year's findings has documented the same defects annually rather than fixed them. This is deliberately distinct from the later Systemic Lessons Learned Process, which performs the same loop over real incidents; both feed the IRP, and keeping them separate preserves the difference between a defect the program found on its own schedule and one an adversary found first.
+
 #### Security Contact Information
+
+- **Description:** When a cloud provider's own abuse or security team observes activity originating in the program's tenant, its notice goes to whatever contact the account record holds, and a default address nobody monitors turns an external warning into an unread message. Populate the security contact fields every platform and external protection provider exposes with a monitored role address and the response team's own identities, and put the whole set on a review cycle so departures and reorganizations do not quietly break the path. This is the inbound counterpart to the notification and reporting outcomes beside it: it governs how someone outside the program reaches the response team rather than how the team reaches anyone.
+- **NIST Control Mapping:** IR-7(2) (full)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
+- **Affected Components:** Identity Platform, Application/API
+- **Security Impact:** Moderate
+- **Supplemental Guidance:** IR-7(2) is claimed full and is the framework's first citation of the control family, the enhancement obliging a direct cooperative relationship with external providers of system protection capability and the identification of the program's own response team members to those providers, which is precisely what a populated and maintained security contact record is. Whether the enhancement sits in the program's tailored set is an AO determination under JSIG, and the work is worth doing either way, since the contact field costs minutes to set and is the only path by which a provider that sees something the program's own detection stack cannot will ever reach it. The IR-7 base is deliberately not claimed: an incident response support resource offering advice and assistance to users of the system is a help-desk function serving the program's own population, not the provider-facing contact record this outcome maintains, and it is left available to the domain's Incident Response Plan (IRP) outcome or to a later capability that fields such a resource. Deployment Type extends past Cloud because the second activity governs contact records held with any external provider of protection capability, including a managed security service provider, a designated cyber defense service provider, and vendor support relationships for on-premises and isolated enclaves, while the first activity is Cloud and Hybrid only; Cyber-Physical System (OT/ICS) is excluded because the control-system vendor relationship is a supply chain notification path, which the sibling Incident Reporting and External Communications outcome holds under IR-6(3).
+
 ##### Cloud-Native Threat Protection Platform Security Contact Configuration
+
+- **Description:** Set the security and abuse contact fields in every account, subscription, project, and tenant inside the boundary, and in the threat protection platform itself, to a monitored role address and distribution list the response team actually reads rather than to any individual's mailbox.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Immediate (less than one sprint)
+- **Supplemental Guidance:** This activity carries the identify-the-team-to-the-provider half of the outcome's IR-7(2) (full) mapping. Most platforms hold these fields per account or per subscription rather than inheriting them from an organization root, so a newly created account carries the provider's default until someone changes it, which makes this a per-account check rather than a one-time setting. An individual's mailbox is the failure mode worth naming outright, because it works perfectly until the individual changes roles, at which point the provider's notices continue to be delivered successfully and read by nobody.
+
 ##### Security Contact Information Review and Update Cadence
-#### Automated Notification Workflows [A]
-##### Incident Notification Channel Configuration (email/chat/SMS/paging to IR team and stakeholders)
+
+- **Description:** Review every security contact record the program maintains with an external provider on a defined cycle and on any change to response team membership, and verify by test message that each address still reaches a person.
+- **Control Type:** Process
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Semi-Annual)
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Immediate (less than one sprint)
+- **Supplemental Guidance:** This activity carries the maintain-the-relationship half of the outcome's IR-7(2) (full) mapping, a relationship that is not maintained by having been established once. The verification by test message is the part that finds the failure, since a contact record can be syntactically valid, present in every account, and routed to a distribution list whose last member left the program. Its scope is wider than its sibling's and reaches every external protection provider the program deals with, including managed and government cyber defense service providers and vendor support paths for on-premises and isolated enclaves, which is why the outcome's Deployment Type is broader than the cloud-only configuration activity beside it.
+
+#### Automated Notification Workflows
+
+- **Description:** A detection that lands in a queue nobody is watching at two in the morning has not reached anyone, and the interval between an alert being raised and the first responder reading it is the part of response time a program buys down most cheaply. Configure the paths that carry a declared incident to the response team and its stakeholders on the channels each role is genuinely reachable through, and integrate the monitoring and event-streaming platforms so that an incident record raises the notification itself rather than waiting for a person to relay it. The same paths serve as the intake route by which personnel report a suspected incident to the response team within the period the program requires.
+- **NIST Control Mapping:** IR-6 (partial), IR-6(1) (full)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Cyber-Physical System (OT/ICS), Air-Gapped/Isolated
+- **Affected Components:** Compute, Application/API, Identity Platform
+- **Security Impact:** High
+- **Supplemental Guidance:** IR-6(1) is claimed full and is the framework's first citation of the enhancement, whose obligation is that incidents be reported through automated mechanisms rather than by a person carrying word of what they saw; the paths fielded here carry both the internal notification and the transmission of the external reports the sibling Incident Reporting and External Communications outcome authors, so the enhancement is claimed once here rather than divided between them. The IR-6 base is claimed partial for its first clause alone, the requirement that personnel report suspected incidents to the response capability within a defined period, which the intake path this outcome fields is what makes possible; the second clause, reporting incident information to designated authorities, is the sibling outcome's partial claim, and the two are tracked jointly to demonstrate IR-6 in full. The period itself is an AO-facing determination recorded in the IRP rather than a channel setting chosen here. No SI-4(12) claim is opened, the automated alert a detection raises to organizational personnel being held by the Detect domain's SIEM Capabilities and by the Machine Learning domain's Production Abuse Monitoring at their own scopes; what is added here is the routing of a declared incident to the people who must act on it rather than a second alerting engine. Cyber-Physical System (OT/ICS) is included in Deployment Type because a control-system incident notifies the control room and the operations organization over paths that are frequently not the enterprise ones, a routing decision to make deliberately rather than a channel class to leave out.
+
+##### Incident Notification Channel Configuration
+
+- **Description:** Configure the channels each responder role and stakeholder is reachable on, including mail, chat, SMS, and paging, bind each channel to the on-call rotation and escalation tier it serves, and set the acknowledgment and re-escalation behavior that applies when a notification goes unanswered.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Moderate
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the whole of the outcome's IR-6 (partial) mapping and part of its IR-6(1) (full) mapping, the intake and delivery paths being what a reporting obligation is exercised through. A channel with no acknowledgment and no re-escalation behavior sends a notification rather than a page, and the difference is invisible during business hours and decisive outside them. Bind each path to a role and a rotation rather than to named individuals, so that the structure the sibling Organize Team Structure activity defines is what the notification follows and a personnel change does not require reconfiguring channels. It is not tagged Automate, the discipline reaching the integration that fires a notification without a person rather than the channel definitions that notification travels over.
+
 ##### Monitoring Platform and Event Streaming Integration
+
+- **Description:** Integrate the monitoring, SIEM, and event-streaming platforms with the notification service so that an incident record crossing the program's declaration threshold raises the page on its own, and carry the incident identifier through the message so the responder arrives at the record rather than at a description of it.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the core of the outcome's IR-6(1) (full) mapping and is the capability's designated Automate instance, resolving the discipline tag the outcome previously carried in its heading; it qualifies on the framework's substance-based test because it removes the human relay between a raised incident and a paged responder, which is the step that fails at exactly the hours it matters most. The threshold deciding which records page is not chosen here, being the severity scoring the domain's Incident Detection, Analysis, and Investigation capability owns, and this activity delivers whatever that threshold declares. A notification path that depends on the same platform an incident may have degraded is not a notification path, so an out-of-band alternate is part of the build rather than an enhancement to it, and this matters most in an isolated enclave where the alternate cannot be a commercial paging service reached over the internet.
+
 #### Incident Reporting and External Communications
+
+- **Description:** Reporting obligations run on clocks that start at discovery rather than at containment, and a program that works the technical problem first and reads its obligations afterward has usually already missed one. Establish the workflow carrying incident information to the AO, to the government reporting authorities, and to the mission stakeholders each obligation names, with the triggering criteria and the deadline attached to every destination, and define the procedures governing what is disclosed to affected parties, service providers, and organizations in the program's supply chain. Who signs a report and who may speak for the program are settled here rather than during the incident.
+- **NIST Control Mapping:** IR-6 (partial), IR-6(3) (full)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Cyber-Physical System (OT/ICS), Air-Gapped/Isolated
+- **Affected Components:** Compute, Storage/Database, Identity Platform, Application/API, OT/ICS Device
+- **Security Impact:** High
+- **Supplemental Guidance:** IR-6 is claimed partial for the control's second clause, the reporting of incident information to designated authorities, and is the counterpart to the first-clause claim the sibling Automated Notification Workflows outcome holds; the two are tracked jointly to demonstrate IR-6 in full, and the split is by audience and obligation rather than by mechanism, since the external reports authored here are transmitted over the channels that outcome fields. IR-6(3) is claimed full for the provision of incident information to the provider of the affected product or service and to the other organizations involved in the supply chain, which is a notification direction nothing else in this domain covers. Under JSIG the AO is the first of the authorities this outcome reports to, and its expectations are set during authorization rather than derived from a published regulation, which makes the enumeration a program-specific determination rather than a checklist any two programs would share. IR-6(2) is not claimed, a vulnerability surfaced by an incident being dispositioned through the Protect pillar's Device and Infrastructure domain's Vulnerability and Patch Management, and IR-4(10) is not claimed either, the coordination of handling activities with supply chain organizations being an operational dimension this domain's later capabilities take up while what is defined here is the notification obligation and the content permitted in it. IR-9 is reserved for the domain's Classified Data Spillage Response outcome, which carries the reporting path specific to a spill, and IR-4(15) is not claimed, public relations and reputation repair being a corporate communications function rather than a reporting obligation of a classified program.
+
 ##### Regulatory/AO Incident Reporting Workflow and Timelines
+
+- **Description:** Enumerate every reporting obligation the program carries to its AO, its government reporting authorities, and its contracting customer, attach to each the triggering criteria and the deadline measured from discovery, and record the workflow, the approving authority, and the report template for each in the IRP.
+- **Control Type:** Documentation
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Annual)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's IR-6 (partial) mapping. Deadlines are recorded as measured from discovery because that is how they are written, and a program that measures its own performance from containment will report late while believing it reported on time. Name the approving authority for each report alongside the deadline, since a report that is technically complete and waiting on a signature is not a report that was filed, and an approval chain nobody identified in advance is the ordinary reason a deadline is missed. Reporting obligations change with the program's authorization and its contract, so this enumeration is revisited on the AO's cycle rather than treated as settled once written.
+
 ##### External Stakeholder and Authority Notification Procedures
+
+- **Description:** Define who notifies affected mission partners, product and service providers, and organizations in the program's supply chain, what may be disclosed to each at what classification, and who is authorized to speak for the program, and record the procedures in the IRP.
+- **Control Type:** Documentation
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Periodic (Annual)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's IR-6(3) (full) mapping, the supply chain notification the enhancement describes being one of the disclosure paths defined here. What may be told to an uncleared vendor about an incident on a classified system is a classification determination before it is a communications one, and it is made with the PSO and program counsel rather than by the response team under time pressure, which is the reason the procedure exists in advance at all. The agreements that create these notification paths are the Manage pillar's Third-Party and Supply Chain Governance capability's Contract Security Requirements, which this procedure executes against rather than negotiates. It is Level 2 because the mandatory reporting obligation is met by the sibling activity's authority-facing workflow, while the stakeholder and supply chain disclosure procedures strengthen the program's posture and its standing with the partners an incident touches.
 ### Incident Detection, Analysis, and Investigation
 #### Automated Incident Creation and Enrichment [A]
 ##### Automated Incident Ticket Creation from Correlated Detection Alerts [A]
