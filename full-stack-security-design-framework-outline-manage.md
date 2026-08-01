@@ -250,24 +250,213 @@ Security Governance Structure is where the program's authority is constituted ra
 - **Supplemental Guidance:** Reassessment is what separates a roadmap from a one-time briefing slide: the target level itself moves as DoW guidance is revised, and a roadmap measured only against its original target will report success against a standard that no longer applies. Progress is reported to the sibling Security Governance and Steering Committee through its posture dashboard rather than through a separate reporting line into leadership.
 
 ### Policy and Awareness
+
+Policy and Awareness puts the governance structure into circulation and keeps it current. Where the preceding capability constitutes the policy hierarchy, the roles, and the forum that decides, this one runs the machinery around them: the workflow that drafts, approves, publishes, and retires a policy document, the route by which a requirement that cannot be met is deviated from openly rather than quietly, the training that puts each policy in front of the population it binds, and the rules of behavior every user acknowledges before access is granted. Its outcomes are what make a policy a live obligation rather than an artifact filed for an assessor. One boundary is worth naming at the outset: an exception granted here is a bounded deviation from a written requirement, while the residual risk that deviation leaves is carried through the Risk domain's Risk Acceptance Process under that domain's tolerance thresholds.
+
 #### Policy Lifecycle Management
+
+- **Description:** Every policy the program issues has a date after which it describes a system that no longer exists. Establish the workflow that carries a security policy from draft through review and approval to publication, hold each document to a review cadence and to the event triggers that force an off-cycle revision, and retire or supersede documents so that only one version of a requirement is ever in force. Publish through a version-controlled repository every bound population can actually reach, and encode into machine-enforceable form the subset of policy statements a system can evaluate on its own.
+- **NIST Control Mapping:** PM-1 (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Cyber-Physical System (OT/ICS), Air-Gapped/Isolated
+- **Affected Components:** Compute, Storage/Database, Network Infrastructure, Identity Platform, Endpoint/Workstation, Application/API, ML Model/Artifact, OT/ICS Device
+- **Security Impact:** High
+- **Supplemental Guidance:** PM-1 is claimed partial for the slice the sibling capability's Security Policy Framework expressly left here, the periodic review, update, and protection of the program's security policy: that outcome builds the hierarchy, this one keeps it current and controls the copies in circulation, and the two claims are disjoint and tracked jointly. PM-1 has no enhancements in SP 800-53 Rev 5, so the base citation is already the maximum available specificity. The review-and-update clause every policy-and-procedures control carries is discharged through the cadence set here in support of that outcome's claims on AC-1, AU-1, CA-1, CM-1, CP-1, IA-1, IR-1, MP-1, PL-1, RA-1, SA-1, SC-1, SI-1, and SR-1, rather than opening a second set of fifteen claims on them, on the same reasoning Security Roles and Responsibilities applied to the designate-an-official clause. Three nearby controls are deliberately declined. SI-12 is not claimed for the repository, retention of the program's records belonging to the Compliance domain's Compliance Evidence Collection and Retention. CM-3 is not reopened for the approval workflow, its subject being changes to the system rather than to the documents that govern it. No SP 800-53 Rev 5 control describes the authoring of machine-enforceable policy, so Policy-as-Code Implementation for Machine-Enforceable Policies Where Applicable carries no citation of its own: the enforcement points that consume an encoded rule keep their own mappings, among them the Application domain's pipeline gates and the Network and Environment domain's Network Policy Verification, and what is added here is a single authoritative expression of the rule rather than a second enforcement mechanism. That activity is also narrower in applicability than the outcome as a whole, since a fielded controller presents no policy engine to evaluate a rule; the outcome-level Deployment Type is the union across its activities, and the other four apply in every environment listed. Security Impact is High on the baseline-compliance clause of the rating scale, PM-1 being drawn into every categorization tier's baseline, and because a policy tier nobody has revised undermines every family-level claim resting on it.
+
 ##### Policy Drafting/Authoring Workflow
+
+- **Description:** Define the workflow by which a new or revised security policy is drafted, naming the author, the required contributors, the template each tier uses, and the coordination a draft completes before it enters formal review.
+- **Control Type:** Process
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** One-Time
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** The template is what makes the workflow cheap to run: a drafting process that leaves structure to the author produces a policy set in which no two documents state their scope, their applicability, or their enforcement consequence the same way, and an assessor reads all of them. Draft against the tier definitions the sibling capability's Policy Framework Structure Definition fixes rather than deciding at authoring time whether a document is a policy, a standard, or a procedure.
+
 ##### Policy Review and Approval Cadence
+
+- **Description:** Set the review cadence each policy tier is held to and the event triggers that force an off-cycle revision, and fix the approval authority that must sign a document at each tier before it takes effect.
+- **Control Type:** Process
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Annual)
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the review-and-update half of the outcome's PM-1 (partial) mapping, and it is the half an assessor tests directly by asking when a named policy was last reviewed and by whom. The event triggers matter more than the calendar: a boundary change, a re-categorization, an AO retailoring of the control set, or a serious incident each invalidate policy content faster than an annual cycle will catch it, so name those triggers explicitly rather than relying on the anniversary. Approval runs to the authority the sibling capability's structure definition assigns to that tier rather than to whoever is available to sign.
+
 ##### Policy Retirement/Supersession Process
+
+- **Description:** Establish how a policy is retired or superseded, requiring the superseding document to name what it replaces, the retired version to be withdrawn from circulation, and an archived copy to be retained for the period the program sets.
+- **Control Type:** Process
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Immediate
+- **Supplemental Guidance:** Two versions of the same requirement in force at once is the failure this prevents, and it is more common than an absent policy because retirement is nobody's deliverable. Withdrawal has to reach the places users actually read, the shared drives and wiki pages a superseded copy tends to survive on, rather than only the authoritative repository. Retaining the archived version is what later lets the program show which rule was in force on the date an event occurred, which is the question an investigation or an adverse action turns on.
+
 ##### Policy Publication and Version Control
-##### Policy-as-Code Implementation for Machine-Enforceable Policies Where Applicable [A]
+
+- **Description:** Publish approved policies to a version-controlled, access-controlled repository every bound population can reach, recording each document's version, effective date, approving authority, and change history.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the protection half of the outcome's PM-1 (partial) mapping, the control requiring the plan be protected from unauthorized disclosure and modification, which is a question of who may publish rather than of who may read. Reachability is the design constraint an enterprise repository usually fails: a policy published only to a network an isolated enclave or a control-system operator cannot reach binds a population with no way to read it, so each enclave needs its own distribution path and a means of showing that the copy it holds is current.
+
+##### Policy-as-Code Implementation for Machine-Enforceable Policies Where Applicable
+
+- **Description:** Express the subset of policy statements a system can evaluate, such as required configuration values, permitted regions, and mandatory tagging, as version-controlled code that enforcement points consume directly rather than as prose an engineer transcribes.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** High
+- **Cost:** One-Time: Moderate; Recurring: Moderate
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** Policy-as-code is a named automation-engineering practice, which is the basis for the Automate discipline here, and it carries no independent control citation for the reason the outcome's guidance sets out. The sibling capability's Policy Framework Structure Definition records the relationship from the other side, that this activity encodes decisions the policy structure holds rather than restructuring it, so every rule expressed here traces to an approved policy statement rather than originating in the codebase. Only a minority of policy is machine-enforceable, and a program that tries to encode judgment-bearing prose produces rules nobody trusts and everybody overrides; scope it to statements with a checkable value. Applicability is narrower than the outcome's Deployment Type suggests, since a fielded controller offers no policy engine to evaluate the rule, and the machine-enforceable slice of control-system policy is carried instead by the Network and Environment domain's IT/OT Zone and Conduit Segmentation (IEC 62443).
+
 #### Policy Exception Management
+
+- **Description:** A requirement that cannot be met is met on paper whenever the program offers no honest way to say otherwise. Open a route by which a system owner requests a bounded, time-limited deviation from a specific policy requirement, have each request assessed for the risk it creates and approved at an authority proportionate to that risk, and record every granted exception with its scope, its compensating measures, and the date it expires. Enforce those expirations and report on the population as a whole, since the shape of an exception register is the most direct evidence available of where the program's policy set and its operational reality disagree.
+- **NIST Control Mapping:** None — see Supplemental Guidance
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Cyber-Physical System (OT/ICS), Air-Gapped/Isolated
+- **Affected Components:** Compute, Storage/Database, Network Infrastructure, Identity Platform, Endpoint/Workstation, Application/API, ML Model/Artifact, OT/ICS Device
+- **Security Impact:** Moderate
+- **Supplemental Guidance:** No SP 800-53 Rev 5 control takes exception or waiver management as its subject. The catalog treats a deviation as a clause inside the control being deviated from rather than as a process in its own right, and the nearest neighbors were each considered and declined. CA-5 and PM-4 are the tempting parallel and are the wrong one: both are the plan of action and milestones, reserved by name for the Risk domain's Plan of Action and Milestones (POA&M), a reservation the Application domain's STIG Risk Tracking records from the other side while holding the application-layer STIG finding register as CA-5 (partial). The distinction this framework relies on is between a proactive, approved, time-bound deviation from a written requirement, which is what is granted here, and reactive remediation planning for a control deficiency an assessment discovered, which is what a POA&M item is; an exception that reaches its expiration without the underlying requirement being met stops being a deviation and becomes a deficiency, and it is handed to the POA&M rather than renewed a third time. CM-6 carries the catalog's closest language in its clause on identifying, documenting, and approving deviations from established configuration settings, but its subject is configuration values and it is held for that scope by the Identity domain's Identity Platform Protection and the Application domain's ASD STIG Compliance; a configuration deviation approved under those claims is recorded in this register rather than re-claimed here. PM-9 is not reopened, the risk management strategy belonging to the Risk domain's Risk Assessment Methodology and Risk Appetite and Tolerance Definition. The boundary the PMO ISSE will need most often is the one against Risk Acceptance Process, annotated on that outcome from its own side: an exception is the deviation from a requirement, a risk acceptance is the decision to carry the residual risk that deviation leaves, and a request whose residual exceeds the program's tolerance is escalated there for an authority-tiered acceptance rather than granted here. Rather than force a plausible-sounding identifier onto scope it does not match, this outcome is left unmapped, on the reasoning the sibling capability's Zero Trust Maturity Assessment and Roadmap recorded when it did the same. Its value to the control mapping is indirect and real: a well-kept exception register is the fastest way to find the controls whose implementation statements in the SSP no longer describe what is deployed. All five deployment types and every component class are listed because a deviation can be requested against any requirement in the tailored set, and the requests most likely to arrive come from the control-system and isolated enclaves, where a required control frequently has no implementable form. Security Impact is Moderate: the outcome closes no technical exposure of its own, but without it the deviations still happen and simply become invisible, which is the condition it exists to prevent.
+
 ##### Exception Request and Risk-Based Approval Workflow
+
+- **Description:** Define the exception intake, requiring each request to cite the specific policy requirement being deviated from along with its justification, scope, proposed compensating measures, and requested duration, and route it to an approval authority tiered by the risk the deviation creates.
+- **Control Type:** Process
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** Requiring a specific requirement rather than a general area is what keeps the register assessable, since an exception written against the hardening standard as a whole can never be checked for closure. The approval tiers align to the Risk domain's Tolerance-to-Acceptance-Authority Tier Alignment rather than establishing a competing ladder, and a request whose residual risk exceeds the tolerance that alignment sets goes to Risk Acceptance Process instead of being approved at a lower tier. A duration is mandatory on every request: an exception granted with no expiry is a policy change made through the wrong instrument.
+
 ##### Exception Tracking and Expiration Enforcement
+
+- **Description:** Maintain the register of granted exceptions with each entry's owner, scope, compensating measures, and expiration date, and act at expiry by requiring remediation, re-justification, or escalation rather than letting the entry lapse unnoticed.
+- **Control Type:** Process
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** Expiration enforcement is the substance of this activity, because an exception register without it is a list of permanent deviations that happen to have dates on them. Notify the owner and the approving authority ahead of expiry rather than at it, so the choice among remediation, re-justification, and escalation is made deliberately instead of by default. An exception renewed more than once is evidence that the requirement, the architecture, or the tailoring is wrong, and it belongs in front of the sibling capability's Security Governance and Steering Committee rather than in a third renewal.
+
 ##### Exception Trend Reporting
+
+- **Description:** Report the exception population on a defined cadence by requirement, control family, owning organization, age, and renewal count, so that concentrations of deviation surface as a design signal rather than as a series of individual approvals.
+- **Control Type:** Process
+- **Cross-Cutting Discipline:** Visualize
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Periodic (Quarterly)
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Immediate
+- **Supplemental Guidance:** It is tagged Visualize as a report that surfaces the program's deviation posture in a consumable form, and the view that earns its keep is the one grouped by requirement rather than by requester: five teams excepted from the same control is a statement about the control, not about the teams, and it is the one finding this report produces that nothing else in the program will. Feed the aggregate into the sibling capability's Security Program Metrics/Posture Dashboard for Leadership Reporting rather than opening a second reporting line to leadership. It is Level 2 because the register and its expirations satisfy the mandatory obligation on their own, with the trend view improving the quality of the decisions made against them.
+
 #### Security Awareness and Training Program
-##### Baseline Security Awareness Training (annual, all personnel)
-##### Role-Based Specialized Training (privileged users, developers, OT operators)
+
+- **Description:** Most of the program's controls are enforced by a system; the ones that are not are enforced by people acting on what they were taught. Give every person with access a general literacy curriculum at onboarding and on an annual cycle thereafter, built around the behaviors a user is the only available sensor for: social engineering, insider threat indicators, and anomalous system activity they are expected to recognize and report. Add role-based curricula for the populations whose mistakes carry more consequence than a general audience's, and reconcile completion against the access roster so the obligation is enforceable rather than merely offered.
+- **NIST Control Mapping:** AT-2 (full), AT-2(2) (full), AT-2(3) (full), AT-2(4) (full), AT-3 (full), AT-4 (full)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Cyber-Physical System (OT/ICS), Air-Gapped/Isolated
+- **Affected Components:** Compute, Storage/Database, Network Infrastructure, Identity Platform, Endpoint/Workstation, Application/API, ML Model/Artifact, OT/ICS Device
+- **Security Impact:** High
+- **Supplemental Guidance:** AT-2 is claimed full and is the framework's first citation of the control, this outcome being the only place a general literacy training obligation is discharged. Three of its enhancements are claimed full alongside the base, their subjects being content the baseline curriculum carries rather than separate programs: AT-2(2) for recognizing and reporting potential insider threat indicators, whose reports are received and worked by the Operate pillar's User/Entity Behavior Analytics (UEBA) / Insider Threat Detection under its PM-12 (full) claim; AT-2(3) for recognizing and reporting social engineering and social mining; and AT-2(4) for suspicious communications and anomalous system behavior. AT-2(1) is deliberately not claimed, this capability running no simulated-event exercise as part of literacy training, and it is recorded as a gap in the sense the Control Mapping Methodology's gap identification step describes rather than treated as satisfied. AT-2(5) and AT-2(6) are likewise unclaimed; where the AO tailors either in, the threat content is added to this curriculum, drawn from the Risk domain's Threat Landscape Monitoring, rather than given an outcome of its own. AT-3 is claimed full and is claimed here by prior reservation: the Respond domain's Incident Response Team Structure and Training holds IR-2 for its own population and states that the program's general role-based training obligation sits with this capability, which its team training feeds rather than duplicates, and the same relationship holds for the role-specific instruction every other pillar builds. AT-3(1) and AT-3(2) are not claimed, environmental and physical security training being the PSO's under JSIG (Section 1.2 of the introduction), which the Control Mapping Methodology treats as addressed outside the FSSDF's scope rather than as an unsatisfied residual. AT-3(3) is not claimed either, hands-on exercises for the population most in need of them running under the Respond domain's IR-3(3) claim, and AT-3(5) is left to the Compliance domain's Privacy Program Management, which determines the personnel processing personally identifiable information and the content their instruction requires, delivered through this outcome's curricula. AT-4 is claimed full for the documentation, monitoring, and retention of individual training activity, and it has no enhancements in SP 800-53 Rev 5, so the base citation is the maximum available specificity. AT-1 is not claimed here: the framework issues family-level policy and procedures controls through the sibling capability's Security Policy Framework hierarchy rather than in the operational capability, and AT-1 is not among the families that outcome currently enumerates, so it is recorded as a gap rather than absorbed into this claim. All five deployment types and every component class are listed because the role-based curricula are written per estate, and the populations they name, control-system operators and model developers among them, operate surfaces a narrower list would drop. Security Impact is High on the baseline-compliance clause of the rating scale, AT-2, AT-3, and AT-4 each being drawn into every categorization tier's baseline.
+
+##### Baseline Security Awareness Training
+
+- **Description:** Deliver the general literacy training every person with system access completes at onboarding and annually thereafter, covering the program's rules of behavior, its reporting paths, and the recognition of social engineering, insider threat indicators, and anomalous system behavior.
+- **Control Type:** Process
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Annual)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Moderate
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's AT-2, AT-2(2), AT-2(3), and AT-2(4) claims, and the content dimensions those three enhancements name are what keep it from being an annual click-through. Refresh the material on the program's cycle and after any incident whose cause a user could plausibly have recognized, since a curriculum that never changes teaches its audience that the obligation is ceremonial. Delivery into an isolated enclave needs a locally hosted course rather than a link to an enterprise learning platform, and the annual obligation applies to that population identically.
+
+##### Role-Based Specialized Training
+
+- **Description:** Establish and run the role-based curricula the program's higher-consequence populations complete before their role is authorized and on the cycle thereafter, covering privileged administrators, developers, control-system operators, and the personnel who build and operate the program's models.
+- **Control Type:** Process
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Annual)
+- **Level of Effort:** High
+- **Cost:** One-Time: Moderate; Recurring: Moderate
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This activity carries the outcome's AT-3 (full) mapping and is the general role-based obligation the Respond domain's Incident Response Team Structure and Training defers to by name; specialized instruction other pillars build for their own populations is delivered as curricula under this activity rather than as parallel training programs with their own records. Before authorizing access is the operative timing, which means a curriculum has to exist before the role is filled rather than being assembled after the first cohort is already working. The populations easiest to miss are those whose reporting line sits outside the security organization, control-system operators and model developers in particular, and their instruction has to be written against the equipment and artifacts they actually touch rather than against enterprise systems.
+
 ##### Training Completion Tracking and Enforcement
+
+- **Description:** Track individual completion of the baseline and role-based curricula against the program's access roster, retain the records for the period the program sets, and apply the access consequence policy defines when the obligation goes unmet.
+- **Control Type:** Process
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's AT-4 (full) mapping, whose obligation is documenting, monitoring, and retaining individual training activity rather than delivering the training itself. Reconciling against the access roster rather than against the roster the learning platform holds is what turns a record into an enforceable control, since the population that never enrolled is invisible in any report the platform can produce on its own. The consequence for non-completion has to be stated in policy and then actually applied, which in practice means account suspension executed through the Identity domain's account lifecycle machinery rather than a reminder sequence with no terminus.
+
 #### Rules of Behavior and Acceptable Use Policy
+
+- **Description:** Holding a user to a limit presumes the user was told the limit in writing and said so. Author the rules of behavior and the acceptable use provisions stating what a person with access may and may not do, including the handling of organizational information, the use of external sites and social media, and the prohibition on using organization-issued identifiers and authenticators to create accounts elsewhere. Collect a documented acknowledgment from every individual before access is authorized, re-collect it on the program's cycle and whenever the rules are revised, and give non-acknowledgment and violation a defined escalation path.
+- **NIST Control Mapping:** PL-4 (full), PL-4(1) (full)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Cyber-Physical System (OT/ICS), Air-Gapped/Isolated
+- **Affected Components:** Compute, Storage/Database, Network Infrastructure, Identity Platform, Endpoint/Workstation, Application/API, ML Model/Artifact, OT/ICS Device
+- **Security Impact:** High
+- **Supplemental Guidance:** PL-4 is claimed full and is the framework's first citation of the control, whose elements map onto this outcome's activities almost one for one: establishing and providing the rules is Rules of Behavior Drafting and Publication, the documented acknowledgment before access is authorized and the re-acknowledgment on revision are User Acknowledgment Collection and Tracking, and the review and update of the rules runs on the cadence Policy Lifecycle Management's review activity sets for this document alongside the rest of the policy set. PL-4(1) is claimed full because the acceptable use half of this outcome is precisely that enhancement's subject: restrictions on social media and external sites, on posting organizational information publicly, and on using organization-provided identifiers and authenticators to create accounts on external applications. A program whose rules stop at system usage and say nothing about external sites should not carry the PL-4(1) claim, and the drafting activity is where that content is either written or knowingly omitted. Three nearby controls are declined. PS-6 is the closest neighbor, its subject being the access agreements an individual signs, but the PS family is the PSO's under JSIG (Section 1.2 of the introduction), which the Control Mapping Methodology treats as addressed outside the FSSDF's scope; PL-4 is the planning-family control whose subject is the rules themselves, which is what this outcome authors. PS-8 is declined on the same basis for the sanctions a violation draws, the escalation activity here carrying the security-side referral rather than the personnel action that follows it. AC-8 is not claimed: the logon banner is a technical notification configured on the system rather than the rules document, no outcome in the framework currently holds it, and it is recorded as a gap in the sense the Control Mapping Methodology's gap identification step describes. PL-1 is not reopened, the planning family's policy tier being held by the sibling capability's Security Policy Framework. All five deployment types and every component class are listed because the rules bind every person with access to anything the program operates, and the acknowledgment most often missing is the control-system operator's or the vendor engineer's, whose access arrived through a path the enterprise onboarding process never touched. Security Impact is High on the baseline-compliance clause of the rating scale: PL-4 is drawn into every categorization tier's baseline, and an unacknowledged rule set is what an adverse action against a user founders on.
+
 ##### Rules of Behavior Drafting and Publication
-##### User Acknowledgment Collection and Tracking (initial and periodic re-acknowledgment)
+
+- **Description:** Write the rules of behavior and their acceptable use provisions, stating the responsibilities and expected behavior for information and system usage, the restrictions on external sites, social media, and public posting, and the prohibition on reusing organization-issued identifiers and authenticators elsewhere, then publish them where every bound population can reach them.
+- **Control Type:** Documentation
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the establish-and-provide element of the outcome's PL-4 (full) mapping and the whole of its PL-4(1) claim. Write for the reader rather than for the assessor: a rules document a user cannot finish is one they will acknowledge without reading, which forfeits the acknowledgment's entire evidentiary value and is the most common defect in the artifact. Publication and versioning run through Policy Lifecycle Management's repository rather than a separate distribution, so that the exact version an individual acknowledged can be identified later.
+
+##### User Acknowledgment Collection and Tracking
+
+- **Description:** Collect a documented acknowledgment from each individual that they have read, understood, and agree to abide by the rules before their access is authorized, and re-collect it on the program's defined cycle and whenever the rules are revised.
+- **Control Type:** Process
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the acknowledgment and re-acknowledgment elements of the outcome's PL-4 (full) mapping, and before authorizing access is a sequencing requirement rather than a preference, which puts the acknowledgment inside the provisioning path the Identity domain's account lifecycle machinery runs instead of in a parallel process that catches up afterward. Record which version each individual acknowledged, since a re-acknowledgment obligation triggered by revision is unenforceable against a record that says only that the person once signed something. Populations onboarded outside the enterprise process, vendor engineers and control-system operators among them, are the ones this record most often misses.
+
 ##### Non-Acknowledgment/Violation Escalation Workflow
+
+- **Description:** Define the escalation path for an individual who has not acknowledged the rules within the required period or is found to have violated them, naming the access consequence, the security-side referral, and the point at which the matter leaves the security organization.
+- **Control Type:** Process
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Immediate
+- **Supplemental Guidance:** The workflow's boundary is the part worth fixing in writing: the security organization withholds or suspends access and refers the matter, while any personnel action or sanction runs through the PSO's own process under JSIG, which is why the outcome declines PS-8. A violation indicating deliberate misuse rather than error is handed to the Operate pillar's User/Entity Behavior Analytics (UEBA) / Insider Threat Detection investigation workflow rather than resolved as an access-administration matter. Non-acknowledgment is the more common case and needs a terminus: a reminder sequence with no access consequence produces a standing population of unacknowledged users, which is the condition the outcome's PL-4 claim cannot survive.
+
 ### Third-Party and Supply Chain Governance
 #### Vendor Security Risk Assessment (general vendor population; AI/ML vendors receive additional scrutiny under AI/ML governance)
 ##### Vendor Security Questionnaire/Assessment Process
