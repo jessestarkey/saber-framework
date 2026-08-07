@@ -1831,7 +1831,7 @@ Account Management Planning consolidates the account-management determinations p
 - **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
 - **Affected Components:** Identity platform
 - **Security Impact:** Moderate
-- **Supplemental Guidance:** CA-7 is mapped partial because this outcome owns only the identity/account-management slice of the program's continuous monitoring obligation, verifying that authenticator policy, service-account provisioning, privileged-elevation eligibility, and the other AMP-documented determinations hold true in the live identity platform and PAM tool, while organization-wide continuous monitoring across all control families is owned by the Operate pillar's detection and ConMon capabilities. This outcome consumes the event-level telemetry those Operate capabilities produce (e.g., Comprehensive Audit Logging) as an input for periodic reconciliation rather than generating its own logging pipeline.
+- **Supplemental Guidance:** CA-7 is mapped partial because this outcome owns only the identity/account-management slice of the program's continuous monitoring obligation, verifying that authenticator policy, service-account provisioning, privileged-elevation eligibility, and the other AMP-documented determinations hold true in the live identity platform and PAM tool, while organization-wide continuous monitoring across all control families is owned by the Operate pillar's detection and ConMon capabilities. This outcome consumes the event-level telemetry those Operate capabilities produce (e.g., Identity Audit Record Coverage Confirmation and Review) as an input for periodic reconciliation rather than generating its own logging pipeline.
 
 ##### AMP-to-Configuration Reconciliation
 
