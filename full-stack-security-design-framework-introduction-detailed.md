@@ -190,7 +190,7 @@ Control Type, Cross-Cutting Discipline, Maturity Model, ConMon Activity, Level o
     - `Cyber-Physical System (OT/ICS)`: a system that monitors or controls physical processes and equipment, such as SCADA, PLCs, industrial control systems, and aerial or space vehicles
     - `Air-Gapped/Isolated`: physically or logically disconnected from external networks, with no routine external connectivity
 - **Affected Components** (outcome) records which technical surfaces the outcome touches, supporting the same kind of filtering as Deployment Type at a finer grain:
-    - `Compute`: servers, virtual machines, and containers that execute workloads
+    - `Compute`: servers, virtual machines, and containers that execute workloads, together with the administrative control planes and dedicated hardware that provision and support them
         - `Virtual Machine/Server`: traditional server-class compute, including bare-metal and hypervisor hosts, on-premises or cloud-hosted
         - `Container`: containerized workloads and the container runtime that executes them
         - `Container Orchestration Control Plane`: the cluster management and scheduling control plane, such as a Kubernetes API server, distinct from the workloads it schedules
@@ -245,7 +245,7 @@ Control Type, Cross-Cutting Discipline, Maturity Model, ConMon Activity, Level o
         - `Mobile Device`: phone or tablet under mobile device management, including personally-owned (BYOD) devices
         - `Virtual Desktop Infrastructure (VDI)`: a centrally-hosted, virtualized desktop session a user operates remotely, as distinct from a physical endpoint device
         - `Privileged Access Workstation (PAW)`: a dedicated, hardened workstation restricted to privileged administrative use
-    - `Application/API`: custom or third-party software and the interfaces it exposes
+    - `Application/API`: custom or third-party software and the interfaces it exposes, together with the toolchain that builds, defines, and ships it
         - `First-Party/Custom Application Code`: software the program writes and maintains itself
         - `Third-Party Dependency (Embedded Library/Package)`: an external library, package, or component integrated into and shipped as part of the program's own build
         - `Self-Hosted Third-Party Application (COTS)`: a complete, vendor-supplied software product the program deploys and operates as-is, distinct from a library integrated into its own build
@@ -254,7 +254,7 @@ Control Type, Cross-Cutting Discipline, Maturity Model, ConMon Activity, Level o
         - `Third-Party Runtime Service Dependency`: an external commercial service or API the fielded application calls at request time, such as an identity provider, payment processor, or analytics endpoint
         - `Infrastructure-as-Code (IaC)`: declarative infrastructure definitions, such as Terraform or CloudFormation templates
         - `CI/CD Pipeline and Artifact Registry`: the build, release, and version-control systems that produce and ship the program's software, and the registries that store the resulting artifacts, distinct from the code they build
-    - `ML Model/Artifact`: the trained model itself along with its associated training artifacts, such as weights, checkpoints, or datasets, tagged along independent axes of hosting, training state, and scale as each applies
+    - `AI/ML System`: the trained model itself, its associated training artifacts such as weights, checkpoints, or datasets, and the interface, retrieval architecture, and agentic behavior built around it, tagged along independent axes of hosting, training state, and scale as each applies
         - `Third-Party API Model`: an externally-hosted, vendor-operated model consumed via API rather than served by the program
         - `Self-Hosted Model`: a model whose weights and artifacts the program itself holds and serves
         - `Base/Pretrained Model`: a model in its as-received form, with no additional training applied by the program
