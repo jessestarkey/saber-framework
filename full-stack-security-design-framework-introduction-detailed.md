@@ -191,13 +191,74 @@ Control Type, Cross-Cutting Discipline, Maturity Model, ConMon Activity, Level o
     - `Air-Gapped/Isolated`: physically or logically disconnected from external networks, with no routine external connectivity
 - **Affected Components** (outcome) records which technical surfaces the outcome touches, supporting the same kind of filtering as Deployment Type at a finer grain:
     - `Compute`: servers, virtual machines, and containers that execute workloads
+        - `Virtual Machine`: traditional server-class compute, on-premises or cloud-hosted
+        - `Container`: containerized workloads and the container runtime that executes them
+        - `Container Orchestration Control Plane`: the cluster management and scheduling control plane, such as a Kubernetes API server, distinct from the workloads it schedules
+        - `Serverless/Platform Service`: managed platform services, PaaS offerings, and serverless/function-as-a-service compute the provider operates
+        - `Cryptographic Hardware/HSM`: dedicated hardware performing cryptographic operations on protected key material, such as a hardware security module
     - `Storage/Database`: data-at-rest repositories, including file storage and database systems
+        - `Relational/Structured Database`: managed or self-hosted database systems storing structured, queryable records, such as SQL and NoSQL database instances
+        - `Object/File Storage`: unstructured data-at-rest, including cloud object storage, file shares, and SAN/NAS volumes
+        - `Message Queue/Event Stream`: pub-sub and streaming systems handling data in transit between services
+        - `Cache`: in-memory or ephemeral key-value stores, typically TTL-bound and outside standard at-rest protections
+        - `Search Index`: indexed, often denormalized copies of primary data maintained for search or analytics
+        - `Vector Store/Embedding Index`: the index storing vector embeddings and the retrieval corpus behind a retrieval-augmented generation system
+        - `Secrets Vault`: the dedicated data store holding secrets, distinct from the cryptographic hardware that may back it
     - `Network Infrastructure`: routers, switches, firewalls, and the connectivity fabric between systems
+        - `Routing/Switching Fabric`: core routing and switching devices moving traffic between network segments
+        - `Segmentation Policy`: workload-, subnet-, or zone-level traffic segmentation enforced through security groups, network security groups, VLANs, or equivalent constructs
+        - `Network Firewall`: stateful traffic filtering at the network and transport layer
+        - `Web Application Firewall`: application-layer traffic inspection and blocking for web applications and APIs
+        - `DDoS Protection`: traffic-volume-based denial-of-service mitigation
+        - `Intrusion Detection/Prevention System (IDPS)`: signature- and anomaly-based network or host intrusion detection and prevention, frequently co-located with Network Firewall on a single next-generation firewall (NGFW) appliance
+        - `Service-Native/Resource-Level Firewall`: the firewall a cloud service exposes on its own resource, such as a storage account, database, or key vault firewall, as opposed to a dedicated network appliance
+        - `DNS Infrastructure`: authoritative, resolving, or protective DNS services
+        - `Remote Access/VPN Gateway`: the entry point mediating remote user or third-party access into the environment
+        - `Network Access Control (NAC)`: endpoint admission control enforced at the network edge
+        - `Private Connectivity/Dedicated Circuit`: private endpoints and dedicated circuits keeping traffic off the public internet
+        - `Managed Service Network Integration`: injecting or delegating a provider-managed platform or serverless service into the program's own network topology
+        - `Cross-Domain/Boundary Transfer`: mechanisms enforcing one-way or classification-boundary-crossing data transfer, such as a unidirectional gateway or cross domain solution
+        - `Industrial Protocol Filtering (OT DPI)`: command-layer inspection of industrial protocols, such as Modbus, DNP3, or EtherNet/IP
+        - `OT/ICS Zone-Conduit Segmentation (IEC 62443)`: zone-based segmentation and conduit control for the operational-technology estate
+        - `OT/ICS Passive Network Monitoring`: passive, non-interactive anomaly detection on operational-technology and legacy network traffic
+        - `Network Telemetry/Monitoring Platform`: the collection backbone and posture view aggregating flow logs, device logs, and traffic metadata across the network estate
     - `Identity Platform`: the centralized identity, authentication, and access management system
+        - `Directory/Platform Core Infrastructure`: the identity provider and directory service itself, including Tier 0 infrastructure
+        - `Identity Lifecycle and Governance`: proofing, enrollment, account and entitlement lifecycle, and periodic access review processes
+        - `Human Authentication`: the mechanisms by which a human proves their identity at access time, including MFA, SSO, and adaptive or continuous authentication
+        - `Cloud Workload/Native Platform Identity`: keyless identity a cloud platform issues natively to a workload, with no persisted secret
+        - `Application and Service Account Identity`: traditional service accounts authenticated with vaulted client secrets or certificates
+        - `AI Agent Identity`: identity and credential scoping for autonomous or semi-autonomous AI agents
+        - `OT/Legacy Device Identity`: identity and authentication for operational-technology and legacy devices that cannot present standard credentials
+        - `Privileged Access Management`: elevated and temporary-access-specific infrastructure, including just-in-time elevation, credential vaulting and session brokering, privileged workstations, emergency break-glass access, and time-boxed third-party support access
+        - `External/Federated Trust`: cross-organizational identity trust relationships, including external PKI sponsorship and third-party or SaaS access governance
     - `Endpoint/Workstation`: the devices end users directly operate, such as laptops and desktops
+        - `Managed Endpoint (Laptop/Desktop)`: general-purpose corporate-managed laptop or desktop
+        - `Mobile Device`: phone or tablet under mobile device management, including personally-owned (BYOD) devices
+        - `Virtual Desktop Infrastructure (VDI)`: a centrally-hosted, virtualized desktop session a user operates remotely, as distinct from a physical endpoint device
+        - `Privileged Access Workstation (PAW)`: a dedicated, hardened workstation restricted to privileged administrative use
     - `Application/API`: custom or third-party software and the interfaces it exposes
+        - `First-Party/Custom Application Code`: software the program writes and maintains itself
+        - `Third-Party Dependency (Embedded Library/Package)`: an external library, package, or component integrated into and shipped as part of the program's own build
+        - `Self-Hosted Third-Party Application (COTS)`: a complete, vendor-supplied software product the program deploys and operates as-is, distinct from a library integrated into its own build
+        - `API/Interface Contract`: the declared API surface and schema, distinct from the application's internal implementation
+        - `Client-Side/Browser-Executed Code`: code executing on infrastructure the program does not control, such as a user's browser
+        - `Infrastructure-as-Code (IaC)`: declarative infrastructure definitions, such as Terraform or CloudFormation templates
     - `ML Model/Artifact`: the trained model itself along with its associated training artifacts, such as weights, checkpoints, or datasets
+        - `Third-Party API Model`: an externally-hosted, vendor-operated model consumed via API rather than served by the program
+        - `Self-Hosted Model`: a model whose weights and artifacts the program itself holds and serves
+        - `Base/Pretrained Model`: used in its unmodified, as-received pretrained form, without additional training by the program
+        - `Fine-Tuned Model`: further trained by the program on its own data beyond its base or foundation pretraining
+        - `Foundation Model`: a large-scale, broadly pretrained model adaptable to many downstream tasks, whether accessed via API or self-hosted
+        - `Embedding Model`: a model producing vector representations for retrieval or similarity search, whether accessed via API or self-hosted
+        - `Retrieval-Augmented Generation (RAG)`: the retrieval corpus and vector index that bring external documents into the model's context at inference time
+        - `AI Agent`: autonomous or semi-autonomous agent behavior, tool-calling, and action execution
+        - `Prompt/System Prompt Security`: the model's instruction and prompt layer, including jailbreak, prompt-injection, and canary-prompt concerns
+        - `AI Interface/Inference Endpoint`: the serving-layer interface a client interacts with, including input/output validation and content filtering, distinct from the model artifact itself
     - `OT/ICS Device`: a physical device that monitors or controls an operational or industrial process, such as a PLC, sensor, or aerial or space vehicle
+        - `Industrial Controller/SCADA`: embedded industrial control hardware, such as a PLC, RTU, sensor, or supervisory control system
+        - `Legacy IT (Unpatchable, Non-Industrial)`: an end-of-life IT system, unsupported operating system, or legacy application with no fix available, independent of any industrial-control function
+        - `Edge/Embedded AI Device`: physical or embedded hardware fielding a trained model outside a standard compute environment
 - **Security Impact** (outcome) is rated, capturing how significant the outcome is to the program's overall security posture so the PMO ISSE and performer engineers can weigh its priority accordingly:
     - `Low`: the outcome strengthens defense-in-depth or closes a narrow gap where other controls provide meaningful compensating coverage
     - `Moderate`: the outcome closes a real gap that materially increases risk if missing, with only partial compensating coverage elsewhere
