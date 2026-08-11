@@ -196,14 +196,17 @@ Control Type, Cross-Cutting Discipline, Maturity Model, ConMon Activity, Level o
         - `Container Orchestration Control Plane`: the cluster management and scheduling control plane, such as a Kubernetes API server, distinct from the workloads it schedules
         - `Serverless/Platform Service`: managed platform services, PaaS offerings, and serverless/function-as-a-service compute the provider operates, other than the container orchestration control plane
         - `Cryptographic Hardware/HSM`: dedicated hardware performing cryptographic operations on protected key material, such as a hardware security module
+        - `Cloud Account/Subscription/Tenant Boundary`: the administrative and billing container, such as a cloud account, subscription, project, or landing zone, distinct from the workloads and services provisioned inside it
     - `Storage/Database`: data-at-rest repositories and the indexes and platforms built on them, including file storage and database systems
         - `Database Service`: managed or self-hosted database systems storing structured, queryable records, such as SQL and NoSQL database instances
         - `Object/File Storage`: unstructured data-at-rest, including cloud object storage, file shares, and SAN/NAS volumes
+        - `Removable Media`: portable storage media, such as a USB drive, external disk, or tape, whose data-at-rest protections and handling differ from a fixed repository
         - `Message Queue/Event Stream`: brokers and streaming platforms holding a retained, replayable log of messages passed between services
         - `Cache`: in-memory or ephemeral key-value stores, typically TTL-bound and outside standard at-rest protections
         - `Search Index`: indexed, often denormalized copies of primary data maintained for keyword or document search and analytics, distinct from a vector or embedding index
         - `Analytics/Warehouse Service`: a data warehouse or large-scale analytics platform holding aggregated data for reporting and analysis, distinct from an operational database
         - `Vector Store/Embedding Index`: the index storing vector embeddings and the retrieval corpus behind a retrieval-augmented generation system
+        - `Security Information and Event Management (SIEM) Platform`: the centralized log aggregation, correlation, and analysis platform ingesting telemetry across the security estate, distinct from any single source it ingests from
         - `Secrets Vault`: the dedicated data store holding application and workload secrets, distinct from the cryptographic hardware that may back it and from the privileged-credential vault used for human-held shared credentials
         - `Backup/Archive Repository`: backup vaults and long-term archive tiers holding recovery copies and retained records, under retention-lock and dual-authorization controls rather than ordinary storage controls
     - `Network Infrastructure`: routers, switches, firewalls, and the connectivity fabric between systems, together with the policies and platforms that govern it
