@@ -200,6 +200,7 @@ Control Type, Cross-Cutting Discipline, Maturity Model, ConMon Activity, Level o
     - `Storage/Database`: data-at-rest repositories and the indexes and platforms built on them, including file storage and database systems
         - `Database Service`: managed or self-hosted database systems storing structured, queryable records, such as SQL and NoSQL database instances
         - `Object/File Storage`: unstructured data-at-rest, including cloud object storage, file shares, and SAN/NAS volumes
+        - `Artifact/Model Registry`: versioned, immutable registries storing built or trained artifacts, such as container images, packages, and trained models, and their associated metadata, distinct from general object storage and from the CI/CD pipeline that produces and ships them
         - `Removable Media`: portable storage media, such as a USB drive, external disk, or tape, whose data-at-rest protections and handling differ from a fixed repository
         - `Message Queue/Event Stream`: brokers and streaming platforms holding a retained, replayable log of messages passed between services
         - `Cache`: in-memory or ephemeral key-value stores, typically TTL-bound and outside standard at-rest protections
@@ -253,7 +254,7 @@ Control Type, Cross-Cutting Discipline, Maturity Model, ConMon Activity, Level o
         - `Client-Side/Browser-Executed Code`: code executing on infrastructure the program does not control, such as a user's browser
         - `Third-Party Runtime Service Dependency`: an external commercial service or API the fielded application calls at request time, such as an identity provider, payment processor, or analytics endpoint
         - `Infrastructure-as-Code (IaC)`: declarative infrastructure definitions, such as Terraform or CloudFormation templates
-        - `CI/CD Pipeline and Artifact Registry`: the build, release, and version-control systems that produce and ship the program's software, and the registries that store the resulting artifacts, distinct from the code they build
+        - `CI/CD Pipeline`: the build, release, and version-control systems that produce and ship the program's software, distinct from the code they build and from the registry that stores the resulting artifacts
     - `AI/ML System`: the trained model itself, its associated training artifacts such as weights, checkpoints, or datasets, and the interface, retrieval architecture, and agentic behavior built around it, tagged along independent axes of hosting, training state, and scale as each applies
         - `Third-Party API Model`: an externally-hosted, vendor-operated model consumed via API rather than served by the program
         - `Self-Hosted Model`: a model whose weights and artifacts the program itself holds and serves
