@@ -13020,13 +13020,13 @@ Everything else in the domain applies a rule to a piece of data, and none of tho
 - **Description:** Data the program cannot locate cannot be protected at the grain its sensitivity requires, and an unlabeled record is handled at whatever level the store it happens to sit in provides. Deploy discovery scanning across the program's file, object, and endpoint storage to find where sensitive information actually resides, apply classification labels to what is found according to the program's information-type definitions, and enable the native classification features of the database platforms so that column- and field-level sensitivity is recorded where the structured data lives. The labels this outcome assigns are the input every classification-driven control downstream of it reads.
 - **NIST Control Mapping:** CM-12 (partial), CM-12(1) (full), AC-16 (partial), AC-16(1) (partial)
 - **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
-- **Affected Components:** Object/File Storage, Database Service, Analytics/Warehouse Service, Compute, Application/API, Endpoint/Workstation
+- **Affected Components:** Object/File Storage, Database Service, Analytics/Warehouse Service, Self-Hosted Third-Party Application (COTS), Managed Endpoint (Laptop/Desktop)
 - **Security Impact:** High
 - **Supplemental Guidance:** CM-12 is the framework's first citation of that control and is claimed partial for identifying and documenting where the program's sensitive information resides and on which components it is processed and stored; the partial is because the control also obliges documenting changes to those locations over time, which the DMP's retention and disposition schedule and the domain's own inventory practices carry alongside this outcome. CM-12(1) is claimed full: the enhancement asks for automated tools that identify information on system components, and the two activities here are exactly that tooling across unstructured and structured stores, with nothing in the enhancement's language left to another outcome.
 
   AC-16 is claimed partial at the base for providing the means to associate classification attributes with information in storage, and AC-16(1) partial for associating those attributes dynamically as data is created, ingested, or changed rather than only during a scheduled sweep; the base is not a reopening of any existing claim, since AC-16(3) is held by the Artificial Intelligence domain's Retrieval-Augmented Generation (RAG) and Vector Store Security for system-maintained attribute associations across an embedding transformation, and AC-16(7) and AC-16(10) are held by the sibling Attribute-Based Data and Application Access Enforcement (ABAC) for the schema those attributes are drawn from. RA-2 is deliberately not claimed: categorizing the system and its information types at the impact-level is the Manage pillar's Security Categorization, and this outcome consumes those information-type definitions to label instances of data rather than issuing the categorization itself.
 
-  The Artificial Intelligence domain's Scoping, Requirements, and Design capability inherits this outcome rather than restating it, on the reasoning that a model trained on mislabeled data carries the wrong handling requirements for the rest of its service life. Cyber-Physical System (OT/ICS) is excluded from Deployment Type because control-system process data reaches conventional stores through the historian and transfer paths the Network and Environment domain governs, and it is labeled there rather than by a scanner deployed onto a controller.
+  The Artificial Intelligence domain's Scoping, Requirements, and Design capability inherits this outcome rather than restating it, on the reasoning that a model trained on mislabeled data carries the wrong handling requirements for the rest of its service life. Cyber-Physical System (OT/ICS) is excluded from Deployment Type because control-system process data reaches conventional stores through the historian and transfer paths the Network and Environment domain governs, and it is labeled there rather than by a scanner deployed onto a controller. Affected Components is the union of the two activities rather than their intersection: the discovery scan reaches the file, object, collaboration-platform, and endpoint stores, while Database Service and Analytics/Warehouse Service are reached by the structured-data activity alone.
 
 ##### Data Discovery and Classification
 
@@ -13065,7 +13065,7 @@ Everything else in the domain applies a rule to a piece of data, and none of tho
 - **Description:** Role membership alone cannot express a rule such as permitting cleared personnel on managed devices to read a specific program's controlled data, which is the class of rule classification labels exist to support. Stand up the attribute and policy schema, the decision point that evaluates it, and the enforcement points that consult that decision point on the program's data and application access paths, so an access request resolves against subject, resource, and environmental attributes instead of a static entitlement. Then test real classification-to-attribute cases against the deployed policy before it governs live access.
 - **NIST Control Mapping:** AC-3(13) (partial), AC-16(7) (partial), AC-16(10) (partial), AC-24 (partial), AC-24(1) (partial)
 - **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
-- **Affected Components:** Application/API, Storage/Database, Identity Platform
+- **Affected Components:** First-Party/Custom Application Code, API/Interface Contract, Database Service, Object/File Storage, Directory/Platform Core Infrastructure
 - **Security Impact:** High
 - **Supplemental Guidance:** AC-3(13) is claimed partial as the second half of the joint the Identity domain's Adaptive, Risk-Based Access Control opened, whose guidance expressly reserves attribute-based enforcement at the data and application layers for this outcome while holding the identity-layer, access-time slice itself; the two are tracked together and neither is independently sufficient.
 
@@ -13144,7 +13144,7 @@ Everything else in the domain applies a rule to a piece of data, and none of tho
 - **Description:** A record's trustworthiness is a property of where it came from and what happened to it in transit, and neither is recoverable after the fact unless it was captured at ingest. Establish origin tracking for every external and internal feed the program ingests, capture provenance and transformation metadata as an append-only record the pipelines producing it cannot rewrite, and verify that record at the points where data is consumed rather than only where it arrives. This is the chain of custody other domains inherit rather than reconstruct.
 - **NIST Control Mapping:** SR-4 (partial), SR-4(2) (partial), SR-4(3) (partial), AU-9(3) (partial)
 - **Deployment Type:** Cloud, On-Premises, Hybrid, Cyber-Physical System (OT/ICS), Air-Gapped/Isolated
-- **Affected Components:** Storage/Database, Application/API, Compute, AI/ML System, Industrial Controller/SCADA
+- **Affected Components:** Object/File Storage, Database Service, First-Party/Custom Application Code, AI/ML System, Industrial Controller/SCADA
 - **Security Impact:** High
 - **Supplemental Guidance:** SR-4 is claimed partial for the ingested-data slice of provenance, which SP 800-53 Rev 5 places within the control's scope alongside systems and components, and it is one of eight SR-4 (partial) slices the framework holds together: the Application domain's SBOM Generation and Enrichment, Base Image Lineage Report, Build Provenance and Attestation (SLSA), and Trusted Registry ConMon Report, and the Artificial Intelligence domain's AI-BOM Generation, Model Provenance and Integrity Verification, and Trusted Model Registry Source Validation, alongside this outcome's own dataset slice; the Manage pillar's Hardware and Firmware Provenance Verification added a ninth, hardware/firmware-scoped slice afterward; all are tracked together.
 
@@ -13209,7 +13209,7 @@ Everything else in the domain applies a rule to a piece of data, and none of tho
 - **Description:** Attacks on data services rarely look like malware, they look like queries: an account reading tables it has never touched, an export at a volume no report needs, a connection from a network the service has never been reached from. Enable the threat detection capability the program's database and storage platforms provide, tune it against the query and access patterns that indicate compromise or misuse for this program's data, and define the workflow by which each finding is triaged and escalated. Scope stays on the data services themselves, feeding rather than duplicating the program's enterprise monitoring.
 - **NIST Control Mapping:** SI-4 (partial), SI-4(2) (partial), SI-4(5) (partial)
 - **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
-- **Affected Components:** Storage/Database, Compute, Application/API
+- **Affected Components:** Database Service, Object/File Storage, Virtual Machine/Server
 - **Security Impact:** High
 - **Supplemental Guidance:** SI-4 is claimed partial at the base as an independent claim scoped to the data-service layer, disjoint from the other base claims the framework enumerates at the resolution layer, the endpoint, the network, and the secrets-exposure surface, none of which observes what a query asks a database for.
 
@@ -13217,7 +13217,7 @@ Everything else in the domain applies a rule to a piece of data, and none of tho
 
   IR-4 is deliberately not claimed: the Operate pillar owns incident handling, and the investigation activity here defines the triage and handoff that precedes it rather than the response itself. This outcome is the data-layer analogue of the network and endpoint detection outcomes and is deliberately not a restatement of them, since the signal it acts on is the shape of data access rather than a process, a binary, or a packet.
 
-  Cyber-Physical System (OT/ICS) is excluded from Deployment Type because process historians and control-system data stores are monitored through the passive, protocol-aware mechanisms the Network and Environment domain fields rather than by a detection service attached to a managed database platform.
+  Cyber-Physical System (OT/ICS) is excluded from Deployment Type because process historians and control-system data stores are monitored through the passive, protocol-aware mechanisms the Network and Environment domain fields rather than by a detection service attached to a managed database platform. Virtual Machine/Server is listed for the self-managed data services the deployment activity reaches with agent- or log-based detection rather than for the compute estate at large.
 
 ##### Threat Detection Tool Deployment for Data Services
 
@@ -13353,7 +13353,7 @@ Everything else in the domain applies a rule to a piece of data, and none of tho
 - **Description:** Any control that stops at the boundary stops working the moment a file legitimately crosses it, and a released document is thereafter governed by whatever the recipient's environment chooses to enforce. Decide which data classes warrant protection that stays attached to the file, bind the rights set and encryption to those files at creation or release so the protection travels with every copy, and keep the revocation and expiration path exercised so a released file can still be withdrawn. DRM is the persistent-rights complement to DLP: one watches the exits, the other governs the file that is already through them.
 - **NIST Control Mapping:** AC-3(8) (partial), AC-3(9) (partial), SC-28(1) (partial)
 - **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
-- **Affected Components:** Endpoint/Workstation, Application/API, Object/File Storage, Identity Platform
+- **Affected Components:** Managed Endpoint (Laptop/Desktop), Application/API, Object/File Storage, Human Authentication
 - **Security Impact:** Moderate
 - **Supplemental Guidance:** AC-3(8) and AC-3(9) are the framework's first citations of those enhancements, claimed partial for the revocation of access authorizations following a change to an object's or subject's attributes and for the controlled release of information outside the system only where the receiving environment enforces the required protection; both fit DRM more precisely than the AC-3 base, whose slices are already held elsewhere for consent scope, ML source artifacts, and retrieval corpora.
 
@@ -13414,7 +13414,7 @@ Everything else in the domain applies a rule to a piece of data, and none of tho
 - **Description:** A dataset de-identified for internal use is not thereby safe to release outside the program's control, and a released dataset's protection has to be evaluated as an attacker would evaluate it rather than assumed from the technique's name. Apply masking, generalization, or differential-privacy techniques to any dataset slated for release or sharing outside the program, drawing the technique and its parameters from the Data Management Plan (DMP), and run a motivated-intruder re-identification test against the resulting dataset before it is released. This outcome governs the released dataset itself, not the models the Artificial Intelligence domain trains on data that never leaves the pipeline.
 - **NIST Control Mapping:** SI-19 (partial), SI-19(3) (partial), SI-19(4) (partial), SI-19(8) (partial)
 - **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
-- **Affected Components:** Storage/Database, Application/API, Compute
+- **Affected Components:** Database Service, Object/File Storage
 - **Security Impact:** High
 - **Supplemental Guidance:** SI-19 is claimed partial for the de-identification decided and applied to a dataset prepared for release, a disjoint slice from the framework's three existing SI-19 holders in the Artificial Intelligence domain: Privacy Requirements Definition's deciding half and Training Data Privacy Controls' and Inference-Time PII Handling's applying halves, all of which are scoped to data that stays inside the ML training or inference pipeline. The split is by artifact class rather than by lifecycle stage: this outcome's first activity both decides the technique and applies it, because a release is a bounded, reviewed action taken once against a defined dataset rather than a continuous pipeline stage, and its slice is disjoint from ML's regardless of whether ML's three-way join is read as deciding, training-applying, or inference-applying.
 
@@ -13479,7 +13479,7 @@ Everything else in the domain applies a rule to a piece of data, and none of tho
 - **Description:** Physical media is the one data path that leaves the program without traversing a network, and it is governed by procedure and marking rather than by anything a policy engine evaluates. Establish the marking and labeling conventions that make a piece of media's classification legible on sight, the handling, storage, and transport controls that govern removable media moving in and out of controlled areas, and the sanitization and destruction procedures applied when media is reused, transferred, or retired. These procedures attach to the physical article rather than to the data services the rest of this capability addresses.
 - **NIST Control Mapping:** MP-1 (partial), MP-2 (partial), MP-3 (partial), MP-4 (partial), MP-5 (partial), MP-5(3) (partial), MP-6 (partial), MP-6(1) (partial), MP-6(2) (partial), MP-7 (partial), MP-8 (partial), MP-8(1) (partial), MP-8(2) (partial), MP-8(4) (partial), SI-12(3) (partial)
 - **Deployment Type:** Cloud, On-Premises, Hybrid, Cyber-Physical System (OT/ICS), Air-Gapped/Isolated
-- **Affected Components:** Endpoint/Workstation, Removable Media, Compute, Industrial Controller/SCADA
+- **Affected Components:** Managed Endpoint (Laptop/Desktop), Removable Media, Virtual Machine/Server, Industrial Controller/SCADA
 - **Security Impact:** High
 - **Supplemental Guidance:** MP-1 is claimed partial for the media-protection procedures this outcome issues, with the program's overarching policy issuance and review obligations remaining the Manage pillar's governance; MP-1 has no enhancements in SP 800-53 Rev 5, so the base citation is already the maximum available specificity, as is true of MP-2, MP-3, MP-4, and MP-7.
 
@@ -13499,7 +13499,7 @@ Everything else in the domain applies a rule to a piece of data, and none of tho
 
   The PSO owns the physical security and personnel controls surrounding media under JSIG, and what is defined here is the system-side procedure the ISSE is accountable for rather than the facility controls it operates within.
 
-  All five deployment types are listed because media handling is environment-independent and is most consequential in the two most often assumed exempt: an air-gapped enclave, where media is the only transfer path in or out, and an OT environment, where vendor maintenance laptops and update media reach devices no network control observes.
+  All five deployment types are listed because media handling is environment-independent and is most consequential in the two most often assumed exempt: an air-gapped enclave, where media is the only transfer path in or out, and an OT environment, where vendor maintenance laptops and update media reach devices no network control observes. Virtual Machine/Server is listed for the fixed internal media removed from server-class hardware at sanitization, downgrading, or destruction rather than for the compute estate as a running surface.
 
 ##### Media Marking and Labeling Procedures
 
@@ -13659,7 +13659,7 @@ Every other control in this domain decides who may reach a record; encryption de
 - **Description:** A store encrypted as a whole protects everything in it at exactly one level, and that level is whatever its least sensitive record justified paying for. Bind an encryption requirement to each classification label the discovery outcome assigns, apply that requirement to individual documents and database fields as they are created, ingested, or relabeled rather than to the volume beneath them, and scan the result so an item carrying a label whose encryption never took effect becomes visible. The protection is applied automatically from the label and stops there: nothing here travels with the file or can be withdrawn once the file has been released.
 - **NIST Control Mapping:** SC-28(1) (partial)
 - **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
-- **Affected Components:** Object/File Storage, Database Service, Application/API, Endpoint/Workstation
+- **Affected Components:** Object/File Storage, Database Service, Application/API, Managed Endpoint (Laptop/Desktop)
 - **Security Impact:** Moderate
 - **Supplemental Guidance:** SC-28(1) is claimed partial as the label-keyed, per-item slice of cryptographic protection at rest, one of four slices of that enhancement the framework holds rather than a reopening of any of them: Data Rights Management (DRM) holds the rights-bound protection that stays attached to a released file and can be revoked, the Artificial Intelligence domain's Model Artifact Encryption and Watermarking holds the model artifact class as it propagates past the storage tier, the sibling Default Data at Rest Encryption holds the volume, disk, and database tier beneath everything, and what is added here is protection whose scope is a single document or a single column and whose trigger is the classification label rather than the store.
 
@@ -13724,7 +13724,7 @@ Every other control in this domain decides who may reach a record; encryption de
 - **Description:** Between any two components, data is readable by whatever sits on the path unless the session itself is encrypted, and a service that will still accept a plaintext connection when one is offered is effectively unencrypted regardless of what its documentation says. Set the minimum TLS version and cipher suites the program's data services may negotiate, deploy the certificates that let those services present a validatable identity, and refuse connections arriving without TLS rather than downgrading to serve them. The refusal is the control here, not the availability of an encrypted option alongside a plaintext one.
 - **NIST Control Mapping:** SC-8 (partial), SC-8(1) (partial)
 - **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
-- **Affected Components:** Application/API, Database Service, Object/File Storage, Message Queue/Event Stream, Compute, Network Infrastructure
+- **Affected Components:** Application/API, Database Service, Object/File Storage, Message Queue/Event Stream, Virtual Machine/Server, Load Balancer/Reverse Proxy/API Gateway
 - **Security Impact:** High
 - **Supplemental Guidance:** SC-8 and SC-8(1) are the framework's first citations of that control, and they land here by prior allocation rather than by default: the Network and Environment domain's Insecure Services and Protocols expressly declined SC-8 and recorded that the transmission-protection obligation belongs to the Data domain's encryption and cryptographic management outcomes, its Network Firewall outcome declined it again for TLS inspection on the reasoning that terminating a session is not protecting one, and the Identity domain's Server and Services Authentication holds TLS only for its endpoint-authentication use and states that the encryption of the resulting channel is not its claim.
 
@@ -13852,7 +13852,7 @@ Every other control in this domain decides who may reach a record; encryption de
 - **Description:** Encryption that has to be requested is encryption some workload will forget to request, which is why the useful form of this control is a default the platform applies to a resource whether or not anyone asked for it. Turn on at-rest encryption for every virtual machine disk, storage service, and database the program operates, extend it into hardware-isolated execution and column-level protection where the data warrants staying unreadable to the platform operator and the database administrator as well, and monitor for the resource created without it. This is the floor the rest of the capability builds on and the first thing an assessor checks.
 - **NIST Control Mapping:** SC-28 (partial), SC-28(1) (partial), SC-39(1) (partial)
 - **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
-- **Affected Components:** Storage/Database, Compute, Application/API
+- **Affected Components:** Storage/Database, Virtual Machine/Server, Application/API
 - **Security Impact:** High
 - **Supplemental Guidance:** SC-28 is claimed partial at the base as the framework's single holder of the general at-rest protection obligation for the storage tier, the allocation the Artificial Intelligence domain's Training Data Privacy Controls and Training Script and Feature-Engineering IP Protection both recorded when they declined the control and named this outcome; it is partial because the label-keyed per-item case and the rights-bound case are held elsewhere in the domain.
 
@@ -14102,7 +14102,7 @@ Encryption is only ever as trustworthy as the module that performs it, the key i
 - **Description:** Key material spread across per-service key stores gives the program as many key management practices as it has services, and none of them can be audited, rotated, or revoked centrally. Stand up the centralized key management service the program's workloads draw their keys from, and select the service tier that meets the protection level, availability, and throughput the program's key uses require. This outcome establishes and operates the key management infrastructure itself, leaving what runs on top of it to the sibling Key Lifecycle Automation.
 - **NIST Control Mapping:** SC-12 (partial)
 - **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
-- **Affected Components:** Secrets Vault, Compute, Application/API, Identity Platform
+- **Affected Components:** Secrets Vault, Compute, Application/API, Directory/Platform Core Infrastructure
 - **Security Impact:** High
 - **Supplemental Guidance:** SC-12 is claimed partial for the establishment half of the control, the allocation the Data Encryption capability's Encryption Key Ownership and Control set out when it claimed the base partial for the requirements-determination half and named this outcome and the sibling Key Lifecycle Automation as holding the establishing and managing half; the three claims are tracked together and none is independently sufficient.
 
@@ -14147,7 +14147,7 @@ Encryption is only ever as trustworthy as the module that performs it, the key i
 - **Description:** A key generated in software can be copied by anyone who reaches the memory holding it, and no policy above that layer changes the fact. Deploy the hardware security modules that generate and hold the program's most consequential keys so the private material never exists outside the module's boundary, use hardware roots of trust to generate and attest keys where the platform provides them, and control and record who is authenticated to those modules and what they did there. This is the hardware floor beneath the rest of the capability's key management.
 - **NIST Control Mapping:** SC-28(3) (full), SC-12(2) (partial), SC-12(3) (partial), SC-12(6) (partial), IA-7 (partial)
 - **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
-- **Affected Components:** Cryptographic Hardware/HSM, Storage/Database, Application/API
+- **Affected Components:** Cryptographic Hardware/HSM, Secrets Vault, Application/API
 - **Security Impact:** High
 - **Supplemental Guidance:** SC-28(3) is claimed full and is the framework's only citation of that enhancement, the allocation the Data Encryption capability recorded twice: Default Data at Rest Encryption declined it on the stated reasoning that protected storage for key material is this capability's infrastructure rather than that outcome's default, and Encryption Key Ownership and Control repeated the reservation by name.
 
@@ -14289,7 +14289,7 @@ Encryption is only ever as trustworthy as the module that performs it, the key i
 - **Description:** Concentrating the ability to authorize a key operation and the ability to perform it in one person makes every other key control conditional on that person's intent. Separate the roles that manage keys, use keys, and audit key use so no single identity holds more than one of them, and monitor key operations so that use of those privileged functions leaves a record independent of whoever performed it. The separation is what makes the record meaningful, since an operator who can also alter the logging configuration has not been audited.
 - **NIST Control Mapping:** AC-5 (partial), AC-6(9) (partial)
 - **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
-- **Affected Components:** Privileged Access Management, Secrets Vault, Compute
+- **Affected Components:** Privileged Access Management, Secrets Vault, Cryptographic Hardware/HSM
 - **Security Impact:** High
 - **Supplemental Guidance:** AC-5 is claimed partial for one specific separation, that the identity authorizing or requesting a cryptographic key operation is not the identity that performs it and neither is the identity that audits it. This is a further, distinct slice of a control the framework has already split by subject: the Application domain's Approver and Reviewer Audit Log holds AC-5 (partial) for the separation of the approving identity from the authoring identity on a code change, and its guidance records that the Identity domain's administrative role separations are claimed there under AC-6 rather than under AC-5; what is added here is the key custodian separation, which neither of those covers, and the claims are tracked together.
 
@@ -14332,7 +14332,7 @@ Encryption is only ever as trustworthy as the module that performs it, the key i
 - **Description:** Every mutual TLS handshake, signed artifact, and certificate-authenticated service account in the program presupposes something that issued the certificate and can be trusted to have checked who was asking. Stand up the certificate management infrastructure that issues, stores, and distributes the program's certificates, and integrate it with the internal and external certificate authorities that anchor them, defining which authority issues for which purpose. This outcome is the source of the certificates other domains consume, and it establishes the issuance side of the program's PKI rather than any one relying party's trust configuration.
 - **NIST Control Mapping:** SC-17 (partial)
 - **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
-- **Affected Components:** PKI/Certificate Authority, Application/API, Compute, Network Infrastructure
+- **Affected Components:** PKI/Certificate Authority, Application/API, Cryptographic Hardware/HSM, Network Infrastructure
 - **Security Impact:** High
 - **Supplemental Guidance:** SC-17 is claimed partial for the issuance and certificate-authority integration slice of the control, one of three the framework splits by subject: the Identity domain's Server and Services Authentication holds SC-17 (partial) through its Client Application Certificate Trust activity for the relying party's selection of trust anchors and acceptable client certificates, the sibling Certificate Lifecycle and Revocation holds it for revocation and status publication, and this outcome holds the issuing infrastructure and the authority relationships behind it; the three are tracked together and none is independently sufficient.
 
@@ -14375,7 +14375,7 @@ Encryption is only ever as trustworthy as the module that performs it, the key i
 - **Description:** Certificate outages are almost never caused by a decision; they are caused by a renewal nobody was assigned and a binding nobody updated. Automate the renewal of the program's certificates ahead of expiry and the rebinding of the renewed certificate into the services presenting it, so that neither step depends on an operator noticing a date. This is the mechanism that makes the short validity periods the program's issuance policy sets operationally survivable.
 - **NIST Control Mapping:** None — see Supplemental Guidance
 - **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
-- **Affected Components:** Application/API, Compute, Load Balancer/Reverse Proxy/API Gateway
+- **Affected Components:** Application/API, Virtual Machine/Server, Load Balancer/Reverse Proxy/API Gateway
 - **Security Impact:** Moderate
 - **Supplemental Guidance:** This outcome does not independently satisfy a distinct NIST control. SC-17 is held partial by the sibling Certificate Policies and Integration for issuance and certificate-authority integration and by the sibling Certificate Lifecycle and Revocation for revocation and status publication, and renewal is the mechanism that carries out what those two outcomes decide rather than a further slice of the control's substance; per the Full vs. Partial Satisfaction rule (Control Mapping Methodology §5.2.4), an outcome that delivers an already-claimed control's decisions rather than contributing new control satisfaction is not re-cited, the same disposition the Identity domain's Single Sign on (SSO) records.
 
@@ -14420,7 +14420,7 @@ Encryption is only ever as trustworthy as the module that performs it, the key i
 - **Description:** A certificate is trusted until something authoritative says otherwise, and a program that cannot see what it has issued cannot know what it needs to withdraw. Watch the program's certificates for approaching expiry, unexpected issuance, and configuration that will fail validation, maintain an inventory and a view of that estate that shows what exists and what is at risk, and operate the procedures that revoke a certificate and publish its status where relying parties will actually check. Revocation is the half of the lifecycle that only matters after something has gone wrong, which is why it is built before it is needed.
 - **NIST Control Mapping:** SC-17 (partial)
 - **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
-- **Affected Components:** Application/API, Compute, Network Infrastructure, PKI/Certificate Authority
+- **Affected Components:** Application/API, Virtual Machine/Server, Network Infrastructure, PKI/Certificate Authority
 - **Security Impact:** High
 - **Supplemental Guidance:** SC-17 is claimed partial for the revocation and status-publication slice, the third of the three subject slices the framework splits that control into alongside the sibling Certificate Policies and Integration's issuance and certificate-authority claim and the Identity domain's Server and Services Authentication claim for a relying party's trust-anchor configuration; the three are tracked together and none is independently sufficient.
 
@@ -14479,7 +14479,7 @@ Encryption is only ever as trustworthy as the module that performs it, the key i
 - **Description:** The vault is where the program concentrates the credentials and key material that reach everything else, which makes its own access policy the highest-leverage authorization decision in the domain. Configure the vault's access policy so each principal reaches only the secrets and key operations its function requires, and give workloads a path to the vault based on platform-native identity and time-bounded elevation rather than a standing credential that has to be stored somewhere first. A vault reached by a long-lived credential in a configuration file has relocated the problem rather than solved it.
 - **NIST Control Mapping:** AC-6(1) (partial)
 - **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
-- **Affected Components:** Cloud Workload/Native Platform Identity, Privileged Access Management, Application/API, Compute
+- **Affected Components:** Cloud Workload/Native Platform Identity, Privileged Access Management, Application/API, Secrets Vault
 - **Security Impact:** High
 - **Supplemental Guidance:** AC-6(1) is claimed partial for the authorization of access to the vault's security functions and to the cryptographic key management information it holds, which the control names expressly as security-relevant information.
 
