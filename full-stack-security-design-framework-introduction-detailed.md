@@ -127,6 +127,10 @@ Manage's three domains cover the oversight functions that make Protect and Opera
 - **Risk** analyzes threats and vulnerabilities, processes findings from across the program, makes informed risk decisions, and drives remediation of identified gaps. It converts the raw findings from Detect and Governance into prioritized, resourced remediation work.
 - **Compliance** continuously collects evidence, assesses control effectiveness, and monitors the program's security posture to demonstrate that requirements are met on an ongoing basis. It produces the evidentiary record referenced in Section 1.2 and Section 5.4.
 
+### 4.4 Visual Architecture Representation (Future Work)
+
+The FSSDF is presently a textual and enumerative document: prose, a nested outline, and structured metadata fields, with no diagrams. A design and architecture artifact grounded in reference architectures that are themselves diagram-heavy, the DoW Zero Trust reference architecture and the DoW Enterprise DevSecOps Reference Design among them, is missing a way to show the shape of the whole architecture at a glance rather than one outcome at a time. Candidate diagrams include a POMAV pillar and domain overview, a zero trust trust-boundary diagram showing where each Protect domain's controls sit relative to the boundary, and targeted data and control flow diagrams for the framework's most cross-referenced paths, such as AI model serving and the CI/CD pipeline. This is proposed as future work rather than undertaken here because it is new visual content rather than a mechanical pass over existing text, and because it should be scoped domain by domain the way other framework-wide passes have been.
+
 ---
 
 ## 5. Control Mapping Methodology
