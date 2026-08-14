@@ -659,7 +659,7 @@ Policy and Awareness puts the governance structure into circulation and keeps it
 
 Most of what a program fields, it did not build, and every control in the Protect and Operate pillars is layered on top of components someone else designed, manufactured, and delivered. This capability governs the parties on the far side of that boundary: the vendors whose security posture the program inherits along with their products, the contracts that are the only instrument through which a requirement reaches an organization the program has no authority over, the concentration and provenance exposure the resulting supply chain carries, and the supply chain risk management plan (SCRM) that consolidates the whole of it. Its layer is organizational and contractual rather than technical, and the technical supply chain work is deliberately not repeated here. Composition records, component acceptance, build provenance, and artifact signing belong to the Application domain's Development and Continuous Integration capability, through SBOM Generation and Enrichment, Vendor SBOM Intake, Dependency Review, Build Provenance and Attestation (SLSA), and Image Signing, and their model-estate counterparts belong to the Artificial Intelligence domain, through AI-BOM Generation, Model Provenance and Integrity Verification, and Trusted Model Registry Source Validation. What none of those outcomes can do is oblige a supplier to disclose anything, qualify the supplier in the first place, or reach hardware that never passes through a build pipeline, which is where this capability begins.
 
-#### Vendor Security Risk Assessment (general vendor population; AI/ML vendors receive additional scrutiny under AI/ML governance)
+#### Vendor Security Risk Assessment
 
 - **Description:** A vendor's security posture becomes the program's the moment its product is fielded, and none of that transfer is visible from inside the boundary. Assess each vendor in the program's general supplier population against a defined security questionnaire, tier the population so that assessment depth and reassessment frequency follow the consequence of a vendor's compromise rather than the value of its contract, and drive the findings each assessment returns to a tracked disposition. What this produces is the record that makes a supplier decision reviewable later, when the question is no longer whether to onboard the vendor but why the program ever did.
 - **NIST Control Mapping:** PM-30(1) (partial), SR-6 (partial)
@@ -1068,7 +1068,7 @@ Most of what a program fields, it did not build, and every control in the Protec
 
 An AI/ML system is settled as a mission decision well before it becomes an engineering one, and every control the Artificial Intelligence domain operates presumes that decision was taken deliberately by someone entitled to take it. What is governed here sits above those controls rather than inside them, spanning the inventory of what the program is actually doing with AI/ML and how much risk each use carries, the responsible AI principles it commits to, the board that admits a use case by tier before data engineering begins, the crosswalk to the AI-specific frameworks the program answers to, and the escalation path for supplier and model risk the technical assessments can surface but not dispose of. Nothing technical is built here: model registration, robustness and adversarial testing, red teaming, model cards, and drift monitoring belong to the Artificial Intelligence domain and are referenced by name rather than restated.
 
-#### AI/ML Use Case Inventory (risk tiering) (governance/approval layer; consumes artificial intelligence domain's technical model registration and inventory)
+#### AI/ML Use Case Inventory
 
 - **Description:** A program cannot govern AI it does not know it is running, and the uses that reach a fielded decision path without ever having looked like a project are the ones no control has touched. Maintain the authoritative inventory of the AI/ML use cases the program operates or has proposed, fed by the engineering intake path and by active discovery of work already underway, and assign each entry a risk tier from documented criteria covering mission consequence, data sensitivity and authority, human oversight, and autonomy. Reassess the inventory and its tiers on a cadence, since a use case's tier moves when its purpose, its data, or its degree of autonomy changes rather than when its code does.
 - **NIST Control Mapping:** PM-5 (partial), PM-11 (partial), RA-3 (partial)
@@ -1149,7 +1149,7 @@ An AI/ML system is settled as a mission decision well before it becomes an engin
 
   Where the program's tolerance thresholds are revised by the Risk domain's Risk Appetite and Tolerance Definition, the review is re-run against the new thresholds rather than waiting for the annual cycle.
 
-  Where a reassessment raises a use case's tier, the use case is routed back through the sibling AI/ML Governance Review Board's Use-Case Review/Approval Workflow (gated by risk tier) for a fresh board decision rather than carried forward under the approval it already holds.
+  Where a reassessment raises a use case's tier, the use case is routed back through the sibling AI/ML Governance Review Board's Use-Case Review/Approval Workflow for a fresh board decision rather than carried forward under the approval it already holds.
 
 #### Responsible AI Policy and Principles
 
@@ -1194,7 +1194,7 @@ An AI/ML system is settled as a mission decision well before it becomes an engin
 
   The document takes its place in the tier structure Security Policy Framework defines and is approved, versioned, and reviewed through Policy Lifecycle Management rather than through a workflow of its own.
 
-##### Principle-to-Control Mapping (linking policy to artificial intelligence domain technical controls)
+##### Principle-to-Control Mapping
 
 - **Description:** Map each principle in the policy to the specific Artificial Intelligence domain outcomes that enforce it, so that transparency resolves to Model Card Generation, safety resolves to the robustness suites, Red Teaming, and the Rollback/Kill-Switch Mechanism, and a principle with nothing behind it surfaces as a gap rather than standing as a claim.
 - **Control Type:** Documentation
@@ -1263,7 +1263,7 @@ An AI/ML system is settled as a mission decision well before it becomes an engin
 
   It is Level 2 rather than Level 1 because a program too small to sustain a separate standing body discharges the function as a named recurring agenda item of the Security Governance and Steering Committee, drawing the mission, legal, and data science participants in for it; what is mandatory is the tier-gated decision below, not the existence of a second forum to take it in.
 
-##### Use-Case Review/Approval Workflow (gated by risk tier)
+##### Use-Case Review/Approval Workflow
 
 - **Description:** Define the review path each risk tier follows, from a recorded desk review by the ISSE for the lowest tier through full board adjudication for the highest, and record an approval, an approval with named conditions, or a rejection for every use case before any data engineering or training work is authorized to begin.
 - **Control Type:** Process
@@ -1299,7 +1299,7 @@ An AI/ML system is settled as a mission decision well before it becomes an engin
 
   A decision that was made but never recorded is indistinguishable at assessment time from one that was never made, and for this board the record is also the only evidence that a use case was reviewed before the work began rather than after.
 
-#### AI/ML Regulatory Mapping (NIST AI RMF, DoD RAI) (AI/ML-specific layer; complements Compliance domain's general regulatory compliance mapping)
+#### AI/ML Regulatory Mapping (NIST AI RMF, DoD RAI)
 
 - **Description:** The obligations an AI system carries arrive through instruments no security control catalog contains, and a program that has mapped only its tailored 800-53 baseline has not answered any of them. Identify which AI-specific frameworks, directives, and departmental policies actually bind the program, decompose each into discrete requirements, and map every requirement to the outcomes and controls that satisfy it, recording what is left over as an owned gap rather than as an assumption. Keep the resulting traceability current in both directions and re-run the analysis when an instrument is revised or a new one reaches the program, since this is the fastest-moving obligation set the program carries.
 - **NIST Control Mapping:** None — see Supplemental Guidance
@@ -1354,7 +1354,7 @@ An AI/ML system is settled as a mission decision well before it becomes an engin
 - **Time Estimation:** Short-term (1–3 months)
 - **Supplemental Guidance:** Bidirectionality is the entire value of the record, since a one-way crosswalk answers an auditor's question once and then silently decays as the outcomes underneath it are revised, which is the failure mode Policy-to-Control Mapping records for the policy set.
 
-  The record lives with the program's existing traceability tooling rather than in a document maintained by this capability, and where the program authors its System Security Plan in OSCAL through Authorization Management's SSP Machine-Readable Authoring/Maintenance (OSCAL doc-as-code), the AI framework requirements are carried as an additional requirement set against the same control identifiers rather than as a parallel artifact.
+  The record lives with the program's existing traceability tooling rather than in a document maintained by this capability, and where the program authors its System Security Plan in OSCAL through Authorization Management's SSP Machine-Readable Authoring/Maintenance, the AI framework requirements are carried as an additional requirement set against the same control identifiers rather than as a parallel artifact.
 
   Reconciliation against the Security Controls Traceability Matrix (SCTM) is what keeps the two from diverging, and the direction of authority is worth fixing in advance: the SCTM governs on what a control's implementation is, and this record governs only on which external requirement that implementation also answers.
 
@@ -1374,7 +1374,7 @@ An AI/ML system is settled as a mission decision well before it becomes an engin
 
   The trigger that matters most is internal rather than external: a use case that becomes autonomous, reaches a public-facing audience, or begins informing a consequential decision moves into scope of requirements that did not previously apply to it, and this activity takes that signal from the sibling AI/ML Use Case Inventory's reassessment rather than from watching for new publications.
 
-#### AI/ML Vendor/Model Risk Assessment (AI/ML-specific governance/approval layer; complements third-party governance's general vendor security risk assessment and artificial intelligence domain's technical model/API risk assessment)
+#### AI/ML Vendor/Model Risk Assessment
 
 - **Description:** Four assessments already examine the program's AI/ML suppliers and none of them decides what the program will do about what they returned. Take the findings the Artificial Intelligence domain's Model Selection and Justification, Label Integrity Verification, and Third-Party/Foundation Model API Dependency Governance produce, together with the baseline the sibling Vendor Security Risk Assessment runs on the same vendors, and place each AI/ML supplier and adopted model in an organizational risk tier measured against the program's tolerance. Decide for every open finding whether the program will require a supplier fix, build a compensating control, carry the residual, or stop using the supplier or model, and track that decision through to a recorded disposition.
 - **NIST Control Mapping:** RA-7 (partial)
@@ -1652,7 +1652,7 @@ Everything an AO ever sees of this program arrives through this capability. It c
 
   Assessment findings enter by the same route, through the Risk domain's Security Assessment Report (SAR) and Plan of Action and Milestones (POA&M), so a finding closable only by correcting an implementation statement closes here rather than staying open against an outcome that cannot close it.
 
-##### SSP Machine-Readable Authoring/Maintenance (OSCAL doc-as-code)
+##### SSP Machine-Readable Authoring/Maintenance
 
 - **Description:** Author and maintain the SSP as OSCAL source held under version control, generate the human-readable document from that source, and validate every change against the OSCAL schema in the same pipeline the program uses for code.
 - **Control Type:** Technical
@@ -1691,7 +1691,7 @@ Everything an AO ever sees of this program arrives through this capability. It c
 
   Security Impact is High on the baseline-compliance clause of the rating scale: RA-2 is drawn into every categorization tier's baseline, and every control selection the program makes is computed from what this checklist contains.
 
-##### Information Type Identification and Inventory (per NIST SP 800-60/CNSSI 1253)
+##### Information Type Identification and Inventory
 
 - **Description:** Enumerate every information type the system processes, stores, and transmits, mapping each to the NIST SP 800-60 catalog and to the national security system information types CNSSI 1253 defines, and record its source, its owner, and where inside the boundary it is held.
 - **Control Type:** Documentation
@@ -1727,7 +1727,7 @@ Everything an AO ever sees of this program arrives through this capability. It c
 
   The values are provisional by name because the system-level determination is made in the sibling Security Categorization and may depart from the highest value here on a documented basis.
 
-##### ITCSC Periodic Update (system change-driven)
+##### ITCSC Periodic Update
 
 - **Description:** Re-run the checklist whenever the system takes on a new data source, mission, interconnection, or user population, and when a type is retired, so that the inventory and its provisional values describe the system as it now operates.
 - **Control Type:** Process
@@ -1760,7 +1760,7 @@ Everything an AO ever sees of this program arrives through this capability. It c
 
   Security Impact is High on the baseline-compliance clause of the rating scale: RA-2 and PL-10 are drawn into every categorization tier's baseline, and a categorization set wrong is a defect propagating into every control the program does and does not implement.
 
-##### System-Level CIA Impact Determination (aggregated from ITCSC provisional values)
+##### System-Level CIA Impact Determination
 
 - **Description:** Compute the system's confidentiality, integrity, and availability impact levels from the ITCSC's provisional per-type values under the aggregation rule the program is bound by, and write down the reasoning for any level set above or below the highest provisional value.
 - **Control Type:** Process
@@ -2149,7 +2149,7 @@ Everything an AO ever sees of this program arrives through this capability. It c
 
   Semi-annual is a floor rather than the working cadence, most reconciliation happening on change through the sibling update activity, and the scheduled pass exists to catch the changes that reached one document and not the other.
 
-##### SCTM Periodic Update (control change-driven)
+##### SCTM Periodic Update
 
 - **Description:** Update the matrix when the AO retailors the control set, an overlay is applied, the categorization moves the baseline, or an implementation is replaced, and carry the same change into the SSP so the two move together.
 - **Control Type:** Documentation
@@ -2206,7 +2206,7 @@ Everything an AO ever sees of this program arrives through this capability. It c
 
   Security Impact is High on the baseline-compliance clause of the rating scale: CA-6 is drawn into every categorization tier's baseline, and the uncompensated condition this outcome exists to prevent is a system operating for years under a decision taken against a package that stopped describing it.
 
-##### Continuous Monitoring Data Feed into Authorization Posture (consumes Compliance domain's continuous monitoring program)
+##### Continuous Monitoring Data Feed into Authorization Posture
 
 - **Description:** Take the control status, assessment results, drift findings, and remediation state the Compliance domain's continuous monitoring program produces, and maintain them as a current view of whether each authorization condition and each control the decision rested on still holds.
 - **Control Type:** Process
@@ -2281,7 +2281,7 @@ This capability is where the program's risk work becomes analytical and evidenti
 
   Security Impact is High on the foundational clause of the rating scale rather than the baseline-compliance clause, PM controls not being baseline-allocated in Rev 5: every scored decision the framework takes, every threshold, every prioritization, and every acceptance is expressed in units this outcome defines, and a program without it makes each of those decisions on a scale invented in the moment.
 
-##### Risk Assessment Methodology Definition (qualitative/quantitative scoring model)
+##### Risk Assessment Methodology Definition
 
 - **Description:** Select the scoring model the program will use, fix the likelihood and impact scales and the matrix or formula that combines them, and document the resulting methodology together with the evidence a scorer must hold before assigning a rating.
 - **Control Type:** Documentation
@@ -2346,7 +2346,7 @@ This capability is where the program's risk work becomes analytical and evidenti
 
   NIST SP 800-39 treats risk appetite and risk tolerance as distinct: appetite is a broad, qualitative, organization-wide statement of risk-taking willingness, and tolerance is the tier- or category-specific quantified threshold derived from it. This outcome deliberately operationalizes both together as one banded artifact rather than as two separately tracked documents: the qualitative appetite statement, risk-averse for mission-critical or classified holdings and more risk-tolerant for lower-consequence environments such as development sandboxes, is what motivates and is expressed through the tier-specific tolerance bands rather than standing apart from them.
 
-##### Risk Appetite/Tolerance Statement Development (per mission/data criticality)
+##### Risk Appetite/Tolerance Statement Development
 
 - **Description:** Write the appetite and tolerance statement, setting for each mission-criticality and data-sensitivity tier the residual risk the program will carry without further action, the band that requires treatment, and the band that is never carried, and state the priorities and trade-offs behind each.
 - **Control Type:** Documentation
@@ -2459,7 +2459,7 @@ This capability is where the program's risk work becomes analytical and evidenti
 
   Decisions the review cannot settle escalate through the sibling capability's Governance Decision/Action Item Tracking rather than being carried as recurring agenda items, and an entry the review finds nobody intends to treat goes to the sibling Risk Acceptance Process for an authority-tiered decision rather than being left open as a form of deferral.
 
-##### Risk Register Automation/Integration with POA&M and SCTM (single source of truth)
+##### Risk Register Automation/Integration with POA&M and SCTM
 
 - **Description:** Integrate the register with the POA&M and the SCTM so that a risk, the remediation plan answering it, and the control it bears on are linked records maintained once, and generate the views each of the three needs from that single store rather than from three synchronized copies.
 - **Control Type:** Technical
@@ -2489,7 +2489,7 @@ This capability is where the program's risk work becomes analytical and evidenti
 
   Build it on the sibling integration activity rather than beside it, since a dashboard assembled from exports is stale by construction and will be trusted anyway. It feeds rather than duplicates the sibling capability's Security Program Metrics/Posture Dashboard for Leadership Reporting, which aggregates this view with the Compliance domain's, on the aggregation reasoning that outcome records.
 
-#### Risk Acceptance Process (residual-risk acceptance decision; complements governance's policy exception management)
+#### Risk Acceptance Process
 
 - **Description:** Some residual risk will be carried rather than removed, and the only question is whether the program decides that deliberately or by attrition. Provide the route by which a residual risk is proposed for acceptance, assessed against the program's tolerance bands, and granted by the authority those bands entitle, and record every granted acceptance with its scope, its compensating measures, its accepting authority, and the date it expires. Re-decide acceptances on their own cadence, since one that nobody revisits is indistinguishable from a control the program quietly stopped intending to build.
 - **NIST Control Mapping:** RA-7 (partial)
@@ -2512,7 +2512,7 @@ This capability is where the program's risk work becomes analytical and evidenti
 
   Security Impact is Moderate: the acceptances themselves are proposed and enforced at outcomes carrying their own ratings, and what this adds is that they are decided by the entitled authority, bounded in time, and visible in one place instead of being taken informally by whoever was blocked.
 
-##### Risk Acceptance Request and Approval Workflow (authority-tiered by risk level)
+##### Risk Acceptance Request and Approval Workflow
 
 - **Description:** Open the route by which a risk owner proposes an acceptance, requiring the residual score, the compensating measures relied on, and a proposed duration, and route each request to the authority the sibling Risk Appetite and Tolerance Definition's tier alignment entitles to grant it.
 - **Control Type:** Process
@@ -2654,7 +2654,7 @@ This capability is where the program's risk work becomes analytical and evidenti
 
   Security Impact is High on the baseline-compliance clause, CA-2 being drawn into every baseline, and because the SAR is the single artifact in the package that is not the program's own account of itself.
 
-##### SAR Development and Authoring (assessor findings documentation)
+##### SAR Development and Authoring
 
 - **Description:** Document, for every control and enhancement the approved plan placed in scope, the assessor's determination, the evidence examined to reach it, and the specific weakness or deficiency behind any determination other than satisfied.
 - **Control Type:** Documentation
@@ -2727,7 +2727,7 @@ This capability is where the program's risk work becomes analytical and evidenti
 
   Security Impact is High on the baseline-compliance clause: RA-3 is drawn into every baseline, and the RAR is the artifact on which the authorization's central question, whether the residual risk is acceptable, is actually argued.
 
-##### RAR Development and Authoring (risk-focused synthesis of SAR findings)
+##### RAR Development and Authoring
 
 - **Description:** Convert the SAR's deficiency determinations, the register's open entries, and the current threat picture into stated risks, scoring each on the program's methodology and recording the threat source, the vulnerability, the mission function affected, and the residual remaining after in-place controls.
 - **Control Type:** Documentation
@@ -2802,7 +2802,7 @@ This capability is where the program's risk work becomes analytical and evidenti
 
   Security Impact is High on the baseline-compliance clause: CA-5 is drawn into every baseline, the plan of action is the artifact an AO conditions an authorization on, and a program without a working one is one whose assessment findings have no recorded answer.
 
-##### POA&M Item Creation and Tracking (findings-to-remediation-plan mapping)
+##### POA&M Item Creation and Tracking
 
 - **Description:** Open an item for each finding the program will remediate, linking it to the source finding and the control it bears on and recording the planned corrective action, the resources required, the milestones, the scheduled completion date, and the accountable owner.
 - **Control Type:** Process
@@ -3029,7 +3029,7 @@ Every risk figure the program produces rests on some picture of who would attack
 
   Security Impact is Moderate: RA-3(3) is not drawn into the Low, Moderate, or High baselines and PM-15 sits in a family that is not baseline-allocated, and what this outcome produces is the input other outcomes score, detect, and remediate against.
 
-##### Strategic Threat Actor/Campaign Tracking (Sector/Mission-Relevant)
+##### Strategic Threat Actor/Campaign Tracking
 
 - **Description:** Maintain the tracked set of threat actors and campaigns credibly relevant to this mission, sector, and technology estate, recording for each what it targets, how it gains and keeps access, and what the program would expect to observe if it were present.
 - **Control Type:** Process
@@ -3079,7 +3079,7 @@ Every risk figure the program produces rests on some picture of who would attack
 
   Where reporting to the steering committee produces a decision, it is tracked through the Governance domain's Governance Decision/Action Item Tracking rather than restated in the next report.
 
-#### Indicator Sharing and Enrichment (external/inter-org sharing and strategic curation; complements the Operate pillar's Detect domain's operational IOC feed management and alert enrichment)
+#### Indicator Sharing and Enrichment
 
 - **Description:** An indicator the program holds and never shares buys one detection, and an indicator the program accepts without vetting buys a false positive at scale. Join the sharing organizations and information sharing and analysis centers the mission's sector and the program's sponsor support, contribute back what the program's own detections and incidents produce under agreed handling rules, and vet what arrives for provenance, confidence, and relevance before any of it becomes detection content. Hand the surviving set to the Operate pillar in machine-readable form so that curation ends in a feed rather than in a report.
 - **NIST Control Mapping:** PM-16 (partial), PM-16(1) (full), PM-15 (partial)
@@ -3233,7 +3233,7 @@ Prioritization is where the program's risk work either becomes a schedule or sta
 
   Re-rank the existing backlog after a change rather than applying new weights only to new findings, or the queue holds two vintages of priority that cannot be compared against each other, which is the defect Methodology Periodic Review and Update records for its own scales.
 
-#### Business Impact Analysis (BIA) (enterprise-wide/strategic BIA; feeds the Recover domain's RTO/RPO determination and complements the Respond domain's incident-scoped business impact assessment)
+#### Business Impact Analysis (BIA)
 
 - **Description:** Availability arguments made during an outage are won by whoever is loudest, and the figures they produce are the ones the program is held to afterwards. Conduct the enterprise business impact analysis: define the methodology and the criticality tiers, then work each system and mission-critical process through it to establish what the mission loses per unit of downtime and per unit of redone work, and which dependencies that loss propagates through. Re-run it when the mission or the systems supporting it change, since impact figures the recovery objectives and the response priorities were derived from otherwise describe a program that no longer exists.
 - **NIST Control Mapping:** PM-11 (partial)
@@ -3288,7 +3288,7 @@ Prioritization is where the program's risk work either becomes a schedule or sta
 
   Effort is High because the work is elicitation across the whole program rather than analysis of a document, and it is the activity most often reduced to a survey, which returns the answers the owners already believed.
 
-##### BIA Periodic Review and Update (system/mission change-driven)
+##### BIA Periodic Review and Update
 
 - **Description:** Re-run the analysis for an affected process whenever the mission it supports, the systems supporting it, or its dependencies change materially, and review the whole population on the program's cadence so that no criticality tier is older than the estate it describes.
 - **Control Type:** Process
@@ -3327,7 +3327,7 @@ Regulatory and Framework Compliance answers the questions an external party asks
 
   All five deployment types and every component class are listed because an obligation attaches to the program rather than to a surface, and the control-system enclave and the isolated enclave are both inside the boundary a CNSSI 1253 or CMMC question is asked about. Security Impact is Moderate, above the Low that AI/ML Regulatory Mapping rated itself: the substantive protections these requirements call for are implemented by outcomes elsewhere that carry their own ratings, which is that outcome's reasoning and holds here too, but an unmet obligation in this population carries a consequence its AI-specific sibling does not yet carry, a contract clause the program cannot demonstrate compliance with being enforceable against the program directly.
 
-##### Regulatory/Framework Requirement Inventory (CNSSI 1253, DFARS, CMMC, sector-specific)
+##### Regulatory/Framework Requirement Inventory
 
 - **Description:** Identify every statutory, contractual, and framework obligation the program is bound by, recording for each one the instrument, the authority or contract clause that binds the program to it, and the part of the program it reaches.
 - **Control Type:** Documentation
@@ -3371,7 +3371,7 @@ Regulatory and Framework Compliance answers the questions an external party asks
 
   The trigger that produces the most missed obligations is contractual rather than published, a modification adding a clause the program was not previously subject to, so the watch covers the contract file and not only the register and the standards bodies. Where a revision changes what an existing requirement demands rather than adding a new one, the re-run is a diff against the current register rather than a fresh decomposition, which is what keeps a quarterly cadence affordable.
 
-#### Automated Technical Control Compliance Monitoring (STIG/benchmark scan-based; complements continuous monitoring program's formal RMF assessment cadence; aggregates technical scan results from the Device and Infrastructure domain's configuration compliance scanning and the Application domain's ASD STIG compliance)
+#### Automated Technical Control Compliance Monitoring
 
 - **Description:** Every technical baseline in the program is already evaluated by something, and no one place says whether the estate as a whole is holding. Schedule the STIG and benchmark evaluations across the endpoint, compute, storage, platform-service, application, and control-system surfaces, pull their machine-readable results into a single compliance status view, and alert when a surface moves away from the posture it last reported. Carry each non-compliant finding through to a recorded disposition without opening a second plan of action beside the program's own.
 - **NIST Control Mapping:** CA-7(6) (partial)
@@ -3380,13 +3380,13 @@ Regulatory and Framework Compliance answers the questions an external party asks
 - **Security Impact:** Moderate
 - **Supplemental Guidance:** CA-7(6) is claimed partial for ensuring the accuracy, currency, and availability of the program's technical control monitoring results through automated mechanisms, which is the whole of what this outcome contributes: it performs no evaluation of its own and adds the scheduling, consolidation, and staleness signal no individual scanner produces. The claim is a second slice, disjoint by population from the Application domain's Compliance Evidence Collection Automation, which holds the enhancement for the evidence artifacts that domain's own capabilities emit, and the two are tracked jointly.
 
-  CM-6, CM-6(1), and CM-6(2) are deliberately not reopened. The catalog's configuration-settings obligations are already held at more than a dozen disjoint scopes across the Protect pillar, among them the Device and Infrastructure domain's Endpoint Compliance for the UEM-managed device fleet, its Compute Configuration Monitoring, Storage Configuration Monitoring, and Platform Services and Application Configuration Monitoring for the server, storage, and platform-service classes, its OT Baseline Configuration Drift Detection (Passive/Read-Only) for the non-agentable class, and the Application domain's Application Security Development (ASD) STIG Compliance for the application build; each of those establishes the settings and runs the check, and this outcome consumes the machine-readable result rather than running a second checklist against the same target.
+  CM-6, CM-6(1), and CM-6(2) are deliberately not reopened. The catalog's configuration-settings obligations are already held at more than a dozen disjoint scopes across the Protect pillar, among them the Device and Infrastructure domain's Endpoint Compliance for the UEM-managed device fleet, its Compute Configuration Monitoring, Storage Configuration Monitoring, and Platform Services and Application Configuration Monitoring for the server, storage, and platform-service classes, its OT Baseline Configuration Drift Detection for the non-agentable class, and the Application domain's Application Security Development (ASD) STIG Compliance for the application build; each of those establishes the settings and runs the check, and this outcome consumes the machine-readable result rather than running a second checklist against the same target.
 
   CA-7 at the base is likewise not claimed. Its ongoing-assessment and ongoing-monitoring elements are already held as disjoint subject-matter slices by the Identity domain's AMP Compliance Verification, the Application domain's Unified Vulnerability Dashboard, the Artificial Intelligence domain's Model Drift Detection and Alerting, and the Recover domain's Backup Health and Operations Monitoring, and its strategy, metrics, and monitoring-frequency elements are reserved by name for the sibling Continuous Monitoring Program capability's Continuous Monitoring Plan (ConMon). The Authorization Management capability's Ongoing Authorization declined the base for exactly the reason that applies here, that an outcome consuming what others produce should not carry an assessment in its mapping, and that reservation is why the scheduling activity below orders evaluations against the cadence the ConMon fixes rather than fixing a cadence of its own.
 
   Three further enhancements were examined and declined. CA-7(1) attaches to who performs the monitoring and goes with the assessor-selection element reserved for Control Assessment Scheduling and Annual Security Review, alongside CA-2 and its three enhancements. CA-7(3) is the Application domain's STIG Risk Tracking's for the application-layer finding population and the ConMon's for the continuous monitoring process as a whole, and what is produced here is a change in state rather than a trend analysis over successive results. CA-7(5) was the closest call: its subject is validating that policies are established and implemented controls are operating consistently, which is a determination reached about results rather than the collection and currency of them, and reaching determinations is the sibling capability's function, so a program that later builds a consistency analysis on top of this view should record the enhancement there rather than here.
 
-  CA-5 and PM-4 remain the Risk domain's Plan of Action and Milestones (POA&M)'s, with the application-layer slice at STIG Risk Tracking, which is why the remediation tracking activity below binds findings to existing POA&M items instead of holding milestones of its own. AI/ML System is omitted from Affected Components because a model artifact has no STIG or benchmark to be evaluated against, the infrastructure serving it being covered as Compute and the model estate's own posture monitoring being Model Drift Detection and Alerting's. Cyber-Physical System (OT/ICS) is included in Deployment Type on the union rule, since OT Baseline Configuration Drift Detection (Passive/Read-Only) produces a result this view aggregates, with the exception that no automated correction follows from it: an OT non-compliance leaves this view as an operator notification and a tracked finding, which the drift and remediation activities record from their own side. The bracket tag the heading carried is dropped, the automation designation now being recorded on the activities' Cross-Cutting Discipline fields, the outcome level having no such field.
+  CA-5 and PM-4 remain the Risk domain's Plan of Action and Milestones (POA&M)'s, with the application-layer slice at STIG Risk Tracking, which is why the remediation tracking activity below binds findings to existing POA&M items instead of holding milestones of its own. AI/ML System is omitted from Affected Components because a model artifact has no STIG or benchmark to be evaluated against, the infrastructure serving it being covered as Compute and the model estate's own posture monitoring being Model Drift Detection and Alerting's. Cyber-Physical System (OT/ICS) is included in Deployment Type on the union rule, since OT Baseline Configuration Drift Detection produces a result this view aggregates, with the exception that no automated correction follows from it: an OT non-compliance leaves this view as an operator notification and a tracked finding, which the drift and remediation activities record from their own side. The bracket tag the heading carried is dropped, the automation designation now being recorded on the activities' Cross-Cutting Discipline fields, the outcome level having no such field.
 
   Security Impact is Moderate rather than High: the technical checks themselves are implemented and rated at their source outcomes and each alerts locally, so what is uncompensated without this outcome is the program's ability to see that a surface has stopped reporting at all, which is the one failure a per-scanner view is structurally unable to show.
 
@@ -3418,7 +3418,7 @@ Regulatory and Framework Compliance answers the questions an external party asks
 
   Alert on the transition rather than on the standing state, since a surface carrying two hundred long-accepted deviations generates two hundred alerts a day under a state-based rule and nobody reads the two hundred and first, which is the one that changed. Route the alert to the owner of the asset rather than to the compliance function, because the drift is closed by whoever can change the configuration and a queue held centrally becomes a backlog rather than a fix.
 
-  The Cyber-Physical System (OT/ICS) case ends at the alert, OT Baseline Configuration Drift Detection (Passive/Read-Only) notifying an operator with no automated correction following, which is the exception the outcome records.
+  The Cyber-Physical System (OT/ICS) case ends at the alert, OT Baseline Configuration Drift Detection notifying an operator with no automated correction following, which is the exception the outcome records.
 
 ##### Non-Compliant Finding Remediation Tracking
 
@@ -3436,7 +3436,7 @@ Regulatory and Framework Compliance answers the questions an external party asks
 
   An OT finding ordinarily disposes as a tracked deviation with a compensating control rather than as a fix, the change window for a control-system device being a plant outage, and recording it that way keeps the view honest instead of permanently red.
 
-#### Compliance Evidence Collection and Retention (program-level evidence repository/retention; aggregates pillar-level evidence automation feeds, e.g., the Application domain's Compliance Evidence Collection Automation)
+#### Compliance Evidence Collection and Retention
 
 - **Description:** Evidence that lives only in the tool that produced it is evidence the program will regenerate under time pressure and present as though it had been held all along. Stand up the program-level repository that receives the pillars' evidence feeds, hold each artifact for the period its record class actually owes, and check the collection for the gaps and stale artifacts an assessor would otherwise find first. Publish the resulting posture so control status, audit findings, and POA&M aging are read from one place rather than assembled per audience.
 - **NIST Control Mapping:** SI-12 (partial), PM-6 (partial)
@@ -3580,7 +3580,7 @@ Continuous Monitoring Program settles how long a control determination stays tru
 
   Revise downward as readily as upward: a control family with four consecutive clean cycles is evidence that the frequency can be relaxed, and a plan that only ever adds cadence becomes one the program stops keeping. The most useful input is the finding the program learned about from somewhere other than its own monitoring, an audit, an incident, or a vendor notification, since that is direct empirical evidence that a metric or an activity type is missing rather than that a frequency is wrong.
 
-#### Control Assessment Scheduling (formal RMF ConMon assessment cadence; complements regulatory compliance's automated technical control monitoring)
+#### Control Assessment Scheduling
 
 - **Description:** Assessing every control every year is a schedule no program keeps, and assessing whichever controls are convenient is not a schedule at all. Lay out the calendar that places each control family into a frequency tier the ConMon's approved cadence allows, name the assessor or assessment team for each cycle and settle the independence that cycle requires, and track completion so a slipped cycle surfaces before an authorization decision depends on it. Where an external organization has already assessed a control to requirements the program accepts, leverage that result instead of scheduling a duplicate assessment.
 - **NIST Control Mapping:** CA-2 (partial), CA-2(1) (full), CA-2(3) (full), CA-7(1) (full)
@@ -3599,7 +3599,7 @@ Continuous Monitoring Program settles how long a control determination stays tru
 
   All five deployment types and every component class are listed because the calendar covers the whole tailored control set, and a schedule that omits the control-system or isolated enclave produces a completion report the AO reads as covering them. Security Impact is High on the baseline-compliance clause: CA-2 is drawn into the Low, Moderate, and High baselines, and a control the program never got around to assessing is indistinguishable in the authorization package from one assessed and found satisfied.
 
-##### Control Assessment Calendar/Cadence Definition (per control family/frequency tier)
+##### Control Assessment Calendar/Cadence Definition
 
 - **Description:** Place every control in the tailored set into a frequency tier and lay the tiers onto a dated calendar, giving each control family a cycle that the ConMon's approved assessment frequencies allow rather than one chosen here.
 - **Control Type:** Documentation
@@ -3645,7 +3645,7 @@ Continuous Monitoring Program settles how long a control determination stays tru
 
   It surfaces through the sibling Compliance Evidence Collection and Retention's Compliance Posture Dashboard, whose control status against evidence age panel is built for this comparison, rather than through a tracker of its own. The determinations themselves are documented and delivered through the Risk domain's Security Assessment Report (SAR); what is reported here is whether the cycle ran, which is a different question and the one an AO asks first when a package arrives thin.
 
-#### Annual Security Review (RMF/ConMon-mandated control assessment; complements audit management's independent internal audit function)
+#### Annual Security Review
 
 - **Description:** Once a year the program owes an answer to whether its controls are implemented correctly, operating as intended, and producing the intended outcome, and it owes that answer about the whole boundary rather than about the parts that happened to get looked at. Define the scope and methodology the cycle will run under, execute it and document a determination and its supporting evidence for every control in scope, and validate that policies are established and that implemented controls are operating consistently across the estate rather than only where the review looked hardest. Route what it finds into the register and the plan of action the program already keeps.
 - **NIST Control Mapping:** CA-2 (partial), CA-2(2) (full), CA-7(5) (full)

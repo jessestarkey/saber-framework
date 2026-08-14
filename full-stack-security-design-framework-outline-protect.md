@@ -121,7 +121,7 @@ Identity Platform and Management establishes the authoritative foundation every 
 
   IA-8(5) is mapped full because accepting and verifying federated or PKI credentials that meet a defined policy is exactly the pairing of External PKI Trust Chain Management, which sets the acceptable anchors and cross-certification paths including the Federal PKI bridge and partner-agency roots, with External Credential Validation and Revocation Checking, which performs the acceptance and verification.
 
-  IA-12(6) is mapped full because External User Sponsorship and Local Identity Binding accepts the external issuer's proofing rather than re-proofing the subject, which is the whole of that enhancement; the assurance level at which such proofing may be accepted is the one Identity Assurance Level Determination (Identity Proofing and Enrollment) establishes. This outcome handles only the external-issuer side of PKI-based authentication (trust-chain construction to an external anchor and revocation checking against external OCSP/CRL infrastructure), so IA-5(2) is partial; the internally issued PIV/CAC side of the same control is addressed by Credential Status Checking (OCSP/CRL) under Credential Management (person entities), and its non-person-entity side by Certificate-Based Credentials under Application and Service Account Identities (Non-Person Entity Identity Protection), which makes PKI-backed certificates the preferred service-account authenticator, the three claims splitting by subject population and issuing authority. Only the external-user slice of account management lives here, and no AC-2 enhancement maps specifically to sponsored external-user accounts, leaving AC-2 partial and cited at the base level; the general account lifecycle and recertification machinery is owned by Account Lifecycle and Identity Data Quality and Access Reviews. Air-Gapped/Isolated is in scope at the outcome level: accepting an externally issued CAC/PIV or partner-agency credential inside an isolated enclave requires only that the external anchor and its cross-certification path be established locally and that revocation be checked against offline-distributed CRLs or locally cached status data, the same mechanisms Credential Management (person entities) relies on for internally issued credentials there. Two activities narrow in that environment rather than one: the live-OCSP portion of External Credential Validation and Revocation Checking falls away, and Partner Identity Provider Federation Trust Management does not apply at all, a runtime federation to a partner's identity provider requiring connectivity an isolated enclave does not have. Both are narrowings of individual activities rather than grounds for excluding the whole outcome; sponsorship, local binding, authorization mapping, and review all apply unchanged. Cyber-Physical System (OT/ICS) is omitted, since this outcome governs external human users rather than device identity, which OT/Legacy Device Identity Controls under Non-Person Entity Identity Protection handles.
+  IA-12(6) is mapped full because External User Sponsorship and Local Identity Binding accepts the external issuer's proofing rather than re-proofing the subject, which is the whole of that enhancement; the assurance level at which such proofing may be accepted is the one Identity Assurance Level Determination (Identity Proofing and Enrollment) establishes. This outcome handles only the external-issuer side of PKI-based authentication (trust-chain construction to an external anchor and revocation checking against external OCSP/CRL infrastructure), so IA-5(2) is partial; the internally issued PIV/CAC side of the same control is addressed by Credential Status Checking (OCSP/CRL) under Credential Management, and its non-person-entity side by Certificate-Based Credentials under Application and Service Account Identities (Non-Person Entity Identity Protection), which makes PKI-backed certificates the preferred service-account authenticator, the three claims splitting by subject population and issuing authority. Only the external-user slice of account management lives here, and no AC-2 enhancement maps specifically to sponsored external-user accounts, leaving AC-2 partial and cited at the base level; the general account lifecycle and recertification machinery is owned by Account Lifecycle and Identity Data Quality and Access Reviews. Air-Gapped/Isolated is in scope at the outcome level: accepting an externally issued CAC/PIV or partner-agency credential inside an isolated enclave requires only that the external anchor and its cross-certification path be established locally and that revocation be checked against offline-distributed CRLs or locally cached status data, the same mechanisms Credential Management relies on for internally issued credentials there. Two activities narrow in that environment rather than one: the live-OCSP portion of External Credential Validation and Revocation Checking falls away, and Partner Identity Provider Federation Trust Management does not apply at all, a runtime federation to a partner's identity provider requiring connectivity an isolated enclave does not have. Both are narrowings of individual activities rather than grounds for excluding the whole outcome; sponsorship, local binding, authorization mapping, and review all apply unchanged. Cyber-Physical System (OT/ICS) is omitted, since this outcome governs external human users rather than device identity, which OT/Legacy Device Identity Controls under Non-Person Entity Identity Protection handles.
 
 ##### External PKI Trust Chain Management
 
@@ -145,7 +145,7 @@ Identity Platform and Management establishes the authoritative foundation every 
 - **Level of Effort:** Moderate
 - **Cost:** One-Time: Moderate; Recurring: Low
 - **Time Estimation:** Medium-term (3–6 months)
-- **Supplemental Guidance:** For internally issued PIV/CAC, Credential Status Checking (OCSP/CRL) under Credential Management (person entities) performs the equivalent revocation check; this activity does the same for externally issued credentials, the two differing only in whose revocation infrastructure is queried.
+- **Supplemental Guidance:** For internally issued PIV/CAC, Credential Status Checking (OCSP/CRL) under Credential Management performs the equivalent revocation check; this activity does the same for externally issued credentials, the two differing only in whose revocation infrastructure is queried.
 
   Together with External PKI Trust Chain Management it carries the outcome's IA-8(5) (full) mapping, this activity performing the acceptance and verification against the anchors that activity approves.
 
@@ -283,7 +283,7 @@ Identity Platform and Management establishes the authoritative foundation every 
 
   CM-7(1) is deliberately not claimed for the legacy-protocol and cipher disablement in Directory Service Configuration Hardening: the Network and Environment domain's Insecure Services and Protocols holds that enhancement for the estate-wide review and retirement of nonsecure protocols on the wire, and what is added here is the requirement that the directory itself refuse them, which is a configuration setting on one system rather than a least-functionality program.
 
-  IA-5 is cited partial for Tier 0 and Local Administrator Credential Rotation, which delivers the base control's obligation to change or refresh authenticators on a defined period, and its obligation to change authenticators for group and role accounts, over the directory key material and service accounts that no other outcome reaches; it is a fourth disjoint IA-5 slice alongside Credential Management (person entities), which owns person-entity PIV/CAC authenticator management, OT/Legacy Device Identity Controls, which owns OT and legacy device authenticators, and the Operate pillar's Eradication and Threat Removal, which holds the same clause's event-triggered half for the refresh a confirmed compromise forces, where this outcome holds the scheduled-cadence half for the tier 0 key material and service accounts.
+  IA-5 is cited partial for Tier 0 and Local Administrator Credential Rotation, which delivers the base control's obligation to change or refresh authenticators on a defined period, and its obligation to change authenticators for group and role accounts, over the directory key material and service accounts that no other outcome reaches; it is a fourth disjoint IA-5 slice alongside Credential Management, which owns person-entity PIV/CAC authenticator management, OT/Legacy Device Identity Controls, which owns OT and legacy device authenticators, and the Operate pillar's Eradication and Threat Removal, which holds the same clause's event-triggered half for the refresh a confirmed compromise forces, where this outcome holds the scheduled-cadence half for the tier 0 key material and service accounts.
 
   AC-6 is considered and not claimed for the delegation constraints: unconstrained Kerberos delegation is standing privilege in substance, but the nine AC-6 partial claimants the domain already tracks right-size the permissions a principal is granted, whereas what this outcome does is fix a directory setting that decides whether delegation is possible at all, which CM-6 already describes.
 
@@ -317,7 +317,7 @@ Identity Platform and Management establishes the authoritative foundation every 
 - **Level of Effort:** Moderate
 - **Cost:** One-Time: Moderate; Recurring: Low
 - **Time Estimation:** Medium-term (3–6 months)
-- **Supplemental Guidance:** This activity contributes to the outcome's CM-6 (partial) mapping and is scoped to the CA as a tier 0 host and to its enrollment configuration, not to certificate policy: the policy under which certificates are issued and the lifecycle and revocation of what it issues are owned by the Data domain's Certificate Policies and Integration and Certificate Lifecycle and Revocation, and the internal status-publication path by Credential Status Checking (OCSP/CRL) (Credential Management (person entities)).
+- **Supplemental Guidance:** This activity contributes to the outcome's CM-6 (partial) mapping and is scoped to the CA as a tier 0 host and to its enrollment configuration, not to certificate policy: the policy under which certificates are issued and the lifecycle and revocation of what it issues are owned by the Data domain's Certificate Policies and Integration and Certificate Lifecycle and Revocation, and the internal status-publication path by Credential Status Checking (OCSP/CRL) (Credential Management).
 
   The template review is the highest-value item in its scope, because a template that lets a low-privileged requester supply its own subject name hands that requester a valid certificate for a privileged account, and every authenticator control the domain builds on internally issued PKI then works exactly as designed on a credential the attacker minted legitimately.
 
@@ -677,7 +677,7 @@ User Identity Protection governs how human identities authenticate, receive base
 
   IA-2(8) is mapped partial because the phishing-resistant authenticators mandated as the primary mechanism are inherently replay- and verifier-impersonation-resistant for the authentication exchange itself, while the residual password fallback covered by Password Security is not; session- and token-replay resistance after authentication completes is a distinct concern, governed by SC-23 under Continuous Authentication's Session and Token Lifetime Policy and Token Binding and Proof-of-Possession rather than by this control.
 
-  IA-2(12) is mapped partial because this outcome governs the program's acceptance of internally issued PIV/CAC and derived PIV credentials, while their issuance is owned by Credential Management (person entities) and acceptance of other-agency PIV is owned by External PKI Trust and Sponsorship (IA-8(1)).
+  IA-2(12) is mapped partial because this outcome governs the program's acceptance of internally issued PIV/CAC and derived PIV credentials, while their issuance is owned by Credential Management and acceptance of other-agency PIV is owned by External PKI Trust and Sponsorship (IA-8(1)).
 
   IA-5(1) is mapped partial because only the residual fallback slice of password-based authentication lives here (the Password Security activity), consistent with the zero-trust phishing-resistant-first posture that minimizes password use.
 
@@ -693,7 +693,7 @@ User Identity Protection governs how human identities authenticate, receive base
 - **Level of Effort:** Low
 - **Cost:** One-Time: Low; Recurring: Low
 - **Time Estimation:** Short-term (1–3 months)
-- **Supplemental Guidance:** The outcome's IA-2(1)/IA-2(2) full mappings rest on this selection-and-mandate decision; the physical issuance and provisioning of the selected authenticators is owned by Credential Management (person entities), and their access-time acceptance and enforcement is configured on the platform stood up by Centralized Identity Platform.
+- **Supplemental Guidance:** The outcome's IA-2(1)/IA-2(2) full mappings rest on this selection-and-mandate decision; the physical issuance and provisioning of the selected authenticators is owned by Credential Management, and their access-time acceptance and enforcement is configured on the platform stood up by Centralized Identity Platform.
 
 ##### Assurance-Level-to-Resource-Sensitivity Mapping
 
@@ -773,9 +773,9 @@ User Identity Protection governs how human identities authenticate, receive base
 
   It is event-driven because the banner text is revised only when policy or legal review changes the required language rather than on a fixed calendar, and it applies uniformly across every deployment type in the outcome's Deployment Type field, since any access point capable of authenticating a user is also capable of displaying the notification first.
 
-#### Credential Management (person entities)
+#### Credential Management
 
-- **Description:** Credential Management (person entities) owns the physical lifecycle of the phishing-resistant authenticators that User Authentication Controls selects: issuing PIV, CAC, and derived credentials to identities already proofed and bound upstream, renewing and re-keying them before expiration, and revoking them the moment a subject separates, loses a card, or is compromised. It stands up the internal revocation infrastructure and performs the certificate-path and revocation-status checking that keeps every active credential trustworthy at authentication time, and it defines the fallback procedures that keep authentication possible when that infrastructure or the connectivity to it is unavailable. Where User Authentication Controls decides which authenticators the program accepts, this outcome puts those authenticators in subjects' hands and keeps their validity current for their working life.
+- **Description:** Credential Management owns the physical lifecycle of the phishing-resistant authenticators that User Authentication Controls selects: issuing PIV, CAC, and derived credentials to identities already proofed and bound upstream, renewing and re-keying them before expiration, and revoking them the moment a subject separates, loses a card, or is compromised. It stands up the internal revocation infrastructure and performs the certificate-path and revocation-status checking that keeps every active credential trustworthy at authentication time, and it defines the fallback procedures that keep authentication possible when that infrastructure or the connectivity to it is unavailable. Where User Authentication Controls decides which authenticators the program accepts, this outcome puts those authenticators in subjects' hands and keeps their validity current for their working life.
 - **NIST Control Mapping:** IA-5 (partial), IA-5(2) (partial)
 - **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
 - **Affected Components:** Human Authentication, PKI/Certificate Authority, Endpoint/Workstation
@@ -1178,7 +1178,7 @@ Non-Person Entity Identity Protection extends the same proofing-to-continuous-tr
 
   AC-6 is partial because Service Account Least Privilege right-sizes the permissions of service accounts specifically, the second non-person least-privilege complement Permissions Management (Identities and Entitlements Lifecycle) names alongside Cloud Workload Identity Permissions, and least privilege is enforced across other outcomes as well.
 
-  IA-5(2) is cited because Certificate-Based Credentials makes certificate-based, PKI-backed authentication the preferred authenticator for service accounts; it is partial because the residual client-secret path (Client Secret Fallback) and the vaulting and rotation of those secrets are owned by Secrets and Credentials Protection, and the underlying certificate issuance and lifecycle by the Data domain's key management; the enhancement's two person-entity slices are held by External PKI Trust and Sponsorship for externally issued PIV/CAC and partner-agency credentials and by Credential Management (person entities) for internally issued PIV/CAC, so the three claims split by whose certificates are validated and for which subject population.
+  IA-5(2) is cited because Certificate-Based Credentials makes certificate-based, PKI-backed authentication the preferred authenticator for service accounts; it is partial because the residual client-secret path (Client Secret Fallback) and the vaulting and rotation of those secrets are owned by Secrets and Credentials Protection, and the underlying certificate issuance and lifecycle by the Data domain's key management; the enhancement's two person-entity slices are held by External PKI Trust and Sponsorship for externally issued PIV/CAC and partner-agency credentials and by Credential Management for internally issued PIV/CAC, so the three claims split by whose certificates are validated and for which subject population.
 
   AC-2(3) is cited partial for Non-Person Entity Account Recertification, which disables the non-person identities that have fallen out of association with an owner or with a purpose, two of the four disabling conditions the enhancement enumerates. It is a disjoint slice rather than a share of the claim Account Lifecycle and Identity Data Quality (Identity Platform and Management) holds on the same enhancement: that outcome reaches its two conditions through a recorded termination and an inactivity scan, and neither mechanism works on a non-person entity, whose owner's departure produces no signal the identity platform sees and whose constant automated activity means it never registers as dormant however long its purpose has been over. It is a third slice of the enhancement rather than a second, the Operate pillar's Automated Containment and Isolation Procedures holding the policy-violation condition for an account an incident has established as compromised, and all three are tracked jointly.
 
@@ -1463,7 +1463,7 @@ Non-Person Entity Identity Protection extends the same proofing-to-continuous-tr
 - **Time Estimation:** Short-term (1–3 months)
 - **Supplemental Guidance:** This activity carries the outcome's IA-5(7) (partial) mapping and is the scanning mechanism Native/Local Credential Elimination (Cloud Workload Identities) names as the source it draws on to locate embedded credentials; its agentless, pipeline-integrated model lets it cover source and repositories broadly without an agent on every system. It is the code-and-repository counterpart to Secrets Exposure Monitoring, which covers the non-code surfaces this scan does not reach.
 
-##### Secrets Exposure Monitoring (non-code surfaces)
+##### Secrets Exposure Monitoring
 
 - **Description:** Monitor the non-code surfaces where secrets leak incidentally (chat and collaboration tools, ticketing systems, logs, object storage, and container images) for exposed credentials, distinct from the source and repository surfaces Agentless Scanning covers.
 - **Control Type:** Technical
@@ -1549,7 +1549,7 @@ Non-Person Entity Identity Protection extends the same proofing-to-continuous-tr
 
   IA-3(1) is cited partial because cryptographic device authentication is achieved for these devices only indirectly, by way of Gateway-Based Credential Proxying, which presents cryptographic credentials on a device's behalf, and Constrained-Device Certificate Lifecycle Management, which issues the lightweight certificates capable devices can use, while the majority of OT and legacy devices substitute the non-cryptographic network signals of IA-3's base authentication instead.
 
-  IA-5 is partial because Default Credential Remediation delivers the base control's change-default-authenticators requirement for these devices and Credential Rotation via Maintenance Windows rotates those authenticators thereafter, while person-entity authenticator management is owned by Credential Management (person entities) and non-person secret management by Secrets and Credentials Protection. This outcome is the device-identity counterpart deliberately excluded from the human-facing identity outcomes: it is the named destination for the Cyber-Physical System (OT/ICS) exclusions in Identity Proofing and Enrollment, External PKI Trust and Sponsorship, and Credential Management (person entities), and the source of the network- and gateway-based mechanisms that OT/Legacy Authentication Compensating Controls (User Authentication Controls) leans on.
+  IA-5 is partial because Default Credential Remediation delivers the base control's change-default-authenticators requirement for these devices and Credential Rotation via Maintenance Windows rotates those authenticators thereafter, while person-entity authenticator management is owned by Credential Management and non-person secret management by Secrets and Credentials Protection. This outcome is the device-identity counterpart deliberately excluded from the human-facing identity outcomes: it is the named destination for the Cyber-Physical System (OT/ICS) exclusions in Identity Proofing and Enrollment, External PKI Trust and Sponsorship, and Credential Management, and the source of the network- and gateway-based mechanisms that OT/Legacy Authentication Compensating Controls (User Authentication Controls) leans on.
 
   Deployment Type spans On-Premises, Hybrid, Cyber-Physical System (OT/ICS), and Air-Gapped/Isolated (the environments where OT and legacy equipment actually runs, including isolated enclaves and gateway bridges that cross into cloud identity) but not Cloud, since the devices themselves are never cloud-hosted; this is the one Non-Person Entity Identity Protection outcome that includes Cyber-Physical System (OT/ICS) rather than excluding it to here.
 
@@ -2363,7 +2363,7 @@ Before any baseline, monitoring, or protective control can be applied to an asse
 
   How much a fingerprint actually recovers is protocol-dependent and should not be planned for uniformly: EtherNet/IP carries a CIP Identity Object that a listener can read vendor, product code, and firmware revision from directly, whereas Modbus carries no device identity beyond an IP address and unit ID and exposes no firmware attribute at all without an active query this passive-only design forbids, with DNP3 falling between the two.
 
-  Where passive observation cannot establish a device's firmware revision, that attribute is sourced instead from the program's engineering records and vendor maintenance data, or from a safe, selective active-query mode explicitly authorized by OT engineering for the device models that tolerate it, rather than being left blank: Firmware Version and Patch-Level Baseline Tracking (Secure OT/Legacy Device Baselines) and OT Baseline Configuration Drift Detection (Passive/Read-Only) both depend on the attribute downstream, so an unpopulated firmware field silently disables their comparison rather than merely thinning the record.
+  Where passive observation cannot establish a device's firmware revision, that attribute is sourced instead from the program's engineering records and vendor maintenance data, or from a safe, selective active-query mode explicitly authorized by OT engineering for the device models that tolerate it, rather than being left blank: Firmware Version and Patch-Level Baseline Tracking (Secure OT/Legacy Device Baselines) and OT Baseline Configuration Drift Detection both depend on the attribute downstream, so an unpopulated firmware field silently disables their comparison rather than merely thinning the record.
 
   Recurring cost is Moderate because protocol-aware OT monitoring platforms typically carry an ongoing subscription distinct from their initial deployment.
 
@@ -3047,7 +3047,7 @@ Baseline Configuration Standards defines what a secure configuration actually lo
 
   This is the fifth independent CM-2 (partial) claimant in this capability, scoped to that asset class and distinct from Secure Configurations' claim on the framework and methodology and from the compute, storage, and platform services and applications baseline outcomes, each of which claims CM-2 (partial) on its own asset class rather than as part of one jointly-tracked obligation.
 
-  The base is cited rather than an enhancement because a vendor hardening guide, a compensating-control baseline, and an approved firmware level are the baseline configuration itself, which is the base control's intent, and because CM-2(2) is doubly inapplicable to this asset class: the automated mechanism it requires for maintaining a baseline's currency and accuracy is exactly what a non-agentable device cannot host, the same non-agentability that keeps OT Baseline Configuration Drift Detection (Passive/Read-Only) at CM-6 rather than CM-6(1).
+  The base is cited rather than an enhancement because a vendor hardening guide, a compensating-control baseline, and an approved firmware level are the baseline configuration itself, which is the base control's intent, and because CM-2(2) is doubly inapplicable to this asset class: the automated mechanism it requires for maintaining a baseline's currency and accuracy is exactly what a non-agentable device cannot host, the same non-agentability that keeps OT Baseline Configuration Drift Detection at CM-6 rather than CM-6(1).
 
   The OT-specific twist is that a non-agentable device that cannot itself be configured still receives a documented baseline under CM-2, realized as the baseline of compensating controls required around the device rather than as settings applied on it, which is the honest reading of "baseline configuration" for hardware that cannot hold one natively.
 
@@ -3071,7 +3071,7 @@ Baseline Configuration Standards defines what a secure configuration actually lo
 
   It covers only the configurable subset of the asset class (the devices that can carry no vendor-hardenable configuration at all are handled by Compensating Control Baseline Definition instead), and it is event-driven because vendor hardening guides are adopted and revised as the vendor publishes new versions rather than on a fixed cadence.
 
-##### Compensating Control Baseline Definition (non-agentable devices)
+##### Compensating Control Baseline Definition
 
 - **Description:** For the OT and legacy devices that cannot be hardened or configured directly at all, define and document the baseline of compensating controls required around each device (network-layer isolation, gateway-based protection, and passive monitoring) that stands in for the device-level baseline the device itself cannot support.
 - **Control Type:** Documentation
@@ -3101,7 +3101,7 @@ Baseline Configuration Standards defines what a secure configuration actually lo
 
   It owns knowing and documenting what the correct baseline version should be; actually applying firmware and patches to reach it is a separate vulnerability- and patch-management concern, owned specifically by the OT/ICS Vendor-Validated Patch Remediation activity of the Vulnerability and Patch Management outcome later in Endpoint Policy Orchestration, which applies a vendor-validated update inside a coordinated maintenance window and treats the version documented here as the target it is applying toward.
 
-  Checking live devices against this documented baseline is in turn the OT Baseline Configuration Drift Detection (Passive/Read-Only) outcome's passive drift monitoring, which is also how the program confirms a device actually reached the approved level after a window. It is event-driven because the approved baseline version is revised as vendors release new firmware and the program approves it.
+  Checking live devices against this documented baseline is in turn the OT Baseline Configuration Drift Detection outcome's passive drift monitoring, which is also how the program confirms a device actually reached the approved level after a window. It is event-driven because the approved baseline version is revised as vendors release new firmware and the program approves it.
 
 ### Endpoint Policy Orchestration
 
@@ -3435,7 +3435,7 @@ Endpoint Policy Orchestration is where the static baselines Baseline Configurati
 
   Its Low Level of Effort matches the compute and storage compliance dashboards in this capability, the three being the same reporting-layer build over findings their sibling detection activities already produce rather than three differently-sized efforts.
 
-#### OT Baseline Configuration Drift Detection (Passive/Read-Only)
+#### OT Baseline Configuration Drift Detection
 
 - **Description:** OT Baseline Configuration Drift Detection is the OT and legacy counterpart to the compute, storage, and platform-service drift monitoring in this capability, constrained to passive, read-only observation because non-agentable OT and legacy devices cannot be actively scanned or automatically remediated. Passively capture the live configuration state of each OT and legacy device from the network, compare it against the vendor-hardening and compensating-control baselines Secure OT/Legacy Device Baselines documents, and alert a human operator when a device has drifted, never remediating it automatically. This is the drift-detection arm for the one asset class the active, agent-based monitoring outcomes deliberately exclude, drawing on the passive network monitoring Asset Management already established rather than standing up new collection on the devices themselves.
 - **NIST Control Mapping:** CM-6 (partial)
@@ -3511,7 +3511,7 @@ Endpoint Policy Orchestration is where the static baselines Baseline Configurati
 
   CM-2(3) is claimed partial and carried by Patch Testing, Staged Rollout, and Rollback for the retention of prior known-good images and configuration versions that makes a backout possible at all: a documented rollback procedure with nothing to roll back to is a plan rather than a capability, and how many prior versions survive is the enhancement's own subject. It is a further subject-split slice of the enhancement, alongside the build-artifact slice the Application domain's Registry Hygiene Report holds, the model-artifact slice the Artificial Intelligence domain's Model Registry Hygiene Report holds, and the controller-logic slice the Operate pillar holds for the control-system population, and it is tracked with them; citing it is not a reopening of CM-2, which Baseline Configuration Standards holds at several disjoint scopes for defining what the baseline is, where this claim is about how far back a prior one can be recovered.
 
-  Cyber-Physical System (OT/ICS) is included in Deployment Type solely for OT/ICS Vendor-Validated Patch Remediation, and the distinction that inclusion draws is one the framework previously left unowned: an HMI, an engineering workstation, or a controller whose vendor still issues validated updates is patchable, and its remediation runs through that activity on the vendor's validation and a coordinated maintenance window rather than on the automated push and standard SLA the IT estate uses, while a device for which no fix exists, or which cannot be taken out of service to receive one, is genuinely unpatchable and falls to Unpatchable/Legacy Asset Compensating Controls. Drift on both populations is surfaced by OT Baseline Configuration Drift Detection (Passive/Read-Only) regardless of which path a device sits on.
+  Cyber-Physical System (OT/ICS) is included in Deployment Type solely for OT/ICS Vendor-Validated Patch Remediation, and the distinction that inclusion draws is one the framework previously left unowned: an HMI, an engineering workstation, or a controller whose vendor still issues validated updates is patchable, and its remediation runs through that activity on the vendor's validation and a coordinated maintenance window rather than on the automated push and standard SLA the IT estate uses, while a device for which no fix exists, or which cannot be taken out of service to receive one, is genuinely unpatchable and falls to Unpatchable/Legacy Asset Compensating Controls. Drift on both populations is surfaced by OT Baseline Configuration Drift Detection regardless of which path a device sits on.
 
   This outcome's other activities remain scoped to the agentable IT asset classes, which is the applicability exception the Deployment Type union rule requires be recorded here.
 
@@ -3623,7 +3623,7 @@ Endpoint Policy Orchestration is where the static baselines Baseline Configurati
 
   Scheduling reuses the vocabulary and mechanism the framework already establishes for this equipment rather than inventing a parallel one: the window is planned through Maintenance Window Scheduling and Change Coordination (OT/Legacy Scheduled Maintenance-Window Access, Privileged Access Management, Identity domain), which already coordinates windows with change management and with the device-credential rotation riding the same outage, so a patch application becomes one more item on a planned outage rather than a separate disruption to the operational process.
 
-  The target version is the approved level Firmware Version and Patch-Level Baseline Tracking (Secure OT/Legacy Device Baselines, Baseline Configuration Standards) documents, and the post-application check that the device actually reached it runs through OT Baseline Configuration Drift Detection (Passive/Read-Only).
+  The target version is the approved level Firmware Version and Patch-Level Baseline Tracking (Secure OT/Legacy Device Baselines, Baseline Configuration Standards) documents, and the post-application check that the device actually reached it runs through OT Baseline Configuration Drift Detection.
 
   Where a vendor issues no fix, or the process cannot tolerate the outage the update requires, the device is unpatchable in practice and its disposition is Unpatchable/Legacy Asset Compensating Controls rather than an indefinitely deferred entry in this queue.
 
@@ -3696,7 +3696,7 @@ Endpoint Policy Orchestration is where the static baselines Baseline Configurati
 
   Cyber-Physical System (OT/ICS) is included in this outcome's Deployment Type, making it one of three outcomes in Endpoint Policy Orchestration to include it alongside OT Baseline Configuration Drift Detection and Vulnerability and Patch Management (whose inclusion is narrow, covering only its OT/ICS Vendor-Validated Patch Remediation activity), because unpatchable assets concentrate in exactly the OT, legacy, and air-gapped environments the active, SLA-driven remediation siblings exclude; Virtual Patching is the one activity whose applicability is narrower than that footprint, as noted in its own guidance.
 
-##### Network Segmentation and Isolation Enforcement (applies Network and Environment domain segmentation controls)
+##### Network Segmentation and Isolation Enforcement
 
 - **Description:** Constrain each unpatchable asset's network reachability by placing it behind the Network and Environment domain's segmentation and isolation controls (dedicated zones and conduits and restrictive allow/deny rules) so that a flaw which cannot be fixed cannot be reached from outside the asset's enforced boundary.
 - **Control Type:** Technical
@@ -3710,7 +3710,7 @@ Endpoint Policy Orchestration is where the static baselines Baseline Configurati
 
   It is the mandatory floor of this outcome's response, since isolation applies to every unpatchable asset regardless of environment, and it is not tagged Automate because it is ongoing boundary enforcement rather than a pipeline-integrated gate that replaces a manual review step.
 
-##### Virtual Patching (IPS/WAF-based vulnerability shielding, applies Network and Environment domain WAF/IDPS controls)
+##### Virtual Patching
 
 - **Description:** Shield the unpatchable asset's known vulnerabilities in transit by deploying the Network and Environment domain's IPS and WAF signatures to block or neutralize exploit traffic targeting those flaws, standing in for the code-level fix the asset cannot receive.
 - **Control Type:** Technical
@@ -3978,7 +3978,7 @@ Endpoint Security is the active defense layer that runs on the device itself: wh
 
   Unmanaged/Rogue Device Discovery deliberately carries no independent citation: its EDR-based detection of unenrolled devices is a coverage-gap signal that feeds Asset Management's existing joint CM-8(3) discovery process and the Network and Environment domain's NAC quarantine action rather than re-claiming either control, consistent with how other supporting activities in this file contribute without an independent mapping.
 
-  Cyber-Physical System (OT/ICS) is excluded from Deployment Type because these detection mechanisms require an agentable endpoint or compute host; the non-agentable OT and legacy asset class is covered through Unpatchable/Legacy Asset Compensating Controls and OT Baseline Configuration Drift Detection (Passive/Read-Only) rather than an on-device detection agent.
+  Cyber-Physical System (OT/ICS) is excluded from Deployment Type because these detection mechanisms require an agentable endpoint or compute host; the non-agentable OT and legacy asset class is covered through Unpatchable/Legacy Asset Compensating Controls and OT Baseline Configuration Drift Detection rather than an on-device detection agent.
 
   Air-Gapped/Isolated is included per the Deployment Type union rule, but the activities in this outcome that depend on externally-sourced content are qualified there and have to be designed for rather than assumed: Vulnerability Scanning is only as current as its plugin and signature feed, which in an isolated enclave has to arrive through a governed offline transfer on a defined cadence rather than from the vendor directly, and the same transfer path is what keeps Custom File Indicators and Custom Network Indicators supplied with externally-derived indicator content.
 
@@ -4096,7 +4096,7 @@ Endpoint Security is the active defense layer that runs on the device itself: wh
 
   SI-4(2) is claimed for the automated near-real-time analysis the EDR platform performs on the process, file, and behavioral telemetry the sensor streams, the mechanism that turns raw endpoint events into a verdict without an analyst reading them, and it is a slice split by event class from the framework's other SI-4(2) holders: Identity Platform Threat Detection and Hardening's identity events, Third-Party Application and SaaS Access Governance's SaaS events, Database and Storage Threat Detection's data-service events, Industrial Protocol Filtering (DPI)'s OT protocol events, and the Operate pillar's Platform-Native Threat Detection for provider control-plane events.
 
-  SI-4(5) is claimed for the alert this mode raises to defined personnel when that analysis produces an indication of compromise, and it is the precise enhancement for this activity rather than a convenient one: it obliges an alert and stops there, imposing no response obligation, which is exactly what separates audit mode from the sibling EDR Blocking/Enforcement Mode's SI-4(7) automated termination. That is the same distinction the Network and Environment domain's OT/Legacy Passive Monitoring (anomaly detection) draws in holding SI-4(5) for its own human-in-the-loop path, and the two claims are disjoint by monitored surface, endpoint telemetry here and OT segment traffic there.
+  SI-4(5) is claimed for the alert this mode raises to defined personnel when that analysis produces an indication of compromise, and it is the precise enhancement for this activity rather than a convenient one: it obliges an alert and stops there, imposing no response obligation, which is exactly what separates audit mode from the sibling EDR Blocking/Enforcement Mode's SI-4(7) automated termination. That is the same distinction the Network and Environment domain's OT/Legacy Passive Monitoring draws in holding SI-4(5) for its own human-in-the-loop path, and the two claims are disjoint by monitored surface, endpoint telemetry here and OT segment traffic there.
 
   This activity is the complementary counterpart to EDR Blocking/Enforcement Mode's SI-4(7) automated response, providing the non-blocking posture used for tuning, staged rollout, and environments where automatic blocking is too risky. It is Level 1 because continuous endpoint monitoring is the mandatory detection floor, and it is not tagged Automate because, like the outcome's other ongoing runtime monitoring, it observes and alerts rather than taking an automated enforcement action or serving as a pipeline gate.
 
@@ -4120,7 +4120,7 @@ Endpoint Security is the active defense layer that runs on the device itself: wh
 
   One-time cost is High rather than Moderate because this activity is where the EDR platform itself is acquired and stood up, not merely configured, which is a significant new line item requiring budget approval; recurring cost is Moderate because the platform then carries an ongoing per-endpoint subscription. Level of Effort stays Moderate despite that, since the rollout itself is a scoped, tool-driven push rather than the organization-wide adjudication that makes Execution and Device Control's Application Control expensive in labor.
 
-##### Unmanaged/Rogue Device Discovery (EDR-based layer, complements Network and Environment domain NAC quarantine)
+##### Unmanaged/Rogue Device Discovery
 
 - **Description:** Use the EDR platform's network-visibility data to identify devices communicating on the network that lack an enrolled EDR sensor, surfacing EDR coverage gaps as a detection signal for reconciliation.
 - **Control Type:** Technical
@@ -4884,7 +4884,7 @@ Network Management and Segmentation establishes how the network is centrally gov
 
   Cyber-Physical System (OT/ICS) is included, which reverses an earlier exclusion that read OT admission as belonging to IT/OT Zone and Conduit Segmentation: that outcome decides which zone a device sits in and what may cross the conduits between zones, but it makes no admission decision at the port, so a device that cannot run a supplicant was left with no admission layer at all rather than with a different one. OT and Legacy Device Network Admission closes that gap by carrying the admission-decision dimension of the outcome's IA-3 (partial) claim for the non-supplicant population, and it draws the device identity it decides on from the Identity domain's OT/Legacy Device Identity Controls rather than re-deriving it, so the joint IA-3 split between that outcome and this one is unchanged in substance: identity verification for those devices remains there, and what is added here is the enforcement point that acts on it.
 
-  Affected Components cites Network Access Control (NAC) rather than the bare Network Infrastructure parent because the outcome's entire network-infrastructure scope, port authentication, posture-gated admission, the OT/legacy fallback path, and admission-triggered quarantine, is exactly the edge admission-control function that sub-value names, with none of the outcome's activities touching routing, switching, firewall, or any other Network Infrastructure sub-value; Endpoint/Workstation and OT/ICS Device remain at the parent level because the admitted device population spans multiple sub-values under each (managed endpoints and mobile devices behind a wired port for Endpoint/Workstation, industrial controllers and unpatchable legacy IT for OT/ICS Device) rather than concentrating in one. Wireless admission, WPA2/3-Enterprise authentication, embedded-radio policy, and rogue access point detection, is now carried by the sibling outcome Wireless Network Access Control (WPA2/3-Enterprise, RF Monitoring), split out from this outcome so that a program with no wireless footprint can drop wireless admission entirely without touching this outcome's wired IA-3 and SC-7(20) obligations. The union across the outcome's activities therefore applies to the on-premises, hybrid, cyber-physical, and air-gapped wired network estate.
+  Affected Components cites Network Access Control (NAC) rather than the bare Network Infrastructure parent because the outcome's entire network-infrastructure scope, port authentication, posture-gated admission, the OT/legacy fallback path, and admission-triggered quarantine, is exactly the edge admission-control function that sub-value names, with none of the outcome's activities touching routing, switching, firewall, or any other Network Infrastructure sub-value; Endpoint/Workstation and OT/ICS Device remain at the parent level because the admitted device population spans multiple sub-values under each (managed endpoints and mobile devices behind a wired port for Endpoint/Workstation, industrial controllers and unpatchable legacy IT for OT/ICS Device) rather than concentrating in one. Wireless admission, WPA2/3-Enterprise authentication, embedded-radio policy, and rogue access point detection, is now carried by the sibling outcome Wireless Network Access Control, split out from this outcome so that a program with no wireless footprint can drop wireless admission entirely without touching this outcome's wired IA-3 and SC-7(20) obligations. The union across the outcome's activities therefore applies to the on-premises, hybrid, cyber-physical, and air-gapped wired network estate.
 
 ##### 802.1X Port-Based Authentication Deployment
 
@@ -4928,7 +4928,7 @@ Network Management and Segmentation establishes how the network is centrally gov
 
   It is not tagged Automate because it is standing admission enforcement rather than a gate replacing manual review, and its effort sits at High because every profile is built by hand against equipment that cannot be asked what it is.
 
-##### Rogue Device Detection and Quarantine (network-admission layer, complements Device and Infrastructure domain EDR-based discovery)
+##### Rogue Device Detection and Quarantine
 
 - **Description:** Detect devices that fail 802.1X authentication or NAC posture checking at the admission layer and automatically quarantine them into a restricted or isolated segment until they are remediated or authorized.
 - **Control Type:** Technical
@@ -4942,7 +4942,7 @@ Network Management and Segmentation establishes how the network is centrally gov
 
   It is tagged Automate because the NAC platform quarantines failed or non-compliant devices automatically on detection, replacing manual isolation, and it is Level 2 because the mandatory authenticate-and-deny obligation is met by 802.1X Port-Based Authentication Deployment while automated quarantine strengthens the containment of admission failures.
 
-#### Wireless Network Access Control (WPA2/3-Enterprise, RF Monitoring)
+#### Wireless Network Access Control
 
 - **Description:** Wireless Network Access Control governs what is allowed to join the network over RF, authorizing each type of wireless access the program permits before any device of that type connects, authenticating wireless clients through WPA2/3-Enterprise's per-user credential and encryption model, and monitoring the RF environment for the rogue access points and evil-twin beacons that would offer a path around admission altogether. Enumerate and authorize every wireless access type the program uses, require that embedded radios be disabled on components with no authorized wireless use case, authenticate wireless clients under WPA2/3-Enterprise rather than a shared pre-shared key, and deploy wireless intrusion detection sensors and RF spectrum monitoring to identify unauthorized transmitters. This is the wireless sibling of Network Access Control (NAC/802.1X)'s wired admission layer, sharing the same device-level admission philosophy applied to the RF medium, split into its own outcome because its governing controls, device population, and RF-specific detection mechanism are distinct enough to warrant independent tracking.
 - **NIST Control Mapping:** AC-18 (partial), AC-18(1) (partial), AC-18(3) (partial), SI-4(14) (full)
@@ -4955,9 +4955,9 @@ Network Management and Segmentation establishes how the network is centrally gov
 
   AC-18(3) is claimed partial for that same activity's requirement that embedded wireless capabilities be disabled on components not intended to use them; it is partial because the enhancement's disable-prior-to-issuance-and-deployment step is executed through the asset-class baselines Device and Infrastructure's Baseline Configuration Standards produces and the OT and legacy device baselines beside them, while what is held here is the program-wide determination of which components may carry an enabled radio at all. AC-18(4) and AC-18(5) are not claimed: the first governs which users may independently configure wireless capabilities, an authorization question the Identity domain's privilege controls already answer, and the second is an antenna siting and transmission-power obligation belonging to the program's physical and facility security rather than to network admission.
 
-  SI-4(14) is claimed full for Rogue Access Point Detection (Wireless IDS/RF Monitoring), the enhancement naming a wireless intrusion detection system employed to identify rogue wireless devices and detect wireless attack attempts, which is that activity outright; it is unused elsewhere in the file and is cited rather than the SI-4 base, a control the framework splits across many monitoring surfaces by the subject each observes, none of them the radio-frequency environment a wireless intrusion detection system watches, and it is deliberately separate from the AC-18(1) claim because protecting the program's own wireless access and hunting the wireless infrastructure it never authorized are different obligations. Cloud is excluded from Deployment Type because WPA2/3-Enterprise wireless authentication is a physical-network construct rather than a cloud access mechanism. On-Premises and Hybrid are included because the access points, controllers, and RF monitoring sensors this outcome governs are deployed within the program's own facilities, whether wholly on-premises or spanning a hybrid estate with cloud-hosted RADIUS or identity backends behind them.
+  SI-4(14) is claimed full for Rogue Access Point Detection, the enhancement naming a wireless intrusion detection system employed to identify rogue wireless devices and detect wireless attack attempts, which is that activity outright; it is unused elsewhere in the file and is cited rather than the SI-4 base, a control the framework splits across many monitoring surfaces by the subject each observes, none of them the radio-frequency environment a wireless intrusion detection system watches, and it is deliberately separate from the AC-18(1) claim because protecting the program's own wireless access and hunting the wireless infrastructure it never authorized are different obligations. Cloud is excluded from Deployment Type because WPA2/3-Enterprise wireless authentication is a physical-network construct rather than a cloud access mechanism. On-Premises and Hybrid are included because the access points, controllers, and RF monitoring sensors this outcome governs are deployed within the program's own facilities, whether wholly on-premises or spanning a hybrid estate with cloud-hosted RADIUS or identity backends behind them.
 
-  Cyber-Physical System (OT/ICS) is included on the strength of Wireless Access Policy and Authorization's program-wide determination of which components carry an enabled radio at all, a determination that reaches OT sensors and management controllers exactly as it reaches conventional endpoints; this is now the sole source of the outcome's OT/ICS applicability, since the wired OT and legacy device fallback admission activity that also justified it in the combined outcome this split from has moved to the sibling wired outcome, Network Access Control (NAC/802.1X). Air-Gapped/Isolated is included on the strength of Rogue Access Point Detection (Wireless IDS/RF Monitoring): an isolated enclave's defining property is the absence of routine external connectivity, and RF spectrum monitoring is exactly the mechanism that catches a wireless bridge that would silently defeat that isolation, so the activity is, if anything, more essential in an air-gapped environment than in a connected one.
+  Cyber-Physical System (OT/ICS) is included on the strength of Wireless Access Policy and Authorization's program-wide determination of which components carry an enabled radio at all, a determination that reaches OT sensors and management controllers exactly as it reaches conventional endpoints; this is now the sole source of the outcome's OT/ICS applicability, since the wired OT and legacy device fallback admission activity that also justified it in the combined outcome this split from has moved to the sibling wired outcome, Network Access Control (NAC/802.1X). Air-Gapped/Isolated is included on the strength of Rogue Access Point Detection: an isolated enclave's defining property is the absence of routine external connectivity, and RF spectrum monitoring is exactly the mechanism that catches a wireless bridge that would silently defeat that isolation, so the activity is, if anything, more essential in an air-gapped environment than in a connected one.
 
   Affected Components cites Wireless/RF Infrastructure rather than the bare Network Infrastructure parent because the outcome's entire network-infrastructure scope, the wireless access points and controllers Wireless Network Authentication protects and the RF spectrum Rogue Access Point Detection watches, is exactly what that sub-value names, with none of the outcome's activities touching routing, switching, firewall, or any other Network Infrastructure sub-value. Endpoint/Workstation and OT/ICS Device remain at the parent level for the same reason they do in the sibling wired outcome: the population authenticating or governed by radio-disable policy spans multiple sub-values under each rather than concentrating in one. This outcome is the wireless sibling split out of what was originally a single combined Network Access Control (NAC/802.1X) outcome; wired admission, 802.1X port authentication, NAC posture policy, OT/legacy fallback admission, and admission-layer quarantine, remains under that outcome's unchanged heading, so a program with no wireless footprint can drop this outcome entirely while retaining its wired NAC obligations in full.
 
@@ -4971,7 +4971,7 @@ Network Management and Segmentation establishes how the network is centrally gov
 - **Level of Effort:** Moderate
 - **Cost:** One-Time: Low; Recurring: Low
 - **Time Estimation:** Short-term (1–3 months)
-- **Supplemental Guidance:** This activity carries the outcome's AC-18 (partial) base mapping and its AC-18(3) (partial) mapping, the base for the per-type requirements and the authorization that precedes any connection, and the enhancement for the determination that a component with no authorized wireless use case carries no enabled radio. Its scope is deliberately wider than the 802.11 infrastructure the sibling authentication activity protects, since the control's own discussion names packet radio, microwave, and Bluetooth alongside it, and the wireless a program most often fails to govern is the radio embedded in a printer, a sensor, a management controller, or an OT device rather than the access points it deliberately deployed. The disable itself is applied through the asset-class baselines Device and Infrastructure's Baseline Configuration Standards and Secure OT/Legacy Device Baselines produce, this activity supplying the determination those baselines implement, and the unauthorized radios that appear anyway are what Rogue Access Point Detection (Wireless IDS/RF Monitoring) is looking for.
+- **Supplemental Guidance:** This activity carries the outcome's AC-18 (partial) base mapping and its AC-18(3) (partial) mapping, the base for the per-type requirements and the authorization that precedes any connection, and the enhancement for the determination that a component with no authorized wireless use case carries no enabled radio. Its scope is deliberately wider than the 802.11 infrastructure the sibling authentication activity protects, since the control's own discussion names packet radio, microwave, and Bluetooth alongside it, and the wireless a program most often fails to govern is the radio embedded in a printer, a sensor, a management controller, or an OT device rather than the access points it deliberately deployed. The disable itself is applied through the asset-class baselines Device and Infrastructure's Baseline Configuration Standards and Secure OT/Legacy Device Baselines produce, this activity supplying the determination those baselines implement, and the unauthorized radios that appear anyway are what Rogue Access Point Detection is looking for.
 
   It is Documentation rather than Technical because its output is the recorded policy and the authorization record, and it is event-driven because types are added and authorized as the program's wireless footprint changes rather than on a fixed cadence.
 
@@ -4987,7 +4987,7 @@ Network Management and Segmentation establishes how the network is centrally gov
 - **Time Estimation:** Short-term (1–3 months)
 - **Supplemental Guidance:** This activity carries the outcome's AC-18(1) (partial) mapping, cited at the enhancement level because WPA2/3-Enterprise protects wireless access using authentication and encryption, precisely the enhancement's mechanism, rather than the AC-18 base's general authorize-wireless-access intent. It extends the same 802.1X admission model to the wireless medium, using the enterprise mode's per-user authentication in place of a shared pre-shared key.
 
-##### Rogue Access Point Detection (Wireless IDS/RF Monitoring)
+##### Rogue Access Point Detection
 
 - **Description:** Deploy wireless intrusion detection sensors and RF spectrum monitoring across the program's facilities to identify unauthorized access points attached to the wired network, ad hoc and peer-to-peer wireless networks, and evil-twin beacons impersonating the program's own SSIDs, and alert on each detection so the transmitter can be located and removed.
 - **Control Type:** Technical
@@ -5558,7 +5558,7 @@ Network Boundary Security is the layered perimeter standing between the segments
 
   SC-7(7) is claimed full for Split Tunneling Prevention on the same reading, the enhancement obliging a system to prevent split tunneling for remote devices unless the split tunnel is securely provisioned using defined safeguards, which is exactly a prohibition plus the enumerated exception conditions that activity establishes; it is likewise unused elsewhere in the file, and it does not reopen the SC-7 base held independently at three disjoint scopes in this domain, being an enhancement whose subject is the remote device's own connectivity rather than a boundary the program operates.
 
-  CM-7 is claimed partial at the base for JIT Network Port Access (host-port-scoped), whose time-bound opening and automatic closing of a specific host port is a least-functionality dimension distinct from the standing permitted-service policy the Device and Infrastructure domain's Policy Service Restrictions governs and from the boundary-registration scope the Ports, Protocols, and Services Matrix (PPSM) outcome holds under CM-7(3); it is one of this domain's two claims on the CM-7 base, the other being Platform Service Network Integration's Service Communication Configuration for the communication a provider-managed service is permitted once it sits inside the program's network, a scope that has nothing to do with opening a host's own port for a session, and it reopens neither the enhancement-level program-execution and allowlisting claims Execution and Device Control holds nor the CM-7(1) claims held elsewhere. Air-Gapped/Isolated is included in Deployment Type solely for that activity, whose broker runs inside the environment and governs whether a target host's own port is listening rather than mediating an externally-originated session; the outcome's remaining activities all govern an externally-originated remote session and so do not apply in an isolated enclave, which has no routine external connectivity for one to traverse, and that narrower applicability is the exception the Deployment Type union rule requires be recorded here.
+  CM-7 is claimed partial at the base for JIT Network Port Access, whose time-bound opening and automatic closing of a specific host port is a least-functionality dimension distinct from the standing permitted-service policy the Device and Infrastructure domain's Policy Service Restrictions governs and from the boundary-registration scope the Ports, Protocols, and Services Matrix (PPSM) outcome holds under CM-7(3); it is one of this domain's two claims on the CM-7 base, the other being Platform Service Network Integration's Service Communication Configuration for the communication a provider-managed service is permitted once it sits inside the program's network, a scope that has nothing to do with opening a host's own port for a session, and it reopens neither the enhancement-level program-execution and allowlisting claims Execution and Device Control holds nor the CM-7(1) claims held elsewhere. Air-Gapped/Isolated is included in Deployment Type solely for that activity, whose broker runs inside the environment and governs whether a target host's own port is listening rather than mediating an externally-originated session; the outcome's remaining activities all govern an externally-originated remote session and so do not apply in an isolated enclave, which has no routine external connectivity for one to traverse, and that narrower applicability is the exception the Deployment Type union rule requires be recorded here.
 
   Cyber-Physical System (OT/ICS) is excluded because remote maintenance of OT and legacy equipment rides the escorted, window-bound path of the Identity domain's OT/Legacy Scheduled Maintenance-Window Access; On-Premises is included because virtual-desktop and private-broker access apply to on-premises target systems, and Deployment Type is the union across the outcome's activities.
 
@@ -5574,7 +5574,7 @@ Network Boundary Security is the layered perimeter standing between the segments
 - **Time Estimation:** Medium-term (3–6 months)
 - **Supplemental Guidance:** This activity carries the outcome's AC-17(3) (partial) mapping, funneling remote access through a managed access control point instead of publicly exposed listeners. It is the standing broker itself rather than a pipeline-integrated scan or gate, so it is not tagged Automate.
 
-##### JIT Network Port Access (host-port-scoped)
+##### JIT Network Port Access
 
 - **Description:** Implement time-bound, just-in-time opening of specific host ports and services only when an authenticated, approved request requires them, closing them automatically when the access window expires, and document the JIT eligibility and approval criteria in the CMP.
 - **Control Type:** Technical
@@ -5733,7 +5733,7 @@ Network Boundary Security is the layered perimeter standing between the segments
 
   It is tagged Automate because continuous, tool-driven comparison of live signal-quality telemetry against defined thresholds replaces manual monitoring of link status, and it is Level 2 because the mandatory authentication and encryption obligations are met by the uplink and downlink activities while this monitoring strengthens the program's ability to detect and respond to an availability event affecting either.
 
-#### Unidirectional Gateways (IT/OT boundary)
+#### Unidirectional Gateways
 
 - **Description:** Unidirectional Gateways enforce strictly one-way data movement across the IT/OT boundary using hardware data diodes whose physics permit transmission in a single direction and make return traffic impossible, a stronger guarantee than a firewall rule that could be misconfigured or bypassed. Identify where each diode must sit on the boundary, deploy the diode hardware, define the specific data and protocols permitted to cross in the sanctioned direction, and monitor the gateway's own health and integrity. This is the transfer mechanism used wherever data must leave a protected environment but nothing may flow back into it, named for the IT/OT boundary it most often sits on and applied on the same terms to an isolated enclave that has to export its telemetry without accepting a return path, complementing the zone-and-conduit boundaries IT/OT Zone and Conduit Segmentation draws inside the OT estate.
 - **NIST Control Mapping:** AC-4(21) (partial)
@@ -5770,7 +5770,7 @@ Network Boundary Security is the layered perimeter standing between the segments
 
   It is the standing diode hardware itself rather than a pipeline-integrated scan or gate, so it is not tagged Automate, and it is event-driven because diodes are installed as boundary points are identified rather than on a fixed cadence.
 
-##### Allowed Data Flow/Protocol Definition (one-way permitted traffic)
+##### Allowed Data Flow/Protocol Definition
 
 - **Description:** Define the specific data types, files, and protocols permitted to traverse the gateway in the sanctioned direction, deny everything else, and record the permitted one-way flows as the required information-type separations the diode enforces.
 - **Control Type:** Documentation
@@ -5808,7 +5808,7 @@ Network Boundary Security is the layered perimeter standing between the segments
 - **Level of Effort:** High
 - **Cost:** One-Time: High; Recurring: Moderate
 - **Time Estimation:** Medium-term (3–6 months)
-- **Supplemental Guidance:** This activity carries the outcome's AC-4(21) (partial) mapping at a boundary other than the IT/OT one, applying the same physical separation of information flows where an enclave must be observable from outside without becoming reachable from outside. It exists because the alternative postures are both bad: an enclave that keeps its telemetry to itself gives the Operate pillar nothing to correlate and no view of the environment most likely to be targeted, while an enclave connected bidirectionally to a monitoring platform has traded its isolation for that visibility. The engineering that makes it work is on the transmit side, since a one-way path carries no acknowledgement: the proxy buffers, sequences, and re-sends on a schedule, and gaps are detected by the receiving side from the sequence rather than reported back by the sender. The permitted record types cross under the same specification Allowed Data Flow/Protocol Definition (one-way permitted traffic) maintains rather than a separate list, and it is Level 2 because the mandatory one-way enforcement obligations are met by the deployment and definition activities while this application extends the mechanism to a boundary a program may or may not have.
+- **Supplemental Guidance:** This activity carries the outcome's AC-4(21) (partial) mapping at a boundary other than the IT/OT one, applying the same physical separation of information flows where an enclave must be observable from outside without becoming reachable from outside. It exists because the alternative postures are both bad: an enclave that keeps its telemetry to itself gives the Operate pillar nothing to correlate and no view of the environment most likely to be targeted, while an enclave connected bidirectionally to a monitoring platform has traded its isolation for that visibility. The engineering that makes it work is on the transmit side, since a one-way path carries no acknowledgement: the proxy buffers, sequences, and re-sends on a schedule, and gaps are detected by the receiving side from the sequence rather than reported back by the sender. The permitted record types cross under the same specification Allowed Data Flow/Protocol Definition maintains rather than a separate list, and it is Level 2 because the mandatory one-way enforcement obligations are met by the deployment and definition activities while this application extends the mechanism to a boundary a program may or may not have.
 
 #### Cross Domain Solution (CDS) Transfer Procedures
 
@@ -6097,7 +6097,7 @@ Network Visibility supplies the telemetry and detection layer that watches what 
 - **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
 - **Affected Components:** Intrusion Detection/Prevention System (IDPS), Compute, Application/API
 - **Security Impact:** High
-- **Supplemental Guidance:** SI-4(1) is claimed partial because the enhancement obliges an organization to connect and configure individual intrusion detection tools into a system-wide intrusion detection system: Cloud-Native Firewall Advanced Threat Protection (IDPS-Tier) Deployment activates the detection engine on each hub firewall and connects its findings into the Centralized Network Telemetry and Analytics Platform the sibling Network Telemetry and Security Posture Visualization outcome stands up, so the program holds one correlated detection view rather than per-firewall islands, IDPS Signature Rules Selection configures the detection content that engine holds traffic to, and Signature Fine-Tuning keeps that configuration accurate. The enhancement is cited rather than the SI-4 base because SI-4(1) names the network intrusion detection system specifically, and because the base is a control the framework splits across many monitoring surfaces by the subject each observes, including Secrets and Credentials Detection, Unpatchable/Legacy Asset Compensating Controls, Endpoint Detection, and this capability's own Network Telemetry and Security Posture Visualization, none of which is an intrusion detection system; SI-4(1) is unused elsewhere in the file, so this outcome opens a clean claim.
+- **Supplemental Guidance:** SI-4(1) is claimed partial because the enhancement obliges an organization to connect and configure individual intrusion detection tools into a system-wide intrusion detection system: Cloud-Native Firewall Advanced Threat Protection Deployment activates the detection engine on each hub firewall and connects its findings into the Centralized Network Telemetry and Analytics Platform the sibling Network Telemetry and Security Posture Visualization outcome stands up, so the program holds one correlated detection view rather than per-firewall islands, IDPS Signature Rules Selection configures the detection content that engine holds traffic to, and Signature Fine-Tuning keeps that configuration accurate. The enhancement is cited rather than the SI-4 base because SI-4(1) names the network intrusion detection system specifically, and because the base is a control the framework splits across many monitoring surfaces by the subject each observes, including Secrets and Credentials Detection, Unpatchable/Legacy Asset Compensating Controls, Endpoint Detection, and this capability's own Network Telemetry and Security Posture Visualization, none of which is an intrusion detection system; SI-4(1) is unused elsewhere in the file, so this outcome opens a clean claim.
 
   SI-4(7) is claimed partial for IDPS Mode Configuration, since placing a rule set in deny mode makes the engine drop the matching session and report it without waiting for an analyst, exactly the notify-and-take-the-least-disruptive-action-to-terminate mechanism the enhancement describes. That makes this outcome the second independent SI-4(7) claimant alongside Endpoint Detection's EDR Blocking/Enforcement Mode, at a cleanly disjoint scope: that claim terminates a malicious process on a host, this one terminates a malicious session at the network boundary, and neither reopens the other.
 
@@ -6105,7 +6105,7 @@ Network Visibility supplies the telemetry and detection layer that watches what 
 
   Deployment Type is the union across the outcome's activities.
 
-##### Cloud-Native Firewall Advanced Threat Protection (IDPS-Tier) Deployment
+##### Cloud-Native Firewall Advanced Threat Protection Deployment
 
 - **Description:** License and activate the cloud-native firewall's advanced threat protection tier on each hub firewall so the existing boundary gains a signature-based intrusion detection and prevention engine, and connect its detections into the program's central network telemetry platform.
 - **Control Type:** Technical
@@ -6395,7 +6395,7 @@ Network Visibility supplies the telemetry and detection layer that watches what 
 
   It is tagged Automate because the discovery runs continuously against provider and internet-wide data rather than through a periodic manual audit, and it is Level 2 for the same reason as its sibling discovery activity.
 
-##### Leaked Credential and Exposed Secret Monitoring (external sources)
+##### Leaked Credential and Exposed Secret Monitoring
 
 - **Description:** Monitor the external sources where organizational credentials and secrets surface after a leak (paste sites, breach and combolist dumps, public code repositories, and criminal marketplaces) for material attributable to the program, and drive every confirmed exposure into immediate revocation and rotation.
 - **Control Type:** Technical
@@ -6405,7 +6405,7 @@ Network Visibility supplies the telemetry and detection layer that watches what 
 - **Level of Effort:** Low
 - **Cost:** One-Time: Low; Recurring: Moderate
 - **Time Estimation:** Short-term (1–3 months)
-- **Supplemental Guidance:** This activity carries the outcome's AU-13 (partial) and AU-13(1) (partial) mappings, the base for monitoring the open-source and public information sites where unauthorized disclosure shows up and the enhancement for the automated mechanisms that determine whether the program's information is among what has been disclosed. The heading's qualifier is a permanent scope boundary against the Identity domain's Secrets Exposure Monitoring (non-code surfaces), which watches the program's own chat, ticketing, logs, object storage, and container images under its SI-4 claim: that outcome's guidance cites AU-13 by name as the control it is not claiming precisely because its surfaces are internal, and this activity is the external counterpart it was pointing at. Remediation is executed elsewhere rather than here, a leaked person-entity credential running through the Identity domain's account and authenticator controls and a leaked secret through Secrets and Credentials Protection, so no IA-5-family claim is opened.
+- **Supplemental Guidance:** This activity carries the outcome's AU-13 (partial) and AU-13(1) (partial) mappings, the base for monitoring the open-source and public information sites where unauthorized disclosure shows up and the enhancement for the automated mechanisms that determine whether the program's information is among what has been disclosed. The heading's qualifier is a permanent scope boundary against the Identity domain's Secrets Exposure Monitoring, which watches the program's own chat, ticketing, logs, object storage, and container images under its SI-4 claim: that outcome's guidance cites AU-13 by name as the control it is not claiming precisely because its surfaces are internal, and this activity is the external counterpart it was pointing at. Remediation is executed elsewhere rather than here, a leaked person-entity credential running through the Identity domain's account and authenticator controls and a leaked secret through Secrets and Credentials Protection, so no IA-5-family claim is opened.
 
   It is tagged Automate because attribution against continuously refreshed external corpora is not work an analyst can perform by hand, and its Recurring cost is Moderate because the capability is characteristically bought as a subscription to those corpora rather than built.
 
@@ -6423,7 +6423,7 @@ Network Visibility supplies the telemetry and detection layer that watches what 
 
   It is Process rather than Technical because the work is ownership assignment and escalation over findings the sibling activities produce, and it is not tagged Automate for that reason even where the tracking is recorded in the same issue tracker the Implementation Plan uses.
 
-#### OT/Legacy Passive Monitoring (anomaly detection)
+#### OT/Legacy Passive Monitoring
 
 - **Description:** OT/Legacy Passive Monitoring turns the repetitiveness of industrial traffic into a detection: because a process network's conversations are fixed, periodic, and few, a profile of what normal looks like is achievable there in a way it never is on an IT network, and departure from that profile is meaningful on its own. Profile each OT and legacy segment from the taps already listening to it, tune the platform's rules and models so deviation from that profile registers as an anomaly, alert a human operator when one occurs without ever acting on the traffic or the device, and re-profile after an authorized change so the new normal becomes the baseline. This is the sensing arm the capability reserves for the one asset class that can be observed but never touched, feeding the zone-conduit flow observation IT/OT Zone and Conduit Segmentation defers here.
 - **NIST Control Mapping:** SI-4(13) (partial), SI-4(5) (partial)
@@ -6440,7 +6440,7 @@ Network Visibility supplies the telemetry and detection layer that watches what 
 
   SI-4(11) is not claimed because it is written around outbound traffic at external interfaces, while this outcome profiles interior process-network conversations in both directions inside the OT zones.
 
-  SI-4(4), held by the sibling capability's Industrial Protocol Filtering (DPI), is disjoint in both mechanism and posture: that claim determines an explicit sanctioned function-code allow-list and enforces it inline at a conduit, while this outcome learns a behavioral profile from a tap and never enters the traffic path. Nor does this outcome reopen the CM-6 (partial) claim Endpoint Policy Orchestration's OT Baseline Configuration Drift Detection (Passive/Read-Only) holds, which compares a device's captured configuration state against its hardening baseline where this outcome profiles how devices talk to one another, or the CM-8 and CM-8(3) claims OT/Legacy Passive Protocol-Aware Discovery (Asset Management) holds, whose taps and sensors serve as the collection substrate here rather than being rebuilt or extended into an inventory function.
+  SI-4(4), held by the sibling capability's Industrial Protocol Filtering (DPI), is disjoint in both mechanism and posture: that claim determines an explicit sanctioned function-code allow-list and enforces it inline at a conduit, while this outcome learns a behavioral profile from a tap and never enters the traffic path. Nor does this outcome reopen the CM-6 (partial) claim Endpoint Policy Orchestration's OT Baseline Configuration Drift Detection holds, which compares a device's captured configuration state against its hardening baseline where this outcome profiles how devices talk to one another, or the CM-8 and CM-8(3) claims OT/Legacy Passive Protocol-Aware Discovery (Asset Management) holds, whose taps and sensors serve as the collection substrate here rather than being rebuilt or extended into an inventory function.
 
   AU-6 is not claimed either, the alert here being generated by the monitoring mechanism at the moment of detection rather than produced by a review of audit records. This outcome is what IT/OT Zone and Conduit Segmentation's Zone-to-Zone Data Flow Monitoring was written to be fed by: the profiling and anomaly analysis performed here is what surfaces an anomalous or unauthorized zone-to-zone flow to that activity, which is why that activity correctly carries no citation of its own. On-Premises, Cyber-Physical System (OT/ICS), and Air-Gapped/Isolated are the Deployment Type because OT and legacy equipment runs on those networks rather than being cloud-hosted, matching every other OT-scoped outcome in the framework; Cloud and Hybrid are excluded, and Deployment Type is the union across the outcome's activities, all four of which apply wherever an OT or legacy segment exists.
 
@@ -6472,7 +6472,7 @@ Network Visibility supplies the telemetry and detection layer that watches what 
 
   It is not tagged Automate because the judgment of what deviation matters on a given process cannot be made by the platform, and it is event-driven because tuning follows a profile revision rather than a fixed cadence.
 
-##### Anomaly Alerting and Operator Notification (human-in-the-loop, no auto-remediation)
+##### Anomaly Alerting and Operator Notification
 
 - **Description:** Alert the control-room operators and the security operations team whenever observed traffic departs from the profiled baseline, carrying the deviating conversation and its process context in the alert, and take no automated action against the traffic, the device, or the process.
 - **Control Type:** Technical
@@ -6482,7 +6482,7 @@ Network Visibility supplies the telemetry and detection layer that watches what 
 - **Level of Effort:** Moderate
 - **Cost:** One-Time: Low; Recurring: Low
 - **Time Estimation:** Short-term (1–3 months)
-- **Supplemental Guidance:** This activity carries the outcome's SI-4(5) (partial) mapping, alerting defined personnel on system-generated indications of potential compromise, an obligation that ends at the notification and asks for no response, which is why it is the right enhancement for a path that must not act. The disambiguation qualifier in the heading is literal, in the same sense as Endpoint Policy Orchestration's OT Baseline Configuration Drift Detection (Passive/Read-Only) and its Drift Alerting and Operator Notification: the anomaly routes to a person who decides the disposition, and no session is dropped, no port is shut, and no device is isolated. Alerts reach control-room operators as well as security operations because judging whether a deviation reflects an intrusion or an unrecorded process adjustment requires knowledge of the process that a security analyst alone does not hold.
+- **Supplemental Guidance:** This activity carries the outcome's SI-4(5) (partial) mapping, alerting defined personnel on system-generated indications of potential compromise, an obligation that ends at the notification and asks for no response, which is why it is the right enhancement for a path that must not act. The disambiguation qualifier in the heading is literal, in the same sense as Endpoint Policy Orchestration's OT Baseline Configuration Drift Detection and its Drift Alerting and Operator Notification: the anomaly routes to a person who decides the disposition, and no session is dropped, no port is shut, and no device is isolated. Alerts reach control-room operators as well as security operations because judging whether a deviation reflects an intrusion or an unrecorded process adjustment requires knowledge of the process that a security analyst alone does not hold.
 
   It is tagged Automate for the comparison and alert generation that replaces manual review of the traffic, never for a response, the same distinction the endpoint-side OT drift alerting draws.
 
@@ -6547,7 +6547,7 @@ Network Visibility supplies the telemetry and detection layer that watches what 
 - **Time Estimation:** Medium-term (3–6 months)
 - **Supplemental Guidance:** This activity carries the second, disjoint slice of the outcome's SI-4(13) (partial) mapping, applying the same profile-and-tune mechanism to cross-sensor consistency rather than to the GNSS receiver's own reported metrics. It is Level 2 rather than the Level 1 the sibling profiling activity carries because it depends on the platform carrying an independent reference sensor in the first place, a design decision belonging to the platform's own systems engineering rather than to this outcome, whereas signal profiling is achievable on any GNSS-dependent platform from the receiver's own output alone and is therefore the mandatory floor. This activity is a consistency check against an existing sensor's output, not the sensor fusion or navigation algorithm itself: the tolerance it flags against is read from the platform's own published navigation error model rather than derived here, and building or tuning that model is the same systems-engineering territory the outcome's Supplemental Guidance declines. The DOT's Report on PNT Backup and Complementary Capabilities to GPS and DHS/CISA PNT guidance inform the independent-reference concept this activity applies as a detection technique.
 
-##### Spoofing/Jamming Alerting and Operator Notification (human-in-the-loop, no autonomous switchover)
+##### Spoofing/Jamming Alerting and Operator Notification
 
 - **Description:** Alert the platform operator and any integrated platform contingency system the moment either the signal-profile check or the cross-source consistency check departs from its baseline, carrying the deviating metric and its magnitude in the alert, and take no automated action against the receiver, the antenna, or the navigation system.
 - **Control Type:** Technical
@@ -7153,7 +7153,7 @@ Development and Continuous Integration is where the design decisions of the prec
 
   The bypass path is the design decision that determines whether this stays a boundary: a per-push override any developer can exercise reduces it to the pre-commit hook with extra latency, so an override is restricted to named approvers, recorded with its justification, and treated as a disclosure requiring rotation unless the match is adjudicated a false positive. Detection patterns are the same set the pipeline scanner uses, maintained once rather than diverging into two rule sets that disagree about what a credential looks like. It is tagged Automate because the platform refuses the push without a human deciding each time.
 
-#### Container Scanning (pre-deploy; complements the Device and Infrastructure domain's configuration compliance scanning)
+#### Container Scanning
 
 - **Description:** Container Scanning examines each image the pipeline builds for known-vulnerable operating system packages and application libraries before the image is ever pushed or deployed. Integrate the image scanner into the build so that every layer of every image is analyzed against current vulnerability data, and set the severity thresholds at which the build fails or the push to the trusted registry is refused. This is the pre-deploy half of container vulnerability management, complementing the runtime posture that Device and Infrastructure's compliance scanning and workload protection maintain once the image is running.
 - **NIST Control Mapping:** RA-5 (partial)
@@ -8291,7 +8291,7 @@ Testing and Continuous Delivery begins where the build ends, with a finished art
 
   The machine-readable format matters as much as the evaluation, because the same output has to serve the gate, the finding register Operations and Continuous Monitoring keeps, and the Manage pillar's technical compliance aggregation, and a result that exists only as a rendered report is retyped into each of them with a transcription error at every hop. Manual-review items do not disappear because the evaluation is automated: they are dispositioned through the checklist mapping, and a program that counts them as passing because the tool could not evaluate them has automated a false result rather than a control.
 
-##### STIG Finding Remediation Within CD Gate (Pre-Deployment)
+##### STIG Finding Remediation Within CD Gate
 
 - **Description:** Set the finding severity at which the CD pipeline refuses to promote the artifact, and correct or formally exempt every finding at or above that line before deployment proceeds.
 - **Control Type:** Technical
@@ -8320,7 +8320,7 @@ Testing and Continuous Delivery begins where the build ends, with a finished art
 
   Authorization abuse testing opens no AC-3 or AC-6 claim, since it verifies enforcement the Identity domain's outcomes establish rather than establishing any of it, and a broken-object-authorization result is an application defect routed to the application's own remediation rather than an identity control failure. Rate limiting testing likewise verifies rather than re-claims the SC-5-family availability protections Network and Environment holds. Cyber-Physical System (OT/ICS) is excluded from Deployment Type on the basis set out under DAST.
 
-##### API Schema/Contract Security Testing (OpenAPI/Swagger-Based)
+##### API Schema/Contract Security Testing
 
 - **Description:** Generate and execute security test cases directly from the application's OpenAPI or Swagger definition so that every declared operation, parameter, and response is exercised, and flag each divergence between the deployed API's actual behavior and the contract it publishes.
 - **Control Type:** Technical
@@ -8632,7 +8632,7 @@ Continuous Certification to Field is where the program decides whether a particu
 
   CM-6(1) is claimed partial for the automated conformance evaluation of the composed release against that baseline, an independent slice alongside the per-component automated verifications ASD STIG Compliance, Container Hardening Verification, IaC Scanning, and the Device and Infrastructure domain's configuration monitoring perform: those evaluate an image, a template, or a running host against its own standard, while this evaluates the release as assembled, where a conforming image deployed with an overriding manifest is the ordinary way compliant components become a non-compliant deployment. CM-6 is deliberately not claimed at the base, since the deviation identification, documentation, and approval dimension for application configuration is already held by ASD STIG Compliance and Container Hardening Verification, and deviations found here are dispositioned through the same Hardening Exception and Waiver Tracking record rather than a second one.
 
-  Security Impact is Moderate because those per-component checks already cover most of the same settings individually, leaving this outcome to close the composition gap between them. Cyber-Physical System (OT/ICS) is excluded from Deployment Type on a basis specific to this outcome's subject: the baseline it defines and checks is the settings surface of a containerized or hosted application release, workload identity, filesystem posture, resource limits, transport and header configuration among them, none of which describes control logic executing on a controller, whose baseline is held by Device and Infrastructure's Secure OT/Legacy Device Baselines and whose drift is watched by OT Baseline Configuration Drift Detection (Passive/Read-Only).
+  Security Impact is Moderate because those per-component checks already cover most of the same settings individually, leaving this outcome to close the composition gap between them. Cyber-Physical System (OT/ICS) is excluded from Deployment Type on a basis specific to this outcome's subject: the baseline it defines and checks is the settings surface of a containerized or hosted application release, workload identity, filesystem posture, resource limits, transport and header configuration among them, none of which describes control logic executing on a controller, whose baseline is held by Device and Infrastructure's Secure OT/Legacy Device Baselines and whose drift is watched by OT Baseline Configuration Drift Detection.
 
 ##### Runtime Configuration Baseline Definition
 
@@ -8885,7 +8885,7 @@ Operations and Continuous Monitoring turns the Application domain's attention fr
 
   Cyber-Physical System (OT/ICS) is excluded from Deployment Type for a reason specific to this outcome's source rather than a blanket capability position: the register is populated from the ASD STIG evaluation, which is a web-application-layer checklist evaluated against a deployed application instance, and there is no such evaluation of control logic executing on a controller to keep a register of. Applicability across this capability is mixed rather than uniform, and the sibling outcomes cite this basis only where their own mechanism is bound to a container registry, a deployment platform, or a web gateway in the same way; Architecture Risk Tracking, Vulnerability Disclosure Program, and Compliance Evidence Collection Automation include Cyber-Physical System (OT/ICS) and record their own basis for it.
 
-##### STIG Finding Register and Ongoing ConMon POA&M Linkage (Post-Deployment)
+##### STIG Finding Register and Ongoing ConMon POA&M Linkage
 
 - **Description:** Maintain the register of every open ASD STIG finding on the fielded application, carrying its severity, the release it was found in, its accepted deviation record where one exists, and the identifier of the POA&M item that owns its remediation.
 - **Control Type:** Documentation
@@ -9355,7 +9355,7 @@ Scoping, Requirements, and Design settles what an ML system is allowed to be bef
 
   The base control is cited for the reason Application Intake and Onboarding records: SA-3's enhancements address preproduction environment management, live operational data use, and technology refresh, none of which this outcome performs. The claim is split across two activities by which part of the control each carries: Intake Request Submission and Initial Use-Case Registration fills the security roles and responsibilities the control requires be defined and identified for a specific use case, and Governance Risk-Tier Routing and Review Board Submission is the point at which the program's risk management process first engages that use case. The second of those is a cleaner fit for the control's risk-management-integration element than its Application-domain counterpart, which turns on an internal review with the PMO ISSE, because what happens here is a formal submission into a chartered governance process with a named membership and a gated decision.
 
-  What this outcome does not hold bounds it as much as what it does. Both the tiering method and the approval authority sit in the Manage pillar: its AI/ML Use Case Inventory (risk tiering) owns the risk tiering methodology and criteria and the inventory these submissions populate, and its AI/ML Governance Review Board owns the charter and the Use-Case Review/Approval Workflow (gated by risk tier) that decides whether a use case proceeds. The provisional record opened here is likewise not the authoritative model inventory entry, which Model Registration and Inventory Logging writes at the certification gate once a specific trained model version exists to register. Everything the requesting team reports is self-declared and unverified, with the reasons the associated risk and privacy controls are not claimed recorded on the questionnaire activity itself.
+  What this outcome does not hold bounds it as much as what it does. Both the tiering method and the approval authority sit in the Manage pillar: its AI/ML Use Case Inventory (risk tiering) owns the risk tiering methodology and criteria and the inventory these submissions populate, and its AI/ML Governance Review Board owns the charter and the Use-Case Review/Approval Workflow that decides whether a use case proceeds. The provisional record opened here is likewise not the authoritative model inventory entry, which Model Registration and Inventory Logging writes at the certification gate once a specific trained model version exists to register. Everything the requesting team reports is self-declared and unverified, with the reasons the associated risk and privacy controls are not claimed recorded on the questionnaire activity itself.
 
   Deployment Type spans all five environments on the domain-wide basis set out under Privacy Requirements Definition, intake being administrative work performed before any hosting decision has been made.
 
@@ -9403,7 +9403,7 @@ Scoping, Requirements, and Design settles what an ML system is allowed to be bef
 - **Time Estimation:** Short-term (1–3 months)
 - **Supplemental Guidance:** This activity carries the risk-management-integration dimension of the outcome's SA-3 (partial) mapping, being the first point at which the program's risk management process engages a specific ML use case rather than the ML program in general. Two authorities are deliberately left outside it.
 
-  CA-6 is not claimed, on the reasoning the Application domain's Intake Review and Onboarding Approval records: admitting a use case into the lifecycle is not an authorization to operate, which remains the AO's under the RMF and JSIG process the introduction's Section 2 describes. Neither is this activity the governance review board's approval decision, which belongs to the Manage pillar's AI/ML Governance Review Board and its Use-Case Review/Approval Workflow (gated by risk tier), adjudicated against a tier assigned by the criteria AI/ML Use Case Inventory (risk tiering) defines.
+  CA-6 is not claimed, on the reasoning the Application domain's Intake Review and Onboarding Approval records: admitting a use case into the lifecycle is not an authorization to operate, which remains the AO's under the RMF and JSIG process the introduction's Section 2 describes. Neither is this activity the governance review board's approval decision, which belongs to the Manage pillar's AI/ML Governance Review Board and its Use-Case Review/Approval Workflow, adjudicated against a tier assigned by the criteria AI/ML Use Case Inventory (risk tiering) defines.
 
   What is built here is the submission, the routing, and the hold: every use case reaching that board through one path, in a form it can tier, and nothing proceeding to data engineering while the decision is outstanding. Review turnaround is the design constraint that decides whether the path is used, since a board that answers in weeks is one teams route around by prototyping first and submitting afterward, which is the exact failure this outcome exists to prevent.
 
@@ -9556,7 +9556,7 @@ Scoping, Requirements, and Design settles what an ML system is allowed to be bef
 
   CM-14 is deliberately not claimed: preventing the installation of an unsigned component is enforcement this design-stage outcome specifies but does not perform, and the enforcing claims belong to the Experimentation capability's Signed/Hashed Reference Models and the Development and Continuous Integration capability's Training Artifact Signing, for models the program itself produces. Air-Gapped/Isolated is listed because both checks apply inside an enclave, with the caveat that a publisher's transparency log or revocation endpoint is unreachable there, so the trusted digest and public key have to be carried in and pinned as part of the artifact's approved import rather than resolved at verification time. Cyber-Physical System (OT/ICS) is included on the domain-wide basis set out under Privacy Requirements Definition.
 
-##### Model Source/Provenance Validation (pretrained/foundation model origin)
+##### Model Source/Provenance Validation
 
 - **Description:** Establish that a pretrained or foundation model originates from the publisher it claims and reached the program through an approved distribution path, and record that origin against the specific checkpoint version in use.
 - **Control Type:** Process
@@ -9807,7 +9807,7 @@ Data Engineering is where the decisions the preceding capability recorded stop b
 
   Cyber-Physical System (OT/ICS) is included on the basis set out under Data Poisoning Prevention and Detection, and it is not a marginal case: imagery and telemetry captured from a fielded sensor carry identifiable content as readily as an enterprise dataset does.
 
-##### PII Detection and Redaction/Anonymization in Training Data (complements data domain DLP/classification)
+##### PII Detection and Redaction/Anonymization in Training Data
 
 - **Description:** Scan each dataset entering the training pipeline for the personal information categories the privacy baseline identified, and apply that baseline's assigned redaction, masking, generalization, or differential privacy technique to each category before the dataset is released for training.
 - **Control Type:** Technical
@@ -9866,7 +9866,7 @@ Data Engineering is where the decisions the preceding capability recorded stop b
 
   Storage cost is the real reason programs skip snapshotting, so the retention window is set against the service life of the models trained on a snapshot rather than a flat calendar, which keeps the copies that could still be needed and expires the ones that cannot. It complements the Development and Continuous Integration capability's Reproducibility Controls, which pin the code, dependencies, and environment of a run, and neither delivers reproducibility without the other.
 
-##### Lineage Tracking (source-to-training-run traceability)
+##### Lineage Tracking
 
 - **Description:** Record for every training run which dataset snapshots it consumed and which upstream sources and transformations produced them, and make that record queryable in both directions, from a fielded model back to its data and from a suspect source forward to the models it reached.
 - **Control Type:** Technical
@@ -10941,7 +10941,7 @@ Continuous Training governs what happens to a model after it has been fielded, w
 
   The schema is versioned with the deployed model rather than with the pipeline, since a record that is valid for the model now in service may be invalid for the one it replaced, and a retraining set spanning a model change will otherwise mix two vocabularies without saying so.
 
-##### Retraining Data Poisoning Detection (Statistical/Anomaly-Based)
+##### Retraining Data Poisoning Detection
 
 - **Description:** Screen the accumulated retraining set against the training distribution the deployed model was fitted on for distributional movement, clustered near-duplicate contributions, and label-conditional anomalies, and hold the flagged clusters out of the cycle for adjudication.
 - **Control Type:** Technical
@@ -11049,7 +11049,7 @@ Continuous Training governs what happens to a model after it has been fielded, w
 
 Model Serving governs the model once it is actually answering inference requests, which is the broadest and most externally exposed surface anywhere in the ML lifecycle. Every capability before this one protected an artifact, a corpus, or a pipeline the program held end to end, whereas what is protected here is a running system that end users, partner systems, and fielded devices address directly, and an adversary reaching it needs neither the training data nor the pipeline that produced the weights. Its outcomes bound what a caller may ask and how often, screen what crosses the inference path in both directions, hold a model's own tool-call directives to that same account before they reach an executable action, govern the vendor-hosted models and retrieval corpora the serving stack has come to depend on, protect the weights wherever they come to rest, and preserve a way to take the model out of service when any of that fails.
 
-#### Extraction Abuse Monitoring (serving-layer, model-stealing-specific; complements API abuse protection's general rate limiting)
+#### Extraction Abuse Monitoring
 
 - **Description:** A model that answers questions teaches its answers, and enough answers reconstruct it: an adversary with no route to the weights can approximate them by querying the endpoint systematically and fitting a substitute to what comes back. Baseline the query behavior of legitimate callers, detect the input-space coverage, synthetic-diversity, and decision-boundary-probing patterns that separate a reconstruction campaign from ordinary use, and throttle or suspend the caller once those patterns pass the threshold the program sets. Request volume alone will not find this, because a patient extraction campaign is indistinguishable by count from a busy customer.
 - **NIST Control Mapping:** SI-4 (partial), SI-4(7) (partial)
@@ -11092,7 +11092,7 @@ Model Serving governs the model once it is actually answering inference requests
 
   A cumulative per-principal query budget over the model's service life is the cheap structural companion to the detection, since extraction is bounded by total queries answered rather than by their rate, and a campaign slowed to stay under a rate threshold still completes.
 
-#### API Abuse Protection (serving-gateway layer, general-purpose; complements extraction abuse monitoring's model-stealing-specific detection)
+#### API Abuse Protection
 
 - **Description:** An inference request costs orders of magnitude more compute than an ordinary API call, so a serving endpoint without a ceiling is a resource-exhaustion target that needs no exploit and no malice to bring down. Enforce per-principal rate limits and consumption quotas at the serving gateway sized to what each class of caller is entitled to, and detect and block the clients that repeatedly exhaust or attempt to evade them. What is bounded here is consumption by an identified caller, which is a different question from whether that caller's traffic is hostile.
 - **NIST Control Mapping:** SC-5 (partial)
@@ -11411,7 +11411,7 @@ Model Serving governs the model once it is actually answering inference requests
 
   The Data domain's DLP detection patterns, classification labels, and the DMP's retention and disposition schedule are consumed rather than reissued here, following the deferral Training Data Privacy Controls recorded, and AC-3(11) is not reopened, that outcome holding it for the raw training stores. Cyber-Physical System (OT/ICS) is included on the basis set out under Extraction Abuse Monitoring, and the retention half is the one that carries there, since a fielded sensor platform's inference log holds imagery and telemetry as identifying as any enterprise record.
 
-##### Input-Side PII Detection and Redaction (Pre-Inference)
+##### Input-Side PII Detection and Redaction
 
 - **Description:** Detect the personal information categories the privacy baseline identified in each inference input and apply that baseline's assigned redaction or masking technique before the request reaches the model or any vendor-hosted API.
 - **Control Type:** Technical
@@ -11495,7 +11495,7 @@ Model Serving governs the model once it is actually answering inference requests
 
   Cyber-Physical System (OT/ICS) is included on the basis set out under Extraction Abuse Monitoring, and Edge/Embedded AI Device is listed under Affected Components because a model delivered to a fielded device comes to rest on that device's storage.
 
-##### Model Artifact Encryption at Rest (complements data domain default data at rest encryption)
+##### Model Artifact Encryption at Rest
 
 - **Description:** Require every model artifact to be encrypted at rest under the program's key management arrangements in the registry, in object storage, in each serving node's local cache, and on any device it is delivered to, and verify that requirement wherever an artifact is stored outside the platform's default-encrypted services.
 - **Control Type:** Technical
@@ -11525,7 +11525,7 @@ Model Serving governs the model once it is actually answering inference requests
 
   It is event-driven because a mark is applied at each release rather than on a cadence, and it is not tagged Automate because the deliverable is a marking technique applied at release and a register maintained alongside it rather than a check displacing manual review.
 
-#### On-Device Extraction Resistance (secure enclave/TEE)
+#### On-Device Extraction Resistance
 
 - **Description:** Fielding a model onto hardware an adversary can physically hold removes every assumption the rest of this capability rests on, since the host operating system, the filesystem, and the memory the model executes in are all under the holder's control. Deploy on-device inference inside a trusted execution environment or secure enclave so that the weights are decrypted and executed in hardware-isolated memory the host cannot read, and validate that a holder of the device cannot recover them from storage, from memory, or through the debug and side-channel paths the hardware exposes. On a device in an adversary's hands, software isolation is a request rather than a control.
 - **NIST Control Mapping:** SC-39(1) (partial)
@@ -12450,7 +12450,7 @@ Operations and Continuous Monitoring closes the artificial intelligence domain's
 
   The interface the change arrived through is worth recording next to the identity, since a difference introduced through the platform console and one introduced by a deploying service account carry the same evidence and entirely different explanations. Console edits made to unstick a failing cycle are the ordinary source of these findings rather than the exotic case, which makes the alert volume a measurement of how far the reviewed path has been routed around, on the reading Unauthorized Pipeline Modification Detection recorded for the build-side equivalent.
 
-#### Production Abuse Monitoring (SOC-side layer; aggregates/escalates findings from serving-layer abuse controls)
+#### Production Abuse Monitoring
 
 - **Description:** The serving layer already detects extraction campaigns, enforces its consumption ceilings, screens content, and rejects malformed input, and each of those controls sees only its own signal about its own caller, which is not what someone deciding whether the program is under attack needs to look at. Correlate the abuse findings those controls emit into one production view keyed to the calling principal rather than to the detector that fired, and alert the security organization on the aggregate patterns no single detector's own threshold reaches. Nothing is re-detected here and no incident is worked here: what this outcome adds is the picture and the handoff.
 - **NIST Control Mapping:** SI-4(12) (partial), SI-4(16) (partial)
@@ -12773,7 +12773,7 @@ Everything else in the domain applies a rule to a piece of data, and none of tho
 
   The Artificial Intelligence domain's Scoping, Requirements, and Design capability inherits this outcome by name rather than restating it, since a substituted or poisoned training set is an origin problem before it is a model problem. Cyber-Physical System (OT/ICS) is included because sensor and telemetry feeds are ingested data whose declared origin is exactly what an attacker with access to the field device substitutes.
 
-##### Data Source/Origin Tracking (chain of custody for ingested data)
+##### Data Source/Origin Tracking
 
 - **Description:** Register every feed, dataset, and external source the program ingests along with its owner, transfer mechanism, and authorization basis, and reject ingestion from any source absent from that register.
 - **Control Type:** Technical
@@ -12899,7 +12899,7 @@ Everything else in the domain applies a rule to a piece of data, and none of tho
 
   Cyber-Physical System (OT/ICS) is excluded from Deployment Type because content inspection presumes documents, mail, and file transfers rather than process telemetry, and the removable-media path onto a controller is governed by the sibling Media Protection Policy and Procedures.
 
-##### DLP Policy/Rule Definition (exfiltration pattern detection)
+##### DLP Policy/Rule Definition
 
 - **Description:** Define the content patterns, classification labels, and destination conditions that constitute a DLP violation for each data class, state the action each violation triggers, and record the rule set and its exception process in the DMP.
 - **Control Type:** Documentation
@@ -12915,7 +12915,7 @@ Everything else in the domain applies a rule to a piece of data, and none of tho
 
   Rules for the program's own controlled markings and nicknames are the ones a vendor's out-of-the-box content pack cannot supply and are worth defining first.
 
-##### Insider Risk Behavioral Analytics (anomalous access/exfiltration risk scoring) (data-centric exfiltration-risk layer; complements the Detect domain's User/Entity Behavior Analytics (UEBA) / Insider Threat Detection)
+##### Insider Risk Behavioral Analytics
 
 - **Description:** Score each principal's data-access behavior against its own history and its peer group to surface the staging patterns that precede exfiltration, including bulk collection, off-hours access, and reads outside an assigned scope.
 - **Control Type:** Technical
@@ -12980,7 +12980,7 @@ Everything else in the domain applies a rule to a piece of data, and none of tho
 
   Air-Gapped/Isolated is included on the condition that the rights service and its identity dependency are stood up inside the boundary, since a file bound to a rights service the enclave cannot reach is unreadable to its intended recipients as well as to everyone else.
 
-##### DRM Policy Classification Mapping (which data classes require DRM protection)
+##### DRM Policy Classification Mapping
 
 - **Description:** Decide which classification labels and document types require persistent rights protection, and record the mapping and the permitted rights sets, covering view, print, copy, forward, and offline access, in the DMP.
 - **Control Type:** Documentation
@@ -12992,7 +12992,7 @@ Everything else in the domain applies a rule to a piece of data, and none of tho
 - **Time Estimation:** Short-term (1–3 months)
 - **Supplemental Guidance:** Scoping this narrowly is what makes the outcome survive: applying persistent rights to everything produces a support burden and a user population that routes around it, whereas applying it to the small set of documents that are genuinely released outside the program's control keeps the protection where the risk is. The offline access window is set here rather than left to the tool's default, because it is simultaneously the usability parameter and the revocation gap.
 
-##### Persistent Access Control/Encryption Binding (protection travels with the file)
+##### Persistent Access Control/Encryption Binding
 
 - **Description:** Configure the rights management service to encrypt each in-scope file and bind its assigned rights set to it at creation or release, so that opening the file anywhere requires a rights evaluation against the program's identity platform.
 - **Control Type:** Technical
@@ -13211,7 +13211,7 @@ Everything else in the domain applies a rule to a piece of data, and none of tho
 - **Time Estimation:** Short-term (1–3 months)
 - **Supplemental Guidance:** This activity is authored once the determinations it consolidates exist and depends on them rather than defining them from scratch, which makes its sequencing worth stating: a DMP written before the discovery sweep reports what the program actually holds documents an intended data estate rather than the real one. Its One-Time issuance is thereafter kept current by DMP Periodic Review and Revision.
 
-##### Data Retention and Disposition Schedule Definition (per data/classification type)
+##### Data Retention and Disposition Schedule Definition
 
 - **Description:** Set the retention period and the disposition action for each data and classification type the program holds, aligned to the governing records schedule, and document the result in the DMP.
 - **Control Type:** Documentation
@@ -13286,7 +13286,7 @@ Every other control in this domain decides who may reach a record; encryption de
 
   Cyber-Physical System (OT/ICS) is excluded from Deployment Type because per-document and per-field encryption presumes documents and database columns rather than process telemetry, matching the exclusion the sibling capability's classification and loss-prevention outcomes make.
 
-##### Classification-Label-to-Encryption-Policy Mapping (automatic encryption keyed to assigned classification, no persistent rights/revocation)
+##### Classification-Label-to-Encryption-Policy Mapping
 
 - **Description:** Assign each classification label an encryption requirement naming the algorithm, the granularity it applies at, and the key ownership tier it draws from, and record the resulting mapping in the DMP.
 - **Control Type:** Documentation
@@ -14214,7 +14214,7 @@ Encryption is only ever as trustworthy as the module that performs it, the key i
 
   This activity carries no NIST control claim of its own, for the reasons recorded in the outcome's guidance, and it is nonetheless Level 1 because losing the program's key material is an unrecoverable event rather than a finding.
 
-##### Secrets Vault Monitoring and Threat Detection (complements the Identity domain's Secrets Continuous Monitoring)
+##### Secrets Vault Monitoring and Threat Detection
 
 - **Description:** Monitor the vault service for anomalous authentication and retrieval patterns, permission and policy changes, deletion and purge attempts, and provider threat-detection signals, and route the alerts into the program's security operations workflow.
 - **Control Type:** Technical

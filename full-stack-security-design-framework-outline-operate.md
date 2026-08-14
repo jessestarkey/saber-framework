@@ -207,7 +207,7 @@ Intelligent Detection Systems is the analytic layer the Detect domain's opening 
 
   This ingestion pipeline is maintained independently of the sibling SIEM Platform capability's Data Source Connections activity, which performs the same schema-normalization and entity-resolution work over the same source classes for a different destination: this activity feeds the correlation engine Unified XDR Platform Deployment operates, and Data Source Connections feeds the SIEM platform SIEM Platform Deployment operates, and the two are run as separate pipelines rather than one because the platforms they feed carry independent retention and audit-log-integrity obligations, held by the sibling SIEM Platform capability's Log Retention Strategy and Audit Log Integrity Protection outcomes, that this outcome's correlation surface does not itself hold.
 
-##### Unified XDR Platform Deployment (detection/correlation layer; complements the Device and Infrastructure domain's Extended Detection and Response (XDR) response capability)
+##### Unified XDR Platform Deployment
 
 - **Description:** Deploy the unified detection and response platform as the program's cross-source correlation engine, configuring it to assemble related detections across endpoint, identity, network, cloud, and data-service telemetry into single prioritized incidents.
 - **Control Type:** Technical
@@ -283,7 +283,7 @@ Intelligent Detection Systems is the analytic layer the Detect domain's opening 
 
   What it buys is the ability to answer why a detection stopped firing, a question a console-managed rule set cannot answer at all, and the ability to restore the prior version in the time it takes to revert a commit. Backtesting a rule against retained telemetry before promotion is what keeps the pipeline from delivering false positives faster than the console did.
 
-#### Enterprise Threat Hunting Program (cross-source, hypothesis-driven; complements the Device and Infrastructure domain's endpoint-scoped Advanced Threat Hunting)
+#### Enterprise Threat Hunting Program
 - **Description:** Hunting begins from the opposite premise to detection engineering, that an adversary is already present and has by definition evaded everything the program built to catch it, and it looks for what that adversary would have had to do rather than for what a rule was written to match. Establish the standing hunt capability: develop and prioritize testable hypotheses from threat intelligence, observed tradecraft, and the program's own architecture, execute them across the full breadth of centralized telemetry rather than any single source, and convert what the hunts find into durable detection content so the same tradecraft is caught automatically the next time. A hunt that ends in a report and not a rule has bought the program one lookback and nothing more.
 - **NIST Control Mapping:** RA-10 (partial)
 - **Deployment Type:** Cloud, On-Premises, Hybrid, Cyber-Physical System (OT/ICS), Air-Gapped/Isolated
@@ -311,7 +311,7 @@ Intelligent Detection Systems is the analytic layer the Detect domain's opening 
 
   Prioritization deliberately favors techniques the coverage review marks uncovered, so the hunt program spends its time where automated detection is known to be absent rather than duplicating it.
 
-##### Cross-Source Hunt Execution (SIEM-wide)
+##### Cross-Source Hunt Execution
 
 - **Description:** Execute each prioritized hypothesis against the full centralized telemetry surface, pivoting freely across identity, endpoint, network, cloud, data-service, and OT sources, and record the queries run and the scope covered whether or not the hunt finds anything.
 - **Control Type:** Process
@@ -402,7 +402,7 @@ Intelligent Detection Systems is the analytic layer the Detect domain's opening 
 
   The handoff runs to the Operate pillar's Respond domain, which owns the incident from that point under the IRP. Triggers are also fed to the correlation surface so that the intruder's other activity around the trigger time can be reconstructed, but the alert does not wait on that correlation to be raised.
 
-#### User/Entity Behavior Analytics (UEBA) / Insider Threat Detection (enterprise behavioral layer; complements the Data domain's DLP insider-risk exfiltration analytics)
+#### User/Entity Behavior Analytics (UEBA) / Insider Threat Detection
 
 - **Description:** The hardest activity to detect is an authorized account doing authorized things at an unusual scale, hour, or scope, because no signature describes it and every individual action is permitted. Establish the program's insider threat capability and the behavioral analytics that serve it: profile what normal looks like for each person and each non-person account against its own history and its peer group, alert and score when behavior departs from that profile, and correlate those behavioral signals with the other indicators the insider threat function receives into an investigation the program can act on. This is the enterprise behavioral layer across the whole account population and workforce, not a view of any single data class or system.
 - **NIST Control Mapping:** PM-12 (full), AC-2(12) (partial)
@@ -807,7 +807,7 @@ No detection is better than the record it reads, and that record either existed 
 
   Failed authorization attempts are the class worth keeping in full, being small in volume and the clearest signal that a legitimate credential is reaching past what it was issued for.
 
-##### Secrets Access Monitoring (platform data-plane logging layer; complements the Data domain's Secrets Vault Monitoring and Threat Detection and the Identity domain's Secrets Continuous Monitoring)
+##### Secrets Access Monitoring
 
 - **Description:** Enable the access log on every secrets, key, and certificate store the program operates, recording each secret read, write, list, rotation, and permission change with the requesting identity attached, so that retrieval of a credential is an event rather than an inference.
 - **Control Type:** Technical
@@ -2516,7 +2516,7 @@ Analysis that never converts into an action leaves the adversary exactly where t
 
   Reinstatement needs a defined path and an owner, because an account disabled during an incident and forgotten becomes a mission outage the response team is blamed for, while one reinstated informally undoes the containment.
 
-#### Human-in-the-Loop Containment (OT/safety-critical)
+#### Human-in-the-Loop Containment
 
 - **Description:** Isolating a controller mid-process can do more damage than the intrusion that prompted it, and no security argument survives an incident in which the response injured someone or destroyed a batch. Decide in advance, per asset class, which containment actions are safe to take at all and which of those a machine may take unattended, route everything else to the operations authority who owns the physical process, and hold a written isolation procedure that operations has already agreed to for each asset type. The slower path is the correct one for these assets rather than a concession to their limitations.
 - **NIST Control Mapping:** IR-4(3) (full)
@@ -2592,7 +2592,7 @@ Analysis that never converts into an action leaves the adversary exactly where t
 - **Security Impact:** High
 - **Supplemental Guidance:** IR-4 is claimed partial at the base as a sixth slice, scoped under this capability's per-phase convention to the eradication phase of the control's first clause and disjoint from the containment slice the sibling Automated Containment and Isolation Procedures outcome holds.
 
-  IA-5 is claimed partial as a slice scoped to the control's event-triggered clause, the changing or refreshing of authenticators when defined events occur, the event here being a confirmed compromise rather than the expiry of a cadence; it is disjoint from the two slices the Identity domain holds, Credential Management (person entities) at the PIV and CAC issuance, renewal, and revocation lifecycle and Secrets and Credentials Protection at the vaulted non-person-entity secret, and it is cited at the base because none of IA-5's Rev 5 enhancements describes an incident-triggered reset spanning every authenticator class at once.
+  IA-5 is claimed partial as a slice scoped to the control's event-triggered clause, the changing or refreshing of authenticators when defined events occur, the event here being a confirmed compromise rather than the expiry of a cadence; it is disjoint from the two slices the Identity domain holds, Credential Management at the PIV and CAC issuance, renewal, and revocation lifecycle and Secrets and Credentials Protection at the vaulted non-person-entity secret, and it is cited at the base because none of IA-5's Rev 5 enhancements describes an incident-triggered reset spanning every authenticator class at once.
 
   SI-3 is deliberately not claimed even though malicious code removal is nominally its subject: the control is already divided by mechanism across the Device and Infrastructure domain's Malicious Code Protection, the Application domain's Malware Scanning, and the Artificial Intelligence domain's Model Artifact Malware/Unsafe-Deserialization Scanning, all of which are detection and removal mechanisms this outcome invokes rather than a second set it fields.
 
@@ -2616,7 +2616,7 @@ Analysis that never converts into an action leaves the adversary exactly where t
 
   On a control-system device the equivalent action is a vendor-supported firmware or project reflash scheduled into a maintenance window, which is the OT exception the outcome records. It is not tagged Automate, the removal being an analyst-directed action taken per incident rather than a standing enforcement mechanism, the same treatment the Protect pillar's Device Response activity receives.
 
-##### Post-Compromise Credential and Secret Reset/Rotation (complements the Identity domain's Secrets and Credentials Protection and Credential Management (person entities), and the Data domain's Key Lifecycle Automation)
+##### Post-Compromise Credential and Secret Reset/Rotation
 
 - **Description:** Determine from the incident's established scope every credential, token, key, and secret the adversary could have reached, force the reset or rotation of each through the mechanisms the Identity domain already fields, and verify that no consumer of a rotated secret is still presenting the old one.
 - **Control Type:** Technical
@@ -2626,7 +2626,7 @@ Analysis that never converts into an action leaves the adversary exactly where t
 - **Level of Effort:** High
 - **Cost:** One-Time: Low; Recurring: Low
 - **Time Estimation:** Short-term (1–3 months)
-- **Supplemental Guidance:** This activity carries the outcome's IA-5 (partial) mapping and part of its IR-4 (partial) eradication slice. It executes through mechanisms that already exist, the Identity domain's Secrets and Credentials Protection for vaulted non-person-entity secrets, its Credential Management (person entities) for PIV and CAC revocation and reissue, and the Data domain's Key Lifecycle Automation for cryptographic keys, so what is defined locally is the blast radius, the ordering, and the verification rather than a second rotation mechanism.
+- **Supplemental Guidance:** This activity carries the outcome's IA-5 (partial) mapping and part of its IR-4 (partial) eradication slice. It executes through mechanisms that already exist, the Identity domain's Secrets and Credentials Protection for vaulted non-person-entity secrets, its Credential Management for PIV and CAC revocation and reissue, and the Data domain's Key Lifecycle Automation for cryptographic keys, so what is defined locally is the blast radius, the ordering, and the verification rather than a second rotation mechanism.
 
   Scope by what the adversary could have reached rather than by what they were seen using, since a credential harvested and unused is the one they return with.
 
@@ -2739,7 +2739,7 @@ Analysis that never converts into an action leaves the adversary exactly where t
 
   Name the accountable roles by position rather than by person, since a spill discovered outside business hours is reported by whoever is present.
 
-#### Recovery and Return-to-Operations Validation (incident-specific; complements the Recover domain's backup/DR restoration)
+#### Recovery and Return-to-Operations Validation
 
 - **Description:** Restoring a system from an image taken after the adversary was already inside returns the intrusion to production alongside the service, on a schedule the program chose itself. Verify before any restoration begins that its source predates the earliest confirmed adversary activity and carries none of the artifacts eradication removed, then watch the recovered systems, accounts, and paths at a raised monitoring level for a defined period after they return to service. What this outcome supplies is the incident-side gate and the post-return watch; the backup, restoration, and disaster recovery machinery itself is the Recover domain's.
 - **NIST Control Mapping:** IR-4 (partial), SI-4 (partial)
@@ -3310,7 +3310,7 @@ An adversary who reaches the backup platform does not have to defeat the recover
 
   Cyber-Physical System (OT/ICS) is excluded from Deployment Type because a controller presents no backup administration plane; the OT captures are governed here as content of the enterprise archive they land in, which OT/Legacy Configuration and Engineering Backup records as sitting outside the OT segment.
 
-##### Access Control Configuration (complements the Identity domain's privileged access management for backup admin roles)
+##### Access Control Configuration
 
 - **Description:** Define the backup platform's administrative roles at the least privilege each duty needs, keep the role that manages jobs separate from the role that can delete copies or shorten retention, and bind every one of them to identities the Identity domain issues rather than to accounts local to the platform.
 - **Control Type:** Technical
@@ -3357,7 +3357,7 @@ An adversary who reaches the backup platform does not have to defeat the recover
 
   Cyber-Physical System (OT/ICS) is excluded from Deployment Type because fielded controllers expose no encryption capability to configure and hold no key material the program provisions, the exclusion the Data domain records across its cryptographic outcomes, and the OT captures are encrypted as content of the enterprise archive rather than on the device. AI/ML System is listed because trained models, checkpoints, and dataset snapshots are among the copies this outcome protects, the component class Backup Coverage Strategy brought into scope.
 
-##### Encryption Configuration (applies the Data domain's default data-at-rest encryption standards to backup storage)
+##### Encryption Configuration
 
 - **Description:** Enable encryption in transit to the backup store and at rest within it for every job across the three backup workstreams, selecting the algorithms and key strengths the Data domain's approved cryptographic baseline permits rather than accepting the backup platform's defaults.
 - **Control Type:** Technical
@@ -3373,7 +3373,7 @@ An adversary who reaches the backup platform does not have to defeat the recover
 
   Verify the property against the stored copy rather than against the job definition, because a platform reporting encryption enabled may still hold older copies written before it was.
 
-##### Backup Encryption Key Lifecycle Management (complements the Data domain's key management plan (KMP))
+##### Backup Encryption Key Lifecycle Management
 
 - **Description:** Register the keys protecting backup data in the program's key management service, set their rotation cadence against the longest retention period any copy under them carries, and record the escrow and recovery arrangement for each in the KMP.
 - **Control Type:** Technical
@@ -3457,7 +3457,7 @@ A copy is not a recovery, and the distance between the two is measured in hours 
 
   All five deployment types and the model-artifact and control-system component classes are listed because an objective is owed to every tier the coverage baseline named, and the two populations most often left without one are the trained models a program would otherwise have to retrain and the control systems whose tolerable downtime is a safety question rather than a service-level one.
 
-##### RTO/RPO Determination per System/Data Criticality Tier (complements the Manage pillar's Business Impact Analysis (BIA))
+##### RTO/RPO Determination per System/Data Criticality Tier
 
 - **Description:** Derive a recovery time objective and a recovery point objective for each criticality tier from the mission consequence the Manage pillar's BIA established, and record both figures per tier in the CP as the reference the backup frequencies, replication windows, and failover designs are all built against.
 - **Control Type:** Documentation
