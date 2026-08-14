@@ -1283,7 +1283,7 @@ Non-Person Entity Identity Protection extends the same proofing-to-continuous-tr
 
   This outcome does not reopen AC-6 for what an agent may draw from an admitted server's catalog, that scoping remaining Agent Tool/API Access Scoping's, nor SI-15 or AC-4 for the specific call dispatched once reached, both held by the sibling Agentic Tool-Call/Action Output Validation; what SA-9 adds here is the boundary decision of which servers may ever contribute a tool to the reachable set and the standing confirmation that a server already admitted has not changed since it was.
 
-  Deployment Type spans Cloud, On-Premises, Hybrid, and Air-Gapped/Isolated because AI agents run wherever their host compute runs, including locally hosted models inside an isolated enclave, where task-scoped issuance, tool scoping, server vetting, attribution, and human approval gating all still apply; Cyber-Physical System (OT/ICS) is excluded because OT and legacy device identity is owned by OT/Legacy Device Identity Controls.
+  Deployment Type spans Cloud, On-Premises, Hybrid, and Air-Gapped/Isolated because AI agents run wherever their host compute runs, including locally hosted models inside an isolated enclave, where task-scoped issuance, tool scoping, server vetting, attribution, and human approval gating all still apply; Cyber-Physical System (OT/ICS) is excluded because the human-approval gate for an AI-generated action reaching an OT or safety-critical actuation path is a second, disjoint AC-3(2) population the Artificial Intelligence domain's OT and Safety-Critical AI Governance holds, reaching any AI system's output rather than only an agent identity's own tool-calling actions.
 
 ##### Agent Identity Registration
 
@@ -9685,6 +9685,81 @@ Scoping, Requirements, and Design settles what an ML system is allowed to be bef
 - **Supplemental Guidance:** This activity carries the outcome's SA-15(2) (partial) mapping. ML findings route to owners in more directions than their application counterparts do, which is the practical difference from the equivalent activity in the Application domain: a poisoning finding lands on the data engineering work, an extraction finding on whoever controls the serving interface, and a base model trust finding on the selection decision, so an unassigned finding here usually means the owner has not been worked out rather than that the finding is low severity.
 
   Findings that change what the model must withstand, rather than how it is built, are also routed to Robustness Requirements Definition.
+
+#### OT and Safety-Critical AI Governance
+
+- **Description:** A model that only produces a wrong answer in an IT context produces a physical consequence when the process it advises or drives is a valve, a control loop, or a safety interlock, and nothing else in this domain treats that difference as a first-class design constraint. Define and enforce, as a standing condition the AI/ML Governance Review Board applies at intake, the AI use cases prohibited outright in an OT or safety-critical environment, autonomous safety decisions, autonomous mission-critical control, and unsupervised process changes among them, require a dedicated risk assessment covering safety and mission impact alongside the domain's existing adversarial-risk and criticality determinations before any AI capability in or adjacent to that environment deploys, architect the boundary so no AI system has a direct actuation path into OT control, and enforce human authorization at that boundary for every consequential action, technically and without an override the AI system itself can exercise.
+- **NIST Control Mapping:** AC-3(2) (partial)
+- **Deployment Type:** On-Premises, Cyber-Physical System (OT/ICS), Air-Gapped/Isolated
+- **Affected Components:** OT/ICS Device, Industrial Controller/SCADA, AI/ML System
+- **Security Impact:** High
+- **Supplemental Guidance:** AC-3(2) is claimed partial as a second, disjoint population from the Identity domain's AI Agent Identities, whose High-Risk Action Human Approval Gate holds the enhancement for an agent identity's own tool-calling actions and whose Deployment Type explicitly excludes Cyber-Physical System (OT/ICS), reserving that population to this outcome; what this outcome gates is broader than an agent's actions, reaching any AI-generated output, a recommendation, a classification, a generated command, that would actuate or materially change an OT or safety-critical process regardless of whether the AI system producing it is agentic. The two claims are tracked jointly and disjoint by population rather than by mechanism.
+
+  The prohibited-use-case policy and the risk-assessment gate carry no independent citation of their own: the policy is enforced through the Manage pillar's AI/ML Governance Review Board, whose existing approve, approve-with-conditions, or reject decision under PM-11 already covers a use case this outcome's policy marks prohibited, and the risk assessment composes findings the domain's own AI Threat Modeling and Robustness Requirements Definition already produce, adversarial risk from the first and mission-dependency from the second, under their own SA-11(2), SA-15, SA-15(2), RA-9, and SA-15(1) claims, adding a safety-impact determination neither reaches. That determination is deliberately not defined here: physical safety consequence is assessed by the program's own systems-safety discipline, a systems-engineering function the FSSDF treats as outside its scope on the same basis the Operate pillar's Human-in-the-Loop Containment declines to claim it for OT incident response, and what this outcome requires is that the determination exist, be current, and gate the deployment decision, not that this outcome performs it.
+
+  The architecture requirement likewise carries no independent citation, being the design-time counterpart the runtime gate below enforces; the boundary itself, which network path an AI system's output may travel to reach an OT conduit, remains the Network and Environment domain's IT/OT Zone and Conduit Segmentation, whose SC-7, SC-7(21), AC-4, and SC-7(5) claims this outcome does not reopen. What this outcome adds sits inside an already-permitted conduit: that the content crossing it, when it originates from an AI system, cannot actuate anything until a human has authorized it.
+
+  Deployment Type excludes Cloud and Hybrid on the same basis IT/OT Zone and Conduit Segmentation excludes them, the OT and safety-critical equipment this outcome governs running on-premises, air-gapped, or on cyber-physical networks rather than being cloud-hosted.
+
+##### OT-Adjacent AI Prohibited Use Case Policy
+
+- **Description:** Define and maintain, for governance board approval, the AI use cases prohibited outright in or adjacent to an OT environment, autonomous safety decisions, autonomous mission-critical control, and unsupervised OT process changes among them, communicate the restrictions to OT and AI program staff, and route every use case matching the list to rejection under the AI/ML Governance Review Board's existing decision workflow.
+- **Control Type:** Documentation
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Annual)
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries no independent citation, the enforcement mechanism it depends on being the Manage pillar's AI/ML Governance Review Board's Use-Case Review/Approval Workflow, which this policy supplies a standing rejection criterion to rather than a parallel approval body.
+
+  Staff communication and acknowledgment is delivered through the Manage pillar's Policy and Awareness capability's Role-Based Specialized Training, on the same basis the Operate pillar's Incident Response Team Structure and Training feeds that curriculum rather than building a second one; this activity's own deliverable is the list and its approval record, not the training content.
+
+##### OT-Adjacent AI Risk Assessment Gate
+
+- **Description:** Require, before any AI capability deploys in or adjacent to an OT environment and on a defined annual and trigger-driven cadence thereafter, a risk assessment composing the domain's existing adversarial-risk and mission-dependency findings with a current safety-impact determination from the program's systems-safety discipline, escalate a high-risk finding to the AI/ML Governance Review Board and the ISSO, and link the completed assessment to the model's registry entry.
+- **Control Type:** Process
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Annual)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries no independent citation, composing rather than re-performing AI Threat Modeling's adversarial-risk findings and Robustness Requirements Definition's mission-dependency determination, both already gated at design review under their own claims; what it adds is the mandatory trigger for this population specifically and the safety-impact determination neither of those outcomes reaches, sourced from the program's own systems-safety discipline rather than defined by this activity.
+
+  Re-assessment triggers on a material change to the OT environment, a model update or redeployment, a new integration point with an OT system, or a red team finding affecting an OT-adjacent control, the same event classes AI Threat Modeling's own re-review triggers name for the adversarial-risk half of the same picture.
+
+  Linking the assessment to the model registry entry is what the Artificial Intelligence domain's Model Registration and Inventory Logging record supports directly, its criticality field already reading from the mission dependency this outcome's own risk work documents.
+
+##### AI/OT Boundary Isolation Architecture
+
+- **Description:** Design and document the architecture separating AI decision-making functions from OT control paths, so that no path exists by which an AI system's output reaches an actuator without first passing through a human-authorized mediation point, produce a diagram of the boundary, and require review and sign-off by the ISSO and the OT security lead before the architecture is fielded.
+- **Control Type:** Documentation
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries no independent citation, describing the architecture the outcome's AC-3(2) (partial) mapping enforces below rather than claiming a control of its own; the network conduit the architecture routes through remains governed by IT/OT Zone and Conduit Segmentation, and what this activity adds is the requirement that every such path terminate at a mediation point rather than at the actuator.
+
+  Reviewing the diagram against the fielded system rather than the design intent is what catches the ordinary failure mode, an integration added after the architecture review that reintroduces a direct path the original design excluded.
+
+##### OT-Adjacent AI Action Human Authorization Gate
+
+- **Description:** Technically enforce, at the integration layer between an AI system and any OT or safety-critical actuation path, a human authorization requirement for every consequential action the AI system's output would otherwise take effect, in a form the AI system itself cannot bypass or override, and log each authorization with the deciding individual's identity and a timestamp.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** High
+- **Cost:** One-Time: High; Recurring: Moderate
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This activity carries the outcome's AC-3(2) (partial) mapping, enforcing the architecture the sibling activity describes as a technical control rather than a design intent; the gate sits at the mediation point that architecture requires, and an integration with no such point has failed this activity regardless of what the diagram shows.
+
+  The AI system cannot hold the credential that authorizes its own action, which is the property that makes the gate unbypassable rather than a setting the system could be manipulated into changing; the authorizing identity and timestamp are captured through the same attribution discipline the Identity domain's AI Agent Identities applies to its own gate, applied here to a broader population.
+
+  Testing this gate during security assessment means attempting to reach the actuator without triggering it, through a malformed request, a race condition, or a path the integration layer does not mediate, rather than confirming the gate exists; a control that has never been attacked from the AI system's own side is unverified.
 
 ### Data Engineering
 
