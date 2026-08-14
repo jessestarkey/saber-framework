@@ -6979,7 +6979,7 @@ Development and Continuous Integration is where the design decisions of the prec
 - **Deployment Type:** Cloud, On-Premises, Hybrid, Cyber-Physical System (OT/ICS), Air-Gapped/Isolated
 - **Affected Components:** First-Party/Custom Application Code, Compute
 - **Security Impact:** High
-- **Supplemental Guidance:** SA-15 is claimed partial for the documented development process the control's first element requires, specifically the standards a developer must follow and the tool options and tool configurations the build is required to use, of which the compiler and linker settings this outcome fixes are a literal instance. It is a fifth subject slice of a base control the framework already divides by what is being standardized: Application Threat Modeling holds the modeling methodology and the standard a completed model must meet, Policy-as-Code Evaluation holds the policy-authoring process, the Artificial Intelligence domain's AI Threat Modeling holds the ML threat taxonomy and its own completeness standard, that domain's Experiment Tracking and Reproducibility holds the experimentation standard, and this outcome holds how source is written and how it is compiled; a sixth slice is held by that same domain's Approved AI Component Catalog for the tool-options dimension applied to the AI-specific publisher, dataset, and library population this outcome's own catalog activity does not reach, and all six are partial and tracked together.
+- **Supplemental Guidance:** SA-15 is claimed partial for the documented development process the control's first element requires, specifically the standards a developer must follow and the tool options and tool configurations the build is required to use, of which the compiler and linker settings this outcome fixes are a literal instance. It is a fifth subject slice of a base control the framework already divides by what is being standardized: Application Threat Modeling holds the modeling methodology and the standard a completed model must meet, Policy-as-Code Evaluation holds the policy-authoring process, the Artificial Intelligence domain's AI Threat Modeling holds the ML threat taxonomy and its own completeness standard, that domain's Experiment Tracking and Reproducibility holds the experimentation standard, and this outcome holds how source is written and how it is compiled; a sixth slice is held by that same domain's Approved AI Component Catalog for the tool-options dimension applied to the AI-specific publisher, dataset, and library population this outcome's own catalog activity does not reach, a seventh by that domain's Model Optimization Governance for the set of optimization techniques the program permits applying to an already-certified model, and all seven are partial and tracked together.
 
   SI-16 is claimed partial for the production side of memory protection and is disjoint from the enforcement side the Device and Infrastructure domain's Host Hardening and Integrity Protection holds through Exploit Protection: that activity turns the operating system's mitigations on across the fleet, while a binary compiled without position-independent code, relocation read-only, stack protectors, or control-flow instrumentation cannot be protected by a setting the host switches on, so the two are halves of one property and are tracked together; the base is cited because SI-16 has no enhancements in SP 800-53 Rev 5.
 
@@ -9550,7 +9550,7 @@ Scoping, Requirements, and Design settles what an ML system is allowed to be bef
 - **Deployment Type:** Cloud, On-Premises, Hybrid, Cyber-Physical System (OT/ICS), Air-Gapped/Isolated
 - **Affected Components:** AI/ML System, Third-Party Dependency (Embedded Library/Package), Artifact/Model Registry
 - **Security Impact:** Moderate
-- **Supplemental Guidance:** SA-15 is claimed partial as a sixth subject slice of a base control the framework already divides by what is being standardized, joining the Application domain's Secure Coding Standards and Build Hardening, which holds the fifth slice and names all six from its own side; what this outcome standardizes is the AI-specific publisher, dataset, and library population that outcome's own catalog activity, Approved Component and Paved-Road Template Catalog, does not reach, that activity's vetted library set being scoped to the conventional language-ecosystem packages Trusted Internal Package Repository resolves rather than to a model publisher or a training dataset.
+- **Supplemental Guidance:** SA-15 is claimed partial as a sixth subject slice of a base control the framework already divides by what is being standardized, joining the Application domain's Secure Coding Standards and Build Hardening, which holds the fifth slice, and this domain's own sibling Model Optimization Governance, which holds the seventh; what this outcome standardizes is the AI-specific publisher, dataset, and library population that Secure Coding Standards and Build Hardening's own catalog activity, Approved Component and Paved-Road Template Catalog, does not reach, that activity's vetted library set being scoped to the conventional language-ecosystem packages Trusted Internal Package Repository resolves rather than to a model publisher or a training dataset. All seven are tracked together.
 
   This outcome deliberately does not reopen any of the four enforcement claims it names in the Description: SR-4 and CM-8(3) remain Trusted Model Registry Source Validation's, SR-3 and SR-4(3) remain Trusted Internal Package Repository's, SI-10(5) remains Data Poisoning Prevention and Detection's, and RA-3(1), SA-4, SR-5(2), and SR-6 remain Model Selection and Justification's. Each of those is a mechanism that accepts or rejects against a list; what none of them is is the list itself, maintained as one governed artifact with one owner, one set of vetting criteria per category, and one review cadence, which is the standard this outcome's SA-15 claim covers and the reason it is cited at the tool-options element rather than at a mechanism already spoken for four times over.
 
@@ -12537,6 +12537,79 @@ Continuous Certification to Field converts the evidence the preceding capabiliti
 - **Supplemental Guidance:** Classification is recorded on two axes for a model where an application needs only one, because a model trained on controlled information and serving unclassified inference requests carries the handling requirements of its corpus into every environment it is fielded in, and a single classification field forces a choice that loses one of the two facts. The owner is the accountable model owner rather than the platform team operating the serving infrastructure, since the decision to retrain, restrict, or retire a model is a mission decision and the record has to point at whoever can make it.
 
   Criticality is set from the mission dependency the program has already documented rather than from the owning team's estimate, on the reasoning the Application domain's equivalent recorded, and it drives the kill-switch and rollback expectations as directly as it drives incident prioritization. The cadence is event-driven because ownership, criticality, and classification change on reassignment, mission change, or a change in what data the model handles rather than on a schedule.
+
+#### Model Optimization Governance
+
+- **Description:** Quantization and pruning promise a smaller, faster artifact from the same weights, and what they actually deliver is a different artifact whose behavior, robustness, and demographic performance nobody has re-measured, shipped under a version label that still says certified. Maintain a governed catalog of approved optimization techniques stating each one's known trade-offs, quality-impact risks, and security implications, treat every optimized artifact as a new candidate model version that re-enters this domain's threat modeling, robustness, and certification gates rather than being substituted directly into serving, and require a security and behavioral regression assessment against the pre-optimization baseline before the optimized version may be promoted. Record every optimization event, its technique, evaluator, evidence, and approval, against the model's registry entry.
+- **NIST Control Mapping:** SA-15 (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Cyber-Physical System (OT/ICS), Air-Gapped/Isolated
+- **Affected Components:** Self-Hosted Model, Edge/Embedded AI Device, Artifact/Model Registry
+- **Security Impact:** High
+- **Supplemental Guidance:** SA-15 is claimed partial as a seventh subject slice of a base control the framework already divides by what is being standardized, joining the Application domain's Secure Coding Standards and Build Hardening, which holds the fifth, and this domain's own sibling Approved AI Component Catalog, which holds the sixth; what this outcome standardizes is the set of optimization techniques the program permits applying to an already-certified model, a subject neither of those two reaches, and all seven are tracked together.
+
+  The material-change classification carries no independent citation of its own, closing a gap the domain's own re-review triggers otherwise leave open: AI Threat Modeling revisits its model whenever the training data sources, the base model, or the exposure of the inference interface changes, and quantization, pruning, and distillation change none of those three named conditions while still producing a materially different artifact. This activity adds optimization as an explicit fourth trigger and states plainly that Deployment Risk Threshold Evaluation's candidate model version includes an optimized artifact rather than assuming the gate's existing language already reaches it.
+
+  The security and behavioral regression assessment likewise carries no independent citation, invoking rather than re-implementing three suites this domain already fields: Adversarial Evasion Robustness Testing re-run against the optimized weights, the certified Canary Prompt Testing suite re-run to compare the optimized artifact's behavior against the pre-optimization baseline on the same silent-substitution basis that outcome already tests for, and Model Artifact Malware/Unsafe-Deserialization Scanning re-run against the newly produced artifact file. The disproportionate-impact bias evaluation the backlog population expects for quantization and pruning is deliberately not built here: it is the same territory the AI/ML Regulatory Mapping's guidance already scopes out of this framework's control-mapping methodology, and what this outcome does is make a bias evaluation an available condition the AI/ML Governance Review Board can attach to an optimized version's promotion, the same conditioned-approval mechanism that guidance already names rather than a testing capability built to compete with it.
+
+  Affected Components includes Edge/Embedded AI Device specifically because embedded and resource-constrained deployment is the ordinary reason a program quantizes or prunes a model in the first place, and Deployment Type spans every environment on the same basis Rollback/Kill-Switch Mechanism records for a fielded model's reach.
+
+  Security Impact is High rather than the Moderate rating the sibling Approved AI Component Catalog carries, because this outcome's material-change classification is what determines whether an optimized model re-enters the certification gate at all; a program without it can field an optimized artifact that never repeated the jailbreak, injection, robustness, or out-of-distribution testing its pre-optimization version was certified against.
+
+##### Approved Optimization Technique Catalog
+
+- **Description:** Document each optimization technique the program permits, quantization, pruning, and distillation among them, stating for each its use cases, known trade-offs, quality-impact risks, and security implications, require ISSO and governance board approval before an unlisted technique may be applied to any candidate, and review the catalog at least annually to incorporate new techniques, updated security research, and red team findings.
+- **Control Type:** Documentation
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Annual)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's SA-15 (partial) mapping, the published catalog being the standard artifact the control's tool-options element asks for, on the same basis the sibling Approved AI Component Catalog's own catalog activity carries its outcome's SA-15 claim. Trade-offs are written per technique because they are not interchangeable: a quantization scheme that costs little accuracy on one architecture can cost a great deal on another, and a pruning ratio safe for a classification head can be unsafe for a generative one.
+
+  Linking the catalog from the model intake SOP is what puts it in front of the team performing the optimization rather than the team that will discover the gap during an audit, and the annual review with its red-team and research triggers is what keeps an approved technique from remaining approved after the security literature has moved past it. Changes to the list are communicated to ML engineering staff through the Manage pillar's Policy and Awareness capability's Role-Based Specialized Training, the same arrangement this domain's own Approved AI Component Catalog uses for its request-process training.
+
+##### Optimization Material-Change Classification and Re-Certification
+
+- **Description:** Classify every optimization event as a material model update producing a new candidate model version, and route that version back through AI Threat Modeling's re-review, Robustness Requirements Definition's re-derivation, and the full Continuous Certification to Field gate rather than substituting it directly into a serving deployment.
+- **Control Type:** Process
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries no independent citation, stating a classification rather than performing a technical control; the technical controls it routes the optimized artifact toward each carry their own citation already.
+
+  The failure mode this activity exists to prevent is procedural rather than technical: a team applies an approved technique correctly, produces a smaller and faster artifact, and swaps it into the serving path as a deployment optimization because nothing told them it was a model change, and the artifact never sees the gates its predecessor passed through.
+
+##### Optimization Security and Behavioral Regression Assessment
+
+- **Description:** Before an optimized version may be promoted, re-run Adversarial Evasion Robustness Testing against the optimized weights, re-run the certified Canary Prompt Testing suite to compare the optimized artifact's output against the pre-optimization baseline, and re-scan the artifact through Model Artifact Malware/Unsafe-Deserialization Scanning, blocking promotion on any regression and recording a bias evaluation as an available condition for the AI/ML Governance Review Board to attach.
+- **Control Type:** Process
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Moderate
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries no independent citation, orchestrating three existing suites against a population, the optimized artifact, none of them currently names as a trigger. Comparing against the pre-optimization baseline rather than against a generic pass threshold is the substantive design decision, since a quantized model can pass every absolute robustness threshold the program set while having moved substantially from the specific behavior the certification gate signed off on.
+
+  Where a regression is found and cannot be remediated, the disposition is the sibling capability's Risk Acceptance and Approval Log rather than a decision made inside this checklist, the same boundary Deployment Risk Threshold Evaluation already draws between measuring a candidate and accepting what it measures.
+
+##### Optimization Event Registry Documentation
+
+- **Description:** Record each optimization event against the model's registry entry with the technique applied, the date, the operator, the rationale, the evaluation and assessment results, and the approval record, retained for the lifecycle of the model and reviewable by the ISSO and the AI/ML Governance Review Board on demand.
+- **Control Type:** Documentation
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries no independent citation, extending the record the sibling Model Registration and Inventory Logging already writes rather than standing up a second one, the same pattern this domain's Model Decommissioning and Disposal applies to a retired model's disposal inventory and its own System Prompt Governance applies to a governed prompt's version history.
+
+  An optimization history with no evaluator, no rationale, and no approval record is a change log rather than a governance artifact, and the three fields matter for the same reason a change-control record does anywhere else in this framework: the question an auditor asks is not only what changed but who decided it should.
 
 ### Operations and Continuous Monitoring
 
