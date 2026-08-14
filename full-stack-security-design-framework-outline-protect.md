@@ -2535,11 +2535,11 @@ Asset Lifecycle governs an asset from the moment it is provisioned through every
 #### Asset Lifecycle Change Control
 
 - **Description:** Asset Lifecycle Change Control governs every modification to a provisioned compute, storage, or platform-service asset after it enters the inventory, ensuring that no change reaches a resource without being reviewed, risk-assessed, approved, and validated against the secure baseline. It spans the standard change path (approval, impact analysis, pre-implementation testing, and post-change validation) and an expedited emergency path that trades pre-approval for mandatory retrospective review, so that urgent changes are still captured by the change-control record rather than bypassing it. This is what keeps the secure posture Secure Resource Provisioning establishes from eroding one undocumented change at a time.
-- **NIST Control Mapping:** CM-3 (full), CM-3(2) (full), CM-4 (full), CM-4(1) (partial)
+- **NIST Control Mapping:** CM-3 (partial), CM-3(2) (full), CM-4 (full), CM-4(1) (partial)
 - **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
 - **Affected Components:** Compute, Storage/Database, Network Infrastructure, Application/API
 - **Security Impact:** High
-- **Supplemental Guidance:** CM-3 is cited at the base and marked full because Change Approval Workflow and Emergency Change Process together constitute the change-control process itself: reviewing, approving or disapproving, documenting, and, for emergencies, expediting with retrospective review. No other outcome in the framework contributes to that obligation for the program's compute, storage, and platform-service assets.
+- **Supplemental Guidance:** CM-3 is cited at the base and marked partial because Change Approval Workflow and Emergency Change Process together constitute the review, approve, disapprove, document, and expedite-with-retrospective-review clauses of the change-control process for the program's compute, storage, and platform-service assets; no other outcome in the framework contributes to that same set of clauses for this asset scope. The clause this outcome does not reach is the coordination and oversight of configuration change control activities through a configuration change control element that convenes at a defined frequency, which the Manage pillar's Configuration Control Board holds, coordinating across this outcome's asset scope and Network Resource Configuration Governance's disjoint network-resource scope alike.
 
   CM-3(2) is cited for Pre-Implementation Change Testing and Validation, which exercises and documents an approved change in a representative non-production environment before the implementation is finalized, matching the enhancement's own test-validate-document-before-finalizing sequence.
 
@@ -2555,7 +2555,7 @@ Asset Lifecycle governs an asset from the moment it is provisioned through every
 
 ##### Change Approval Workflow
 
-- **Description:** Establish the change approval workflow that routes every proposed change to a provisioned asset through review and documented approval or disapproval, coordinated through the configuration control board, before the change is implemented, and document the workflow in the CMP.
+- **Description:** Establish the change approval workflow that routes every proposed change to a provisioned asset through review and documented approval or disapproval before the change is implemented, route escalations and standing oversight to the Manage pillar's Configuration Control Board, and document the workflow in the CMP.
 - **Control Type:** Process
 - **Cross-Cutting Discipline:** None
 - **Maturity Model:** Level 1 (Mandatory, required for ATO)
@@ -2563,7 +2563,7 @@ Asset Lifecycle governs an asset from the moment it is provisioned through every
 - **Level of Effort:** Moderate
 - **Cost:** One-Time: Low; Recurring: Low
 - **Time Estimation:** Short-term (1–3 months)
-- **Supplemental Guidance:** This is where the outcome's CM-3 (full) base obligation lands: the review, approval, and documentation process that governs changes to provisioned assets. It also consumes the impact analysis Change Risk Assessment produces as an input to the approval decision, and is event-driven because approvals are exercised per change request rather than on a fixed cadence.
+- **Supplemental Guidance:** This is where the outcome's CM-3 (partial) base obligation lands: the review, approval, and documentation process that governs changes to provisioned assets, distinct from the coordination and standing oversight the Configuration Control Board holds. It also consumes the impact analysis Change Risk Assessment produces as an input to the approval decision, and is event-driven because approvals are exercised per change request rather than on a fixed cadence.
 
 ##### Change Risk Assessment
 
@@ -2611,7 +2611,7 @@ Asset Lifecycle governs an asset from the moment it is provisioned through every
 - **Level of Effort:** Moderate
 - **Cost:** One-Time: Moderate; Recurring: Low
 - **Time Estimation:** Medium-term (3–6 months)
-- **Supplemental Guidance:** This activity contributes to the outcome's CM-3 (full) mapping, supplying the documented evidence that a change was implemented as approved which closes out the change record; it deliberately does not carry the outcome's CM-3(2) mapping, which belongs to Pre-Implementation Change Testing and Validation, because this check runs on an asset the change has already reached and so cannot satisfy an enhancement whose requirement is that testing precede finalization.
+- **Supplemental Guidance:** This activity contributes to the outcome's CM-3 (partial) mapping, supplying the documented evidence that a change was implemented as approved which closes out the change record; it deliberately does not carry the outcome's CM-3(2) mapping, which belongs to Pre-Implementation Change Testing and Validation, because this check runs on an asset the change has already reached and so cannot satisfy an enhancement whose requirement is that testing precede finalization.
 
   It is tagged Automate because tool-driven post-change configuration and compliance validation replaces the manual verification that a change applied correctly and did not drift the asset off its secure baseline; the baseline it validates against is the one Secure-By-Default Provisioning establishes and the Baseline Configuration Standards capability maintains.
 
@@ -2625,7 +2625,7 @@ Asset Lifecycle governs an asset from the moment it is provisioned through every
 - **Level of Effort:** Low
 - **Cost:** One-Time: Low; Recurring: Low
 - **Time Estimation:** Short-term (1–3 months)
-- **Supplemental Guidance:** This is the emergency variant of configuration change control, carrying part of the outcome's CM-3 (full) obligation. It cites the CM-3 base rather than an enhancement because SP 800-53 Rev 5 provides no CM-3 enhancement specific to expedited or after-the-fact emergency changes; the base control's change-control intent, applied with retrospective rather than prior review, is the most precise available citation.
+- **Supplemental Guidance:** This is the emergency variant of configuration change control, carrying part of the outcome's CM-3 (partial) obligation. It cites the CM-3 base rather than an enhancement because SP 800-53 Rev 5 provides no CM-3 enhancement specific to expedited or after-the-fact emergency changes; the base control's change-control intent, applied with retrospective rather than prior review, is the most precise available citation. The Configuration Control Board's out-of-cycle path is how an emergency change reaches the board's own coordination and oversight clause without waiting on the standing cadence.
 
   The retrospective review it requires reuses the same Change Approval Workflow and Change Risk Assessment steps applied after implementation rather than before.
 
@@ -4422,7 +4422,7 @@ Network Management and Segmentation establishes how the network is centrally gov
 
   This is a new, independent CM-2 claim scoped to network infrastructure, not a member of any joint-tracking group, and distinct from the several CM-2 claims Baseline Configuration Standards makes for the compute, storage, and platform-service asset classes, none of which claim network infrastructure.
 
-  CM-3 is claimed partial for Network Resource Configuration Governance, which governs and approves changes to network resource configuration; it is scoped to network resources and deliberately distinct from Asset Lifecycle Change Control's CM-3 (full) claim, which the framework scopes to compute, storage, and platform-service assets, so the two occupy disjoint asset scopes rather than competing for the same obligation.
+  CM-3 is claimed partial for Network Resource Configuration Governance, which governs and approves changes to network resource configuration; it is scoped to network resources and deliberately distinct from Asset Lifecycle Change Control's CM-3 (partial) claim, which the framework scopes to compute, storage, and platform-service assets, so the two occupy disjoint asset scopes rather than competing for the same obligation. Both defer the control's coordination and standing-oversight clause to the Manage pillar's Configuration Control Board rather than each chartering a review body of their own.
 
   CM-6(1) is claimed partial for Firewall/Routing Configuration Drift Detection and Alerting, the verify dimension, cited at the enhancement level because automatically scanning live firewall and routing configuration against the documented baseline and alerting on divergence is precisely the automated verification the enhancement names; this is an independent, network-infrastructure-scoped CM-6(1) claim, separate from the four-way compute/storage/platform-service joint claim and from Endpoint Compliance's end-user-device claim, none of which cover network infrastructure.
 
@@ -4470,7 +4470,7 @@ Network Management and Segmentation establishes how the network is centrally gov
 - **Level of Effort:** Moderate
 - **Cost:** One-Time: Low; Recurring: Low
 - **Time Estimation:** Short-term (1–3 months)
-- **Supplemental Guidance:** This activity carries the outcome's CM-3 (partial) claim, scoped to network resource configuration and distinct from Asset Lifecycle Change Control's CM-3 (full) claim on compute, storage, and platform-service assets, so the two govern disjoint asset scopes.
+- **Supplemental Guidance:** This activity carries the outcome's CM-3 (partial) claim, scoped to network resource configuration and distinct from Asset Lifecycle Change Control's CM-3 (partial) claim on compute, storage, and platform-service assets, so the two govern disjoint asset scopes; the coordination and standing-oversight clause both defer to is the Manage pillar's Configuration Control Board.
 
   It is event-driven because approvals are exercised per change request, and it documents its process in the CMP rather than deriving a separate network plan. It is also the change-control gate a network device's firmware or software patch is applied through, the vehicle Vulnerability and Patch Management (Endpoint Policy Orchestration) relies on for the correct dimension of its SI-2 (partial) claim on the network-infrastructure asset class; this activity does not itself track remediation SLAs or patch-compliance status, which remain that outcome's.
 
@@ -7801,7 +7801,7 @@ Development and Continuous Integration is where the design decisions of the prec
 - **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
 - **Affected Components:** CI/CD Pipeline, Infrastructure-as-Code (IaC), Third-Party Dependency (Embedded Library/Package), Compute
 - **Security Impact:** High
-- **Supplemental Guidance:** CM-3(1) is claimed partial for the automated mechanism that documents a proposed change to a security-relevant configuration item, notifies the approval authority, and holds the change until the review is complete, scoped to the repository surface rather than to the full change control process; the change control process itself for provisioned assets remains Asset Lifecycle Change Control's CM-3 (full) claim, which this outcome supplies a repository-level detection path into rather than competing with. CM-3(4) is claimed partial because routing sensitive-path changes to security personnel for review before merge places a security representative in the change decision, which is the enhancement's intent applied to the code review gate instead of a convened change control board.
+- **Supplemental Guidance:** CM-3(1) is claimed partial for the automated mechanism that documents a proposed change to a security-relevant configuration item, notifies the approval authority, and holds the change until the review is complete, scoped to the repository surface rather than to the full change control process; the change control process itself for provisioned assets remains Asset Lifecycle Change Control's CM-3 (partial) claim, which this outcome supplies a repository-level detection path into rather than competing with. CM-3(4) is claimed partial because routing sensitive-path changes to security personnel for review before merge places a security representative in the change decision, which is the enhancement's intent applied to the code review gate instead of a convened change control board.
 
   The sensitive path list is the deliverable that determines whether the outcome works, and it is deliberately kept short: a list broad enough to catch most merges retrains reviewers to approve without reading. Cyber-Physical System (OT/ICS) is excluded from Deployment Type on the basis set out under IDE Security Tools.
 

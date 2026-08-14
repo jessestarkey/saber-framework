@@ -268,6 +268,61 @@ Security Governance Structure is where the program's authority is constituted ra
 
   It is Level 2 because PM-6's reporting obligation can be met by a periodic written report, with the dashboard form strengthening the committee's ability to decide against current rather than quarter-old figures.
 
+#### Configuration Control Board
+
+- **Description:** A change reviewed and approved by whoever happened to be available is not the coordinated oversight CM-3 requires; the review, approval, testing, and documentation steps Device and Infrastructure's Asset Lifecycle Change Control and Network and Environment's Network Resource Configuration Governance each perform still need a standing body behind them that convenes on a defined cadence, holds named authority over the changes routed to it, and can be pointed to when an assessor asks who controls the baseline. Charter a configuration control board with named membership, a stated decision authority, and a standing meeting cadence, distinct from the asset-level review and approval work it oversees, and hold it to a tracked record of the changes and escalations it has coordinated.
+- **NIST Control Mapping:** CM-3 (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
+- **Affected Components:** Compute, Storage/Database, Network Infrastructure, Application/API
+- **Security Impact:** Moderate
+- **Supplemental Guidance:** CM-3 is claimed partial for the control's coordination clause, the configuration change control element (committee or board) through which oversight of configuration change control activities is coordinated and which convenes at a defined frequency; this is a disjoint dimension from the review, approve, disapprove, document, and test clauses the framework already holds elsewhere, Device and Infrastructure's Asset Lifecycle Change Control for compute, storage, and platform-service assets and Network and Environment's Network Resource Configuration Governance for network resources, both of which are revised to partial rather than full now that this outcome opens the coordination clause neither performed. One board is chartered rather than two, since the coordination-and-oversight function CM-3 describes is a single standing body regardless of how many disjoint asset-scoped review processes route changes to it, and a program that stood up a separate board per asset class would be chartering the same clause twice.
+
+  This outcome is placed in Governance rather than in either asset-scoped domain for the same reason the Security Governance and Steering Committee is: chartering a body, defining its membership and authority, and keeping its decision record are governance work, while the technical review, testing, and validation the board's decisions set in motion remain where the assets live. The board is narrower and more technical than the Steering Committee, which is the program's risk executive function; a change the board cannot approve within its own authority, because it exceeds a risk or cost threshold the charter reserves to the AO, escalates to the Steering Committee or the AO directly rather than being decided here.
+
+  Deployment Type and Affected Components match the union of the two asset-scoped outcomes this board coordinates rather than the program-wide scope the Steering Committee lists: Cyber-Physical System (OT/ICS) is excluded because neither Asset Lifecycle Change Control nor Network Resource Configuration Governance reaches the OT estate, which is governed by its own change discipline under IT/OT Zone and Conduit Segmentation and OT/Legacy Passive Monitoring rather than by either of the processes this board oversees. Security Impact is Moderate on the same basis the Steering Committee records: the board changes how defensibly and how consistently a change decision is made rather than closing a technical exposure on its own, and a program without one still has the individual asset-scoped review processes functioning, only without a coordinating authority behind them.
+
+##### Board Charter and Membership Definition
+
+- **Description:** Charter the configuration control board, stating its purpose, scope, standing membership by position, quorum, and the authority threshold above which a change escalates to the Security Governance and Steering Committee or the AO.
+- **Control Type:** Documentation
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** One-Time
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** Membership is stated by position rather than by name for the same reason the sibling Steering Committee's charter is, and should include the asset owners and technical leads whose changes the board reviews alongside the ISSM or ISSE, so the body has both the authority and the technical standing to adjudicate what it is shown.
+
+  The escalation threshold is the clause that keeps the board from either rubber-stamping a change with program-wide risk implications or, in the other direction, referring routine changes upward that it has clear authority to decide itself.
+
+##### Meeting Cadence and Coordination Scope Definition
+
+- **Description:** Set the board's standing meeting cadence, the out-of-cycle path for changes routed through the Emergency Change Process, and which asset-scoped review processes, Asset Lifecycle Change Control and Network Resource Configuration Governance among them, route their changes through the board's coordination.
+- **Control Type:** Process
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** One-Time
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the substance of the outcome's CM-3 (partial) mapping, since the defined convening frequency is what the control's coordination clause names explicitly. A cadence set without regard to the volume of changes it has to clear becomes the bottleneck the emergency path then absorbs by default, which defeats the purpose of having a standard path at all.
+
+  Naming which processes route through the board is what keeps the coordination real rather than nominal: a board that meets on schedule but that no asset-scoped process actually reports to is chartered in name only.
+
+##### Board Decision and Escalation Log
+
+- **Description:** Record every change the board coordinates or escalates, its disposition, and the asset-scoped process it originated from, distinct from the individual change records Asset Lifecycle Change Control and Network Resource Configuration Governance each keep.
+- **Control Type:** Documentation
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Periodic (Monthly)
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Immediate
+- **Supplemental Guidance:** This log is the board's own oversight record rather than a duplicate of either asset-scoped change log; what it shows is that the coordination clause is being exercised in fact, not only chartered on paper, which is the distinction an assessor is checking for when a CCB is named in a change-control narrative but nothing behind the name is producible.
+
+  It is Level 2 because the mandatory obligation is carried by the charter and cadence activities; this log strengthens the evidence behind them rather than gating ATO on its own.
+
 #### Zero Trust Maturity Assessment and Roadmap
 
 - **Description:** The Protect pillar is named for and built against the DoW zero trust strategy, and a program that has adopted that architecture without measuring itself against it holds an aspiration rather than a plan. Assess current maturity across the reference architecture's pillars, identify the distance between that assessment and the target level the program is required to reach, and sequence the closure work into a roadmap carrying owners, dependencies, and dates. Reassess on a cadence so the roadmap reflects capability actually delivered rather than capability once projected.
