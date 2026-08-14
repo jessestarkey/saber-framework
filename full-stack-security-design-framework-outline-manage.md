@@ -1138,9 +1138,9 @@ An AI/ML system is settled as a mission decision well before it becomes an engin
 
   CM-8 and CM-8(1) are deliberately not reopened: the Artificial Intelligence domain's Model Registration and Inventory Logging holds them for the trained model version written at the certification gate, and the Device and Infrastructure domain's Asset Inventory and Discovery holds them for the compute, storage, and platform-service estate underneath it. A use case is neither of those, and the two registers are linked rather than merged, an entry here pointing at the model versions registered against it, while a registered model version with no use-case entry above it is exactly the finding the discovery activity exists to produce.
 
-  RA-3 is claimed partial as a third slice of a base control the framework divides by granularity, and both prior claimants are named because the distinction only holds if all three are read together: the Application domain's Deployment Risk Threshold Evaluation assesses a candidate release of the program's own software and the Artificial Intelligence domain's identically named outcome assesses a candidate trained model version, both being system-level assessments of a specific deployable unit performed at a promotion gate. What is claimed here is the assessment performed on a use case at the business and mission level, before a model has been selected or a system exists to score, which is the perspective RA-3b names when it requires risk assessment results and risk management decisions taken from the organization and mission and business process perspectives to be integrated with system-level assessments; the two gate outcomes consume the tier this one assigns rather than producing it, and the control's review and update elements are held here at use-case granularity by the reassessment activity.
+  RA-3 is claimed partial as a third slice of a base control the framework divides by granularity, and both prior claimants are named because the distinction only holds if all three are read together: the Application domain's Deployment Risk Threshold Evaluation assesses a candidate release of the program's own software and the Artificial Intelligence domain's identically named outcome assesses a candidate trained model version, both being system-level assessments of a specific deployable unit performed at a promotion gate. What is claimed here is the assessment performed on a use case at the business and mission level, before a model has been selected or a system exists to score, which is the perspective RA-3b names when it requires risk assessment results and risk management decisions taken from the organization and mission and business process perspectives to be integrated with system-level assessments; the two gate outcomes consume the tier this one assigns rather than producing it, and the control's review and update elements are held here at use-case granularity by the reassessment activity. A fourth slice is held by the sibling Program-Level AI Threat Assessment for the organization tier of the same three-tier model, an aggregate, architecture-wide assessment of the AI estate as a whole rather than of any one use case or deployable unit within it; all four are tracked together.
 
-  The Artificial Intelligence domain's Self-Reported AI Risk and Data Profile Questionnaire declined RA-3 on the reasoning that a pre-development declaration reaches neither of the two existing granularities, and that reasoning is left undisturbed: what that activity collects is an unverified statement from the requesting team, and what is claimed here is the adjudicated determination the governance function makes against documented criteria, which is the difference between an input and an assessment. All three RA-3 claims are partial and tracked together.
+  The Artificial Intelligence domain's Self-Reported AI Risk and Data Profile Questionnaire declined RA-3 on the reasoning that a pre-development declaration reaches neither of the two existing granularities, and that reasoning is left undisturbed: what that activity collects is an unverified statement from the requesting team, and what is claimed here is the adjudicated determination the governance function makes against documented criteria, which is the difference between an input and an assessment.
 
   PM-11 is claimed partial for the control's second element, the determination of the information protection needs arising from the program's defined mission and business processes, which is precisely what the tier criteria encode when they fix what review depth and control rigor an AI/ML-enabled mission process requires. It is disjoint by element from the sibling AI/ML Governance Review Board, which holds PM-11c; both are partial and tracked together, and PM-11 has no enhancements in SP 800-53 Rev 5, so the base citation is the maximum available specificity.
 
@@ -1200,11 +1200,72 @@ An AI/ML system is settled as a mission decision well before it becomes an engin
 - **Time Estimation:** Short-term (1–3 months)
 - **Supplemental Guidance:** This activity carries the update elements of the outcome's PM-5 (partial) and RA-3 (partial) mappings. Repurposing is the change most likely to move a tier without producing anything a release process would notice, since a model already fielded for one decision and pointed at another has new data authority, a new consequence profile, and frequently a new user population while its weights and its code are untouched; the reassessment trigger is therefore written against purpose and data rather than against deployment.
 
-  Closing out entries matters as much as opening them, because an inventory that only grows overstates the estate and dilutes the attention each entry receives, and retiring a use case is a governance act distinct from disposing of the artifacts behind it, which runs through the Artificial Intelligence domain's Model Registry Hygiene Report.
+  Closing out entries matters as much as opening them, because an inventory that only grows overstates the estate and dilutes the attention each entry receives, and retiring a use case is a governance act distinct from disposing of the artifacts behind it, which runs through the Artificial Intelligence domain's Model Decommissioning and Disposal.
 
   Where the program's tolerance thresholds are revised by the Risk domain's Risk Appetite and Tolerance Definition, the review is re-run against the new thresholds rather than waiting for the annual cycle.
 
   Where a reassessment raises a use case's tier, the use case is routed back through the sibling AI/ML Governance Review Board's Use-Case Review/Approval Workflow for a fresh board decision rather than carried forward under the approval it already holds.
+
+#### Program-Level AI Threat Assessment
+
+- **Description:** An adversary rarely stays inside the boundary of one model, and a program that only threat-models each system in isolation never asks what its AI estate looks like from the outside, as one architecture with one set of trust zones and external interfaces. Assess the program's AI estate as a whole against the taxonomy the Artificial Intelligence domain's own threat modeling has adopted, mapping system boundaries, data flows, trust zones, and external interfaces drawn from the SADD and ranking the resulting findings by likelihood and impact, and revise the assessment whenever a new data domain, deployment path, or external interface materially changes that architecture. Route the result to the ISSO and the AI/ML Governance Review Board for review, into the AO's evidence package, and to the outcomes that consume it, the risk tolerance bands it recalibrates and the per-model test scope it informs.
+- **NIST Control Mapping:** RA-3 (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Cyber-Physical System (OT/ICS), Air-Gapped/Isolated
+- **Affected Components:** AI/ML System, Application/API, OT/ICS Device
+- **Security Impact:** Moderate
+- **Supplemental Guidance:** RA-3 is claimed partial as a fourth slice of a base control the framework already divides by granularity: the Application and Artificial Intelligence domains' two Deployment Risk Threshold Evaluation outcomes hold the system tier, a specific deployable unit assessed at a promotion gate, and the sibling AI/ML Use Case Inventory holds the mission and business process tier, a use case assessed before a model has been selected or a system exists to score. What NIST SP 800-39 names as the third tier of the same risk model, the organization tier, an assessment of the program's risk posture as a whole rather than of any one system or process within it, is unclaimed by either, and it is what this outcome opens: an aggregate, architecture-wide view no per-model or per-use-case assessment produces by construction, however many of either are performed. All four slices are tracked together before RA-3 is treated as satisfied for the AI population.
+
+  This outcome draws its architecture content from the Authorization Management capability's Security Architecture and Design Document (SADD) rather than re-deriving it, and it does not reopen that outcome's PL-8 (full) mapping: the SADD allocates the program's tailored controls to the architecture it describes, while this outcome ranks adversarial threat categories against that same architecture, a different question performed over the same map rather than a second map. Where the SADD's own periodic review revises the architecture, this outcome's assessment is revised in the same pass rather than on an independently discovered lag.
+
+  It likewise does not reopen the Artificial Intelligence domain's AI Threat Modeling, whose SA-11(2), SA-15, and SA-15(2) claims remain that outcome's alone, or its Red Teaming, whose SA-11(5) claim remains that outcome's alone; both are per-model exercises gated at design review or performed against a fielded configuration, and what this outcome adds is the aggregate, program-wide rollup of what they have already found, plus the exposure a single model's threat model has no vantage point to see, an attack category that scores low against every individual model and high once the same weakness is counted across the whole estate.
+
+  Deployment Type and Affected Components match the sibling AI/ML Use Case Inventory's, the two outcomes assessing the same AI population at different tiers rather than different populations.
+
+  Security Impact is Moderate on the same reasoning that outcome records: this assessment directs where the domain's threat modeling, red teaming, and risk tolerance work concentrate without detecting, containing, or removing anything itself, and a program without it still has every per-model and per-use-case assessment functioning, only without an aggregate picture behind them.
+
+##### AI Program Architecture and Trust Zone Mapping
+
+- **Description:** Draw the AI program's system boundaries, data flows, trust zones, and external interfaces from the SADD, document them as the assessment's architecture baseline, and update them whenever a new data domain, deployment path, or external interface constitutes a material change.
+- **Control Type:** Documentation
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries no independent citation, drawing its content from the SADD rather than re-deriving it; the SADD's own architecture is authored at the whole-estate level, so this activity is an AI-scoped extract rather than a competing document, and it stays current by inheriting the SADD's own revision trigger rather than being reviewed on a separately invented schedule.
+
+  The material-change triggers named in the Description are deliberately the same class of event the SADD's own periodic review responds to, applied at the AI-specific grain, so an architecture change significant enough to revise the SADD revises this baseline in the same pass rather than on its own delayed cycle.
+
+##### MITRE ATLAS Program-Level Threat Ranking
+
+- **Description:** Assess the mapped architecture against the taxonomy the Artificial Intelligence domain's AI Threat Modeling has adopted, MITRE ATLAS ordinarily, ranking each applicable attack category by likelihood and impact at the program level, and roll the findings AI Threat Modeling and Red Teaming have already produced per model into that ranking rather than re-deriving them.
+- **Control Type:** Process
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Annual)
+- **Level of Effort:** High
+- **Cost:** One-Time: Moderate; Recurring: Moderate
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This activity carries the outcome's RA-3 (partial) mapping, performing the organization-tier assessment the outcome's own guidance describes. A category ranked from the architecture's exposure alone, without the per-model findings AI Threat Modeling and Red Teaming have already produced, double-counts what those outcomes already measured and misses what only their aggregate reveals, a category that scores low at every individual model and high once the same weakness is counted across the whole estate.
+
+  Rank by likelihood and impact rather than by finding count, since the category with the most individual findings is not necessarily the one that would do the most damage if realized, and a ranking that conflates the two produces a priority list nobody can defend under review.
+
+##### Assessment Review, Distribution, and Consumption
+
+- **Description:** Route the completed assessment through the ISSO and the AI/ML Governance Review Board for review, link it into the AO's evidence package, and deliver its ranked findings to Risk Appetite and Tolerance Definition as a threat-picture input to its tolerance bands and to AI Threat Modeling and Red Teaming as the priority weighting for per-model test scope.
+- **Control Type:** Process
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Annual)
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries no independent citation, distributing rather than producing the assessment's findings. Its consumption by the sibling capability's Risk Appetite and Tolerance Definition is the same threat-picture trigger that outcome's own periodic review already names as a revision cause, so a revised ranking here reaches the tolerance bands without either outcome adding a new pathway.
+
+  Delivery to AI Threat Modeling and Red Teaming is a priority weighting rather than a scope substitute: those outcomes still threat-model and test every model their own gates already require, and what this activity adds is which attack categories deserve the deepest attention in a given cycle, drawn from a program-wide picture neither of those per-model exercises can see from inside one design review.
+
+  Linking into the AO's evidence package is what the Authorization Management capability's Body of Evidence (BOE) Compilation performs from its side, this activity supplying the artifact rather than performing the compilation itself.
 
 #### Responsible AI Policy and Principles
 
@@ -1395,7 +1456,7 @@ An AI/ML system is settled as a mission decision well before it becomes an engin
 
   The gaps that recur are governance-side rather than technical, documented human oversight, evaluation of disparate performance across populations, and disclosure to the people an automated decision affects being the three an 800-53-derived baseline will never produce, and each belongs back in the outcome that would close it rather than being carried as a compliance item nobody can build.
 
-  These three are recorded as owned gaps rather than routed to a new FSSDF outcome, and the distinction is deliberate: SP 800-53 has no control whose subject is algorithmic fairness, explainability, or automated-decision disclosure, so mapping one to this framework's control-mapping methodology would be the same false precision this outcome's own guidance above declines for other subjects. The program's Responsible AI framework, a separately governed and maintained artifact rather than a section of this one, is where those obligations are actually discharged; what this board coordinates with that framework is the condition it can attach to a use case approval, requiring a bias evaluation or a disclosure statement before fielding, the same conditioned-approval mechanism the sibling AI/ML Governance Review Board outcome already performs for every other unmet protection need. A program without a Responsible AI framework carries these three as permanently open gap items on this outcome's register rather than as a silent absence.
+  These three are recorded as owned gaps rather than routed to a new technical or testing outcome, and the distinction is deliberate: SP 800-53 has no control whose subject is algorithmic fairness, explainability, or automated-decision disclosure, so mapping one to this framework's control-mapping methodology would be the same false precision this outcome's own guidance above declines for other subjects. The sibling Responsible AI Policy and Principles is where the program's commitment on each is stated, at the same uncontrolled policy tier and for the same reason, but a commitment is not the practice that verifies it, and no outcome anywhere in the framework tests for disparate performance across populations, implements explainability tooling, or builds the mechanism that discloses an automated decision to the person it affects; that is the gap this activity keeps open rather than one Responsible AI Policy and Principles already closes. The practical lever a program has today is the AI/ML Governance Review Board's conditioned-approval mechanism, requiring a bias evaluation or a disclosure statement as a named condition before a use case is fielded, the same mechanism Responsible AI Policy and Principles points to when it traces each commitment to the technical control that enforces it. A program with nothing behind that condition carries these three as permanently open gap items on this outcome's register rather than as a silent absence.
 
   Requirement rows produced here join the combined register the Compliance domain's Regulatory Compliance Mapping maintains rather than a second one kept by this capability.
 
@@ -2446,6 +2507,8 @@ This capability is where the program's risk work becomes analytical and evidenti
 - **Supplemental Guidance:** This activity carries the review-and-update element of the outcome's PM-28 (partial) mapping. The acceptance record is the honest input and the one most likely to be ignored: a band that is routinely exceeded and accepted anyway is a tolerance the program has already revised without saying so, and writing that down is more useful than defending the original number.
 
   Where the thresholds move, the outcomes that consume them re-run against the new values rather than waiting for their own cycles, an arrangement the AI/ML Governance capability's own periodic review already records from its side. A revision that tightens a band needs a transition position for the acceptances granted under the old one, since silently reclassifying them turns a compliant population into a backlog overnight.
+
+  The threat picture named as a revision trigger has a specific source for the AI/ML population rather than standing as a general appeal to judgment: the AI/ML Governance capability's Program-Level AI Threat Assessment delivers its ranked findings here on the same event-driven basis, and an AI/ML tier's threshold is expressed in these bands rather than in a competing AI-specific tolerance document, on the same reasoning that keeps the control-system and isolated-enclave tiers in this one artifact instead of documents of their own.
 
 #### Risk Register and Tracking
 
