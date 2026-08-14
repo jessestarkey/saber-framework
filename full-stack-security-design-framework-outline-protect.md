@@ -6979,7 +6979,7 @@ Development and Continuous Integration is where the design decisions of the prec
 - **Deployment Type:** Cloud, On-Premises, Hybrid, Cyber-Physical System (OT/ICS), Air-Gapped/Isolated
 - **Affected Components:** First-Party/Custom Application Code, Compute
 - **Security Impact:** High
-- **Supplemental Guidance:** SA-15 is claimed partial for the documented development process the control's first element requires, specifically the standards a developer must follow and the tool options and tool configurations the build is required to use, of which the compiler and linker settings this outcome fixes are a literal instance. It is a fifth subject slice of a base control the framework already divides by what is being standardized: Application Threat Modeling holds the modeling methodology and the standard a completed model must meet, Policy-as-Code Evaluation holds the policy-authoring process, the Artificial Intelligence domain's AI Threat Modeling holds the ML threat taxonomy and its own completeness standard, that domain's Experiment Tracking and Reproducibility holds the experimentation standard, and this outcome holds how source is written and how it is compiled; all five are partial and tracked together.
+- **Supplemental Guidance:** SA-15 is claimed partial for the documented development process the control's first element requires, specifically the standards a developer must follow and the tool options and tool configurations the build is required to use, of which the compiler and linker settings this outcome fixes are a literal instance. It is a fifth subject slice of a base control the framework already divides by what is being standardized: Application Threat Modeling holds the modeling methodology and the standard a completed model must meet, Policy-as-Code Evaluation holds the policy-authoring process, the Artificial Intelligence domain's AI Threat Modeling holds the ML threat taxonomy and its own completeness standard, that domain's Experiment Tracking and Reproducibility holds the experimentation standard, and this outcome holds how source is written and how it is compiled; a sixth slice is held by that same domain's Approved AI Component Catalog for the tool-options dimension applied to the AI-specific publisher, dataset, and library population this outcome's own catalog activity does not reach, and all six are partial and tracked together.
 
   SI-16 is claimed partial for the production side of memory protection and is disjoint from the enforcement side the Device and Infrastructure domain's Host Hardening and Integrity Protection holds through Exploit Protection: that activity turns the operating system's mitigations on across the fleet, while a binary compiled without position-independent code, relocation read-only, stack protectors, or control-flow instrumentation cannot be protected by a setting the host switches on, so the two are halves of one property and are tracked together; the base is cited because SI-16 has no enhancements in SP 800-53 Rev 5.
 
@@ -9542,6 +9542,83 @@ Scoping, Requirements, and Design settles what an ML system is allowed to be bef
 - **Cost:** One-Time: Low; Recurring: Low
 - **Time Estimation:** Short-term (1–3 months)
 - **Supplemental Guidance:** The alternatives considered are the part of the record that retains value over time: a justification naming only the winner cannot be reassessed when the chosen model is later found to carry a defect or its license changes, whereas one naming the runners-up and why they lost tells the program where to go next. This record is also the input to any later decision to replace the model, which is why it is versioned alongside the model rather than filed once at selection and forgotten.
+
+#### Approved AI Component Catalog
+
+- **Description:** Model Selection and Justification vets a candidate publisher once, Trusted Model Registry Source Validation enforces which registries a model may load from, Trusted Internal Package Repository enforces which package sources a build may resolve against, and Data Poisoning Prevention and Detection enforces which registered sources a dataset may be ingested from, and none of the four is the single, standing, browsable answer to what the program has actually approved. Maintain that answer as one access-controlled catalog spanning model publishers, datasets, and libraries, each entry carrying its category, approval date, vetting date, approving authority, and next review date, define the vetting criteria per category and the ISSE ownership and cadence that keep it current, and hold open a time-bounded fast-track path that suspends and removes an entry between scheduled reviews when a critical finding demands it. The catalog is what the program's existing enforcement mechanisms read from; this outcome does not build a fifth one.
+- **NIST Control Mapping:** SA-15 (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Cyber-Physical System (OT/ICS), Air-Gapped/Isolated
+- **Affected Components:** AI/ML System, Third-Party Dependency (Embedded Library/Package), Artifact/Model Registry
+- **Security Impact:** Moderate
+- **Supplemental Guidance:** SA-15 is claimed partial as a sixth subject slice of a base control the framework already divides by what is being standardized, joining the Application domain's Secure Coding Standards and Build Hardening, which holds the fifth slice and names all six from its own side; what this outcome standardizes is the AI-specific publisher, dataset, and library population that outcome's own catalog activity, Approved Component and Paved-Road Template Catalog, does not reach, that activity's vetted library set being scoped to the conventional language-ecosystem packages Trusted Internal Package Repository resolves rather than to a model publisher or a training dataset.
+
+  This outcome deliberately does not reopen any of the four enforcement claims it names in the Description: SR-4 and CM-8(3) remain Trusted Model Registry Source Validation's, SR-3 and SR-4(3) remain Trusted Internal Package Repository's, SI-10(5) remains Data Poisoning Prevention and Detection's, and RA-3(1), SA-4, SR-5(2), and SR-6 remain Model Selection and Justification's. Each of those is a mechanism that accepts or rejects against a list; what none of them is is the list itself, maintained as one governed artifact with one owner, one set of vetting criteria per category, and one review cadence, which is the standard this outcome's SA-15 claim covers and the reason it is cited at the tool-options element rather than at a mechanism already spoken for four times over.
+
+  The fast-track path carries no independent citation of its own, being the maintenance discipline layered on the same four mechanisms rather than a fifth: a suspension recorded here is enforced the moment it reaches Trusted Model Registry Source Validation's approved-registry list, Trusted Internal Package Repository's upstream scoping, or the registered-source list Data Poisoning Prevention and Detection ingests against, and the SLA this outcome sets is a commitment about how quickly that reaches them rather than a new enforcement point.
+
+  Deployment Type and Affected Components match the union of the four mechanisms this catalog governs rather than any one of them alone, since a program vetting a publisher, a dataset, and a library is standardizing the same population those outcomes separately enforce against.
+
+  Security Impact is Moderate because the catalog directs what the program's existing enforcement will accept without enforcing anything itself, the same reasoning Secure Coding Standards and Build Hardening records for its own catalog activity; a program without this outcome still has all four enforcement mechanisms functioning, only against approval decisions made ad hoc and unrecorded rather than against one governed list.
+
+##### AI Component Vetting Criteria and Catalog Publication
+
+- **Description:** Define the vetting criteria for each component category, provenance, CVE history, and MITRE ATLAS results for a publisher, provenance, classification, and trust determination for a dataset, and CVE status, hash verification, and maintenance activity for a library, and publish the resulting catalog in an access-controlled, authoritative location linked from the model registry, SBOM documentation, and the intake workflow.
+- **Control Type:** Documentation
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Annual)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's SA-15 (partial) mapping, the published catalog being the standard artifact the control's tool-options element asks for. Criteria are written per category because the evidence each population can actually produce differs: a library publishes a changelog and a CVE history a scanner can read, a model publisher discloses training-corpus provenance at whatever depth it chooses to, and a dataset's trust determination rests on the Data domain's own provenance chain rather than on anything the component itself asserts.
+
+  Linking the catalog from the model registry, the SBOM, and the intake workflow is what keeps it from becoming a document nobody consults: an engineer choosing a library or a base model encounters the catalog at the point of decision rather than being expected to remember to check it.
+
+  Staff training on the catalog and its request process is delivered through the Manage pillar's Policy and Awareness capability's Role-Based Specialized Training rather than a parallel curriculum, the same arrangement the Operate pillar's Incident Response Team Structure and Training and this domain's own OT-Adjacent AI Prohibited Use Case Policy record for their own populations.
+
+##### ISSE Ownership and Review Cadence
+
+- **Description:** Assign the ISSE formal ownership of the catalog across all three component categories, define a minimum annual review cadence triggered additionally by a red team finding, a CVE disclosure, or a confirmed supply chain incident, and document each review's outcome in the program's governance decision-tracking record.
+- **Control Type:** Process
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Annual)
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries no independent citation, assigning accountability for a standard the sibling activity already produces rather than establishing a second one. A catalog with three categories and no single owner accumulates the failure mode a shared spreadsheet always does, each category current where a team happened to care and stale everywhere else.
+
+  The trigger-driven reviews are what keep the annual floor from being the only occasion the catalog is touched, and recording them against the Manage pillar's Governance Decision/Action Item Tracking, the same discipline the Security Governance and Steering Committee established for the program's standing bodies, means a reviewer assembling the program's decision history finds catalog changes alongside every other governed decision rather than in a place invented for this one.
+
+##### Fast-Track Suspension and Removal
+
+- **Description:** Suspend a currently approved component immediately on a confirmed critical or high CVE, maintainer abandonment, or supply chain compromise, with the ISSE authorized to suspend pending ISSO confirmation within 24 hours, identify every affected deployment through an SBOM and model-registry cross-reference before finalizing removal, and update the enforcement mechanisms that read the catalog within the program's defined SLA.
+- **Control Type:** Process
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries no independent citation, being the maintenance discipline the outcome's own guidance describes rather than a fifth enforcement mechanism: what changes when this activity runs is an entry in Trusted Model Registry Source Validation's approved-registry list, Trusted Internal Package Repository's upstream scoping, or Data Poisoning Prevention and Detection's registered-source list, each already carrying its own citation for the enforcement that follows.
+
+  The gap this activity closes sits between the annual review and the moment a critical finding actually arrives: a component found compromised the week after its review passed would otherwise wait up to a year to be removed, and the SBOM and model-registry cross-reference is what turns "remove it" into a scoped list of the deployments that have to be remediated rather than a decision made blind to its own blast radius.
+
+  A deployment that cannot be remediated inside the defined window is not left silently non-compliant; it is routed to the Risk domain's Risk Acceptance Process under a formal acceptance with a remediation deadline, the same disposition path Exploited-Vulnerability Closure Verification records for a vulnerability with no available fix.
+
+##### New Component Request Process
+
+- **Description:** Document the path by which a development or ML team requests a new publisher, dataset, or library for the catalog, naming the required fields, component name and category, use case, vetting evidence, and business justification, the review steps and their SLA, and the update the catalog and any dependent SBOM entries receive on approval.
+- **Control Type:** Documentation
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Periodic (Annual)
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries no independent citation, being the intake half of the standard the outcome's first activity publishes. A catalog with no request path is a catalog teams route around, since the alternative to a documented path with a stated SLA is an unapproved component reaching a pipeline the enforcement mechanisms then have to catch after the fact rather than before it.
+
+  Requests and their dispositions are tracked in the same record the sibling ISSE Ownership and Review Cadence activity reports from, so a pattern of repeated requests for the same unapproved component is visible to the reviewer deciding whether the criteria themselves need revising rather than the request.
 
 #### Model Provenance and Integrity Verification
 
