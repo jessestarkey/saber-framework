@@ -1395,6 +1395,8 @@ An AI/ML system is settled as a mission decision well before it becomes an engin
 
   The gaps that recur are governance-side rather than technical, documented human oversight, evaluation of disparate performance across populations, and disclosure to the people an automated decision affects being the three an 800-53-derived baseline will never produce, and each belongs back in the outcome that would close it rather than being carried as a compliance item nobody can build.
 
+  These three are recorded as owned gaps rather than routed to a new FSSDF outcome, and the distinction is deliberate: SP 800-53 has no control whose subject is algorithmic fairness, explainability, or automated-decision disclosure, so mapping one to this framework's control-mapping methodology would be the same false precision this outcome's own guidance above declines for other subjects. The program's Responsible AI framework, a separately governed and maintained artifact rather than a section of this one, is where those obligations are actually discharged; what this board coordinates with that framework is the condition it can attach to a use case approval, requiring a bias evaluation or a disclosure statement before fielding, the same conditioned-approval mechanism the sibling AI/ML Governance Review Board outcome already performs for every other unmet protection need. A program without a Responsible AI framework carries these three as permanently open gap items on this outcome's register rather than as a silent absence.
+
   Requirement rows produced here join the combined register the Compliance domain's Regulatory Compliance Mapping maintains rather than a second one kept by this capability.
 
 ##### Control-to-Requirement Traceability Maintenance
