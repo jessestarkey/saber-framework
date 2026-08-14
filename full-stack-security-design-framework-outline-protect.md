@@ -2535,17 +2535,17 @@ Asset Lifecycle governs an asset from the moment it is provisioned through every
 #### Asset Lifecycle Change Control
 
 - **Description:** Asset Lifecycle Change Control governs every modification to a provisioned compute, storage, or platform-service asset after it enters the inventory, ensuring that no change reaches a resource without being reviewed, risk-assessed, approved, and validated against the secure baseline. It spans the standard change path (approval, impact analysis, pre-implementation testing, and post-change validation) and an expedited emergency path that trades pre-approval for mandatory retrospective review, so that urgent changes are still captured by the change-control record rather than bypassing it. This is what keeps the secure posture Secure Resource Provisioning establishes from eroding one undocumented change at a time.
-- **NIST Control Mapping:** CM-3 (partial), CM-3(2) (full), CM-4 (full), CM-4(1) (partial)
+- **NIST Control Mapping:** CM-3 (partial), CM-3(2) (full), CM-4 (partial), CM-4(1) (partial)
 - **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
 - **Affected Components:** Compute, Storage/Database, Network Infrastructure, Application/API
 - **Security Impact:** High
-- **Supplemental Guidance:** CM-3 is cited at the base and marked partial because Change Approval Workflow and Emergency Change Process together constitute the review, approve, disapprove, document, and expedite-with-retrospective-review clauses of the change-control process for the program's compute, storage, and platform-service assets; no other outcome in the framework contributes to that same set of clauses for this asset scope. The clause this outcome does not reach is the coordination and oversight of configuration change control activities through a configuration change control element that convenes at a defined frequency, which the Manage pillar's Configuration Control Board holds, coordinating across this outcome's asset scope and Network Resource Configuration Governance's disjoint network-resource scope alike.
+- **Supplemental Guidance:** CM-3 is cited at the base and marked partial because Change Approval Workflow and Emergency Change Process together constitute the review, approve, disapprove, document, and expedite-with-retrospective-review clauses of the change-control process for the program's compute, storage, and platform-service assets; no other outcome in the framework contributes to that same set of clauses for this asset scope. The clause this outcome does not reach is the coordination and oversight of configuration change control activities through a configuration change control element that convenes at a defined frequency, which the Manage pillar's Configuration Control Board holds, coordinating across this outcome's asset scope, Network Resource Configuration Governance's disjoint network-resource scope, and the Artificial Intelligence domain's System Prompt Governance's disjoint prompt scope alike.
 
   CM-3(2) is cited for Pre-Implementation Change Testing and Validation, which exercises and documents an approved change in a representative non-production environment before the implementation is finalized, matching the enhancement's own test-validate-document-before-finalizing sequence.
 
   Post-Change Configuration Validation is deliberately not the carrier of that citation: confirming after the fact that a change applied as intended and left the asset on its secure baseline is conformance checking against an already-implemented change, which contributes to the CM-3 base's documentation dimension rather than satisfying an enhancement whose whole point is that the testing precedes the change reaching production.
 
-  CM-4 is a distinct base control, not a CM-3 enhancement, and is cited at the base for Change Risk Assessment, which analyzes a proposed change's security impact prior to implementation.
+  CM-4 is a distinct base control, not a CM-3 enhancement, and is cited at the base and marked partial for Change Risk Assessment, which analyzes a proposed change's security impact prior to implementation for the program's compute, storage, and platform-service assets; it is revised from full to partial now that the Artificial Intelligence domain's System Prompt Governance opens a disjoint slice for the same base control over the system prompt as its own asset class, a change whose impact is what capability it grants or what boundary it removes rather than a blast-radius question about a provisioned resource.
 
   CM-4(1) is cited alongside it and marked partial for Pre-Implementation Change Testing and Validation, since analyzing a change in a separate test environment before implementation is that enhancement's literal subject; it is partial because the analytical determination of a change's security impact remains Change Risk Assessment's under the CM-4 base, with the test environment supplying the empirical half rather than replacing the analysis.
 
@@ -2575,7 +2575,7 @@ Asset Lifecycle governs an asset from the moment it is provisioned through every
 - **Level of Effort:** Moderate
 - **Cost:** One-Time: Low; Recurring: Low
 - **Time Estimation:** Short-term (1–3 months)
-- **Supplemental Guidance:** The outcome's CM-4 (full) mapping is the impact analysis performed before a change is implemented, and this activity's output is the risk input Change Approval Workflow weighs when approving or disapproving a change. It is not tagged Automate because the impact analysis is an analytical determination rather than a tool-driven scan or gate, even where dependency-mapping tooling assists it.
+- **Supplemental Guidance:** The outcome's CM-4 (partial) mapping is the impact analysis performed before a change is implemented, scoped to the program's compute, storage, and platform-service assets and disjoint from the Artificial Intelligence domain's System Prompt Governance, which performs the same analysis over the system prompt as its own asset class; this activity's output is the risk input Change Approval Workflow weighs when approving or disapproving a change. It is not tagged Automate because the impact analysis is an analytical determination rather than a tool-driven scan or gate, even where dependency-mapping tooling assists it.
 
   Its analysis is a prediction of what a change will do; Pre-Implementation Change Testing and Validation is where that prediction is checked against an actual execution of the change, which is why the CM-4(1) test-environment enhancement sits there rather than here.
 
@@ -11479,6 +11479,87 @@ Model Serving governs the model once it is actually answering inference requests
 - **Supplemental Guidance:** This activity carries no independent control citation, testing the mechanism its sibling installs rather than establishing one, and it is tagged Automate for the tool-driven test suite rather than for any human-led exercise. The distinction from Validation and Continuous Delivery's Jailbreak Testing is the subject and the moment: that outcome measures the model's own susceptibility before it is certified to field, and this one measures whether the runtime filter in front of the fielded model still holds, which is a different question that has to be re-asked whenever the filter, the model version, or the prompt scaffolding changes.
 
   Its cadence is quarterly with an event-driven trigger on any of those three changes, and the corpus is versioned so a regression is distinguishable from a new technique. A filter that is never tested against evasion is measured only by the attacks that were not trying, which is the most common way this control is fielded and the reason it appears as its own activity.
+
+#### System Prompt Governance
+
+- **Description:** A system prompt edited by whoever has console access and redeployed without review is the same failure Asset Lifecycle Change Control exists to prevent, applied to the one configuration artifact that decides what the model believes its own role and limits are. Maintain an authoritative, version-controlled inventory of every production system prompt, route every creation, modification, or retirement through review and documented approval before it reaches production, analyze what a proposed change could grant or expose, and require structural injection hardening, explicit instruction boundaries, context separation, and role-anchoring language, for any prompt whose tier calls for it. Content Filtering and Input Validation still govern what crosses the request and response boundary; this outcome governs the instruction text the model is given before either ever runs.
+- **NIST Control Mapping:** CM-3 (partial), CM-2(2) (partial), CM-4 (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
+- **Affected Components:** Prompt/Instruction Layer, Application/API
+- **Security Impact:** High
+- **Supplemental Guidance:** CM-3 is claimed partial as a fourth disjoint asset-class slice of the review, approve, disapprove, document, and test clauses the framework already divides by asset scope: the Device and Infrastructure domain's Asset Lifecycle Change Control holds the slice for compute, storage, and platform-service assets, the Network and Environment domain's Network Resource Configuration Governance holds the slice for network resources, and the Manage pillar's Configuration Control Board holds the coordination-and-oversight clause across all three; what this outcome adds is the same review-and-approval discipline applied to the system prompt as its own asset class, a configuration artifact none of the other three reaches, and the Configuration Control Board's coordination clause extends to this outcome's changes on the same basis it already extends to the other two.
+
+  CM-2(2) is claimed partial as a disjoint slice of the automated-currency-and-availability enhancement, split by artifact class from Secure Configurations' Infrastructure-as-Code (IaC) Templates, which holds it for infrastructure definitions, and from Experiment Tracking and Reproducibility and Reproducibility Controls, which hold it for training-run configurations; a system prompt is neither infrastructure nor a training-time value, and nothing else in the framework maintains its currency in a version-controlled repository.
+
+  CM-4 is claimed partial as a fourth disjoint slice of the same asset-scope split CM-3 follows, alongside the Device and Infrastructure domain's Asset Lifecycle Change Control, which is revised to partial rather than full now that this outcome opens a disjoint asset class the security-impact-analysis obligation also has to reach; a prompt change's impact is what capability it grants, what boundary it removes, and what it can be talked into disclosing, which is a different analysis from the blast-radius and control-implication questions Change Risk Assessment asks about a provisioned asset, even though both are performed under the same base control.
+
+  This outcome is deliberately distinct from the Validation and Continuous Delivery capability's Jailbreak Testing and Prompt Injection Testing: those measure a candidate model's own resistance to instructions that defeat its alignment as a condition of certification, exercised against a maintained technique corpus, while this outcome governs the prompt as a configuration artifact and invokes those same suites, scoped to the specific change, as its own pre-deployment gate rather than re-implementing an attack corpus. It is likewise distinct from Content Filtering and Input Validation, which act on the request and response crossing the serving boundary at runtime; a prompt an adversary never has to bypass because it never constrained the model to begin with is a gap neither of those outcomes can see.
+
+  Deployment Type excludes Cyber-Physical System (OT/ICS) on the basis Content Filtering records for its own scope: a system prompt is specifically the instruction layer of a conversational or generative interface, and a control-system inference path with a bounded set of process clients and no natural-language interface has no prompt for this outcome to govern.
+
+  Security Impact is High rather than the Moderate rating Content Filtering carries, because an ungoverned prompt change does not merely fail to catch a harmful output, it can grant the model a capability, remove a constraint, or expose a system instruction nobody approved, and it does so before either input or output filtering ever gets a chance to act.
+
+##### System Prompt Inventory and Version Control
+
+- **Description:** Conduct discovery outreach to every application and ML team to identify each system prompt in production use, record it in the authoritative inventory as an extension of the model record the Artificial Intelligence domain's Model Registration and Inventory Logging already maintains, store the prompt text itself in a version-controlled repository with full history and a defined rollback SLA, and flag any prompt discovered outside this inventory for immediate review.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's CM-2(2) (partial) mapping, version control being what makes the inventory's currency and availability automatic rather than a matter of whether the last editor remembered to update a document. It extends the model record Model Registration and Inventory Logging writes at the certification gate rather than standing up a second inventory, since that record already captures the certified serving configuration's prompt alongside the artifact digest; what this activity adds is the standalone, browsable catalog with author, purpose, and modification history that a digest bound to one certified version does not provide, and the discovery sweep that catches a prompt fielded outside the gate entirely.
+
+  Read access to the repository is broad and write access restricted to the authorized application team, enforced through the mechanisms the Identity domain's Non-Privileged Access Control already fields rather than a parallel permission model built for this one repository.
+
+  It is tagged Automate for the version-control mechanism itself; the discovery outreach that seeds the inventory is a one-time and then periodic human process rather than a scan, and is not what earns the tag.
+
+##### System Prompt Change Control Workflow
+
+- **Description:** Route every proposed creation, modification, or retirement of a production system prompt through documented review and ISSO sign-off before it reaches production, recording the requestor, the rationale, and the approver against the version-controlled record, and define an expedited emergency path for urgent changes that substitutes mandatory retrospective review for prior approval.
+- **Control Type:** Process
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's CM-3 (partial) mapping, the review-approve-disapprove-document sequence applied to a system prompt on the same terms Change Approval Workflow applies it to a provisioned asset, with standing oversight and escalation routed to the Manage pillar's Configuration Control Board rather than held here.
+
+  The emergency path mirrors Emergency Change Process's structure deliberately rather than inventing a second pattern: documented justification at implementation, mandatory retrospective review, and the same after-the-fact routing through this activity's ordinary approval steps once the urgency has passed.
+
+##### System Prompt Security Review and Injection Hardening
+
+- **Description:** Review every new or modified system prompt for injection vulnerability patterns, unintended capability grants, and policy violations before it is approved, block a prompt that fails review from reaching production until the finding is resolved, and require injection hardening, explicit instruction boundaries, context separation directives, and role-anchoring language resistant to redefinition, on every prompt whose deployment tier calls for it.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's CM-4 (partial) mapping, the security-impact analysis a prompt change gets before it is implemented, applied to what the change could grant or expose rather than to a provisioned asset's blast radius; the hardening requirement is the corrective action that analysis drives where the finding is structural rather than a one-off fix.
+
+  Hardening the prompt's own structure is deliberately not a substitute for Content Filtering's runtime enforcement or Prompt Injection Testing's adversarial measurement, the point Prompt Injection Testing's own guidance already makes about remediation by system prompt alone deserving scepticism: an instruction added to the prompt is defeated by a better-framed instruction in the same context window, which is why this activity is one layer in a defense the outcome's own guidance names as multiple, not the layer that closes the question.
+
+  It is not tagged Automate, the review being a human judgment about what a prompt grants or exposes rather than a parameterized scan, the same basis the framework excludes penetration testing and threat modeling from the discipline.
+
+##### System Prompt Pre-Deployment Testing and Periodic Audit
+
+- **Description:** Require functional correctness testing, output policy compliance checks, and, for a material change, a re-run of the Validation and Continuous Delivery capability's adversarial suites scoped to the modified prompt, before deployment, and conduct an audit at least annually and after any significant model or policy change covering version-control currency, review status, hardening compliance, test currency, and acceptable-use-policy alignment, reporting findings to the ISSO and the AI/ML Governance Review Board.
+- **Control Type:** Process
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Annual)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the audit and test-before-finalizing dimension of the outcome's CM-3 (partial) mapping, the periodic audit being the same discipline Registry Retention Policy Compliance Reporting applies to the model registry, applied here to the prompt inventory instead.
+
+  The adversarial suite it invokes is Jailbreak Testing and Prompt Injection Testing, re-run against the specific modified prompt rather than a new corpus built for this outcome, on the reasoning the outcome-level guidance states; a prompt change material enough to alter what the model will do is material enough to re-earn the certification those suites gate.
+
+  Findings routed to the Manage pillar's AI/ML Governance Review Board are what let a pattern across many individually-approved prompts, a recurring hardening gap, a team that consistently skips review, surface at the level the individual change-control workflow cannot see.
 
 #### Model Artifact Encryption and Watermarking
 
