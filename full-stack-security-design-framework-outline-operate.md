@@ -1729,16 +1729,16 @@ Everything the rest of this domain does at speed rests on decisions made slowly 
 
 #### Incident Response Development
 
-- **Description:** A responder opening a cloud provider's console for the first time during an incident is learning the platform and containing the intrusion at once, and will do neither well. Write the handling procedures for the incident types the program's cloud platforms actually generate, naming for each the console, API, and log actions that carry it from triage through containment, eradication, and recovery, and wire the provider's own threat protection service into that procedure so its findings and its response actions are reachable from where responders already work. What this outcome produces is the executable, platform-specific procedure; the platform-independent handling policy it runs under belongs to the domain's Incident Response Plan (IRP) outcome.
+- **Description:** A responder opening a cloud provider's console for the first time during an incident is learning the platform and containing the intrusion at once, and will do neither well, and the same is true of a responder meeting a poisoned or jailbroken model for the first time under pressure. Write the handling procedures for the incident types the program's cloud platforms and AI/ML serving stack actually generate, naming for each the console, API, log, or model-serving action that carries it from triage through containment, eradication, and recovery, and wire the provider's own threat protection service and the Artificial Intelligence domain's kill-switch and rollback mechanisms into those procedures so responders reach every response action from where they already work. What this outcome produces is the executable, platform-specific procedure; the platform-independent handling policy it runs under belongs to the domain's Incident Response Plan (IRP) outcome.
 - **NIST Control Mapping:** IR-4 (partial)
-- **Deployment Type:** Cloud, Hybrid
-- **Affected Components:** Compute, Storage/Database, Identity Platform, Network Infrastructure, Application/API
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Cyber-Physical System (OT/ICS), Air-Gapped/Isolated
+- **Affected Components:** Compute, Storage/Database, Identity Platform, Network Infrastructure, Application/API, AI/ML System
 - **Security Impact:** High
 - **Supplemental Guidance:** IR-4 is claimed partial at the base as a second slice of the control, split by dimension from the slice the Protect pillar's Device and Infrastructure domain already holds: that domain's Endpoint Response owns the endpoint-mechanism dimension and records in its own guidance that the process, orchestration, and program-wide incident lifecycle belong to the Operate pillar's Respond domain, which is the obligation this outcome takes up at the procedure layer. What the base control requires is an incident handling capability covering preparation, detection and analysis, containment, eradication, and recovery, and a procedure naming the actions each of those phases takes on the platform it will be executed against is the form that capability takes in practice rather than an assertion that one exists.
 
   The claim is partial because the live handling, containment, and lessons-learned dimensions sit with this domain's later capabilities, which are still bare, and none of the enhancements Endpoint Response holds, IR-4(1), IR-4(4), IR-4(5), and IR-4(12), is reopened here; IR-4(11) is claimed by the sibling Incident Response Team Structure and Training outcome as a distinct enhancement rather than as a second base claim. No SI-4 citation is taken for the integration activity, since enabling and tuning the provider's detection service is the Detect domain's Platform-Native Threat Detection, which holds SI-4 and SI-4(2) for exactly that, and what is added here is the path from a finding that service raises to the procedure that acts on it.
 
-  Deployment Type is Cloud and Hybrid because both activities are written against a cloud service provider's own incident tooling, whose console actions, API calls, and log locations differ enough between providers that a generic runbook cannot be executed; the on-premises, isolated, and control-system estate responds through the mechanisms the Protect pillar's Device and Infrastructure and Network and Environment domains field, under procedures the IRP consolidates rather than through a second set of cloud-shaped runbooks.
+  Deployment Type was Cloud and Hybrid alone until the addition of AI/ML Incident Runbook Development below, both original activities being written against a cloud service provider's own incident tooling, whose console actions, API calls, and log locations differ enough between providers that a generic runbook cannot be executed; the on-premises, isolated, and control-system estate they leave uncovered responds through the mechanisms the Protect pillar's Device and Infrastructure and Network and Environment domains field, under procedures the IRP consolidates rather than through a second set of cloud-shaped runbooks. The new activity is what now reaches those environments, a fielded model running on-premises, in an air-gapped enclave, or on an edge or embedded device as readily as in a cloud service, which is why the outcome's Deployment Type is widened to the framework's full set while the two cloud-console activities beside it remain narrower in practice.
 
 ##### Cloud Platform-Native Incident Response Runbook Development
 
@@ -1768,12 +1768,28 @@ Everything the rest of this domain does at speed rests on decisions made slowly 
 
   It is not tagged Automate, the framework excluding generic integration and configuration work from the discipline regardless of what the connected platform then does on its own, and it is Level 2 because a program whose responders open each provider console directly still satisfies the mandatory handling obligation, only more slowly and with more room for a missed step.
 
+##### AI/ML Incident Runbook Development
+
+- **Description:** Write a runbook for each AI-specific failure mode the program's fielded models can produce, data poisoning, prompt injection exploitation, model theft, adversarial concept drift, and agentic scope violation among them, naming for each the detection source that raises it, the model-specific action it triggers, kill-switch invocation, version rollback, serving-traffic quarantine, or revocation of the model's service identity and API keys, and the point at which the model registry is consulted to identify every deployment the incident's scope reaches.
+- **Control Type:** Documentation
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Annual)
+- **Level of Effort:** High
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This activity carries a further slice of the outcome's IR-4 (partial) mapping, the same platform-specific-procedure dimension its sibling Cloud Platform-Native Incident Response Runbook Development activity carries, split by platform class rather than by phase: that activity's platform is a cloud provider's console and API, and this activity's platform is the AI/ML serving stack the Artificial Intelligence domain fields.
+
+  A model does not contain the same way a host does: quarantining a compromised host denies an adversary a foothold, while a poisoned or jailbroken model is still answering requests correctly for every caller it has not yet failed, which is why the containment action a runbook here calls for is ordinarily the Artificial Intelligence domain's Rollback/Kill-Switch Mechanism rather than a network isolation action this domain's Automated Containment and Isolation Procedures outcome would invoke for a host. Each runbook names which of the two the failure mode calls for, and a failure mode that calls for neither, an agentic action taken against an external system with irreversible effect, names the compensating action instead, revoking the agent's delegated credential through the Identity domain's AI Agent Identities mechanisms.
+
+  The model registry consultation is what the sibling Automated Context/Asset Enrichment activity performs generically for any asset; naming it here is a reminder that the field it reads for an AI incident is populated by the Artificial Intelligence domain's model inventory rather than by the general asset inventory Endpoint Response and Vulnerability and Patch Management maintain, so an incident against a fine-tuned or self-hosted model resolves to every serving deployment of that version rather than to the one endpoint that happened to raise the alert.
+
 #### Incident Response Team Structure and Training
 
 - **Description:** An incident worked by two people who each assume the other is leading produces discussion rather than decisions, and a responder taught incident response in the abstract still does not know where this program's logs live or who can approve isolating a production system. Name the response team as a standing structure with roles, decision authorities, on-call coverage, and escalation paths settled before they are needed, and train each role against the program's own systems, runbooks, and reporting deadlines. The structure and its authorities are recorded in the IRP; what this outcome owns is making the determination and building the training on top of it.
 - **NIST Control Mapping:** IR-2 (full), IR-4(11) (full)
 - **Deployment Type:** Cloud, On-Premises, Hybrid, Cyber-Physical System (OT/ICS), Air-Gapped/Isolated
-- **Affected Components:** Compute, Storage/Database, Identity Platform, Network Infrastructure, Endpoint/Workstation, Application/API, OT/ICS Device
+- **Affected Components:** Compute, Storage/Database, Identity Platform, Network Infrastructure, Endpoint/Workstation, Application/API, OT/ICS Device, AI/ML System
 - **Security Impact:** High
 - **Supplemental Guidance:** IR-2 is claimed full and is the framework's first citation of the control, whose obligation is training consistent with assigned roles and responsibilities, delivered within a defined period of assuming a role, repeated on a defined cycle, and refreshed when the system changes; all four dimensions are carried by Develop Team Training.
 
@@ -1819,6 +1835,22 @@ Everything the rest of this domain does at speed rests on decisions made slowly 
 
   IR-2(1) is not claimed here, the simulated events it names being delivered through the sibling Incident Response Plan Testing and Exercises outcome under IR-3, and IR-2(2) is not claimed either, an automated training environment being tooling a program of this scale is unlikely to have tailored in; IR-2(3) concerns breach of personally identifiable information and belongs with the Manage pillar's Privacy Compliance capability.
 
+##### AI Incident Escalation Path and Model Owner Accountability
+
+- **Description:** Name the model owner as the accountable role for a model implicated in an incident, extend the response team's escalation path to route an AI-specific incident to the Manage pillar's AI/ML Governance Review Board at the severity threshold the domain's severity model sets, and record the external reporting triggers an AI incident carries beyond the program's standing regulatory obligations.
+- **Control Type:** Process
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Annual)
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries no independent citation, elaborating for the AI-specific population the escalation path and decision-authority content the sibling Organize Team Structure activity already names generically under the outcome's IR-4(11) (full) mapping; what it adds is the model owner as a named role the general structure does not itself enumerate and the AI/ML Governance Review Board as the escalation destination that board's own charter, held by the Manage pillar's Governance domain, does not state from the incident-response side.
+
+  Routing to the governance board rather than to the response team's own leadership is the substantive difference from the sibling activity: an AI incident routinely raises a disposition question, whether a model is retired, retrained, or fielded with a narrowed use case, that sits with the body holding that authority rather than with the incident commander, whose authority ends at containment and eradication.
+
+  External reporting triggers specific to an AI incident are recorded here rather than folded into the sibling capability's Regulatory/AO Incident Reporting Workflow and Timelines activity, since the AO's expectations for an AI failure mode are a determination the AI/ML Governance Review Board carries to the AO under JSIG rather than a reporting deadline discovered independently.
+
 #### Incident Response Plan Testing and Exercises
 
 - **Description:** A procedure nobody has executed is a hypothesis about what the program would do, and the exercise is where that hypothesis meets the people who would have to act on it. Run the response capability through discussion-based tabletops and through functional exercises that drive the actual tooling, bring in the owners of the plans an incident would run alongside so the handoffs between them are rehearsed rather than assumed, and drive every finding to a tracked change in a runbook, a procedure, or the IRP. The measures successive exercises produce are what tell the program whether its response capability is improving or is only being rehearsed.
@@ -1851,6 +1883,8 @@ Everything the rest of this domain does at speed rests on decisions made slowly 
   Its value sits almost entirely in the decisions the group cannot make, since a scenario everyone answers confidently has tested recall rather than the procedure, and the questions that stall the room are the ones an incident would have stalled on for real.
 
   Include the AO's representative, the PSO, and program counsel in at least one scenario per cycle, because the disclosure, reporting, and classification decisions an incident forces are theirs and are not decisions the response team can rehearse on their behalf.
+
+  Draw at least one scenario per cycle from the AI incident taxonomy the Incident Detection, Analysis, and Investigation capability's Automated Severity Scoring and Escalation outcome maintains, and prefer a cross-domain failure, a data poisoning finding that surfaces as concept drift, or a prompt injection that escalates into an agentic scope violation, over a single-cause scenario, since a cross-domain case is what the AI-specific runbooks and the model owner's escalation path have not yet been tested against.
 
 ##### Functional Incident Response Exercise Execution
 
@@ -2328,7 +2362,7 @@ A response becomes tractable at the moment an incident stops being a scatter of 
 - **Description:** Severity assigned by whoever happens to be looking produces a queue ordered by analyst temperament, and it is why two structurally identical incidents draw a phone call at midnight and a ticket read on Tuesday. Compute severity from the incident's own attributes against a model the program agreed to in advance, route and page on the tier that model produces, and measure the outcome so response performance is a number the program can watch move rather than an impression it defends. What this outcome owns is the model, the routing decision, and the measurement; the channels a page travels over are fielded by the preceding Incident Preparation capability.
 - **NIST Control Mapping:** IR-4 (partial)
 - **Deployment Type:** Cloud, On-Premises, Hybrid, Cyber-Physical System (OT/ICS), Air-Gapped/Isolated
-- **Affected Components:** Compute, Storage/Database, Identity Platform, Application/API
+- **Affected Components:** Compute, Storage/Database, Identity Platform, Application/API, AI/ML System
 - **Security Impact:** High
 - **Supplemental Guidance:** IR-4 is claimed partial at the base as a fourth slice, taken for the control's final clause alone, that the rigor of incident handling activities be comparable and predictable across organizational elements; a severity model fixed in advance and applied uniformly is what makes two structurally identical incidents receive the same handling whichever team received them, and no other outcome in the framework claims that clause. The three slices it is disjoint from each carry their own scope: the Protect pillar's Device and Infrastructure domain's Endpoint Response holds the endpoint-mechanism dimension, this domain's Incident Response Development holds the platform-specific procedure dimension, and the sibling Incident-Scoped Log Analysis and Investigation outcome holds the live detection and analysis phase.
 
@@ -2355,6 +2389,22 @@ A response becomes tractable at the moment an incident stops being a scatter of 
   A model with no documented override will be overridden anyway, so name who may raise or lower a computed severity and require the reason on the record, which turns an override from a silent defeat of the model into evidence for revising it.
 
   Bind the top tier to the reporting deadlines the sibling capability's Regulatory/AO Incident Reporting Workflow and Timelines activity enumerated, so that declaring an incident at that tier starts the correct clock rather than leaving the two determinations to be reconciled later. The criticality term is supplied by the sibling Asset Criticality and Business Impact Assessment outcome and is not defined here.
+
+##### AI Incident Type Taxonomy and Severity Mapping
+
+- **Description:** Enumerate the AI-specific incident types the program's fielded models can produce, adversarial or jailbroken output, data poisoning, prompt injection exploitation, model theft, inference manipulation, PII leakage via model output, adversarial concept drift, and agentic scope violation among them, map each to the severity model's tier boundaries, and embed the taxonomy in the incident ticketing system so an AI-flagged record classifies consistently regardless of who is on shift.
+- **Control Type:** Documentation
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Annual)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries a further instance of the outcome's IR-4 (partial) comparable-and-predictable clause, the same clause the sibling Severity Scoring Model Definition activity carries, extending that activity's generic impact, criticality, and confidence function with the incident-type term an AI failure mode needs to classify consistently: a data poisoning finding and a single jailbroken response are not comparable events under the same impact scoring even when they reach assets of identical criticality, and a taxonomy naming each type explicitly is what keeps the model from being reverse-engineered per incident by whoever triages it.
+
+  The taxonomy's entries are populated from where each failure mode is actually detected rather than defined from first principles: adversarial output and prompt injection are what the Artificial Intelligence domain's Model Serving capability's input and output filtering surfaces, data poisoning is what that domain's Data Poisoning Prevention and Detection outcome surfaces, model theft is what its Extraction Abuse Monitoring surfaces, adversarial concept drift is what its Model Drift Detection and Alerting surfaces, and agentic scope violation is what the Identity domain's AI Agent Identities outcome's authorization boundary and delegated-authority controls surface; this activity maps each source's finding to a severity tier rather than re-detecting any of them.
+
+  It is not tagged Automate despite feeding an automated ticketing pipeline, the taxonomy itself being a classification decision rather than an enforcement or detection mechanism, the same distinction the outcome's own guidance draws around Severity Scoring Model Definition.
 
 ##### Automated Escalation Routing and Paging
 
@@ -2846,7 +2896,7 @@ Incident Response Planning is where the determinations the domain's other three 
 - **Description:** The incident response plan (IRP) is the Respond domain's governing plan-type deliverable, and what it consolidates is everything the domain decided in advance so that nobody has to rediscover it under time pressure: the response team's roles and decision authorities, what counts as a reportable incident and the deadline attached to each reporting obligation, the criticality and severity models that drive escalation, the evidence-handling and retention terms, the containment actions permitted on safety-critical assets and the fallback when no approval arrives, the spillage notification paths, and the measures by which the capability is judged. Author it as the platform-independent policy layer the domain's platform-specific runbooks execute under, approve and distribute it to the personnel and organizational elements it names, and revise it as the determinations feeding it change. It is the artifact an assessor reads to understand how this program responds, and the reference every outcome recording a determination "in the IRP" resolves to.
 - **NIST Control Mapping:** IR-1 (partial), IR-8 (full)
 - **Deployment Type:** Cloud, On-Premises, Hybrid, Cyber-Physical System (OT/ICS), Air-Gapped/Isolated
-- **Affected Components:** Compute, Storage/Database, Identity Platform, Network Infrastructure, Endpoint/Workstation, Application/API, OT/ICS Device
+- **Affected Components:** Compute, Storage/Database, Identity Platform, Network Infrastructure, Endpoint/Workstation, Application/API, OT/ICS Device, AI/ML System
 - **Security Impact:** Moderate
 - **Supplemental Guidance:** IR-8 is claimed full rather than partial, and it is the exception among the framework's plan-type outcomes. The Data domain's Key Management Plan (KMP) holds SC-1 partial and the Identity domain's Account Management Plan (AMP) holds AC-1 partial because each operationalizes one slice of a policy control written far more broadly than the plan itself; IR-8's own subject is the incident response plan, and the three activities below cover it end to end.
 
@@ -2858,9 +2908,9 @@ Incident Response Planning is where the determinations the domain's other three 
 
   IR-7 remains unclaimed at the base despite Security Contact Information's guidance leaving it available here, because the control asks for a support resource offering advice and assistance to users of the system, which a plan document describes rather than fields.
 
-  The IRP consolidates rather than originates, and each contributing outcome names the deferral from its own side. From Incident Preparation: Organize Team Structure records the team's roles, decision authorities, on-call coverage, and escalation paths; Regulatory/AO Incident Reporting Workflow and Timelines records each reporting obligation with its triggering criteria, deadline, approving authority, and template; External Stakeholder and Authority Notification Procedures records who may disclose what to which mission partner at what classification; Automated Notification Workflows leaves to the plan the period within which personnel must report a suspected incident, an AO-facing determination rather than a channel setting; Cloud Platform-Native Incident Response Runbook Development versions its runbooks against the plan they execute under; and Exercise Findings and Plan Update Tracking drives findings to tracked changes in named plan sections.
+  The IRP consolidates rather than originates, and each contributing outcome names the deferral from its own side. From Incident Preparation: Organize Team Structure records the team's roles, decision authorities, on-call coverage, and escalation paths; AI Incident Escalation Path and Model Owner Accountability records the model owner role and the AI/ML Governance Review Board escalation destination; Regulatory/AO Incident Reporting Workflow and Timelines records each reporting obligation with its triggering criteria, deadline, approving authority, and template; External Stakeholder and Authority Notification Procedures records who may disclose what to which mission partner at what classification; Automated Notification Workflows leaves to the plan the period within which personnel must report a suspected incident, an AO-facing determination rather than a channel setting; Cloud Platform-Native Incident Response Runbook Development and AI/ML Incident Runbook Development version their runbooks against the plan they execute under; and Exercise Findings and Plan Update Tracking drives findings to tracked changes in named plan sections.
 
-  From Incident Detection, Analysis, and Investigation: Business Impact Classifications records the criticality tiers and the response commitment each carries, Severity Scoring Model Definition records the severity function with its thresholds and override path, and Compliance and Legal Requirements records the evidence retention, legal hold, and chain-of-custody terms, which are also the terms the Detect domain's Security Alert and Detection Data Retention/Archival Policy defers to for incident case records.
+  From Incident Detection, Analysis, and Investigation: Business Impact Classifications records the criticality tiers and the response commitment each carries, Severity Scoring Model Definition records the severity function with its thresholds and override path, AI Incident Type Taxonomy and Severity Mapping records the AI-specific incident types that function classifies, and Compliance and Legal Requirements records the evidence retention, legal hold, and chain-of-custody terms, which are also the terms the Detect domain's Security Alert and Detection Data Retention/Archival Policy defers to for incident case records.
 
   From Incident Containment, Recovery, and Lessons Learned: OT/Safety-Critical Asset Containment-Action Risk Classification records which containment actions may execute unattended, which require an operations approval, and which are prohibited; Human Approval Workflow Routing to OT/Plant Operations Personnel records what happens when no approving authority answers inside the window; Spillage Reporting and Authority Notification records the roles accountable for spill response and the out-of-band path each uses, carried in the plan beside the IR-6 reporting workflow so no responder is left to infer which applies; and Improvement Implementation Tracking drives real-incident findings to plan sections without merging into the exercise loop that does the same.
 
