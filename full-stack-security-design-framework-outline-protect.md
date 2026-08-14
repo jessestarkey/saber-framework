@@ -12307,7 +12307,7 @@ Continuous Certification to Field converts the evidence the preceding capabiliti
 
 ### Operations and Continuous Monitoring
 
-Operations and Continuous Monitoring closes the artificial intelligence domain's loop, watching a model the program has already certified and fielded for the failures that only appear once it has been serving for a while. A model decays without anyone touching it, because the world its training data described keeps moving, and the pipeline that would retrain it, the registry that stores it, and the callers that query it all remain live surfaces an adversary can reach long after the certification gate closed behind them. Its outcomes measure the movement in what the model sees and what it produces, verify that the retraining path and the registry behind it are still the ones the program approved, exercise the fielded model against a suite whose answers are already known, carry the serving layer's abuse findings to the organization that acts on them, and keep the model registry itself clear of the versions nothing references.
+Operations and Continuous Monitoring closes the artificial intelligence domain's loop, watching a model the program has already certified and fielded for the failures that only appear once it has been serving for a while. A model decays without anyone touching it, because the world its training data described keeps moving, and the pipeline that would retrain it, the registry that stores it, and the callers that query it all remain live surfaces an adversary can reach long after the certification gate closed behind them. Its outcomes measure the movement in what the model sees and what it produces, verify that the retraining path and the registry behind it are still the ones the program approved, exercise the fielded model against a suite whose answers are already known, carry the serving layer's abuse findings to the organization that acts on them, keep the model registry itself clear of the versions nothing references, and close out a retired model deliberately when a model owner decides to retire it rather than lets its assets accumulate unaccounted for.
 
 #### Model Drift Detection and Alerting
 
@@ -12621,6 +12621,69 @@ Operations and Continuous Monitoring closes the artificial intelligence domain's
 - **Supplemental Guidance:** This activity carries the outcome's CM-2(3) (partial) mapping, the rollback-depth column being what the enhancement is actually about. The minimum depth is set from the rollback and kill-switch expectations the certification gate signs off on rather than chosen as a registry setting, since the number that matters is how many certified versions back an operator can reach under pressure and it is a program commitment rather than a storage preference.
 
   Retention windows for models are decided per model family rather than globally, because a monthly retrained recommender and an annually revalidated model driving a physical process have nothing in common in how far back a useful version lies. Reporting removals alongside remaining contents is what makes the report a control, as the failure mode of this outcome is deleting something still depended on and it is silent unless the report names it.
+
+#### Model Decommissioning and Disposal
+
+- **Description:** A model retired without a closing event leaves its weights loadable, its embeddings queryable, and its service credentials live long after anyone is accountable for them, and the risk that record carries does not end when traffic to the model stops. Define the disposal method required for each asset class a fielded model accumulates by the classification it carries, maintain a per-model inventory of exactly which assets a decommission event has to reach, execute that inventory against the sanitization and teardown mechanisms the program already fields, coordinate the equivalent action with a vendor for a model the program does not itself host, and close the event with a verified, signed completion record rather than a registry entry nobody updates.
+- **NIST Control Mapping:** SR-12 (partial)
+- **Deployment Type:** Cloud, On-Premises, Hybrid, Cyber-Physical System (OT/ICS), Air-Gapped/Isolated
+- **Affected Components:** AI/ML System, Vector Store/Embedding Index, Artifact/Model Registry
+- **Security Impact:** High
+- **Supplemental Guidance:** SR-12 is claimed partial as a third slice of the control, disjoint by artifact class from the two already held: the Manage pillar's Hardware and Firmware Provenance Verification holds the physical hardware and firmware component slice through its Component Disposal and Sanitization Verification activity, whose own guidance excludes AI/ML System from its Affected Components as an artifact class with no physical article to inspect, which is the exclusion this outcome fills; the Data domain's Media Sanitization and Destruction Procedures holds SI-12(3) and MP-6 for the physical-media and reuse-generally sanitization technique itself, applied here as the mechanism this outcome invokes rather than a second one it fields. What this outcome adds under SR-12 is the disposal decision at the level of a whole retired model, the inventory of every asset class the decision reaches, and the verification that closes it, joining the framework's established pattern of splitting one control by artifact class the way SR-4 is already split eight ways across software, container, build, registry, model, AI-BOM, and dataset artifacts in the Application, Artificial Intelligence, and Data domains.
+
+  This outcome is deliberately distinct from the sibling Model Registry Hygiene Report: that outcome runs on a schedule against every model version nobody has explicitly asked to keep, deleting what a reachability check and a retention window agree is stale, and its own guidance declines SI-12(3) and MP-6 as the Data domain's subject; this outcome runs on a decommission decision a model owner makes deliberately about a specific registered model, reaches every asset class the model accumulated rather than the registry artifact alone, and is where that declined sanitization work is actually invoked. A model retired through this outcome is removed from the registry through the same mechanism Stale/Orphaned Model Version Detection and Cleanup already performs, rather than a second deletion path being built here.
+
+  The mechanisms this outcome orchestrates rather than re-implements are the Data domain's Media Sanitization and Destruction Procedures for the weights and any physical or logical media holding them, the Device and Infrastructure domain's Resource Decommissioning Governance for the compute, storage, and platform-service resources the model was served from, and the Data domain's Key Lifecycle Automation for the cryptographic keys and the Identity domain's Secrets and Credentials Protection for the vaulted service credentials the model's serving identity held; each is invoked against the specific model being decommissioned rather than duplicated.
+
+  The vendor-hosted case is the ground none of those mechanisms reaches: a third-party API model's weights are never in the program's custody to sanitize, and what this outcome defines instead is the contractual notification, the vendor's own confirmation of deletion, and the retention of that confirmation as the program's evidence of disposition, which is a supply-chain coordination obligation SR-12 contemplates and no sanitization-mechanism claim in this framework performs.
+
+  Deployment Type spans every environment because a model is decommissioned wherever it was fielded, including the vendor-hosted case that drives Cloud's inclusion and the edge or embedded device whose disposal the Manage pillar's hardware outcome would otherwise reach for the physical article alone; Cyber-Physical System (OT/ICS) and Air-Gapped/Isolated are included on the same basis the Artificial Intelligence domain's Rollback/Kill-Switch Mechanism records for a fielded model's reach into those environments.
+
+  Security Impact is High rather than the Low rating Model Registry Hygiene Report carries, because what this outcome disposes of is the asset itself rather than a pointer to it still standing behind a certification gate, and a decommissioned model's weights, embeddings, and credentials left intact are indistinguishable from a fielded model's to whoever eventually finds them.
+
+##### Model Disposal Policy and Vendor Coordination Requirements
+
+- **Description:** Define the disposal or destruction method required for each asset class a fielded model accumulates, weights, training data, embeddings, inference logs, cryptographic keys, and SBOM records among them, by the classification it carries, and define for a vendor-hosted or third-party API model the contractual notification, deletion confirmation, and evidence-retention requirements the program holds its providers to.
+- **Control Type:** Documentation
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Annual)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the disposal-decision element of the outcome's SR-12 (partial) mapping. The method-by-classification structure mirrors the Data domain's Media Sanitization and Destruction Procedures rather than inventing a parallel scheme, since a model's weights are ordinarily held on the same media classes that outcome already governs.
+
+  The vendor coordination requirement is written against the Manage pillar's Third-Party and Supply Chain Governance capability's Contract Security Requirements rather than as a new contracting mechanism, naming deletion confirmation and evidence retention as terms that capability's contracting activity carries into the agreement rather than a clause this policy negotiates on its own.
+
+##### Per-Model Disposal Asset Inventory
+
+- **Description:** Maintain, as a field on each model's record in the authoritative inventory, the specific weights, dataset versions, embedding stores, credentials, log locations, and SBOM references a decommission event for that model would have to reach, and review the field at the model's annual registry review.
+- **Control Type:** Documentation
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+- **ConMon Activity:** Periodic (Annual)
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity extends the record the Artificial Intelligence domain's Model Registration and Inventory Logging writes at the certification gate rather than standing up a second inventory, adding the disposal-relevant asset list to the ownership, criticality, and classification fields that outcome already attaches; it carries no independent citation, the underlying CM-8 (partial) inventory obligation remaining that outcome's.
+
+  A model whose disposal inventory was never populated is discovered incomplete at exactly the moment completeness matters most, during the decommission event itself, which is why the field is reviewed on the same annual cadence as the rest of the record rather than assembled retroactively.
+
+##### Model Decommissioning Execution and Verified Completion Record
+
+- **Description:** Execute the disposal inventory against the program's sanitization, key-destruction, and resource-teardown mechanisms for a self-hosted model, or obtain and retain the vendor's deletion confirmation for a vendor-hosted model, verify by storage scan and key-management review that no asset the inventory named survives, and produce a completion record signed by the model owner and the ISSO that updates the registry entry to a decommissioned status.
+- **Control Type:** Process
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the verification and closure element of the outcome's SR-12 (partial) mapping, and it is where the mechanisms the outcome's own guidance names are actually invoked: Media Sanitization and Destruction Procedures against the weights and media, Resource Decommissioning Governance against the serving infrastructure, and Key Lifecycle Automation and Secrets and Credentials Protection against the model's keys and service credentials, each triggered against the specific assets the sibling Per-Model Disposal Asset Inventory activity named rather than a general sweep.
+
+  Verification by scan rather than by a checklist marked complete is the same discipline Media Sanitization and Destruction Procedures already requires of a sanitization action, applied here at the model level: a residual checkpoint in an unindexed bucket or a service credential still active in the identity platform is what the scan and the key-management review each exist to catch.
+
+  The signed completion record is this outcome's evidentiary artifact, and the registry status change is what the sibling Model Registry Hygiene Report's reachability check then reads to confirm no deployment still references a version its own record shows decommissioned.
 
 ## Data
 
