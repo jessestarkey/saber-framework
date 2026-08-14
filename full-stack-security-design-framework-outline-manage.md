@@ -2923,7 +2923,7 @@ This capability is where the program's risk work becomes analytical and evidenti
 
   An entry for a technology the program then declines to adopt is closed with its reasoning rather than deleted, because the reasoning is the most useful part of the record on the day the question returns, which for most technologies it does.
 
-### Threat Intelligence (strategic/program layer; complements the Operate pillar's Detect domain's operational threat intelligence enrichment and IOC feed management)
+### Threat Intelligence
 
 Every risk figure the program produces rests on some picture of who would attack it and how, and a program that has never written that picture down is carrying one anyway, assembled from whatever its engineers last happened to read. This capability makes that picture deliberate: the chartered function that produces it, the standing watch on the actors, campaigns, and tradecraft relevant to this mission and sector, and the two-way exchange with the sharing communities the program belongs to. What is built here is strategic and directive rather than operational, and the Operate pillar's Correlated Threat Detection and Analytics is where its output becomes alert context and indicator feeds rather than judgment.
 
@@ -3868,7 +3868,7 @@ Audit Management is how the program handles being examined, whether it arranged 
 
   Carry the source instrument on each item so the population stays separable inside the shared registers, the arrangement the sibling capability's Requirement-to-Control Mapping and Gap Analysis uses for the same reason.
 
-### Privacy Compliance (governance/program layer; complements artificial intelligence domain's technical privacy controls, e.g. PII handling, differential privacy, privacy-attack testing)
+### Privacy Compliance
 
 Privacy Compliance is the layer at which the program settles what it is permitted to do with personal information and who answers for that determination. The technical privacy work is built and rated elsewhere: the Artificial Intelligence domain's Privacy Requirements Definition, Training Data Privacy Controls, Inference-Time PII Handling, and Privacy-Attack Testing hold the model estate's, and the Data domain's Data Discovery, Labeling, and Classification and Data Minimization Requirement Definition hold the classification and minimization determinations the whole program runs on. What none of them supplies is a standing privacy function with a named official behind it and an assessment performed before a new system is built or a new collection begins, which is what this capability adds and what an assessor asks for first when the boundary contains personal information.
 
