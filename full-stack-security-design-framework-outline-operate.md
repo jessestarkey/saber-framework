@@ -3048,13 +3048,15 @@ A backup nobody scheduled, nobody verified, and nobody noticed had stopped runni
 - **Description:** Where the backup platform already understands a service, protection should be a property the resource acquires on creation rather than a ticket somebody files afterward. Deploy the platform's backup jobs across every supported service class the coverage baseline names, schedule them at the frequencies that baseline set, and configure each job's retention and capture scope so the copy it produces is the one a recovery would actually need. What this outcome owns is the jobs and their parameters; the policy object deciding which resources receive them belongs to Backup Policy Enforcement.
 - **NIST Control Mapping:** CP-9 (partial)
 - **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
-- **Affected Components:** Compute, Database Service, Object/File Storage, Identity Platform, Application/API, AI/ML System
+- **Affected Components:** Virtual Machine/Server, Database Service, Object/File Storage, Backup/Archive Repository, Directory/Platform Core Infrastructure, Infrastructure-as-Code (IaC), Self-Hosted Model
 - **Security Impact:** High
 - **Supplemental Guidance:** This outcome carries the execution dimension of the shared CP-9 (partial) claim for the platform-supported population, under the convention Backup Coverage Strategy states. Supported is a property of the backup product the program chose rather than a fixed class of technology, so the boundary against the sibling Backup Unsupported Services outcome moves whenever the platform adds coverage and is re-drawn at each coverage review rather than treated as settled.
 
   CP-9(8) is not claimed for the encryption these jobs write under, that enhancement belonging to Backup Data Protection's encryption outcome, and the keys involved are drawn from the Data domain's KMP through that capability's Backup Encryption Key Lifecycle Management rather than decided here.
 
   Cyber-Physical System (OT/ICS) is excluded from Deployment Type because no enterprise backup platform enrolls a controller, that population being served by OT/Legacy Configuration and Engineering Backup; Air-Gapped/Isolated is included because the platform and its jobs run wholly inside an isolated enclave against its own resources, with only the alternate-site question the sibling capability owns crossing the boundary.
+
+  Infrastructure-as-Code (IaC) is listed for the job definitions Automated Backup Job Deployment and Scheduling maintains rather than for anything Backup Schedule/Retention/Scope Parameter Configuration touches, and Backup/Archive Repository is listed because the retention and capture scope these jobs write under are properties of the store the copies land in rather than of the source resource.
 
 ##### Automated Backup Job Deployment and Scheduling
 
@@ -3091,13 +3093,15 @@ A backup nobody scheduled, nobody verified, and nobody noticed had stopped runni
 - **Description:** Every estate holds services the backup platform cannot enroll: SaaS tenants, vendor appliances, niche databases, and systems whose vendor supports one export path and no agent. Cover them by enabling the service's own native backup or export capability where a usable one exists, and by building a purpose-written job where none does, landing the output in the same protected store the supported workstream writes to rather than in the service's own tenant. Give each of these a named owner and a signal the health monitoring can read, because these are the backups most likely to have quietly stopped.
 - **NIST Control Mapping:** CP-9 (partial)
 - **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
-- **Affected Components:** Virtual Machine/Server, Database Service, Identity Platform, Application/API, Network Infrastructure
+- **Affected Components:** Virtual Machine/Server, Database Service, Backup/Archive Repository, Application and Service Account Identity, First-Party/Custom Application Code, Self-Hosted Third-Party Application (COTS), Network Infrastructure
 - **Security Impact:** High
 - **Supplemental Guidance:** This outcome carries the execution dimension of the shared CP-9 (partial) claim for the population no backup platform enrolls, under the convention Backup Coverage Strategy states, and it is the dimension most likely to be assumed rather than verified: a program can be fully compliant across everything its backup console displays and hold no copy at all of the ticketing system, the network appliance configurations, or the SaaS tenant that runs its engineering workflow.
 
   The credentials a custom job authenticates with are issued and vaulted through the Identity domain's Secrets and Credentials Protection rather than embedded in the job, and no IA-5(7) claim is reopened here, that enhancement being tracked jointly by the outcomes which detect, remove, and vault embedded authenticators.
 
   Cyber-Physical System (OT/ICS) is excluded from Deployment Type because the control-system population has its own workstream, whose constraint is safety rather than the absence of platform support; Air-Gapped/Isolated is included, and an isolated enclave increases this outcome's weight, since a vendor's cloud-hosted export capability is unavailable inside the boundary and the custom path is more often the only one.
+
+  Application and Service Account Identity and First-Party/Custom Application Code are Custom Backups' surfaces rather than the whole outcome's, since a service exporting through its own native capability needs neither a purpose-written job nor a vaulted job credential of the program's own; Network Infrastructure is cited at the bare category because appliance configuration export reaches routing, firewall, load balancer, VPN, and DNS device classes alike.
 
 ##### Native Backups
 
@@ -3132,7 +3136,7 @@ A backup nobody scheduled, nobody verified, and nobody noticed had stopped runni
 - **Description:** What is worth saving on a control system is rarely a filesystem: it is the controller logic, the HMI project, the engineering workstation's program files, and the firmware version each device is actually running. Capture those through vendor-supported offline and passive methods that never write to or interrogate a device carrying live process load, archive successive versions so a configuration known to have run correctly can be identified rather than merely possessed, and agree with operations in advance how and when a restoration may take place. The capture mechanism is itself a safety consideration here, which is what separates this workstream from the two beside it.
 - **NIST Control Mapping:** CP-9 (partial), CM-2(3) (partial)
 - **Deployment Type:** On-Premises, Hybrid, Cyber-Physical System (OT/ICS), Air-Gapped/Isolated
-- **Affected Components:** Industrial Controller/SCADA, Endpoint/Workstation, Backup/Archive Repository, Network Infrastructure
+- **Affected Components:** Industrial Controller/SCADA, Legacy IT (Unpatchable, Non-Industrial), Managed Endpoint (Laptop/Desktop), Backup/Archive Repository, OT/ICS Zone-Conduit Segmentation (IEC 62443)
 - **Security Impact:** High
 - **Supplemental Guidance:** This outcome carries the execution dimension of the shared CP-9 (partial) claim for the control-system population, under the convention Backup Coverage Strategy states, and the information it conducts backups of is the system-level and configuration information the base control names rather than user data, which most of these devices do not hold.
 
@@ -3143,6 +3147,8 @@ A backup nobody scheduled, nobody verified, and nobody noticed had stopped runni
   MA-2 is not claimed for the maintenance-window coordination, scheduling a restoration around an operational process being a safety agreement rather than the controlled maintenance that control governs.
 
   Cloud is excluded from Deployment Type because control-system equipment is never cloud-hosted, on the basis Secure OT/Legacy Device Baselines and OT/Legacy Device Identity Controls both record, while Hybrid is included because the archive these captures land in ordinarily sits outside the OT segment.
+
+  Managed Endpoint (Laptop/Desktop) is listed alongside Industrial Controller/SCADA because the engineering workstation the exports are taken from is a general-purpose managed machine as well as part of the control-system estate. Backup/Archive Repository and OT/ICS Zone-Conduit Segmentation (IEC 62443) belong to the capture and archival activities, which move a captured version across the segment boundary into the enterprise archive, and not to OT Backup Restoration Coordination with Plant Operations, whose scope is the controller and the physical process it drives.
 
 ##### Engineering Workstation/PLC Configuration Backup
 
@@ -3197,7 +3203,7 @@ A backup nobody scheduled, nobody verified, and nobody noticed had stopped runni
 - **Description:** Enrollment performed by hand is enrollment that stops during the first busy week, and the resource created that week is the one nobody discovers was unprotected until a restore is attempted. Express the coverage baseline as a small set of backup policy objects, each carrying a defined schedule, retention period, and capture scope for one criticality tier, and bind them to in-scope resources automatically from the resource's own tags and placement so that protection attaches at creation rather than after review. A resource that qualifies for a tier and holds no policy is a defect the binding mechanism reports rather than a state that persists quietly.
 - **NIST Control Mapping:** CP-9 (partial)
 - **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
-- **Affected Components:** Compute, Database Service, Object/File Storage, Identity Platform, Application/API
+- **Affected Components:** Virtual Machine/Server, Cloud Account/Subscription/Tenant Boundary, Database Service, Object/File Storage, Backup/Archive Repository, Directory/Platform Core Infrastructure, Infrastructure-as-Code (IaC)
 - **Security Impact:** High
 - **Supplemental Guidance:** This outcome carries the enforcement dimension of the shared CP-9 (partial) claim, under the convention Backup Coverage Strategy states, and its boundary against Automated Backup for Supported Services is deliberate and narrow: that outcome stands up and parameterizes the jobs, while this one owns the policy object those parameters are expressed in and the mechanism that decides, without a human, which resources receive it.
 
@@ -3206,6 +3212,8 @@ A backup nobody scheduled, nobody verified, and nobody noticed had stopped runni
   CM-6(1) is not claimed: the automated management, application, and verification of configuration settings is held at several scopes by that same domain for security configuration baselines, and a backup schedule is a data-protection parameter attached to a resource rather than a security setting on it. SI-12 is not claimed either, the retention and disposition schedule these policies must not undercut being the Data domain's DMP, alongside the build-artifact and model-artifact slices the Application and Artificial Intelligence domains hold.
 
   Cyber-Physical System (OT/ICS) is excluded from Deployment Type because a controller presents no policy object to bind, its schedule being agreed within the OT workstream rather than assigned to it.
+
+  Cloud Account/Subscription/Tenant Boundary is listed because the binding rules read subscription and placement as well as tags, and Infrastructure-as-Code (IaC) because the policy objects and their binding rules are versioned as code alongside the job definitions the sibling outcome deploys.
 
 ##### Automated Backup Policy Assignment/Binding to In-Scope Resources
 
@@ -3240,7 +3248,7 @@ A backup nobody scheduled, nobody verified, and nobody noticed had stopped runni
 - **Description:** Two jobs, one failing every night and one that never ran at all, look exactly the same at the moment of recovery, and both are ordinary outcomes when nothing watches. Monitor every backup across the three workstreams for completion, duration, and failure, alert a named owner when one fails or stops reporting, verify that the copies produced are readable and uncorrupted, and surface the resulting posture where the program can see it in one place. Success reported by a backup platform is a claim about the job rather than about the copy, which is why verification is a separate activity from monitoring rather than a property of it.
 - **NIST Control Mapping:** CP-9(1) (full), CA-7 (partial)
 - **Deployment Type:** Cloud, On-Premises, Hybrid, Cyber-Physical System (OT/ICS), Air-Gapped/Isolated
-- **Affected Components:** Compute, Storage/Database, Identity Platform, Application/API, OT/ICS Device
+- **Affected Components:** Virtual Machine/Server, Database Service, Object/File Storage, Backup/Archive Repository, Directory/Platform Core Infrastructure, First-Party/Custom Application Code, Industrial Controller/SCADA
 - **Security Impact:** High
 - **Supplemental Guidance:** CP-9(1) is claimed full for testing backup information to verify media reliability and information integrity, carried by Backup Integrity/Restorability Verification with the monitoring and alerting activities supplying the detection and notification path around it; the claim is full rather than partial because nothing else in the framework tests a backup copy's soundness, and this outcome does so across all three workstreams.
 
@@ -3249,6 +3257,8 @@ A backup nobody scheduled, nobody verified, and nobody noticed had stopped runni
   CA-7 is claimed partial for the ongoing monitoring of the program's backup and recovery measures and the security status reporting the dashboard delivers, a further subject slice alongside the identity and account-management slice AMP Compliance Verification holds, the application vulnerability slice Unified Vulnerability Dashboard holds, and the fielded-model slice Model Drift Detection and Alerting holds; the program's continuous monitoring strategy and its assessment cadence remain the Manage pillar's Continuous Monitoring Program, on the allocation the Detect domain's Platform-Native Threat Detection records.
 
   All five deployment types are listed because every workstream's output is watched on the same terms, including the OT captures, which report through the engineering path rather than a backup platform console and therefore have to be fed in deliberately, an exception recorded under the health monitoring activity.
+
+  Backup Integrity/Restorability Verification and Backup/DR Posture Dashboard act on the stored copies and the telemetry drawn from them rather than on each protected resource class, and First-Party/Custom Application Code is listed for the success and failure signal the unsupported workstream's purpose-written jobs emit into the health monitoring rather than for any application this outcome configures.
 
 ##### Backup Health Monitoring
 
@@ -3364,7 +3374,7 @@ An adversary who reaches the backup platform does not have to defeat the recover
 - **Description:** The administrative path into a backup platform can destroy every copy the program keeps in a single session, which makes that console a more valuable target than most of the systems it protects. Restrict backup administration to a small set of named roles held separately from the administrators of the systems being backed up, and require a second authorization before any operation that destroys a copy or shortens the retention protecting one. Treat the platform as production infrastructure in its own right rather than as an operations tool that inherits whatever rights the platform team already carries.
 - **NIST Control Mapping:** AC-6(1) (partial), CP-9(7) (full)
 - **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
-- **Affected Components:** Backup/Archive Repository, Privileged Access Management, Compute, Application/API
+- **Affected Components:** Backup/Archive Repository, Privileged Access Management, Virtual Machine/Server, Self-Hosted Third-Party Application (COTS)
 - **Security Impact:** High
 - **Supplemental Guidance:** This capability's subject is CP-9d, the protection of the confidentiality, integrity, and availability of backup information, which is the element of the base control the sibling Backup Automation and Coverage capability's six-way claim deliberately does not reach: that claim divides the obligation to back up defined information at a defined frequency, and none of its six outcomes protects a copy after it has been written.
 
@@ -3415,7 +3425,7 @@ An adversary who reaches the backup platform does not have to defeat the recover
 - **Description:** A backup is a complete and portable copy of a system's data with none of that system's access controls attached to it, sitting on storage that is usually far less defended than its source. Encrypt every copy in transit to the backup store and at rest within it under the algorithms and key strengths the Data domain's approved cryptographic baseline permits, and hold the keys under program control so that a copy separated from the program's key infrastructure yields nothing. What this outcome owns is the encryption of the backup copy and the lifecycle of the keys specific to it; the standards, key infrastructure, and escrow arrangements it applies are the Data domain's.
 - **NIST Control Mapping:** CP-9(8) (full)
 - **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
-- **Affected Components:** Backup/Archive Repository, Compute, Application/API, AI/ML System
+- **Affected Components:** Backup/Archive Repository, Cryptographic Hardware/HSM, First-Party/Custom Application Code, Self-Hosted Model
 - **Security Impact:** High
 - **Supplemental Guidance:** CP-9(8) is claimed full and is the framework's only citation of that enhancement, whose subject, implementing cryptographic mechanisms to prevent the unauthorized disclosure and modification of backup information, is precisely this outcome's; it carries the confidentiality and integrity elements of the capability-wide CP-9d allocation Backup Access and Operations Security states.
 
@@ -3423,7 +3433,9 @@ An adversary who reaches the backup platform does not have to defeat the recover
 
   SC-12 is likewise not reopened by the key lifecycle activity, that control being divided among the Data domain's Encryption Key Ownership and Control, Key Management Policies and Infrastructure, and Key Lifecycle Automation and consolidating into the KMP, whose own guidance names this capability as a consumer of the key material it governs rather than as a further claimant; this is the pattern the sibling capability's Custom Backups activity used for its vaulted credentials.
 
-  Cyber-Physical System (OT/ICS) is excluded from Deployment Type because fielded controllers expose no encryption capability to configure and hold no key material the program provisions, the exclusion the Data domain records across its cryptographic outcomes, and the OT captures are encrypted as content of the enterprise archive rather than on the device. AI/ML System is listed because trained models, checkpoints, and dataset snapshots are among the copies this outcome protects, the component class Backup Coverage Strategy brought into scope.
+  Cyber-Physical System (OT/ICS) is excluded from Deployment Type because fielded controllers expose no encryption capability to configure and hold no key material the program provisions, the exclusion the Data domain records across its cryptographic outcomes, and the OT captures are encrypted as content of the enterprise archive rather than on the device. Self-Hosted Model is listed because trained models and checkpoints the program holds itself are among the copies this outcome protects, the population Backup Coverage Strategy brought into scope, while the dataset snapshots alongside them are covered as object storage under the sibling capability's jobs.
+
+  Cryptographic Hardware/HSM is Backup Encryption Key Lifecycle Management's surface and First-Party/Custom Application Code is Encryption Configuration's, the latter listed for the purpose-written export jobs whose output is the one most often written in the clear.
 
 ##### Encryption Configuration
 
@@ -3462,7 +3474,7 @@ An adversary who reaches the backup platform does not have to defeat the recover
 - **Description:** Two properties decide whether a copy survives the event it exists for: that nothing, including a fully privileged account, can delete or alter it before its retention expires, and that it does not share a failure domain with the system it protects. Configure write-once retention on the backup store for the period each criticality tier requires, and keep a copy of each critical system in a facility or region that no single event can take out alongside the primary, transferring it within a window the recovery point objective can tolerate. Encryption without immutability still leaves an adversary the option of destroying what they cannot read.
 - **NIST Control Mapping:** CP-9 (partial), CP-9(3) (full), CP-9(5) (full)
 - **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
-- **Affected Components:** Backup/Archive Repository, Network Infrastructure, Compute
+- **Affected Components:** Backup/Archive Repository, Removable Media, Private Connectivity/Dedicated Circuit, Cloud Account/Subscription/Tenant Boundary
 - **Security Impact:** High
 - **Supplemental Guidance:** CP-9 is claimed partial for the availability element of CP-9d, a disjoint slice of the base rather than a seventh share of the six-way claim the sibling Backup Automation and Coverage capability tracks jointly: those six divide the obligation to back up defined information at a defined frequency, none of them reaches the requirement that the copy still exist when it is called for, and no enhancement in the CP-9 family describes a write-once retention lock. The wider allocation is the one Backup Access and Operations Security states for this capability.
 
@@ -3473,6 +3485,8 @@ An adversary who reaches the backup platform does not have to defeat the recover
   CP-9(6) is deliberately not claimed anywhere in this capability, notwithstanding the sibling capability's guidance reserving it here: its subject is a redundant secondary system, not collocated with the primary, that can be activated without loss of information or disruption to operations, which is a live standby capable of resuming the mission rather than a second copy of stored data, and it belongs with Recovery Readiness's Disaster Recovery Capabilities. Claiming it against the geographic placement of copies would put a failover capability into the mapping that no activity in this capability builds.
 
   Cyber-Physical System (OT/ICS) is excluded from Deployment Type because a controller offers no retention lock and takes part in no replication, its captures being locked and replicated as content of the enterprise archive instead. Air-Gapped/Isolated is retained and is the environment where this outcome is hardest, separation there being a second isolated facility or a rotation of offline media rather than a replication target reached over a network, an exception the redundancy activity records.
+
+  Removable Media and Private Connectivity/Dedicated Circuit belong to Geographic Redundancy rather than to Immutability Configuration, the first covering the offline rotation an air-gapped enclave substitutes for replication and the second the path a replicated copy travels between facilities; Cloud Account/Subscription/Tenant Boundary is listed because a secondary sharing one tenant and one set of administrative credentials with the primary fails the separation test whatever its physical distance.
 
 ##### Immutability Configuration
 
@@ -3611,7 +3625,7 @@ A copy is not a recovery, and the distance between the two is measured in hours 
 - **Description:** Bringing one system back from a copy and standing the mission back up somewhere else are different problems, and only the second is answered by a disaster recovery capability. Maintain a secondary instance of each mission-critical system, sited away from the primary and kept current enough to be activated without losing information or interrupting operations, and exercise that activation on a graduated cycle: a discussion-based walkthrough of the CP run cheaply and often, and a full-scale system-and-site exercise run less often at far higher cost. What each exercise produces is a list of things that do not work, and its value is realized only when each of them is driven to a tracked change in a procedure, an architecture, or the CP.
 - **NIST Control Mapping:** CP-4 (partial), CP-4(1) (full), CP-4(2) (full), CP-9(6) (full)
 - **Deployment Type:** Cloud, On-Premises, Hybrid, Cyber-Physical System (OT/ICS), Air-Gapped/Isolated
-- **Affected Components:** Compute, Storage/Database, Identity Platform, Network Infrastructure, Application/API, OT/ICS Device
+- **Affected Components:** Compute, Storage/Database, Directory/Platform Core Infrastructure, Network Infrastructure, Application/API, Industrial Controller/SCADA
 - **Security Impact:** High
 - **Supplemental Guidance:** CP-9(6) is claimed full here on the reclaim the sibling Backup Data Protection capability's Backup Immutability and Redundancy recorded when it declined the enhancement and named this outcome: its subject is a redundant secondary system, not collocated with the primary, that can be activated without loss of information or disruption to operations, which is a standby capable of resuming the mission rather than a second copy of stored data. The enhancement's verb is maintaining, so the standing secondary sits in this outcome's Description as the capability both activities presuppose, while the exercise activity demonstrates the clause about activation without loss or disruption, which is the only element of the enhancement an assessor can observe rather than be told.
 
@@ -3624,6 +3638,8 @@ A copy is not a recovery, and the distance between the two is measured in hours 
   CP-4(3) and CP-4(5) are deliberately not claimed: automated contingency testing and deliberate self-inflicted disruption describe mechanisms this outcome does not build, its exercise being human-led on the same basis the Respond domain declined IR-3(1), and a program that later adds automated failover verification or fault injection would open those enhancements rather than stretch this exercise to cover them. CP-4(4) was withdrawn in SP 800-53 Rev 5 and folded into CP-10, and is not available to cite. CP-10 is likewise not claimed, on the reservation recorded by Recovery and Return-to-Operations Validation.
 
   All five deployment types are listed, with two qualifications the exercise activity records: a control-system segment is exercised in simulator or discussion form rather than by failing a live process over, and in an air-gapped enclave the secondary is a second accredited facility rather than a second region, which makes the exercise the most expensive one the program runs and the one most often deferred.
+
+  Compute, Storage/Database, Network Infrastructure, and Application/API are cited at the bare category because a standby capable of resuming the mission reproduces those surfaces whole, while the identity and control-system components are narrower: what is stood up secondary is the directory and platform core rather than every identity service built on it, and Industrial Controller/SCADA is reached in simulator or discussion form by the two exercise activities rather than by a live failover.
 
 ##### Full-Scale Disaster Recovery/Failover Exercise
 
@@ -3680,7 +3696,7 @@ A copy is not a recovery, and the distance between the two is measured in hours 
 - **Description:** A recovery plan naming a site nobody has contracted for, walked through, or provisioned bandwidth to is a diagram rather than a capability. Designate the alternate processing and work sites the program would operate from, put the agreements, equipment, access, and controls in place so the site can carry essential mission functions inside the tier's recovery time, and provision telecommunications to it over paths and providers that do not fail together with the primary. Verify that capacity, protection, and priority of service at the alternate are equivalent to the primary rather than nominally present, because the difference is discovered on the day it cannot be fixed.
 - **NIST Control Mapping:** CP-2(2) (full), CP-6 (full), CP-6(1) (full), CP-6(2) (full), CP-6(3) (full), CP-7 (full), CP-7(1) (full), CP-7(2) (full), CP-7(3) (full), CP-7(4) (full), CP-8 (full), CP-8(1) (full), CP-8(2) (full), CP-8(3) (full), CP-8(4) (full), CP-8(5) (full)
 - **Deployment Type:** Cloud, On-Premises, Hybrid, Cyber-Physical System (OT/ICS), Air-Gapped/Isolated
-- **Affected Components:** Compute, Storage/Database, Identity Platform, Network Infrastructure, Endpoint/Workstation, Application/API, OT/ICS Device
+- **Affected Components:** Compute, Storage/Database, Directory/Platform Core Infrastructure, Network Infrastructure, Managed Endpoint (Laptop/Desktop), Application/API, Industrial Controller/SCADA
 - **Security Impact:** High
 - **Supplemental Guidance:** This outcome holds three control families split cleanly between its two activities, plus one capacity-planning enhancement that spans both, and the allocation is stated here rather than repeated below.
 
@@ -3697,6 +3713,8 @@ A copy is not a recovery, and the distance between the two is measured in hours 
   The equivalent-controls clause of CP-7 means the Protect pillar's controls apply at the alternate exactly as at the primary and are not restated here, which is the single most common gap in a real failover: a site that can run the mission under a security posture the program would never have accredited.
 
   All five deployment types are listed, and the environment changes what an alternate site is rather than whether one is needed: in cloud it is a second region under a separate failure and administrative domain, and a second availability zone does not satisfy CP-6(1) or CP-7(1) for the reasons the sibling capability records for its replication targets; in an air-gapped enclave it is a second accredited facility with no commercial carrier between them; and for a control system it is an alternate control room or a backup engineering workstation capable of operating the process.
+
+  Managed Endpoint (Laptop/Desktop) is Alternate Processing/Work Site Designation and Agreement's surface, the workstation images, licenses, and access staged so the work site can be operated from rather than arranged at, and is not touched by the telecommunications activity; Network Infrastructure stays at the bare category because the site needs the whole connectivity stack rebuilt at it, not the alternate circuit alone.
 
 ##### Alternate Processing/Work Site Designation and Agreement
 
@@ -3739,7 +3757,7 @@ A copy is not a recovery, and the distance between the two is measured in hours 
 - **Description:** Some disruptions have no failover to invoke: the alternate site is down as well, the automation itself is the fault, or the safest state for a physical process is a person at the panel. Document how each critical mission process runs without the systems that normally carry it, train the people who would have to run it that way, and settle in advance the conditions that trigger the fallback and the role authorized to call it. Degraded operation nobody has practiced is a paragraph in a plan, and the moment it is needed is the worst available moment to find out which steps were never written down.
 - **NIST Control Mapping:** CP-2(5) (full), CP-3 (full), CP-3(1) (full)
 - **Deployment Type:** Cloud, On-Premises, Hybrid, Cyber-Physical System (OT/ICS), Air-Gapped/Isolated
-- **Affected Components:** Compute, Application/API, Endpoint/Workstation, Industrial Controller/SCADA
+- **Affected Components:** Compute, First-Party/Custom Application Code, Self-Hosted Third-Party Application (COTS), Managed Endpoint (Laptop/Desktop), Industrial Controller/SCADA
 - **Security Impact:** High
 - **Supplemental Guidance:** CP-2(5) is claimed full for the continuance of essential mission and business functions with little or no loss of operational continuity, sustained until full restoration at the primary site, which is exactly what manual and degraded-mode operation exists to provide; it is claimed here rather than by the Contingency Planning capability on the same boundary Recovery Objective Definition (RTO/RPO) draws for CP-2(3), the enhancement's substance being the operating capability itself while the plan section describing it belongs with the CP.
 
@@ -3752,6 +3770,8 @@ A copy is not a recovery, and the distance between the two is measured in hours 
   CP-13 is claimed partial by the Identity domain's Emergency Access break-glass path rather than by the operational fallback governed here, that outcome supplying the alternative means of satisfying the access-control security function when the primary identity platform is unavailable.
 
   All five deployment types are listed: the control-system case is the most concrete and the one with a safety dimension, and Cloud is included because the outage of a cloud-hosted mission application is answered by a process fallback rather than by anything the program can fail over on its own.
+
+  Compute stays at the bare category because a fallback is invoked by the loss of whatever carries the process, in any compute form and often without the program knowing which one failed, while the application surfaces are narrower: what a manual procedure substitutes for is the mission application the work is performed in, not the pipeline, contract, or client-side code around it.
 
 ##### Manual Operational Procedure Documentation
 
