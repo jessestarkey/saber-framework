@@ -2290,21 +2290,21 @@ Before any baseline, monitoring, or protective control can be applied to an asse
 #### Asset Inventory and Discovery
 
 - **Description:** Asset Inventory and Discovery is the active half of Asset Management's inventory: an actively maintained record of the program's non-OT assets (compute, storage, and platform services), kept current through active discovery mechanisms that surface devices the record does not yet account for. It owns the general-purpose asset classes that active scanning, agents, and the cloud provider's own inventory and event interfaces can reach directly, leaving the OT and legacy equipment those mechanisms cannot safely touch to its passive sibling, OT/Legacy Passive Protocol-Aware Discovery. Maintain the record continuously and run active discovery on an ongoing basis, across the ungoverned cloud accounts a program's footprint sprawls into as readily as across its addressable hosts, so that unmanaged or unauthorized assets surface for reconciliation rather than persisting as blind spots.
-- **NIST Control Mapping:** CM-8 (partial), CM-8(1) (partial), CM-8(2) (partial), CM-8(3) (partial)
-- **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
-- **Affected Components:** Compute, Storage/Database, Endpoint/Workstation, Application/API
+- **NIST Control Mapping:**
+  - **CM-8 (partial):** cited at the base for the authoritative component-inventory obligation itself, and partial because this outcome inventories only the general-purpose asset classes active discovery and agents can reach. The OT and legacy assets those mechanisms cannot safely reach are inventoried by the sibling OT/Legacy Passive Protocol-Aware Discovery, the two splitting CM-8 by asset class and tracking it jointly.
+  - **CM-8(1) (partial):** claimed alongside the base rather than left to it, and carried by Endpoint Inventory, whose record is updated as assets are provisioned, changed, and retired rather than reconstructed after the fact on a discovery cycle. It is a subject-split slice of an enhancement the framework already applies to narrower inventories, the Application domain's Application Registration and Inventory Logging and the Artificial Intelligence domain's Model Registration and Inventory Logging each holding CM-8(1) (partial) for the application and trained-model artifact classes; the slice claimed here is the compute, storage, and platform-service estate none of those artifact inventories covers and all of them sit on top of, so the enhancement is marked partial on the same asset-class basis as the base.
+  - **CM-8(2) (partial):** carried by Endpoint Discovery, whose continuous scanning and agent reporting are the automated mechanism that keeps the inventory current, complete, and accurate. It splits by subject the same way CM-8(1) does, the Application domain's Deployment Inventory Report and the Artificial Intelligence domain's Model Registry Hygiene Report each holding CM-8(2) (partial) for the application and trained-model artifact classes. Neither this enhancement nor CM-8(1) is extended to the passive sibling outcome: its reconciliation runs on observed traffic rather than on an installation or removal event, and its currency is bounded by what a device happens to transmit rather than by an automated mechanism it controls.
+  - **CM-8(3) (partial):** cited for the active, automated discovery of unmanaged or unauthorized components, and likewise partial because active scanning cannot reach OT network segments, where the same detection function is carried passively by that sibling outcome; the two are tracked jointly on CM-8(3) as well. This share is split internally between two activities working on different surfaces: Endpoint Discovery finds the asset that exists inside an account the program governs but was never recorded, while Unsanctioned Cloud Account and Landing-Zone Bypass Detection finds the account, subscription, or project that was never brought under governance in the first place and whose entire contents are therefore outside the reach of any discovery scoped to enrolled accounts. Both are needed, because a discovery mechanism can only enumerate what it has been pointed at, and the second failure mode is the one a cloud estate produces on its own as teams provision outside the sanctioned path.
+- **Deployment Type:**
+  - **Cloud, On-Premises, Hybrid:** active discovery reaches the addressable hosts, cloud-hosted resources, and managed platform services of the general-purpose estate wherever it runs, through network scanning, agents, and the provider's own inventory and event interfaces.
+  - **Air-Gapped/Isolated:** included because active discovery and the inventory record operate within an isolated enclave against its own assets.
+  - **Cyber-Physical System (OT/ICS):** omitted. OT and legacy discovery is owned entirely by the sibling OT/Legacy Passive Protocol-Aware Discovery, whose passive sensing replaces the active probing this outcome relies on.
+- **Affected Components:**
+  - **Compute:** the compute estate is the core of what Endpoint Inventory records and what Endpoint Discovery's scanning, agent reporting, and provider resource-inventory queries enumerate, ephemeral container and serverless resources included.
+  - **Storage/Database:** storage and database resources are among the asset classes the authoritative record carries and the provider's resource-inventory and resource-graph interfaces enumerate.
+  - **Endpoint/Workstation:** the addressable hosts network scanning and agent-based reporting reach directly.
+  - **Application/API:** the managed platform services the inventory covers, together with the provider resource-inventory, resource-graph, and resource-creation event APIs Endpoint Discovery and Unsanctioned Cloud Account and Landing-Zone Bypass Detection query to see asset classes that expose no scannable host.
 - **Security Impact:** High
-- **Supplemental Guidance:** CM-8 is cited at the base for the authoritative component-inventory obligation itself, and is partial because this outcome inventories only the general-purpose asset classes active discovery and agents can reach; the OT and legacy assets those mechanisms cannot safely reach are inventoried by the sibling OT/Legacy Passive Protocol-Aware Discovery, the two splitting CM-8 by asset class and tracking it jointly.
-
-  Two CM-8 enhancements are claimed alongside the base rather than left to it: CM-8(1) is carried by Endpoint Inventory, whose record is updated as assets are provisioned, changed, and retired rather than reconstructed after the fact on a discovery cycle, and CM-8(2) is carried by Endpoint Discovery, whose continuous scanning and agent reporting are the automated mechanism that keeps the inventory current, complete, and accurate. Both are subject-split slices of enhancements the framework already applies to narrower inventories: the Application domain's Application Registration and Inventory Logging and the Artificial Intelligence domain's Model Registration and Inventory Logging each hold CM-8(1) (partial) for the application and trained-model artifact classes, while the Application domain's Deployment Inventory Report and the Artificial Intelligence domain's Model Registry Hygiene Report each hold CM-8(2) (partial) for those same classes. The slice claimed here is the compute, storage, and platform-service estate none of those artifact inventories covers and all of them sit on top of, so both enhancements are marked partial on the same asset-class basis as the base.
-
-  Neither enhancement is extended to the passive sibling outcome: its reconciliation runs on observed traffic rather than on an installation or removal event, and its currency is bounded by what a device happens to transmit rather than by an automated mechanism it controls.
-
-  CM-8(3) is cited for the active, automated discovery of unmanaged or unauthorized components, and is likewise partial because active scanning cannot reach OT network segments, where the same detection function is carried passively by that sibling outcome; the two are tracked jointly on CM-8(3) as well.
-
-  That CM-8(3) share is split internally between two activities working on different surfaces: Endpoint Discovery finds the asset that exists inside an account the program governs but was never recorded, while Unsanctioned Cloud Account and Landing-Zone Bypass Detection finds the account, subscription, or project that was never brought under governance in the first place and whose entire contents are therefore outside the reach of any discovery scoped to enrolled accounts. Both are needed, because a discovery mechanism can only enumerate what it has been pointed at, and the second failure mode is the one a cloud estate produces on its own as teams provision outside the sanctioned path.
-
-  Cyber-Physical System (OT/ICS) is excluded from Deployment Type because OT and legacy discovery is owned entirely by that sibling outcome, while Air-Gapped/Isolated is included because active discovery and the inventory record operate within an isolated enclave against its own assets.
 
 ##### Endpoint Inventory
 
@@ -2375,15 +2375,16 @@ Before any baseline, monitoring, or protective control can be applied to an asse
 #### OT/Legacy Passive Protocol-Aware Discovery
 
 - **Description:** OT/Legacy Passive Protocol-Aware Discovery covers the OT and legacy assets Asset Inventory and Discovery cannot, standing as its compensating control for equipment that cannot run an agent or safely tolerate active scanning, whose probes can disrupt or crash fragile industrial control systems. Discover these assets passively by deploying network taps and sensors that listen to industrial protocol traffic (Modbus, DNP3, EtherNet/IP, and the like) and fingerprint each device from its communication patterns rather than probing it, then reconcile that discovery data into the same inventory Asset Inventory and Discovery maintains. Validate that passive coverage spans every OT network segment and conduit so that no segment remains a discovery blind spot.
-- **NIST Control Mapping:** CM-8 (partial), CM-8(3) (partial)
-- **Deployment Type:** On-Premises, Cyber-Physical System (OT/ICS), Air-Gapped/Isolated
-- **Affected Components:** OT/ICS Device, OT/ICS Passive Network Monitoring
+- **NIST Control Mapping:**
+  - **CM-8 (partial):** cited at the base and marked partial because this outcome inventories the OT and legacy asset classes that Asset Inventory and Discovery's active scanning and agents cannot safely reach, active probes being able to disrupt or crash fragile industrial control systems; the two outcomes split CM-8 by asset class and track it jointly.
+  - **CM-8(3) (partial):** passive protocol-aware fingerprinting and the reconciliation that flags observed-but-unrecorded devices are how unmanaged or unauthorized components are detected on OT segments where active automated detection cannot run. This is the passive half of the CM-8(3) detection function that Asset Inventory and Discovery carries for reachable assets, and the two are tracked jointly.
+- **Deployment Type:**
+  - **On-Premises, Cyber-Physical System (OT/ICS), Air-Gapped/Isolated:** the passive sensors and taps live on the on-premises, cyber-physical, and air-gapped networks where the OT and legacy assets this outcome discovers actually operate.
+  - **Cloud:** omitted. OT and legacy assets are not cloud-hosted, so there is no cloud-side traffic for a passive sensor to observe.
+- **Affected Components:**
+  - **OT/ICS Device:** the industrial control and legacy devices Industrial Protocol-Aware Asset Fingerprinting identifies from their communication patterns and Passive Discovery-to-Inventory Reconciliation lands in the shared inventory record.
+  - **OT/ICS Passive Network Monitoring:** the taps and sensors Passive Sensor/Tap Deployment fields, and whose segment and conduit coverage Discovery Coverage Validation Across OT Segments/Conduits proves complete, are exactly this monitoring infrastructure.
 - **Security Impact:** High
-- **Supplemental Guidance:** CM-8 is cited at the base and marked partial because this outcome inventories the OT and legacy asset classes that Asset Inventory and Discovery's active scanning and agents cannot safely reach, active probes being able to disrupt or crash fragile industrial control systems; the two outcomes split CM-8 by asset class and track it jointly.
-
-  CM-8(3) is likewise partial: passive protocol-aware fingerprinting and the reconciliation that flags observed-but-unrecorded devices are how unmanaged or unauthorized components are detected on OT segments where active automated detection cannot run. This is the passive half of the CM-8(3) detection function that Asset Inventory and Discovery carries for reachable assets, and the two are tracked jointly.
-
-  Cloud is excluded from Deployment Type because OT and legacy assets are not cloud-hosted; the passive sensors and taps live on the on-premises, cyber-physical, and air-gapped networks where those assets operate.
 
 ##### Passive Sensor/Tap Deployment
 
@@ -2446,15 +2447,15 @@ Before any baseline, monitoring, or protective control can be applied to an asse
 #### Resource Tagging and Ownership Strategy
 
 - **Description:** Resource Tagging and Ownership Strategy assigns every discovered asset an accountable owner and organizes the inventory through a consistent tagging taxonomy, layering accountability and classification metadata onto the same inventory Asset Inventory and Discovery and OT/Legacy Passive Protocol-Aware Discovery populate. Define how assets are grouped, establish the required-tag taxonomy (owner, environment, data classification, mission-impact criticality, system boundary, and vendor end-of-life and end-of-support date), and enforce that those tags are applied and kept current as assets are provisioned and changed. This is what turns a bare component inventory into an accountable one, giving every asset a responsible owner and the classification context downstream Device and Infrastructure controls depend on.
-- **NIST Control Mapping:** CM-8(4) (full)
-- **Deployment Type:** Cloud, On-Premises, Hybrid, Cyber-Physical System (OT/ICS), Air-Gapped/Isolated
-- **Affected Components:** Compute, Storage/Database, Network Infrastructure, Endpoint/Workstation, Application/API, OT/ICS Device
+- **NIST Control Mapping:**
+  - **CM-8(4) (full):** assigning every asset an accountable owner and enforcing that the ownership tag stays applied and current is precisely the accountability information CM-8(4) requires the component inventory to carry. It is satisfied in full rather than partially because no other outcome contributes to the accountability-information obligation: the sibling discovery outcomes establish the base CM-8 inventory this metadata sits on, but the accountability enhancement is owned entirely by this outcome.
+- **Deployment Type:**
+  - **Cloud, On-Premises, Hybrid, Air-Gapped/Isolated:** the required-tag taxonomy and its enforcement apply to the general-purpose estate wherever the program's inventory reaches, cloud environments enforcing tags natively through tag policies applied as policy-as-code.
+  - **Cyber-Physical System (OT/ICS):** included even though the enforcement mechanism differs there. Tagging Enforcement cannot be applied on-device to OT and legacy assets that cannot carry such tags, so for those assets the ownership and classification metadata is maintained on the inventory record reconciled by OT/Legacy Passive Protocol-Aware Discovery rather than on the device itself.
+- **Affected Components:**
+  - **Compute, Storage/Database, Network Infrastructure, Endpoint/Workstation, Application/API:** the general-purpose estate whose resources carry the required tags natively and against which Tagging Enforcement's tool-driven validation of tag presence and currency runs.
+  - **OT/ICS Device:** included because OT and legacy devices carry the same ownership, classification, criticality, and end-of-life metadata the taxonomy defines, held on the reconciled inventory record rather than as tags on the device.
 - **Security Impact:** Moderate
-- **Supplemental Guidance:** CM-8(4) is cited and marked full because assigning every asset an accountable owner and enforcing that the ownership tag stays applied and current is precisely the accountability information CM-8(4) requires the component inventory to carry.
-
-  It is satisfied in full rather than partially because no other outcome contributes to the accountability-information obligation: the sibling discovery outcomes establish the base CM-8 inventory this metadata sits on, but the accountability enhancement is owned entirely by this outcome.
-
-  Tagging Enforcement is tool-enforced natively in cloud environments (typically through tag policies applied as policy-as-code) but cannot be applied on-device to the OT and legacy assets that cannot carry such tags; for those assets the ownership and classification metadata is maintained on the inventory record reconciled by OT/Legacy Passive Protocol-Aware Discovery rather than on the device itself, which is why Cyber-Physical System (OT/ICS) remains in Deployment Type even though the enforcement mechanism differs there.
 
 ##### Resource Organization
 
@@ -2505,15 +2506,16 @@ Before any baseline, monitoring, or protective control can be applied to an asse
 #### Security Team Visibility
 
 - **Description:** Security Team Visibility grants the security organization the access it needs into the asset-management tooling (the inventory, discovery, and tagging systems Asset Inventory and Discovery and OT/Legacy Passive Protocol-Aware Discovery maintain) and integrates the asset data those systems hold into the broader security-operations workflow. Grant security personnel least-privilege but sufficient read and audit permissions across that tooling, and feed inventory and tagging data into SOC monitoring, vulnerability management, and incident response so asset context is available where security operations act on it. Its job is the last mile: without it, the inventory the sibling outcomes produce stays siloed in the asset-management plane instead of reaching the security organization's day-to-day operations.
-- **NIST Control Mapping:** AC-6(1) (partial)
-- **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
-- **Affected Components:** Identity Lifecycle and Governance, Application/API
+- **NIST Control Mapping:**
+  - **AC-6(1) (partial):** cited for the Security Organization Permissions dimension, authorizing security personnel's access to the security-relevant inventory, discovery, and tagging information, and marked partial because only that access-authorization half of the outcome maps to a discrete control.
+  - **Declined:** no control is claimed for the Operational Security Integration half, which is an organizational and process interface routing asset data into the Operate pillar's SOC, vulnerability-management, and incident-response workflows, and those workflows own their own controls rather than being satisfied here. No 800-53 control cleanly covers that operations-integration interface, so rather than force a plausible-sounding identifier onto scope it does not match, that dimension is left to the Operate pillar's content and only the access-authorization dimension is mapped.
+- **Deployment Type:**
+  - **Cloud, On-Premises, Hybrid, Air-Gapped/Isolated:** security personnel need authorized read and audit access into the asset-management tooling, and that tooling's data needs to reach security operations, wherever the program maintains its inventory, isolated enclaves included.
+  - **Cyber-Physical System (OT/ICS):** omitted. The security-visibility tooling runs in the IT and security-operations management plane rather than on OT/ICS systems, though the OT asset data reconciled by OT/Legacy Passive Protocol-Aware Discovery is among the inventory the security organization gains visibility into.
+- **Affected Components:**
+  - **Identity Lifecycle and Governance:** Security Organization Permissions grants, scopes, and re-reviews the security organization's read and audit rights across the asset-management tooling, which is an access grant governed on the identity plane rather than configured per tool.
+  - **Application/API:** the inventory, discovery, and tagging systems the security organization is granted into, and the interfaces through which Operational Security Integration feeds their data to SOC monitoring, vulnerability management, and incident response.
 - **Security Impact:** Moderate
-- **Supplemental Guidance:** AC-6(1) is cited for the Security Organization Permissions dimension, authorizing security personnel's access to the security-relevant inventory, discovery, and tagging information, and is marked partial because only that access-authorization half of the outcome maps to a discrete control.
-
-  The Operational Security Integration half is an organizational and process interface that routes asset data into the Operate pillar's SOC, vulnerability-management, and incident-response workflows, which own their own controls rather than being satisfied here; no 800-53 control cleanly covers that operations-integration interface, so rather than force a plausible-sounding identifier onto scope it does not match, that dimension is left to the Operate pillar's content and only the access-authorization dimension is mapped.
-
-  Cyber-Physical System (OT/ICS) is excluded from Deployment Type because the security-visibility tooling runs in the IT and security-operations management plane rather than on OT/ICS systems, though the OT asset data reconciled by OT/Legacy Passive Protocol-Aware Discovery is among the inventory the security organization gains visibility into.
 
 ##### Security Organization Permissions
 
