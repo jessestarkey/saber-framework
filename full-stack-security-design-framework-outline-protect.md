@@ -2165,14 +2165,14 @@ Account Management Planning consolidates the account-management determinations p
 
 #### Account Management Plan (AMP)
 
-- **Description:** The Account Management Plan (AMP) is the governing plan-type deliverable for the Identity domain. Identity Platform and Management, User Identity Protection, Non-Person Entity Identity Protection, and Privileged Access Management each hand their determinations, criteria, and procedures to this single authoritative document rather than leaving them scattered across their own outcomes. It is the concrete artifact that operationalizes the program's account-management policy and procedures, giving proofing, credentialing, authentication, lifecycle, elevation, and access-review activities one referenceable source.
-- **NIST Control Mapping:** AC-1 (partial)
-- **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
-- **Affected Components:** Identity Platform
+- **Description:** The Account Management Plan (AMP) is the governing plan-type deliverable for the Identity domain. Identity Platform and Management, User Identity Protection, Non-Person Entity Identity Protection, and Privileged Access Management each hand their determinations, criteria, and procedures to this single authoritative document rather than leaving them scattered across their own outcomes: Identity Assurance Level Determination, Re-Proofing Triggers, and Access Review Scope and Objectives from the first; Phishing-Resistant Authenticator Selection (PIV/CAC/FIDO2) and Session and Token Lifetime Policy from the second; Service Account Creation and Credential Rotation via Maintenance Windows from the third; and Time-Bound Role Eligibility Configuration and Emergency Access Account Creation from the fourth. It is the concrete artifact that operationalizes the program's account-management policy and procedures, giving proofing, credentialing, authentication, lifecycle, elevation, and access-review activities one referenceable source.
+- **NIST Control Mapping:**
+  - **AC-1 (partial):** this outcome operationalizes the account-management slice of the access-control policy-and-procedures requirement, while the broader AC-family policy is satisfied across other domains and the program's governance outcomes. AC-1 has no control enhancements defined in SP 800-53 Rev 5, so the base-control citation is already the maximum available specificity.
+- **Deployment Type:**
+  - **Cloud, On-Premises, Hybrid, Air-Gapped/Isolated:** the AMP is a governing document authored, approved, and periodically revised for the program as a whole, so it is produced wherever the program's identity estate operates, an isolated enclave included.
+- **Affected Components:**
+  - **Identity Platform:** the determinations the plan consolidates govern the platform end to end, spanning proofing and enrollment, credentialing and authentication, account and entitlement lifecycle, privileged elevation, and access review rather than any single sub-value beneath the category.
 - **Security Impact:** Moderate
-- **Supplemental Guidance:** The AMP is the single document into which determinations from across the domain consolidate rather than a plan authored in isolation: Identity Assurance Level Determination and Re-Proofing Triggers (Identity Proofing and Enrollment) and Access Review Scope and Objectives (Access Reviews) record their criteria there from Identity Platform and Management; Phishing-Resistant Authenticator Selection (PIV/CAC/FIDO2) (User Authentication Controls) and Session and Token Lifetime Policy (Continuous Authentication) do so from User Identity Protection; Service Account Creation (Application and Service Account Identities) and Credential Rotation via Maintenance Windows (OT/Legacy Device Identity Controls) do so from Non-Person Entity Identity Protection; and Time-Bound Role Eligibility Configuration (Just in Time Access) and Emergency Access Account Creation (Emergency Access) do so from Privileged Access Management.
-
-  AC-1 is mapped partial because this outcome operationalizes the account-management slice of the access-control policy-and-procedures requirement; the broader AC-family policy is satisfied across other domains and the program's governance outcomes. AC-1 has no control enhancements defined in SP 800-53 Rev 5, so the base-control citation is already the maximum available specificity.
 
 ##### AMP Development and Authoring
 
@@ -2212,11 +2212,13 @@ Account Management Planning consolidates the account-management determinations p
 #### AMP Compliance Verification
 
 - **Description:** AMP Compliance Verification periodically audits identity-platform configuration, PAM tool settings, and account-management procedures across all four of the domain's capabilities against what the AMP documents, surfacing drift between the written policy and what is actually implemented. Where AMP Development and Authoring and AMP Periodic Review and Revision keep the plan document itself current, this outcome keeps the platform honest against that document rather than assuming written policy and live configuration stay in sync on their own.
-- **NIST Control Mapping:** CA-7 (partial)
-- **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
-- **Affected Components:** Identity Platform
+- **NIST Control Mapping:**
+  - **CA-7 (partial):** this outcome owns only the identity/account-management slice of the program's continuous monitoring obligation, verifying that authenticator policy, service-account provisioning, privileged-elevation eligibility, and the other AMP-documented determinations hold true in the live identity platform and PAM tool, while organization-wide continuous monitoring across all control families is owned by the Operate pillar's detection and ConMon capabilities. It consumes the event-level telemetry those Operate capabilities produce (for example Identity Audit Record Coverage Confirmation and Review) as an input for periodic reconciliation rather than generating its own logging pipeline.
+- **Deployment Type:**
+  - **Cloud, On-Premises, Hybrid, Air-Gapped/Isolated:** reconciliation compares the AMP against live identity-platform and PAM tool configuration, which exists wherever the platform is deployed, an isolated enclave included, and the resulting findings are tracked and escalated on the same footing in each.
+- **Affected Components:**
+  - **Identity Platform:** the configuration audited and the findings remediated span the platform's full account-management surface, from the identity provider's own settings through the PAM tool's elevation and emergency-access configuration.
 - **Security Impact:** Moderate
-- **Supplemental Guidance:** CA-7 is mapped partial because this outcome owns only the identity/account-management slice of the program's continuous monitoring obligation, verifying that authenticator policy, service-account provisioning, privileged-elevation eligibility, and the other AMP-documented determinations hold true in the live identity platform and PAM tool, while organization-wide continuous monitoring across all control families is owned by the Operate pillar's detection and ConMon capabilities. This outcome consumes the event-level telemetry those Operate capabilities produce (e.g., Identity Audit Record Coverage Confirmation and Review) as an input for periodic reconciliation rather than generating its own logging pipeline.
 
 ##### AMP-to-Configuration Reconciliation
 
