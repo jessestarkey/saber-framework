@@ -3204,7 +3204,7 @@ Every risk figure the program produces rests on some picture of who would attack
 - **Description:** An indicator the program holds and never shares buys one detection, and an indicator the program accepts without vetting buys a false positive at scale. Join the sharing organizations and information sharing and analysis centers the mission's sector and the program's sponsor support, contribute back what the program's own detections and incidents produce under agreed handling rules, and vet what arrives for provenance, confidence, and relevance before any of it becomes detection content. Hand the surviving set to the Operate pillar in machine-readable form so that curation ends in a feed rather than in a report.
 - **NIST Control Mapping:** PM-16 (partial), PM-16(1) (full), PM-15 (partial)
 - **Deployment Type:** Cloud, On-Premises, Hybrid, Cyber-Physical System (OT/ICS), Air-Gapped/Isolated
-- **Affected Components:** Compute, Storage/Database, Network Infrastructure, Identity Platform, Endpoint/Workstation, Application/API, AI/ML System, OT/ICS Device
+- **Affected Components:** Self-Hosted Third-Party Application (COTS), Security Information and Event Management (SIEM) Platform, Cross-Domain/Boundary Transfer
 - **Security Impact:** Moderate
 - **Supplemental Guidance:** PM-16 is claimed partial for the clause the control writes into its own definition of a threat awareness program, the cross-organization information-sharing capability, and it is the second half of a two-way split with the sibling Threat Intelligence Program, which holds the program itself; both are partial and tracked together on the reservation the Operate pillar's Correlated Threat Detection and Analytics recorded by name for this capability.
 
@@ -3218,7 +3218,7 @@ Every risk figure the program produces rests on some picture of who would attack
 
   All five deployment types are listed, with the isolated case carrying a real difference rather than an exclusion: in an air-gapped enclave both directions of exchange run through the approved transfer path under the Program Security Officer's release process, so the sharing is periodic and reviewed rather than continuous, and the hand-off activity's automation ends at the boundary.
 
-  Every component class is listed because an indicator can describe any surface the program operates, including the model-serving path and the control-system segment, both of which are underrepresented in general-purpose feeds and are therefore the classes the program is most likely to have to contribute rather than consume.
+  Affected Components is narrowed to the platforms the exchange itself runs on rather than to the surfaces an indicator can describe: the structured-format exchange the participation activity stands up and the vetted set is curated on, the detection platform the hand-off activity delivers into, and the approved transfer path both directions run through in an air-gapped enclave, that last sub-value resting on the isolated case alone. The model-serving path and the control-system segment remain underrepresented in general-purpose feeds and are therefore the classes the program is most likely to have to contribute rather than consume, but an indicator describing a surface is not a control acting on one, and those classes are cited by the outcomes that detect and respond on them rather than here, the position the Operate pillar's Automated Incident Creation and Enrichment took for its own incident record.
 
   Security Impact is Moderate: the sharing improves the quality and reach of detections that are built, tuned, and enforced by outcomes carrying their own ratings, and a program without it detects on its own observations alone rather than failing to detect at all.
 
@@ -3272,7 +3272,7 @@ Every risk figure the program produces rests on some picture of who would attack
 
   The structured, machine-readable form is typically STIX bundles delivered over TAXII (or equivalent), consistent with the sibling Inter-Org/ISAC Indicator Sharing Participation's exchange format so that no translation step sits between vetting and ingestion.
 
-  In an air-gapped enclave the delivery runs on the enclave's approved transfer rotation rather than continuously, which is the exception the outcome's Deployment Type records.
+  In an air-gapped enclave the delivery runs on the enclave's approved transfer rotation rather than continuously, which is the exception the outcome's Deployment Type records and the reason its Affected Components cites Cross-Domain/Boundary Transfer, a sub-value no other environment's delivery path reaches.
 
 ### Enterprise Risk Prioritization
 
