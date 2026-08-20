@@ -14012,19 +14012,18 @@ Encryption is only ever as trustworthy as the module that performs it, the key i
 #### FIPS 140 / Approved Cryptographic Module Baseline
 
 - **Description:** Left to their own defaults, platforms negotiate whatever their oldest client still understands, and a library nobody constrained will happily sign with an algorithm deprecated a decade ago. Select the validated cryptographic modules the program is permitted to use, publish the approved algorithms, key lengths, and protocols for each cryptographic use the program has (data at rest, data in transit, and key management), and find and retire the usages that fall outside them. This baseline is the single source every other outcome that encrypts, signs, or authenticates draws its algorithm choices from rather than deciding for itself.
-- **NIST Control Mapping:** SC-13 (full)
-- **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
-- **Affected Components:** Compute, Storage/Database, Application/API, Network Infrastructure
+- **NIST Control Mapping:**
+  - **SC-13 (full):** the framework's only citation of that control, claimed full as the allocation the Data Encryption capability's Encryption Key Ownership and Control recorded when it declined the control and named this outcome by name: the control obliges the organization to determine its cryptographic uses and to implement the type of cryptography required for each, and the three activities here do exactly that, enumerating the uses, binding each to an approved algorithm set and a validated module, and measuring the estate against the result. SC-13 has no control enhancements defined in SP 800-53 Rev 5, so the base-control citation is already the maximum available specificity. Outcomes elsewhere consume this baseline rather than reopening the control: TLS Encryption Enforcement's Minimum TLS Version/Cipher Suite Enforcement Policy and Secure File Transfer and Management Protocols' SSH/RDP Hardening for Remote Management Access both draw their permitted suites from here, and the Application and Artificial Intelligence domains' signing outcomes draw their signature algorithms from the same place.
+  - **Declined:** IA-7 is deliberately not claimed at this outcome. That control governs authentication of an operator to a cryptographic module rather than the selection or inventory of modules, so it is claimed by the sibling HSM and Hardware Root-of-Trust Management, where operator authentication to the module actually occurs.
+- **Deployment Type:**
+  - **Cloud, On-Premises, Hybrid, Air-Gapped/Isolated:** the approved module, algorithm, and protocol baseline governs every cryptographic use the program has wherever it runs, and an isolated enclave needs its own published baseline and its own conformance scanning as much as a connected one does.
+  - **Cyber-Physical System (OT/ICS):** omitted. Fielded controllers and embedded devices generally expose no selectable algorithm set to configure against a baseline, matching the exclusion the Data Encryption capability's outcomes make for the same reason.
+- **Affected Components:**
+  - **Compute:** the hosts and their cryptographic libraries, whose modules are what the validated-module inventory is built from.
+  - **Storage/Database:** the data-at-rest cryptographic use the baseline names, held to the approved algorithms and key lengths rather than to the service's defaults.
+  - **Application/API:** the applications and services that would otherwise select their own algorithms, modes, and protocol versions.
+  - **Network Infrastructure:** the endpoints and devices whose negotiated protocol versions and cipher suites the data-in-transit half of the baseline governs.
 - **Security Impact:** High
-- **Supplemental Guidance:** SC-13 is the framework's only citation of that control and is claimed full, the allocation the Data Encryption capability's Encryption Key Ownership and Control recorded when it declined the control and named this outcome by name: the control obliges the organization to determine its cryptographic uses and to implement the type of cryptography required for each, and the three activities here do exactly that, enumerating the uses, binding each to an approved algorithm set and a validated module, and measuring the estate against the result.
-
-  SC-13 has no control enhancements defined in SP 800-53 Rev 5, so the base-control citation is already the maximum available specificity.
-
-  Outcomes elsewhere consume this baseline rather than reopening the control: TLS Encryption Enforcement's Minimum TLS Version/Cipher Suite Enforcement Policy and Secure File Transfer and Management Protocols' SSH/RDP Hardening for Remote Management Access both draw their permitted suites from here, and the Application and Artificial Intelligence domains' signing outcomes draw their signature algorithms from the same place.
-
-  IA-7 is deliberately not claimed at this outcome: that control governs authentication of an operator to a cryptographic module rather than the selection or inventory of modules, so it is claimed by the sibling HSM and Hardware Root-of-Trust Management, where operator authentication to the module actually occurs.
-
-  Cyber-Physical System (OT/ICS) is excluded from Deployment Type because fielded controllers and embedded devices generally expose no selectable algorithm set to configure against a baseline, matching the exclusion the Data Encryption capability's outcomes make for the same reason.
 
 ##### FIPS 140-Validated Module Selection and Inventory
 
@@ -14075,17 +14074,17 @@ Encryption is only ever as trustworthy as the module that performs it, the key i
 #### Post-Quantum Cryptography Readiness
 
 - **Description:** Public-key cryptography protecting data today is exposed to an adversary willing to capture that traffic now and decrypt it once a cryptographically relevant quantum computer exists, which makes the transition a present design obligation rather than a future one. Inventory where the program depends on quantum-vulnerable public-key algorithms and what the useful life of the data each protects is, plan the sequenced move to CNSA 2.0 algorithms against that inventory, and require new systems to be built so an algorithm can be replaced without rebuilding the system around it. The deliverable is a program that can change algorithms on notice, not a program that has already changed them.
-- **NIST Control Mapping:** None — see Supplemental Guidance
-- **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
-- **Affected Components:** Application/API, Compute, Network Infrastructure, Storage/Database
+- **NIST Control Mapping:** None
+  - **Declined:** no SP 800-53 Rev 5 control cleanly covers post-quantum transition planning. The catalog predates NIST's post-quantum standards and the CNSA 2.0 timeline, and none of its controls describes an algorithm-migration program, an inventory of quantum-vulnerable dependencies, or a crypto-agility design requirement, so rather than force a plausible-sounding identifier onto scope it does not match, this outcome is left unmapped and recorded as forward-looking practice. SC-13 is not re-cited because the sibling FIPS 140 / Approved Cryptographic Module Baseline holds it full and this outcome changes what that baseline will say rather than adding a second determination of cryptographic uses: what is produced here is the migration sequence and the agility requirement, and the approved baseline is where each completed step becomes enforceable. SA-8 is not cited because the security-engineering-principles claim is held by the Application domain's system and services acquisition outcomes rather than reopened for one design property.
+- **Deployment Type:**
+  - **Cloud, On-Premises, Hybrid, Air-Gapped/Isolated:** quantum-vulnerable public-key cryptography is in use wherever the program runs, and the inventory, transition sequence, and agility requirement this outcome produces are planning work that does not depend on connectivity.
+  - **Cyber-Physical System (OT/ICS):** omitted for the same reason the sibling excludes it, fielded equipment offering no algorithm substitution path, though long-lived OT platforms are exactly the population a migration plan should record as unable to transition.
+- **Affected Components:**
+  - **Application/API:** the applications and services whose key exchange, signature verification, and certificate handling are where hardcoded algorithm identifiers foreclose agility.
+  - **Compute:** the hosts and cryptographic libraries the quantum-vulnerable dependency inventory is taken across.
+  - **Network Infrastructure:** the key exchange and handshake negotiation on the wire, which the transition changes and whose larger keys and signatures constrained links have to tolerate.
+  - **Storage/Database:** the long-lived data whose confidentiality lifetime decides how urgent the migration of the algorithm protecting it is.
 - **Security Impact:** Moderate
-- **Supplemental Guidance:** No SP 800-53 Rev 5 control cleanly covers post-quantum transition planning. The catalog predates NIST's post-quantum standards and the CNSA 2.0 timeline, and none of its controls describes an algorithm-migration program, an inventory of quantum-vulnerable dependencies, or a crypto-agility design requirement.
-
-  Rather than force a plausible-sounding identifier onto scope it does not match, this outcome is left unmapped and recorded as forward-looking practice: SC-13 is not re-cited because the sibling FIPS 140 / Approved Cryptographic Module Baseline holds it full and this outcome changes what that baseline will say rather than adding a second determination of cryptographic uses, and SA-8 is not cited because the security-engineering-principles claim is held by the Application domain's system and services acquisition outcomes rather than reopened for one design property.
-
-  The practical relationship between the two siblings is worth stating plainly: this outcome produces the migration sequence and the agility requirement, and the approved baseline is where each completed step becomes enforceable.
-
-  Cyber-Physical System (OT/ICS) is excluded from Deployment Type for the same reason the sibling excludes it, fielded equipment offering no algorithm substitution path, though long-lived OT platforms are exactly the population a migration plan should record as unable to transition.
 
 ##### Cryptographic Inventory for PQC Migration
 
@@ -14138,17 +14137,18 @@ Encryption is only ever as trustworthy as the module that performs it, the key i
 #### Key Management Policies and Infrastructure
 
 - **Description:** Key material spread across per-service key stores gives the program as many key management practices as it has services, and none of them can be audited, rotated, or revoked centrally. Stand up the centralized key management service the program's workloads draw their keys from, and select the service tier that meets the protection level, availability, and throughput the program's key uses require. This outcome establishes and operates the key management infrastructure itself, leaving what runs on top of it to the sibling Key Lifecycle Automation.
-- **NIST Control Mapping:** SC-12 (partial)
-- **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
-- **Affected Components:** Secrets Vault, Compute, Application/API, Directory/Platform Core Infrastructure
+- **NIST Control Mapping:**
+  - **SC-12 (partial):** claimed for the establishment half of the control, the allocation the Data Encryption capability's Encryption Key Ownership and Control set out when it claimed the base partial for the requirements-determination half and named this outcome and the sibling Key Lifecycle Automation as holding the establishing and managing half; the three claims are tracked together and none is independently sufficient. The split between the two claims made in this capability is by subject: what is established here is the infrastructure keys are generated in, stored in, and served from, while the generation, rotation, distribution, and destruction that run against that infrastructure over a key's life are Key Lifecycle Automation's.
+  - **Declined:** the base is cited alongside, rather than in place of, the enhancements this capability claims elsewhere, so none of them is reopened here: SC-12(1) belongs to Key Lifecycle Automation's Key Escrow and Recovery Procedures and SC-12(2), SC-12(3), and SC-12(6) to HSM and Hardware Root-of-Trust Management, each of which describes a property of the key material rather than the standing up of the service that holds it.
+- **Deployment Type:**
+  - **Cloud, On-Premises, Hybrid, Air-Gapped/Isolated:** workloads need a central key service wherever they run, and an enclave that cannot reach an external one stands up its own under a documented boundary rather than going without.
+  - **Cyber-Physical System (OT/ICS):** omitted. Fielded control equipment holds no key material the program provisions through this service, the same exclusion Encryption Key Ownership and Control records.
+- **Affected Components:**
+  - **Secrets Vault:** the key management service this outcome stands up and selects a tier for.
+  - **Compute:** the hosts and dedicated capacity the service runs on, whose regional or enclave-level redundancy decides whether a key service outage becomes a data outage.
+  - **Application/API:** the workloads that obtain and use keys through the central service rather than through local key stores.
+  - **Directory/Platform Core Infrastructure:** the identity platform the service authenticates against and the logging pipeline its key-operation records are written to.
 - **Security Impact:** High
-- **Supplemental Guidance:** SC-12 is claimed partial for the establishment half of the control, the allocation the Data Encryption capability's Encryption Key Ownership and Control set out when it claimed the base partial for the requirements-determination half and named this outcome and the sibling Key Lifecycle Automation as holding the establishing and managing half; the three claims are tracked together and none is independently sufficient.
-
-  The split between the two claims made in this capability is by subject: what is established here is the infrastructure keys are generated in, stored in, and served from, while the generation, rotation, distribution, and destruction that run against that infrastructure over a key's life are Key Lifecycle Automation's.
-
-  The base is cited alongside, rather than in place of, the enhancements this capability claims elsewhere, since SC-12(1) belongs to Key Lifecycle Automation's Key Escrow and Recovery Procedures and SC-12(2), SC-12(3), and SC-12(6) to HSM and Hardware Root-of-Trust Management, each of which describes a property of the key material rather than the standing up of the service that holds it.
-
-  Cyber-Physical System (OT/ICS) is excluded from Deployment Type because fielded control equipment holds no key material the program provisions through this service, the same exclusion Encryption Key Ownership and Control records.
 
 ##### Centralized Key Management Infrastructure
 
@@ -14183,21 +14183,19 @@ Encryption is only ever as trustworthy as the module that performs it, the key i
 #### HSM and Hardware Root-of-Trust Management
 
 - **Description:** A key generated in software can be copied by anyone who reaches the memory holding it, and no policy above that layer changes the fact. Deploy the hardware security modules that generate and hold the program's most consequential keys so the private material never exists outside the module's boundary, use hardware roots of trust to generate and attest keys where the platform provides them, and control and record who is authenticated to those modules and what they did there. This is the hardware floor beneath the rest of the capability's key management.
-- **NIST Control Mapping:** SC-28(3) (full), SC-12(2) (partial), SC-12(3) (partial), SC-12(6) (partial), IA-7 (partial)
-- **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
-- **Affected Components:** Cryptographic Hardware/HSM, Secrets Vault, Application/API
+- **NIST Control Mapping:**
+  - **SC-28(3) (full):** the framework's only citation of that enhancement, the allocation the Data Encryption capability recorded twice: Default Data at Rest Encryption declined it on the stated reasoning that protected storage for key material is this capability's infrastructure rather than that outcome's default, and Encryption Key Ownership and Control repeated the reservation by name. It is full because the hardware-protected key store this outcome deploys is the protected storage the enhancement asks for, and the sibling Key Management Policies and Infrastructure's software key stores derive their protection from it through the tier selected in Vault Service Tier Selection rather than constituting a second, separately-claimed store.
+  - **SC-12(2) (partial), SC-12(3) (partial):** claimed for the production of symmetric and asymmetric keys inside validated hardware, the enhancements Encryption Key Ownership and Control left available to the capability implementing them; they are partial because the control and distribution those enhancements also require are exercised over a key's life by the sibling Key Lifecycle Automation, and the claims are tracked together.
+  - **SC-12(6) (partial):** claimed for the program's physical retention of key material used by externally provided services, with the determination of which data held by an external provider requires program-controlled keys made by Encryption Key Ownership and Control under its own SC-12 (partial) claim, the two tracked together.
+  - **IA-7 (partial):** the framework's only citation of that control, claimed because HSM Access Control and Audit Logging implements exactly the authentication of an operator to a cryptographic module and the verification that the operator holds the role being assumed; it is partial because the program's software cryptographic modules authenticate their callers through the identity platform and the key management service's own access policy rather than through a module-level operator role, and the sibling FIPS 140 / Approved Cryptographic Module Baseline expressly declined the control for that reason.
+- **Deployment Type:**
+  - **Cloud, On-Premises, Hybrid, Air-Gapped/Isolated:** the program's most consequential keys need a hardware boundary wherever they are generated and held, whether that is an appliance in a rack or a dedicated cloud HSM instance.
+  - **Cyber-Physical System (OT/ICS):** omitted. Fielded equipment does not participate in the program's hardware key infrastructure.
+- **Affected Components:**
+  - **Cryptographic Hardware/HSM:** the modules and platform roots of trust this outcome deploys, provisions through a witnessed ceremony, and controls operator access to.
+  - **Secrets Vault:** the key management service bound to those modules so keys designated for hardware protection are generated and retained inside the module boundary.
+  - **Application/API:** the workloads that consume hardware-held keys and the attestation evidence that a given key was generated in, and remains resident in, that hardware.
 - **Security Impact:** High
-- **Supplemental Guidance:** SC-28(3) is claimed full and is the framework's only citation of that enhancement, the allocation the Data Encryption capability recorded twice: Default Data at Rest Encryption declined it on the stated reasoning that protected storage for key material is this capability's infrastructure rather than that outcome's default, and Encryption Key Ownership and Control repeated the reservation by name.
-
-  It is full because the hardware-protected key store this outcome deploys is the protected storage the enhancement asks for, and the sibling Key Management Policies and Infrastructure's software key stores derive their protection from it through the tier selected in Vault Service Tier Selection rather than constituting a second, separately-claimed store.
-
-  SC-12(2) and SC-12(3) are claimed partial for the production of symmetric and asymmetric keys inside validated hardware, the enhancements Encryption Key Ownership and Control left available to the capability implementing them; they are partial because the control and distribution those enhancements also require are exercised over a key's life by the sibling Key Lifecycle Automation, and the claims are tracked together.
-
-  SC-12(6) is claimed partial for the program's physical retention of key material used by externally provided services, with the determination of which data held by an external provider requires program-controlled keys made by Encryption Key Ownership and Control under its own SC-12 (partial) claim, the two tracked together.
-
-  IA-7 is the framework's only citation of that control and is claimed partial because HSM Access Control and Audit Logging implements exactly the authentication of an operator to a cryptographic module and the verification that the operator holds the role being assumed; it is partial because the program's software cryptographic modules authenticate their callers through the identity platform and the key management service's own access policy rather than through a module-level operator role, and the sibling FIPS 140 / Approved Cryptographic Module Baseline expressly declined the control for that reason.
-
-  Cyber-Physical System (OT/ICS) is excluded from Deployment Type because fielded equipment does not participate in the program's hardware key infrastructure.
 
 ##### HSM Deployment and Provisioning
 
@@ -14248,17 +14246,18 @@ Encryption is only ever as trustworthy as the module that performs it, the key i
 #### Key Lifecycle Automation
 
 - **Description:** Rotation performed by hand happens late, happens inconsistently, and eventually stops happening altogether, while key material nobody can recover is a data loss waiting for the day it is needed. Automate rotation on the cadence each key's use requires, structure the program's keys into a hierarchy with a defined path for customer-supplied key material, provision and configure the customer-managed keys the encryption decisions call for, and establish the escrow and recovery procedures that keep encrypted information reachable when key material is lost. This is the operational life of the key material the sibling infrastructure outcomes create and hold.
-- **NIST Control Mapping:** SC-12 (partial), SC-12(1) (full)
-- **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
-- **Affected Components:** Storage/Database, Compute, Application/API
+- **NIST Control Mapping:**
+  - **SC-12 (partial):** claimed for the managing half of the control, the second of the two claims the Data Encryption capability's Encryption Key Ownership and Control assigned to this capability when it named this outcome, its CMK Provisioning and Configuration activity, and the sibling Key Management Policies and Infrastructure as holding the establishing and managing side; the sibling holds the infrastructure and this outcome holds the rotation, distribution, and destruction that run against it, and all three claims are tracked together with the requirements-determination claim that outcome retains.
+  - **SC-12(1) (full):** the framework's only citation of that enhancement, left available by name in Encryption Key Ownership and Control's guidance: Key Escrow and Recovery Procedures is exactly the maintenance of information availability in the event of key loss the enhancement describes, and no part of that obligation is held elsewhere.
+  - **Declined:** IA-5(6) is not claimed here. The rotation this outcome performs is deliberately distinct from the Identity domain's Automated Secret Rotation (Secrets and Credentials Protection), which rotates non-person-entity authenticators stored in the vault under that enhancement; what is rotated here is cryptographic key material, and the two run on separate cadences against separate objects even where they share a vault.
+- **Deployment Type:**
+  - **Cloud, On-Premises, Hybrid, Air-Gapped/Isolated:** rotation cadences, key hierarchy, customer-managed key provisioning, and escrow attach to key material wherever the program holds it.
+  - **Cyber-Physical System (OT/ICS):** omitted on the same basis as the sibling outcomes, fielded equipment holding no key material this lifecycle runs against.
+- **Affected Components:**
+  - **Storage/Database:** the stores and databases bound to a customer-managed key by data class, and the population a re-encryption has to be scheduled across when a key rotates.
+  - **Compute:** the workloads encrypting under the keys this outcome provisions, rotates, and escrows.
+  - **Application/API:** the applications that must resolve a key by identifier rather than by pinned version for rotation to be safe.
 - **Security Impact:** High
-- **Supplemental Guidance:** SC-12 is claimed partial for the managing half of the control, the second of the two claims the Data Encryption capability's Encryption Key Ownership and Control assigned to this capability when it named this outcome, its CMK Provisioning and Configuration activity, and the sibling Key Management Policies and Infrastructure as holding the establishing and managing side; the sibling holds the infrastructure and this outcome holds the rotation, distribution, and destruction that run against it, and all three claims are tracked together with the requirements-determination claim that outcome retains.
-
-  SC-12(1) is claimed full and is the framework's only citation of that enhancement, left available by name in Encryption Key Ownership and Control's guidance: Key Escrow and Recovery Procedures is exactly the maintenance of information availability in the event of key loss the enhancement describes, and no part of that obligation is held elsewhere.
-
-  The rotation this outcome performs is deliberately distinct from the Identity domain's Automated Secret Rotation (Secrets and Credentials Protection), which rotates non-person-entity authenticators stored in the vault under IA-5(6); what is rotated here is cryptographic key material, and the two run on separate cadences against separate objects even where they share a vault.
-
-  Cyber-Physical System (OT/ICS) is excluded from Deployment Type on the same basis as the sibling outcomes.
 
 ##### Automated Key Rotation
 
@@ -14325,17 +14324,17 @@ Encryption is only ever as trustworthy as the module that performs it, the key i
 #### Key Access Separation of Duties
 
 - **Description:** Concentrating the ability to authorize a key operation and the ability to perform it in one person makes every other key control conditional on that person's intent. Separate the roles that manage keys, use keys, and audit key use so no single identity holds more than one of them, and monitor key operations so that use of those privileged functions leaves a record independent of whoever performed it. The separation is what makes the record meaningful, since an operator who can also alter the logging configuration has not been audited.
-- **NIST Control Mapping:** AC-5 (partial), AC-6(9) (partial)
-- **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
-- **Affected Components:** Privileged Access Management, Secrets Vault, Cryptographic Hardware/HSM
+- **NIST Control Mapping:**
+  - **AC-5 (partial):** claimed for one specific separation, that the identity authorizing or requesting a cryptographic key operation is not the identity that performs it and neither is the identity that audits it. This is a further, distinct slice of a control the framework has already split by subject: the Application domain's Approver and Reviewer Audit Log holds AC-5 (partial) for the separation of the approving identity from the authoring identity on a code change, and its guidance records that the Identity domain's administrative role separations are claimed there under AC-6 rather than under AC-5; what is added here is the key custodian separation, which neither of those covers, and the claims are tracked together. The role definitions this outcome binds to key permissions are drawn from the Identity domain's Privileged Access Control rather than defined again, and elevation into a key custodian role runs through Just in Time Access on that domain's existing terms.
+  - **AC-6(9) (partial):** the framework's only citation of that enhancement, claimed for the logging of privileged key operations specifically, the estate-wide logging of privileged function execution across the program's other administrative surfaces being an Operate pillar obligation rather than one satisfied here.
+- **Deployment Type:**
+  - **Cloud, On-Premises, Hybrid, Air-Gapped/Isolated:** the manage, use, and audit roles are separated in whichever key management service and identity platform the program operates, an isolated enclave included.
+  - **Cyber-Physical System (OT/ICS):** omitted. The key roles this outcome separates exist only in the program's key management infrastructure.
+- **Affected Components:**
+  - **Privileged Access Management:** the role assignments and elevation path through which the custodian, user, and auditor separations are held.
+  - **Secrets Vault:** the key management service whose permissions carry the separation and whose operations and administrative actions are logged.
+  - **Cryptographic Hardware/HSM:** the modules whose own audit records are folded into the same monitoring, so administrative action taken at the hardware layer is visible alongside action taken through the service.
 - **Security Impact:** High
-- **Supplemental Guidance:** AC-5 is claimed partial for one specific separation, that the identity authorizing or requesting a cryptographic key operation is not the identity that performs it and neither is the identity that audits it. This is a further, distinct slice of a control the framework has already split by subject: the Application domain's Approver and Reviewer Audit Log holds AC-5 (partial) for the separation of the approving identity from the authoring identity on a code change, and its guidance records that the Identity domain's administrative role separations are claimed there under AC-6 rather than under AC-5; what is added here is the key custodian separation, which neither of those covers, and the claims are tracked together.
-
-  AC-6(9) is the framework's only citation of that enhancement and is claimed partial for the logging of privileged key operations specifically, the estate-wide logging of privileged function execution across the program's other administrative surfaces being an Operate pillar obligation rather than one satisfied here.
-
-  The role definitions this outcome binds to key permissions are drawn from the Identity domain's Privileged Access Control rather than defined again, and elevation into a key custodian role runs through Just in Time Access on that domain's existing terms.
-
-  Cyber-Physical System (OT/ICS) is excluded from Deployment Type because the key roles this outcome separates exist only in the program's key management infrastructure.
 
 ##### Separation of Duties Enforcement
 
@@ -14368,17 +14367,17 @@ Encryption is only ever as trustworthy as the module that performs it, the key i
 #### Certificate Policies and Integration
 
 - **Description:** Every mutual TLS handshake, signed artifact, and certificate-authenticated service account in the program presupposes something that issued the certificate and can be trusted to have checked who was asking. Stand up the certificate management infrastructure that issues, stores, and distributes the program's certificates, and integrate it with the internal and external certificate authorities that anchor them, defining which authority issues for which purpose. This outcome is the source of the certificates other domains consume, and it establishes the issuance side of the program's PKI rather than any one relying party's trust configuration.
-- **NIST Control Mapping:** SC-17 (partial)
-- **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
-- **Affected Components:** PKI/Certificate Authority, Application/API, Cryptographic Hardware/HSM, Network Infrastructure
+- **NIST Control Mapping:**
+  - **SC-17 (partial):** claimed for the issuance and certificate-authority integration slice of the control, one of three the framework splits by subject: the Identity domain's Server and Services Authentication holds SC-17 (partial) through its Client Application Certificate Trust activity for the relying party's selection of trust anchors and acceptable client certificates, the sibling Certificate Lifecycle and Revocation holds it for revocation and status publication, and this outcome holds the issuing infrastructure and the authority relationships behind it; the three are tracked together and none is independently sufficient. That allocation was set by the Identity domain rather than assumed here: Server and Services Authentication's guidance states the issuance, distribution, and lifecycle of those certificates are owned by the Data domain's key management, and Certificate-Based Credentials (Application and Service Account Identities) makes the same statement for the service-account certificates it issues under IA-5(2).
+- **Deployment Type:**
+  - **Cloud, On-Premises, Hybrid, Air-Gapped/Isolated:** every environment running mutual TLS, signed artifacts, or certificate-authenticated service accounts needs an issuing authority and a certificate service behind it, an enclave operating its own rather than chaining to an external one.
+  - **Cyber-Physical System (OT/ICS):** omitted. The constrained certificate lifecycle for OT and legacy devices is owned by the Identity domain's OT/Legacy Device Identity Controls, which adapts issuance to what those devices can hold.
+- **Affected Components:**
+  - **PKI/Certificate Authority:** the issuing and chained-to authorities, the trust relationships between them, and the certificate profiles and issuance policy this outcome defines.
+  - **Application/API:** the certificate management service itself and the applications and service accounts it issues to.
+  - **Cryptographic Hardware/HSM:** the private keys this infrastructure's certificate authorities sign with are held here under the sibling HSM and Hardware Root-of-Trust Management rather than in the certificate service's own software store, and the signature algorithms and key lengths it issues under come from the approved cryptographic baseline rather than the service's defaults.
+  - **Network Infrastructure:** the endpoints and gateways that present the certificates this infrastructure issues and distributes.
 - **Security Impact:** High
-- **Supplemental Guidance:** SC-17 is claimed partial for the issuance and certificate-authority integration slice of the control, one of three the framework splits by subject: the Identity domain's Server and Services Authentication holds SC-17 (partial) through its Client Application Certificate Trust activity for the relying party's selection of trust anchors and acceptable client certificates, the sibling Certificate Lifecycle and Revocation holds it for revocation and status publication, and this outcome holds the issuing infrastructure and the authority relationships behind it; the three are tracked together and none is independently sufficient.
-
-  That allocation was set by the Identity domain rather than assumed here: Server and Services Authentication's guidance states the issuance, distribution, and lifecycle of those certificates are owned by the Data domain's key management, and Certificate-Based Credentials (Application and Service Account Identities) makes the same statement for the service-account certificates it issues under IA-5(2).
-
-  The private keys this infrastructure's certificate authorities sign with are held under the sibling HSM and Hardware Root-of-Trust Management rather than in the certificate service's own software store, and the signature algorithms and key lengths it issues under come from the approved cryptographic baseline.
-
-  Cyber-Physical System (OT/ICS) is excluded from Deployment Type because the constrained certificate lifecycle for OT and legacy devices is owned by the Identity domain's OT/Legacy Device Identity Controls, which adapts issuance to what those devices can hold.
 
 ##### Certificate Management Infrastructure
 
@@ -14411,15 +14410,16 @@ Encryption is only ever as trustworthy as the module that performs it, the key i
 #### Automated Certificate Renewal
 
 - **Description:** Certificate outages are almost never caused by a decision; they are caused by a renewal nobody was assigned and a binding nobody updated. Automate the renewal of the program's certificates ahead of expiry and the rebinding of the renewed certificate into the services presenting it, so that neither step depends on an operator noticing a date. This is the mechanism that makes the short validity periods the program's issuance policy sets operationally survivable.
-- **NIST Control Mapping:** None — see Supplemental Guidance
-- **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
-- **Affected Components:** Application/API, Virtual Machine/Server, Load Balancer/Reverse Proxy/API Gateway
+- **NIST Control Mapping:** None
+  - **Declined:** this outcome does not independently satisfy a distinct NIST control. SC-17 is held partial by the sibling Certificate Policies and Integration for issuance and certificate-authority integration and by the sibling Certificate Lifecycle and Revocation for revocation and status publication, and renewal is the mechanism that carries out what those two outcomes decide rather than a further slice of the control's substance; per the Full vs. Partial Satisfaction rule (Control Mapping Methodology §5.2.4), an outcome that delivers an already-claimed control's decisions rather than contributing new control satisfaction is not re-cited, the same disposition the Identity domain's Single Sign on (SSO) records. The Data Encryption capability's TLS Certificate Deployment Across Data Services names this outcome as owning the renewal and binding machinery for the certificates it installs, which is the relationship this outcome exists to serve.
+- **Deployment Type:**
+  - **Cloud, On-Premises, Hybrid, Air-Gapped/Isolated:** certificates expire on the same schedule in every environment, and an enclave without an external renewal path runs the certificate service's native renewal against its own authority.
+  - **Cyber-Physical System (OT/ICS):** omitted. Certificate lifecycle for OT and legacy devices is bound to the maintenance windows the Identity domain's OT/Legacy Device Identity Controls governs rather than to an automated renewal agent.
+- **Affected Components:**
+  - **Application/API:** the services whose certificates are renewed and which have to pick up and present the renewed copy rather than the expired one still in memory.
+  - **Virtual Machine/Server:** the hosts carrying the renewal agent and the certificate stores it writes to.
+  - **Load Balancer/Reverse Proxy/API Gateway:** the terminating tier where the renewed certificate most often fails to be rebound, and where a reload cannot always be taken without dropping connections.
 - **Security Impact:** Moderate
-- **Supplemental Guidance:** This outcome does not independently satisfy a distinct NIST control. SC-17 is held partial by the sibling Certificate Policies and Integration for issuance and certificate-authority integration and by the sibling Certificate Lifecycle and Revocation for revocation and status publication, and renewal is the mechanism that carries out what those two outcomes decide rather than a further slice of the control's substance; per the Full vs. Partial Satisfaction rule (Control Mapping Methodology §5.2.4), an outcome that delivers an already-claimed control's decisions rather than contributing new control satisfaction is not re-cited, the same disposition the Identity domain's Single Sign on (SSO) records.
-
-  The Data Encryption capability's TLS Certificate Deployment Across Data Services names this outcome as owning the renewal and binding machinery for the certificates it installs, which is the relationship this outcome exists to serve.
-
-  Cyber-Physical System (OT/ICS) is excluded from Deployment Type because certificate lifecycle for OT and legacy devices is bound to the maintenance windows the Identity domain's OT/Legacy Device Identity Controls governs rather than to an automated renewal agent.
 
 ##### Automated Renewal Configuration
 
@@ -14456,17 +14456,18 @@ Encryption is only ever as trustworthy as the module that performs it, the key i
 #### Certificate Lifecycle and Revocation
 
 - **Description:** A certificate is trusted until something authoritative says otherwise, and a program that cannot see what it has issued cannot know what it needs to withdraw. Watch the program's certificates for approaching expiry, unexpected issuance, and configuration that will fail validation, maintain an inventory and a view of that estate that shows what exists and what is at risk, and operate the procedures that revoke a certificate and publish its status where relying parties will actually check. Revocation is the half of the lifecycle that only matters after something has gone wrong, which is why it is built before it is needed.
-- **NIST Control Mapping:** SC-17 (partial)
-- **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
-- **Affected Components:** Application/API, Virtual Machine/Server, Network Infrastructure, PKI/Certificate Authority
+- **NIST Control Mapping:**
+  - **SC-17 (partial):** claimed for the revocation and status-publication slice, the third of the three subject slices the framework splits that control into alongside the sibling Certificate Policies and Integration's issuance and certificate-authority claim and the Identity domain's Server and Services Authentication claim for a relying party's trust-anchor configuration; the three are tracked together and none is independently sufficient. The status infrastructure this outcome publishes is what the Identity domain's Credential Status Checking (OCSP/CRL) queries and what External Credential Validation and Revocation Checking checks externally issued credentials against, so a revocation performed here is only effective to the extent those checks are enabled at the relying parties.
+  - **Declined:** IA-5(2) is not claimed. The public key-based authentication enhancement is held by the Identity domain's credential outcomes, and what is contributed here is the revocation state their validation consumes rather than a second claim on the authentication itself.
+- **Deployment Type:**
+  - **Cloud, On-Premises, Hybrid, Air-Gapped/Isolated:** the certificate estate is watched and revocation status published wherever the program issues and presents certificates, an enclave distributing that status through offline CRLs or locally cached data.
+  - **Cyber-Physical System (OT/ICS):** omitted on the same basis as the sibling issuance outcome, OT and legacy certificate lifecycle being owned by OT/Legacy Device Identity Controls.
+- **Affected Components:**
+  - **Application/API:** the services whose presented certificates are watched for approaching expiry, weak or non-compliant profiles, and chain or hostname faults.
+  - **Virtual Machine/Server:** the hosts carrying self-signed, vendor-supplied, and directly obtained certificates the issuing service has no record of, which are the unmanaged population the inventory measures.
+  - **Network Infrastructure:** the endpoints scanned for what they actually present rather than for what the issuing service believes they hold.
+  - **PKI/Certificate Authority:** the authorities that perform a revocation and the CRL and OCSP responders that publish its status within the defined interval.
 - **Security Impact:** High
-- **Supplemental Guidance:** SC-17 is claimed partial for the revocation and status-publication slice, the third of the three subject slices the framework splits that control into alongside the sibling Certificate Policies and Integration's issuance and certificate-authority claim and the Identity domain's Server and Services Authentication claim for a relying party's trust-anchor configuration; the three are tracked together and none is independently sufficient.
-
-  The status infrastructure this outcome publishes is what the Identity domain's Credential Status Checking (OCSP/CRL) queries and what External Credential Validation and Revocation Checking checks externally issued credentials against, so a revocation performed here is only effective to the extent those checks are enabled at the relying parties.
-
-  IA-5(2) is not claimed: the public key-based authentication enhancement is held by the Identity domain's credential outcomes, and what is contributed here is the revocation state their validation consumes rather than a second claim on the authentication itself.
-
-  Cyber-Physical System (OT/ICS) is excluded from Deployment Type on the same basis as the sibling issuance outcome, OT and legacy certificate lifecycle being owned by OT/Legacy Device Identity Controls.
 
 ##### Certificate Monitoring and Alerting
 
@@ -14515,19 +14516,18 @@ Encryption is only ever as trustworthy as the module that performs it, the key i
 #### Secrets Vault Access Controls
 
 - **Description:** The vault is where the program concentrates the credentials and key material that reach everything else, which makes its own access policy the highest-leverage authorization decision in the domain. Configure the vault's access policy so each principal reaches only the secrets and key operations its function requires, and give workloads a path to the vault based on platform-native identity and time-bounded elevation rather than a standing credential that has to be stored somewhere first. A vault reached by a long-lived credential in a configuration file has relocated the problem rather than solved it.
-- **NIST Control Mapping:** AC-6(1) (partial)
-- **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
-- **Affected Components:** Cloud Workload/Native Platform Identity, Privileged Access Management, Application/API, Secrets Vault
+- **NIST Control Mapping:**
+  - **AC-6(1) (partial):** claimed for the authorization of access to the vault's security functions and to the cryptographic key management information it holds, which the control names expressly as security-relevant information. This is a further subject slice of an enhancement the framework already claims once, the Device and Infrastructure domain's Security Team Visibility holding it for the security organization's authorized access to asset inventory, discovery, and tagging information; the two are disjoint by subject and tracked together.
+  - **Declined:** AC-3(7) is deliberately not claimed. The Identity domain's Non-Privileged Access Control and Privileged Access Control hold that enhancement jointly for the two halves of the program's role model and state that they are tracked together to satisfy it, and what this outcome does is bind vault resources to roles that model already defines rather than establish a third role model.
+- **Deployment Type:**
+  - **Cloud, On-Premises, Hybrid, Air-Gapped/Isolated:** the vault concentrates the credentials and key material that reach everything else in every environment it is deployed to, and its access policy is the authorization decision that has to be right in each of them.
+  - **Cyber-Physical System (OT/ICS):** omitted. OT and legacy devices do not authenticate to the program's vault.
+- **Affected Components:**
+  - **Cloud Workload/Native Platform Identity:** the platform-native identity a workload presents to the vault, established by the Identity domain's Cloud Workload Identities rather than by a parallel local identity store the vault maintains itself.
+  - **Privileged Access Management:** the time-bounded elevation through which human access to vault secrets and key operations is obtained, which is Just in Time Access's on that domain's existing terms rather than a standing assignment held here.
+  - **Application/API:** the workloads whose reach into the vault is scoped to the specific secrets, keys, and operations their function requires.
+  - **Secrets Vault:** the service whose access policy, layout, and permission granularity this outcome configures.
 - **Security Impact:** High
-- **Supplemental Guidance:** AC-6(1) is claimed partial for the authorization of access to the vault's security functions and to the cryptographic key management information it holds, which the control names expressly as security-relevant information.
-
-  This is a further subject slice of an enhancement the framework already claims once, the Device and Infrastructure domain's Security Team Visibility holding it for the security organization's authorized access to asset inventory, discovery, and tagging information; the two are disjoint by subject and tracked together.
-
-  AC-3(7) is deliberately not claimed: the Identity domain's Non-Privileged Access Control and Privileged Access Control hold that enhancement jointly for the two halves of the program's role model and state that they are tracked together to satisfy it, and what this outcome does is bind vault resources to roles that model already defines rather than establish a third role model.
-
-  The identities this policy authorizes come from the Identity domain rather than from the vault's own user store, with workload identities from Cloud Workload Identities and elevation from Just in Time Access, so a vault maintaining a parallel local identity store is the condition to remove rather than to configure.
-
-  Cyber-Physical System (OT/ICS) is excluded from Deployment Type because OT and legacy devices do not authenticate to the program's vault.
 
 ##### Secrets Vault Access Policy Configuration
 
@@ -14564,17 +14564,18 @@ Encryption is only ever as trustworthy as the module that performs it, the key i
 #### Secrets Vault Network Security Hardening
 
 - **Description:** A vault whose access policy is correct but whose management endpoint answers from the public internet has left an attacker free to attempt authentication continuously from anywhere. Place the vault behind a private endpoint and restrict its firewall to the networks and services with a reason to reach it, then disable the public path entirely so the private route is the only route rather than the preferred one. Network isolation here is defense in depth beneath the access policy, not a substitute for it.
-- **NIST Control Mapping:** SC-7(21) (partial)
-- **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
-- **Affected Components:** Private Connectivity/Dedicated Circuit, Application/API, Identity Platform
+- **NIST Control Mapping:**
+  - **SC-7(21) (partial):** claimed for the isolation of the program's key and secrets infrastructure as a system component, which is what the enhancement describes: employing boundary protection to isolate a defined component supporting a defined function. It is a second subject slice of an enhancement the Network and Environment domain's Network Topology Design and Subnet Allocation and Segmentation Plan already claims partial for the mission-differentiated isolation of high-risk workload classes into their own macro boundaries; that claim governs how the program's network is divided, this one governs the isolation of a single named service whose compromise reaches every other, and the two are tracked together.
+  - **Declined:** the general boundary-protection base SC-7 is not reopened, being held by that same outcome for the program's overall boundary architecture, and what is added here is specific to the vault rather than a further statement about the network.
+- **Deployment Type:**
+  - **Cloud, On-Premises, Hybrid:** the vault is placed behind a private endpoint and its firewall restricted to the networks and services with a reason to reach it wherever the service is hosted, with the public path then disabled entirely.
+  - **Air-Gapped/Isolated:** retained rather than excluded, because a vault inside an enclave is still reachable from more of that enclave than it should be until its firewall says otherwise.
+  - **Cyber-Physical System (OT/ICS):** omitted. OT network isolation is governed by the IT/OT zone and conduit segmentation the Network and Environment domain owns.
+- **Affected Components:**
+  - **Private Connectivity/Dedicated Circuit:** the private endpoint and its private name resolution, which become the only route to the vault once public network access is disabled.
+  - **Application/API:** the vault's own service and management endpoints, and the workloads and pipelines whose sources the firewall has to admit by exception rather than by default.
+  - **Identity Platform:** the platform services the vault is integrated with, whose trusted-services exemptions in the vault firewall deserve individual scrutiny rather than a broad allowance.
 - **Security Impact:** High
-- **Supplemental Guidance:** SC-7(21) is claimed partial for the isolation of the program's key and secrets infrastructure as a system component, which is what the enhancement describes: employing boundary protection to isolate a defined component supporting a defined function.
-
-  It is a second subject slice of an enhancement the Network and Environment domain's Network Topology Design and Subnet Allocation and Segmentation Plan already claims partial for the mission-differentiated isolation of high-risk workload classes into their own macro boundaries; that claim governs how the program's network is divided, this one governs the isolation of a single named service whose compromise reaches every other, and the two are tracked together.
-
-  The general boundary-protection base SC-7 is not reopened, being held by that same outcome for the program's overall boundary architecture, and what is added here is specific to the vault rather than a further statement about the network.
-
-  Cyber-Physical System (OT/ICS) is excluded from Deployment Type because OT network isolation is governed by the IT/OT zone and conduit segmentation the Network and Environment domain owns; Air-Gapped/Isolated is retained because a vault inside an enclave is still reachable from more of that enclave than it should be until its firewall says otherwise.
 
 ##### Secrets Vault Private Endpoint and Firewall
 
@@ -14609,17 +14610,17 @@ Encryption is only ever as trustworthy as the module that performs it, the key i
 #### Secrets Vault Protection and Monitoring
 
 - **Description:** The vault can be lost as completely by deletion as by compromise, and either loss takes with it the key material every encrypted store depends on. Enable the recovery window and purge protection that make deletion of the vault or its contents reversible for a defined period and resistant to an attacker or an operator acting alone, and monitor the vault service itself for the access patterns, configuration changes, and threat signals that indicate it is under attack. What is watched here is the vault infrastructure, not the behavior of the non-person entities consuming secrets from it.
-- **NIST Control Mapping:** SI-4 (partial)
-- **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
-- **Affected Components:** Secrets Vault, Application/API, Identity Platform
+- **NIST Control Mapping:**
+  - **SI-4 (partial):** claimed for monitoring of the vault and key management infrastructure, a further subject slice of a control the framework splits across many domains by the surface each monitors rather than claiming once at the base. It completes a division the Identity domain stated in advance: Secrets and Credentials Protection's guidance assigns the monitoring of the vault infrastructure itself to the Data domain, and its Secrets Continuous Monitoring activity records that it is deliberately scoped to how non-person entities consume and rotate vaulted secrets rather than to the health and integrity of the vault and HSM system itself, which it describes as a cross-pillar outcome not yet reached at the time it was written; this outcome is that one, and the heading annotation on its monitoring activity carries the boundary permanently.
+  - **Declined:** no control claim is made for Secrets Vault Deletion Protection. SP 800-53 Rev 5 has no control describing an anti-purge or recovery-window safeguard on a service: CP-9 obliges backups of information and protection of the backup copies rather than a reversible-deletion property of the store itself, SC-12(1) is the availability of information when keys are lost and is claimed full by the sibling Key Lifecycle Automation's Key Escrow and Recovery Procedures, and forcing either onto this scope would misstate what the activity does, so following the practice the Device and Infrastructure domain's Security Team Visibility established for an unmappable dimension, that activity is left unmapped rather than assigned a plausible-sounding identifier.
+- **Deployment Type:**
+  - **Cloud, On-Premises, Hybrid, Air-Gapped/Isolated:** the vault can be deleted as completely as it can be compromised in any environment it runs in, so the recovery window, purge protection, and service monitoring apply to every instance the program operates.
+  - **Cyber-Physical System (OT/ICS):** omitted. The vault infrastructure is not fielded on OT and ICS equipment.
+- **Affected Components:**
+  - **Secrets Vault:** the service whose deletion protection is enabled and whose retrieval patterns, policy changes, and purge attempts are watched.
+  - **Application/API:** the vault's own service endpoints and the provider threat-detection signals raised against them.
+  - **Identity Platform:** the authentication records that make an anomalous enumeration or retrieval run attributable to an identity rather than to an address.
 - **Security Impact:** High
-- **Supplemental Guidance:** SI-4 is claimed partial for monitoring of the vault and key management infrastructure, a further subject slice of a control the framework splits across many domains by the surface each monitors rather than claiming once at the base.
-
-  It completes a division the Identity domain stated in advance: Secrets and Credentials Protection's guidance assigns the monitoring of the vault infrastructure itself to the Data domain, and its Secrets Continuous Monitoring activity records that it is deliberately scoped to how non-person entities consume and rotate vaulted secrets rather than to the health and integrity of the vault and HSM system itself, which it describes as a cross-pillar outcome not yet reached at the time it was written; this outcome is that one, and the heading annotation on its monitoring activity carries the boundary permanently.
-
-  No control claim is made for Secrets Vault Deletion Protection. SP 800-53 Rev 5 has no control describing an anti-purge or recovery-window safeguard on a service: CP-9 obliges backups of information and protection of the backup copies rather than a reversible-deletion property of the store itself, SC-12(1) is the availability of information when keys are lost and is claimed full by the sibling Key Lifecycle Automation's Key Escrow and Recovery Procedures, and forcing either onto this scope would misstate what the activity does, so following the practice the Device and Infrastructure domain's Security Team Visibility established for an unmappable dimension, that activity is left unmapped rather than assigned a plausible-sounding identifier.
-
-  Cyber-Physical System (OT/ICS) is excluded from Deployment Type because the vault infrastructure is not fielded on OT and ICS equipment.
 
 ##### Secrets Vault Deletion Protection
 
@@ -14655,18 +14656,15 @@ Encryption is only ever as trustworthy as the module that performs it, the key i
 
 #### Key Management Plan (KMP)
 
-- **Description:** The Key Management Plan (KMP) is the governing plan-type deliverable for this capability and the destination for the cryptographic determinations made across the Data domain and beyond it. Approved algorithm baselines and exception paths, key ownership and hierarchy decisions, rotation cadences, escrow and recovery procedures, certificate and revocation policy, and the vault tier and access arrangements each record their determinations in this single authoritative document rather than leaving them in the outcome that produced them. It is the artifact an assessor reads to understand how the program manages cryptography, and the reference every outcome citing "the KMP" resolves to.
-- **NIST Control Mapping:** SC-1 (partial)
-- **Deployment Type:** Cloud, On-Premises, Hybrid, Air-Gapped/Isolated
-- **Affected Components:** Storage/Database, Compute, Application/API
+- **Description:** The Key Management Plan (KMP) is the governing plan-type deliverable for this capability and the destination for the cryptographic determinations made across the Data domain and beyond it. Approved algorithm baselines and exception paths, key ownership and hierarchy decisions, rotation cadences, escrow and recovery procedures, certificate and revocation policy, and the vault tier and access arrangements each record their determinations in this single authoritative document rather than leaving them in the outcome that produced them. It is the artifact an assessor reads to understand how the program manages cryptography, and the reference every outcome citing "the KMP" resolves to, Remote Access Key Management, the zone-signing key material Trusted DNS Service depends on, the Application and Artificial Intelligence domains' artifact-signing key arrangements, and the Operate pillar's Backup Encryption Key Lifecycle Management among them.
+- **NIST Control Mapping:**
+  - **SC-1 (partial):** mapped partial because this outcome operationalizes the cryptographic and key management slice of the system and communications protection policy-and-procedures requirement; the broader SC-family policy is satisfied across the Network and Environment domain's boundary and transmission outcomes and the program's governance outcomes. SC-1 has no control enhancements defined in SP 800-53 Rev 5, so the base-control citation is already the maximum available specificity, the same reasoning the Identity domain's Account Management Plan (AMP) records for AC-1.
+- **Deployment Type:**
+  - **Cloud, On-Premises, Hybrid, Air-Gapped/Isolated:** the plan governs the program's cryptography in every environment it operates, and an enclave running its own key and certificate infrastructure records those arrangements in the same document.
+  - **Cyber-Physical System (OT/ICS):** omitted on the basis set out across this capability's outcomes, fielded control equipment holding none of the key material, certificates, or vaulted secrets whose determinations the plan consolidates.
+- **Affected Components:**
+  - **Storage/Database, Compute, Application/API:** the surfaces the determinations recorded in the plan govern, being where the program's data is encrypted at rest, where its keys are held and used, and where its applications draw algorithms, keys, and certificates from.
 - **Security Impact:** Moderate
-- **Supplemental Guidance:** SC-1 is mapped partial because this outcome operationalizes the cryptographic and key management slice of the system and communications protection policy-and-procedures requirement; the broader SC-family policy is satisfied across the Network and Environment domain's boundary and transmission outcomes and the program's governance outcomes.
-
-  SC-1 has no control enhancements defined in SP 800-53 Rev 5, so the base-control citation is already the maximum available specificity, the same reasoning the Identity domain's Account Management Plan (AMP) records for AC-1.
-
-  The KMP consolidates rather than originates: Minimum TLS Version/Cipher Suite Enforcement Policy (TLS Encryption Enforcement) and Customer-Managed-Key Adoption Decision and Requirements Definition (Encryption Key Ownership and Control) record their determinations here from the Data Encryption capability; Approved Cryptographic Algorithm/Protocol Baseline Enforcement, Vault Service Tier Selection, Automated Key Rotation, and Key Escrow and Recovery Procedures do so from within this capability; and Remote Access Key Management (Secure Remote Access), the zone-signing key material Trusted DNS Service depends on, the Application and Artificial Intelligence domains' artifact-signing key arrangements, and the Operate pillar's Backup Encryption Key Lifecycle Management all name the KMP as the governing document for the key material they depend on.
-
-  Cyber-Physical System (OT/ICS) is excluded from Deployment Type on the basis set out across this capability's outcomes.
 
 ##### KMP Development and Authoring
 
