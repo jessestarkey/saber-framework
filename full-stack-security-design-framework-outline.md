@@ -5,7 +5,7 @@ See `full-stack-security-design-framework-introduction-detailed.md` for framewor
 The outline is split into one file per pillar:
 
 - `full-stack-security-design-framework-outline-protect.md` — identity, endpoint, network, application, model, data
-- `full-stack-security-design-framework-outline-operate.md` — detect, respond, recover
+- `full-stack-security-design-framework-outline-operate.md` — detection, response, recovery
 - `full-stack-security-design-framework-outline-manage.md` — governance, risk, compliance
 
 issue-tracker hierarchy:
