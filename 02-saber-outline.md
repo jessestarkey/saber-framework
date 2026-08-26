@@ -1,26 +1,26 @@
 # Security Architecture & Baseline Engineering Reference (SABER) — Outline
 
-See `full-stack-security-design-framework-introduction-detailed.md` for framework purpose, the POMAV model, pillar domains, document conventions, and the control mapping and outcome and activity metadata methodologies.
+See `01-saber-intro.md` for framework purpose, the POMAV model, pillar domains, document conventions, and the control mapping and outcome and activity metadata methodologies.
 
 The outline is split into one file per domain, grouped here by pillar:
 
 **Protect**
-- `full-stack-security-design-framework-outline-identity.md`
-- `full-stack-security-design-framework-outline-device-and-infrastructure.md`
-- `full-stack-security-design-framework-outline-network-and-environment.md`
-- `full-stack-security-design-framework-outline-application.md`
-- `full-stack-security-design-framework-outline-artificial-intelligence.md`
-- `full-stack-security-design-framework-outline-data.md`
+- `03-saber-identity.md`
+- `04-saber-device-and-infrastructure.md`
+- `05-saber-network-and-environment.md`
+- `06-saber-application.md`
+- `07-saber-artificial-intelligence.md`
+- `08-saber-data.md`
 
 **Operate**
-- `full-stack-security-design-framework-outline-detection.md`
-- `full-stack-security-design-framework-outline-response.md`
-- `full-stack-security-design-framework-outline-recovery.md`
+- `09-saber-detection.md`
+- `10-saber-response.md`
+- `11-saber-recovery.md`
 
 **Manage**
-- `full-stack-security-design-framework-outline-governance.md`
-- `full-stack-security-design-framework-outline-risk.md`
-- `full-stack-security-design-framework-outline-compliance.md`
+- `12-saber-governance.md`
+- `13-saber-risk.md`
+- `14-saber-compliance.md`
 
 issue-tracker hierarchy:
 

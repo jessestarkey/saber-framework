@@ -1,4 +1,4 @@
-Part of the Security Architecture & Baseline Engineering Reference (SABER) outline, Protect pillar. See `full-stack-security-design-framework-outline.md` for the issue-tracker hierarchy legend, the full pillar and domain index, and the cross-pillar annotation convention. See `full-stack-security-design-framework-introduction-detailed.md` for framework purpose, the POMAV model, pillar domains, document conventions, and the control mapping and outcome and activity metadata methodologies.
+Part of the Security Architecture & Baseline Engineering Reference (SABER) outline, Protect pillar. See `02-saber-outline.md` for the issue-tracker hierarchy legend, the full pillar and domain index, and the cross-pillar annotation convention. See `01-saber-intro.md` for framework purpose, the POMAV model, pillar domains, document conventions, and the control mapping and outcome and activity metadata methodologies.
 
 # AP Application
 
