@@ -1,14 +1,14 @@
 Part of the Full Stack Security Design Framework (FSSDF) outline, Operate pillar. See `full-stack-security-design-framework-outline.md` for the issue-tracker hierarchy legend, the full pillar and domain index, and the cross-pillar annotation convention. See `full-stack-security-design-framework-introduction-detailed.md` for framework purpose, the POMAV model, pillar domains, document conventions, and the control mapping and outcome and activity metadata methodologies.
 
-## RC Recovery
+# RC Recovery
 
 Recover returns affected systems and capabilities to a known good state after an incident, minimizing mission disruption and preserving continuity of operations. The domain covers backup automation and coverage, backup data protection, recovery readiness, and contingency planning as a connected whole. Backup automation and coverage ensures that in-scope systems, including OT and legacy assets, are backed up on a defined schedule and monitored for health and completeness. Backup data protection secures those backups through access controls, encryption, immutability, and geographic redundancy so that recovery data itself cannot be corrupted or destroyed by an adversary. Recovery readiness validates that the program can actually restore within its defined RTO and RPO objectives, exercising disaster recovery and manual fallback procedures. Contingency planning consolidates the objectives, procedures, and test results the other three areas produce into the contingency plan (CP), the domain's governing document. The domain closes the Operate loop by restoring the defended baseline that the Protect pillar originally established.
 
-### RC-1 Backup Automation and Coverage
+## RC-1 Backup Automation and Coverage
 
 A backup nobody scheduled, nobody verified, and nobody noticed had stopped running is the most common cause of a recovery that does not happen, and the failure is almost never in the restore technology. This capability owns the production side of that problem across three populations that behave nothing alike: the services the program's backup platform natively understands and enrolls on its own, the services it cannot enroll and which have to be captured through their own export mechanisms or through purpose-written jobs, and the OT and legacy assets whose configuration is the thing worth saving and whose backup mechanism can itself disturb a running process. Around those three it sets the scope and frequency, binds the schedule and retention standard to every resource that qualifies, and watches the arrangement for jobs that fail and for resources nothing ever covered. What becomes of a copy once it exists is not owned here: the access control, encryption, immutability, and geographic separation of backup data belong to the sibling Backup Data Protection capability, the recovery time and recovery point objectives the frequencies below are set against belong to Recovery Readiness, and the determinations this capability produces are consolidated by Contingency Planning into the contingency plan (CP) rather than restated there.
 
-#### RC-1.1 Backup Coverage Strategy
+### RC-1.1 Backup Coverage Strategy
 
 - **Description:** Coverage drawn from what the tooling makes easy is a map of the platform rather than of the mission, and it is the map most programs are working from without having decided to. Determine which systems, data classes, and items of system and security documentation require backup and at what frequency, tier them by the consequence of losing what they hold, and record the determination as the standing reference the three execution workstreams and the policy standard are all built against. Re-derive that reference on a defined cycle and whenever the estate changes, since a coverage decision is a statement about an inventory that does not hold still.
 - **NIST Control Mapping:**
@@ -21,7 +21,7 @@ A backup nobody scheduled, nobody verified, and nobody noticed had stopped runni
   - **AI/ML System:** the trained models, checkpoints, and dataset snapshots the Artificial Intelligence domain holds are a data class with its own recovery consequence, and the Model Registry Hygiene Report that governs how long registry content is retained is not a backup of it.
 - **Security Impact:** High
 
-##### RC-1.1.1 Backup Scope/Coverage Requirements Definition
+#### RC-1.1.1 Backup Scope/Coverage Requirements Definition
 
 - **Description:** Determine which systems, data classes, and items of system and security documentation require backup and at what frequency, tier each against the criticality rating the program already holds, and record the result as the coverage baseline the CP consolidates.
 - **Control Type:** Documentation
@@ -35,7 +35,7 @@ A backup nobody scheduled, nobody verified, and nobody noticed had stopped runni
 
   Frequency is derived from each tier's recovery point objective rather than chosen from the backup platform's default schedule menu, because a nightly job is a decision about how much work the program is willing to redo and should be made as one; where that objective is not yet fixed, this activity states the frequency it needs and Recovery Readiness confirms or revises it rather than the two settling on different numbers.
 
-##### RC-1.1.2 Coverage Gap Analysis across Supported, Unsupported, and OT/Legacy Backup Workstreams
+#### RC-1.1.2 Coverage Gap Analysis across Supported, Unsupported, and OT/Legacy Backup Workstreams
 
 - **Description:** Compare the coverage baseline against what each of the three execution workstreams can actually protect, and record every asset that falls between them as a named gap with an owner and a disposition of protect, accept, or retire.
 - **Control Type:** Process
@@ -49,7 +49,7 @@ A backup nobody scheduled, nobody verified, and nobody noticed had stopped runni
 
   It is distinct from the continuous reconciliation the sibling Backup Compliance and Coverage Monitoring outcome runs, which compares the inventory against resources holding a policy; this one asks the prior question of whether a mechanism capable of protecting the asset exists anywhere in the program.
 
-##### RC-1.1.3 Backup Coverage Strategy Periodic Review and Update
+#### RC-1.1.3 Backup Coverage Strategy Periodic Review and Update
 
 - **Description:** Review the coverage baseline on its defined cycle and revise it whenever a system is added or retired, a criticality tier changes, or a recovery point objective is revised, and reissue it to the workstreams and the policy standard that are built against it.
 - **Control Type:** Documentation
@@ -61,7 +61,7 @@ A backup nobody scheduled, nobody verified, and nobody noticed had stopped runni
 - **Time Estimation:** Short-term (1–3 months)
 - **Supplemental Guidance:** The annual cadence is a floor and the change triggers are what actually keep the baseline true, since a new system reaching production without a coverage decision is the ordinary failure and it does not wait for a review date. Reissuing matters as much as revising: a coverage baseline updated in place and never announced leaves the policy standard and the three workstreams building against the version they last read.
 
-#### RC-1.2 Automated Backup for Supported Services
+### RC-1.2 Automated Backup for Supported Services
 
 - **Description:** Where the backup platform already understands a service, protection should be a property the resource acquires on creation rather than a ticket somebody files afterward. Deploy the platform's backup jobs across every supported service class the coverage baseline names, schedule them at the frequencies that baseline set, and configure each job's retention and capture scope so the copy it produces is the one a recovery would actually need. What this outcome owns is the jobs and their parameters; the policy object deciding which resources receive them belongs to Backup Policy Enforcement.
 - **NIST Control Mapping:**
@@ -76,7 +76,7 @@ A backup nobody scheduled, nobody verified, and nobody noticed had stopped runni
   - **Infrastructure-as-Code (IaC):** listed for the job definitions Automated Backup Job Deployment and Scheduling maintains rather than for anything Backup Schedule/Retention/Scope Parameter Configuration touches.
 - **Security Impact:** High
 
-##### RC-1.2.1 Automated Backup Job Deployment and Scheduling
+#### RC-1.2.1 Automated Backup Job Deployment and Scheduling
 
 - **Description:** Deploy and schedule the platform's backup jobs across every supported service class as code, so that a job is reproducible, reviewable, and recreated identically when a region, subscription, or enclave is stood up.
 - **Control Type:** Technical
@@ -90,7 +90,7 @@ A backup nobody scheduled, nobody verified, and nobody noticed had stopped runni
 
   Job definitions are versioned alongside the policy standard they implement, so a change to a tier's frequency propagates rather than being re-entered per environment.
 
-##### RC-1.2.2 Backup Schedule/Retention/Scope Parameter Configuration
+#### RC-1.2.2 Backup Schedule/Retention/Scope Parameter Configuration
 
 - **Description:** Set each job's frequency, retention period, and capture scope from the tier the coverage baseline assigned, and choose application-consistent capture wherever a crash-consistent copy would restore a database nobody can open.
 - **Control Type:** Technical
@@ -106,7 +106,7 @@ A backup nobody scheduled, nobody verified, and nobody noticed had stopped runni
 
   Scope also means what is deliberately excluded, since capturing scratch volumes, caches, and replicas inflates every subsequent restore without adding anything recoverable.
 
-#### RC-1.3 Backup Unsupported Services
+### RC-1.3 Backup Unsupported Services
 
 - **Description:** Every estate holds services the backup platform cannot enroll: SaaS tenants, vendor appliances, niche databases, and systems whose vendor supports one export path and no agent. Cover them by enabling the service's own native backup or export capability where a usable one exists, and by building a purpose-written job where none does, landing the output in the same protected store the supported workstream writes to rather than in the service's own tenant. Give each of these a named owner and a signal the health monitoring can read, because these are the backups most likely to have quietly stopped.
 - **NIST Control Mapping:**
@@ -122,7 +122,7 @@ A backup nobody scheduled, nobody verified, and nobody noticed had stopped runni
   - **Application and Service Account Identity, First-Party/Custom Application Code:** Custom Backups' surfaces rather than the whole outcome's, since a service exporting through its own native capability needs neither a purpose-written job nor a vaulted job credential of the program's own.
 - **Security Impact:** High
 
-##### RC-1.3.1 Native Backups
+#### RC-1.3.1 Native Backups
 
 - **Description:** Enable and configure each unsupported service's own backup or export capability at the frequency its tier requires, and route the output into the program's protected backup store rather than leaving it in the service's own storage.
 - **Control Type:** Technical
@@ -136,7 +136,7 @@ A backup nobody scheduled, nobody verified, and nobody noticed had stopped runni
 
   Where a service offers export only through an interactive administrative action, it belongs in the custom path instead, since a backup that depends on someone remembering to click is a manual procedure with a backup-shaped name.
 
-##### RC-1.3.2 Custom Backups
+#### RC-1.3.2 Custom Backups
 
 - **Description:** Build, schedule, and monitor a purpose-written export job for each in-scope service with no usable native capability, drawing its credentials from the vault and emitting an explicit success or failure signal the health monitoring can consume.
 - **Control Type:** Technical
@@ -150,7 +150,7 @@ A backup nobody scheduled, nobody verified, and nobody noticed had stopped runni
 
   The output is validated for size and structure at write time, since a zero-byte export and a successful one are the same event to a scheduler.
 
-#### RC-1.4 OT/Legacy Configuration and Engineering Backup
+### RC-1.4 OT/Legacy Configuration and Engineering Backup
 
 - **Description:** What is worth saving on a control system is rarely a filesystem: it is the controller logic, the HMI project, the engineering workstation's program files, and the firmware version each device is actually running. Capture those through vendor-supported offline and passive methods that never write to or interrogate a device carrying live process load, archive successive versions so a configuration known to have run correctly can be identified rather than merely possessed, and agree with operations in advance how and when a restoration may take place. The capture mechanism is itself a safety consideration here, which is what separates this workstream from the two beside it.
 - **NIST Control Mapping:**
@@ -166,7 +166,7 @@ A backup nobody scheduled, nobody verified, and nobody noticed had stopped runni
   - **Backup/Archive Repository, OT/ICS Zone-Conduit Segmentation (IEC 62443):** belong to the capture and archival activities, which move a captured version across the segment boundary into the enterprise archive, and not to OT Backup Restoration Coordination with Plant Operations, whose scope is the controller and the physical process it drives.
 - **Security Impact:** High
 
-##### RC-1.4.1 Engineering Workstation/PLC Configuration Backup
+#### RC-1.4.1 Engineering Workstation/PLC Configuration Backup
 
 - **Description:** Export controller logic, HMI projects, and engineering workstation project files through the vendor's supported offline or passive method, never through an agent or poller that writes to or queries a device carrying live process load.
 - **Control Type:** Technical
@@ -182,7 +182,7 @@ A backup nobody scheduled, nobody verified, and nobody noticed had stopped runni
 
   The cadence is event-driven on configuration or firmware change rather than calendar-based, since these configurations are stable for long periods and every change to one is significant.
 
-##### RC-1.4.2 OT Asset Firmware and Configuration Version Archival
+#### RC-1.4.2 OT Asset Firmware and Configuration Version Archival
 
 - **Description:** Retain a defined number of prior firmware and configuration versions per asset, each recorded with the date and the change that produced it, so a restoration can target a version known to have run correctly rather than the most recent one captured.
 - **Control Type:** Technical
@@ -198,7 +198,7 @@ A backup nobody scheduled, nobody verified, and nobody noticed had stopped runni
 
   Each version records what changed and who made it, because a list of dated binaries with no narrative forces an engineer to diff compiled logic under time pressure to find the one that was good.
 
-##### RC-1.4.3 OT Backup Restoration Coordination with Plant Operations
+#### RC-1.4.3 OT Backup Restoration Coordination with Plant Operations
 
 - **Description:** Agree with operations, in advance and in writing, which restorations may be performed only inside a scheduled maintenance window, who may authorize one outside a window, and what state the process must be placed in before a restoration begins.
 - **Control Type:** Process
@@ -214,7 +214,7 @@ A backup nobody scheduled, nobody verified, and nobody noticed had stopped runni
 
   This activity is the reason the outcome's control-system deployment carries an operations dependency the other two execution workstreams do not have.
 
-#### RC-1.5 Backup Policy Enforcement
+### RC-1.5 Backup Policy Enforcement
 
 - **Description:** Enrollment performed by hand is enrollment that stops during the first busy week, and the resource created that week is the one nobody discovers was unprotected until a restore is attempted. Express the coverage baseline as a small set of backup policy objects, each carrying a defined schedule, retention period, and capture scope for one criticality tier, and bind them to in-scope resources automatically from the resource's own tags and placement so that protection attaches at creation rather than after review. A resource that qualifies for a tier and holds no policy is a defect the binding mechanism reports rather than a state that persists quietly. The tags those rules read are the ownership and classification taxonomy the Protect pillar's Device and Infrastructure domain maintains through Resource Tagging and Ownership Strategy rather than a second tagging scheme introduced here, so an untagged resource is a gap in that outcome's taxonomy before it is a gap in this one's coverage.
 - **NIST Control Mapping:**
@@ -229,7 +229,7 @@ A backup nobody scheduled, nobody verified, and nobody noticed had stopped runni
   - **Infrastructure-as-Code (IaC):** listed because the policy objects and their binding rules are versioned as code alongside the job definitions the sibling outcome deploys.
 - **Security Impact:** High
 
-##### RC-1.5.1 Automated Backup Policy Assignment/Binding to In-Scope Resources
+#### RC-1.5.1 Automated Backup Policy Assignment/Binding to In-Scope Resources
 
 - **Description:** Bind the tier-appropriate backup policy to every in-scope resource automatically from its tags, subscription, and placement, and report as an exception any resource that matches no rule rather than leaving it silently unbound.
 - **Control Type:** Technical
@@ -243,7 +243,7 @@ A backup nobody scheduled, nobody verified, and nobody noticed had stopped runni
 
   Assignment is enforced continuously rather than at creation only, because a resource whose tags change after provisioning changes tier without anything else happening.
 
-##### RC-1.5.2 Backup Policy Definition and Scope/Retention Standards
+#### RC-1.5.2 Backup Policy Definition and Scope/Retention Standards
 
 - **Description:** Define the program's backup policy tiers, stating for each the schedule, retention period, and capture scope it guarantees, and record the standard in the CP as the reference the binding mechanism and the compliance monitoring both evaluate against.
 - **Control Type:** Documentation
@@ -257,7 +257,7 @@ A backup nobody scheduled, nobody verified, and nobody noticed had stopped runni
 
   The standard states what each tier guarantees rather than what a platform happens to offer, so that a service which cannot meet its tier surfaces as a gap for the coverage strategy to disposition instead of quietly redefining the tier downward.
 
-#### RC-1.6 Backup Health and Operations Monitoring
+### RC-1.6 Backup Health and Operations Monitoring
 
 - **Description:** Two jobs, one failing every night and one that never ran at all, look exactly the same at the moment of recovery, and both are ordinary outcomes when nothing watches. Monitor every backup across the three workstreams for completion, duration, and failure, alert a named owner when one fails or stops reporting, verify that the copies produced are readable and uncorrupted, and surface the resulting posture where the program can see it in one place. Success reported by a backup platform is a claim about the job rather than about the copy, which is why verification is a separate activity from monitoring rather than a property of it.
 - **NIST Control Mapping:**
@@ -272,7 +272,7 @@ A backup nobody scheduled, nobody verified, and nobody noticed had stopped runni
   - **First-Party/Custom Application Code:** listed for the success and failure signal the unsupported workstream's purpose-written jobs emit into the health monitoring rather than for any application this outcome configures.
 - **Security Impact:** High
 
-##### RC-1.6.1 Backup Health Monitoring
+#### RC-1.6.1 Backup Health Monitoring
 
 - **Description:** Collect job outcome, duration, and age of last successful run for every backup across the three workstreams, and treat a job that has stopped reporting as a failure rather than as an absence of news.
 - **Control Type:** Technical
@@ -288,7 +288,7 @@ A backup nobody scheduled, nobody verified, and nobody noticed had stopped runni
 
   Duration is worth collecting alongside outcome, since a job whose runtime has doubled is usually the first observable sign that it will soon stop completing inside its window.
 
-##### RC-1.6.2 Alert Configuration
+#### RC-1.6.2 Alert Configuration
 
 - **Description:** Route each failure and stale-backup condition to the owner recorded for the affected resource, with a severity taken from its criticality tier and a defined interval after which an unacknowledged alert escalates.
 - **Control Type:** Technical
@@ -302,7 +302,7 @@ A backup nobody scheduled, nobody verified, and nobody noticed had stopped runni
 
   Escalation needs a stated interval and a named recipient, because the failure worth escalating is the one nobody has looked at, and that is precisely the one no further notification of the same kind will fix.
 
-##### RC-1.6.3 Backup Integrity/Restorability Verification
+#### RC-1.6.3 Backup Integrity/Restorability Verification
 
 - **Description:** Run the backup platform's own integrity, checksum, and catalog verification against stored copies on a defined cycle, and treat a copy that fails as an open finding against the resource it was meant to protect rather than as a job to rerun and forget.
 - **Control Type:** Technical
@@ -318,7 +318,7 @@ A backup nobody scheduled, nobody verified, and nobody noticed had stopped runni
 
   A monthly cycle suits a population verified continuously in part by platforms that check each copy as it is written, and where the platform does that, the cycle covers the older copies it does not revisit.
 
-##### RC-1.6.4 Backup/DR Posture Dashboard
+#### RC-1.6.4 Backup/DR Posture Dashboard
 
 - **Description:** Present job success rate, age of the last good copy against each tier's recovery point objective, and outstanding coverage gaps in one view keyed to criticality tier, and scope access to the audiences that act on it.
 - **Control Type:** Technical
@@ -334,7 +334,7 @@ A backup nobody scheduled, nobody verified, and nobody noticed had stopped runni
 
   Access is scoped rather than open, on the reasoning the Application domain's Dashboard Access and Stakeholder Reporting recorded, a current and accurate map of what the program cannot recover being at least as useful to an adversary as to the program. It is Level 2 because the mandatory floor is that failures are detected and acted on, which the monitoring and alerting activities satisfy without any view at all.
 
-#### RC-1.7 Backup Compliance and Coverage Monitoring
+### RC-1.7 Backup Compliance and Coverage Monitoring
 
 - **Description:** Protection decays gradually, one untagged resource and one locally shortened retention setting at a time, and none of those changes announces itself. Compare what is actually protected against what the coverage baseline and the policy standard require, report every resource that qualifies for a tier and holds no policy or holds one weaker than its tier demands, and drive each finding to protection, to a documented exception, or to retirement of the resource. What is measured here is conformance to the program's own standard rather than the health of any individual job. Findings feed Backup Coverage Strategy's gap analysis, and a resource that genuinely cannot be protected leaves an accepted risk recorded through the Manage pillar's risk capabilities rather than a finding carried open indefinitely.
 - **NIST Control Mapping:**
@@ -347,7 +347,7 @@ A backup nobody scheduled, nobody verified, and nobody noticed had stopped runni
   - **AI/ML System, OT/ICS Device:** the model-artifact and control-system classes are held to the same standard as the rest, their evidence arriving from the engineering path rather than from a backup console.
 - **Security Impact:** High
 
-##### RC-1.7.1 Backup Policy/Retention Compliance Monitoring
+#### RC-1.7.1 Backup Policy/Retention Compliance Monitoring
 
 - **Description:** Evaluate each protected resource's bound policy against the schedule, retention period, and capture scope its tier requires, and report every divergence identified by the tier it failed rather than as one undifferentiated list.
 - **Control Type:** Technical
@@ -361,7 +361,7 @@ A backup nobody scheduled, nobody verified, and nobody noticed had stopped runni
 
   Reporting by failed tier rather than by count keeps the output actionable, since a hundred divergences in a development tier and one in the mission tier are not the same finding and should not appear as a number that averages them.
 
-##### RC-1.7.2 Backup Coverage Gap Identification and Remediation
+#### RC-1.7.2 Backup Coverage Gap Identification and Remediation
 
 - **Description:** Reconcile the asset inventory against the set of resources holding a backup policy, open an owned item for every qualifying resource with none, and close it by binding a policy, recording an approved exception, or retiring the resource.
 - **Control Type:** Process
@@ -375,11 +375,11 @@ A backup nobody scheduled, nobody verified, and nobody noticed had stopped runni
 
   A monthly cadence matches the rate at which resources are created in an active environment and is short enough that a gap is found before its first restore is needed, which is the only deadline that matters.
 
-### RC-2 Backup Data Protection
+## RC-2 Backup Data Protection
 
 An adversary who reaches the backup platform does not have to defeat the recovery plan, only to delete what it depends on, and ransomware operators arrived at that conclusion well before most programs did. This capability governs each copy the sibling Backup Automation and Coverage capability produces, from the moment it exists until it ages out: who may administer the backup platform and what a single compromised administrator can destroy, whether a copy obtained by whoever holds the storage account or the media is readable, whether a retention lock stands between an operator and an irreversible deletion, and whether every copy of a critical system sits in the same facility as the system itself. The key material these copies are written under is drawn from the Data domain's key management plan (KMP) rather than established here, the recovery time and recovery point objectives that set the transfer timing belong to Recovery Readiness, and the arrangements settled here are consolidated by Contingency Planning into the contingency plan (CP).
 
-#### RC-2.1 Backup Access and Operations Security
+### RC-2.1 Backup Access and Operations Security
 
 - **Description:** The administrative path into a backup platform can destroy every copy the program keeps in a single session, which makes that console a more valuable target than most of the systems it protects. Restrict backup administration to a small set of named roles held separately from the administrators of the systems being backed up, and require a second authorization before any operation that destroys a copy or shortens the retention protecting one. Treat the platform as production infrastructure in its own right rather than as an operations tool that inherits whatever rights the platform team already carries.
 - **NIST Control Mapping:**
@@ -395,7 +395,7 @@ An adversary who reaches the backup platform does not have to defeat the recover
   - **Virtual Machine/Server, Self-Hosted Third-Party Application (COTS):** a self-operated backup product is a program-managed server and a COTS application in its own right, which is where the installation-time local administrative account Access Control Configuration hunts for lives.
 - **Security Impact:** High
 
-##### RC-2.1.1 Access Control Configuration
+#### RC-2.1.1 Access Control Configuration
 
 - **Description:** Define the backup platform's administrative roles at the least privilege each duty needs, keep the role that manages jobs separate from the role that can delete copies or shorten retention, and bind every one of them to identities the Identity domain issues rather than to accounts local to the platform.
 - **Control Type:** Technical
@@ -411,7 +411,7 @@ An adversary who reaches the backup platform does not have to defeat the recover
 
   Elevation into the destructive roles runs through the Identity domain's Just in Time Access rather than through standing membership, which is the relationship the heading annotation records.
 
-##### RC-2.1.2 Destructive Backup Operation Protection
+#### RC-2.1.2 Destructive Backup Operation Protection
 
 - **Description:** Require a second named authorizer and a re-assertion of multi-factor authentication before any operation that deletes a backup copy, shortens a retention period, disables a job, or removes an immutability lock, and record every such request with both identities whether or not it was approved.
 - **Control Type:** Technical
@@ -427,7 +427,7 @@ An adversary who reaches the backup platform does not have to defeat the recover
 
   Where the platform offers no native dual authorization, the compensating arrangement is that the destructive permission is not held standing at all and is elevated into under the Identity domain's Just in Time Access with an approver in the path.
 
-#### RC-2.2 Backup Data Encryption
+### RC-2.2 Backup Data Encryption
 
 - **Description:** A backup is a complete and portable copy of a system's data with none of that system's access controls attached to it, sitting on storage that is usually far less defended than its source. Encrypt every copy in transit to the backup store and at rest within it under the algorithms and key strengths the Data domain's approved cryptographic baseline permits, and hold the keys under program control so that a copy separated from the program's key infrastructure yields nothing. What this outcome owns is the encryption of the backup copy and the lifecycle of the keys specific to it; the standards, key infrastructure, and escrow arrangements it applies are the Data domain's.
 - **NIST Control Mapping:**
@@ -443,7 +443,7 @@ An adversary who reaches the backup platform does not have to defeat the recover
   - **Self-Hosted Model:** trained models and checkpoints the program holds itself are among the copies this outcome protects, the population Backup Coverage Strategy brought into scope, while the dataset snapshots alongside them are covered as object storage under the sibling capability's jobs.
 - **Security Impact:** High
 
-##### RC-2.2.1 Encryption Configuration
+#### RC-2.2.1 Encryption Configuration
 
 - **Description:** Enable encryption in transit to the backup store and at rest within it for every job across the three backup workstreams, selecting the algorithms and key strengths the Data domain's approved cryptographic baseline permits rather than accepting the backup platform's defaults.
 - **Control Type:** Technical
@@ -459,7 +459,7 @@ An adversary who reaches the backup platform does not have to defeat the recover
 
   Verify the property against the stored copy rather than against the job definition, because a platform reporting encryption enabled may still hold older copies written before it was.
 
-##### RC-2.2.2 Backup Encryption Key Lifecycle Management
+#### RC-2.2.2 Backup Encryption Key Lifecycle Management
 
 - **Description:** Register the keys protecting backup data in the program's key management service, set their rotation cadence against the longest retention period any copy under them carries, and record the escrow and recovery arrangement for each in the KMP.
 - **Control Type:** Technical
@@ -475,7 +475,7 @@ An adversary who reaches the backup platform does not have to defeat the recover
 
   The recovery direction deserves a test of its own, since a program whose key material is reachable only from the system it is trying to restore holds an encrypted archive rather than a backup, and that is sharpest in an air-gapped enclave where the key service and the backup store commonly sit inside the same boundary as everything they protect.
 
-#### RC-2.3 Backup Immutability and Redundancy
+### RC-2.3 Backup Immutability and Redundancy
 
 - **Description:** Two properties decide whether a copy survives the event it exists for: that nothing, including a fully privileged account, can delete or alter it before its retention expires, and that it does not share a failure domain with the system it protects. Configure write-once retention on the backup store for the period each criticality tier requires, and keep a copy of each critical system in a facility or region that no single event can take out alongside the primary, transferring it within a window the recovery point objective can tolerate. Encryption without immutability still leaves an adversary the option of destroying what they cannot read.
 - **NIST Control Mapping:**
@@ -494,7 +494,7 @@ An adversary who reaches the backup platform does not have to defeat the recover
   - **Cloud Account/Subscription/Tenant Boundary:** a secondary sharing one tenant and one set of administrative credentials with the primary fails the separation test whatever its physical distance.
 - **Security Impact:** High
 
-##### RC-2.3.1 Immutability Configuration
+#### RC-2.3.1 Immutability Configuration
 
 - **Description:** Lock stored copies under a write-once, read-many retention policy for the period each criticality tier requires, choosing the platform's compliance-mode lock over a governance-mode lock the account that set it can also release, and confirm that no administrative role retains a path to shorten or remove it.
 - **Control Type:** Technical
@@ -510,7 +510,7 @@ An adversary who reaches the backup platform does not have to defeat the recover
 
   Prove the property by attempting a deletion with a privileged account against a test scope rather than by reading the configuration back, because the setting and the effective permission disagree more often than anyone expects.
 
-##### RC-2.3.2 Geographic Redundancy
+#### RC-2.3.2 Geographic Redundancy
 
 - **Description:** Replicate a copy of each critical system's backup to a facility or region far enough from the primary that no single fire, flood, power event, or regional platform outage reaches both, and set the transfer window so the secondary copy is never staler than the recovery point objective its tier was assigned.
 - **Control Type:** Technical
@@ -526,11 +526,11 @@ An adversary who reaches the backup platform does not have to defeat the recover
 
   Applicability is narrowest in an air-gapped enclave, where the secondary copy travels as offline media under the Data domain's Media Protection Policy and Procedures on a rotation schedule and the achievable recovery point is bounded by that rotation rather than by a transfer rate, which is the exception the outcome's Deployment Type records.
 
-### RC-3 Recovery Readiness
+## RC-3 Recovery Readiness
 
 A copy is not a recovery, and the distance between the two is measured in hours the mission does not have. This capability fixes the recovery time and recovery point objectives that every backup frequency, retention period, and replication window in the two capabilities before it was sized against, then spends the rest of its effort establishing that those figures are achievable rather than aspirational: restoring from real copies on a defined cycle, failing systems and sites over in a full-scale exercise, standing up the alternate site and the telecommunications a recovery would actually run from, and keeping current the manual procedures for the disruptions no failover answers. The mission consequence the objectives are derived from comes from the Manage pillar's Business Impact Analysis (BIA), and the criticality tiers used throughout are the ones the coverage baseline already assigned rather than a third rating on a third scale. What is not owned here is the plan document: the objectives, procedures, exercise results, and site arrangements this capability produces are consolidated by the sibling Contingency Planning capability into the contingency plan (CP), which holds the CP-1 and CP-2 obligations no outcome below claims.
 
-#### RC-3.1 Recovery Objective Definition (RTO/RPO)
+### RC-3.1 Recovery Objective Definition (RTO/RPO)
 
 - **Description:** Every backup frequency and replication window the program has already set encodes an assumption about how much downtime and how much redone work the mission can absorb, and in most programs that assumption has never been written down anywhere it can be argued with. Set a recovery time objective and a recovery point objective for each system and data criticality tier, derived from mission consequence rather than from what the current tooling happens to deliver, and publish them as the figures the backup, replication, and failover designs are all measured against. Hold each figure against what recovery testing actually achieved, so that what the program publishes describes its capability rather than its preference.
 - **NIST Control Mapping:**
@@ -544,7 +544,7 @@ A copy is not a recovery, and the distance between the two is measured in hours 
   - **AI/ML System, OT/ICS Device:** named explicitly because they are the two populations most often left without an objective, the trained models a program would otherwise have to retrain and the control systems whose tolerable downtime is a safety question rather than a service-level one.
 - **Security Impact:** High
 
-##### RC-3.1.1 RTO/RPO Determination per System/Data Criticality Tier
+#### RC-3.1.1 RTO/RPO Determination per System/Data Criticality Tier
 
 - **Description:** Derive a recovery time objective and a recovery point objective for each criticality tier from the mission consequence the Manage pillar's BIA established, and record both figures per tier in the CP as the reference the backup frequencies, replication windows, and failover designs are all built against.
 - **Control Type:** Documentation
@@ -562,7 +562,7 @@ A copy is not a recovery, and the distance between the two is measured in hours 
 
   A requested objective of zero on either axis is a request for a continuously replicated standby and is priced as one, because an RTO approaching zero is satisfied by architecture rather than by backups.
 
-##### RC-3.1.2 RTO/RPO Validation against Actual Recovery Test Results
+#### RC-3.1.2 RTO/RPO Validation against Actual Recovery Test Results
 
 - **Description:** Compare each tier's published objective against the elapsed time and data loss the restoration tests and disaster recovery exercises actually produced, and close the difference either with a funded engineering change or with a revised objective, recording which was chosen and who approved it.
 - **Control Type:** Process
@@ -578,7 +578,7 @@ A copy is not a recovery, and the distance between the two is measured in hours 
 
   The measurements come from Backup Recovery Testing and Disaster Recovery Capabilities rather than being taken again here, and a revised figure propagates back to the frequencies and transfer windows the two preceding capabilities set and to the age-of-last-good-copy comparison their Backup/DR Posture Dashboard renders.
 
-#### RC-3.2 Backup Recovery Testing
+### RC-3.2 Backup Recovery Testing
 
 - **Description:** Job success tells the program that something was written and an integrity check tells it the something is readable, but neither establishes that an engineer holding only the written procedure can turn it back into a running system inside the tier's recovery time. Restore from real stored copies on a defined cycle against a sample drawn across all three backup workstreams, measure the elapsed time and the data actually lost, and compare both against the objective that tier carries. Count a restoration that succeeded because someone improvised around a missing procedure step as a failure of the test, since recording it as a pass is how a program arrives at an outage holding a procedure nobody can follow.
 - **NIST Control Mapping:**
@@ -595,7 +595,7 @@ A copy is not a recovery, and the distance between the two is measured in hours 
   - **OT/ICS Device:** included on the narrower terms the Deployment Type records, its restorations proved against spare hardware or inside an agreed window rather than against a device carrying live process load.
 - **Security Impact:** High
 
-##### RC-3.2.1 Recovery Testing Strategy
+#### RC-3.2.1 Recovery Testing Strategy
 
 - **Description:** Define which systems are restore-tested, on what cadence, from which copy population, and against what success criterion, rotating the sample so that every tier and each of the three workstreams is reached across a full cycle, and record the schedule in the CP.
 - **Control Type:** Documentation
@@ -611,7 +611,7 @@ A copy is not a recovery, and the distance between the two is measured in hours 
 
   Scope the test to include the prerequisites rather than the copy alone: a restoration that cannot proceed without the identity platform, the key management service, or the network path that the same disruption would have taken down is not a tested recovery path, and that dependency is better discovered on a schedule than during the event.
 
-##### RC-3.2.2 Recovery Procedure Validation
+#### RC-3.2.2 Recovery Procedure Validation
 
 - **Description:** Execute the sampled restoration using only the written procedure, record the elapsed time and the data lost against the tier's objectives, and raise every improvised step as a defect against the procedure rather than repairing it in the moment and moving on.
 - **Control Type:** Process
@@ -627,7 +627,7 @@ A copy is not a recovery, and the distance between the two is measured in hours 
 
   Results are handed to RTO/RPO Validation against Actual Recovery Test Results as measurements rather than as assurances, and the control-system population is the exception the outcome's Deployment Type records, its restorations performed on spare hardware or inside an agreed maintenance window under the sibling capability's operations agreement.
 
-#### RC-3.3 Disaster Recovery Capabilities
+### RC-3.3 Disaster Recovery Capabilities
 
 - **Description:** Bringing one system back from a copy and standing the mission back up somewhere else are different problems, and only the second is answered by a disaster recovery capability. Maintain a secondary instance of each mission-critical system, sited away from the primary and kept current enough to be activated without losing information or interrupting operations, and exercise that activation on a graduated cycle: a discussion-based walkthrough of the CP run cheaply and often, and a full-scale system-and-site exercise run less often at far higher cost. What each exercise produces is a list of things that do not work, and its value is realized only when each of them is driven to a tracked change in a procedure, an architecture, or the CP.
 - **NIST Control Mapping:**
@@ -646,7 +646,7 @@ A copy is not a recovery, and the distance between the two is measured in hours 
   - **Industrial Controller/SCADA:** reached in simulator or discussion form by the two exercise activities rather than by a live failover.
 - **Security Impact:** High
 
-##### RC-3.3.1 Full-Scale Disaster Recovery/Failover Exercise
+#### RC-3.3.1 Full-Scale Disaster Recovery/Failover Exercise
 
 - **Description:** Fail the mission-critical systems over to their secondary instances at the alternate site under exercise conditions, operate the mission from there for a defined period, then fail back, recording the actual time to service and the data lost against each tier's objectives.
 - **Control Type:** Process
@@ -664,7 +664,7 @@ A copy is not a recovery, and the distance between the two is measured in hours 
 
   A control-system segment is exercised in simulator or discussion form rather than by live failover, the same limit that domain places on its own functional exercise and that the sibling capability's operations agreement places on OT restorations.
 
-##### RC-3.3.2 CP Tabletop Exercise Facilitation
+#### RC-3.3.2 CP Tabletop Exercise Facilitation
 
 - **Description:** Facilitate a discussion-based walkthrough of the CP against a realistic disruption scenario that exercises who holds authority to declare activation, the sequence in which systems and sites are restored, and the handoffs and communication paths between roles, without failing over any live system, and capture as a finding every decision the group could not reach.
 - **Control Type:** Process
@@ -680,7 +680,7 @@ A copy is not a recovery, and the distance between the two is measured in hours 
 
   CP-4(1) is not claimed here, Full-Scale Disaster Recovery/Failover Exercise already holding it in full for coordinating testing with the owners of related plans; inviting those owners into this activity's scenario is good practice but is not a second claim on an enhancement already fully held. A control-system segment is walked through in discussion form on the same basis the full-scale exercise reserves for it, which for this activity is not an exception but the whole of its method.
 
-##### RC-3.3.3 DR Exercise Findings Remediation and Plan Update
+#### RC-3.3.3 DR Exercise Findings Remediation and Plan Update
 
 - **Description:** Log every defect either exercise exposed against the procedure, architecture element, or CP section responsible for it, assign an owner and a due date to each, and close them before that exercise's next cycle rather than carrying them forward as known limitations.
 - **Control Type:** Process
@@ -696,7 +696,7 @@ A copy is not a recovery, and the distance between the two is measured in hours 
 
   Findings route by what they change rather than all into the CP: a missed objective goes to RTO/RPO Validation against Actual Recovery Test Results, a site or circuit deficiency to Alternate Site and Telecommunications Readiness, and a broken restoration step to Backup Recovery Testing's procedures. The cadence is event-driven on each exercise rather than annual, since the useful deadline is the next exercise and a finding that survives to meet itself again has become a program characteristic.
 
-#### RC-3.4 Alternate Site and Telecommunications Readiness
+### RC-3.4 Alternate Site and Telecommunications Readiness
 
 - **Description:** A recovery plan naming a site nobody has contracted for, walked through, or provisioned bandwidth to is a diagram rather than a capability. Designate the alternate processing and work sites the program would operate from, put the agreements, equipment, access, and controls in place so the site can carry essential mission functions inside the tier's recovery time, and provision telecommunications to it over paths and providers that do not fail together with the primary. Verify that capacity, protection, and priority of service at the alternate are equivalent to the primary rather than nominally present, because the difference is discovered on the day it cannot be fixed.
 - **NIST Control Mapping:**
@@ -730,7 +730,7 @@ A copy is not a recovery, and the distance between the two is measured in hours 
   - **Industrial Controller/SCADA:** the alternate control room or backup engineering workstation a control-system program would operate the process from.
 - **Security Impact:** High
 
-##### RC-3.4.1 Alternate Processing/Work Site Designation and Agreement
+#### RC-3.4.1 Alternate Processing/Work Site Designation and Agreement
 
 - **Description:** Select and contract the alternate processing and work sites with priority-of-service provisions and a stated activation window, stage the equipment, connectivity, capacity, and access the essential functions require so that operations can begin there rather than be arranged there, and analyze what would render the site unreachable during an area-wide event.
 - **Control Type:** Process
@@ -748,7 +748,7 @@ A copy is not a recovery, and the distance between the two is measured in hours 
 
   Preparation for use extends to the things nobody inventories: workstation images carrying the mission applications, licenses not bound to primary-site hostnames, and credentials that resolve when the primary identity platform is the thing that is down.
 
-##### RC-3.4.2 Alternate Telecommunications Service Agreement and Redundancy
+#### RC-3.4.2 Alternate Telecommunications Service Agreement and Redundancy
 
 - **Description:** Contract an alternate telecommunications service sized for the essential functions, confirm that its physical path, carrier, and building entry share no failure domain with the primary, require both providers to hold their own contingency plans, and fail production traffic onto the alternate on a defined cycle to prove it carries the load.
 - **Control Type:** Technical
@@ -766,7 +766,7 @@ A copy is not a recovery, and the distance between the two is measured in hours 
 
   In an air-gapped enclave the obligation applies to the transport between the primary and alternate facilities rather than to a commercial carrier service, and where no such transport exists the alternate path is physical movement of media under the Data domain's Media Protection Policy and Procedures, with the achievable recovery point bounded by that courier schedule.
 
-#### RC-3.5 Manual/Fail-Safe Operational Fallback Readiness
+### RC-3.5 Manual/Fail-Safe Operational Fallback Readiness
 
 - **Description:** Some disruptions have no failover to invoke: the alternate site is down as well, the automation itself is the fault, or the safest state for a physical process is a person at the panel. Document how each critical mission process runs without the systems that normally carry it, train the people who would have to run it that way, and settle in advance the conditions that trigger the fallback and the role authorized to call it. Degraded operation nobody has practiced is a paragraph in a plan, and the moment it is needed is the worst available moment to find out which steps were never written down.
 - **NIST Control Mapping:**
@@ -785,7 +785,7 @@ A copy is not a recovery, and the distance between the two is measured in hours 
   - **Industrial Controller/SCADA:** the process equipment an operator falls back to running by hand, and the population whose degraded mode is defined jointly with the operations authority.
 - **Security Impact:** High
 
-##### RC-3.5.1 Manual Operational Procedure Documentation
+#### RC-3.5.1 Manual Operational Procedure Documentation
 
 - **Description:** Write, for each mission-critical process, the procedure that carries it without its supporting systems, naming the inputs to be captured by hand, the approvals that substitute for automated ones, the limits of what can be done in that mode, and the reconciliation that returns the manual record to the system when it comes back.
 - **Control Type:** Documentation
@@ -801,7 +801,7 @@ A copy is not a recovery, and the distance between the two is measured in hours 
 
   The procedure is authored by the people who perform the work rather than by a continuity team writing about them, and it is held in a form reachable while the systems are down: a procedure that exists only in the wiki the outage took offline does not exist. Where the process is a physical one, the degraded mode is defined jointly with the operations authority, on the same allocation the sibling capability's OT Backup Restoration Coordination with Plant Operations makes.
 
-##### RC-3.5.2 Fail-Safe/Degraded-Mode Operational Training and Drills
+#### RC-3.5.2 Fail-Safe/Degraded-Mode Operational Training and Drills
 
 - **Description:** Train every person holding a contingency role in the manual and degraded-mode procedures within a defined period of taking that role, refresh the training on the program's cycle and whenever the procedure or the underlying system changes, and run drills that exercise the procedures under simulated disruption conditions.
 - **Control Type:** Process
@@ -817,7 +817,7 @@ A copy is not a recovery, and the distance between the two is measured in hours 
 
   In a control-system environment the drill runs under the operations authority inside an agreed window or on a simulator, the same constraint the domain applies to live containment and to OT restoration.
 
-##### RC-3.5.3 Fallback Trigger Criteria and Activation Authority Definition
+#### RC-3.5.3 Fallback Trigger Criteria and Activation Authority Definition
 
 - **Description:** Fix the observable conditions that place a process into its manual or degraded mode, name the role authorized to declare the fallback and the role authorized to end it, and record both in the CP so that the decision is not improvised by whoever noticed the outage first.
 - **Control Type:** Documentation
@@ -833,11 +833,11 @@ A copy is not a recovery, and the distance between the two is measured in hours 
 
   Where the trigger is a security incident, this activity states which of the Response domain's severity levels invoke a fallback rather than defining a second declaration path beside that domain's, and where the process is a physical one, the authority sits with the operations authority accountable for it, the allocation Human-in-the-Loop Containment and OT Backup Restoration Coordination with Plant Operations both record.
 
-### RC-4 Contingency Planning
+## RC-4 Contingency Planning
 
 A determination nobody can find during the outage was not really made, and the three capabilities before this one have produced an estate's worth of them: what gets copied and how often, how those copies are kept beyond an adversary's reach, what recovery time and recovery point each tier is owed, which procedures were tested and what they actually achieved, where the alternate site and its circuits are, and how the mission runs by hand when nothing fails over. This capability gathers that record into the contingency plan (CP), the document an operator works from during a disruption and an assessor reads afterward, and keeps it current through approval, distribution, and a revision cycle fed by every exercise, test, and change of estate the domain generates. Almost nothing is decided here for the first time: what the capability owns is the plan itself, the coordination with related plan owners and external providers a recovery depends on, and the restoration and reconstitution sequence no single sibling outcome was positioned to set.
 
-#### RC-4.1 Contingency Plan (CP)
+### RC-4.1 Contingency Plan (CP)
 
 - **Description:** A disruption in progress is the worst available moment to discover that the restoration order was never agreed, that the contingency contact list predates two reorganizations, or that the alternate site agreement says nothing about who declares it activated. Author the contingency plan (CP) as the Recovery domain's governing plan-type deliverable, consolidating the essential mission functions and the critical assets supporting them, the recovery objectives and restoration priorities per tier, the contingency roles and their contact information, the coverage baseline and backup policy standard, the tested restoration procedures and manual fallbacks with the conditions that trigger them, the alternate storage, processing, and telecommunications arrangements and the terms for transferring functions to them, the coordination with related plans and external service providers, and the circumstances under which the program would not return to the primary site at all. Approve it, distribute it to the contingency personnel and organizational elements it names, hold it under the marking and access restriction its content requires, and revise it as the determinations feeding it change: it is where every outcome in this domain that recorded a figure, a schedule, or a procedure in the CP has been depositing it.
 - **NIST Control Mapping:**
@@ -858,7 +858,7 @@ A determination nobody can find during the outage was not really made, and the t
   - **OT/ICS Device:** the manual fallback procedures and the plant operations authority that runs them exist in the plan for this class alone.
 - **Security Impact:** High rather than the Moderate its Respond-domain counterpart carries, on the baseline-compliance clause of the rating scale: CP-2 is drawn into every categorization tier's baseline, and no determination this domain made is assessable, or reachable during the disruption it was made for, without the document that records it.
 
-##### RC-4.1.1 CP Development and Authoring
+#### RC-4.1.1 CP Development and Authoring
 
 - **Description:** Consolidate the coverage baseline, recovery objectives and restoration priorities, critical assets and the essential functions they support, tested restoration procedures, manual fallbacks, alternate site, telecommunications, and external provider arrangements the domain's other capabilities produced, and the known-state definition and reconstitution criteria that validate a restored system before it returns to normal operations, into a single contingency plan, and mark, store, and restrict access to it at the level its content requires.
 - **Control Type:** Documentation
@@ -874,7 +874,7 @@ A determination nobody can find during the outage was not really made, and the t
 
   The restoration priority and sequence that CP-10 turns on is the element most often left implicit, and it is a mission decision rather than an engineering one: settle the order with the mission owners in advance, since every owner believes their system is first and that argument is unwinnable while the outage is running. The One-Time issuance produced here is thereafter kept current by CP Periodic Review and Revision.
 
-##### RC-4.1.2 CP Review and Approval
+#### RC-4.1.2 CP Review and Approval
 
 - **Description:** Circulate the drafted CP to the stakeholders who would have to execute it, secure formal approval from the accountable authority, and put a current copy in the hands of every person, organizational element, and external party the plan assumes will act on it.
 - **Control Type:** Process
@@ -890,7 +890,7 @@ A determination nobody can find during the outage was not really made, and the t
 
   Copies have to be reachable while the systems are down, the same constraint Manual Operational Procedure Documentation records for its procedures and the one an intranet-only distribution quietly fails. Approval also fixes the review frequency CP-2d requires, and CP Periodic Review and Revision runs on that cadence rather than choosing one of its own.
 
-##### RC-4.1.3 CP Periodic Review and Revision
+#### RC-4.1.3 CP Periodic Review and Revision
 
 - **Description:** Revisit the CP on the cadence its approval fixed, revise it for changes to the organization, the systems it covers, or the environment of operation and for problems encountered during its execution or testing, and communicate each revision to everyone holding a copy.
 - **Control Type:** Documentation

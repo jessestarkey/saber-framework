@@ -1,14 +1,14 @@
 Part of the Full Stack Security Design Framework (FSSDF) outline, Manage pillar. See `full-stack-security-design-framework-outline.md` for the issue-tracker hierarchy legend, the full pillar and domain index, and the cross-pillar annotation convention. See `full-stack-security-design-framework-introduction-detailed.md` for framework purpose, the POMAV model, pillar domains, document conventions, and the control mapping and outcome and activity metadata methodologies.
 
-## RK Risk
+# RK Risk
 
 Risk analyzes threats and vulnerabilities, processes findings from across the program, and converts them into prioritized, resourced remediation work. It gives the program a defensible basis for deciding which exposures to accept, which to mitigate, and in what order. The domain is organized into three areas. Risk assessment and treatment establishes the methodology, appetite and tolerance, risk register, and the assessment and reporting artifacts, including the security assessment plan, security assessment report, risk assessment report, and plan of action and milestones. Threat intelligence adds a strategic, program-level view of the threat landscape that complements the operational intelligence work in the Operate pillar's detect function. Enterprise risk prioritization then ranks remediation across teams and grounds business impact analysis so that limited effort is directed at the highest-consequence exposures first. The capabilities move from measuring risk, to understanding the threats that drive it, to sequencing the work that reduces it.
 
-### RK-1 Risk Assessment and Treatment
+## RK-1 Risk Assessment and Treatment
 
 This capability is where the program's risk work becomes analytical and evidentiary rather than declarative. It runs from settling how risk is measured and how much of it the program will carry, through the register that holds every open exposure and the authority-tiered route by which one is formally accepted, to the assessment and reporting artifacts an authorizing official adjudicates against. Horizon scanning for the risk a technology brings before it is fielded closes the set, so that the first assessment of a new capability is not the one performed after it is already in production.
 
-#### RK-1.1 Risk Assessment Methodology
+### RK-1.1 Risk Assessment Methodology
 
 - **Description:** Two engineers scoring the same finding differently is not a disagreement about risk, it is the absence of a method. Define the scoring model the program will use, whether qualitative, quantitative, or a hybrid, fixing the likelihood and impact scales, how the two combine into a rating, and what evidence a scorer must hold before assigning one. Publish it with worked application guidance, instruct the roles that will apply it, and recalibrate it on a set cadence so the scale keeps discriminating between the risks the program is actually seeing.
 - **NIST Control Mapping:**
@@ -20,7 +20,7 @@ This capability is where the program's risk work becomes analytical and evidenti
   - **Compute, Storage/Database, Network Infrastructure, Identity Platform, Endpoint/Workstation, Application/API, AI/ML System, OT/ICS Device:** every component class is listed on the same comparability reasoning, a finding raised against any of them being scored on this one scale rather than on a class-specific one.
 - **Security Impact:** High on the foundational clause of the rating scale rather than the baseline-compliance clause, PM controls not being baseline-allocated in Rev 5: every scored decision the framework takes, every threshold, every prioritization, and every acceptance is expressed in units this outcome defines, and a program without it makes each of those decisions on a scale invented in the moment.
 
-##### RK-1.1.1 Risk Assessment Methodology Definition
+#### RK-1.1.1 Risk Assessment Methodology Definition
 
 - **Description:** Select the scoring model the program will use, fix the likelihood and impact scales and the matrix or formula that combines them, and document the resulting methodology together with the evidence a scorer must hold before assigning a rating.
 - **Control Type:** Documentation
@@ -34,7 +34,7 @@ This capability is where the program's risk work becomes analytical and evidenti
 
   The units settled here are consumed by name elsewhere in the framework, by the Third-Party and Supply Chain Governance capability's Supply Chain Risk Assessment and Dependency Mapping and by the domain's Enterprise Remediation Ranking Model, so a change to them is a change to those outcomes rather than a local edit.
 
-##### RK-1.1.2 Methodology Application Guidance and Training
+#### RK-1.1.2 Methodology Application Guidance and Training
 
 - **Description:** Write worked examples applying the methodology to real findings from the program's own estate, and deliver instruction on it to the roles that score risk through the Security Awareness and Training Program's role-based curriculum rather than as a parallel training program.
 - **Control Type:** Process
@@ -50,7 +50,7 @@ This capability is where the program's risk work becomes analytical and evidenti
 
   It is Level 2 rather than Level 1 because an assessor will not withhold an authorization for want of worked examples, while a register scored inconsistently across three teams is a real and common defect.
 
-##### RK-1.1.3 Methodology Periodic Review and Update
+#### RK-1.1.3 Methodology Periodic Review and Update
 
 - **Description:** Recalibrate the methodology on the cadence its approval fixed, adjusting the scales when the register shows ratings clustering at one end, when a scored decision is overturned on appeal, or when the program's mission, categorization, or threat picture changes.
 - **Control Type:** Documentation
@@ -64,7 +64,7 @@ This capability is where the program's risk work becomes analytical and evidenti
 
   Where the scales move, the sibling Risk Appetite and Tolerance Definition's bands are re-expressed in the new units in the same cycle, since a threshold stated in retired units silently changes meaning.
 
-#### RK-1.2 Risk Appetite and Tolerance Definition
+### RK-1.2 Risk Appetite and Tolerance Definition
 
 - **Description:** A program that has not said how much risk it will carry will discover its answer one acceptance at a time. State the appetite and tolerance the program operates under, expressed against mission criticality and data sensitivity rather than as a single organization-wide number, so that a threshold means something different for a mission-critical enclave than for a development sandbox. Bind each tolerance band to the authority entitled to accept a risk that reaches it, distribute the result to the people who will apply it, and revise both when the mission, categorization, or acceptance record says the bands no longer describe reality. NIST SP 800-39 treats the two as distinct, appetite being a broad, qualitative, organization-wide statement of risk-taking willingness and tolerance the tier- or category-specific quantified threshold derived from it, and this outcome deliberately operationalizes both together as one banded artifact rather than as two separately tracked documents: the qualitative appetite statement, risk-averse for mission-critical or classified holdings and more risk-tolerant for lower-consequence environments such as development sandboxes, is what motivates and is expressed through the tier-specific tolerance bands rather than standing apart from them.
 - **NIST Control Mapping:**
@@ -77,7 +77,7 @@ This capability is where the program's risk work becomes analytical and evidenti
   - **Compute, Storage/Database, Network Infrastructure, Identity Platform, Endpoint/Workstation, Application/API, AI/ML System, OT/ICS Device:** every component class is listed on the same reasoning, a band derived from mission and data criticality applying to whatever component carries the holding rather than to a subset of the estate.
 - **Security Impact:** High. RA-7 is drawn into the Low, Moderate, and High baselines and is claimed in eight places across this framework, every one of which is discharged against thresholds this outcome sets, so a program without them has eight control claims resting on a number nobody wrote down.
 
-##### RK-1.2.1 Risk Appetite/Tolerance Statement Development
+#### RK-1.2.1 Risk Appetite/Tolerance Statement Development
 
 - **Description:** Write the appetite and tolerance statement, setting for each mission-criticality and data-sensitivity tier the residual risk the program will carry without further action, the band that requires treatment, and the band that is never carried, and state the priorities and trade-offs behind each.
 - **Control Type:** Documentation
@@ -93,7 +93,7 @@ This capability is where the program's risk work becomes analytical and evidenti
 
   The distribution the control requires is not incidental, and thresholds held inside the security organization are applied only when the security organization happens to be in the room, so publish the statement where the risk owners and the approval workflows will encounter it.
 
-##### RK-1.2.2 Tolerance-to-Acceptance-Authority Tier Alignment
+#### RK-1.2.2 Tolerance-to-Acceptance-Authority Tier Alignment
 
 - **Description:** Map each tolerance band to the authority entitled to accept a risk that lands in it, from the ISSO and ISSM through the PMO ISSE to the authorizing official, and record the mapping in the place the program's acceptance and exception workflows will read it from.
 - **Control Type:** Process
@@ -107,7 +107,7 @@ This capability is where the program's risk work becomes analytical and evidenti
 
   A ladder whose top rung is not the authorizing official is a ladder that will eventually accept, at a level below the AO, a risk the AO would not have accepted, which is the specific failure the tiering exists to prevent. Bind each tier to a role rather than a person so that the ladder survives a reassignment, and state what happens when the entitled authority is unavailable, because the alternative is that urgency decides the tier.
 
-##### RK-1.2.3 Periodic Review and Revision
+#### RK-1.2.3 Periodic Review and Revision
 
 - **Description:** Revisit the appetite and tolerance statement on the cadence its approval fixed and whenever the mission, categorization, threat picture, or the program's own acceptance record indicates the bands no longer describe what is actually being carried.
 - **Control Type:** Documentation
@@ -123,7 +123,7 @@ This capability is where the program's risk work becomes analytical and evidenti
 
   The threat picture named as a revision trigger has a specific source for the AI/ML population rather than standing as a general appeal to judgment: the AI/ML Governance capability's Program-Level AI Threat Assessment delivers its ranked findings here on the same event-driven basis, and an AI/ML tier's threshold is expressed in these bands rather than in a competing AI-specific tolerance document, on the same reasoning that keeps the control-system and isolated-enclave tiers in this one artifact instead of documents of their own.
 
-#### RK-1.3 Risk Register and Tracking
+### RK-1.3 Risk Register and Tracking
 
 - **Description:** Risk the program has identified but is not holding in one place is risk it tracks several times and reconciles never. Stand up a single register that receives identified risks from every source the program has, carries each with an owner, a score on the program's methodology, a treatment decision, and a status, and is reviewed and reported on a fixed cadence. Integrate it with the POA&M and the SCTM so that a risk, the remediation plan answering it, and the control it bears on are linked records rather than three copies, and give leadership a view of the whole population.
 - **NIST Control Mapping:**
@@ -136,7 +136,7 @@ This capability is where the program's risk work becomes analytical and evidenti
   - **Compute, Storage/Database, Network Infrastructure, Identity Platform, Endpoint/Workstation, Application/API, AI/ML System, OT/ICS Device:** every component class is listed on the same reasoning, a class left off the register being a class whose exposures are tracked somewhere the program does not reconcile.
 - **Security Impact:** Moderate rather than High, because every risk in the register is identified, treated, and enforced by outcomes carrying their own ratings, and what is added here is that they are visible and rankable in one place, which materially increases risk when missing but does not itself open an uncompensated path.
 
-##### RK-1.3.1 Risk Register Structure and Intake Process
+#### RK-1.3.1 Risk Register Structure and Intake Process
 
 - **Description:** Define the register's schema, the fields every entry carries and the states an entry can occupy, and open a named intake route from each finding source the program has so that a risk identified anywhere reaches the register without depending on who happened to notice it.
 - **Control Type:** Process
@@ -154,7 +154,7 @@ This capability is where the program's risk work becomes analytical and evidenti
 
   Deduplicate on intake rather than at review, because the same weakness arriving from a scan and from an assessment will otherwise be treated twice and closed once.
 
-##### RK-1.3.2 Risk Owner Assignment and Status Tracking
+#### RK-1.3.2 Risk Owner Assignment and Status Tracking
 
 - **Description:** Assign every register entry a named individual accountable for its treatment and hold each entry's status current through that owner, rather than through a periodic sweep performed by the security organization on everyone's behalf.
 - **Control Type:** Process
@@ -170,7 +170,7 @@ This capability is where the program's risk work becomes analytical and evidenti
 
   Status maintained by the security organization on the owner's behalf is the pattern to avoid, since it produces a register that is accurate on review day and stale on every other, and it quietly relocates accountability to the people keeping the record.
 
-##### RK-1.3.3 Risk Register Periodic Review and Reporting
+#### RK-1.3.3 Risk Register Periodic Review and Reporting
 
 - **Description:** Work the register on a fixed cadence with the owners present, re-scoring entries whose circumstances changed, closing those whose treatment completed, and report the population's shape to the steering committee and the ISSM.
 - **Control Type:** Process
@@ -184,7 +184,7 @@ This capability is where the program's risk work becomes analytical and evidenti
 
   Decisions the review cannot settle escalate through the sibling capability's Governance Decision/Action Item Tracking rather than being carried as recurring agenda items, and an entry the review finds nobody intends to treat goes to the sibling Risk Acceptance Process for an authority-tiered decision rather than being left open as a form of deferral.
 
-##### RK-1.3.4 Risk Register Automation/Integration with POA&M and SCTM
+#### RK-1.3.4 Risk Register Automation/Integration with POA&M and SCTM
 
 - **Description:** Integrate the register with the POA&M and the SCTM so that a risk, the remediation plan answering it, and the control it bears on are linked records maintained once, and generate the views each of the three needs from that single store rather than from three synchronized copies.
 - **Control Type:** Technical
@@ -200,7 +200,7 @@ This capability is where the program's risk work becomes analytical and evidenti
 
   It is Level 2 because a program can maintain the three by hand and many do, and the return scales with the size of the finding population rather than with the tailored control count.
 
-##### RK-1.3.5 Enterprise Risk Posture Dashboard
+#### RK-1.3.5 Enterprise Risk Posture Dashboard
 
 - **Description:** Build the view showing register status by score band and owner, POA&M item aging against milestone dates, and every entry currently sitting above the program's tolerance thresholds, refreshed from the integrated store rather than assembled by hand before each meeting.
 - **Control Type:** Technical
@@ -214,7 +214,7 @@ This capability is where the program's risk work becomes analytical and evidenti
 
   Build it on the sibling integration activity rather than beside it, since a dashboard assembled from exports is stale by construction and will be trusted anyway. It feeds rather than duplicates the sibling capability's Security Program Metrics/Posture Dashboard for Leadership Reporting, which aggregates this view with the Compliance domain's, on the aggregation reasoning that outcome records.
 
-#### RK-1.4 Risk Acceptance Process
+### RK-1.4 Risk Acceptance Process
 
 - **Description:** Some residual risk will be carried rather than removed, and the only question is whether the program decides that deliberately or by attrition. Provide the route by which a residual risk is proposed for acceptance, assessed against the program's tolerance bands, and granted by the authority those bands entitle, and record every granted acceptance with its scope, its compensating measures, its accepting authority, and the date it expires. Re-decide acceptances on their own cadence, since one that nobody revisits is indistinguishable from a control the program quietly stopped intending to build.
 - **NIST Control Mapping:**
@@ -226,7 +226,7 @@ This capability is where the program's risk work becomes analytical and evidenti
   - **Compute, Storage/Database, Network Infrastructure, Identity Platform, Endpoint/Workstation, Application/API, AI/ML System, OT/ICS Device:** every component class is listed on the same reasoning, the residual being carried against whichever component the underlying finding arose on.
 - **Security Impact:** Moderate, because the acceptances themselves are proposed and enforced at outcomes carrying their own ratings, and what this adds is that they are decided by the entitled authority, bounded in time, and visible in one place instead of being taken informally by whoever was blocked.
 
-##### RK-1.4.1 Risk Acceptance Request and Approval Workflow
+#### RK-1.4.1 Risk Acceptance Request and Approval Workflow
 
 - **Description:** Open the route by which a risk owner proposes an acceptance, requiring the residual score, the compensating measures relied on, and a proposed duration, and route each request to the authority the sibling Risk Appetite and Tolerance Definition's tier alignment entitles to grant it.
 - **Control Type:** Process
@@ -242,7 +242,7 @@ This capability is where the program's risk work becomes analytical and evidenti
 
   A request that cannot state a duration is a request to change a requirement, and it belongs to Policy Exception Management or to a retailoring conversation with the AO rather than here.
 
-##### RK-1.4.2 Risk Acceptance Documentation and Expiration Tracking
+#### RK-1.4.2 Risk Acceptance Documentation and Expiration Tracking
 
 - **Description:** Record each granted acceptance in the risk register as an entry carrying the accepted risk, the granting authority, the compensating measures, and a mandatory expiration date, and track those dates so an expiry surfaces before it passes rather than after.
 - **Control Type:** Documentation
@@ -258,7 +258,7 @@ This capability is where the program's risk work becomes analytical and evidenti
 
   Reference the source finding rather than restating it, on the pattern the Application domain's Architecture Risk Register Maintenance established, so that a re-tested finding updates one record instead of leaving two accounts to drift apart.
 
-##### RK-1.4.3 Risk Acceptance Periodic Re-Review
+#### RK-1.4.3 Risk Acceptance Periodic Re-Review
 
 - **Description:** Re-decide each acceptance at its expiration and on the program's review cadence against the current tolerance bands, and treat one that has been extended repeatedly as a finding about the program rather than about the risk.
 - **Control Type:** Process
@@ -274,7 +274,7 @@ This capability is where the program's risk work becomes analytical and evidenti
 
   Where the underlying condition has become remediable, close the acceptance and open an item on the sibling Plan of Action and Milestones (POA&M) rather than extending on the basis that remediation is now planned.
 
-#### RK-1.5 Security Assessment Plan
+### RK-1.5 Security Assessment Plan
 
 - **Description:** An assessment nobody scoped in advance produces findings nobody agreed were in scope. Author the plan naming the controls and enhancements to be assessed, the assessment procedures that will determine whether each is effective, and the environment, team, and role assignments the assessment will run under, then secure the authorizing official's approval of that plan before any assessment activity begins. Revise it as the tailored control set, the system, or the assessment scope changes, so that every cycle runs against a plan the AO has actually seen.
 - **NIST Control Mapping:**
@@ -286,7 +286,7 @@ This capability is where the program's risk work becomes analytical and evidenti
   - **Compute, Storage/Database, Network Infrastructure, Identity Platform, Endpoint/Workstation, Application/API, AI/ML System, OT/ICS Device:** every component class is listed on the same reasoning, the plan placing controls in scope wherever in the boundary they are implemented.
 - **Security Impact:** High on the baseline-compliance clause: CA-2 is drawn into the Low, Moderate, and High baselines, and an assessment conducted without an AO-approved plan is one whose scope and adequacy the AO has no basis to accept.
 
-##### RK-1.5.1 Security Assessment Plan Development and Authoring
+#### RK-1.5.1 Security Assessment Plan Development and Authoring
 
 - **Description:** Author the security assessment plan, listing each control and enhancement in the tailored set that the cycle will assess, the examine, interview, and test procedures that will determine effectiveness for each, and the assessment environment, team composition, and role assignments the assessment will run under.
 - **Control Type:** Documentation
@@ -302,7 +302,7 @@ This capability is where the program's risk work becomes analytical and evidenti
 
   Effort is High because the interpretive work, deciding what evidence would actually determine effectiveness for a control that three outcomes partly implement, is the product rather than the transcription.
 
-##### RK-1.5.2 Security Assessment Plan Review and Approval
+#### RK-1.5.2 Security Assessment Plan Review and Approval
 
 - **Description:** Circulate the plan to the ISSM and the assessment team for review, and obtain the authorizing official's or designated representative's approval of it before any assessment activity begins.
 - **Control Type:** Process
@@ -316,7 +316,7 @@ This capability is where the program's risk work becomes analytical and evidenti
 
   Approval also fixes the cadence the sibling revision activity runs on rather than leaving that cadence to be chosen there, the arrangement every plan-type deliverable in this framework uses.
 
-##### RK-1.5.3 Security Assessment Plan Periodic Review and Revision
+#### RK-1.5.3 Security Assessment Plan Periodic Review and Revision
 
 - **Description:** Revise the assessment plan whenever the AO retailors the control set, the system changes materially, or a previous cycle showed a procedure that could not produce a determination, and re-approve it on the cadence its approval fixed.
 - **Control Type:** Documentation
@@ -330,7 +330,7 @@ This capability is where the program's risk work becomes analytical and evidenti
 
   Which controls a given cycle covers is set by the Compliance domain's Control Assessment Scheduling, and this activity revises the plan those cycles run against rather than setting the cadence itself, which is the practical shape of the element split the outcome records. A retailoring by the AO reaches this plan through the SCTM, so a program whose SCTM is current has this revision as a diff rather than a rewrite.
 
-#### RK-1.6 Security Assessment Report (SAR)
+### RK-1.6 Security Assessment Report (SAR)
 
 - **Description:** What the assessor found is the program's only independent account of whether its controls work. Produce the SAR documenting, for each control and enhancement assessed, the determination reached, the evidence examined to reach it, and the specific weakness behind any determination other than satisfied. Validate it for coverage and accuracy against the plan it was run under, then deliver it to the authorizing official and to the stakeholders whose decisions depend on what it says.
 - **NIST Control Mapping:**
@@ -342,7 +342,7 @@ This capability is where the program's risk work becomes analytical and evidenti
   - **Compute, Storage/Database, Network Infrastructure, Identity Platform, Endpoint/Workstation, Application/API, AI/ML System, OT/ICS Device:** every component class is listed on the same reasoning, a determination being recorded for each scoped control wherever in the estate it is implemented.
 - **Security Impact:** High on the baseline-compliance clause, CA-2 being drawn into every baseline, and because the SAR is the single artifact in the package that is not the program's own account of itself.
 
-##### RK-1.6.1 SAR Development and Authoring
+#### RK-1.6.1 SAR Development and Authoring
 
 - **Description:** Document, for every control and enhancement the approved plan placed in scope, the assessor's determination, the evidence examined to reach it, and the specific weakness or deficiency behind any determination other than satisfied.
 - **Control Type:** Documentation
@@ -358,7 +358,7 @@ This capability is where the program's risk work becomes analytical and evidenti
 
   Write each weakness so that a POA&M item can be opened directly from it, naming the affected component and the condition rather than the control number alone, since a finding stated only as a control identifier is re-diagnosed by whoever has to fix it.
 
-##### RK-1.6.2 SAR Review and Validation
+#### RK-1.6.2 SAR Review and Validation
 
 - **Description:** Check the report against the approved assessment plan for coverage, confirm that every determination is supported by the evidence cited, and resolve factual disputes with the system owner before delivery rather than after.
 - **Control Type:** Process
@@ -374,7 +374,7 @@ This capability is where the program's risk work becomes analytical and evidenti
 
   Where a dispute cannot be resolved, record both positions rather than dropping the finding, since an unresolved disagreement is information the AO needs and a silently removed finding is not something anyone can later reconstruct.
 
-##### RK-1.6.3 SAR Delivery to AO/Stakeholders
+#### RK-1.6.3 SAR Delivery to AO/Stakeholders
 
 - **Description:** Deliver the validated SAR to the authorizing official and to the ISSM, system owner, and program stakeholders the program's distribution list names, and record each delivery together with the handling caveats the report carries.
 - **Control Type:** Process
@@ -392,7 +392,7 @@ This capability is where the program's risk work becomes analytical and evidenti
 
   Onward routing is fixed: the SAR enters the authorization package through the Authorization Management capability's Body of Evidence (BOE) Compilation, its weaknesses enter the sibling Plan of Action and Milestones (POA&M), and its determinations are synthesized by the sibling Risk Assessment Report (RAR).
 
-#### RK-1.7 Risk Assessment Report (RAR)
+### RK-1.7 Risk Assessment Report (RAR)
 
 - **Description:** Control determinations are not risk, and they become risk only once someone reasons about what the deficiencies mean together, against this mission, in this threat environment. Synthesize the SAR's findings, the register's open entries, and the program's threat picture into the RAR, stating for each material risk the threat and vulnerability behind it, its likelihood and impact under the program's methodology, and the residual left after the controls actually in place. Review it against its sources, deliver it to the authorizing official as the risk basis the authorization decision rests on, and update it when a significant change invalidates what it described.
 - **NIST Control Mapping:**
@@ -404,7 +404,7 @@ This capability is where the program's risk work becomes analytical and evidenti
   - **Compute, Storage/Database, Network Infrastructure, Identity Platform, Endpoint/Workstation, Application/API, AI/ML System, OT/ICS Device:** every component class is listed on the same reasoning, a synthesis that silently drops one class understating the residual the AO adjudicates.
 - **Security Impact:** High on the baseline-compliance clause: RA-3 is drawn into every baseline, and the RAR is the artifact on which the authorization's central question, whether the residual risk is acceptable, is actually argued.
 
-##### RK-1.7.1 RAR Development and Authoring
+#### RK-1.7.1 RAR Development and Authoring
 
 - **Description:** Convert the SAR's deficiency determinations, the register's open entries, and the current threat picture into stated risks, scoring each on the program's methodology and recording the threat source, the vulnerability, the mission function affected, and the residual remaining after in-place controls.
 - **Control Type:** Documentation
@@ -422,7 +422,7 @@ This capability is where the program's risk work becomes analytical and evidenti
 
   Scores use the sibling Risk Assessment Methodology's units so that the report's risks are rankable against everything else on the register.
 
-##### RK-1.7.2 RAR Review and Validation
+#### RK-1.7.2 RAR Review and Validation
 
 - **Description:** Review the report with the ISSM and the risk owners, confirming that each stated risk traces to a SAR finding or register entry, that scores were applied consistently with the methodology, and that no material finding was lost in the synthesis.
 - **Control Type:** Process
@@ -438,7 +438,7 @@ This capability is where the program's risk work becomes analytical and evidenti
 
   Where the review reveals that a risk is material only because a compensating control is assumed rather than implemented, the assumption becomes a register entry rather than a footnote.
 
-##### RK-1.7.3 RAR Delivery to AO/Stakeholders
+#### RK-1.7.3 RAR Delivery to AO/Stakeholders
 
 - **Description:** Issue the reviewed RAR to the authorizing official and the stakeholders the program names, then update and reissue it when a significant change to the system, its environment of operation, or its threat picture invalidates the risk it described.
 - **Control Type:** Process
@@ -454,7 +454,7 @@ This capability is where the program's risk work becomes analytical and evidenti
 
   The report enters the authorization package through Body of Evidence (BOE) Compilation, and where the program operates under ongoing authorization it is the RAR rather than the ATO letter that the AO's periodic status reporting is argued against.
 
-#### RK-1.8 Plan of Action and Milestones (POA&M)
+### RK-1.8 Plan of Action and Milestones (POA&M)
 
 - **Description:** A finding without a dated plan and a named owner is a finding the program has noticed rather than answered. Open a POA&M item for every weakness the program intends to remediate, carrying the corrective action, the resources required, the milestones and dates it will close against, and the owner accountable for reaching them, and monitor those milestones as they come due rather than at the end. Verify closure against evidence rather than against an owner's assertion, and report the plan's state on the cadence the program's reporting requirements set.
 - **NIST Control Mapping:**
@@ -467,7 +467,7 @@ This capability is where the program's risk work becomes analytical and evidenti
   - **Compute, Storage/Database, Network Infrastructure, Identity Platform, Endpoint/Workstation, Application/API, AI/ML System, OT/ICS Device:** every component class is listed on the same reasoning, an item being opened against whichever component the weakness was found on.
 - **Security Impact:** High on the baseline-compliance clause: CA-5 is drawn into every baseline, the plan of action is the artifact an AO conditions an authorization on, and a program without a working one is one whose assessment findings have no recorded answer.
 
-##### RK-1.8.1 POA&M Item Creation and Tracking
+#### RK-1.8.1 POA&M Item Creation and Tracking
 
 - **Description:** Open an item for each finding the program will remediate, linking it to the source finding and the control it bears on and recording the planned corrective action, the resources required, the milestones, the scheduled completion date, and the accountable owner.
 - **Control Type:** Process
@@ -483,7 +483,7 @@ This capability is where the program's risk work becomes analytical and evidenti
 
   Resource estimation is the field programs leave blank and the one CA-5 names explicitly, and an item with no resources named is a schedule commitment nobody has agreed to fund.
 
-##### RK-1.8.2 POA&M Milestone Monitoring and Status Reporting
+#### RK-1.8.2 POA&M Milestone Monitoring and Status Reporting
 
 - **Description:** Track each item against its milestone dates as they come due, escalating a slip before the scheduled completion date rather than reporting it afterwards, and report the plan's status on the cadence the program's reporting requirements set.
 - **Control Type:** Process
@@ -499,7 +499,7 @@ This capability is where the program's risk work becomes analytical and evidenti
 
   Items the authorization was conditioned on are read from here by the Authorization Management capability's ATO Condition/POA&M Closure Tracking, so a slip on one of those is escalated on the authorization's terms rather than as an ordinary schedule matter.
 
-##### RK-1.8.3 POA&M Closure Verification and Evidence Collection
+#### RK-1.8.3 POA&M Closure Verification and Evidence Collection
 
 - **Description:** Close an item only against evidence that the weakness is actually corrected, retesting or rescanning where the finding originated in a test or a scan, and file that evidence through the program's evidence repository rather than inside the plan itself.
 - **Control Type:** Process
@@ -517,7 +517,7 @@ This capability is where the program's risk work becomes analytical and evidenti
 
   Closure evidence is filed through the Compliance domain's Compliance Evidence Collection and Retention so that it is retained under the program's rules rather than for as long as the plan happens to be kept.
 
-#### RK-1.9 Emerging Technology Risk Assessment
+### RK-1.9 Emerging Technology Risk Assessment
 
 - **Description:** A technology reaches a program as a decision already made unless somebody was looking at it a year earlier. Watch the technologies plausibly heading for this program's estate, assess what risk each would introduce and which of them the tailored control set could not cover, and do it before an adoption decision forces the question. Enter what the assessment finds into the risk register as owned entries, so that a technology's exposures are visible alongside everything else the program is carrying rather than argued about at the point of purchase.
 - **NIST Control Mapping:**
@@ -529,7 +529,7 @@ This capability is where the program's risk work becomes analytical and evidenti
   - **Compute, Storage/Database, Network Infrastructure, Identity Platform, Endpoint/Workstation, Application/API, AI/ML System, OT/ICS Device:** every component class is listed on the same reasoning, a candidate technology being assessed for whichever part of the estate it would land in.
 - **Security Impact:** Low, on the divergence AI/ML Regulatory Mapping recorded for its own rating: what this outcome adds is lead time rather than a change in posture, and every exposure it identifies is treated by an outcome carrying its own rating.
 
-##### RK-1.9.1 Emerging Technology Horizon Scanning
+#### RK-1.9.1 Emerging Technology Horizon Scanning
 
 - **Description:** Maintain a watch list of technologies plausibly reaching the program's estate within its planning horizon, drawn from standards bodies, vendor roadmaps, research publications, and the program's own engineering intentions, and refresh it on a set cadence.
 - **Control Type:** Process
@@ -545,7 +545,7 @@ This capability is where the program's risk work becomes analytical and evidenti
 
   It is Level 3 because no assessor will withhold an authorization for the absence of a watch list, while a program that has one is the only kind that gets to make a design decision about a technology instead of a procurement decision.
 
-##### RK-1.9.2 Technology Adoption Risk Assessment Process
+#### RK-1.9.2 Technology Adoption Risk Assessment Process
 
 - **Description:** Assess each watch-list technology that reaches a serious adoption discussion for the exposures it would introduce, the controls the program would need in place before fielding it, and the exposures the existing tailored control set could not cover, scoring the result on the program's risk methodology.
 - **Control Type:** Process
@@ -561,7 +561,7 @@ This capability is where the program's risk work becomes analytical and evidenti
 
   Assess against the environments the technology would actually be fielded in, and record an environment where it cannot be fielded as a scoped exclusion rather than leaving it as an unexamined case, since a cloud-delivered capability assumed into an isolated enclave is the adoption failure this activity exists to catch early.
 
-##### RK-1.9.3 Emerging Tech Risk Findings Integration into Risk Register
+#### RK-1.9.3 Emerging Tech Risk Findings Integration into Risk Register
 
 - **Description:** Enter each assessed technology's material exposures into the risk register as owned entries carrying a treatment decision, so that an exposure identified before adoption stays visible after it.
 - **Control Type:** Process
@@ -577,11 +577,11 @@ This capability is where the program's risk work becomes analytical and evidenti
 
   An entry for a technology the program then declines to adopt is closed with its reasoning rather than deleted, because the reasoning is the most useful part of the record on the day the question returns, which for most technologies it does.
 
-### RK-2 Threat Intelligence
+## RK-2 Threat Intelligence
 
 Every risk figure the program produces rests on some picture of who would attack it and how, and a program that has never written that picture down is carrying one anyway, assembled from whatever its engineers last happened to read. This capability makes that picture deliberate: the chartered function that produces it, the standing watch on the actors, campaigns, and tradecraft relevant to this mission and sector, and the two-way exchange with the sharing communities the program belongs to. What is built here is strategic and directive rather than operational, and the Operate pillar's Correlated Threat Detection and Analytics is where its output becomes alert context and indicator feeds rather than judgment.
 
-#### RK-2.1 Threat Intelligence Program
+### RK-2.1 Threat Intelligence Program
 
 - **Description:** A subscription is not a program, and a program that starts by buying feeds ends with more indicators than analysts and no statement of what any of it was for. Charter the threat intelligence function, stating the intelligence requirements the program actually has, the sources and feeds selected to answer each of them, and the analyst role accountable for turning what arrives into something the program can act on. Assess the function against a stated maturity model on a cadence, so that what began as a source list is periodically re-argued against the requirements it was meant to serve.
 - **NIST Control Mapping:**
@@ -593,7 +593,7 @@ Every risk figure the program produces rests on some picture of who would attack
   - **Compute, Storage/Database, Network Infrastructure, Identity Platform, Endpoint/Workstation, Application/API, AI/ML System, OT/ICS Device:** every component class is listed because the requirements the charter states are written against the whole estate rather than against whichever part of it the selected feeds happen to cover well.
 - **Security Impact:** Moderate. The PM family is not baseline-allocated in SP 800-53 Rev 5, and what this outcome produces is direction for work performed elsewhere rather than a mechanism that prevents, detects, or contains anything itself.
 
-##### RK-2.1.1 Threat Intelligence Program Charter and Source/Feed Strategy
+#### RK-2.1.1 Threat Intelligence Program Charter and Source/Feed Strategy
 
 - **Description:** Charter the threat intelligence function, stating the intelligence requirements the program needs answered, the commercial, government, open-source, and community feeds selected to answer each one, and the review point at which a source answering none of them is dropped.
 - **Control Type:** Documentation
@@ -609,7 +609,7 @@ Every risk figure the program produces rests on some picture of who would attack
 
   The sources settled here are what the sibling Threat Landscape Monitoring's RA-3(3) claim means by organization-defined means, so a change to the list changes how that determination is made rather than being a procurement detail.
 
-##### RK-2.1.2 Threat Intelligence Analyst Function/Roles Definition
+#### RK-2.1.2 Threat Intelligence Analyst Function/Roles Definition
 
 - **Description:** Define the analyst function by position rather than by name, stating who is accountable for producing the program's threat assessments, the skills and access the role requires, and whether the function is staffed internally, drawn from a parent organization, or bought as a service.
 - **Control Type:** Documentation
@@ -627,7 +627,7 @@ Every risk figure the program produces rests on some picture of who would attack
 
   Instruction for the role runs through the Security Awareness and Training Program's role-based curriculum rather than as a parallel training effort, the arrangement the sibling capability's Methodology Application Guidance and Training records for its own scoring roles.
 
-##### RK-2.1.3 Program Maturity Assessment and Periodic Review
+#### RK-2.1.3 Program Maturity Assessment and Periodic Review
 
 - **Description:** Assess the threat intelligence function against a stated maturity model on the program's cadence, scoring requirements coverage, source utility, analyst throughput, and whether anything the function produced changed a decision, and record the shortfalls as improvement items.
 - **Control Type:** Process
@@ -643,7 +643,7 @@ Every risk figure the program produces rests on some picture of who would attack
 
   It is Level 3 because no assessor withholds an authorization for the absence of a maturity score, while the alternative is that the function's value is argued from feed count.
 
-#### RK-2.2 Threat Landscape Monitoring
+### RK-2.2 Threat Landscape Monitoring
 
 - **Description:** The threat picture a program wrote at fielding describes an adversary that has since changed its tooling twice. Keep a standing watch on the actors and campaigns that plausibly target this mission and this sector, on the tactics, techniques, and procedures those actors are currently observed using, and on what each means for the controls this program has actually built rather than for the industry at large. Report the result to leadership and the risk function in terms of what should change, so that the output is a decision input rather than a summary of the news.
 - **NIST Control Mapping:**
@@ -656,7 +656,7 @@ Every risk figure the program produces rests on some picture of who would attack
   - **Compute, Storage/Database, Network Infrastructure, Identity Platform, Endpoint/Workstation, Application/API, AI/ML System, OT/ICS Device:** every component class is listed because a technique is mapped against whatever the program actually built, and a watch scoped to a subset of the estate reports coverage it has not tested.
 - **Security Impact:** Moderate. RA-3(3) is not drawn into the Low, Moderate, or High baselines and PM-15 sits in a family that is not baseline-allocated, and what this outcome produces is the input other outcomes score, detect, and remediate against.
 
-##### RK-2.2.1 Strategic Threat Actor/Campaign Tracking
+#### RK-2.2.1 Strategic Threat Actor/Campaign Tracking
 
 - **Description:** Maintain the tracked set of threat actors and campaigns credibly relevant to this mission, sector, and technology estate, recording for each what it targets, how it gains and keeps access, and what the program would expect to observe if it were present.
 - **Control Type:** Process
@@ -672,7 +672,7 @@ Every risk figure the program produces rests on some picture of who would attack
 
   Attribution is not the product and is not worth arguing here, because the tradecraft and the targeting are usable whether or not the name attached to them turns out to be right.
 
-##### RK-2.2.2 Emerging TTP (tactics, techniques, procedures) Monitoring
+#### RK-2.2.2 Emerging TTP (tactics, techniques, procedures) Monitoring
 
 - **Description:** Watch for tradecraft newly observed in the wild, map each technique against the controls and detections the program has actually built, and record the ones that would currently succeed as findings rather than as reading.
 - **Control Type:** Process
@@ -690,7 +690,7 @@ Every risk figure the program produces rests on some picture of who would attack
 
   Novelty is the trap worth naming: most successful intrusions use tradecraft documented for years, so a watch tuned only to what is new will miss what is working.
 
-##### RK-2.2.3 Threat Landscape Reporting to Leadership/Risk Function
+#### RK-2.2.3 Threat Landscape Reporting to Leadership/Risk Function
 
 - **Description:** Issue a periodic threat landscape assessment to the steering committee, the ISSM, and the risk function, stating what changed since the last one, which of the program's controls the change bears on, and what it recommends be done differently.
 - **Control Type:** Documentation
@@ -706,7 +706,7 @@ Every risk figure the program produces rests on some picture of who would attack
 
   Where reporting to the steering committee produces a decision, it is tracked through the Governance domain's Governance Decision/Action Item Tracking rather than restated in the next report.
 
-#### RK-2.3 Indicator Sharing and Enrichment
+### RK-2.3 Indicator Sharing and Enrichment
 
 - **Description:** An indicator the program holds and never shares buys one detection, and an indicator the program accepts without vetting buys a false positive at scale. Join the sharing organizations and information sharing and analysis centers the mission's sector and the program's sponsor support, contribute back what the program's own detections and incidents produce under agreed handling rules, and vet what arrives for provenance, confidence, and relevance before any of it becomes detection content. Hand the surviving set to the Operate pillar in machine-readable form so that curation ends in a feed rather than in a report.
 - **NIST Control Mapping:**
@@ -722,7 +722,7 @@ Every risk figure the program produces rests on some picture of who would attack
   - **Cross-Domain/Boundary Transfer:** the approved transfer path both directions run through in an air-gapped enclave, a sub-value resting on the isolated case alone.
 - **Security Impact:** Moderate. The sharing improves the quality and reach of detections that are built, tuned, and enforced by outcomes carrying their own ratings, and a program without it detects on its own observations alone rather than failing to detect at all.
 
-##### RK-2.3.1 Inter-Org/ISAC Indicator Sharing Participation
+#### RK-2.3.1 Inter-Org/ISAC Indicator Sharing Participation
 
 - **Description:** Join the sharing organizations, information sharing and analysis centers, and government sharing programs relevant to the mission and sector, execute the membership and handling agreements each requires, and stand up the structured-format exchange over which the program will both receive and contribute indicators.
 - **Control Type:** Process
@@ -740,7 +740,7 @@ Every risk figure the program produces rests on some picture of who would attack
 
   It is not tagged Automate despite the exchange being machine to machine, the substance of the activity being the membership, the agreements, and the release discipline rather than the transport.
 
-##### RK-2.3.2 Strategic Indicator Curation and Quality Vetting
+#### RK-2.3.2 Strategic Indicator Curation and Quality Vetting
 
 - **Description:** Vet each candidate indicator for provenance, confidence, age, and relevance to the program's own estate before admitting it, and reject or down-confidence the ones whose only claim is that they appeared on a list.
 - **Control Type:** Process
@@ -756,7 +756,7 @@ Every risk figure the program produces rests on some picture of who would attack
 
   It is not tagged Automate: what happens here is analyst judgment about which sources deserve the program's trust, the category the framework excludes alongside penetration testing and red teaming.
 
-##### RK-2.3.3 Indicator Hand-Off to Operate Pillar's IOC Feed Management
+#### RK-2.3.3 Indicator Hand-Off to Operate Pillar's IOC Feed Management
 
 - **Description:** Deliver the vetted indicator set to the Operate pillar's Indicator of Compromise (IOC) Feed Management in the structured, machine-readable form its ingestion path consumes, carrying each indicator's source, confidence, and expiry rather than the value alone.
 - **Control Type:** Technical
@@ -774,11 +774,11 @@ Every risk figure the program produces rests on some picture of who would attack
 
   In an air-gapped enclave the delivery runs on the enclave's approved transfer rotation rather than continuously, which is the exception the outcome's Deployment Type records and the reason its Affected Components cites Cross-Domain/Boundary Transfer, a sub-value no other environment's delivery path reaches.
 
-### RK-3 Enterprise Risk Prioritization
+## RK-3 Enterprise Risk Prioritization
 
 Prioritization is where the program's risk work either becomes a schedule or stays an argument. This capability supplies the two determinations that decide the order work is actually done in: the ranking model that sequences remediation across teams competing for the same engineers and the same maintenance windows, and the business impact analysis that establishes what the mission loses when a given process stops. Both are read from elsewhere by name, the ranking by the plan of action and milestones and the impact figures by the Operate pillar's recovery objectives and incident prioritization, so what is settled here is consulted far more often than it is revised.
 
-#### RK-3.1 Risk-Based Remediation Prioritization
+### RK-3.1 Risk-Based Remediation Prioritization
 
 - **Description:** Every team in the program can produce a list of what it should fix first, and the lists will not agree, because each was ranked against its author's idea of what matters. Build the model that orders remediation work across the whole program from the score the risk methodology assigns, the tolerance band the finding falls in, the mission criticality the business impact analysis established, and the effort the fix requires, and run the cross-team workflow that applies it when two teams' work competes for one window. Recalibrate the model when the order it produces stops matching what the program actually does, since a ranking routinely overridden has already been replaced by an unwritten one.
 - **NIST Control Mapping:**
@@ -791,7 +791,7 @@ Prioritization is where the program's risk work either becomes a schedule or sta
   - **Compute, Storage/Database, Network Infrastructure, Identity Platform, Endpoint/Workstation, Application/API, AI/ML System, OT/ICS Device:** every component class is listed because the findings raised against each compete for one pool of engineers and one set of maintenance windows, and a class left out of the model is a class sequenced by whoever raised its findings.
 - **Security Impact:** Moderate, because PM-4 is not baseline-allocated in Rev 5 and the outcome changes the order in which exposures are closed rather than whether they are closed, though a program without it closes the cheap ones first by default.
 
-##### RK-3.1.1 Enterprise Remediation Ranking Model
+#### RK-3.1.1 Enterprise Remediation Ranking Model
 
 - **Description:** Define the ranking function that orders remediation work across the program, combining the finding's score on the risk methodology, the tolerance band it falls in, the mission criticality the business impact analysis assigned the affected process, and the effort the fix requires, and state how ties are broken.
 - **Control Type:** Documentation
@@ -807,7 +807,7 @@ Prioritization is where the program's risk work either becomes a schedule or sta
 
   State the tie-break, because ties are the common case once scores are banded, and an unbroken tie is resolved by whoever is asked.
 
-##### RK-3.1.2 Cross-Team Remediation Prioritization Workflow
+#### RK-3.1.2 Cross-Team Remediation Prioritization Workflow
 
 - **Description:** Run the recurring forum in which the ranked backlog is worked across teams, allocating the program's remediation capacity against the model's order and recording every deviation from it with the reason and the authority that approved it.
 - **Control Type:** Process
@@ -825,7 +825,7 @@ Prioritization is where the program's risk work either becomes a schedule or sta
 
   A finding that cannot be sequenced at all goes to the sibling Risk Acceptance Process for an authority-tiered decision rather than sitting permanently below the line.
 
-##### RK-3.1.3 Prioritization Periodic Recalibration
+#### RK-3.1.3 Prioritization Periodic Recalibration
 
 - **Description:** Recalibrate the ranking model on a set cadence against what the program actually worked, adjusting the weights when the deviation record shows the model and the practice disagreeing consistently in the same direction.
 - **Control Type:** Process
@@ -841,7 +841,7 @@ Prioritization is where the program's risk work either becomes a schedule or sta
 
   Re-rank the existing backlog after a change rather than applying new weights only to new findings, or the queue holds two vintages of priority that cannot be compared against each other, which is the defect Methodology Periodic Review and Update records for its own scales.
 
-#### RK-3.2 Business Impact Analysis (BIA)
+### RK-3.2 Business Impact Analysis (BIA)
 
 - **Description:** Availability arguments made during an outage are won by whoever is loudest, and the figures they produce are the ones the program is held to afterwards. Conduct the enterprise business impact analysis: define the methodology and the criticality tiers, then work each system and mission-critical process through it to establish what the mission loses per unit of downtime and per unit of redone work, and which dependencies that loss propagates through. Re-run it when the mission or the systems supporting it change, since impact figures the recovery objectives and the response priorities were derived from otherwise describe a program that no longer exists.
 - **NIST Control Mapping:**
@@ -855,7 +855,7 @@ Prioritization is where the program's risk work either becomes a schedule or sta
   - **Compute, Storage/Database, Network Infrastructure, Identity Platform, Endpoint/Workstation, Application/API, AI/ML System, OT/ICS Device:** every component class is listed because a mission process runs across whatever supports it, and the dependency chain this analysis traces is the reason a component class omitted here surfaces later as the unrated thing an essential function could not run without.
 - **Security Impact:** Moderate, because PM-11 is not baseline-allocated in Rev 5 and this outcome supplies the mission-consequence input that the recovery objectives, the incident prioritization, and the sibling ranking model each act on under their own ratings rather than enforcing anything itself.
 
-##### RK-3.2.1 BIA Methodology Definition and Criticality Tiering
+#### RK-3.2.1 BIA Methodology Definition and Criticality Tiering
 
 - **Description:** Define how business impact will be measured, fixing the consequence categories the analysis scores against, the time horizons over which loss is assessed, and the criticality tiers a scored process lands in, and record the tiers against the same asset register the recovery and response determinations already read.
 - **Control Type:** Documentation
@@ -871,7 +871,7 @@ Prioritization is where the program's risk work either becomes a schedule or sta
 
   Keep the tiers aligned to the ones the Response domain's Business Impact Classifications already assigns, the framework's stated position across three outcomes being that one shared register serves both determinations rather than two scales that disagree.
 
-##### RK-3.2.2 BIA Execution per System/Mission-Critical Process
+#### RK-3.2.2 BIA Execution per System/Mission-Critical Process
 
 - **Description:** Work each system and mission-critical process through the methodology with its mission owner, recording the essential functions it supports, the impact of its loss over each defined horizon, the upstream dependencies it cannot run without, and the criticality tier that results.
 - **Control Type:** Process
@@ -887,7 +887,7 @@ Prioritization is where the program's risk work either becomes a schedule or sta
 
   Effort is High because the work is elicitation across the whole program rather than analysis of a document, and it is the activity most often reduced to a survey, which returns the answers the owners already believed.
 
-##### RK-3.2.3 BIA Periodic Review and Update
+#### RK-3.2.3 BIA Periodic Review and Update
 
 - **Description:** Re-run the analysis for an affected process whenever the mission it supports, the systems supporting it, or its dependencies change materially, and review the whole population on the program's cadence so that no criticality tier is older than the estate it describes.
 - **Control Type:** Process
