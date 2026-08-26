@@ -4346,7 +4346,7 @@ Where Configuration Management Planning gathers the domain's configuration-manag
 
 ## Network and Environment
 
-Network and Environment controls the flow of data across system boundaries and limits how far a compromise can spread once it occurs. The domain provides the segmentation and boundary enforcement that keeps an endpoint or identity failure from moving laterally through the environment. Its scope covers three areas: network management and segmentation, network boundary security, and network visibility. Segmentation work ranges from centralized policy enforcement, the hardening of the network devices themselves, and the discovery and retirement of insecure legacy protocols through macro and micro segmentation to IT and OT zone and conduit models and network access control, so that both conventional and cyber-physical segments are governed. Boundary security assembles private connectivity, firewalls, DDoS protection, web application firewalls, secure remote access, unidirectional gateways, cross domain solutions, and the ports, protocols, and services matrix into a layered perimeter. Network visibility then centralizes the collection and analysis of network telemetry and the posture view built on it, and adds intrusion detection and prevention, trusted, private, and threat-protected DNS services, the outside-in view of the program's own internet-facing exposure that no internal sensor can produce, and passive monitoring for OT segments, giving the Operate pillar the telemetry it depends on.
+Network and Environment controls the flow of data across system boundaries and limits how far a compromise can spread once it occurs. The domain provides the segmentation and boundary enforcement that keeps an endpoint or identity failure from moving laterally through the environment. Its scope covers three areas: network management and segmentation, network boundary security, and network visibility. Segmentation work ranges from centralized policy enforcement, the hardening of the network devices themselves, and the discovery and retirement of insecure legacy protocols through macro and micro segmentation to IT and OT zone and conduit models and network access control, so that both conventional and cyber-physical segments are governed. Boundary security assembles private connectivity, firewalls, DDoS protection, web application firewalls, secure remote access, unidirectional gateways, cross domain solutions, and the ports, protocols, and services matrix into a layered perimeter. Network visibility then centralizes the collection and analysis of network telemetry and the posture view built on it, and adds intrusion detection and prevention, trusted, private, and threat-protected DNS services, native email messaging for programs that host it in-boundary rather than inheriting it from enterprise IT, the outside-in view of the program's own internet-facing exposure that no internal sensor can produce, and passive monitoring for OT segments, giving the Operate pillar the telemetry it depends on.
 
 ### Network Management and Segmentation
 
@@ -5997,7 +5997,7 @@ Network Boundary Security is the layered perimeter standing between the segments
 
 ### Network Visibility
 
-Network Visibility supplies the telemetry and detection layer that watches what the rest of the Network and Environment domain permits, rather than deciding what crosses a boundary in the first place. It spans the central platform that collects and analyzes network telemetry across the estate and the posture view built on it, intrusion detection and prevention tuned to the traffic Network Boundary Security's firewalls already inspect, resolution-layer visibility and protection across the trusted, private, and threat-protected DNS tiers, the outside-in view of the program's own internet-facing exposure that no internal sensor can produce, and passive, non-interfering anomaly detection for the OT and legacy segments a network tap can observe but never touch. Where Network Management and Segmentation governs the topology and Network Boundary Security governs the perimeter, this capability is the sensing layer that feeds the Operate pillar's detection and response work with what is actually happening on the wire.
+Network Visibility supplies the telemetry and detection layer that watches what the rest of the Network and Environment domain permits, rather than deciding what crosses a boundary in the first place. It spans the central platform that collects and analyzes network telemetry across the estate and the posture view built on it, intrusion detection and prevention tuned to the traffic Network Boundary Security's firewalls already inspect, resolution-layer visibility and protection across the trusted, private, and threat-protected DNS tiers, native email messaging for the programs that operate it in-boundary rather than inheriting it from enterprise IT, the outside-in view of the program's own internet-facing exposure that no internal sensor can produce, and passive, non-interfering anomaly detection for the OT and legacy segments a network tap can observe but never touch. Where Network Management and Segmentation governs the topology and Network Boundary Security governs the perimeter, this capability is the sensing layer that feeds the Operate pillar's detection and response work with what is actually happening on the wire.
 
 #### Network Telemetry and Security Posture Visualization
 
@@ -6307,6 +6307,91 @@ Network Visibility supplies the telemetry and detection layer that watches what 
 - **Supplemental Guidance:** This activity carries the attack-surface dimension of the outcome's SI-4 (partial) mapping and opens no inventory control of its own: a record left pointing at a released storage account, load balancer, or platform endpoint is the residue of an incomplete decommissioning, so findings are routed into Device and Infrastructure's Resource Decommissioning Governance for disposition under the CM-8 (partial) claim that outcome already holds, exactly as Orphaned Resource Detection routes its own findings into Secure Decommissioning Procedures. What makes the exposure serious is that the released target is usually re-claimable by anyone: whoever next allocates that name in the provider's namespace inherits the program's subdomain and can serve content, receive credentials, or obtain a certificate under it.
 
   It is tagged Automate because reconciling a zone's records against live resource state is enumeration no operator performs by hand, and it is Level 2 because the mandatory detection obligations are met by the threat-protection and monitoring activities while this reconciliation removes an exposure rather than independently gating ATO.
+
+#### Native Email Messaging Service
+
+- **Description:** Native Email Messaging Service covers the case where a program operates its own mail transfer agent and mailbox store in-boundary rather than consuming email as an enterprise-inherited service, most commonly a distributed team collaborating through a single accreditation boundary with no dependency on external DoD365 or service-branch NIPR/SIPR mail. Deploy and harden the mail platform, enforce transport encryption and internal sender authentication, and filter the spam, phishing, and attachment-borne threats that fall to the program itself to catch once it is the one operating the mail service. This outcome does not apply where email remains enterprise-inherited, the ordinary case the framework otherwise assumes.
+- **NIST Control Mapping:**
+  - **SI-8 (partial):** claimed across two slices, Internal Sender Authentication (DKIM/SPF/DMARC) and Anti-Spam and Anti-Phishing Filtering, the sender-trust and content/reputation halves of one spam-protection function, the same shared-control pattern Device and Infrastructure's Malicious Code Protection uses across its own five activities. The base is cited because neither of SI-8's two live Rev 5 enhancements, SI-8(1) Central Management and SI-8(2) Automatic Updates, describes sender-authentication-based filtering more precisely than the base control's detect-and-act-on-unsolicited-messages intent, and SI-8 is unused elsewhere in the file, so this outcome opens a clean claim.
+  - **SI-3 (partial):** claimed for Attachment and Content Malware Scanning, a second independent claim disjoint from Device and Infrastructure's Malicious Code Protection: that outcome blocks malicious code at on-device execution across the endpoint and compute fleet, while this activity inspects attachment content at the mail transfer point before a message is ever delivered to a host, a pre-delivery content-layer scan rather than an on-execution device-layer block.
+  - **Declined:** Email Platform Selection and Deployment opens no independent claim, being architecture and stand-up work whose security properties land in the sibling activities' claims and in Identity's Single Sign on (SSO), which its SMTP authentication inherits rather than reopens. Mail Transport Encryption is likewise not claimed under SC-8, matching the sibling Trusted DNS Service capability's Secure DNS Deployment Guidelines: transmission confidentiality and integrity is the Data domain's TLS Encryption Enforcement outcome's claim, and this activity enacts that standard for the mail transport protocol rather than reopening it. No SC-7 or AC-4 claim is made anywhere in this outcome, since it is scoped to a single accreditation boundary with no external mail exchange or cross-boundary relay; a deployment that did cross a boundary would pull in Network Boundary Security's cross domain solution and boundary-protection outcomes instead, which this outcome does not attempt to cover.
+- **Deployment Type:**
+  - **Cloud, On-Premises, Hybrid, Air-Gapped/Isolated:** all five activities apply wherever a program stands up its own mail platform, including a fully disconnected enclave, since a native, self-hosted service requires no path to the public internet or to an enterprise mail relay the way the excluded enterprise-inherited case would.
+  - **Cyber-Physical System (OT/ICS):** excluded. This is a messaging and collaboration service, not a control-system function; an OT engineer who uses it does so as an ordinary IT user through the endpoint and VDI tier Device and Infrastructure already covers, not as part of the OT environment itself.
+- **Affected Components:**
+  - **Self-Hosted Third-Party Application (COTS):** the mail transfer agent and mailbox store, a complete self-hosted software product the program deploys and operates as-is. No dedicated messaging-service sub-value exists elsewhere in the Affected Components taxonomy, so this is the closest true fit rather than a forced generic Network Infrastructure citation.
+  - **Virtual Desktop Infrastructure (VDI):** the client tier the distributed team reaches the service through in the scenario this outcome is written for, the consuming endpoint rather than the mail platform itself, the same distinction Trusted DNS Service draws when it cites the endpoints that consume resolution separately from the resolver.
+- **Security Impact:** Moderate rather than the High its sibling DNS outcomes carry, because host-based Malicious Code Protection still catches attachment-borne malware on execution, the Data domain's DLP still watches the egress path, and Identity's authentication controls still bound the blast radius of a phished credential. The gap this outcome closes is real once a program takes on running its own mail service, but it is not the sole layer standing between a phishing email and compromise.
+
+##### Email Platform Selection and Deployment
+
+- **Description:** Select and deploy the mail transfer agent and mailbox store, size the deployment for the distributed team's expected volume and redundancy needs, and tie SMTP authentication to the program's identity platform rather than a separate mailbox credential store.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** High
+- **Cost:** One-Time: High; Recurring: Moderate
+- **Time Estimation:** Medium-term (3–6 months)
+- **Supplemental Guidance:** This activity opens no independent NIST Control Mapping citation of its own: standing up the platform and wiring its authentication to the identity platform inherits Identity's Single Sign on (SSO) and authentication controls rather than reopening them, and the security properties an AO would look for land in the sibling transport, authentication, and filtering activities instead.
+
+  It is Level 1 as the floor the other four activities build on, and it is event-driven because the deployment's sizing and redundancy posture is revised as the distributed team's footprint changes rather than on a fixed cadence.
+
+##### Mail Transport Encryption
+
+- **Description:** Enforce TLS between every mail transfer agent hop and on client submission connections, and prohibit fallback to an unencrypted transport.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Low
+- **Cost:** One-Time: Low; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity is not claimed under SC-8, matching the sibling Trusted DNS Service capability's Secure DNS Deployment Guidelines: transmission confidentiality and integrity is the Data domain's TLS Encryption Enforcement outcome's claim, and this activity enacts that standard for the mail transport protocol specifically rather than reopening it.
+
+  It is Level 1 because unencrypted mail transport would leave message content and credentials readable in transit, and it is not tagged Automate because enforcing a transport configuration is a standing enforcement setting rather than a pipeline-integrated scan or gate.
+
+##### Internal Sender Authentication (DKIM/SPF/DMARC)
+
+- **Description:** Sign outbound mail with DKIM, publish an SPF record for the internal mail domain, and set a DMARC policy that quarantines or rejects mail failing both checks, tightening the policy from monitor to enforcement once sender coverage is verified.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Periodic (Event-Driven)
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Low
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries one of the outcome's two SI-8 (partial) slices: sender authentication is the mechanism that lets the sibling Anti-Spam and Anti-Phishing Filtering activity's spam-protection decision trust or distrust a message's claimed origin, rather than filtering on content signals alone, which is why the two are cited under the same control as distinct slices of one spam-protection function. SI-8 is cited at the base because neither of its two live Rev 5 enhancements, SI-8(1) Central Management and SI-8(2) Automatic Updates, describes sender-authentication-based filtering more precisely than the base control's detect-and-act-on-unsolicited-messages intent.
+
+  It is event-driven because the DMARC policy is tightened from monitor to quarantine to reject as sender coverage is verified through aggregate reports rather than on a fixed cadence, and the interim monitor-mode period, along with the record of when enforcement was reached, is recorded in the CMP.
+
+##### Anti-Spam and Anti-Phishing Filtering
+
+- **Description:** Deploy content- and reputation-based spam and phishing filtering on inbound mail, and quarantine or reject messages that match, so a user is not left to judge a malicious message's legitimacy unaided.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** Automate
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Moderate
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's other SI-8 (partial) slice, the content- and reputation-based half of the spam-protection function the sibling Internal Sender Authentication (DKIM/SPF/DMARC) activity's sender-trust signal feeds into.
+
+  It is tagged Automate because the filtering engine's reputation and content-classification models update continuously without a human curating each rule, the same reasoning the sibling capability's Managed DNS Threat Protection carries for its own threat-intelligence feed. Messages this activity blocks or quarantines feed the Manage pillar's Security Awareness and Training Program as real-world phishing samples rather than being discarded once actioned.
+
+##### Attachment and Content Malware Scanning
+
+- **Description:** Scan every inbound and outbound attachment for known and novel malicious code before the message is delivered or relayed, and quarantine any message whose attachment fails the scan.
+- **Control Type:** Technical
+- **Cross-Cutting Discipline:** None
+- **Maturity Model:** Level 1 (Mandatory, required for ATO)
+- **ConMon Activity:** Continuous
+- **Level of Effort:** Moderate
+- **Cost:** One-Time: Moderate; Recurring: Moderate
+- **Time Estimation:** Short-term (1–3 months)
+- **Supplemental Guidance:** This activity carries the outcome's SI-3 (partial) mapping, a second independent claim of that control disjoint from Device and Infrastructure's Malicious Code Protection: that outcome blocks malicious code at on-device execution across the endpoint and compute fleet, while this activity inspects attachment content at the mail transfer point before a message is ever delivered to a host, a pre-delivery content-layer scan rather than an on-execution device-layer block. SI-3 is cited at the base for the same reason Malicious Code Protection's own claim is, none of its Rev 5 enhancements describing attachment scanning at a messaging gateway more precisely than the base control's malicious-code-protection intent.
+
+  It is not tagged Automate, matching every activity in the sibling Malicious Code Protection outcome, because it is an ongoing content-inspection service rather than a pipeline-integrated gate that replaces a manual review step.
 
 #### External Attack Surface Management
 
