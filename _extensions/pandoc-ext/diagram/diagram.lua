@@ -156,9 +156,23 @@ local mermaid = {
         local infile = 'diagram.mmd'
         local outfile = 'diagram.' .. file_extension
         write_file(infile, code)
+        local mermaid_args = {"--pdfFit", "--input", infile, "--output", outfile}
+        -- SABER: mermaid-cli launches headless Chrome via Puppeteer, which
+        -- refuses to run under CI/container sandbox restrictions (root, or a
+        -- container without a usable user namespace) unless told not to sandbox
+        -- itself. SABER_PUPPETEER_CONFIG, set by the build-quarto.yml workflow
+        -- and documented in CLAUDE.md for local rendering, points to an
+        -- absolute path to a puppeteer config file (repo-root
+        -- puppeteer-config.json) carrying {"args": ["--no-sandbox"]}. Left
+        -- unset, behavior is unchanged from upstream.
+        local puppeteer_config = os.getenv("SABER_PUPPETEER_CONFIG")
+        if puppeteer_config then
+          table.insert(mermaid_args, "-p")
+          table.insert(mermaid_args, puppeteer_config)
+        end
         pipe(
           self.execpath or 'mmdc',
-          {"--pdfFit", "--input", infile, "--output", outfile},
+          mermaid_args,
           ''
         )
         return read_file(outfile), mime_type
