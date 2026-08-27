@@ -1,0 +1,53 @@
+project:
+  type: book
+
+book:
+  title: "Security Architecture & Baseline Engineering Reference (SABER)"
+  author: "Jesse Starkey"
+  date: last-modified
+  chapters:
+    - index.md
+    - 01-saber-intro.md
+    - 02-saber-outline.md
+    - 03-saber-identity.md
+    - 04-saber-device-and-infrastructure.md
+    - 05-saber-network-and-environment.md
+    - 06-saber-application.md
+    - 07-saber-artificial-intelligence.md
+    - 08-saber-data.md
+    - 09-saber-detection.md
+    - 10-saber-response.md
+    - 11-saber-recovery.md
+    - 12-saber-governance.md
+    - 13-saber-risk.md
+    - 14-saber-compliance.md
+    - 15-saber-conclusion.md
+
+filters:
+  - diagram
+
+format:
+  pdf:
+    pdf-engine: xelatex
+    documentclass: report
+    toc-depth: 2
+    number-sections: false
+    keep-tex: false
+    geometry:
+      - margin=1in
+    include-in-header:
+      text: |
+        \usepackage{enumitem}
+        \setlistdepth{12}
+        \renewlist{itemize}{itemize}{12}
+        \renewlist{enumerate}{enumerate}{12}
+        \setlist[itemize]{label=\textbullet}
+
+  html:
+    toc-depth: 2
+    number-sections: false
+
+  docx:
+    toc: true
+    number-sections: false
+    reference-doc: saber-reference-doc.docx

@@ -1,0 +1,45 @@
+name: SABER Quarto Export
+
+on:
+  push:
+    branches:
+      - '**'
+  workflow_dispatch:
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 'lts/*'
+
+      - name: Install Mermaid CLI
+        run: npm install -g @mermaid-js/mermaid-cli
+
+      - name: Set up Quarto and TinyTeX
+        uses: quarto-dev/quarto-actions/setup@v2
+        with:
+          tinytex: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Render Documents
+        run: quarto render
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Diagnostic - List Files
+        if: failure()
+        run: find . -name "*.pdf" -o -name "*.docx" 2>/dev/null
+
+      - name: Archive Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: SABER-Package
+          path: _book/
+          if-no-files-found: error
