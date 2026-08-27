@@ -8,6 +8,27 @@ Risk analyzes threats and vulnerabilities, processes findings from across the pr
 
 This capability is where the program's risk work becomes analytical and evidentiary rather than declarative. It runs from settling how risk is measured and how much of it the program will carry, through the register that holds every open exposure and the authority-tiered route by which one is formally accepted, to the assessment and reporting artifacts an authorizing official adjudicates against. Horizon scanning for the risk a technology brings before it is fielded closes the set, so that the first assessment of a new capability is not the one performed after it is already in production.
 
+```mermaid
+flowchart TB
+    subgraph LEGEND["Legend"]
+        direction TB
+        LA(" ") -->|"assessment and treatment flow"| LB(" ")
+        LC(" ") -.->|"standing input or feedback loop"| LD(" ")
+    end
+
+    METH["Risk Assessment Methodology<br/>RK-1.1"] --> PLAN["Security Assessment Plan<br/>RK-1.5"]
+    PLAN --> SAR["Security Assessment Report (SAR)<br/>RK-1.6"]
+    SAR --> RAR["Risk Assessment Report (RAR)<br/>RK-1.7"]
+    RAR --> REG["Risk Register and Tracking<br/>RK-1.3"]
+
+    REG --> ACCEPT["Risk Acceptance Process<br/>RK-1.4"]
+    REG --> POAM["Plan of Action and<br/>Milestones (POA&M)<br/>RK-1.8"]
+    POAM -.-> REG
+
+    APPETITE["Risk Appetite and<br/>Tolerance Definition<br/>RK-1.2"] -.-> ACCEPT
+    EMERGING["Emerging Technology<br/>Risk Assessment<br/>RK-1.9"] -.-> REG
+```
+
 ### RK-1.1 Risk Assessment Methodology
 
 - **Description:** Two engineers scoring the same finding differently is not a disagreement about risk, it is the absence of a method. Define the scoring model the program will use, whether qualitative, quantitative, or a hybrid, fixing the likelihood and impact scales, how the two combine into a rating, and what evidence a scorer must hold before assigning one. Publish it with worked application guidance, instruct the roles that will apply it, and recalibrate it on a set cadence so the scale keeps discriminating between the risks the program is actually seeing.

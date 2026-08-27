@@ -1656,6 +1656,25 @@ Non-Person Entity Identity Protection extends the same proofing-to-continuous-tr
 
 Privileged Access Management governs the smaller set of identities and sessions that can change a system's security posture, building on the standing identity and authentication foundation the Identity Platform and Management, User Identity Protection, and Non-Person Entity Identity Protection capabilities already establish. It spans how privileged roles are defined and grouped, how administrative tiering and dedicated privileged workstations constrain where those roles may be exercised and which credentials may cross which boundary, how elevation is granted just-in-time rather than as standing access, how the shared administrative credentials that cannot be role-activated at all are instead vaulted, brokered, and recorded, how OT and legacy systems that cannot support live elevation instead bind privileged access to scheduled maintenance windows, how break-glass emergency access is provisioned and tightly monitored for the rare case normal elevation paths cannot reach, and how third-party vendor support access is approved, scoped, and audited. Where the prior identity capabilities answer who an identity is and how it authenticates, this one answers when and for how long that identity may hold elevated capability.
 
+```mermaid
+flowchart TB
+    subgraph LEGEND["Legend"]
+        direction TB
+        LA(" ") -->|"standard elevation path"| LB(" ")
+        LC(" ") -.->|"alternate path for a specific population"| LD(" ")
+    end
+
+    ROLE["Privileged Access Control<br/>role definition and grouping<br/>ID-4.1"] --> REQUEST["Just in Time Access<br/>elevation request<br/>ID-4.3"]
+    REQUEST --> PAW["Privileged Access Workstations<br/>and Administrative Tiering<br/>ID-4.2"]
+    PAW --> VAULT["Privileged Credential Vaulting<br/>and Session Brokering<br/>ID-4.4"]
+    VAULT --> ACTIVE(["Time-boxed active session<br/>monitored and recorded"])
+    ACTIVE --> EXPIRE(["Automatic expiration<br/>back to standing state"])
+
+    OT["OT/Legacy Scheduled<br/>Maintenance-Window Access<br/>ID-4.5"] -.-> ACTIVE
+    EMERG["Emergency Access<br/>break-glass<br/>ID-4.6"] -.-> ACTIVE
+    THIRD["Access Process for<br/>Third-Party Support<br/>ID-4.7"] -.-> ACTIVE
+```
+
 ### ID-4.1 Privileged Access Control
 
 - **Description:** Privileged Access Control establishes the role and group model that governs elevated, security-consequential access. Three pieces make up that model: the platform-provided privileged roles the identity platform ships, the custom privileged roles built to cover administrative needs those do not reach, and the group-based access control baseline that binds those roles to the resources they administer. Defined once here, this privileged role set is the authoritative source that Just in Time Access later activates on demand rather than redefining, while Non-Privileged Access Control (User Identity Protection) governs the corresponding non-elevated half of the program's access model. Scope every privileged role to least privilege, so that elevated capability comes from a deliberate, narrowly defined role rather than a broad administrative grant.
