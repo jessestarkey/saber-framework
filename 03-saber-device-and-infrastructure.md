@@ -1,4 +1,4 @@
-Part of the Security Architecture & Baseline Engineering Reference (SABER) outline, Protect pillar. See `CONVENTIONS.md` for the cross-pillar and cross-layer annotation convention. See `01-saber-intro.md` for framework purpose, the POMAV model, pillar domains, document conventions, and the control mapping and outcome and activity metadata methodologies.
+Part of the Security Architecture & Baseline Engineering Reference (SABER) Framework's outline, Protect pillar. See `CONVENTIONS.md` for the cross-pillar and cross-layer annotation convention. See `01-saber-intro.md` for framework purpose, the POMAV model, pillar domains, document conventions, and the control mapping and outcome and activity metadata methodologies.
 
 # DI Device and Infrastructure
 

@@ -2,7 +2,7 @@ project:
   type: book
 
 book:
-  title: "Security Architecture & Baseline Engineering Reference (SABER)"
+  title: "Security Architecture & Baseline Engineering Reference (SABER) Framework"
   author: "Jesse Starkey"
   date: last-modified
   chapters:

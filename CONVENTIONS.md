@@ -1,4 +1,4 @@
-# Security Architecture & Baseline Engineering Reference (SABER) — Conventions
+# Security Architecture & Baseline Engineering Reference (SABER) Framework — Conventions
 
 See `01-saber-intro.md` for framework purpose, the POMAV model, pillar domains, document conventions, and the control mapping and outcome and activity metadata methodologies.
 
