@@ -178,7 +178,37 @@ Operate's three domains form an ordered operational sequence:
 - **Response** executes coordinated actions to contain, investigate, and neutralize threats before they affect mission capability, taking Detection's findings and turning them into concrete containment, eradication, and coordination actions.
 - **Recovery** returns affected systems and capabilities to a known good state after a security incident, minimizing mission disruption and ensuring continuity of operations. It closes the loop, restoring the system to the defended baseline Protect originally established.
 
-This Detection/Response/Recovery sequence is the SABER's most direct point of alignment with the NIST Cybersecurity Framework, whose own Detect, Respond, and Recover core functions it mirrors, three of the five CSF defines.
+This Detection/Response/Recovery sequence is the SABER's most direct point of alignment with the NIST Cybersecurity Framework, whose own Detect, Respond, and Recover core functions it mirrors, three of the five CSF defines. The diagram below traces that sequence as a live incident actually moves through it, standing readiness capabilities shown as dashed inputs rather than steps in the flow, and closes with the lessons-learned loop back into Detection that keeps the sequence from being read as a one-time, linear process:
+
+```mermaid
+flowchart LR
+    subgraph DET["Detection"]
+        direction TB
+        SIEM["SIEM Capabilities<br/>DE-3.1"]
+        IDS["Intelligent Detection Systems<br/>DE-1"]
+    end
+
+    DET --> CREATE["Automated Incident Creation<br/>and Enrichment<br/>RS-2.1"]
+    CREATE --> SEV["Automated Severity Scoring<br/>and Escalation<br/>RS-2.5"]
+    SEV --> SCOPE["Incident-Scoped Log Analysis<br/>and Investigation<br/>RS-2.2"]
+    SCOPE --> CONTAIN["Containment<br/>SOAR / Human-in-the-Loop<br/>RS-3.1 to RS-3.3"]
+    CONTAIN --> ERAD["Eradication and<br/>Threat Removal<br/>RS-3.4"]
+    ERAD --> GATE["Recovery and Return-to-<br/>Operations Validation<br/>RS-3.6"]
+
+    GATE --> RESTORE
+
+    subgraph RESTORE["Recovery"]
+        direction TB
+        RTO["Recovery Objective Definition<br/>RTO/RPO, RC-3.1"]
+        DR["Disaster Recovery Capabilities<br/>RC-3.3"]
+    end
+
+    RESTORE --> LESSONS["Systemic Lessons Learned Process<br/>RS-3.7"]
+    LESSONS -.-> DET
+
+    PREP["Incident Preparation<br/>IRP, team, notification (RS-1)"] -.-> CREATE
+    CP["Contingency Planning<br/>CP (RC-4)"] -.-> RESTORE
+```
 
 ### 4.3 Manage (Mission Assurance Management)
 
@@ -224,7 +254,7 @@ flowchart TB
 
 ### 4.4 Visual Architecture Representation
 
-The SABER is grounded in reference architectures that are themselves diagram-heavy, the DoW Zero Trust reference architecture and the DoW Enterprise DevSecOps Reference Design among them, so a purely textual and enumerative document needed a way to show the shape of the architecture at a glance rather than one outcome at a time, not only for readers but for the PMO ISSE building on top of it. Six diagrams now cover that need. The RMF relationship (Section 2.2), the pillar/domain/capability/outcome/activity hierarchy (Section 3.1), the zero trust trust-boundary diagram (Section 4.1), and the POMAV pillar and domain overview (the close of Section 4.3) live here in the introduction, since each spans the whole framework or, for the trust-boundary diagram, every Protect domain at once. The remaining two are each scoped to a single domain and live there instead, so a PMO ISSE working that domain's file encounters the diagram directly rather than only by way of this section: the AI model serving data and control flow diagram sits in `07-saber-artificial-intelligence.md`, at the opening of the Model Serving capability (AI-6) it illustrates, and the CI/CD pipeline flow diagram sits at the top of `06-saber-application.md`, summarizing the pipeline shape before the domain's five capabilities are described one at a time. Additional targeted flow diagrams for other cross-referenced paths remain a natural extension as the need arises, scoped domain by domain the way other framework-wide passes have been and placed in whichever domain file each one illustrates, but no specific one is presently outstanding.
+The SABER is grounded in reference architectures that are themselves diagram-heavy, the DoW Zero Trust reference architecture and the DoW Enterprise DevSecOps Reference Design among them, so a purely textual and enumerative document needed a way to show the shape of the architecture at a glance rather than one outcome at a time, not only for readers but for the PMO ISSE building on top of it. Nine diagrams now cover that need. The RMF relationship (Section 2.2), the pillar/domain/capability/outcome/activity hierarchy (Section 3.1), the zero trust trust-boundary diagram (Section 4.1), the Detect/Respond/Recover incident lifecycle (Section 4.2), and the POMAV pillar and domain overview (the close of Section 4.3) live here in the introduction, since each spans the whole framework or every domain in a pillar at once. The remaining four are each scoped to a single domain, or a single capability within one, and live there instead, so a PMO ISSE working that domain's file encounters the diagram directly rather than only by way of this section. Two live in `07-saber-artificial-intelligence.md`: a domain-wide AI/ML lifecycle overview at the top of the file, following its nine capabilities in the order the domain's own opening narrative states them, and the narrower AI model serving data and control flow diagram at the opening of the Model Serving capability (AI-6) it illustrates. The CI/CD pipeline flow diagram sits at the top of `06-saber-application.md`, summarizing the pipeline shape before the domain's five capabilities are described one at a time. The authorization package flow, security categorization through the ATO decision to ongoing authorization, sits at the opening of `12-saber-governance.md`'s Authorization Management capability (GV-5). Additional targeted flow diagrams for other cross-referenced paths remain a natural extension as the need arises, scoped domain by domain the way other framework-wide passes have been and placed in whichever domain file each one illustrates, but no specific one is presently outstanding.
 
 ---
 

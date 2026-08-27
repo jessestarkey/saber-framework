@@ -1418,6 +1418,24 @@ An AI/ML system is settled as a mission decision well before it becomes an engin
 
 Everything an AO ever sees of this program arrives through this capability. It carries a tailored requirement set through design, implementation, categorization, and evidence into an adjudicated decision, then keeps that decision current rather than letting it decay into a date on a letter. Two of its artifacts are the framework's own account of where it sits: the Security Architecture and Design Document (SADD) is the design step RMF leaves unnamed between Select and Implement, and the Security Implementation Plan is what Step 3 becomes once tools, products, and sequencing are settled. Nothing technical is enforced here, which is the point: an outcome built anywhere else in the framework and recorded in none of these artifacts is, from the position the AO decides from, an outcome the program cannot show it built.
 
+```mermaid
+flowchart LR
+    CAT["Security Categorization<br/>GV-5.5"] --> ITCSC["Information Categorization and<br/>Selection Checklist (ITCSC)<br/>GV-5.4"]
+    ITCSC --> SADD["Security Architecture and<br/>Design Document (SADD)<br/>GV-5.1"]
+    SADD --> SIP["Security Implementation Plan<br/>GV-5.2"]
+    SIP --> SSP["System Security Plan (SSP)<br/>GV-5.3"]
+
+    SCTM["Security Controls Traceability<br/>Matrix (SCTM)<br/>GV-5.10"] --> BOE
+    SSP --> BOE["Body of Evidence (BOE)<br/>Compilation<br/>GV-5.9"]
+    ISA["System Interconnection<br/>Agreements (ISA/MOU/MOA)<br/>GV-5.7"] -.-> BOE
+
+    BOE --> VAL["System Validation Letter<br/>GV-5.6"]
+    VAL --> ATO["Authorization to Operate<br/>(ATO) Process<br/>GV-5.8"]
+
+    ATO --> ONGOING["Ongoing Authorization<br/>GV-5.11"]
+    ONGOING -.-> CAT
+```
+
 ### GV-5.1 Security Architecture and Design Document (SADD)
 
 - **Description:** RMF moves from Step 2, which selects and tailors the controls, to Step 3, which implements them, and names nothing in between; the SADD is that missing Step 2.5. Apply the SABER against the AO-scoped requirement set to produce it, grouping the tailored controls into coherent subsystems, settling what the architecture looks like across the program's cloud, on-premises, and cyber-physical environments, and building in the automation and posture-visualization disciplines no single control family owns. Approve it, and revise it whenever the requirement set is retailored or the estate stops matching what it describes, because every other artifact in this capability is derived from it.

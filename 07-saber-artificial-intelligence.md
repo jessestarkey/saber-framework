@@ -4,6 +4,51 @@ Part of the Security Architecture & Baseline Engineering Reference (SABER) outli
 
 Artificial Intelligence addresses the security of AI and ML systems across their full lifecycle, carrying the development-to-deployment discipline established for conventional software into risks that are specific to that class of system, whether the model behind it is a classically trained model, a fine-tuned or foundation-model-backed generative system, or an agentic system built on one. Threats such as data poisoning, model extraction, adversarial inputs, and membership inference are not covered by a conventional application security program, so this domain treats them directly, alongside the retrieval, tool-use, and prompt-borne risks that generative and agentic systems introduce. Its scope spans scoping and design, data engineering, experimentation, training pipeline security, continuous training, model serving, validation, certification to field, and operational monitoring. Data-engineering and training controls guard the integrity of training data and pipelines through poisoning detection, label and dataset lineage verification, and signed artifacts and AI bills of materials, while several controls inherit provenance and classification decisions from the Data domain rather than redefining them. Serving and validation controls protect the deployed model through input and output validation, extraction and abuse monitoring, jailbreak and prompt-injection testing, adversarial robustness testing, and red teaming. Operational monitoring then tracks model and data drift and sustains registry hygiene, closing the loop back to retraining when the model's behavior moves away from its validated baseline. Where an AI system acts autonomously on the program's behalf rather than only answering a request, the bounded, attributable identity that governs what it may do is an identity concern rather than a model concern, and lives in the Identity domain's AI Agent Identities rather than being redefined here.
 
+The diagram below follows the domain's nine capabilities in the order stated above, one representative gate per capability rather than every leaf outcome; Model Serving's own request path is detailed separately where that capability begins below.
+
+```mermaid
+flowchart LR
+    subgraph AI1["Scoping, Requirements, and Design (AI-1)"]
+        TM["AI Threat Modeling<br/>AI-1.7"]
+    end
+
+    subgraph AI2["Data Engineering (AI-2)"]
+        POISON["Data Poisoning Prevention<br/>and Detection<br/>AI-2.1"]
+    end
+
+    subgraph AI3["Experimentation (AI-3)"]
+        SEE["Secure Experimentation<br/>Environment<br/>AI-3.1"]
+    end
+
+    subgraph AI4["Development and Continuous Integration (AI-4)"]
+        direction TB
+        SIGN["Training Artifact Signing<br/>AI-4.14"]
+        BOM["AI-BOM Generation<br/>AI-4.15"]
+    end
+
+    subgraph AI5["Continuous Training (AI-5)"]
+        RETRAIN["Retraining Data<br/>Integrity Checks<br/>AI-5.2"]
+    end
+
+    subgraph AI6["Model Serving (AI-6)"]
+        SERVE["see the model serving<br/>flow diagram below"]
+    end
+
+    subgraph AI7["Validation and Continuous Delivery (AI-7)"]
+        RT["Red Teaming<br/>AI-7.7"]
+    end
+
+    subgraph AI8["Continuous Certification to Field (AI-8)"]
+        GATE["Deployment Risk<br/>Threshold Evaluation<br/>AI-8.5"]
+    end
+
+    subgraph AI9["Operations and Continuous Monitoring (AI-9)"]
+        DRIFT["Model Drift Detection<br/>and Alerting<br/>AI-9.1"]
+    end
+
+    AI1 --> AI2 --> AI3 --> AI4 --> AI5 --> AI6 --> AI7 --> AI8 --> AI9
+```
+
 ## AI-1 Scoping, Requirements, and Design
 
 Scoping, Requirements, and Design settles what an ML system is allowed to be before a dataset is assembled or a training run is launched: whose data may be used and under what privacy constraints, which model the program will build on and what is actually known about where it came from, how well that model has to hold up under adversarial pressure, and which ML-specific threats the design has to answer for. None of those questions gets asked about a use case nobody registered, which is why intake and onboarding comes first: it turns a request to build or repurpose a model into a recognized project, routed through the Manage pillar's AI/ML governance review, that owes the per-use-case work the outcomes after it define. Two prerequisites this capability depends on are inherited rather than restated here: every dataset entering an ML training or evaluation pipeline must carry a chain of custody back to its declared origin, and every such dataset must carry classification and sensitivity labels that are present and current before use, since a substituted or poisoned training set is an origin problem before it is a model problem and a model trained on mislabeled data inherits the wrong handling requirements for the rest of its service life. Both controls are defined and enforced in the Data domain, respectively under Data Provenance and Lineage Verification and Data Discovery, Labeling, and Classification, and are not restated as outcomes of their own here. No enforcement lives here: the pipelines, gates, and runtime protections that carry the remaining decisions out belong to Data Engineering and the capabilities that follow it.
