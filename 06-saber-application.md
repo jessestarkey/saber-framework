@@ -10,6 +10,7 @@ The diagram below summarizes the domain's five capabilities as pipeline stages, 
 flowchart TB
     subgraph AP1["Planning, Requirements, and Design (AP-1)"]
         direction TB
+        INTAKE["Application Intake and Onboarding<br/>AP-1.2"]
         REQ["Security Requirements Definition<br/>AP-1.3"]
         TM["Application Threat Modeling<br/>AP-1.4"]
     end
@@ -19,6 +20,7 @@ flowchart TB
         SAST["SAST<br/>AP-2.3"]
         SECRET["Secret Scanning<br/>AP-2.4"]
         DEP["Dependency Review / SBOM Generation<br/>AP-2.8, AP-2.11"]
+        IMGSIGN["Image Signing<br/>AP-2.13"]
         SIGN["Signed/Verified Pipeline Definitions<br/>AP-2.23"]
         SLSA["Build Provenance and Attestation SLSA<br/>AP-2.24"]
     end
@@ -26,12 +28,14 @@ flowchart TB
     subgraph AP3["Testing and Continuous Delivery (AP-3)"]
         direction TB
         DAST["DAST<br/>AP-3.2"]
+        STIG["Application Security Development<br/>(ASD) STIG Compliance<br/>AP-3.3"]
         API["API Security Testing<br/>AP-3.4"]
         PEN["Penetration Testing<br/>AP-3.5"]
     end
 
     subgraph AP4["Continuous Certification to Field (AP-4)"]
         direction TB
+        BUNDLE["Artifact Bundle Integrity Verification<br/>AP-4.2"]
         GATE["Deployment Risk Threshold Evaluation<br/>AP-4.5"]
         ROLL["Progressive Delivery / Rollback Governance<br/>AP-4.6"]
     end
@@ -39,6 +43,7 @@ flowchart TB
     subgraph AP5["Operations and Continuous Monitoring (AP-5)"]
         direction TB
         VULN["Unified Vulnerability Dashboard<br/>AP-5.6"]
+        SECAUDIT["Secrets Management Audit<br/>AP-5.8"]
         RASP["Runtime Application Self-Protection RASP<br/>AP-5.9"]
     end
 
