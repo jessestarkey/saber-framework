@@ -1,44 +1,6 @@
-# Security Architecture & Baseline Engineering Reference (SABER) — Outline
+# Security Architecture & Baseline Engineering Reference (SABER) — Conventions
 
 See `01-saber-intro.md` for framework purpose, the POMAV model, pillar domains, document conventions, and the control mapping and outcome and activity metadata methodologies.
-
-The outline is split into one file per domain, grouped here by pillar:
-
-**Protect**
-- `03-saber-identity.md`
-- `04-saber-device-and-infrastructure.md`
-- `05-saber-network-and-environment.md`
-- `06-saber-application.md`
-- `07-saber-artificial-intelligence.md`
-- `08-saber-data.md`
-
-**Operate**
-- `09-saber-detection.md`
-- `10-saber-response.md`
-- `11-saber-recovery.md`
-
-**Manage**
-- `12-saber-governance.md`
-- `13-saber-risk.md`
-- `14-saber-compliance.md`
-
-`15-saber-conclusion.md` closes the document set: what the populated framework delivers, how a PMO ISSE puts it to work, and its deliberate boundaries.
-
-issue-tracker hierarchy:
-
-- initiative
-    - initiative
-        - epic
-            - story
-                - task
-
-Concretely, this is realized as:
-
-- pillar (protect / operate / manage)
-    - domain
-        - capability
-            - outcome (leaf/story)
-                - activity
 
 ## Cross-pillar and cross-layer annotation convention
 

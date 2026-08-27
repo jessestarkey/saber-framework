@@ -1,4 +1,4 @@
-Part of the Security Architecture & Baseline Engineering Reference (SABER) outline, Manage pillar. See `02-saber-outline.md` for the issue-tracker hierarchy legend, the full pillar and domain index, and the cross-pillar annotation convention. See `01-saber-intro.md` for framework purpose, the POMAV model, pillar domains, document conventions, and the control mapping and outcome and activity metadata methodologies.
+Part of the Security Architecture & Baseline Engineering Reference (SABER) outline, Manage pillar. See `CONVENTIONS.md` for the cross-pillar and cross-layer annotation convention. See `01-saber-intro.md` for framework purpose, the POMAV model, pillar domains, document conventions, and the control mapping and outcome and activity metadata methodologies.
 
 # CO Compliance
 
@@ -211,7 +211,7 @@ Continuous Monitoring Program settles how long a control determination stays tru
 
 ```mermaid
 %%| label: fig-conmon-cycle
-%%| caption: Figure 14-1: Continuous Monitoring Cycle
+%%| caption: Figure 13-1: Continuous Monitoring Cycle
 flowchart TB
     PLAN["Continuous Monitoring<br/>Plan (ConMon)<br/>CO-2.1"] --> SCHED["Control Assessment<br/>Scheduling<br/>CO-2.2"]
     SCHED --> ASSESS(["Recurring control<br/>assessments run"])

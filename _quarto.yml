@@ -8,20 +8,19 @@ book:
   chapters:
     - index.md
     - 01-saber-intro.md
-    - 02-saber-outline.md
-    - 03-saber-identity.md
-    - 04-saber-device-and-infrastructure.md
-    - 05-saber-network-and-environment.md
-    - 06-saber-application.md
-    - 07-saber-artificial-intelligence.md
-    - 08-saber-data.md
-    - 09-saber-detection.md
-    - 10-saber-response.md
-    - 11-saber-recovery.md
-    - 12-saber-governance.md
-    - 13-saber-risk.md
-    - 14-saber-compliance.md
-    - 15-saber-conclusion.md
+    - 02-saber-identity.md
+    - 03-saber-device-and-infrastructure.md
+    - 04-saber-network-and-environment.md
+    - 05-saber-application.md
+    - 06-saber-artificial-intelligence.md
+    - 07-saber-data.md
+    - 08-saber-detection.md
+    - 09-saber-response.md
+    - 10-saber-recovery.md
+    - 11-saber-governance.md
+    - 12-saber-risk.md
+    - 13-saber-compliance.md
+    - 14-saber-conclusion.md
 
 filters:
   - diagram
@@ -45,4 +44,4 @@ format:
         \renewlist{enumerate}{enumerate}{12}
         \setlist[itemize]{label=\textbullet}
         \usepackage{caption}
-        \captionsetup[figure]{position=top,labelformat=empty,labelsep=none}
+        \captionsetup[figure]{labelformat=empty,labelsep=none}

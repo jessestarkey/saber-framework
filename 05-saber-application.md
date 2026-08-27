@@ -1,4 +1,4 @@
-Part of the Security Architecture & Baseline Engineering Reference (SABER) outline, Protect pillar. See `02-saber-outline.md` for the issue-tracker hierarchy legend, the full pillar and domain index, and the cross-pillar annotation convention. See `01-saber-intro.md` for framework purpose, the POMAV model, pillar domains, document conventions, and the control mapping and outcome and activity metadata methodologies.
+Part of the Security Architecture & Baseline Engineering Reference (SABER) outline, Protect pillar. See `CONVENTIONS.md` for the cross-pillar and cross-layer annotation convention. See `01-saber-intro.md` for framework purpose, the POMAV model, pillar domains, document conventions, and the control mapping and outcome and activity metadata methodologies.
 
 # AP Application
 
@@ -8,7 +8,7 @@ The diagram below summarizes the domain's five capabilities as pipeline stages, 
 
 ```mermaid
 %%| label: fig-cicd-pipeline
-%%| caption: Figure 6-1: CI/CD Pipeline
+%%| caption: Figure 5-1: CI/CD Pipeline
 flowchart TB
     subgraph AP1["Planning, Requirements, and Design (AP-1)"]
         direction TB
@@ -58,7 +58,7 @@ Planning, Requirements, and Design covers the work that has to be finished befor
 
 ### AP-1.1 Capability Gap Identification and Planning
 
-- **Description:** Capability Gap Identification and Planning establishes where the program's application security capability stands today and what reaching the target state will take, that target being the Application domain's own leaf outcomes as tailored for the program, read together with the AO-tailored control set the Control Mapping Methodology (Section 5 of the introduction) produces, so that the gap register is expressed in the same terms the rest of the domain is built in. Assess the tooling, processes, and skills already in place, record the distance from that target as a ranked gap register, sequence the entries into a roadmap, and secure the funding and staffing each one needs. Treat the result as the planning input the rest of the Application domain draws on and not as an assessment of whether controls are implemented: the formal assessment of implemented controls against the tailored baseline is the Manage pillar's compliance work, and a gap recorded here is a missing capability rather than an assessment finding.
+- **Description:** Capability Gap Identification and Planning establishes where the program's application security capability stands today and what reaching the target state will take, that target being the Application domain's own leaf outcomes as tailored for the program, read together with the AO-tailored control set the introduction's Control Mapping Methodology produces, so that the gap register is expressed in the same terms the rest of the domain is built in. Assess the tooling, processes, and skills already in place, record the distance from that target as a ranked gap register, sequence the entries into a roadmap, and secure the funding and staffing each one needs. Treat the result as the planning input the rest of the Application domain draws on and not as an assessment of whether controls are implemented: the formal assessment of implemented controls against the tailored baseline is the Manage pillar's compliance work, and a gap recorded here is a missing capability rather than an assessment finding.
 - **NIST Control Mapping:**
   - **SA-2 (partial):** claimed partial and split by subject with Security Requirements Definition: the resource determination and the discrete application security line item in the program's budget submission are produced here by Resourcing and Budget Planning for Gap Closure, while the high-level security requirements determination the same control names is produced there, and the two are tracked together before SA-2 can be treated as satisfied. SA-2 has no enhancements defined in SP 800-53 Rev 5, so this base-control citation is already the maximum available specificity.
   - **SA-3 (partial):** claimed partial because this outcome supplies the planning and resourcing stage of the secure development lifecycle the control requires the program to define, with the remaining stages carried by the Application domain's later capabilities; the base control is cited because SA-3's enhancements address preproduction environment management, live data use, and technology refresh, none of which this outcome performs.
@@ -106,7 +106,7 @@ Planning, Requirements, and Design covers the work that has to be finished befor
 - **Time Estimation:** Short-term (1–3 months)
 - **Supplemental Guidance:** Dependency order constrains the ranking as much as impact does, because several application security capabilities are worthless out of sequence: finding-triage workflow before any scanner produces findings, or build-gate thresholds before a build pipeline exists.
 
-  Where the program has populated the metadata schema across its tailored outcomes, this roadmap is the Application domain's contribution to the program-level Implementation Schedule described in Section 6.4 of the introduction rather than a competing artifact.
+  Where the program has populated the metadata schema across its tailored outcomes, this roadmap is the Application domain's own input to the sequencing and phasing decisions the Security Implementation Plan makes rather than a competing artifact.
 
 #### AP-1.1.4 Resourcing and Budget Planning for Gap Closure
 
@@ -177,7 +177,7 @@ Planning, Requirements, and Design covers the work that has to be finished befor
 - **Time Estimation:** Short-term (1–3 months)
 - **Supplemental Guidance:** This activity carries the risk-management-integration dimension of the outcome's SA-3 (partial) mapping, being the first point at which the program's risk management process engages a specific project rather than the development process in general.
 
-  Review turnaround is the design constraint that decides whether the front door is used: a decision returned in days is a step teams take, and one that takes weeks is an obstacle teams route around by starting work and asking afterward, which is the exact failure this outcome exists to prevent. Approval here admits a project into the lifecycle and is not an authorization decision, which remains the AO's under the RMF and JSIG process the introduction's Section 2 describes.
+  Review turnaround is the design constraint that decides whether the front door is used: a decision returned in days is a step teams take, and one that takes weeks is an obstacle teams route around by starting work and asking afterward, which is the exact failure this outcome exists to prevent. Approval here admits a project into the lifecycle and is not an authorization decision, which remains the AO's under the RMF and JSIG process the introduction's Relationship to RMF section describes.
 
 #### AP-1.2.4 Routing and Handoff to Downstream Security Work
 
@@ -219,7 +219,7 @@ Planning, Requirements, and Design covers the work that has to be finished befor
 - **Level of Effort:** Moderate
 - **Cost:** One-Time: Low; Recurring: Low
 - **Time Estimation:** Short-term (1–3 months)
-- **Supplemental Guidance:** This mapping runs in the opposite direction from the Control Mapping Methodology's outcome-level mapping and at a finer grain: Section 5 maps controls to leaf outcomes for the PMO ISSE, while this activity maps controls to numbered requirements for the engineers who build the application.
+- **Supplemental Guidance:** This mapping runs in the opposite direction from the Control Mapping Methodology's outcome-level mapping and at a finer grain: the introduction's Control Mapping Methodology maps controls to leaf outcomes for the PMO ISSE, while this activity maps controls to numbered requirements for the engineers who build the application.
 
   It records design intent and is not the program's Security Controls Traceability Matrix, which remains the evidentiary record maintained alongside the SSP. The event-driven cadence is triggered by a change to the tailored baseline or to the application's control allocation, not by a calendar.
 
@@ -2837,7 +2837,7 @@ Operations and Continuous Monitoring turns the Application domain's attention fr
 
 - **Description:** The artifacts an assessor asks for already exist across this domain as scan results, gate decisions, approval records, attestations, and conformance reports, scattered across the tools that produced them and accurate only as of the day each was generated. Collect those artifacts automatically as they are produced, tag each to the control or controls it supports, and track how current each one is so an expired artifact surfaces before an assessor finds it. This is the Application domain's feed into the Manage pillar's program-level evidence repository rather than a second repository standing beside it.
 - **NIST Control Mapping:**
-  - **CA-7(6) (partial):** ensuring the accuracy, currency, and availability of monitoring results through automated mechanisms, scoped to the evidence the Application domain's capabilities produce; the Manage pillar's Compliance Evidence Collection and Retention outcome aggregates this and the other pillars' feeds into the program-level repository and owns retention, and the two are tracked jointly. The control tagging performed here records which control an artifact was produced in support of, in the same design-intent sense the NIST Control Mapping field carries throughout the outline (Section 5.4); it does not make the artifact compliance evidence on its own, and the implementation statements, assessment results, and control status that constitute the evidentiary record remain in the separately maintained JSIG traceability artifact and the SSP this pipeline feeds.
+  - **CA-7(6) (partial):** ensuring the accuracy, currency, and availability of monitoring results through automated mechanisms, scoped to the evidence the Application domain's capabilities produce; the Manage pillar's Compliance Evidence Collection and Retention outcome aggregates this and the other pillars' feeds into the program-level repository and owns retention, and the two are tracked jointly. The control tagging performed here records which control an artifact was produced in support of, in the same design-intent sense the NIST Control Mapping field carries throughout the outline (the introduction's Design Intent vs. Compliance Evidence section); it does not make the artifact compliance evidence on its own, and the implementation statements, assessment results, and control status that constitute the evidentiary record remain in the separately maintained JSIG traceability artifact and the SSP this pipeline feeds.
   - **Declined:** CA-5 and PM-4 are not claimed, the plan of action being the Manage pillar's process with the application-layer STIG slice held by STIG Risk Tracking, and CA-7(1) is not claimed because collecting an artifact automatically is not an independent assessment of it. SI-12 is not claimed here either: the retention half of the evidence lifecycle belongs to the Manage pillar's repository, and the SI-12 slice this capability does hold is the registry housekeeping under Registry Hygiene Report.
 - **Deployment Type:**
   - **Cloud, On-Premises, Hybrid:** collection, tagging, and freshness tracking read artifacts the domain's own capabilities emit wherever the program runs its delivery path.

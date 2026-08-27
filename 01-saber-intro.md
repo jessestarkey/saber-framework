@@ -1,14 +1,14 @@
 # Security Architecture & Baseline Engineering Reference (SABER)
 
-## 1. Overview
+## Overview
 
-### 1.1 Purpose
+### Purpose
 
 The Security Architecture & Baseline Engineering Reference (SABER) is a security architecture and design framework for DoW programs that fall under the Joint Special Access Program Implementation Guide (JSIG). It addresses a recurring gap in the security engineering lifecycle: the distance between what a program is required to do, as established by JSIG, and how that requirement becomes a buildable security architecture. The JSIG tells a program which outcomes it must achieve and which evidence it must produce to demonstrate an acceptable security posture. However, it does not tell a PMO ISSE how to architect a zero trust identity platform, how to structure an AI training pipeline so that it resists data poisoning, or how to phase a supply chain risk management capability into an issue tracker. That translation, from tailored requirement to implementable architecture, is the PMO ISSE's work, and the SABER is the instrument for it.
 
 Categorizing this document as a framework carries weight. A guide is advisory. It offers suggestions a team may or may not adopt, and its looseness means two programs following the same guide can produce meaningfully different architectures. A framework implies structure and standards: a fixed hierarchy, a consistent vocabulary, and a set of conventions that hold across every pillar and domain. Two PMO ISSEs applying the SABER to two different programs will produce architectures of recognizably the same shape, even when the underlying technology stacks differ. That property matters most in DoW programs, where security architecture decisions are inherited, audited, transferred between contractors, and re-assessed across a program's lifetime. A guide's informality does not survive that kind of scrutiny; a framework's structure does. The SABER performs the interpretive work of turning a control-centric requirement set into an architecture once, centrally, so that each program inheriting the same underlying requirements does not repeat it.
 
-### 1.2 Scope
+### Scope
 
 This document is scoped by **content** rather than by audience. A framework scoped by audience, written for a named program or a particular class of program, inherits an expiration date. When its named audience changes, its authority becomes unclear, and someone must decide whether it still applies. A framework scoped by content, organized around the kind of security architecture problem being solved and independent of who solves it, remains applicable as long as that problem exists. The SABER establishes its audience in its purpose statement, the PMO ISSE tailoring requirements into a design, rather than in its title. The name and acronym therefore stay stable and reusable across programs instead of being tied to any one of them.
 
@@ -18,7 +18,7 @@ Second, the SABER is not the Security Implementation Plan. For the same reason i
 
 Personnel and physical security fall outside the SABER's scope. This includes facility access, environmental controls, background investigation and clearance management, and the insider threat program. Under the JSIG, those control families belong to the Program Security Officer (PSO), a role distinct from the ISSM/ISSE information system security scope the SABER covers. The exclusion is a boundary rather than a gap. It keeps the SABER focused on the technical and process controls a PMO ISSE is positioned to design, and it avoids duplicating a security discipline that already has its own owner, its own lifecycle, and its own evidentiary requirements.
 
-### 1.3 Audience
+### Audience
 
 The SABER's primary audience is the PMO ISSE. The PMO ISSE reads the framework and maps its pillars, domains, and leaf outcomes against a specific program's AO-scoped JSIG requirements, producing the program's Security Architecture and Design Document (SADD). The PMO ISSE then works with performer engineers, the individuals and teams who actually build the systems the program's requirements govern, to carry the SADD forward. Performer engineers are the framework's secondary, downstream audience. They engage with the framework's output, the SADD, in collaboration with the PMO ISSE rather than producing it themselves.
 
@@ -26,7 +26,7 @@ The SADD becomes the Security Implementation Plan once the PMO ISSE and performe
 
 ---
 
-## 2. Relationship to RMF
+## Relationship to RMF
 
 The SABER occupies a narrow position in the security engineering lifecycle, between the point where a program's requirements are selected and the point where they are implemented. The NIST Risk Management Framework (RMF) provides the recognizable scaffold for that position:
 
@@ -44,19 +44,19 @@ Step 2.5 is drawn with a dashed border because RMF does not name it; the SABER f
 
 RMF names Step 2 and Step 3 but not the design work between them. The subsections below place the SABER against each of the three stages.
 
-### 2.1 RMF Step 2: Select
+### RMF Step 2: Select
 
 In the NIST Risk Management Framework, Step 2 selects the security controls for a system and tailors them to its categorization. For DoW special access programs and other national security systems, JSIG is the real-world instantiation of that step. The PMO ISSE uses the SABER to translate the requirements JSIG establishes, as scoped by the AO, into the program's SADD. The scoping qualifier carries real consequences. The same NIST SP 800-53 control catalog, categorized and tailored under CNSSI 1253, yields different tailored baselines depending on system categorization, applicable SAP-specific overlays, and AO risk-acceptance decisions. The SABER is built to accommodate that variability rather than assume a single fixed baseline.
 
 A framework whose shape changed with each program's tailoring decisions would not hold the durability described earlier. The SABER's structure holds without modification regardless of how the JSIG's tailoring and overlay decisions land for a given program. That variability is absorbed by the Control Mapping Methodology described later, which describes how a given AO-tailored control set is mapped onto the SABER's leaf outcomes, rather than by the pillar and domain structure.
 
-### 2.2 The Missing RMF Step 2.5: Design
+### The Missing RMF Step 2.5: Design
 
 RMF moves directly from Step 2, which selects and tailors the controls, to Step 3, which implements them. It has no official step between the two. Yet a tailored control set is not a design. Someone must group related controls into coherent subsystems, decide what a reasonable architecture looks like across cloud, on-premises, and cyber-physical environments, and determine how disciplines that no single control family owns, such as automation and posture visualization, get built in. That design work has to happen somewhere between Select and Implement, and RMF does not name where. When it is skipped, controls tend to be implemented reactively and component by component, each in isolation, with no one having reasoned about how they interact as a system. Security is then assembled after the fact rather than designed in from the outset as a coherent architecture. The SABER exists to fill exactly that gap. It is the missing Step 2.5: the place where a tailored requirement set becomes the program's SADD before any tool is chosen or any control is stood up.
 
 The PMO ISSE takes the AO-scoped requirement set produced by Step 2 and applies the SABER against it, producing the SADD, a structured hierarchy of pillars, domains, and concrete deliverables that together satisfy the tailored requirement set. This is the single most important structural fact about the SABER. It defines what the framework is responsible for and what it is not: the design, and only the design, that sits between selected requirements and their implementation.
 
-### 2.3 RMF Step 3: Implement
+### RMF Step 3: Implement
 
 RMF's Step 3 implements the selected controls. In the SABER's terms, this is the Security Implementation Plan. The PMO ISSE works with performer engineers to carry the SADD into that plan, selecting the actual tools, cloud services, or on-premises products and sequencing rollout around the program's constraints. Where Step 2.5 defines what must be built, Step 3 decides what to build it with and in what order.
 
@@ -64,11 +64,11 @@ Each of the three stages is authored, maintained, and versioned independently, a
 
 ---
 
-## 3. The POMAV Model
+## The POMAV Model
 
 This document is organized around **POMAV**, its operational implementation model. The SABER is the governing framework document; it names the pillars and domains and holds them together under a common philosophy. POMAV is the operational model that realizes the framework as a concrete hierarchy of domains, capabilities, outcomes, and activities that a PMO ISSE can apply to produce a program's SADD. One defines the shape and intent; the other does the governing, much as a constitution establishes a government that then governs. This split mirrors the relationship between the NIST Cybersecurity Framework and its core functions: the framework document states the outcomes, and the core functions carry them out.
 
-### 3.1 Why POMAV
+### Why POMAV
 
 POMAV consists of five elements: three foundational pillars and two cross-cutting disciplines. All five are named as verbs, Protect, Operate, Manage, Automate, and Visualize, rather than as nouns. The verb form keeps the model action-oriented and practitioner-facing, so a PMO ISSE or performer engineer who reads "Protect" or "Automate" understands it as something to do rather than a domain to file work under. The verb form also lets POMAV read coherently at every level of the hierarchy: a pillar is a verb, and the domains beneath it describe how that verb is executed across a lifecycle.
 
@@ -90,7 +90,7 @@ A **pillar** is one of the three foundational verbs. A **domain** is a lifecycle
 
 Every domain, capability, outcome, and activity heading also carries a stable identifier, prefixed directly on the heading rather than held as a separate metadata field. A domain carries a bare two-letter code (`ID` for Identity, `DI` for Device and Infrastructure, `NE` for Network and Environment, `AP` for Application, `AI` for Artificial Intelligence, `DA` for Data, `DE` for Detection, `RS` for Response, `RC` for Recovery, `GV` for Governance, `RK` for Risk, `CO` for Compliance), and a capability, outcome, and activity beneath it nest a dotted-decimal number onto that code, for example `AP-1` for a capability, `AP-1.1` for the outcome beneath it, and `AP-1.1.1` for the activity beneath that. Numbers are assigned once, in document order, and are never renumbered or reused: a capability, outcome, or activity added later is appended after the last existing sibling in its parent's sequence regardless of where it reads best narratively, the same discipline NIST SP 800-53 follows for its own control numbering. This gives every leaf outcome and activity a short, stable handle for cross-reference within this document and once carried into an issue tracker or the SCTM, and it is deliberately unrelated to the control IDs the Control Mapping Methodology cites.
 
-### 3.2 Foundational Pillars
+### Foundational Pillars
 
 **P (Protect) → Zero Trust Protections.** Protect covers the technical controls and security architecture needed to defend DoW cloud, on-premises, and cyber-physical systems and data. It is named for and aligned with DoW's zero trust strategy. The operating assumption across Protect's domains is that no user, device, or system component is implicitly trusted by virtue of network location, and each of Protect's six domains enforces and verifies that assumption in a different technical dimension.
 
@@ -98,7 +98,7 @@ Every domain, capability, outcome, and activity heading also carries a stable id
 
 **M (Manage) → Mission Assurance Management.** Manage covers the governance, risk, and compliance functions needed to design, oversee, and continuously improve the security program as a whole. It answers a different kind of question than Protect or Operate: not how to defend a system or how to respond to an incident, but how to know the whole program is working and who is accountable for deciding what working means. The name draws on DoW's Information Assurance (IA) heritage and institutional weight, treating governance, risk, and compliance as a mission-assurance function rather than bureaucratic overhead.
 
-### 3.3 Cross-Cutting Disciplines
+### Cross-Cutting Disciplines
 
 **A (Automate) → Program Engineering Automation.** Automate applies engineering discipline across all three foundational pillars. It covers scripting, tooling, pipelines, and engineering practices that eliminate manual effort, enforce consistency, and let the program operate at scale. A security program built and maintained as an engineered system is more consistent, more auditable, and more scalable than one run through ad hoc manual processes, whether the system in question is a CI/CD pipeline's SAST gate, a SOAR platform's containment playbook, or a GRC team's policy-as-code repository.
 
@@ -108,11 +108,11 @@ Automate and Visualize are cross-cutting because they serve all three foundation
 
 ---
 
-## 4. Pillar Domains In Depth
+## Pillar Domains In Depth
 
 Each foundational pillar is composed of core domains. This section describes each domain's purpose and its relationship to its siblings.
 
-### 4.1 Protect (Zero Trust Protections)
+### Protect (Zero Trust Protections)
 
 Protect's six domains collectively cover the full technical surface a zero trust architecture must defend:
 
@@ -182,7 +182,7 @@ flowchart TB
     VIS -.-> WORK
 ```
 
-### 4.2 Operate (Defensive Cyber Operations)
+### Operate (Defensive Cyber Operations)
 
 Operate's three domains form an ordered operational sequence:
 
@@ -230,13 +230,13 @@ flowchart TB
     CP["Contingency Planning<br/>CP (RC-4)"] -.-> RESTORE
 ```
 
-### 4.3 Manage (Mission Assurance Management)
+### Manage (Mission Assurance Management)
 
 Manage's three domains cover the oversight functions that make Protect and Operate accountable and continuously improving, rather than static:
 
 - **Governance** establishes the policies, architecture, and organizational structures that define how the program is designed and who is accountable for security decisions. It makes Protect and Operate's technical decisions traceable to an accountable authority rather than to implicit engineering convention.
 - **Risk** analyzes threats and vulnerabilities, processes findings from across the program, makes informed risk decisions, and drives remediation of identified gaps. It converts the raw findings from Detection and Governance into prioritized, resourced remediation work.
-- **Compliance** continuously collects evidence, assesses control effectiveness, and monitors the program's security posture to demonstrate that requirements are met on an ongoing basis. It produces the evidentiary record referenced in Section 1.2 and Section 5.4.
+- **Compliance** continuously collects evidence, assesses control effectiveness, and monitors the program's security posture to demonstrate that requirements are met on an ongoing basis. It produces the evidentiary record referenced in the Scope and Design Intent vs. Compliance Evidence sections above.
 
 The diagram below summarizes the structure described across this section: the three foundational pillars, each with its domains, and Automate and Visualize spanning all three as cross-cutting disciplines rather than belonging to any one of them.
 
@@ -280,19 +280,15 @@ flowchart TB
     Vis -.-> Manage
 ```
 
-### 4.4 Visual Architecture Representation
-
-The SABER is grounded in reference architectures that are themselves diagram-heavy, the DoW Zero Trust reference architecture and the DoW Enterprise DevSecOps Reference Design among them, so a purely textual and enumerative document needed a way to show the shape of the architecture at a glance rather than one outcome at a time, not only for readers but for the PMO ISSE building on top of it. Twelve diagrams now cover that need. The RMF relationship (Section 2.2), the pillar/domain/capability/outcome/activity hierarchy (Section 3.1), the zero trust trust-boundary diagram (Section 4.1), the Detect/Respond/Recover incident lifecycle (Section 4.2), and the POMAV pillar and domain overview (the close of Section 4.3) live here in the introduction, since each spans the whole framework or every domain in a pillar at once. The remaining seven are each scoped to a single domain, or a single capability within one, and live there instead, so a PMO ISSE working that domain's file encounters the diagram directly rather than only by way of this section. Two live in `07-saber-artificial-intelligence.md`: a domain-wide AI/ML lifecycle overview at the top of the file, following its nine capabilities in the order the domain's own opening narrative states them, and the narrower AI model serving data and control flow diagram at the opening of the Model Serving capability (AI-6) it illustrates. The CI/CD pipeline flow diagram sits at the top of `06-saber-application.md`, summarizing the pipeline shape before the domain's five capabilities are described one at a time. The authorization package flow sits at the opening of `12-saber-governance.md`'s Authorization Management capability (GV-5), the privileged access elevation flow at the opening of `03-saber-identity.md`'s Privileged Access Management capability (ID-4), and the risk assessment and treatment flow at the opening of `13-saber-risk.md`'s Risk Assessment and Treatment capability (RK-1). The continuous monitoring cycle at the opening of `14-saber-compliance.md`'s Continuous Monitoring Program capability (CO-2) is drawn differently from every other diagram in the set: a closed loop rather than a line with a dashed feedback edge, since that capability has no first or last stage, only a cadence that keeps running. Additional targeted flow diagrams for other cross-referenced paths remain a natural extension as the need arises, scoped domain by domain the way other framework-wide passes have been and placed in whichever domain file each one illustrates, but no specific one is presently outstanding.
-
 ---
 
-## 5. Control Mapping Methodology
+## Control Mapping Methodology
 
-### 5.1 Overview and Rationale
+### Overview and Rationale
 
 Every leaf outcome and activity in the outline is traceable to the NIST SP 800-53 control catalog. This section defines how that mapping is performed. The methodology complements the separately maintained JSIG traceability artifact but does not replace it, and that artifact remains the system of record for compliance evidence. A PMO ISSE tailoring an implementation needs to know which controls a given design decision is meant to satisfy in order to make sound architecture choices. Deferring that knowledge entirely to a separate traceability artifact maintained on a different cadence would leave the SABER's own leaf outcomes without architectural direction, which is why the mapping methodology belongs in the framework.
 
-### 5.2 The Mapping Process
+### The Mapping Process
 
 The mapping proceeds through a defined sequence:
 
@@ -300,25 +296,25 @@ The mapping proceeds through a defined sequence:
 2. **Tailoring.** The AO-approved tailoring and any applicable SAP-specific overlays are applied to that baseline under the JSIG, producing the tailored control set the SABER's leaf outcomes must collectively satisfy.
 3. **Control-to-Outcome Mapping.** Each control and applicable control enhancement in the tailored set is mapped to one or more outline leaf outcomes that implement it, using standard 800-53 notation (`AC-2`, `AC-2(1)`, `SC-13`, and so on). Where a control has one or more enhancements and a specific enhancement matches what the outcome implements, the mapping cites the enhancement rather than the bare base control, so an AO reading the mapping is not left to guess which enhancement, if any, is satisfied; the base control alone is cited only when it has no enhancements, or when none of its enhancements describe the outcome's scope more precisely than the control's general intent already does. The mapping need not be one-to-one in either direction. A single leaf outcome may satisfy several controls at once, as a centralized secrets vault access policy plausibly touches several access-control and audit-related controls, and a single control may require several leaf outcomes, potentially spanning multiple pillars, to be fully satisfied.
 4. **Full vs. Partial Satisfaction.** Each mapping is annotated `(full)` or `(partial)`, indicating whether the leaf outcome on its own fully satisfies the control or only contributes toward it. The distinction carries into downstream traceability: a control satisfied entirely by partial contributions from several leaf outcomes needs all of those outcomes tracked together to demonstrate full satisfaction.
-5. **Gap Identification.** A tailored control with no corresponding leaf outcome anywhere in the outline is a framework gap. It is resolved one of two ways: a new leaf outcome is added to the outline to close it, or the control is noted as addressed outside the SABER's scope entirely. The clearest instance of the latter is the personnel and physical controls, which the PSO owns under JSIG (Section 1.2) rather than any SABER pillar.
+5. **Gap Identification.** A tailored control with no corresponding leaf outcome anywhere in the outline is a framework gap. It is resolved one of two ways: a new leaf outcome is added to the outline to close it, or the control is noted as addressed outside the SABER's scope entirely. The clearest instance of the latter is the personnel and physical controls, which the PSO owns under JSIG (the Scope section above) rather than any SABER pillar.
 
-### 5.3 Worked Example
+### Worked Example
 
 Consider a control such as `AC-2(1)` (automated system account management). Under the Control Mapping Methodology, the PMO ISSE first confirms that `AC-2(1)` is present in the program's tailored baseline (Steps 1 and 2), then identifies which outline leaf outcomes implement automated account management. These are plausibly the identity pillar's account lifecycle and identity data quality outcomes, which cover authoritative source synchronization and deprovisioning-on-termination automation. If that leaf outcome's scope fully covers the control's requirement, it is annotated `AC-2(1) (full)`. If it covers only the deprovisioning half of the control's intent while a separate outcome handles provisioning, both outcomes are annotated `(partial)` and tracked jointly.
 
-### 5.4 Design Intent vs. Compliance Evidence
+### Design Intent vs. Compliance Evidence
 
 The mapping recorded through this methodology establishes which controls a design decision is intended to address. That is its full purpose. It does not substitute for the formal implementation statements, assessment evidence, or continuous monitoring records that demonstrate a control is implemented and operating effectively. Those remain the responsibility of the separately maintained JSIG traceability artifact and the program's own `Security Controls Traceability Matrix (SCTM)` outcome, which reconciles the SABER's design-level mapping against the System Security Plan (SSP) to provide evidentiary traceability. The SSP is where that evidentiary reality is captured: it documents how each control is actually implemented once the Security Implementation Plan's tool and product decisions have been carried out, the realized counterpart to that plan's still-prospective choices. Treating a Control Mapping Methodology entry as compliance evidence in its own right would defeat the purpose of keeping the SABER architectural rather than evidentiary.
 
 ---
 
-## 6. Outcome and Activity Metadata Methodology
+## Outcome and Activity Metadata Methodology
 
-### 6.1 Why Structured Metadata
+### Why Structured Metadata
 
 Every leaf outcome and activity, once the Security Implementation Plan is finalized and carried into an issue tracker as an epic, story, or task, is expected to carry a defined set of metadata fields. Formalizing this schema, rather than leaving each PMO ISSE to invent ad hoc fields, rests on the durability argument from earlier in this document. A consistent, structured schema lets metadata survive the transition from this document's prose into an issue tracker's labels and custom fields, and it keeps two programs' tailored instances of the SABER comparable to each other.
 
-### 6.2 Outcome-Level and Activity-Level Fields
+### Outcome-Level and Activity-Level Fields
 
 Each metadata field applies to one level of the outline hierarchy, the outcome or the activity, not both. A field belongs at the outcome level when it describes the outcome as a whole and does not meaningfully vary across that outcome's activities. A field belongs at the activity level when it describes the concrete, buildable unit of work, since its value commonly differs between sibling activities under the same outcome. An outcome with one mandatory, technical activity and one optional, procedural activity illustrates the point: a single outcome-level value for Control Type or Maturity Model would flatten a real distinction between the two activities.
 
@@ -328,7 +324,7 @@ NIST Control Mapping stays at the outcome level, since the Control Mapping Metho
 
 Control Type, Cross-Cutting Discipline, Maturity Model, ConMon Activity, Level of Effort, Cost, and Time Estimation apply at the activity level. These fields describe the atomic unit of estimable, buildable work, and an outcome's overall effort, cost, timeline, and maturity are a rollup of its activities rather than an independently assessed value.
 
-### 6.3 Field-by-Field Discussion
+### Field-by-Field Discussion
 
 - **Description** (outcome and activity) is free text, a concise statement of what the outcome or activity requires beyond what its title alone conveys.
 - **NIST Control Mapping** (outcome) records the control or controls and control enhancements this outcome addresses, per the Control Mapping Methodology, for example `AC-2(1) (full)` or `SC-28 (partial)`.
@@ -431,7 +427,7 @@ Control Type, Cross-Cutting Discipline, Maturity Model, ConMon Activity, Level o
     - `Low`: the outcome strengthens defense-in-depth or closes a narrow gap where other controls provide meaningful compensating coverage
     - `Moderate`: the outcome closes a real gap that materially increases risk if missing, with only partial compensating coverage elsewhere
     - `High`: the outcome addresses a foundational or high-consequence control whose absence creates a largely uncompensated path to compromise, or that is required for baseline compliance
-- **Maturity Model** (activity) classifies an activity into one of three tiers. The scale stays deliberately narrow rather than expanding to make large numbers of mandatory activities feel more incrementally achievable (that achievability problem is real, but the Implementation Schedule solves it), rather than intermediate tiers that would blur the near-binary question a maturity tier answers, whether an activity is required for ATO:
+- **Maturity Model** (activity) classifies an activity into one of three tiers. The scale stays deliberately narrow rather than expanding to make large numbers of mandatory activities feel more incrementally achievable (that achievability problem is real, but sequencing and phasing mandatory work is the Security Implementation Plan's job, not an additional maturity sub-tier's), rather than intermediate tiers that would blur the near-binary question a maturity tier answers, whether an activity is required for ATO:
     - `Level 1`: Mandatory, required for ATO
     - `Level 2`: Recommended, strengthens ATO posture
     - `Level 3`: Optimal, best practice beyond minimum ATO requirements
@@ -456,13 +452,9 @@ Control Type, Cross-Cutting Discipline, Maturity Model, ConMon Activity, Level o
     - `Long-term`: 6+ months
 - **Supplemental Guidance** (outcome and activity) is optional free text for implementation notes, caveats, or references that do not belong in the Description field itself.
 
-### 6.4 The Implementation Schedule (Future Work)
-
-Implementation Schedule is not a per-outcome field. It is a program-level phasing and roadmap view, built from the metadata above, particularly Maturity Model and Time Estimation, once the PMO ISSE has populated the schema across the outline's tailored outcomes. It addresses the "hundreds of mandatory activities" manageability problem raised in the Maturity Model discussion above. Rather than artificial maturity sub-tiers, a populated Implementation Schedule breaks each maturity tier into concrete, sequenced waves informed by real effort and time estimates. It is proposed as a separate appendix rather than part of this schema, because a phasing view is a derived, program-specific artifact rather than an intrinsic property of any single leaf outcome.
-
 ---
 
-## 7. References
+## References
 
 This framework is grounded in, and aligned with, the following external standards, frameworks, and reference documents:
 

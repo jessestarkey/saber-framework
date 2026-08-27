@@ -1,4 +1,4 @@
-Part of the Security Architecture & Baseline Engineering Reference (SABER) outline, Manage pillar. See `02-saber-outline.md` for the issue-tracker hierarchy legend, the full pillar and domain index, and the cross-pillar annotation convention. See `01-saber-intro.md` for framework purpose, the POMAV model, pillar domains, document conventions, and the control mapping and outcome and activity metadata methodologies.
+Part of the Security Architecture & Baseline Engineering Reference (SABER) outline, Manage pillar. See `CONVENTIONS.md` for the cross-pillar and cross-layer annotation convention. See `01-saber-intro.md` for framework purpose, the POMAV model, pillar domains, document conventions, and the control mapping and outcome and activity metadata methodologies.
 
 # RK Risk
 
@@ -6,11 +6,11 @@ Risk analyzes threats and vulnerabilities, processes findings from across the pr
 
 ## RK-1 Risk Assessment and Treatment
 
-This capability is where the program's risk work becomes analytical and evidentiary rather than declarative. It runs from settling how risk is measured and how much of it the program will carry, through the register that holds every open exposure and the authority-tiered route by which one is formally accepted, to the assessment and reporting artifacts an authorizing official adjudicates against. Horizon scanning for the risk a technology brings before it is fielded closes the set, so that the first assessment of a new capability is not the one performed after it is already in production.
+This capability is where the program's risk work becomes analytical and evidentiary rather than declarative. It runs from settling how risk is measured and how much of it the program will carry, through the register that holds every open exposure and the authority-tiered route by which one is formally accepted, to the assessment and reporting artifacts an authorizing official adjudicates against. Horizon scanning for the risk a technology brings before it is fielded closes the set, so that the first assessment of a new capability is not the one performed after it is already in production. The diagram below traces that work from methodology through the assessment and reporting chain to the register, which branches into acceptance or remediation.
 
 ```mermaid
 %%| label: fig-risk-assessment-flow
-%%| caption: Figure 13-1: Risk Assessment and Treatment Flow
+%%| caption: Figure 12-1: Risk Assessment and Treatment Flow
 flowchart TB
     subgraph LEGEND["Legend"]
         direction TB

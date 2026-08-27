@@ -1,4 +1,4 @@
-Part of the Security Architecture & Baseline Engineering Reference (SABER) outline, Protect pillar. See `02-saber-outline.md` for the issue-tracker hierarchy legend, the full pillar and domain index, and the cross-pillar annotation convention. See `01-saber-intro.md` for framework purpose, the POMAV model, pillar domains, document conventions, and the control mapping and outcome and activity metadata methodologies.
+Part of the Security Architecture & Baseline Engineering Reference (SABER) outline, Protect pillar. See `CONVENTIONS.md` for the cross-pillar and cross-layer annotation convention. See `01-saber-intro.md` for framework purpose, the POMAV model, pillar domains, document conventions, and the control mapping and outcome and activity metadata methodologies.
 
 # AI Artificial Intelligence
 
@@ -8,7 +8,7 @@ The diagram below follows the domain's nine capabilities in the order stated abo
 
 ```mermaid
 %%| label: fig-ai-ml-lifecycle
-%%| caption: Figure 7-1: AI/ML Lifecycle
+%%| caption: Figure 6-1: AI/ML Lifecycle
 flowchart TB
     subgraph AI1["Scoping, Requirements, and Design (AI-1)"]
         direction TB
@@ -126,7 +126,7 @@ Scoping, Requirements, and Design settles what an ML system is allowed to be bef
 - **Time Estimation:** Short-term (1–3 months)
 - **Supplemental Guidance:** This activity carries the risk-management-integration dimension of the outcome's SA-3 (partial) mapping, being the first point at which the program's risk management process engages a specific ML use case rather than the ML program in general. Two authorities are deliberately left outside it.
 
-  CA-6 is not claimed, on the reasoning the Application domain's Intake Review and Onboarding Approval records: admitting a use case into the lifecycle is not an authorization to operate, which remains the AO's under the RMF and JSIG process the introduction's Section 2 describes. Neither is this activity the governance review board's approval decision, which belongs to the Manage pillar's AI/ML Governance Review Board and its Use-Case Review/Approval Workflow, adjudicated against a tier assigned by the criteria AI/ML Use Case Inventory (risk tiering) defines.
+  CA-6 is not claimed, on the reasoning the Application domain's Intake Review and Onboarding Approval records: admitting a use case into the lifecycle is not an authorization to operate, which remains the AO's under the RMF and JSIG process the introduction's Relationship to RMF section describes. Neither is this activity the governance review board's approval decision, which belongs to the Manage pillar's AI/ML Governance Review Board and its Use-Case Review/Approval Workflow, adjudicated against a tier assigned by the criteria AI/ML Use Case Inventory (risk tiering) defines.
 
   What is built here is the submission, the routing, and the hold: every use case reaching that board through one path, in a form it can tier, and nothing proceeding to data engineering while the decision is outstanding. Review turnaround is the design constraint that decides whether the path is used, since a board that answers in weeks is one teams route around by prototyping first and submitting afterward, which is the exact failure this outcome exists to prevent.
 
@@ -1978,7 +1978,7 @@ Model Serving governs the model once it is actually answering inference requests
 
 ```mermaid
 %%| label: fig-model-serving-flow
-%%| caption: Figure 7-2: Model Serving Data and Control Flow
+%%| caption: Figure 6-2: Model Serving Data and Control Flow
 flowchart TB
     subgraph LEGEND["Legend"]
         direction TB
