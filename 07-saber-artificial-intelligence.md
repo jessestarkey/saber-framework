@@ -1914,6 +1914,26 @@ Continuous Training governs what happens to a model after it has been fielded, w
 
 Model Serving governs the model once it is actually answering inference requests, which is the broadest and most externally exposed surface anywhere in the ML lifecycle. Every capability before this one protected an artifact, a corpus, or a pipeline the program held end to end, whereas what is protected here is a running system that end users, partner systems, and fielded devices address directly, and an adversary reaching it needs neither the training data nor the pipeline that produced the weights. Its outcomes bound what a caller may ask and how often, screen what crosses the inference path in both directions, hold a model's own tool-call directives to that same account before they reach an executable action, govern the vendor-hosted models and retrieval corpora the serving stack has come to depend on, protect the weights wherever they come to rest, and preserve a way to take the model out of service when any of that fails.
 
+```mermaid
+flowchart LR
+    CALLER(["Caller<br/>end user, partner system, or fielded device"]) --> RATE["API Abuse Protection<br/>AI-6.2"]
+    RATE --> INVAL["Input Validation<br/>AI-6.5"]
+    INVAL --> FILT["Content Filtering<br/>AI-6.9"]
+    FILT --> PROMPT["System Prompt Governance<br/>AI-6.10"]
+    PROMPT --> RAG["RAG / Vector Store Security<br/>AI-6.4"]
+    RAG --> MODEL(["Model<br/>self-hosted or third-party API"])
+    MODEL --> OUTVAL["Output Validation<br/>AI-6.6"]
+    OUTVAL --> AGENT["Agentic Tool-Call/Action Output Validation<br/>AI-6.7"]
+    AGENT --> PII["Inference-Time PII Handling<br/>AI-6.8"]
+    PII --> RESP(["Response to caller"])
+
+    EXTRACT["Extraction Abuse Monitoring<br/>AI-6.1"] -.-> RATE
+    EXTRACT -.-> OUTVAL
+    THIRD["Third-Party/Foundation Model API<br/>Dependency Governance (AI-6.3)"] -.-> MODEL
+    WEIGHTS["Weight protection at rest<br/>encryption/watermarking, on-device extraction resistance,<br/>offline integrity verification (AI-6.11 to AI-6.13)"] -.-> MODEL
+    KILL["Rollback/Kill-Switch Mechanism<br/>AI-6.14"] -.-> MODEL
+```
+
 ### AI-6.1 Extraction Abuse Monitoring
 
 - **Description:** A model that answers questions teaches its answers, and enough answers reconstruct it: an adversary with no route to the weights can approximate them by querying the endpoint systematically and fitting a substitute to what comes back. Baseline the query behavior of legitimate callers, detect the input-space coverage, synthetic-diversity, and decision-boundary-probing patterns that separate a reconstruction campaign from ordinary use, and throttle or suspend the caller once those patterns pass the threshold the program sets. Request volume alone will not find this, because a patient extraction campaign is indistinguishable by count from a busy customer.

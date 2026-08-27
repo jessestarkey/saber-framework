@@ -4,6 +4,47 @@ Part of the Security Architecture & Baseline Engineering Reference (SABER) outli
 
 Application ensures that software is developed, deployed, and maintained securely, extending zero trust principles into the delivery pipeline that produces a program's applications. The domain holds the software supply chain to the same verification standard applied to the runtime environment, so that trust in an application derives from evidence rather than assumption. Its scope follows the software lifecycle: planning, requirements, and design; development and continuous integration; testing and continuous delivery; continuous certification to field; and operations and continuous monitoring. Early stages onboard each new project into the domain's obligations and establish its security requirements and threat models, while the build and test stages add automated controls such as static and dynamic analysis, secret and dependency scanning, software bills of materials, image signing, and build provenance attestation. The continuous certification to field stage evaluates deployment risk against defined thresholds and verifies artifact integrity before release, and the operations stage sustains that assurance through inventory, registry hygiene, and consolidated vulnerability reporting. The domain's current scope is server-side software and the interfaces it exposes: client-side, mobile, thick-client, and desktop application security, covering on-device protection of local data, certificate pinning, anti-tamper, and resistance to reverse engineering, is outside it, because every testing outcome the domain defines assumes a reachable server-side target rather than a binary in a user's hands, and a program fielding software of that kind carries those requirements through its own tailoring until a future revision brings them in. Many of these leaf outcomes are pipeline-integrated checks and gates that carry the Automate discipline, reflecting the engineering discipline this domain depends on.
 
+The diagram below summarizes the domain's five capabilities as pipeline stages, showing each capability's representative gates rather than every leaf outcome, since the outline itself is the exhaustive listing this diagram is not meant to duplicate:
+
+```mermaid
+flowchart LR
+    subgraph AP1["Planning, Requirements, and Design (AP-1)"]
+        direction TB
+        REQ["Security Requirements Definition<br/>AP-1.3"]
+        TM["Application Threat Modeling<br/>AP-1.4"]
+    end
+
+    subgraph AP2["Development and Continuous Integration (AP-2)"]
+        direction TB
+        SAST["SAST<br/>AP-2.3"]
+        SECRET["Secret Scanning<br/>AP-2.4"]
+        DEP["Dependency Review / SBOM Generation<br/>AP-2.8, AP-2.11"]
+        SIGN["Signed/Verified Pipeline Definitions<br/>AP-2.23"]
+        SLSA["Build Provenance and Attestation SLSA<br/>AP-2.24"]
+    end
+
+    subgraph AP3["Testing and Continuous Delivery (AP-3)"]
+        direction TB
+        DAST["DAST<br/>AP-3.2"]
+        API["API Security Testing<br/>AP-3.4"]
+        PEN["Penetration Testing<br/>AP-3.5"]
+    end
+
+    subgraph AP4["Continuous Certification to Field (AP-4)"]
+        direction TB
+        GATE["Deployment Risk Threshold Evaluation<br/>AP-4.5"]
+        ROLL["Progressive Delivery / Rollback Governance<br/>AP-4.6"]
+    end
+
+    subgraph AP5["Operations and Continuous Monitoring (AP-5)"]
+        direction TB
+        VULN["Unified Vulnerability Dashboard<br/>AP-5.6"]
+        RASP["Runtime Application Self-Protection RASP<br/>AP-5.9"]
+    end
+
+    AP1 --> AP2 --> AP3 --> AP4 --> AP5
+```
+
 ## AP-1 Planning, Requirements, and Design
 
 Planning, Requirements, and Design covers the work that has to be finished before a line of application code is written: knowing what application security capability the program actually has, turning the AO-tailored control set into requirements a developer can build and a tester can verify, and reasoning about how a design could be attacked while it is still cheap to change. Its four outcomes feed one another, with the gap assessment sizing the capability and funding the program will need, intake and onboarding turning a team's request to build something into a recognized project that owes the per-project work the two outcomes after it define, threat modeling surfacing the design weaknesses no downstream scanner will ever find, and requirements definition binding those into a signed baseline the later lifecycle stages measure against. Nothing in this capability is a pipeline control: the automated gates that enforce these decisions belong to Development and Continuous Integration and the stages that follow it.
