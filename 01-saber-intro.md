@@ -123,6 +123,12 @@ Zero trust replaces a single hardened perimeter with verification repeated at ev
 
 ```mermaid
 flowchart TB
+    subgraph LEGEND["Legend"]
+        direction TB
+        LA(" ") -->|"zone-to-zone flow"| LB(" ")
+        LC(" ") -.->|"cross-cutting, applies to every zone"| LD(" ")
+    end
+
     EXT["Untrusted / External<br/>internet, external users and partners, unmanaged devices"] --> BND
 
     subgraph BND["Network Boundary Security (NE-2)"]
@@ -182,6 +188,12 @@ This Detection/Response/Recovery sequence is the SABER's most direct point of al
 
 ```mermaid
 flowchart TB
+    subgraph LEGEND["Legend"]
+        direction TB
+        LA(" ") -->|"live incident flow"| LB(" ")
+        LC(" ") -.->|"standing input or feedback loop"| LD(" ")
+    end
+
     subgraph DET["Detection"]
         direction TB
         SIEM["SIEM Capabilities<br/>DE-3.1"]
@@ -222,6 +234,12 @@ The diagram below summarizes the structure described across this section: the th
 
 ```mermaid
 flowchart TB
+    subgraph LEGEND["Legend"]
+        direction TB
+        LA(" ") -->|"domain sequence within Operate"| LB(" ")
+        LC(" ") -.->|"cross-cutting discipline, spans all three pillars"| LD(" ")
+    end
+
     subgraph Protect["Protect (Zero Trust Protections)"]
         direction LR
         ID[Identity]

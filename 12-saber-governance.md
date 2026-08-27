@@ -1420,6 +1420,12 @@ Everything an AO ever sees of this program arrives through this capability. It c
 
 ```mermaid
 flowchart TB
+    subgraph LEGEND["Legend"]
+        direction TB
+        LA(" ") -->|"authorization package flow"| LB(" ")
+        LC(" ") -.->|"supplementary input or feedback loop"| LD(" ")
+    end
+
     CAT["Security Categorization<br/>GV-5.5"] --> ITCSC["Information Categorization and<br/>Selection Checklist (ITCSC)<br/>GV-5.4"]
     ITCSC --> SADD["Security Architecture and<br/>Design Document (SADD)<br/>GV-5.1"]
     SADD --> SIP["Security Implementation Plan<br/>GV-5.2"]

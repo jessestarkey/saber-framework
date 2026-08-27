@@ -1976,6 +1976,12 @@ Model Serving governs the model once it is actually answering inference requests
 
 ```mermaid
 flowchart TB
+    subgraph LEGEND["Legend"]
+        direction TB
+        LA(" ") -->|"request/response path"| LB(" ")
+        LC(" ") -.->|"protective or governance capability applied here"| LD(" ")
+    end
+
     CALLER(["Caller<br/>end user, partner system, or fielded device"]) --> RATE["API Abuse Protection<br/>AI-6.2"]
     RATE --> INVAL["Input Validation<br/>AI-6.5"]
     INVAL --> FILT["Content Filtering<br/>AI-6.9"]
