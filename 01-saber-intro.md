@@ -30,7 +30,15 @@ The SADD becomes the Security Implementation Plan once the PMO ISSE and performe
 
 The SABER occupies a narrow position in the security engineering lifecycle, between the point where a program's requirements are selected and the point where they are implemented. The NIST Risk Management Framework (RMF) provides the recognizable scaffold for that position:
 
-**RMF Step 2: Select (requirements tailored by the AO and/or SCA under JSIG) → RMF Step 2.5: Design (the SADD, produced by the PMO ISSE using the SABER) → RMF Step 3: Implement (the Security Implementation Plan, finalized by the PMO ISSE and performer engineers)**
+```mermaid
+flowchart LR
+    A["RMF Step 2: Select<br/>requirements tailored by the AO and/or SCA under JSIG"] --> B["RMF Step 2.5: Design<br/>the SADD, produced by the PMO ISSE using the SABER"]
+    B --> C["RMF Step 3: Implement<br/>the Security Implementation Plan, finalized by the PMO ISSE and performer engineers"]
+
+    style B stroke-dasharray: 5 5
+```
+
+Step 2.5 is drawn with a dashed border because RMF does not name it; the SABER fills a position RMF leaves open rather than one it defines.
 
 RMF names Step 2 and Step 3 but not the design work between them. The subsections below place the SABER against each of the three stages.
 
@@ -66,12 +74,12 @@ The three-plus-two structure follows from the fact that not every security funct
 
 Each foundational pillar decomposes into a fixed five-level hierarchy that carries the framework from strategic intent down to buildable work:
 
-```
-Pillar (Protect / Operate / Manage)
-  Domain
-    Capability
-      Outcome (leaf)
-        Activity
+```mermaid
+flowchart TD
+    Pillar["Pillar<br/>(Protect / Operate / Manage)"] --> Domain
+    Domain --> Capability
+    Capability --> Outcome["Outcome (leaf)"]
+    Outcome --> Activity
 ```
 
 A **pillar** is one of the three foundational verbs. A **domain** is a lifecycle-phase grouping within a pillar, such as Identity within Protect or Detection within Operate. A **capability** groups related outcomes within a domain for organizational purposes only. An **outcome** is a leaf-level control or deliverable, the actual unit of design intent this framework produces, and the unit the Control Mapping Methodology traces to NIST SP 800-53 controls. An **activity** is the atomic, buildable unit of work beneath an outcome, the unit the Outcome and Activity Metadata Methodology rates for effort, cost, and time. This hierarchy maps directly onto a generic issue-tracker structure, initiative, epic, story, task, so that once the Security Implementation Plan is finalized, each outcome becomes a story and each activity becomes that story's task without restructuring. The same hierarchy extends past the issue tracker: a program's System Security Plan or Security Assessment Plan can adopt the same pillar, domain, and capability structure to organize its own content instead of an ad hoc control-family ordering, inheriting the same navigability without the SABER governing or producing either document.
@@ -129,9 +137,43 @@ Manage's three domains cover the oversight functions that make Protect and Opera
 - **Risk** analyzes threats and vulnerabilities, processes findings from across the program, makes informed risk decisions, and drives remediation of identified gaps. It converts the raw findings from Detection and Governance into prioritized, resourced remediation work.
 - **Compliance** continuously collects evidence, assesses control effectiveness, and monitors the program's security posture to demonstrate that requirements are met on an ongoing basis. It produces the evidentiary record referenced in Section 1.2 and Section 5.4.
 
+The diagram below summarizes the structure described across this section: the three foundational pillars, each with its domains, and Automate and Visualize spanning all three as cross-cutting disciplines rather than belonging to any one of them.
+
+```mermaid
+flowchart TB
+    subgraph Protect["Protect (Zero Trust Protections)"]
+        direction LR
+        ID[Identity]
+        DI[Device and Infrastructure]
+        NE[Network and Environment]
+        AP[Application]
+        AI[Artificial Intelligence]
+        DA[Data]
+    end
+
+    subgraph Operate["Operate (Defensive Cyber Operations)"]
+        direction LR
+        DE[Detection] --> RS[Response] --> RC[Recovery]
+    end
+
+    subgraph Manage["Manage (Mission Assurance Management)"]
+        direction LR
+        GV[Governance]
+        RK[Risk]
+        CO[Compliance]
+    end
+
+    Aut(["Automate<br/>Program Engineering Automation"]) -.-> Protect
+    Aut -.-> Operate
+    Aut -.-> Manage
+    Vis(["Visualize<br/>Security Posture Visualization"]) -.-> Protect
+    Vis -.-> Operate
+    Vis -.-> Manage
+```
+
 ### 4.4 Visual Architecture Representation (Future Work)
 
-The SABER is presently a textual and enumerative document: prose, a nested outline, and structured metadata fields, with no diagrams. A design and architecture artifact grounded in reference architectures that are themselves diagram-heavy, the DoW Zero Trust reference architecture and the DoW Enterprise DevSecOps Reference Design among them, is missing a way to show the shape of the whole architecture at a glance rather than one outcome at a time. Candidate diagrams include a POMAV pillar and domain overview, a zero trust trust-boundary diagram showing where each Protect domain's controls sit relative to the boundary, and targeted data and control flow diagrams for the framework's most cross-referenced paths, such as AI model serving and the CI/CD pipeline. This is proposed as future work rather than undertaken here because it is new visual content rather than a mechanical pass over existing text, and because it should be scoped domain by domain the way other framework-wide passes have been.
+The SABER is primarily a textual and enumerative document: prose, a nested outline, and structured metadata fields. It is grounded in reference architectures that are themselves diagram-heavy, the DoW Zero Trust reference architecture and the DoW Enterprise DevSecOps Reference Design among them, so it needs a way to show the shape of the whole architecture at a glance rather than one outcome at a time, not only for readers but for the PMO ISSE building on top of it. The structural diagrams a reader needs to orient themselves, the RMF relationship in Section 2.2, the pillar/domain/capability/outcome/activity hierarchy in Section 3.1, and the POMAV pillar and domain overview at the close of this section, are now in place, since illustrating structure this document already states in prose is a mechanical addition rather than new synthesis. Two candidate diagrams remain future work: a zero trust trust-boundary diagram showing where each Protect domain's controls sit relative to the boundary, and targeted data and control flow diagrams for the framework's most cross-referenced paths, such as AI model serving and the CI/CD pipeline. Both require synthesizing content scattered across many leaf outcomes into a single coherent picture, new visual content rather than a mechanical pass over existing text, and both should be scoped domain by domain the way other framework-wide passes have been.
 
 ---
 
