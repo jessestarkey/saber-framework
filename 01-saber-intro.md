@@ -31,7 +31,7 @@ The SADD becomes the Security Implementation Plan once the PMO ISSE and performe
 The SABER occupies a narrow position in the security engineering lifecycle, between the point where a program's requirements are selected and the point where they are implemented. The NIST Risk Management Framework (RMF) provides the recognizable scaffold for that position:
 
 ```mermaid
-flowchart LR
+flowchart TB
     A["RMF Step 2: Select<br/>requirements tailored by the AO and/or SCA under JSIG"] --> B["RMF Step 2.5: Design<br/>the SADD, produced by the PMO ISSE using the SABER"]
     B --> C["RMF Step 3: Implement<br/>the Security Implementation Plan, finalized by the PMO ISSE and performer engineers"]
 
@@ -181,7 +181,7 @@ Operate's three domains form an ordered operational sequence:
 This Detection/Response/Recovery sequence is the SABER's most direct point of alignment with the NIST Cybersecurity Framework, whose own Detect, Respond, and Recover core functions it mirrors, three of the five CSF defines. The diagram below traces that sequence as a live incident actually moves through it, standing readiness capabilities shown as dashed inputs rather than steps in the flow, and closes with the lessons-learned loop back into Detection that keeps the sequence from being read as a one-time, linear process:
 
 ```mermaid
-flowchart LR
+flowchart TB
     subgraph DET["Detection"]
         direction TB
         SIEM["SIEM Capabilities<br/>DE-3.1"]

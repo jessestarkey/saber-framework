@@ -1419,7 +1419,7 @@ An AI/ML system is settled as a mission decision well before it becomes an engin
 Everything an AO ever sees of this program arrives through this capability. It carries a tailored requirement set through design, implementation, categorization, and evidence into an adjudicated decision, then keeps that decision current rather than letting it decay into a date on a letter. Two of its artifacts are the framework's own account of where it sits: the Security Architecture and Design Document (SADD) is the design step RMF leaves unnamed between Select and Implement, and the Security Implementation Plan is what Step 3 becomes once tools, products, and sequencing are settled. Nothing technical is enforced here, which is the point: an outcome built anywhere else in the framework and recorded in none of these artifacts is, from the position the AO decides from, an outcome the program cannot show it built.
 
 ```mermaid
-flowchart LR
+flowchart TB
     CAT["Security Categorization<br/>GV-5.5"] --> ITCSC["Information Categorization and<br/>Selection Checklist (ITCSC)<br/>GV-5.4"]
     ITCSC --> SADD["Security Architecture and<br/>Design Document (SADD)<br/>GV-5.1"]
     SADD --> SIP["Security Implementation Plan<br/>GV-5.2"]
