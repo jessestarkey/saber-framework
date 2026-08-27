@@ -1657,6 +1657,8 @@ Non-Person Entity Identity Protection extends the same proofing-to-continuous-tr
 Privileged Access Management governs the smaller set of identities and sessions that can change a system's security posture, building on the standing identity and authentication foundation the Identity Platform and Management, User Identity Protection, and Non-Person Entity Identity Protection capabilities already establish. It spans how privileged roles are defined and grouped, how administrative tiering and dedicated privileged workstations constrain where those roles may be exercised and which credentials may cross which boundary, how elevation is granted just-in-time rather than as standing access, how the shared administrative credentials that cannot be role-activated at all are instead vaulted, brokered, and recorded, how OT and legacy systems that cannot support live elevation instead bind privileged access to scheduled maintenance windows, how break-glass emergency access is provisioned and tightly monitored for the rare case normal elevation paths cannot reach, and how third-party vendor support access is approved, scoped, and audited. Where the prior identity capabilities answer who an identity is and how it authenticates, this one answers when and for how long that identity may hold elevated capability.
 
 ```mermaid
+%%| label: fig-pam-elevation
+%%| caption: Figure 3-1: Privileged Access Elevation Flow
 flowchart TB
     subgraph LEGEND["Legend"]
         direction TB

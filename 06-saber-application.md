@@ -7,6 +7,8 @@ Application ensures that software is developed, deployed, and maintained securel
 The diagram below summarizes the domain's five capabilities as pipeline stages, showing each capability's representative gates rather than every leaf outcome, since the outline itself is the exhaustive listing this diagram is not meant to duplicate:
 
 ```mermaid
+%%| label: fig-cicd-pipeline
+%%| caption: Figure 6-1: CI/CD Pipeline
 flowchart TB
     subgraph AP1["Planning, Requirements, and Design (AP-1)"]
         direction TB

@@ -9,6 +9,8 @@ Risk analyzes threats and vulnerabilities, processes findings from across the pr
 This capability is where the program's risk work becomes analytical and evidentiary rather than declarative. It runs from settling how risk is measured and how much of it the program will carry, through the register that holds every open exposure and the authority-tiered route by which one is formally accepted, to the assessment and reporting artifacts an authorizing official adjudicates against. Horizon scanning for the risk a technology brings before it is fielded closes the set, so that the first assessment of a new capability is not the one performed after it is already in production.
 
 ```mermaid
+%%| label: fig-risk-assessment-flow
+%%| caption: Figure 13-1: Risk Assessment and Treatment Flow
 flowchart TB
     subgraph LEGEND["Legend"]
         direction TB

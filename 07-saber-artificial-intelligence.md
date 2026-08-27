@@ -7,6 +7,8 @@ Artificial Intelligence addresses the security of AI and ML systems across their
 The diagram below follows the domain's nine capabilities in the order stated above, one representative gate per capability rather than every leaf outcome; Model Serving's own request path is detailed separately where that capability begins below.
 
 ```mermaid
+%%| label: fig-ai-ml-lifecycle
+%%| caption: Figure 7-1: AI/ML Lifecycle
 flowchart TB
     subgraph AI1["Scoping, Requirements, and Design (AI-1)"]
         direction TB
@@ -1975,6 +1977,8 @@ Continuous Training governs what happens to a model after it has been fielded, w
 Model Serving governs the model once it is actually answering inference requests, which is the broadest and most externally exposed surface anywhere in the ML lifecycle. Every capability before this one protected an artifact, a corpus, or a pipeline the program held end to end, whereas what is protected here is a running system that end users, partner systems, and fielded devices address directly, and an adversary reaching it needs neither the training data nor the pipeline that produced the weights. Its outcomes bound what a caller may ask and how often, screen what crosses the inference path in both directions, hold a model's own tool-call directives to that same account before they reach an executable action, govern the vendor-hosted models and retrieval corpora the serving stack has come to depend on, protect the weights wherever they come to rest, and preserve a way to take the model out of service when any of that fails.
 
 ```mermaid
+%%| label: fig-model-serving-flow
+%%| caption: Figure 7-2: Model Serving Data and Control Flow
 flowchart TB
     subgraph LEGEND["Legend"]
         direction TB

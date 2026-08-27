@@ -210,6 +210,8 @@ Regulatory and Framework Compliance answers the questions an external party asks
 Continuous Monitoring Program settles how long a control determination stays true and what the program does when it stops being true. It fixes what is watched, how often, and who is entitled to reach a determination about it, then runs the recurring assessment cycle and the annual review that keep the authorization's factual basis current between formal events. Where the sibling capability watches technical baselines continuously and by machine, this one governs the human assessment apparatus those results feed, and the plan it produces is the document every other monitoring outcome in the framework orders its cadence against rather than choosing one of its own. Unlike the other diagrams in this document set, the one below is drawn as a closed loop rather than a line with a dashed feedback edge, since there is no first or last stage here, only a cadence that keeps running:
 
 ```mermaid
+%%| label: fig-conmon-cycle
+%%| caption: Figure 14-1: Continuous Monitoring Cycle
 flowchart TB
     PLAN["Continuous Monitoring<br/>Plan (ConMon)<br/>CO-2.1"] --> SCHED["Control Assessment<br/>Scheduling<br/>CO-2.2"]
     SCHED --> ASSESS(["Recurring control<br/>assessments run"])

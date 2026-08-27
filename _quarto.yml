@@ -25,6 +25,7 @@ book:
 
 filters:
   - diagram
+  - quarto
 
 format:
   pdf:
@@ -33,6 +34,7 @@ format:
     toc-depth: 2
     number-sections: false
     keep-tex: false
+    fig-pos: 'H'
     geometry:
       - margin=1in
     include-in-header:
@@ -42,12 +44,5 @@ format:
         \renewlist{itemize}{itemize}{12}
         \renewlist{enumerate}{enumerate}{12}
         \setlist[itemize]{label=\textbullet}
-
-  html:
-    toc-depth: 2
-    number-sections: false
-
-  docx:
-    toc: true
-    number-sections: false
-    reference-doc: saber-reference-doc.docx
+        \usepackage{caption}
+        \captionsetup[figure]{position=top,labelformat=empty,labelsep=none}

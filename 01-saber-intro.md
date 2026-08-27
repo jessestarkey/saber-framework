@@ -31,6 +31,8 @@ The SADD becomes the Security Implementation Plan once the PMO ISSE and performe
 The SABER occupies a narrow position in the security engineering lifecycle, between the point where a program's requirements are selected and the point where they are implemented. The NIST Risk Management Framework (RMF) provides the recognizable scaffold for that position:
 
 ```mermaid
+%%| label: fig-rmf-relationship
+%%| caption: Figure 1-1: RMF Relationship
 flowchart TB
     A["RMF Step 2: Select<br/>requirements tailored by the AO and/or SCA under JSIG"] --> B["RMF Step 2.5: Design<br/>the SADD, produced by the PMO ISSE using the SABER"]
     B --> C["RMF Step 3: Implement<br/>the Security Implementation Plan, finalized by the PMO ISSE and performer engineers"]
@@ -75,6 +77,8 @@ The three-plus-two structure follows from the fact that not every security funct
 Each foundational pillar decomposes into a fixed five-level hierarchy that carries the framework from strategic intent down to buildable work:
 
 ```mermaid
+%%| label: fig-pomav-hierarchy
+%%| caption: Figure 1-2: POMAV Hierarchy
 flowchart TD
     Pillar["Pillar<br/>(Protect / Operate / Manage)"] --> Domain
     Domain --> Capability
@@ -122,6 +126,8 @@ Protect's six domains collectively cover the full technical surface a zero trust
 Zero trust replaces a single hardened perimeter with verification repeated at every zone transition, so the diagram below places Identity as a cross-cutting rail alongside the path from an untrusted caller down to the data every other domain ultimately defends, rather than as a single gate at the outer edge, and places Network Visibility alongside it as the telemetry layer watching every zone at once:
 
 ```mermaid
+%%| label: fig-zero-trust-boundary
+%%| caption: Figure 1-3: Zero Trust Boundary
 flowchart TB
     subgraph LEGEND["Legend"]
         direction TB
@@ -187,6 +193,8 @@ Operate's three domains form an ordered operational sequence:
 This Detection/Response/Recovery sequence is the SABER's most direct point of alignment with the NIST Cybersecurity Framework, whose own Detect, Respond, and Recover core functions it mirrors, three of the five CSF defines. The diagram below traces that sequence as a live incident actually moves through it, standing readiness capabilities shown as dashed inputs rather than steps in the flow, and closes with the lessons-learned loop back into Detection that keeps the sequence from being read as a one-time, linear process:
 
 ```mermaid
+%%| label: fig-incident-lifecycle
+%%| caption: Figure 1-4: Detect/Respond/Recover Incident Lifecycle
 flowchart TB
     subgraph LEGEND["Legend"]
         direction TB
@@ -233,6 +241,8 @@ Manage's three domains cover the oversight functions that make Protect and Opera
 The diagram below summarizes the structure described across this section: the three foundational pillars, each with its domains, and Automate and Visualize spanning all three as cross-cutting disciplines rather than belonging to any one of them.
 
 ```mermaid
+%%| label: fig-pomav-overview
+%%| caption: Figure 1-5: POMAV Pillar and Domain Overview
 flowchart TB
     subgraph LEGEND["Legend"]
         direction TB
