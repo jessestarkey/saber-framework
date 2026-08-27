@@ -9,25 +9,34 @@ The diagram below follows the domain's nine capabilities in the order stated abo
 ```mermaid
 flowchart TB
     subgraph AI1["Scoping, Requirements, and Design (AI-1)"]
+        direction TB
+        INTAKE["AI Use Case Intake<br/>and Onboarding<br/>AI-1.1"]
         TM["AI Threat Modeling<br/>AI-1.7"]
     end
 
     subgraph AI2["Data Engineering (AI-2)"]
+        direction TB
         POISON["Data Poisoning Prevention<br/>and Detection<br/>AI-2.1"]
+        PRIV["Training Data<br/>Privacy Controls<br/>AI-2.3"]
     end
 
     subgraph AI3["Experimentation (AI-3)"]
+        direction TB
         SEE["Secure Experimentation<br/>Environment<br/>AI-3.1"]
+        REFMODEL["Signed/Hashed<br/>Reference Models<br/>AI-3.3"]
     end
 
     subgraph AI4["Development and Continuous Integration (AI-4)"]
         direction TB
+        SECRETSCAN["Training Code<br/>Secret Scanning<br/>AI-4.5"]
         SIGN["Training Artifact Signing<br/>AI-4.14"]
         BOM["AI-BOM Generation<br/>AI-4.15"]
     end
 
     subgraph AI5["Continuous Training (AI-5)"]
+        direction TB
         RETRAIN["Retraining Data<br/>Integrity Checks<br/>AI-5.2"]
+        EVALENV["Secure Model<br/>Evaluation Environment<br/>AI-5.3"]
     end
 
     subgraph AI6["Model Serving (AI-6)"]
@@ -35,15 +44,21 @@ flowchart TB
     end
 
     subgraph AI7["Validation and Continuous Delivery (AI-7)"]
+        direction TB
         RT["Red Teaming<br/>AI-7.7"]
+        PIT["Prompt Injection Testing<br/>AI-7.2"]
     end
 
     subgraph AI8["Continuous Certification to Field (AI-8)"]
+        direction TB
         GATE["Deployment Risk<br/>Threshold Evaluation<br/>AI-8.5"]
+        KILL2["Rollback/Kill-Switch<br/>Readiness Check<br/>AI-8.6"]
     end
 
     subgraph AI9["Operations and Continuous Monitoring (AI-9)"]
+        direction TB
         DRIFT["Model Drift Detection<br/>and Alerting<br/>AI-9.1"]
+        RETRAINVERIFY["Retraining Pipeline<br/>Integrity Verification<br/>AI-9.3"]
     end
 
     AI1 --> AI2 --> AI3 --> AI4 --> AI5 --> AI6 --> AI7 --> AI8 --> AI9
