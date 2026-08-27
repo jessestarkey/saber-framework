@@ -119,6 +119,57 @@ Protect's six domains collectively cover the full technical surface a zero trust
 - **Artificial Intelligence** addresses the security of AI and ML systems across their lifecycle, extending the same development-to-deployment discipline established for conventional application software to risks specific to that class of system, such as data poisoning, model extraction, adversarial inputs, prompt injection, and jailbreaking, which a conventional application security program does not natively cover.
 - **Data** ensures that sensitive information is protected at rest, in transit, and in use. It is the domain every other Protect domain ultimately exists to defend, since identity, endpoint, network, application, and AI controls all serve, in the end, to prevent unauthorized access to or disclosure of data.
 
+Zero trust replaces a single hardened perimeter with verification repeated at every zone transition, so the diagram below places Identity as a cross-cutting rail alongside the path from an untrusted caller down to the data every other domain ultimately defends, rather than as a single gate at the outer edge, and places Network Visibility alongside it as the telemetry layer watching every zone at once:
+
+```mermaid
+flowchart TB
+    EXT["Untrusted / External<br/>internet, external users and partners, unmanaged devices"] --> BND
+
+    subgraph BND["Network Boundary Security (NE-2)"]
+        direction LR
+        FW[Firewall / WAF / DDoS Protection]
+        RA[Secure Remote Access]
+        CDS[Cross Domain Solution / Unidirectional Gateway]
+    end
+
+    BND --> SEG
+
+    subgraph SEG["Network Management and Segmentation (NE-1)"]
+        direction LR
+        MAC[Macro / Micro Segmentation]
+        OT[IT/OT Zone and Conduit Segmentation]
+    end
+
+    SEG --> COMP
+
+    subgraph COMP["Device and Infrastructure (DI)"]
+        direction LR
+        BASE[Baseline Configuration Standards]
+        END[Endpoint Security]
+    end
+
+    COMP --> WORK
+
+    subgraph WORK["Application (AP) and Artificial Intelligence (AI)"]
+        direction LR
+        APP[Application secure SDLC]
+        AIL[AI/ML secure lifecycle]
+    end
+
+    WORK --> DATA["Data (DA)<br/>the asset every other domain ultimately defends"]
+
+    ID["Identity (ID)<br/>verifies every access at every zone transition,<br/>never trusted by network position alone"] -.-> BND
+    ID -.-> SEG
+    ID -.-> COMP
+    ID -.-> WORK
+    ID -.-> DATA
+
+    VIS["Network Visibility (NE-3)<br/>telemetry across every zone, feeds the Operate pillar"] -.-> BND
+    VIS -.-> SEG
+    VIS -.-> COMP
+    VIS -.-> WORK
+```
+
 ### 4.2 Operate (Defensive Cyber Operations)
 
 Operate's three domains form an ordered operational sequence:
@@ -171,9 +222,72 @@ flowchart TB
     Vis -.-> Manage
 ```
 
-### 4.4 Visual Architecture Representation (Future Work)
+### 4.4 Visual Architecture Representation
 
-The SABER is primarily a textual and enumerative document: prose, a nested outline, and structured metadata fields. It is grounded in reference architectures that are themselves diagram-heavy, the DoW Zero Trust reference architecture and the DoW Enterprise DevSecOps Reference Design among them, so it needs a way to show the shape of the whole architecture at a glance rather than one outcome at a time, not only for readers but for the PMO ISSE building on top of it. The structural diagrams a reader needs to orient themselves, the RMF relationship in Section 2.2, the pillar/domain/capability/outcome/activity hierarchy in Section 3.1, and the POMAV pillar and domain overview at the close of this section, are now in place, since illustrating structure this document already states in prose is a mechanical addition rather than new synthesis. Two candidate diagrams remain future work: a zero trust trust-boundary diagram showing where each Protect domain's controls sit relative to the boundary, and targeted data and control flow diagrams for the framework's most cross-referenced paths, such as AI model serving and the CI/CD pipeline. Both require synthesizing content scattered across many leaf outcomes into a single coherent picture, new visual content rather than a mechanical pass over existing text, and both should be scoped domain by domain the way other framework-wide passes have been.
+The SABER is grounded in reference architectures that are themselves diagram-heavy, the DoW Zero Trust reference architecture and the DoW Enterprise DevSecOps Reference Design among them, so a purely textual and enumerative document needed a way to show the shape of the architecture at a glance rather than one outcome at a time, not only for readers but for the PMO ISSE building on top of it. Six diagrams now cover that need: the RMF relationship (Section 2.2), the pillar/domain/capability/outcome/activity hierarchy (Section 3.1), the zero trust trust-boundary diagram (Section 4.1), the POMAV pillar and domain overview (the close of Section 4.3), and the two targeted data and control flow diagrams below, for the framework's most cross-referenced paths, AI model serving and the CI/CD pipeline. Additional targeted flow diagrams for other cross-referenced paths remain a natural extension as the need arises, scoped domain by domain the way other framework-wide passes have been, but no specific one is presently outstanding.
+
+The AI model serving path is the broadest, most externally exposed surface in the machine learning lifecycle, per the Artificial Intelligence domain's Model Serving capability (AI-6): a caller, human, partner system, or fielded device, reaches a running model directly, with no need for the training data or pipeline that produced it.
+
+```mermaid
+flowchart LR
+    CALLER(["Caller<br/>end user, partner system, or fielded device"]) --> RATE["API Abuse Protection<br/>AI-6.2"]
+    RATE --> INVAL["Input Validation<br/>AI-6.5"]
+    INVAL --> FILT["Content Filtering<br/>AI-6.9"]
+    FILT --> PROMPT["System Prompt Governance<br/>AI-6.10"]
+    PROMPT --> RAG["RAG / Vector Store Security<br/>AI-6.4"]
+    RAG --> MODEL(["Model<br/>self-hosted or third-party API"])
+    MODEL --> OUTVAL["Output Validation<br/>AI-6.6"]
+    OUTVAL --> AGENT["Agentic Tool-Call/Action Output Validation<br/>AI-6.7"]
+    AGENT --> PII["Inference-Time PII Handling<br/>AI-6.8"]
+    PII --> RESP(["Response to caller"])
+
+    EXTRACT["Extraction Abuse Monitoring<br/>AI-6.1"] -.-> RATE
+    EXTRACT -.-> OUTVAL
+    THIRD["Third-Party/Foundation Model API<br/>Dependency Governance (AI-6.3)"] -.-> MODEL
+    WEIGHTS["Weight protection at rest<br/>encryption/watermarking, on-device extraction resistance,<br/>offline integrity verification (AI-6.11 to AI-6.13)"] -.-> MODEL
+    KILL["Rollback/Kill-Switch Mechanism<br/>AI-6.14"] -.-> MODEL
+```
+
+The CI/CD pipeline is the Application domain's own throughline, holding the software supply chain to the same trust-verification standard as the runtime environment it builds toward. The diagram shows each capability's representative gates rather than every leaf outcome, since the outline itself is the exhaustive listing this diagram is not meant to duplicate:
+
+```mermaid
+flowchart LR
+    subgraph AP1["Planning, Requirements, and Design (AP-1)"]
+        direction TB
+        REQ["Security Requirements Definition<br/>AP-1.3"]
+        TM["Application Threat Modeling<br/>AP-1.4"]
+    end
+
+    subgraph AP2["Development and Continuous Integration (AP-2)"]
+        direction TB
+        SAST["SAST<br/>AP-2.3"]
+        SECRET["Secret Scanning<br/>AP-2.4"]
+        DEP["Dependency Review / SBOM Generation<br/>AP-2.8, AP-2.11"]
+        SIGN["Signed/Verified Pipeline Definitions<br/>AP-2.23"]
+        SLSA["Build Provenance and Attestation SLSA<br/>AP-2.24"]
+    end
+
+    subgraph AP3["Testing and Continuous Delivery (AP-3)"]
+        direction TB
+        DAST["DAST<br/>AP-3.2"]
+        API["API Security Testing<br/>AP-3.4"]
+        PEN["Penetration Testing<br/>AP-3.5"]
+    end
+
+    subgraph AP4["Continuous Certification to Field (AP-4)"]
+        direction TB
+        GATE["Deployment Risk Threshold Evaluation<br/>AP-4.5"]
+        ROLL["Progressive Delivery / Rollback Governance<br/>AP-4.6"]
+    end
+
+    subgraph AP5["Operations and Continuous Monitoring (AP-5)"]
+        direction TB
+        VULN["Unified Vulnerability Dashboard<br/>AP-5.6"]
+        RASP["Runtime Application Self-Protection RASP<br/>AP-5.9"]
+    end
+
+    AP1 --> AP2 --> AP3 --> AP4 --> AP5
+```
 
 ---
 
