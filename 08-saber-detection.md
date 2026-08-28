@@ -1,12 +1,12 @@
-# DE Detection
+# DE: Detection
 
 Detect converts the Protect pillar's defensive posture into active situational awareness by collecting telemetry and surfacing indicators of compromise as they emerge. The domain spans intelligent detection systems, comprehensive logging, and the SIEM platform that ties them together. Intelligent detection systems provide the analytic layer, including platform-native and correlated detection, XDR, adversary emulation and detection validation, enterprise threat hunting, deception technology, user and entity behavior analytics, network and OT intrusion detection, and identity threat detection. Comprehensive logging establishes the underlying evidence base across infrastructure, identity, application, network, and OT or legacy sources so that detections rest on complete and consistent data. The SIEM platform centralizes that data, applies correlation and detection rules, and enforces retention and time synchronization so events can be reconstructed accurately. Together these capabilities ensure that anomalies are seen early, attributed to the right entities, and preserved for the response actions that follow.
 
-## DE-1 Intelligent Detection Systems
+## DE-1: Intelligent Detection Systems
 
 Intelligent Detection Systems is the analytic layer the Detection domain's opening names: the platforms, the detection content, and the analyst practice that convert collected telemetry into findings a responder can act on. It spans the detection services the program's own platforms already provide, the adversary emulation that proves those detections actually fire, cross-source correlation and threat intelligence enrichment, hypothesis-driven hunting, deception, behavioral analytics over users and entities, network and OT intrusion detection, and identity threat detection. What this capability owns is the analysis and the content behind it; the evidence base those analytics read is Comprehensive Logging's subject, and the platform they execute on is SIEM Platform's.
 
-### DE-1.1 Platform-Native Threat Detection
+### DE-1.1: Platform-Native Threat Detection
 
 **Description:** Every cloud platform, operating system, and managed service the program runs on ships with a detection service its provider already operates and updates, and a program that leaves those services switched off is paying for detection it never turned on. Enable the native detection services across the program's accounts, subscriptions, and platforms, tune their findings against the environment they are watching, assess what they do and do not cover against the techniques the program expects to face, close the gaps that assessment exposes, and hold the resulting alert stream to a quality analysts will still read six months in. This outcome establishes the detection floor the rest of the capability builds on rather than the correlation and analytics layered above it.
 
@@ -29,7 +29,7 @@ Intelligent Detection Systems is the analytic layer the Detection domain's openi
 
 **Security Impact:** High
 
-#### DE-1.1.1 Platform-Native Detection Service Enablement and Tuning
+#### DE-1.1.1: Platform-Native Detection Service Enablement and Tuning
 
 **Description:** Enable the detection service each cloud platform, operating system, and managed service provides across every account, subscription, and platform instance in the program's footprint, and tune each service's severity thresholds and suppression rules to the environment it is watching.
 
@@ -53,7 +53,7 @@ Enablement is per account and per subscription rather than per organization, bec
 
 It is not tagged Automate because it is ongoing provider-operated runtime detection rather than a pipeline-integrated gate replacing a manual review step, matching how the framework treats EDR sensor deployment.
 
-#### DE-1.1.2 Detection Capability Review
+#### DE-1.1.2: Detection Capability Review
 
 **Description:** Assess what the enabled detection services actually cover against the adversary techniques the program's threat model names, and record the covered, partially covered, and uncovered techniques as the standing statement of detection coverage.
 
@@ -75,7 +75,7 @@ It is not tagged Automate because it is ongoing provider-operated runtime detect
 
 Coverage is assessed against a technique taxonomy the program commits to and keeps, because a review that changes its frame of reference each cycle produces findings that cannot be compared to the last one. A claim of coverage is worth only what the sibling Adversary Emulation and Detection Validation outcome's testing says it is, so the review records which entries are asserted from documentation and which have been demonstrated.
 
-#### DE-1.1.3 Addressing Detection Gaps
+#### DE-1.1.3: Addressing Detection Gaps
 
 **Description:** Assign an owner and a closure path to each uncovered technique the review identifies, choosing for each whether the gap is closed by a custom rule, an additional telemetry source, a new detection product, or a documented acceptance.
 
@@ -97,7 +97,7 @@ Coverage is assessed against a technique taxonomy the program commits to and kee
 
 Most closures land as custom detection content, which is authored through the sibling Correlated Threat Detection and Analytics outcome's Custom XDR/Platform-Native Detection Rule Creation rather than built here; what this activity owns is the decision and the ownership. A gap the program accepts rather than closes is dispositioned through the Manage pillar's Plan of Action and Milestones (POA&M) capability, so that an accepted detection gap is visible in the same place as every other accepted risk.
 
-#### DE-1.1.4 Alert Quality Optimization
+#### DE-1.1.4: Alert Quality Optimization
 
 **Description:** Measure the true-positive rate, duplication, and analyst disposition time of each detection service's alert stream, and suppress, merge, or re-tier the rules whose output is not worth the attention it consumes.
 
@@ -119,7 +119,7 @@ Most closures land as custom detection content, which is authored through the si
 
 Suppression decisions are recorded in the CMP with the reason and an expiry, since a suppression written for a one-time migration and never revisited is how a real detection quietly disappears. It is Level 1 rather than an optimization tier because the mandatory detections above depend on being read.
 
-#### DE-1.1.5 Detection Coverage/MITRE ATT&CK Mapping Visualization Dashboard
+#### DE-1.1.5: Detection Coverage/MITRE ATT&CK Mapping Visualization Dashboard
 
 **Description:** Build the dashboard that renders the program's detection coverage against the MITRE ATT&CK matrix, showing per technique which detections exist, which have been validated by emulation, and which remain uncovered.
 
@@ -143,7 +143,7 @@ It reads the emulation results the sibling Adversary Emulation and Detection Val
 
 It carries no independent control citation, presenting the coverage the outcome's other activities establish rather than adding a detection obligation of its own.
 
-### DE-1.2 Adversary Emulation and Detection Validation
+### DE-1.2: Adversary Emulation and Detection Validation
 
 **Description:** A detection rule that has never fired against the technique it was written for is an assumption, and the program finds out which of its assumptions were wrong either in an exercise it designed or in an intrusion it did not. Field a breach and attack simulation platform that executes known techniques continuously against the fielded environment, run scoped adversary emulation campaigns that reproduce the tradecraft of the actors the program's threat model names, coordinate the purple team sessions in which emulators and defenders work the same timeline together, and carry every detection failure the exercises expose through to a fixed detection rather than a report. Success here is measured in detections that fired, not in techniques that were run, and a finding that cannot be closed within the program's remediation timeframes is carried as a POA&M item through the Manage pillar rather than left to age inside an exercise report.
 
@@ -166,7 +166,7 @@ It carries no independent control citation, presenting the coverage the outcome'
 
 **Security Impact:** Moderate
 
-#### DE-1.2.1 Breach and Attack Simulation Platform Deployment
+#### DE-1.2.1: Breach and Attack Simulation Platform Deployment
 
 **Description:** Deploy a breach and attack simulation platform with agents in the environments the program actually runs, and schedule it to execute its technique library continuously so each detection is exercised on a cadence rather than at an annual event.
 
@@ -190,7 +190,7 @@ Technique selection is bounded by what is safe to execute against a production e
 
 It is Level 3 because continuous automated validation sits above the mandatory detection floor, the emulation exercises below being the minimum way a program learns whether its detections work.
 
-#### DE-1.2.2 Adversary Emulation Exercise Planning and Execution
+#### DE-1.2.2: Adversary Emulation Exercise Planning and Execution
 
 **Description:** Scope each emulation campaign to the tradecraft of a specific actor the program's threat model names, agree the rules of engagement and the safety stops with the system owners, and execute the campaign end to end while recording which actions produced a detection and which did not.
 
@@ -212,7 +212,7 @@ It is Level 3 because continuous automated validation sits above the mandatory d
 
 The record that matters is the one kept minute by minute during execution, since reconstructing afterward which action should have alerted and did not is guesswork once the telemetry window has rolled. It is not tagged Automate for the reason the framework excludes human-led assessment work generally.
 
-#### DE-1.2.3 Purple Team Exercise Coordination
+#### DE-1.2.3: Purple Team Exercise Coordination
 
 **Description:** Run the emulation with the detection engineers in the room and the timeline shared, so a technique that fails to alert is diagnosed and the rule rewritten within the session rather than months later.
 
@@ -234,7 +234,7 @@ The record that matters is the one kept minute by minute during execution, since
 
 Purple team sessions are deliberately not a substitute for the unannounced campaign above, which measures the program as it actually operates rather than as it operates when it knows it is being watched; a program running only purple team sessions has optimized for a cooperative adversary. It is not tagged Automate on the same human-led basis as its sibling exercise activities.
 
-#### DE-1.2.4 Detection Efficacy Findings and Remediation Tracking
+#### DE-1.2.4: Detection Efficacy Findings and Remediation Tracking
 
 **Description:** Convert each missed or late detection into a tracked item carrying an owner, the technique that produced it, and a remediation date, and close it only after the technique has been re-executed and the detection observed to fire.
 
@@ -258,7 +258,7 @@ Closure by re-execution rather than by assertion is the whole mechanism, since a
 
 Results feed the sibling Platform-Native Threat Detection outcome's coverage review and its dashboard, which is where a validated detection is distinguished from an asserted one.
 
-### DE-1.3 Correlated Threat Detection and Analytics
+### DE-1.3: Correlated Threat Detection and Analytics
 
 **Description:** An intrusion presents itself to each single-source detector as one unremarkable event, a login here, a process there, a connection somewhere else, and it is only when those events are read against each other and against what is known about the actor that they become a campaign. Bring the program's security telemetry into one analytic surface, stand up the unified detection and correlation platform that reasons across it, author the custom detection content the program's own environment and threat model require, attach threat intelligence context to alerts as they are raised, manage the indicator lifecycle that feeds every detection platform, and deploy all of that content through a version-controlled pipeline rather than a console. This outcome owns the correlation analytics and the detection content; the platform they execute on and its retention, integrity, and time-synchronization mechanics belong to the sibling SIEM Platform capability.
 
@@ -281,7 +281,7 @@ Results feed the sibling Platform-Native Threat Detection outcome's coverage rev
 
 **Security Impact:** High
 
-#### DE-1.3.1 Security Telemetry Centralization
+#### DE-1.3.1: Security Telemetry Centralization
 
 **Description:** Route the security-relevant telemetry from every detection and logging source the program operates into one analytic surface with a common schema and a common entity resolution, so that a host, an account, and an address mean the same thing to every rule that reads them.
 
@@ -305,7 +305,7 @@ It consumes what the sibling Comprehensive Logging capability collects and norma
 
 This ingestion pipeline is maintained independently of the sibling SIEM Platform capability's Data Source Connections activity, which performs the same schema-normalization and entity-resolution work over the same source classes for a different destination: this activity feeds the correlation engine Unified XDR Platform Deployment operates, and Data Source Connections feeds the SIEM platform SIEM Platform Deployment operates, and the two are run as separate pipelines rather than one because the platforms they feed carry independent retention and audit-log-integrity obligations, held by the sibling SIEM Platform capability's Log Retention Strategy and Audit Log Integrity Protection outcomes, that this outcome's correlation surface does not itself hold.
 
-#### DE-1.3.2 Unified XDR Platform Deployment
+#### DE-1.3.2: Unified XDR Platform Deployment
 
 **Description:** Deploy the unified detection and response platform as the program's cross-source correlation engine, configuring it to assemble related detections across endpoint, identity, network, cloud, and data-service telemetry into single prioritized incidents.
 
@@ -327,7 +327,7 @@ This ingestion pipeline is maintained independently of the sibling SIEM Platform
 
 It is not tagged Automate because it is an ongoing correlation layer rather than a pipeline-integrated gate, the same reading that activity applies to itself.
 
-#### DE-1.3.3 Custom XDR/Platform-Native Detection Rule Creation
+#### DE-1.3.3: Custom XDR/Platform-Native Detection Rule Creation
 
 **Description:** Author the detection rules the program's own environment, mission, and threat model require and that no vendor content ships with, covering the gaps the coverage review identifies and the tradecraft the hunts and emulation exercises surface.
 
@@ -351,7 +351,7 @@ Its inputs are the three activities elsewhere in this capability that produce de
 
 Every rule written here is deployed through the version-controlled pipeline below rather than pasted into a console, so that what is running in the platform and what is in the repository do not diverge.
 
-#### DE-1.3.4 Threat Intelligence Enrichment
+#### DE-1.3.4: Threat Intelligence Enrichment
 
 **Description:** Attach the known actor, campaign, malware-family, and reputation context to each alert as it is raised, so that an analyst opens a finding with its provenance already present rather than assembling it by hand.
 
@@ -375,7 +375,7 @@ Enrichment is scoped to context rather than verdict: a reputation score that sil
 
 The strategic curation of which sources are worth subscribing to is the Manage pillar's Threat Intelligence capability, this activity consuming its output at the alerting layer.
 
-#### DE-1.3.5 Indicator of Compromise (IOC) Feed Management
+#### DE-1.3.5: Indicator of Compromise (IOC) Feed Management
 
 **Description:** Operate the indicator lifecycle end to end, ingesting indicators from the program's subscribed and shared sources, deduplicating and aging them against a defined confidence and expiry policy, and distributing the surviving set to every detection platform that can act on it.
 
@@ -399,7 +399,7 @@ Expiry is the part that decides whether the feed helps: an indicator set that on
 
 This is the activity the Manage pillar's Indicator Hand-Off to Operate Pillar's IOC Feed Management is written to deliver into, and it is disjoint from the Device and Infrastructure domain's Endpoint Detection custom-indicator activities, which deploy program-authored indicators to the EDR platform specifically rather than managing the program's indicator supply.
 
-#### DE-1.3.6 Detection-Rule-as-Code / Version-Controlled Rule Deployment Pipeline
+#### DE-1.3.6: Detection-Rule-as-Code / Version-Controlled Rule Deployment Pipeline
 
 **Description:** Hold every detection rule in version control and deploy it through a pipeline that tests it against historical telemetry, requires a peer review, and promotes it to the platform automatically, so that rule changes are reviewed, attributable, and reversible.
 
@@ -421,7 +421,7 @@ This is the activity the Manage pillar's Indicator Hand-Off to Operate Pillar's 
 
 What it buys is the ability to answer why a detection stopped firing, a question a console-managed rule set cannot answer at all, and the ability to restore the prior version in the time it takes to revert a commit. Backtesting a rule against retained telemetry before promotion is what keeps the pipeline from delivering false positives faster than the console did.
 
-### DE-1.4 Enterprise Threat Hunting Program
+### DE-1.4: Enterprise Threat Hunting Program
 
 **Description:** Hunting begins from the opposite premise to detection engineering, that an adversary is already present and has by definition evaded everything the program built to catch it, and it looks for what that adversary would have had to do rather than for what a rule was written to match. Establish the standing hunt capability: develop and prioritize testable hypotheses from threat intelligence, observed tradecraft, and the program's own architecture, execute them across the full breadth of centralized telemetry rather than any single source, and convert what the hunts find into durable detection content so the same tradecraft is caught automatically the next time. A hunt that ends in a report and not a rule has bought the program one lookback and nothing more.
 
@@ -442,7 +442,7 @@ What it buys is the ability to answer why a detection stopped firing, a question
 
 **Security Impact:** Moderate
 
-#### DE-1.4.1 Hunt Hypothesis Development and Prioritization
+#### DE-1.4.1: Hunt Hypothesis Development and Prioritization
 
 **Description:** Write each hunt as a falsifiable statement about what an adversary would have had to do in this program's specific architecture, derive the telemetry that would confirm or refute it, and rank the backlog by the consequence of the technique and the confidence that current detections would miss it.
 
@@ -466,7 +466,7 @@ A hypothesis stated so that no observation could refute it is the common failure
 
 Prioritization deliberately favors techniques the coverage review marks uncovered, so the hunt program spends its time where automated detection is known to be absent rather than duplicating it.
 
-#### DE-1.4.2 Cross-Source Hunt Execution
+#### DE-1.4.2: Cross-Source Hunt Execution
 
 **Description:** Execute each prioritized hypothesis against the full centralized telemetry surface, pivoting freely across identity, endpoint, network, cloud, data-service, and OT sources, and record the queries run and the scope covered whether or not the hunt finds anything.
 
@@ -490,7 +490,7 @@ Recording the negative result matters as much as the positive one: a hunt that f
 
 A confirmed finding is handed to the Operate pillar's Response domain as an incident rather than worked here, this activity ending at the handoff.
 
-#### DE-1.4.3 Hunt Finding-to-Detection-Rule Conversion
+#### DE-1.4.3: Hunt Finding-to-Detection-Rule Conversion
 
 **Description:** Turn each hunt that produced a durable, repeatable signal into a detection rule authored through Custom XDR/Platform-Native Detection Rule Creation, and close the hunt only once that rule is deployed or the finding is documented as not automatable.
 
@@ -514,7 +514,7 @@ Not every finding converts, and recording why a signal is not automatable, wheth
 
 It is not tagged Automate: the conversion is an analyst's judgment about what generalizes, and the deployment of the resulting rule runs through the version-controlled pipeline that holds the Automate designation.
 
-### DE-1.5 Deception Technology
+### DE-1.5: Deception Technology
 
 **Description:** A decoy has no legitimate user, no business process behind it, and no reason for anyone to touch it, which makes any interaction with one a finding rather than a signal to be scored against a baseline. Plant credentials, tokens, and accounts that exist only to be stolen, stand up decoy hosts and services that look like the targets an intruder would move toward next, and route every trigger straight to investigation as a high-confidence event. The value of this outcome is precision: it detects the adversary who has already defeated the program's signature and behavioral detection, and it does so without the false-positive cost every other detection in this capability pays.
 
@@ -536,7 +536,7 @@ It is not tagged Automate: the conversion is an analyst's judgment about what ge
 
 **Security Impact:** Low against the framework's own definition, this outcome strengthening defense in depth with the highest signal fidelity in the capability rather than closing a gap the other detection outcomes leave uncovered; its activities are correspondingly Level 3.
 
-#### DE-1.5.1 Honeytoken and Canary Credential Deployment
+#### DE-1.5.1: Honeytoken and Canary Credential Deployment
 
 **Description:** Plant credentials, API keys, session tokens, documents, and directory accounts that no legitimate process ever uses, in the locations an intruder searches first, and register each one so that any authentication or access attempt against it is attributable to the token that was taken.
 
@@ -560,7 +560,7 @@ Placement is the whole design: a token no adversary would plausibly find reports
 
 The inventory of planted tokens is held with restricted access and outside the systems they are planted in, since an intruder who finds the list learns exactly which credentials to avoid.
 
-#### DE-1.5.2 Decoy System/Honeypot Deployment
+#### DE-1.5.2: Decoy System/Honeypot Deployment
 
 **Description:** Stand up decoy hosts, services, shares, and cloud resources that present as the lateral-movement targets an intruder would reach for next, instrument them to record every interaction in full, and isolate them so they cannot be used as a foothold into anything real.
 
@@ -584,7 +584,7 @@ Isolation is the safety requirement that makes the rest acceptable: a decoy is b
 
 Decoys are enrolled in the program's asset inventory and marked as such, so that the vulnerability and configuration-compliance processes do not spend their cycles reporting the weaknesses the decoy was built to present.
 
-#### DE-1.5.3 Deception Trigger Alerting and Investigation Routing
+#### DE-1.5.3: Deception Trigger Alerting and Investigation Routing
 
 **Description:** Route every deception trigger to the security operations queue as a high-severity, high-confidence alert carrying the decoy touched and the full interaction record, and hand confirmed triggers directly to the incident response process without intermediate triage scoring.
 
@@ -606,7 +606,7 @@ Decoys are enrolled in the program's asset inventory and marked as such, so that
 
 The handoff runs to the Operate pillar's Response domain, which owns the incident from that point under the IRP. Triggers are also fed to the correlation surface so that the intruder's other activity around the trigger time can be reconstructed, but the alert does not wait on that correlation to be raised.
 
-### DE-1.6 User/Entity Behavior Analytics (UEBA) / Insider Threat Detection
+### DE-1.6: User/Entity Behavior Analytics (UEBA) / Insider Threat Detection
 
 **Description:** The hardest activity to detect is an authorized account doing authorized things at an unusual scale, hour, or scope, because no signature describes it and every individual action is permitted. Establish the program's insider threat capability and the behavioral analytics that serve it: profile what normal looks like for each person and each non-person account against its own history and its peer group, alert and score when behavior departs from that profile, and correlate those behavioral signals with the other indicators the insider threat function receives into an investigation the program can act on. This is the enterprise behavioral layer across the whole account population and workforce, not a view of any single data class or system, and because monitoring individuals is a policy decision before it is a tooling decision, settle the monitored population, the retention of the behavioral record, and who may view an individual's score with the PSO and program counsel before the platform is configured.
 
@@ -629,7 +629,7 @@ The handoff runs to the Operate pillar's Response domain, which owns the inciden
 
 **Security Impact:** High
 
-#### DE-1.6.1 Behavioral Baseline Profiling
+#### DE-1.6.1: Behavioral Baseline Profiling
 
 **Description:** Build and continuously maintain a behavioral profile for every person account and every service or workload account, covering its normal access scope, volume, timing, source, and peer-group comparison, over an observation window long enough to include the program's periodic work cycles.
 
@@ -653,7 +653,7 @@ Including non-person accounts is the part programs most often skip and the part 
 
 The observation window must span the program's own cycles, since a quarterly close or a scheduled bulk process learned as an anomaly will alert every time the program operates correctly, which is the same failure the Network and Environment domain's OT profiling activity guards against.
 
-#### DE-1.6.2 Anomalous Behavior Alerting and Risk Scoring
+#### DE-1.6.2: Anomalous Behavior Alerting and Risk Scoring
 
 **Description:** Score each principal's live behavior against its maintained profile, raise an alert when the deviation crosses the program's defined threshold, and record the thresholds, the contributing signal weights, and the escalation tiers in the CMP.
 
@@ -677,7 +677,7 @@ A cumulative score is more useful than a per-event alert for this signal class, 
 
 Thresholds are set knowing that a low one produces an investigation queue over the program's own workforce, which is a cost measured in trust as well as in analyst hours.
 
-#### DE-1.6.3 Insider Threat Indicator Correlation and Investigation
+#### DE-1.6.3: Insider Threat Indicator Correlation and Investigation
 
 **Description:** Correlate the behavioral scores with the other indicator classes the insider threat function receives, run each correlated case through the program's defined investigation workflow with the cross-discipline participants that workflow names, and hand substantiated cases to the incident response process.
 
@@ -701,7 +701,7 @@ It consumes the Data domain's Insider Risk Behavioral Analytics output as one in
 
 What may be collected about an individual, who may see it, and what standard substantiates a case are set with the PSO and program counsel rather than by the security organization alone, and a case that becomes a security incident is handed to the Operate pillar's Response domain under the IRP while any personnel action runs through the PSO's own process.
 
-### DE-1.7 Network/OT Intrusion and Anomaly Detection
+### DE-1.7: Network/OT Intrusion and Anomaly Detection
 
 **Description:** The traffic that never crosses a cloud-native firewall is the traffic an intrusion moves through once it is inside, and on the on-premises and internal paths that firewall tier does not sit in front of the program needs sensors of its own. Deploy the network intrusion detection sensor fleet across those paths and operate it as a detection rather than an enforcement capability, bring the OT and legacy anomaly signal the Protect pillar already produces onto the enterprise detection surface so a process-network deviation can be read against IT-side activity, and define the workflow by which the anomalies both sources raise are triaged and escalated. Detection is the whole of the mandate here: nothing in this outcome sits in a traffic path or acts on a device.
 
@@ -723,7 +723,7 @@ What may be collected about an individual, who may see it, and what standard sub
 
 **Security Impact:** High
 
-#### DE-1.7.1 Network Intrusion Detection System (NIDS) Deployment
+#### DE-1.7.1: Network Intrusion Detection System (NIDS) Deployment
 
 **Description:** Deploy tap or SPAN-fed intrusion detection sensors across the program's on-premises egress points and internal east-west paths, select and maintain the signature and protocol-anomaly rule sets those sensors run, and operate them in detection-only mode with findings forwarded to the correlation surface.
 
@@ -747,7 +747,7 @@ Detection-only operation is a deliberate design choice rather than a limitation:
 
 Sensor placement is decided by where traffic aggregates rather than by where it would be convenient to tap, since a sensor fleet with no visibility of the east-west path reports only what the perimeter already reported. It is not tagged Automate, being ongoing runtime detection rather than a pipeline-integrated gate.
 
-#### DE-1.7.2 OT/ICS-Aware Anomaly Detection
+#### DE-1.7.2: OT/ICS-Aware Anomaly Detection
 
 **Description:** Author and maintain protocol-aware OT detection content on the enterprise correlation surface over the normalized process-network telemetry the logging capability delivers, so that a control-system anomaly is read alongside the identity, endpoint, and network activity surrounding it rather than only in the control room.
 
@@ -771,7 +771,7 @@ What is added is enterprise correlation of a signal that would otherwise stay in
 
 It is Level 2 because the mandatory OT detection floor is met by the passive monitoring outcome's own alerting to the control room, and what this adds is the correlated view above it.
 
-#### DE-1.7.3 Anomaly Alert Triage and Escalation Workflow
+#### DE-1.7.3: Anomaly Alert Triage and Escalation Workflow
 
 **Description:** Define the workflow that triages each network and OT anomaly, naming the network and control engineers who must participate in adjudicating one, the evidence collected at triage rather than at escalation, and the criteria that promote a triaged anomaly to an incident.
 
@@ -795,7 +795,7 @@ Evidence is collected at triage because packet capture and session context age o
 
 Escalation hands the confirmed anomaly to the Operate pillar's Response domain, which owns the response from that point under the IRP, and containment of an OT anomaly runs through that domain's human-in-the-loop path rather than any automated action taken here.
 
-### DE-1.8 Identity Threat Detection
+### DE-1.8: Identity Threat Detection
 
 **Description:** Identity is where an intrusion becomes durable, because a stolen credential outlives the malware that took it and a granted entitlement outlives the session that abused it, and the evidence of both is spread across authentication, directory, and cloud-entitlement records that nobody reads in their native form. Analyze the identity audit record, monitor authentication activity for the sign-in patterns that indicate credential abuse, identify the accounts showing compromise indications, extend that view to the cloud infrastructure entitlement layer, integrate the whole of it into the program's correlation surface, and express the resulting identity posture as a score the program can track over time. This outcome is the analysis and alerting layer over identity events; the generation of those events belongs to the sibling Comprehensive Logging capability.
 
@@ -820,7 +820,7 @@ Escalation hands the confirmed anomaly to the Operate pillar's Response domain, 
 
 **Security Impact:** High
 
-#### DE-1.8.1 Identity Audit Record Coverage Confirmation and Review
+#### DE-1.8.1: Identity Audit Record Coverage Confirmation and Review
 
 **Description:** Establish the identity audit record set the program's detection depends on, confirming that the authentication, directory-change, entitlement-grant, consent, and privileged-operation event classes are all present and analyzable, and review them on a defined cadence for indications of inappropriate or unusual activity.
 
@@ -844,7 +844,7 @@ It also carries the whole of the outcome's AU-2 (partial) and AU-2(3) (partial) 
 
 The event set is what makes the record useful rather than merely voluminous, and the classes most often missing are the ones that matter most, a consent grant to an external application and a directory permission added outside the entitlement process being invisible in a log that records only successful sign-ins. Where a required event class is absent, the remedy is raised against that logging outcome rather than solved by a second collection path built here.
 
-#### DE-1.8.2 Authentication Activities Monitoring
+#### DE-1.8.2: Authentication Activities Monitoring
 
 **Description:** Monitor the authentication event stream continuously across the program's identity providers, federated relying parties, and legacy authentication paths, so that every credential use is observable regardless of which path it took.
 
@@ -866,7 +866,7 @@ The event set is what makes the record useful rather than merely voluminous, and
 
 It is not tagged Automate, being ongoing observability over an event stream rather than a pipeline gate replacing a discrete manual review step, the same reading the Identity domain applies to its own monitoring and alerting activities.
 
-#### DE-1.8.3 Risky Sign-In Pattern Detection
+#### DE-1.8.3: Risky Sign-In Pattern Detection
 
 **Description:** Detect the sign-in patterns that indicate credential abuse, including impossible travel, anonymizing infrastructure, unfamiliar device and location combinations, password spray and credential stuffing shapes, and multi-factor fatigue prompting, and tune the risk levels those detections assign to the program's own travel and access patterns.
 
@@ -890,7 +890,7 @@ Risk levels are tuned to the program's actual operating pattern, since a workfor
 
 Where a risk detection is wired to a conditional access response, the enforcement decision belongs to the Identity domain's access-policy outcomes rather than to this detection activity.
 
-#### DE-1.8.4 Compromised Account Identification
+#### DE-1.8.4: Compromised Account Identification
 
 **Description:** Identify the accounts showing confirmed compromise indications by correlating risky sign-in signals with credential exposure in breach and dark-web sources, anomalous token and session activity, and post-authentication actions characteristic of takeover, and route each identified account for immediate credential and session response.
 
@@ -912,7 +912,7 @@ Where a risk detection is wired to a conditional access response, the enforcemen
 
 The response itself, revoking sessions, resetting credentials, and removing attacker-registered authenticators, is executed through the Identity domain's account and credential management controls and coordinated by the Operate pillar's Response domain under the IRP, this activity ending at the identification and the handoff.
 
-#### DE-1.8.5 SIEM Platform Integration
+#### DE-1.8.5: SIEM Platform Integration
 
 **Description:** Connect the identity platform's audit, risk, and detection outputs to the program's correlation surface with the entity identifiers preserved, so an identity finding can be joined to the endpoint, network, and data activity of the same principal.
 
@@ -934,7 +934,7 @@ The response itself, revoking sessions, resetting credentials, and removing atta
 
 An integration that lands identity events under an identifier the endpoint and network sources do not share produces a feed that correlates with nothing, which is the failure mode this activity exists to prevent. It is not tagged Automate, being a standing data-source integration rather than a gate or check that replaces a manual review step.
 
-#### DE-1.8.6 Cloud Infrastructure Identity Threat Monitoring
+#### DE-1.8.6: Cloud Infrastructure Identity Threat Monitoring
 
 **Description:** Extend identity threat detection to the cloud infrastructure entitlement layer, monitoring the role assumptions, cross-account and cross-tenant grants, entitlement escalations, and access-key usage that a cloud identity compromise expresses itself through rather than through an interactive sign-in.
 
@@ -958,7 +958,7 @@ Detection content is authored against the cloud provider's own control-plane rec
 
 It does not reopen the Identity domain's Identity Platform Threat Detection and Hardening SI-4(2) claim, which covers the enterprise identity platform as a defended asset rather than the cloud entitlement plane.
 
-#### DE-1.8.7 Identity Security Posture Scoring
+#### DE-1.8.7: Identity Security Posture Scoring
 
 **Description:** Compute and publish a recurring identity security posture score covering multi-factor coverage, privileged account count, stale and orphaned account volume, legacy authentication use, and standing entitlement breadth, and track its movement over time rather than only its current value.
 
@@ -982,11 +982,11 @@ It carries no independent control citation, presenting the state of controls the
 
 The trend is what makes the score worth computing, since an absolute posture number invites argument about its weighting while a number moving in the wrong direction invites the question that matters.
 
-## DE-2 Comprehensive Logging
+## DE-2: Comprehensive Logging
 
 No detection is better than the record it reads, and that record either existed at the moment the event occurred or it did not. Comprehensive Logging is where those records come into being: it sets what each class of source in the program's estate emits, verifies that every instance of that class is actually emitting it, and translates the sources speaking nothing the enterprise understands into a schema that it does. The capability is organized by source class rather than by event type, spanning the infrastructure control plane and identity estate; the data services and, above them, the container and orchestration platform that schedules the workloads reaching those services; the application and API tier; the hosts and endpoints it runs on and the edge-attack-surface it runs behind; the network fabric between all of it; and the OT and legacy equipment that predates all of it; what it generates is what the sibling Intelligent Detection Systems capability's analytics run against and what the sibling SIEM Platform capability centralizes, protects, and retains.
 
-### DE-2.1 Infrastructure and Identity Logging
+### DE-2.1: Infrastructure and Identity Logging
 
 **Description:** The control plane is where an intrusion does its most consequential work, since a change made there reaches every resource beneath it, and the identity estate is where the access to make that change was granted in the first place. Centralize the control-plane activity records from every cloud account, subscription, tenant, and management platform the program operates, capture the authentication and account-lifecycle events the identity estate produces, hold identity records long enough to cover the program's investigation window, and enforce that no account or tenant joins the estate without its logging already on. These are the two record classes a compromise is reconstructed from first, and the ones whose absence is discovered only once the reconstruction is attempted.
 
@@ -1009,7 +1009,7 @@ No detection is better than the record it reads, and that record either existed 
 
 **Security Impact:** High
 
-#### DE-2.1.1 Control-Plane Activity Log Collection Centralization
+#### DE-2.1.1: Control-Plane Activity Log Collection Centralization
 
 **Description:** Enable the control-plane activity log on every cloud account, subscription, tenant, and on-premises management platform the program operates, and route all of them to a single destination held outside the account that produced them.
 
@@ -1033,7 +1033,7 @@ Regional and per-tenant coverage is where this is most often incomplete, because
 
 Retention and immutability of the centralized destination belong to the sibling SIEM Platform capability's Log Retention Strategy and Audit Log Integrity Protection outcomes, this activity ending at delivery.
 
-#### DE-2.1.2 Consistent Logging Coverage Enforcement (infrastructure/identity sources)
+#### DE-2.1.2: Consistent Logging Coverage Enforcement (infrastructure/identity sources)
 
 **Description:** Evaluate every account, subscription, and identity tenant continuously against the infrastructure and identity logging configuration the program requires, and remediate or block the ones that do not meet it.
 
@@ -1057,7 +1057,7 @@ Its heading parenthetical is a permanent disambiguation from the identically nam
 
 The failure it exists to catch is the account stood up outside the landing zone, reliably both the least governed account in the estate and the most interesting one.
 
-#### DE-2.1.3 Authentication Events Capture
+#### DE-2.1.3: Authentication Events Capture
 
 **Description:** Capture the successful, failed, and challenged authentication events from every identity provider, federated relying party, and legacy authentication path in the program's estate, preserving the principal, source, method, and outcome on each record.
 
@@ -1081,7 +1081,7 @@ Failed and challenged attempts matter as much as successful ones and are the pai
 
 The legacy and non-federated paths are in scope for the reason that monitoring activity states from the other side, that an adversary selects the authentication protocol which is least watched.
 
-#### DE-2.1.4 Identity Change Tracking
+#### DE-2.1.4: Identity Change Tracking
 
 **Description:** Capture every account creation, modification, enabling, disabling, and removal event, together with the group membership, role assignment, entitlement grant, consent, and directory configuration changes the estate produces, recording the acting principal on each.
 
@@ -1105,7 +1105,7 @@ Consent grants to external applications and permissions added outside the entitl
 
 Where the platform cannot emit a required change class at all, that limitation is recorded in the CMP rather than left as an unexplained absence from the record set.
 
-#### DE-2.1.5 Identity Log Retention Extension
+#### DE-2.1.5: Identity Log Retention Extension
 
 **Description:** Determine how long identity audit records must remain queryable to cover the program's investigation window, configure retention beyond the identity platform's default period to meet it, and document the period and its basis in the CMP.
 
@@ -1129,7 +1129,7 @@ The default is the problem this activity exists for: several major identity plat
 
 Cost is recurring rather than one-time because extension is normally purchased as a licensing tier or paid for as an export destination rather than configured for free.
 
-### DE-2.2 Data Service Logging
+### DE-2.2: Data Service Logging
 
 **Description:** Beneath the control plane sits the layer where data is actually read, written, and taken: the storage accounts, relational and NoSQL engines, secrets vaults, and the message, analytics, and pipeline services built around them. Turn on the data-plane audit stream each of those services offers, since on almost every one it is off by default and costs money to enable, and extend the same treatment to the log storage destination holding the records themselves. Deploy the settings as code rather than by hand, and check continuously that a service created yesterday emits what its class is required to emit.
 
@@ -1150,7 +1150,7 @@ Cost is recurring rather than one-time because extension is normally purchased a
 
 **Security Impact:** High
 
-#### DE-2.2.1 Resource Level Data Plane Logs
+#### DE-2.2.1: Resource Level Data Plane Logs
 
 **Description:** Enable the data-plane audit stream on each storage account, object store, file service, and platform service the program operates, so that individual read, write, delete, and list operations are recorded rather than only the management operations performed against the resource.
 
@@ -1174,7 +1174,7 @@ Recurring cost is rated High because data-plane logging is metered per operation
 
 The scope decision, meaning which stores warrant operation-level recording, is made against the Data domain's classification and documented in the CMP rather than settled by declining the cost everywhere.
 
-#### DE-2.2.2 Log Storage Operations
+#### DE-2.2.2: Log Storage Operations
 
 **Description:** Record every read, write, delete, retention-change, and export operation performed against the program's own log storage destinations, and route those records to a destination the log storage administrators do not control.
 
@@ -1198,7 +1198,7 @@ Routing these records away from the store they describe is what gives the proper
 
 Protection of the destination once the records arrive is the sibling SIEM Platform capability's Audit Log Integrity Protection outcome, and AU-9 is not claimed here.
 
-#### DE-2.2.3 Database Activity Auditing
+#### DE-2.2.3: Database Activity Auditing
 
 **Description:** Enable native database auditing on every relational engine the program operates, covering privileged operations, schema changes, permission grants, failed authorizations, and access to the tables holding the program's most sensitive data.
 
@@ -1222,7 +1222,7 @@ Auditing every statement against every table produces a volume no program retain
 
 Failed authorization attempts are the class worth keeping in full, being small in volume and the clearest signal that a legitimate credential is reaching past what it was issued for.
 
-#### DE-2.2.4 Secrets Access Monitoring
+#### DE-2.2.4: Secrets Access Monitoring
 
 **Description:** Enable the access log on every secrets, key, and certificate store the program operates, recording each secret read, write, list, rotation, and permission change with the requesting identity attached, so that retrieval of a credential is an event rather than an inference.
 
@@ -1246,7 +1246,7 @@ The heading's annotation is permanent and records that three-way division of lab
 
 The event both consumers depend on most, an identity enumerating or reading many secrets in a short interval, exists as a signal only if list and read operations are recorded individually rather than summarized, and that is the configuration decision this activity actually makes.
 
-#### DE-2.2.5 NoSQL Operations Tracking
+#### DE-2.2.5: NoSQL Operations Tracking
 
 **Description:** Enable operation-level auditing on the document, key-value, graph, and wide-column stores the program operates, covering the query, index, and administrative operations those engines expose in place of the statement-level audit a relational engine provides.
 
@@ -1268,7 +1268,7 @@ The event both consumers depend on most, an identity enumerating or reading many
 
 The scoping decision follows the same classification-driven basis its relational sibling uses and is recorded in the same place, the CMP, so one store's coverage can be compared against another's rather than each being argued on its own terms.
 
-#### DE-2.2.6 Other Data Services Coverage
+#### DE-2.2.6: Other Data Services Coverage
 
 **Description:** Enumerate the remaining data-bearing services the program operates, including message queues, event streams, caches, search indexes, analytics and warehouse services, and data pipelines, and enable each one's audit stream on the same terms as the stores above.
 
@@ -1292,7 +1292,7 @@ It is periodic rather than continuous because the work is a recurring enumeratio
 
 A service whose provider offers no audit stream at all is recorded in the CMP with whatever compensating record exists, rather than left as an unexplained absence in the coverage report.
 
-#### DE-2.2.7 Data Service Logging Automation
+#### DE-2.2.7: Data Service Logging Automation
 
 **Description:** Express the required audit configuration for each data-service class as policy-as-code and deploy it through the program's infrastructure pipeline, so a newly created storage account, database, secrets store, or other data service inherits its audit settings at provisioning rather than acquiring them afterward.
 
@@ -1316,7 +1316,7 @@ It is the data-service-scoped counterpart to the sibling Container and Orchestra
 
 Provisioning-time inheritance changes the shape of the problem rather than the effort spent on it: the coverage enforcement below detects the data service created without logging, and this activity is what leaves it nothing to detect.
 
-#### DE-2.2.8 Consistent Logging Coverage Enforcement (data-service sources)
+#### DE-2.2.8: Consistent Logging Coverage Enforcement (data-service sources)
 
 **Description:** Evaluate every storage account, database, secrets store, and other data service the program operates continuously against the audit configuration required for its class, and remediate or flag each instance that does not meet it.
 
@@ -1340,7 +1340,7 @@ Its heading parenthetical is a permanent disambiguation from the identically nam
 
 What this check can establish is that the setting is present and pointed somewhere, not that records are arriving, so detection of a source that has gone quiet is the sibling SIEM Platform capability's Audit Processing Failure and Silent-Source Alerting rather than a second check built here.
 
-### DE-2.3 Container and Orchestration Platform Logging
+### DE-2.3: Container and Orchestration Platform Logging
 
 **Description:** The container platform scheduling the program's workloads runs a control plane of its own, distinct from the cloud or on-premises control plane beneath it and from the data services beside it: the cluster API server that admits and dispatches every workload, the container runtime executing it, and the image supply the workload is built from. Enable the audit stream each of those layers offers, since a cluster's default policy records almost nothing meaningful and a registry's event history is easy to treat as a build concern rather than a security record. Deploy the settings as code rather than by hand, and check continuously that a cluster or registry created yesterday emits what its class is required to emit.
 
@@ -1362,7 +1362,7 @@ What this check can establish is that the setting is present and pointed somewhe
 
 **Security Impact:** High
 
-#### DE-2.3.1 Kubernetes Control Plane Logging
+#### DE-2.3.1: Kubernetes Control Plane Logging
 
 **Description:** Enable the API server audit log on every cluster the program operates under an audit policy that records authenticated requests, authorization decisions, exec and port-forward operations, secret access, and admission-controller outcomes, and ship it off the cluster.
 
@@ -1386,7 +1386,7 @@ The audit policy is the whole of the deliverable rather than the collection, sin
 
 Exec and port-forward events are the ones to keep at full request detail, being the closest a cluster comes to handing an interactive shell to a workload.
 
-#### DE-2.3.2 Container Runtime Monitoring
+#### DE-2.3.2: Container Runtime Monitoring
 
 **Description:** Collect the container runtime event stream from every node the program operates, covering container start, stop, image pull, mount, privilege, and process-execution events, and forward it with the pod, namespace, and node identity attached.
 
@@ -1410,7 +1410,7 @@ Attaching workload identity at collection time is what makes the records usable,
 
 It is Level 2 because the mandatory record is the cluster control-plane audit log above, and this adds the node-level view beneath it.
 
-#### DE-2.3.3 Container Image Tracking
+#### DE-2.3.3: Container Image Tracking
 
 **Description:** Record every image push, pull, tag, promotion, and deletion event the program's registries produce, alongside the digest actually deployed to each cluster, so the image running in production can be traced back to the build that produced it.
 
@@ -1434,7 +1434,7 @@ Keying records to the image digest rather than the tag is what makes them worth 
 
 It is Level 2 because the pre-deployment supply-chain controls are the mandatory floor and what this adds is the after-the-fact answer to which build is actually running.
 
-#### DE-2.3.4 Container and Orchestration Logging Automation
+#### DE-2.3.4: Container and Orchestration Logging Automation
 
 **Description:** Express the required audit configuration for the cluster control plane, container runtime, and image registry as policy-as-code and deploy it through the program's infrastructure pipeline, so a newly created cluster or registry inherits its audit settings at provisioning rather than acquiring them afterward.
 
@@ -1458,7 +1458,7 @@ It is the container-and-orchestration-scoped counterpart to the sibling Data Ser
 
 Provisioning-time inheritance changes the shape of the problem rather than the effort spent on it: the coverage enforcement below detects the cluster or registry created without logging, and this activity is what leaves it nothing to detect.
 
-#### DE-2.3.5 Consistent Logging Coverage Enforcement (container/orchestration sources)
+#### DE-2.3.5: Consistent Logging Coverage Enforcement (container/orchestration sources)
 
 **Description:** Evaluate every cluster, container runtime, and image registry the program operates continuously against the audit configuration required for its class, and remediate or flag each instance that does not meet it.
 
@@ -1482,7 +1482,7 @@ Its heading parenthetical is a permanent disambiguation from the identically nam
 
 What this check can establish is that the setting is present and pointed somewhere, not that records are arriving, so detection of a source that has gone quiet is the sibling SIEM Platform capability's Audit Processing Failure and Silent-Source Alerting rather than a second check built here.
 
-### DE-2.4 Application/API Logging
+### DE-2.4: Application/API Logging
 
 **Description:** An application knows things about a request that no layer beneath it can see: which authenticated principal the session belonged to, which authorization decision was made, and which business transaction the request completed. Instrument the program's web applications, APIs, serverless functions, and workflows to emit that knowledge as structured records, fix the schema every one of those records must conform to, and correlate the application performance telemetry those services already produce against the same request identifiers. The record format is as much of the deliverable as the record itself, because a log nothing can parse is a log nothing will read.
 
@@ -1505,7 +1505,7 @@ What this check can establish is that the setting is present and pointed somewhe
 
 **Security Impact:** High
 
-#### DE-2.4.1 Web Application Activities Logging
+#### DE-2.4.1: Web Application Activities Logging
 
 **Description:** Instrument each of the program's web applications to record its request, session, authentication, authorization, and state-changing events, preserving the acting user, source, and outcome on every record.
 
@@ -1527,7 +1527,7 @@ What this check can establish is that the setting is present and pointed somewhe
 
 The events that have to be present are the ones an investigation asks for and a developer rarely instruments unprompted: authorization denials, privilege changes made inside the application, and the state-changing transactions themselves rather than only the requests that carried them.
 
-#### DE-2.4.2 API Gateway Operations Monitoring
+#### DE-2.4.2: API Gateway Operations Monitoring
 
 **Description:** Enable request and response logging on every API gateway the program operates, capturing the calling principal, route, method, status, latency, and policy decision for each call traversing the gateway.
 
@@ -1549,7 +1549,7 @@ The events that have to be present are the ones an investigation asks for and a 
 
 The calling principal is the field that decides whether the log is worth keeping, since a gateway recording only a client address describes traffic rather than callers and cannot answer which consumer of a shared API changed its behavior.
 
-#### DE-2.4.3 Serverless Function Execution Tracking
+#### DE-2.4.3: Serverless Function Execution Tracking
 
 **Description:** Enable invocation and execution logging on every serverless function and event-driven workload the program runs, recording the invoking principal or event source, the execution identity assumed, the duration, and the completion status.
 
@@ -1571,7 +1571,7 @@ The calling principal is the field that decides whether the log is worth keeping
 
 The invoking event source belongs on the record alongside the identity, since a function triggered by an object landing in a storage bucket is reached by controlling the bucket rather than by authenticating to the function, and a log recording only the execution role attributes that invocation to the program itself.
 
-#### DE-2.4.4 Business Process Workflows Logging
+#### DE-2.4.4: Business Process Workflows Logging
 
 **Description:** Record the business-transaction events the program's workflow, orchestration, and approval systems produce, covering the initiation, approval, modification, and completion of each transaction with the principal responsible for each step.
 
@@ -1595,7 +1595,7 @@ It is the record class insider-threat and fraud investigations actually run on, 
 
 It is Level 2 because the technical record set beneath it meets the mandatory detection floor, while this serves an investigative question a program may reasonably scope to its highest-consequence workflows.
 
-#### DE-2.4.5 Structured Application Logging
+#### DE-2.4.5: Structured Application Logging
 
 **Description:** Define the program's structured log schema, fixing the event type, timestamp, source, principal, outcome, and correlation identifier every application record must carry, and require the program's applications to emit machine-parseable records conforming to it.
 
@@ -1619,7 +1619,7 @@ The correlation identifier is the field with the most leverage and the one added
 
 Conformance is enforced through the shared logging library the program's applications build against rather than reviewed per application, since a schema maintained by convention diverges service by service until the fields it promised are present in name only.
 
-#### DE-2.4.6 APM Telemetry
+#### DE-2.4.6: APM Telemetry
 
 **Description:** Collect the application performance telemetry the program's services produce, including distributed traces, dependency calls, error rates, and latency distributions, and carry the same request identifiers on it that the security records use.
 
@@ -1641,7 +1641,7 @@ Conformance is enforced through the shared logging library the program's applica
 
 It is Level 3 as an enrichment above the audit record set the outcome's other activities establish, and its recurring cost is rated High because trace-volume pricing is how these platforms are sold and sampling is the lever a program will end up pulling.
 
-#### DE-2.4.7 Application Security Event Logging
+#### DE-2.4.7: Application Security Event Logging
 
 **Description:** Emit an explicit security event from within each application for authentication failures, authorization denials, input-validation rejections, session anomalies, and administrative actions, distinct from the application's general request log.
 
@@ -1663,7 +1663,7 @@ It is Level 3 as an enrichment above the audit record set the outcome's other ac
 
 The events named are the ones only the application can observe: an authorization denial reflects a decision nothing outside the application made, and an input-validation rejection reflects a payload the edge tier had already allowed through.
 
-### DE-2.5 Host and Endpoint Logging
+### DE-2.5: Host and Endpoint Logging
 
 **Description:** The operating system beneath a workload sees things no application or network record can: the process that spawned an action, the account that ran it, and the security agent watching the host for both. Deploy log-collection and endpoint-protection agents across the program's virtual machines and compute hosts under an audit policy tuned to what host-based detection content depends on, capturing the logon, privilege-use, process-creation, and object-access events each operating system produces alongside the detections its endpoint protection agent makes. What is generated here is the host's own record of what ran on it, a vantage point no layer above the operating system can reconstruct after the fact.
 
@@ -1683,7 +1683,7 @@ The events named are the ones only the application can observe: an authorization
 
 **Security Impact:** High
 
-#### DE-2.5.1 VM Monitoring Agents Deployment
+#### DE-2.5.1: VM Monitoring Agents Deployment
 
 **Description:** Deploy the log-collection agent to every virtual machine and compute host in the program's fleet through the golden image and the provisioning pipeline, and treat enrollment as a property of the host rather than as a post-provisioning task.
 
@@ -1705,7 +1705,7 @@ The events named are the ones only the application can observe: an authorization
 
 Building the agent into the image is the difference between a coverage figure that holds and one that decays with every host provisioned outside the standard path, which is the same reasoning that outcome applies to its own enrollment.
 
-#### DE-2.5.2 Windows Security Event Collection
+#### DE-2.5.2: Windows Security Event Collection
 
 **Description:** Collect the security, system, application, and PowerShell operational event logs from every Windows host under an audit policy that records the logon, privilege-use, process-creation, and object-access events detection content is written against.
 
@@ -1727,7 +1727,7 @@ Building the agent into the image is the difference between a coverage figure th
 
 Script-block logging is included on the same basis and is where the volume concentrates, so its scope is set deliberately against the hosts most likely to be targeted and recorded in the CMP rather than enabled everywhere and then quietly reduced when the bill arrives.
 
-#### DE-2.5.3 Linux System Log Gathering
+#### DE-2.5.3: Linux System Log Gathering
 
 **Description:** Collect the authentication, audit subsystem, kernel, and service logs from every Linux host under an audit rule set that records privileged command execution, authentication events, and changes to the files and configurations the host's security posture rests on.
 
@@ -1749,7 +1749,7 @@ Script-block logging is included on the same basis and is where the volume conce
 
 The rule set is the deliverable and is maintained as configuration alongside the host's hardening baseline, so a rule removed for performance is a reviewable change rather than the silent loss of an event class.
 
-#### DE-2.5.4 Endpoint Protection Monitoring
+#### DE-2.5.4: Endpoint Protection Monitoring
 
 **Description:** Forward the detection, quarantine, policy-change, tamper, and agent-health events the program's endpoint protection and detection agents produce into the central log pipeline alongside the operating-system records from the same hosts.
 
@@ -1771,7 +1771,7 @@ The rule set is the deliverable and is maintained as configuration alongside the
 
 Agent health and tamper events are worth forwarding above the detections themselves, since an agent that has stopped reporting produces no detections at all and is otherwise indistinguishable from a quiet host.
 
-### DE-2.6 Edge-Attack-Surface Logging
+### DE-2.6: Edge-Attack-Surface Logging
 
 **Description:** The protective tier standing in front of an application sees the traffic it rejected before a request ever reached the application it was defending, and the attack classes a signature-matching rule set alone does not catch. Capture the web application firewall's evaluated requests, the application-layer attack attempts the edge tier observes beyond the WAF's own rule matches, and the abuse signals the program's API tier records. What is generated here is the edge's own record of what it turned away and what got through anyway, a vantage point no application record can provide on its own, since a rejected request never reaches the application to be logged there.
 
@@ -1792,7 +1792,7 @@ Agent health and tamper events are worth forwarding above the detections themsel
 
 **Security Impact:** High
 
-#### DE-2.6.1 Web Application Attack Monitoring
+#### DE-2.6.1: Web Application Attack Monitoring
 
 **Description:** Collect the web application firewall's request records, including the rule matched, the action taken, and enough of the request to characterize the payload, for every request the WAF evaluated rather than only for the ones it blocked.
 
@@ -1816,7 +1816,7 @@ Recording evaluated requests rather than only blocked ones is the substantive ch
 
 Payload capture is bounded so the log does not become a store of the credentials and personal data attackers submit, and that bound is recorded in the CMP.
 
-#### DE-2.6.2 Layer 7 Attack Attempt Capturing
+#### DE-2.6.2: Layer 7 Attack Attempt Capturing
 
 **Description:** Capture the application-layer attack attempts the edge tier observes beyond the WAF's own rule matches, including protocol abuse, request smuggling, bot and automation signatures, and credential-stuffing request shapes, as records carrying the source and the pattern matched.
 
@@ -1840,7 +1840,7 @@ It generates records rather than acting on them, so it opens no claim on the bou
 
 It is Level 2 because the mandatory application-layer record floor is met by the WAF and application activities, and this adds the classes those two miss.
 
-#### DE-2.6.3 API Abuse Tracking
+#### DE-2.6.3: API Abuse Tracking
 
 **Description:** Record the abuse signals the program's API tier observes, including quota and rate-limit rejections, enumeration and scraping access patterns, anomalous parameter and object-identifier sequences, and repeated authorization failures attributable to a single caller.
 
@@ -1864,7 +1864,7 @@ What is generated here is the record of the attempt, including every attempt a c
 
 Repeated authorization failures attributable to one caller are the highest-value pattern in the set, being the signature of object-identifier enumeration against an API whose authorization is otherwise working exactly as designed.
 
-### DE-2.7 Network Security Logging
+### DE-2.7: Network Security Logging
 
 **Description:** Every intrusion has to move, and movement leaves a record on the fabric it crossed whether or not anything on either end of the connection was instrumented. Collect the flow records, firewall allow and deny events, and resolver query logs the program's network estate produces, stitch the records describing a single connection into one coherent account of it, and derive the conversation-level analytics that make a record set of this size usable. What is owned here is the production of those records, not the detection performed over them.
 
@@ -1886,7 +1886,7 @@ Repeated authorization failures attributable to one caller are the highest-value
 
 **Security Impact:** High
 
-#### DE-2.7.1 Network Flow Logs Capturing
+#### DE-2.7.1: Network Flow Logs Capturing
 
 **Description:** Enable flow record collection across the program's virtual networks, subnets, network interfaces, and physical routing and switching estate, capturing source, destination, port, protocol, byte and packet counts, and disposition for every conversation.
 
@@ -1910,7 +1910,7 @@ Coverage of the internal east-west path is what decides the record set's value, 
 
 Recurring cost is rated High because flow records are priced per record on most cloud providers and are, with data-plane logs, where a logging budget is actually spent, so sampling decisions are made deliberately and recorded in the CMP rather than inherited from a provider default.
 
-#### DE-2.7.2 Firewall Activity Monitoring
+#### DE-2.7.2: Firewall Activity Monitoring
 
 **Description:** Collect the allow, deny, session, and rule-change events from every firewall in the program's estate, cloud-native and physical alike, preserving the identity of the matched rule on each record.
 
@@ -1932,7 +1932,7 @@ Recurring cost is rated High because flow records are priced per record on most 
 
 Rule-change events are collected alongside the traffic events and are the class an investigation reaches for first, a permitted connection being unremarkable until the record shows the rule permitting it was added an hour earlier.
 
-#### DE-2.7.3 DNS Query Data Collection
+#### DE-2.7.3: DNS Query Data Collection
 
 **Description:** Collect the resolver query and response logs from every DNS resolution path the program operates, covering cloud-provider resolvers, on-premises servers, and endpoint-forwarded resolution, with the querying host or workload identity attached.
 
@@ -1956,7 +1956,7 @@ Attribution to the querying workload is what makes the records usable, since res
 
 An encrypted resolution path bypassing the program's resolvers is recorded as a coverage gap rather than read as an absence of queries, the enforcement that closes it belonging to that same domain.
 
-#### DE-2.7.4 Network Event Correlation
+#### DE-2.7.4: Network Event Correlation
 
 **Description:** Stitch the flow, firewall, resolver, and proxy records describing one connection into a single record before forwarding, resolving address, port, and identity fields to a common representation so downstream analysis reads one account of the connection rather than four fragments of it.
 
@@ -1980,7 +1980,7 @@ Address translation is where the distinction becomes necessary rather than tidy,
 
 It is Level 2 because the mandatory obligation is generating the underlying records, and this improves what they are worth once generated.
 
-#### DE-2.7.5 Network Traffic Flow Analytics
+#### DE-2.7.5: Network Traffic Flow Analytics
 
 **Description:** Derive the conversation-level analytics the flow record set supports, including top talkers, protocol and volume baselines, first-seen conversations, and unexpected egress destinations, and publish them as a standing view of what the network is actually carrying.
 
@@ -2004,7 +2004,7 @@ It is tagged Visualize on the structured field's own definition, a report surfac
 
 It stops deliberately at describing what is normal, the decision about what is malicious belonging to that capability's detection content rather than to this view.
 
-### DE-2.8 OT/Legacy Telemetry Ingestion and Normalization
+### DE-2.8: OT/Legacy Telemetry Ingestion and Normalization
 
 **Description:** A programmable logic controller emits no audit record, a serial console emits a character stream, and a proprietary historian emits a format its vendor never documented, so on this estate the record has to be manufactured from outside rather than requested from within. Capture the process-network protocol telemetry from taps and span ports that place nothing on the segment, translate the output legacy IT systems produce in formats the enterprise pipeline cannot read, and map both onto the common schema the correlation surface expects. Nothing in this outcome writes to, polls, or otherwise reaches a controller.
 
@@ -2027,7 +2027,7 @@ It stops deliberately at describing what is normal, the decision about what is m
 
 **Security Impact:** High
 
-#### DE-2.8.1 OT/Legacy Protocol Telemetry Collection
+#### DE-2.8.1: OT/Legacy Protocol Telemetry Collection
 
 **Description:** Capture process-network protocol telemetry from the passive taps and span ports already positioned on the program's OT and legacy segments, decoding the industrial protocols in use into structured records without transmitting, polling, or otherwise placing anything on the segment.
 
@@ -2051,7 +2051,7 @@ The non-disruptive constraint its heading previously carried as a parenthetical 
 
 Protocol decoding coverage is the practical limit worth stating up front, since a proprietary protocol the collector cannot decode yields a record of the conversation without its meaning, and that limitation is recorded in the CMP rather than presented as coverage.
 
-#### DE-2.8.2 Telemetry Normalization to Common Schema for SIEM Ingestion
+#### DE-2.8.2: Telemetry Normalization to Common Schema for SIEM Ingestion
 
 **Description:** Map the decoded OT and legacy telemetry onto the program's common event schema, populating the event type, timestamp, source, asset, and outcome fields consistently so a process-network record can be joined to the identity, endpoint, and network records around it.
 
@@ -2073,7 +2073,7 @@ Protocol decoding coverage is the practical limit worth stating up front, since 
 
 Asset identity is the field most often underivable from the telemetry alone and is resolved against the OT inventory the Device and Infrastructure domain's OT/Legacy Passive Protocol-Aware Discovery maintains rather than inferred from an address, because an address on a process segment identifies a position in the topology and not reliably the device occupying it.
 
-#### DE-2.8.3 Legacy System Log Format/Protocol Translation
+#### DE-2.8.3: Legacy System Log Format/Protocol Translation
 
 **Description:** Translate the log output legacy IT systems produce in formats the enterprise pipeline cannot read, such as serial console streams, fixed-width mainframe records, and proprietary historian exports, into parseable records carried on the same common schema.
 
@@ -2097,11 +2097,11 @@ Collection frequently needs a physical intermediary, a terminal server for a ser
 
 Its applicability is narrower than the outcome's other two activities, reaching wherever a legacy IT system exists rather than requiring a process segment, and it is Level 2 because the mandatory record classes are met by the modern estate's own logging while this recovers what the systems predating it would otherwise contribute nothing to.
 
-## DE-3 SIEM Platform
+## DE-3: SIEM Platform
 
 Every detection rule and every log source in this domain rests on something underneath them that is already collecting, still holding what it collected, and unaltered since it arrived. SIEM Platform is that substrate: the aggregation platform and its source connections, the retention tiers and periods the program's investigation window requires, the tamper-evidence and duty separation that make a retained record worth reading, and the time discipline without which records drawn from different systems cannot be placed in order. What it owns is platform mechanics rather than detection content, which is why the sibling Intelligent Detection Systems and Comprehensive Logging capabilities each defer retention, audit-log integrity, cross-repository correlation, and time synchronization to this capability by name instead of solving them locally.
 
-### DE-3.1 SIEM Capabilities
+### DE-3.1: SIEM Capabilities
 
 **Description:** A program that has centralized its telemetry but connected only half of it, or connected all of it and written no rules over it, has bought storage rather than detection. Stand up the platform, connect each source class the sibling Comprehensive Logging capability generates, configure the correlation and alerting engine that reads across those sources into one time-ordered trail, automate the actions a matched rule triggers, present the result on the views the security organization actually works from, and integrate the platform's AI-assisted analysis where it reduces triage load rather than creating a second queue nobody reads. What is built here is the machinery; the detection content it executes belongs to the sibling Intelligent Detection Systems capability.
 
@@ -2129,7 +2129,7 @@ Every detection rule and every log source in this domain rests on something unde
 
 **Security Impact:** High
 
-#### DE-3.1.1 SIEM Platform Deployment
+#### DE-3.1.1: SIEM Platform Deployment
 
 **Description:** Field the SIEM platform itself, sizing its ingestion, indexing, and query capacity against the daily volume the program's source classes actually produce and placing an instance wherever an enclave cannot route its records outward.
 
@@ -2153,7 +2153,7 @@ Sizing is done against measured volume rather than an estimate, because the inge
 
 An air-gapped or otherwise isolated enclave needs its own instance rather than a connection to the enterprise one, which makes the platform a per-boundary cost and is the single largest driver of the recurring rating here.
 
-#### DE-3.1.2 Data Source Connections
+#### DE-3.1.2: Data Source Connections
 
 **Description:** Connect every source class the sibling Comprehensive Logging capability generates to the platform, and verify for each connection that records arrive parsed onto the common schema with their entity fields resolved rather than as unparsed text.
 
@@ -2177,7 +2177,7 @@ Whether a connected source is still delivering is not this activity's to watch, 
 
 This activity is maintained independently of the sibling Intelligent Detection Systems capability's Security Telemetry Centralization activity, which performs the same source-to-schema and entity-resolution work over the same source classes for the XDR correlation engine's ingestion specifically; the two pipelines are kept separate because this activity's connections are what its own AU-6(3) (full) and AU-12(1) (partial) mappings apply to, and collapsing the two into one shared pipeline would make the SIEM platform's cross-repository correlation and audit-trail compilation dependent on an ingestion path this outcome does not control.
 
-#### DE-3.1.3 Detection/Correlation Rule Configuration
+#### DE-3.1.3: Detection/Correlation Rule Configuration
 
 **Description:** Configure the platform's correlation engine, rule thresholds, suppression windows, and alert routing so that a matched rule raises an alert to the security organization with the records that produced it attached and the destination it is routed to already decided.
 
@@ -2201,7 +2201,7 @@ The boundary against the sibling Intelligent Detection Systems capability is wor
 
 It is not tagged Automate, the framework excluding generic configuration and definition activities from the discipline regardless of what the configured system then does automatically.
 
-#### DE-3.1.4 Response Action Automation
+#### DE-3.1.4: Response Action Automation
 
 **Description:** Enable the response actions a matched rule may take on its own, covering enrichment, ticket creation, tagging, suppression, and notification, and bound explicitly which of them are permitted to fire before an analyst has read the alert.
 
@@ -2225,7 +2225,7 @@ No IR-family citation is taken: the Device and Infrastructure domain's Endpoint 
 
 Actions touching OT or safety-critical systems are excluded from automation outright and routed to the Response domain's human-in-the-loop path, on the same basis the Network and Environment domain applies to containment of a process segment.
 
-#### DE-3.1.5 Dashboard Monitoring
+#### DE-3.1.5: Dashboard Monitoring
 
 **Description:** Build the platform views the security organization works from, covering the live alert queue and its aging, ingestion health and volume per connected source, and the summary of detection and response posture that leadership reads.
 
@@ -2249,7 +2249,7 @@ It is the capability's designated Visualize instance and is distinct from the si
 
 The ingestion-health view is the one that earns its place fastest, because it makes a source class that stopped delivering visible to the same people who would otherwise read its absence as quiet.
 
-#### DE-3.1.6 AI-Powered Analysis Integration
+#### DE-3.1.6: AI-Powered Analysis Integration
 
 **Description:** Integrate the platform's AI-assisted analysis into the triage path, scoping what it may summarize, correlate, and recommend, and requiring that every assertion it makes is traceable to the underlying records before an analyst acts on it.
 
@@ -2273,7 +2273,7 @@ A summary an analyst cannot trace back to the records it was drawn from is a sec
 
 Where the assistant is a model the program hosts rather than a feature the platform vendor operates, it is governed as a fielded model under the Protect pillar's Artificial Intelligence domain rather than as a SIEM setting, and where the enclave has no route to a vendor service the activity does not apply at all, which is why it is Level 3 and why the recurring cost is rated against consumption-metered pricing.
 
-### DE-3.2 Log Retention Strategy
+### DE-3.2: Log Retention Strategy
 
 **Description:** Records cost money every day they are held and are worth nothing on the day an investigation asks for one that was already deleted, and retention is where those two facts get reconciled deliberately rather than by whatever the platform's default was. Decide how long each record class must remain queryable, move records between hot, cold, and archive tiers as they age, forward to the downstream systems that need their own copy without letting the forwarded copy become the only one, and hold alerts and detection results on a clock of their own rather than the raw telemetry's. The periods themselves are AO-facing determinations and belong in the CMP alongside the program's other configuration decisions.
 
@@ -2298,7 +2298,7 @@ Where the assistant is a model the program hosts rather than a feature the platf
 
 **Security Impact:** High
 
-#### DE-3.2.1 Tiered Storage Routing
+#### DE-3.2.1: Tiered Storage Routing
 
 **Description:** Assign each record class to a hot, cold, or archive tier according to how long it stays worth querying interactively, configure the platform to move records between tiers automatically as they age, and document the tier boundaries and their basis in the CMP.
 
@@ -2322,7 +2322,7 @@ The boundary that matters is the hot-to-cold one, since it is set by how far bac
 
 Rehydration latency and per-query cost are properties of the cold and archive tiers to be measured before the boundary is chosen, not discovered during the first incident that needs them.
 
-#### DE-3.2.2 Long-Term/Archive Retention Policy Configuration
+#### DE-3.2.2: Long-Term/Archive Retention Policy Configuration
 
 **Description:** Set the retention period each record class must meet against the program's investigation window and its AO-approved and regulatory obligations, configure the archive tier to enforce that period, and record each period and its basis in the CMP.
 
@@ -2344,7 +2344,7 @@ Rehydration latency and per-query cost are properties of the cold and archive ti
 
 Where the program's retention obligation exceeds the platform vendor's maximum configurable period, the residual is met through the sibling External Forwarding activity's destination rather than by shortening the period to what the product supports.
 
-#### DE-3.2.3 External Forwarding
+#### DE-3.2.3: External Forwarding
 
 **Description:** Forward the record classes downstream systems require to their destinations, such as the program's data lake, a mission partner's archive, or a third-party retention service, and verify that each destination retains what it received before treating the forward as satisfying any retention obligation.
 
@@ -2368,7 +2368,7 @@ A forwarding configuration is not a retention control until the destination's ow
 
 In an air-gapped or isolated enclave the forward is a reviewed transfer through the program's approved cross-domain path rather than a network route, which changes its cadence from continuous to whatever that path supports and makes the transfer itself an auditable event.
 
-#### DE-3.2.4 Security Alert and Detection Data Retention/Archival Policy
+#### DE-3.2.4: Security Alert and Detection Data Retention/Archival Policy
 
 **Description:** Decide how long alerts, incident records, detection results, and analyst dispositions are kept independently of the raw telemetry that produced them, and document the period, its basis, and what each retained alert must carry in the CMP.
 
@@ -2392,7 +2392,7 @@ Detection data is also a fraction of the volume, so a longer period costs little
 
 Incident case records are retained on the terms this pillar's Response domain sets under the IRP rather than on this period, and where the two differ the longer governs.
 
-### DE-3.3 Audit Log Integrity Protection
+### DE-3.3: Audit Log Integrity Protection
 
 **Description:** An audit record answers a question only if nobody with a reason to lie could have changed it first, and the party best placed to change it is an administrator of the system that holds it. Lock the centralized store so records can be neither modified nor deleted before their retention period expires, separate administration of the logging platform from administration of the systems it audits, and alert when the logging function itself fails, fills, or falls silent at a source that should still be reporting. These protections are applied at the destination the program's records converge on, which is the one place an adversary or an insider can reach in order to change the record everywhere at once.
 
@@ -2417,7 +2417,7 @@ Incident case records are retained on the terms this pillar's Response domain se
 
 **Security Impact:** High
 
-#### DE-3.3.1 Write-Once/Immutable Log Storage Configuration
+#### DE-3.3.1: Write-Once/Immutable Log Storage Configuration
 
 **Description:** Configure the centralized log store with an immutability or retention lock that prevents modification and deletion of a record before its retention period expires, including by the account that administers the store itself, and bind stored records cryptographically so that later alteration is detectable.
 
@@ -2439,7 +2439,7 @@ Incident case records are retained on the terms this pillar's Response domain se
 
 Cryptographic binding is what remains meaningful when the platform is operated by the same organization whose systems it audits, since an integrity property that depends on the operator not tampering answers nothing about the operator.
 
-#### DE-3.3.2 Log Administrator and System Administrator Duty Separation
+#### DE-3.3.2: Log Administrator and System Administrator Duty Separation
 
 **Description:** Restrict administration of the logging platform, its retention settings, and its collection configuration to a role held only by people who hold no administrative rights on the systems being audited, and record the separated roles and the break-glass exception in the CMP.
 
@@ -2461,7 +2461,7 @@ Cryptographic binding is what remains meaningful when the platform is operated b
 
 Break-glass access to the logging platform is retained rather than eliminated, since a program that can lock itself out of its own audit trail has traded one integrity failure for an availability one, and every use of it alerts through the sibling Audit Processing Failure and Silent-Source Alerting activity.
 
-#### DE-3.3.3 Audit Processing Failure and Silent-Source Alerting
+#### DE-3.3.3: Audit Processing Failure and Silent-Source Alerting
 
 **Description:** Alert the security organization when the logging pipeline fails, when its allocated storage volume approaches capacity, and when a source that reported yesterday has stopped reporting today, and decide for each case what the platform does next.
 
@@ -2485,7 +2485,7 @@ The response that the AU-5 base's second part requires is a real decision and no
 
 Every connection the sibling SIEM Capabilities outcome's Data Source Connections activity establishes becomes a source this activity is expected to watch, which is the coupling that keeps a decommissioned source from being indistinguishable from a suppressed one.
 
-### DE-3.4 Time Synchronization
+### DE-3.4: Time Synchronization
 
 **Description:** Two records of one event, drawn from two systems whose clocks differ by four minutes, describe two events, and no correlation rule written over them will ever conclude otherwise. Discipline every clock in the estate against a common authoritative source, operate the program's own time service where an external one cannot be reached or accredited, hold timestamps to a single format and granularity as records are written, and watch for the drift that returns quietly whenever a host loses its synchronization path. Without this outcome the platform's time ordering exists but means nothing, and the audit trail it produces cannot support the reconstruction it was retained for.
 
@@ -2510,7 +2510,7 @@ Every connection the sibling SIEM Capabilities outcome's Data Source Connections
 
 **Security Impact:** High
 
-#### DE-3.4.1 Windows Time Sync
+#### DE-3.4.1: Windows Time Sync
 
 **Description:** Configure the Windows estate to take time from the domain hierarchy's authoritative root, and configure that root to synchronize against the program's designated authoritative source rather than against its own virtualization host.
 
@@ -2532,7 +2532,7 @@ Every connection the sibling SIEM Capabilities outcome's Data Source Connections
 
 Domain-joined members inherit correctly once the root is right, so the whole of the effort here is at the root and in confirming that no member has been given a manual override.
 
-#### DE-3.4.2 Linux Time Sync
+#### DE-3.4.2: Linux Time Sync
 
 **Description:** Point the Linux and container-host estate at the program's designated authoritative source through a single managed client, and disable or remove the competing time daemons a distribution ships enabled by default.
 
@@ -2554,7 +2554,7 @@ Domain-joined members inherit correctly once the root is right, so the whole of 
 
 Containers take the host kernel's clock and cannot be synchronized independently, so coverage is counted per host rather than per workload, and a cloud instance defaulting to its provider's link-local time service satisfies this activity only where the program has designated that service authoritative.
 
-#### DE-3.4.3 Custom NTP Servers
+#### DE-3.4.3: Custom NTP Servers
 
 **Description:** Stand up the program's own stratum time servers where an external or provider-operated source cannot be reached or accredited, designate a primary and a secondary on separate power and network paths, and point the estate's clients at both.
 
@@ -2578,7 +2578,7 @@ Authenticate the time protocol wherever the platform supports it, because unauth
 
 It is Level 2 rather than Level 1 because a program with a reachable accredited source meets the obligation through that source and needs no server of its own.
 
-#### DE-3.4.4 Timestamp Format Validation
+#### DE-3.4.4: Timestamp Format Validation
 
 **Description:** Verify that every source writes timestamps in UTC or with an explicit offset and at the granularity the program requires, and normalize at ingest the sources that do neither.
 
@@ -2600,7 +2600,7 @@ It is Level 2 rather than Level 1 because a program with a reachable accredited 
 
 Granularity matters wherever ordering within a second decides which of two events caused the other, which is most of what a lateral-movement reconstruction turns on, and a source recording only whole seconds is worth knowing about before an investigation depends on it.
 
-#### DE-3.4.5 Time Drift Monitoring
+#### DE-3.4.5: Time Drift Monitoring
 
 **Description:** Measure each host's clock offset against the authoritative source continuously, alert when a host exceeds the tolerance the program's correlation depends on, and record that tolerance and its basis in the CMP.
 

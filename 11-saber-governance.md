@@ -1,12 +1,12 @@
-# GV Governance
+# GV: Governance
 
 Governance establishes the policies, organizational structures, and authorization artifacts that determine how the security program is designed and who is accountable for its decisions. It makes the technical choices in Protect and Operate traceable to a named authority rather than to implicit engineering convention. The domain spans five areas of scope. The security governance structure and policy and awareness capabilities define the policy hierarchy, roles and responsibilities, steering committee, and training that set expectations across the program. Third-party and supply chain governance extends that oversight to vendors and the software and hardware supply chain, including the supply chain risk management plan, and AI/ML governance adds a dedicated approval layer for AI/ML use cases, responsible AI principles, and a governance review board. Authorization management carries the program toward an Authorization to Operate, producing the Security Architecture and Design Document, the Security Implementation Plan, the System Security Plan, categorization, traceability matrix, and Body of Evidence that an AO adjudicates. These capabilities fit together as one accountable line from policy through authorization.
 
-## GV-1 Security Governance Structure
+## GV-1: Security Governance Structure
 
 Security Governance Structure is where the program's authority is constituted rather than exercised. It establishes the tiered policy hierarchy that the family-level policy citations made throughout the Protect and Operate pillars resolve to, the security roles the program staffs and the letters that formally confer them, the governing body that adjudicates decisions no engineering team can settle on its own, and the zero trust maturity baseline and roadmap against which the Protect pillar's architecture is measured. Nothing in it is a technical control: what it produces is the authority under which the technical controls elsewhere are selected, resourced, and enforced. It is placed first in the domain because an assessor following any other outcome's mapping far enough arrives at a policy, a role, or a decision made here.
 
-### GV-1.1 Security Policy Framework
+### GV-1.1: Security Policy Framework
 
 **Description:** A control citation that defers to the program's overarching policy is worth exactly as much as the document behind it. Establish the tiered policy, standard, and procedure structure that governs security documentation for the program, map each policy in that structure to the JSIG-tailored control families it satisfies, and define the taxonomy and scope statements that fix which policy binds which system, enclave, and population. This is the top of the document tree every plan-type deliverable in the Protect and Operate pillars hangs beneath. What is recorded here remains design intent: the policy documents this outcome produces become evidence only through the separately maintained JSIG traceability artifact and the SSP.
 
@@ -33,7 +33,7 @@ Security Governance Structure is where the program's authority is constituted ra
 
 **Security Impact:** High on the baseline-compliance clause of the rating scale, every policy-and-procedures control cited here being drawn into every categorization tier's baseline.
 
-#### GV-1.1.1 Policy Framework Structure Definition
+#### GV-1.1.1: Policy Framework Structure Definition
 
 **Description:** Define the tiered structure of the program's security documentation, fixing what a policy, a standard, and a procedure each are, which authority approves each tier, and how a document at one tier cites the tier above it.
 
@@ -55,7 +55,7 @@ Security Governance Structure is where the program's authority is constituted ra
 
 Machine-enforceable policy is out of scope here and belongs to Policy and Awareness's Policy-as-Code Implementation for Machine-Enforceable Policies Where Applicable, which encodes decisions this structure holds rather than restructuring it.
 
-#### GV-1.1.2 Policy-to-Control Mapping
+#### GV-1.1.2: Policy-to-Control Mapping
 
 **Description:** Map each policy and standard in the framework to the JSIG-tailored control families and controls it satisfies, and record the mapping so that a change to the tailored control set identifies the policies that must change with it.
 
@@ -77,7 +77,7 @@ Machine-enforceable policy is out of scope here and belongs to Policy and Awaren
 
 Its Event-Driven cadence is deliberate, the mapping being re-run when the AO retailors the control set or applies an overlay rather than on a calendar.
 
-#### GV-1.1.3 Policy Taxonomy and Scope/Applicability Definition
+#### GV-1.1.3: Policy Taxonomy and Scope/Applicability Definition
 
 **Description:** Classify every document in the framework under a defined taxonomy, and write the scope and applicability statement that names which systems, enclaves, environments, and personnel populations each policy binds.
 
@@ -99,7 +99,7 @@ Its Event-Driven cadence is deliberate, the mapping being re-run when the AO ret
 
 This activity is what makes the breadth recorded in the outcome's Deployment Type and Affected Components real rather than nominal.
 
-### GV-1.2 Security Roles and Responsibilities
+### GV-1.2: Security Roles and Responsibilities
 
 **Description:** Security work that is everyone's responsibility is reliably no one's. Name the security functions the program requires, including the ISSO, ISSM, ISSE, and AO roles JSIG uses, state what each is accountable for and which decisions each may make on its own, and bind every named function to a specific position through a responsibility matrix that separates who performs the work from who approves it. Review the result on a cadence, since role structures decay through reorganization faster than any other governance artifact.
 
@@ -119,7 +119,7 @@ This activity is what makes the breadth recorded in the outcome's Deployment Typ
 
 **Security Impact:** High because an unassigned control has no implementer, and PM-2 applies at every categorization tier.
 
-#### GV-1.2.1 Role Definition for Security Functions
+#### GV-1.2.1: Role Definition for Security Functions
 
 **Description:** Define each security function the program requires, including the ISSO, ISSM, ISSE, and AO roles JSIG names, stating for each its accountabilities, its decision authority, and the clearance or qualification it presumes.
 
@@ -141,7 +141,7 @@ This activity is what makes the breadth recorded in the outcome's Deployment Typ
 
 Roles the PSO owns under JSIG, personnel and physical security among them, are named here as interfaces so the boundary is explicit, but they are defined by the PSO rather than in this document.
 
-#### GV-1.2.2 Role Assignment and RACI/Responsibility-Matrix Documentation
+#### GV-1.2.2: Role Assignment and RACI/Responsibility-Matrix Documentation
 
 **Description:** Bind every defined security function to a named position in a responsibility matrix that separates who performs each activity from who approves, is consulted on, and is informed of it.
 
@@ -163,7 +163,7 @@ Roles the PSO owns under JSIG, personnel and physical security among them, are n
 
 A cell in which the same party is both responsible and accountable for a security decision is what an assessor looks for, and resolving it at authoring time costs far less than resolving it at assessment time.
 
-#### GV-1.2.3 Roles and Responsibilities Periodic Review
+#### GV-1.2.3: Roles and Responsibilities Periodic Review
 
 **Description:** Review the role definitions and the responsibility matrix on the program's defined cadence and after any reorganization, contract change, or boundary change, correcting assignments that no longer match how the program operates.
 
@@ -185,7 +185,7 @@ A cell in which the same party is both responsible and accountable for a securit
 
 A gap that cannot be closed by reassignment, typically because the position no longer exists and has not been refunded, goes to the Risk domain's risk register rather than being left open in the matrix.
 
-### GV-1.3 ISSO/ISSM Appointment Letters
+### GV-1.3: ISSO/ISSM Appointment Letters
 
 **Description:** Formal conferral is what turns a defined role into an accountability someone has accepted in writing. Issue signed appointment letters naming the individual, the role, the systems and boundary the appointment covers, the authority conferred, and the effective date, and maintain a register of every letter in force. Reissue and terminate letters on personnel change so that the register and the responsibility matrix never disagree about who currently holds a role. Letters in force are part of the Body of Evidence (BOE) Compilation the Authorization Management capability assembles.
 
@@ -203,7 +203,7 @@ A gap that cannot be closed by reassignment, typically because the position no l
 
 **Security Impact:** Moderate rather than High because the accountability itself is established by the sibling outcome and is independently visible in the responsibility matrix, leaving this outcome's own contribution the currency and provability of the record; its activities are nonetheless Level 1, since an authorization package without current appointment letters will not be accepted, which is a statement about ATO necessity rather than about posture significance.
 
-#### GV-1.3.1 Appointment Letter Template Development
+#### GV-1.3.1: Appointment Letter Template Development
 
 **Description:** Develop the appointment letter template, fixing the fields every letter must carry: the individual, the role, the system or boundary the appointment covers, the authority conferred, the responsibilities accepted, the effective date, and the signatures of both the appointing official and the appointee.
 
@@ -225,7 +225,7 @@ A gap that cannot be closed by reassignment, typically because the position no l
 
 The appointee's own signature line is not decorative, since a letter the appointee never signed records an intent rather than an acceptance.
 
-#### GV-1.3.2 Appointment Letter Issuance and Tracking
+#### GV-1.3.2: Appointment Letter Issuance and Tracking
 
 **Description:** Issue a signed letter for every security role the responsibility matrix assigns, and maintain a register recording each letter's holder, role, covered boundary, effective date, and current status.
 
@@ -247,7 +247,7 @@ The appointee's own signature line is not decorative, since a letter the appoint
 
 Reconcile it against the sibling Role Assignment and RACI/Responsibility-Matrix Documentation output rather than maintaining two independent lists of who holds what: the two disagreeing is the common failure, and the register governs on the question of who currently holds a role.
 
-#### GV-1.3.3 Appointment Letter Renewal/Update on Personnel Change
+#### GV-1.3.3: Appointment Letter Renewal/Update on Personnel Change
 
 **Description:** Reissue or terminate the affected letters whenever an appointee departs, changes position, or has their covered boundary or authority changed, and update the register within the period the program sets.
 
@@ -269,7 +269,7 @@ Reconcile it against the sibling Role Assignment and RACI/Responsibility-Matrix 
 
 That is why a departure is worth wiring to this activity through the same personnel trigger the Identity domain's Deprovisioning-on-Termination Automation runs on, rather than discovering it at the next periodic review. Where a role would otherwise sit vacant, issue an interim appointment instead of leaving the position unfilled on paper.
 
-### GV-1.4 Security Governance and Steering Committee
+### GV-1.4: Security Governance and Steering Committee
 
 **Description:** Decisions that cross team boundaries stall indefinitely when no body has the standing to settle them: a risk acceptance one program element wants and another objects to, or a control the delivery schedule cannot accommodate, sits unresolved until someone with authority adjudicates it. Charter a governance and steering committee with named membership, a stated decision authority, and a standing meeting cadence, hold it to a tracked record of every decision and action item it produces, and give leadership a posture view current enough that the committee is deciding against real numbers. This is the program's risk executive function in practice.
 
@@ -289,7 +289,7 @@ That is why a departure is worth wiring to this activity through the same person
 
 **Security Impact:** Moderate, since the committee changes how quickly and how defensibly decisions are made rather than closing a technical exposure, and a program without one still has the AO and the ISSM as decision authorities.
 
-#### GV-1.4.1 Committee Charter and Membership Definition
+#### GV-1.4.1: Committee Charter and Membership Definition
 
 **Description:** Charter the committee, stating its purpose, scope, standing membership by position, quorum, and its relationship to the AO, the ISSM, and the program's other decision forums.
 
@@ -311,7 +311,7 @@ That is why a departure is worth wiring to this activity through the same person
 
 The charter's most load-bearing clause is the one stating what the committee cannot decide: a body that appears to hold authority the AO actually retains will produce decisions that later have to be unwound, and naming the reserved authorities explicitly costs one paragraph.
 
-#### GV-1.4.2 Meeting Cadence and Decision-Authority Definition
+#### GV-1.4.2: Meeting Cadence and Decision-Authority Definition
 
 **Description:** Set the committee's standing meeting cadence and the out-of-cycle escalation path, and define which decisions it makes itself, which it recommends to the AO, and what risk-level, cost, or schedule threshold moves a decision from one tier to the other.
 
@@ -333,7 +333,7 @@ The charter's most load-bearing clause is the one stating what the committee can
 
 Its thresholds align to the Risk domain's Tolerance-to-Acceptance-Authority Tier Alignment rather than establishing a second, competing set, and where the two would disagree the risk tolerance statement governs. An escalation path that works between meetings is what keeps the cadence from becoming the program's critical path.
 
-#### GV-1.4.3 Governance Decision/Action Item Tracking
+#### GV-1.4.3: Governance Decision/Action Item Tracking
 
 **Description:** Record every committee decision and action item with its owner, due date, and current status, and carry open items forward to each subsequent meeting until they close.
 
@@ -355,7 +355,7 @@ Its thresholds align to the Risk domain's Tolerance-to-Acceptance-Authority Tier
 
 Items that resolve into accepted risk are handed to the Risk domain's Risk Acceptance Documentation and Expiration Tracking rather than carried in the committee's log indefinitely, so that an acceptance inherits an expiration date instead of becoming permanent by inattention.
 
-#### GV-1.4.4 Security Program Metrics/Posture Dashboard for Leadership Reporting
+#### GV-1.4.4: Security Program Metrics/Posture Dashboard for Leadership Reporting
 
 **Description:** Build the leadership-facing dashboard that reports the program's security posture measures, drawing its figures from the risk register, the POA&M, compliance status, and the Operate pillar's detection and response feeds rather than recomputing them.
 
@@ -379,7 +379,7 @@ It aggregates rather than calculates: the Risk domain's Enterprise Risk Posture 
 
 It is Level 2 because PM-6's reporting obligation can be met by a periodic written report, with the dashboard form strengthening the committee's ability to decide against current rather than quarter-old figures.
 
-### GV-1.5 Configuration Control Board
+### GV-1.5: Configuration Control Board
 
 **Description:** A change reviewed and approved by whoever happened to be available is not the coordinated oversight CM-3 requires; the review, approval, testing, and documentation steps Device and Infrastructure's Asset Lifecycle Change Control, Network and Environment's Network Resource Configuration Governance, and the Artificial Intelligence domain's System Prompt Governance each perform still need a standing body behind them that convenes on a defined cadence, holds named authority over the changes routed to it, and can be pointed to when an assessor asks who controls the baseline. Charter a configuration control board with named membership, a stated decision authority, and a standing meeting cadence, distinct from the asset-level review and approval work it oversees, and hold it to a tracked record of the changes and escalations it has coordinated.
 
@@ -399,7 +399,7 @@ It is Level 2 because PM-6's reporting obligation can be met by a periodic writt
 
 **Security Impact:** Moderate on the same basis the Steering Committee records, the board changing how defensibly and how consistently a change decision is made rather than closing a technical exposure on its own, and a program without one still having the individual asset-scoped review processes functioning, only without a coordinating authority behind them.
 
-#### GV-1.5.1 Board Charter and Membership Definition
+#### GV-1.5.1: Board Charter and Membership Definition
 
 **Description:** Charter the configuration control board, stating its purpose, scope, standing membership by position, quorum, and the authority threshold above which a change escalates to the Security Governance and Steering Committee or the AO.
 
@@ -421,7 +421,7 @@ It is Level 2 because PM-6's reporting obligation can be met by a periodic writt
 
 The escalation threshold is the clause that keeps the board from either rubber-stamping a change with program-wide risk implications or, in the other direction, referring routine changes upward that it has clear authority to decide itself.
 
-#### GV-1.5.2 Meeting Cadence and Coordination Scope Definition
+#### GV-1.5.2: Meeting Cadence and Coordination Scope Definition
 
 **Description:** Set the board's standing meeting cadence, the out-of-cycle path for changes routed through the Emergency Change Process, and which asset-scoped review processes, Asset Lifecycle Change Control, Network Resource Configuration Governance, and the Artificial Intelligence domain's System Prompt Governance among them, route their changes through the board's coordination.
 
@@ -443,7 +443,7 @@ The escalation threshold is the clause that keeps the board from either rubber-s
 
 Naming which processes route through the board is what keeps the coordination real rather than nominal: a board that meets on schedule but that no asset-scoped process actually reports to is chartered in name only.
 
-#### GV-1.5.3 Board Decision and Escalation Log
+#### GV-1.5.3: Board Decision and Escalation Log
 
 **Description:** Record every change the board coordinates or escalates, its disposition, and the asset-scoped process it originated from, distinct from the individual change records Asset Lifecycle Change Control and Network Resource Configuration Governance each keep.
 
@@ -465,7 +465,7 @@ Naming which processes route through the board is what keeps the coordination re
 
 It is Level 2 because the mandatory obligation is carried by the charter and cadence activities; this log strengthens the evidence behind them rather than gating ATO on its own.
 
-### GV-1.6 Zero Trust Maturity Assessment and Roadmap
+### GV-1.6: Zero Trust Maturity Assessment and Roadmap
 
 **Description:** The Protect pillar is named for and built against the DoW zero trust strategy, and a program that has adopted that architecture without measuring itself against it holds an aspiration rather than a plan. Assess current maturity across the reference architecture's pillars, identify the distance between that assessment and the target level the program is required to reach, and sequence the closure work into a roadmap carrying owners, dependencies, and dates. Reassess on a cadence so the roadmap reflects capability actually delivered rather than capability once projected.
 
@@ -484,7 +484,7 @@ It is Level 2 because the mandatory obligation is carried by the charter and cad
 
 **Security Impact:** Moderate
 
-#### GV-1.6.1 Zero Trust Maturity Self-Assessment
+#### GV-1.6.1: Zero Trust Maturity Self-Assessment
 
 **Description:** Assess the program's current maturity against each pillar of the DoW zero trust reference architecture, evidencing every rating from the Protect and Operate pillars' implemented outcomes rather than from opinion.
 
@@ -506,7 +506,7 @@ It is Level 2 because the mandatory obligation is carried by the charter and cad
 
 Ratings covering the isolated enclaves are recorded with the scoped deviation the outcome's guidance describes rather than scored against a capability the environment structurally cannot host, which keeps a legitimate architectural constraint from reading as neglect.
 
-#### GV-1.6.2 Target-Level Gap Identification and Roadmap Development
+#### GV-1.6.2: Target-Level Gap Identification and Roadmap Development
 
 **Description:** Compare the current maturity assessment against the target level the program is required to reach, and sequence each resulting gap into a roadmap entry with an owner, its dependencies, and a target date.
 
@@ -528,7 +528,7 @@ Ratings covering the isolated enclaves are recorded with the scoped deviation th
 
 A gap whose closure requires funding the program does not hold goes to the Risk domain's risk register as recorded exposure with a review date, rather than sitting on the roadmap as perpetually unstarted.
 
-#### GV-1.6.3 Roadmap Progress Tracking and Reassessment
+#### GV-1.6.3: Roadmap Progress Tracking and Reassessment
 
 **Description:** Track roadmap entries to closure and re-run the maturity assessment on the program's defined cadence, updating the roadmap to reflect delivered capability and any revision to the target level.
 
@@ -550,11 +550,11 @@ A gap whose closure requires funding the program does not hold goes to the Risk 
 
 Progress is reported to the sibling Security Governance and Steering Committee through its posture dashboard rather than through a separate reporting line into leadership.
 
-## GV-2 Policy and Awareness
+## GV-2: Policy and Awareness
 
 Policy and Awareness puts the governance structure into circulation and keeps it current. Where the preceding capability constitutes the policy hierarchy, the roles, and the forum that decides, this one runs the machinery around them: the workflow that drafts, approves, publishes, and retires a policy document, the route by which a requirement that cannot be met is deviated from openly rather than quietly, the training that puts each policy in front of the population it binds, and the rules of behavior every user acknowledges before access is granted. Its outcomes are what make a policy a live obligation rather than an artifact filed for an assessor. One boundary is worth naming at the outset: an exception granted here is a bounded deviation from a written requirement, while the residual risk that deviation leaves is carried through the Risk domain's Risk Acceptance Process under that domain's tolerance thresholds.
 
-### GV-2.1 Policy Lifecycle Management
+### GV-2.1: Policy Lifecycle Management
 
 **Description:** Every policy the program issues has a date after which it describes a system that no longer exists. Establish the workflow that carries a security policy from draft through review and approval to publication, hold each document to a review cadence and to the event triggers that force an off-cycle revision, and retire or supersede documents so that only one version of a requirement is ever in force. Publish through a version-controlled repository every bound population can actually reach, and encode into machine-enforceable form the subset of policy statements a system can evaluate on its own.
 
@@ -575,7 +575,7 @@ Policy and Awareness puts the governance structure into circulation and keeps it
 
 **Security Impact:** High on the baseline-compliance clause of the rating scale, PM-1 being drawn into every categorization tier's baseline, and because a policy tier nobody has revised undermines every family-level claim resting on it.
 
-#### GV-2.1.1 Policy Drafting/Authoring Workflow
+#### GV-2.1.1: Policy Drafting/Authoring Workflow
 
 **Description:** Define the workflow by which a new or revised security policy is drafted, naming the author, the required contributors, the template each tier uses, and the coordination a draft completes before it enters formal review.
 
@@ -597,7 +597,7 @@ Policy and Awareness puts the governance structure into circulation and keeps it
 
 Draft against the tier definitions the sibling capability's Policy Framework Structure Definition fixes rather than deciding at authoring time whether a document is a policy, a standard, or a procedure.
 
-#### GV-2.1.2 Policy Review and Approval Cadence
+#### GV-2.1.2: Policy Review and Approval Cadence
 
 **Description:** Set the review cadence each policy tier is held to and the event triggers that force an off-cycle revision, and fix the approval authority that must sign a document at each tier before it takes effect.
 
@@ -621,7 +621,7 @@ The event triggers matter more than the calendar: a boundary change, a re-catego
 
 Approval runs to the authority the sibling capability's structure definition assigns to that tier rather than to whoever is available to sign.
 
-#### GV-2.1.3 Policy Retirement/Supersession Process
+#### GV-2.1.3: Policy Retirement/Supersession Process
 
 **Description:** Establish how a policy is retired or superseded, requiring the superseding document to name what it replaces, the retired version to be withdrawn from circulation, and an archived copy to be retained for the period the program sets.
 
@@ -645,7 +645,7 @@ Withdrawal has to reach the places users actually read, the shared drives and wi
 
 Retaining the archived version is what later lets the program show which rule was in force on the date an event occurred, which is the question an investigation or an adverse action turns on.
 
-#### GV-2.1.4 Policy Publication and Version Control
+#### GV-2.1.4: Policy Publication and Version Control
 
 **Description:** Publish approved policies to a version-controlled, access-controlled repository every bound population can reach, recording each document's version, effective date, approving authority, and change history.
 
@@ -667,7 +667,7 @@ Retaining the archived version is what later lets the program show which rule wa
 
 Reachability is the design constraint an enterprise repository usually fails: a policy published only to a network an isolated enclave or a control-system operator cannot reach binds a population with no way to read it, so each enclave needs its own distribution path and a means of showing that the copy it holds is current.
 
-#### GV-2.1.5 Policy-as-Code Implementation for Machine-Enforceable Policies Where Applicable
+#### GV-2.1.5: Policy-as-Code Implementation for Machine-Enforceable Policies Where Applicable
 
 **Description:** Express the subset of policy statements a system can evaluate, such as required configuration values, permitted regions, and mandatory tagging, as version-controlled code that enforcement points consume directly rather than as prose an engineer transcribes.
 
@@ -693,7 +693,7 @@ Only a minority of policy is machine-enforceable, and a program that tries to en
 
 Applicability is narrower than the outcome's Deployment Type suggests, since a fielded controller offers no policy engine to evaluate the rule, and the machine-enforceable slice of control-system policy is carried instead by the Network and Environment domain's IT/OT Zone and Conduit Segmentation (IEC 62443).
 
-### GV-2.2 Policy Exception Management
+### GV-2.2: Policy Exception Management
 
 **Description:** A requirement that cannot be met is met on paper whenever the program offers no honest way to say otherwise. Open a route by which a system owner requests a bounded, time-limited deviation from a specific policy requirement, have each request assessed for the risk it creates and approved at an authority proportionate to that risk, and record every granted exception with its scope, its compensating measures, and the date it expires. Enforce those expirations and report on the population as a whole, since the shape of an exception register is the most direct evidence available of where the program's policy set and its operational reality disagree.
 
@@ -713,7 +713,7 @@ Applicability is narrower than the outcome's Deployment Type suggests, since a f
 
 **Security Impact:** Moderate: the outcome closes no technical exposure of its own, but without it the deviations still happen and simply become invisible, which is the condition it exists to prevent.
 
-#### GV-2.2.1 Exception Request and Risk-Based Approval Workflow
+#### GV-2.2.1: Exception Request and Risk-Based Approval Workflow
 
 **Description:** Define the exception intake, requiring each request to cite the specific policy requirement being deviated from along with its justification, scope, proposed compensating measures, and requested duration, and route it to an approval authority tiered by the risk the deviation creates.
 
@@ -737,7 +737,7 @@ The approval tiers align to the Risk domain's Tolerance-to-Acceptance-Authority 
 
 A duration is mandatory on every request: an exception granted with no expiry is a policy change made through the wrong instrument.
 
-#### GV-2.2.2 Exception Tracking and Expiration Enforcement
+#### GV-2.2.2: Exception Tracking and Expiration Enforcement
 
 **Description:** Maintain the register of granted exceptions with each entry's owner, scope, compensating measures, and expiration date, and act at expiry by requiring remediation, re-justification, or escalation rather than letting the entry lapse unnoticed.
 
@@ -761,7 +761,7 @@ Notify the owner and the approving authority ahead of expiry rather than at it, 
 
 An exception renewed more than once is evidence that the requirement, the architecture, or the tailoring is wrong, and it belongs in front of the sibling capability's Security Governance and Steering Committee rather than in a third renewal.
 
-#### GV-2.2.3 Exception Trend Reporting
+#### GV-2.2.3: Exception Trend Reporting
 
 **Description:** Report the exception population on a defined cadence by requirement, control family, owning organization, age, and renewal count, so that concentrations of deviation surface as a design signal rather than as a series of individual approvals.
 
@@ -787,7 +787,7 @@ Feed the aggregate into the sibling capability's Security Program Metrics/Postur
 
 It is Level 2 because the register and its expirations satisfy the mandatory obligation on their own, with the trend report improving the quality of the decisions made against them.
 
-### GV-2.3 Security Awareness and Training Program
+### GV-2.3: Security Awareness and Training Program
 
 **Description:** Most of the program's controls are enforced by a system; the ones that are not are enforced by people acting on what they were taught. Give every person with access a general literacy curriculum at onboarding and on an annual cycle thereafter, built around the behaviors a user is the only available sensor for: social engineering, insider threat indicators, and anomalous system activity they are expected to recognize and report. Add role-based curricula for the populations whose mistakes carry more consequence than a general audience's, and reconcile completion against the access roster so the obligation is enforceable rather than merely offered.
 
@@ -814,7 +814,7 @@ It is Level 2 because the register and its expirations satisfy the mandatory obl
 
 **Security Impact:** High on the baseline-compliance clause of the rating scale, AT-2, AT-3, and AT-4 each being drawn into every categorization tier's baseline.
 
-#### GV-2.3.1 Baseline Security Awareness Training
+#### GV-2.3.1: Baseline Security Awareness Training
 
 **Description:** Deliver the general literacy training every person with system access completes at onboarding and annually thereafter, covering the program's rules of behavior, its reporting paths, and the recognition of social engineering, insider threat indicators, and anomalous system behavior.
 
@@ -838,7 +838,7 @@ Refresh the material on the program's cycle and after any incident whose cause a
 
 Delivery into an isolated enclave needs a locally hosted course rather than a link to an enterprise learning platform, and the annual obligation applies to that population identically.
 
-#### GV-2.3.2 Simulated Social Engineering Exercise
+#### GV-2.3.2: Simulated Social Engineering Exercise
 
 **Description:** Run a simulated phishing or social-engineering exercise against the user population on a defined cadence, and target follow-up training at the individuals and units each round identifies rather than revising the general curriculum alone.
 
@@ -864,7 +864,7 @@ Results feed back into Baseline Security Awareness Training's curriculum and int
 
 It is Level 2 because the baseline literacy curriculum already satisfies AT-2's mandatory obligation on its own; the simulated exercise strengthens the program's evidence that the training actually changes behavior rather than gating ATO by itself.
 
-#### GV-2.3.3 Role-Based Specialized Training
+#### GV-2.3.3: Role-Based Specialized Training
 
 **Description:** Establish and run the role-based curricula the program's higher-consequence populations complete before their role is authorized and on the cycle thereafter, covering privileged administrators, developers, control-system operators, and the personnel who build and operate the program's models.
 
@@ -888,7 +888,7 @@ Before authorizing access is the operative timing, which means a curriculum has 
 
 The populations easiest to miss are those whose reporting line sits outside the security organization, control-system operators and model developers in particular, and their instruction has to be written against the equipment and artifacts they actually touch rather than against enterprise systems.
 
-#### GV-2.3.4 Training Completion Tracking and Enforcement
+#### GV-2.3.4: Training Completion Tracking and Enforcement
 
 **Description:** Track individual completion of the baseline and role-based curricula against the program's access roster, retain the records for the period the program sets, and apply the access consequence policy defines when the obligation goes unmet.
 
@@ -912,7 +912,7 @@ Reconciling against the access roster rather than against the roster the learnin
 
 The consequence for non-completion has to be stated in policy and then actually applied, which in practice means account suspension executed through the Identity domain's account lifecycle machinery rather than a reminder sequence with no terminus.
 
-### GV-2.4 Rules of Behavior and Acceptable Use Policy
+### GV-2.4: Rules of Behavior and Acceptable Use Policy
 
 **Description:** Holding a user to a limit presumes the user was told the limit in writing and said so. Author the rules of behavior and the acceptable use provisions stating what a person with access may and may not do, including the handling of organizational information, the use of external sites and social media, and the prohibition on using organization-issued identifiers and authenticators to create accounts elsewhere. Collect a documented acknowledgment from every individual before access is authorized, re-collect it on the program's cycle and whenever the rules are revised, and give non-acknowledgment and violation a defined escalation path.
 
@@ -933,7 +933,7 @@ The consequence for non-completion has to be stated in policy and then actually 
 
 **Security Impact:** High on the baseline-compliance clause of the rating scale: PL-4 is drawn into every categorization tier's baseline, and an unacknowledged rule set is what an adverse action against a user founders on.
 
-#### GV-2.4.1 Rules of Behavior Drafting and Publication
+#### GV-2.4.1: Rules of Behavior Drafting and Publication
 
 **Description:** Write the rules of behavior and their acceptable use provisions, stating the responsibilities and expected behavior for information and system usage, the restrictions on external sites, social media, and public posting, and the prohibition on reusing organization-issued identifiers and authenticators elsewhere, then publish them where every bound population can reach them.
 
@@ -957,7 +957,7 @@ Write for the reader rather than for the assessor: a rules document a user canno
 
 Publication and versioning run through Policy Lifecycle Management's repository rather than a separate distribution, so that the exact version an individual acknowledged can be identified later.
 
-#### GV-2.4.2 User Acknowledgment Collection and Tracking
+#### GV-2.4.2: User Acknowledgment Collection and Tracking
 
 **Description:** Collect a documented acknowledgment from each individual that they have read, understood, and agree to abide by the rules before their access is authorized, and re-collect it on the program's defined cycle and whenever the rules are revised.
 
@@ -981,7 +981,7 @@ Record which version each individual acknowledged, since a re-acknowledgment obl
 
 Populations onboarded outside the enterprise process, vendor engineers and control-system operators among them, are the ones this record most often misses.
 
-#### GV-2.4.3 Non-Acknowledgment/Violation Escalation Workflow
+#### GV-2.4.3: Non-Acknowledgment/Violation Escalation Workflow
 
 **Description:** Define the escalation path for an individual who has not acknowledged the rules within the required period or is found to have violated them, naming the access consequence, the security-side referral, and the point at which the matter leaves the security organization.
 
@@ -1005,11 +1005,11 @@ A violation indicating deliberate misuse rather than error is handed to the Oper
 
 Non-acknowledgment is the more common case and needs a terminus: a reminder sequence with no access consequence produces a standing population of unacknowledged users, which is the condition the outcome's PL-4 claim cannot survive.
 
-## GV-3 Third-Party and Supply Chain Governance
+## GV-3: Third-Party and Supply Chain Governance
 
 Most of what a program fields, it did not build, and every control in the Protect and Operate pillars is layered on top of components someone else designed, manufactured, and delivered. This capability governs the parties on the far side of that boundary: the vendors whose security posture the program inherits along with their products, the contracts that are the only instrument through which a requirement reaches an organization the program has no authority over, the concentration and provenance exposure the resulting supply chain carries, and the supply chain risk management plan (SCRM) that consolidates the whole of it. Its layer is organizational and contractual rather than technical, and the technical supply chain work is deliberately not repeated here. Composition records, component acceptance, build provenance, and artifact signing belong to the Application domain's Development and Continuous Integration capability, through SBOM Generation and Enrichment, Vendor SBOM Intake, Dependency Review, Build Provenance and Attestation (SLSA), and Image Signing, and their model-estate counterparts belong to the Artificial Intelligence domain, through AI-BOM Generation, Model Provenance and Integrity Verification, and Trusted Model Registry Source Validation. What none of those outcomes can do is oblige a supplier to disclose anything, qualify the supplier in the first place, or reach hardware that never passes through a build pipeline, which is where this capability begins.
 
-### GV-3.1 Vendor Security Risk Assessment
+### GV-3.1: Vendor Security Risk Assessment
 
 **Description:** A vendor's security posture becomes the program's the moment its product is fielded, and none of that transfer is visible from inside the boundary. Assess each vendor in the program's general supplier population against a defined security questionnaire, tier the population so that assessment depth and reassessment frequency follow the consequence of a vendor's compromise rather than the value of its contract, and drive the findings each assessment returns to a tracked disposition. What this produces is the record that makes a supplier decision reviewable later, when the question is no longer whether to onboard the vendor but why the program ever did.
 
@@ -1029,7 +1029,7 @@ Most of what a program fields, it did not build, and every control in the Protec
 
 **Security Impact:** Moderate rather than High, because the assessment informs and constrains a supplier decision without preventing anything itself, and the program's compensating position is that anything a vendor delivers still passes the technical acceptance gates the Protect pillar operates. SR-6 is allocated to the Moderate and High baselines rather than to Low, so a Low-categorized program carries this outcome only where the AO tailors the control in.
 
-#### GV-3.1.1 Vendor Security Questionnaire/Assessment Process
+#### GV-3.1.1: Vendor Security Questionnaire/Assessment Process
 
 **Description:** Establish the security questionnaire and assessment process every vendor completes before onboarding, fixing the questions asked, the evidence and attestations accepted in place of an answer, the reviewer who adjudicates the response, and the disposition that lets an engagement proceed.
 
@@ -1053,7 +1053,7 @@ Foreign ownership, control, or influence and the vendor's own subordinate suppli
 
 What this activity owns for FOCI is narrower than it sounds: recording a vendor's disclosed FOCI status and the state of any DCSA-issued mitigation instrument (a Special Security Agreement, Board Resolution, Voting Trust, or Proxy Agreement) as a risk-tiering input, not the determination or mitigation itself, which is a facility-clearance process the PSO and DCSA own under JSIG (the introduction's Scope section) rather than a technical risk assessment this outcome performs.
 
-#### GV-3.1.2 Vendor Risk Tiering and Periodic Reassessment
+#### GV-3.1.2: Vendor Risk Tiering and Periodic Reassessment
 
 **Description:** Define the criteria that place each vendor in a risk tier, covering the sensitivity of the data it handles, the access its products or personnel hold, and the mission consequence of its failure, and set the reassessment frequency each tier carries so that the highest-consequence suppliers are revisited on a schedule rather than at renewal.
 
@@ -1077,7 +1077,7 @@ Tiering by contract value is the failure mode worth naming, since the supplier w
 
 Reassessment on a tier's cadence rather than at contract renewal is the operative distinction: renewal cycles are set by procurement for reasons unrelated to risk, and a multi-year agreement otherwise means a vendor is assessed once and then trusted indefinitely.
 
-#### GV-3.1.3 Vendor Assessment Findings Remediation Tracking
+#### GV-3.1.3: Vendor Assessment Findings Remediation Tracking
 
 **Description:** Record every finding an assessment or reassessment returns with its severity, the vendor commitment and date attached to it, and its current state, and escalate a finding the vendor will not or cannot close to the risk decision that either accepts it or ends the engagement.
 
@@ -1101,7 +1101,7 @@ It has a terminus the other tracking registers in this framework do not: the pro
 
 Findings that recur across several vendors are the ones worth reading as a clause problem rather than a vendor problem, and they belong back in the sibling Contract Security Requirements clause library.
 
-### GV-3.2 Contract Security Requirements
+### GV-3.2: Contract Security Requirements
 
 **Description:** Everything else in this capability is advisory until it appears in an executed agreement, because a supplier owes the program only what the contract says it owes. Maintain the library of standard security clauses the program's acquisitions draw from, verify that each executed contract and each subcontract beneath it actually carries the clauses its scope requires, and monitor supplier performance against those obligations for the life of the agreement. This is the single instrument through which any requirement in this framework reaches a party outside the program's authority.
 
@@ -1125,7 +1125,7 @@ Findings that recur across several vendors are the ones worth reading as a claus
 
 **Security Impact:** High on the baseline-compliance clause of the rating scale, SA-4 being drawn into every categorization tier's baseline, and because a control the program cannot enforce against a supplier by any other means is enforceable only through this outcome or not at all.
 
-#### GV-3.2.1 Standard Security Clause Library
+#### GV-3.2.1: Standard Security Clause Library
 
 **Description:** Build and maintain the library of reusable security clauses acquisitions draw from, covering the security functional and assurance requirements, documentation and its protection, allocation of responsibility for security, privacy, and supply chain risk management, acceptance criteria, right-to-audit and assessment access, compromise and audit-result notification obligations, personnel and data handling terms, and the obligation to flow the same clauses down to subcontractors.
 
@@ -1149,7 +1149,7 @@ Clause language is drafted with contracting and legal counsel rather than by the
 
 Tier the library so that a clause set matches the acquisition rather than attaching every clause to every purchase, since a template that makes a commodity purchase uneconomic is the template a program routes around.
 
-#### GV-3.2.2 Contract Security Requirement Flow-Down Verification
+#### GV-3.2.2: Contract Security Requirement Flow-Down Verification
 
 **Description:** Verify before award, and at each modification, that the executed contract carries the clause set its acquisition tier requires, and that the prime contractor has flowed the same obligations down into its subcontracts.
 
@@ -1173,7 +1173,7 @@ The sub-tier is where the obligation is actually lost, because a prime that acce
 
 Verifying before award is the point that matters: after award the only available remedy is a modification the supplier must agree to, which converts a security requirement into a negotiation the program has already lost leverage in.
 
-#### GV-3.2.3 Contract Security Compliance Monitoring
+#### GV-3.2.3: Contract Security Compliance Monitoring
 
 **Description:** Monitor each supplier's performance against the security obligations its contract carries for the life of the agreement, collecting the attestations, assessment results, and notifications the clauses require and recording non-performance as a finding against the vendor.
 
@@ -1197,7 +1197,7 @@ Its annual cadence covers the attestation and assessment-result collection only;
 
 Findings raised here are recorded against the vendor in the sibling Vendor Security Risk Assessment's remediation register rather than in a second register maintained by contracting, so that assessment history and contract performance resolve to one view of the supplier.
 
-### GV-3.3 Supply Chain Risk Assessment and Dependency Mapping
+### GV-3.3: Supply Chain Risk Assessment and Dependency Mapping
 
 **Description:** Concentration is the exposure a supply chain hides best, because each individual acquisition looks reasonable and only the aggregate shows how much of the mission rests on one supplier, one component, or one country of origin. Run the standing supply chain risk assessment across the software and hardware the program acquires, map the components, services, and vendors the mission depends on so that single-source and concentration exposure is visible before it is load-bearing, and drive what the assessment finds to a tracked disposition. The assessment here is organizational and continuing, distinct from the per-component checks the build pipeline performs on a manifest change.
 
@@ -1218,7 +1218,7 @@ Findings raised here are recorded against the vendor in the sibling Vendor Secur
 
 **Security Impact:** Moderate, because the assessment produces visibility and prioritization rather than an enforcement mechanism, and the enforcement that acts on it lives in the sibling contract and provenance outcomes.
 
-#### GV-3.3.1 Software/Hardware Supply Chain Risk Assessment
+#### GV-3.3.1: Software/Hardware Supply Chain Risk Assessment
 
 **Description:** Assess the supply chain risk carried by the software, hardware, and services the program acquires, examining each source's origin, ownership and control, development and delivery practices, and support commitments, and update the assessment on the program's cadence and whenever the supply chain, the system, or its operating environment changes materially.
 
@@ -1242,7 +1242,7 @@ Scope it against the acquisition population rather than the code population: the
 
 Assessment results are scored on the program's existing scale from the Risk domain's Risk Assessment Methodology rather than on a supply-chain-specific scale, so that a supply chain finding is comparable against the rest of the register when it competes for the same remediation budget.
 
-#### GV-3.3.2 Critical Component/Vendor Dependency Mapping
+#### GV-3.3.2: Critical Component/Vendor Dependency Mapping
 
 **Description:** Map which components, services, and vendors the program's mission-essential functions actually depend on, reading criticality from the program's shared asset register rather than rating it again, and record where a single supplier, component, or country of origin carries more of that dependency than the program has decided to accept.
 
@@ -1266,7 +1266,7 @@ The mapping is worth at least one level below the direct supplier, because conce
 
 Where the program lacks visibility below the prime, the gap itself is the finding, and the clause that would close it belongs in the sibling Contract Security Requirements library.
 
-#### GV-3.3.3 Supply Chain Risk Finding Remediation Tracking
+#### GV-3.3.3: Supply Chain Risk Finding Remediation Tracking
 
 **Description:** Record each supply chain risk finding with its owner, its planned treatment, and its target date, and track it to closure or to an explicit risk decision when the treatment available to the program does not reduce the exposure.
 
@@ -1290,7 +1290,7 @@ Supply chain findings resist closure more than most, because the treatments avai
 
 Recording the treatment path alongside the finding is what makes the difference legible to the AO, and a finding whose only honest treatment is acceptance is escalated to the Risk domain's Risk Acceptance Process rather than carried open indefinitely.
 
-### GV-3.4 Hardware and Firmware Provenance Verification
+### GV-3.4: Hardware and Firmware Provenance Verification
 
 **Description:** Hardware arrives having passed through hands the program never sees, and a component substituted, modified, or counterfeited in transit sits beneath every control layered above it. Restrict procurement to suppliers and resellers the program has qualified, inspect what arrives and what returns from vendor service for the counterfeit and tamper indicators the program defines, and authenticate firmware cryptographically against its producer before it is installed. The equipment in scope is the program's own: the hardware underneath a cloud-hosted workload belongs to the provider and is reached through supplier assessment rather than through inspection.
 
@@ -1322,7 +1322,7 @@ Recording the treatment path alongside the finding is what makes the difference 
 
 **Security Impact:** High, because SR-11 and its first two enhancements are drawn into every categorization tier's baseline, and a counterfeit or tampered component defeats controls that sit above it without any of them registering a failure. SR-9 and SR-10 are High-baseline allocations, so a Low or Moderate program carries the tamper-inspection content of this outcome only where the AO tailors those controls in, while the counterfeit content under SR-11 applies regardless.
 
-#### GV-3.4.1 Trusted Supplier and Authorized Reseller Sourcing Requirements
+#### GV-3.4.1: Trusted Supplier and Authorized Reseller Sourcing Requirements
 
 **Description:** Define the sourcing requirement that binds procurement to original manufacturers, authorized resellers, and suppliers the program has qualified, name the evidence a supplier provides to establish that status, and state the approval path for the exceptions a sole-source or obsolescence situation forces.
 
@@ -1346,7 +1346,7 @@ The exception path is the part that has to exist rather than the part that has t
 
 An exception granted here is recorded through Policy and Awareness's Policy Exception Management and carries a heightened inspection requirement at receipt rather than standing on its own.
 
-#### GV-3.4.2 Counterfeit and Tamper Detection at Receipt
+#### GV-3.4.2: Counterfeit and Tamper Detection at Receipt
 
 **Description:** Inspect incoming hardware and components on receipt, and again when a serviced or repaired component returns, against the program's defined counterfeit and tamper indicators, covering packaging and seal integrity, markings, serial and lot verification against the supplier's record, and physical characteristics, and report a detected counterfeit to its source and to the roles the program names.
 
@@ -1372,7 +1372,7 @@ Indication-triggered inspection is the other half worth writing down: equipment 
 
 A detected counterfeit is quarantined rather than returned to the seller as a first move, since returning it destroys the only evidence available to the incident and the reporting obligation both.
 
-#### GV-3.4.3 Periodic Counterfeit Component Rescan
+#### GV-3.4.3: Periodic Counterfeit Component Rescan
 
 **Description:** Rescan the program's fielded hardware and firmware inventory against the defined counterfeit and tamper indicator set on a fixed, standing frequency, independent of the receipt and in-service indication triggers that drive Counterfeit and Tamper Detection at Receipt, and record each rescan's results and disposition in the device inventory.
 
@@ -1398,7 +1398,7 @@ SR-11(3) is allocated to the High baseline only, which is why Maturity Model is 
 
 Prioritize the annual rescan against equipment installed in physically less-controlled or higher-risk locations first, since a rescan program that reaches the whole fielded estate only once every several years satisfies the letter of a fixed frequency while defeating the enhancement's intent.
 
-#### GV-3.4.4 Firmware Provenance and Integrity Verification
+#### GV-3.4.4: Firmware Provenance and Integrity Verification
 
 **Description:** Obtain firmware only from the manufacturer or an authorized distribution channel, verify its signature or published hash against the producer before installation, and record the verified version, source, and verification result for each device so the provenance of what is running is answerable later.
 
@@ -1426,7 +1426,7 @@ Boot-time verification of the running image is not claimed here, the Device and 
 
 Applicability is narrower than the outcome's Affected Components in one respect: Removable Media carries no firmware image for this activity to authenticate, and that sub-value is reached instead by the receipt inspection and disposal activities beside it.
 
-#### GV-3.4.5 Component Disposal and Sanitization Verification
+#### GV-3.4.5: Component Disposal and Sanitization Verification
 
 **Description:** Dispose of a hardware or firmware component retired from service or replaced for a supply-chain reason using the defined destruction or disposal technique its classification requires, verify and record that disposition, and confirm the component cannot be recovered for counterfeit re-introduction elsewhere in the supply chain or retained for the intelligence value its design and configuration carry.
 
@@ -1450,7 +1450,7 @@ It is disjoint by subject from the Device and Infrastructure domain's Resource D
 
 Event-driven cadence follows from the trigger: disposal is performed per retirement or replacement event rather than on a fixed calendar, and it reaches the OT and legacy device population that Resource Decommissioning Governance's own Deployment Type excludes, that population retiring through vendor and physical processes its Secure Decommissioning Procedures and Orphaned Resource Detection activities do not reach.
 
-### GV-3.5 Supply Chain Risk Management Plan (SCRM)
+### GV-3.5: Supply Chain Risk Management Plan (SCRM)
 
 **Description:** Author the supply chain risk management plan (SCRM) as this capability's governing deliverable, consolidating the vendor assessment questions and tiering criteria, the contract clause standards and flow-down obligations, the supply chain risk assessment method and the critical component and vendor dependency picture, the sourcing, inspection, and firmware verification requirements, and the team that leads the work with the roles it holds. Approve it, distribute it to the elements it names, protect it from unauthorized disclosure and modification, and revise it as the determinations feeding it change. The plan consolidates rather than originates, each contributing outcome depositing into it from its own side, and the SR-8 supplier notification terms Contract Security Requirements produces are recorded in it beside the reporting path the Response domain's IRP holds so that no responder has to infer which document governs a supplier compromise. A program that made every determination in this capability and recorded none of them has, from the position an assessor reads from, made none of them.
 
@@ -1472,7 +1472,7 @@ Event-driven cadence follows from the trigger: disposal is performed per retirem
 
 **Security Impact:** High on the baseline-compliance clause of the rating scale, SR-2 and SR-2(1) both being drawn into every categorization tier's baseline, and because every determination this capability made is reachable, by an assessor or by the person who has to apply it, only through this document.
 
-#### GV-3.5.1 SCRM Development and Authoring
+#### GV-3.5.1: SCRM Development and Authoring
 
 **Description:** Author the supply chain risk management plan, consolidating the vendor assessment and tiering criteria, contract clause and flow-down standards, supply chain risk assessment method and dependency picture, and sourcing, inspection, and firmware verification requirements this capability produced, naming the supply chain risk management team, its members' roles and responsibilities, and the activities it leads, and marking and storing the result at the classification and access restriction its content requires.
 
@@ -1496,7 +1496,7 @@ It is authored once the determinations it consolidates exist and does not make t
 
 The team named under SR-2(1) is a standing cross-functional group rather than a new organization, drawing the ISSE, contracting, procurement, logistics, and the engineering owners of the OT estate, and naming its members by position rather than by individual follows the same rule Security Governance Structure's Security Roles and Responsibilities applies to its responsibility matrix.
 
-#### GV-3.5.2 SCRM Review and Approval
+#### GV-3.5.2: SCRM Review and Approval
 
 **Description:** Route the drafted SCRM through stakeholder review, secure formal approval from the accountable authority, and distribute the approved plan to the contracting, procurement, logistics, and engineering elements it assigns responsibilities to.
 
@@ -1520,7 +1520,7 @@ Distribution matters more for this plan than for most, because the people whose 
 
 Where the plan's supplier and dependency content is more sensitive than its procedural content, distribute a procedural extract to the operating elements and hold the full document to the approving authority and the SCRM team rather than restricting the whole plan to the point where nobody who needs it can read it.
 
-#### GV-3.5.3 SCRM Periodic Review and Revision
+#### GV-3.5.3: SCRM Periodic Review and Revision
 
 **Description:** Review the SCRM on the cadence its approval fixed, and revise it when a threat to the supply chain, a change in the program's supplier base or dependency picture, an organizational or contracting change, or a problem encountered in applying the plan makes any determination it records wrong.
 
@@ -1544,11 +1544,11 @@ The annual cadence is a floor, and the trigger that actually drives revision her
 
 Revisions are fed by the two sibling remediation registers and by the dependency mapping refresh, so a finding that could only be closed by changing the plan resolves here rather than staying open against an outcome that cannot close it.
 
-## GV-4 AI/ML Governance
+## GV-4: AI/ML Governance
 
 An AI/ML system is settled as a mission decision well before it becomes an engineering one, and every control the Artificial Intelligence domain operates presumes that decision was taken deliberately by someone entitled to take it. What is governed here sits above those controls rather than inside them, spanning the inventory of what the program is actually doing with AI/ML and how much risk each use carries, the responsible AI principles it commits to, the board that admits a use case by tier before data engineering begins, the crosswalk to the AI-specific frameworks the program answers to, and the escalation path for supplier and model risk the technical assessments can surface but not dispose of. Nothing technical is built here: model registration, robustness and adversarial testing, red teaming, model cards, and drift monitoring belong to the Artificial Intelligence domain and are referenced by name rather than restated.
 
-### GV-4.1 AI/ML Use Case Inventory
+### GV-4.1: AI/ML Use Case Inventory
 
 **Description:** A program cannot govern AI it does not know it is running, and the uses that reach a fielded decision path without ever having looked like a project are the ones no control has touched. Maintain the authoritative inventory of the AI/ML use cases the program operates or has proposed, fed by the engineering intake path and by active discovery of work already underway, and assign each entry a risk tier from documented criteria covering mission consequence, data sensitivity and authority, human oversight, and autonomy. Reassess the inventory and its tiers on a cadence, since a use case's tier moves when its purpose, its data, or its degree of autonomy changes rather than when its code does.
 
@@ -1572,7 +1572,7 @@ An AI/ML system is settled as a mission decision well before it becomes an engin
 
 **Security Impact:** Moderate, because the inventory and its tiers direct where the Artificial Intelligence domain's controls are applied and at what depth without enforcing anything themselves, and the compensating position is that a use case arriving through the engineering path still meets that domain's AI Use Case Intake and Onboarding; the PM family is also not allocated to the Low, Moderate, or High baselines in SP 800-53 Rev 5, being deployed organization-wide independently of any one system's categorization, so neither PM-5 nor PM-11 carries the baseline-compliance argument the framework's High ratings usually rest on, and RA-3, which is allocated to every baseline, is contributed to here rather than satisfied.
 
-#### GV-4.1.1 AI/ML System/Use-Case Discovery and Inventory Intake Process
+#### GV-4.1.1: AI/ML System/Use-Case Discovery and Inventory Intake Process
 
 **Description:** Establish the inventory's intake path with the Artificial Intelligence domain's AI Use Case Intake and Onboarding submissions as its primary feed, and run periodic discovery across procurement records, cloud AI service usage, and the features vendors have enabled inside products the program already owns, so that AI/ML already in use but never submitted is found rather than assumed absent.
 
@@ -1600,7 +1600,7 @@ The unit registered here is the use case rather than the artifact, so an entry p
 
 This activity is the sole basis for the outcome's Self-Hosted Third-Party Application (COTS) citation, the vendor-enabled model inside an already-owned product being visible to discovery and to nothing else in the capability.
 
-#### GV-4.1.2 Risk Tiering Methodology and Criteria Definition
+#### GV-4.1.2: Risk Tiering Methodology and Criteria Definition
 
 **Description:** Define the criteria that place each use case in a risk tier, covering the mission consequence of an incorrect or manipulated output, the sensitivity and processing authority of the data involved, whether a person reviews the output before it is acted on, and who can reach the inference interface, and state what each tier buys in review depth, control rigor, and reassessment frequency.
 
@@ -1626,7 +1626,7 @@ Autonomy and human oversight do more work than any other criterion, since the sa
 
 The criteria consume the answers the Artificial Intelligence domain's Self-Reported AI Risk and Data Profile Questionnaire collects and adjudicate them against evidence rather than accepting them, which is what makes the assigned tier a determination rather than a restatement of what the requesting team declared.
 
-#### GV-4.1.3 Inventory Periodic Review and Reassessment
+#### GV-4.1.3: Inventory Periodic Review and Reassessment
 
 **Description:** Review the inventory on the program's cadence and reassess an entry's tier whenever its purpose, data sources, degree of autonomy, or user population changes, closing out entries for use cases the program no longer runs.
 
@@ -1652,7 +1652,7 @@ Where the program's tolerance thresholds are revised by the Risk domain's Risk A
 
 Where a reassessment raises a use case's tier, the use case is routed back through the sibling AI/ML Governance Review Board's Use-Case Review/Approval Workflow for a fresh board decision rather than carried forward under the approval it already holds.
 
-### GV-4.2 Program-Level AI Threat Assessment
+### GV-4.2: Program-Level AI Threat Assessment
 
 **Description:** An adversary rarely stays inside the boundary of one model, and a program that only threat-models each system in isolation never asks what its AI estate looks like from the outside, as one architecture with one set of trust zones and external interfaces. Assess the program's AI estate as a whole against the taxonomy the Artificial Intelligence domain's own threat modeling has adopted, mapping system boundaries, data flows, trust zones, and external interfaces drawn from the SADD and ranking the resulting findings by likelihood and impact, and revise the assessment whenever a new data domain, deployment path, or external interface materially changes that architecture. Route the result to the ISSO and the AI/ML Governance Review Board for review, into the AO's evidence package, and to the outcomes that consume it, the risk tolerance bands it recalibrates and the per-model test scope it informs.
 
@@ -1671,7 +1671,7 @@ Where a reassessment raises a use case's tier, the use case is routed back throu
 
 **Security Impact:** Moderate on the same reasoning the sibling AI/ML Use Case Inventory records: this assessment directs where the domain's threat modeling, red teaming, and risk tolerance work concentrate without detecting, containing, or removing anything itself, and a program without it still has every per-model and per-use-case assessment functioning, only without an aggregate picture behind them.
 
-#### GV-4.2.1 AI Program Architecture and Trust Zone Mapping
+#### GV-4.2.1: AI Program Architecture and Trust Zone Mapping
 
 **Description:** Draw the AI program's system boundaries, data flows, trust zones, and external interfaces from the SADD, document them as the assessment's architecture baseline, and update them whenever a new data domain, deployment path, or external interface constitutes a material change.
 
@@ -1693,7 +1693,7 @@ Where a reassessment raises a use case's tier, the use case is routed back throu
 
 The material-change triggers named in the Description are deliberately the same class of event the SADD's own periodic review responds to, applied at the AI-specific grain, so an architecture change significant enough to revise the SADD revises this baseline in the same pass rather than on its own delayed cycle.
 
-#### GV-4.2.2 MITRE ATLAS Program-Level Threat Ranking
+#### GV-4.2.2: MITRE ATLAS Program-Level Threat Ranking
 
 **Description:** Assess the mapped architecture against the taxonomy the Artificial Intelligence domain's AI Threat Modeling has adopted, MITRE ATLAS ordinarily, ranking each applicable attack category by likelihood and impact at the program level, and roll the findings AI Threat Modeling and Red Teaming have already produced per model into that ranking rather than re-deriving them.
 
@@ -1715,7 +1715,7 @@ The material-change triggers named in the Description are deliberately the same 
 
 Rank by likelihood and impact rather than by finding count, since the category with the most individual findings is not necessarily the one that would do the most damage if realized, and a ranking that conflates the two produces a priority list nobody can defend under review.
 
-#### GV-4.2.3 Assessment Review, Distribution, and Consumption
+#### GV-4.2.3: Assessment Review, Distribution, and Consumption
 
 **Description:** Route the completed assessment through the ISSO and the AI/ML Governance Review Board for review, link it into the AO's evidence package, and deliver its ranked findings to Risk Appetite and Tolerance Definition as a threat-picture input to its tolerance bands and to AI Threat Modeling and Red Teaming as the priority weighting for per-model test scope.
 
@@ -1739,7 +1739,7 @@ Delivery to AI Threat Modeling and Red Teaming is a priority weighting rather th
 
 Linking into the AO's evidence package is what the Authorization Management capability's Body of Evidence (BOE) Compilation performs from its side, this activity supplying the artifact rather than performing the compilation itself.
 
-### GV-4.3 Responsible AI Policy and Principles
+### GV-4.3: Responsible AI Policy and Principles
 
 **Description:** Principles a program never wrote down are the ones it will be accused of abandoning and unable to show it held. Author the responsible AI policy stating the program's commitments on fairness and unwanted bias, on transparency about when and how an AI system participates in a decision, on accountability for what a model produces, and on safety and human oversight, expressed specifically enough that a reviewer can tell whether a given design meets them. Trace each commitment to the technical control that enforces it, then publish the result through the program's existing policy machinery and put it in front of the populations whose decisions it constrains.
 
@@ -1759,7 +1759,7 @@ Linking into the AO's evidence package is what the Authorization Management capa
 
 **Security Impact:** Moderate, since the outcome closes no exposure of its own, and what it prevents is a board and a set of engineers deciding fairness, transparency, and oversight questions case by case with no written commitment to be measured against.
 
-#### GV-4.3.1 Responsible AI Policy Development
+#### GV-4.3.1: Responsible AI Policy Development
 
 **Description:** Author the responsible AI policy, stating the program's commitments on fairness and unwanted bias, on disclosing when and how an AI system participates in a decision, on who is accountable for a model's output, and on safety and human oversight, and write each commitment as something a reviewer can test a design against rather than as an aspiration.
 
@@ -1785,7 +1785,7 @@ Drafting draws mission owners, legal counsel, and the privacy function alongside
 
 The document takes its place in the tier structure Security Policy Framework defines and is approved, versioned, and reviewed through Policy Lifecycle Management rather than through a workflow of its own.
 
-#### GV-4.3.2 Principle-to-Control Mapping
+#### GV-4.3.2: Principle-to-Control Mapping
 
 **Description:** Map each principle in the policy to the specific Artificial Intelligence domain outcomes that enforce it, so that transparency resolves to Model Card Generation, safety resolves to the robustness suites, Red Teaming, and the Rollback/Kill-Switch Mechanism, and a principle with nothing behind it surfaces as a gap rather than standing as a claim.
 
@@ -1811,7 +1811,7 @@ Fairness is the principle most often left mapped to nothing, since the Artificia
 
 Its cadence is event-driven because the mapping is re-run when the policy is revised or a Artificial Intelligence domain outcome is added or retired, not on a calendar.
 
-#### GV-4.3.3 Policy Publication and Awareness
+#### GV-4.3.3: Policy Publication and Awareness
 
 **Description:** Publish the approved responsible AI policy through the program's existing policy repository, and have its content reach the model developers, data scientists, and mission owners it binds as part of their role-based curriculum rather than as a one-time briefing.
 
@@ -1835,7 +1835,7 @@ The audience worth naming explicitly is the mission owner who proposes a use cas
 
 A policy circulated only inside the security organization reaches the population least able to violate it, and in an isolated enclave it needs the locally hosted delivery path Baseline Security Awareness Training already establishes rather than a link to an enterprise platform the enclave cannot reach.
 
-### GV-4.4 AI/ML Governance Review Board
+### GV-4.4: AI/ML Governance Review Board
 
 **Description:** An assigned risk tier is an observation until someone is empowered to act on it, and a use case that reaches engineering on an informal nod leaves no record of what the program agreed to. Charter the board that adjudicates AI/ML use cases, with membership drawn from the mission, security, legal, privacy, and data science functions, a stated decision authority, and a committed turnaround fast enough that teams submit rather than route around it. Decide each use case against the responsible AI policy and its assigned tier by approving it, approving it with named conditions, or rejecting it, and track every decision and condition through to verified closure so that nothing proceeds into the Artificial Intelligence domain's lifecycle on an unrecorded understanding.
 
@@ -1856,7 +1856,7 @@ A policy circulated only inside the security organization reaches the population
 
 **Security Impact:** Moderate, because the board changes which use cases exist and on what terms rather than closing a technical exposure, and a program without one still has the Artificial Intelligence domain's intake and certification gates, which constrain how a use case is built without ever asking whether it should be.
 
-#### GV-4.4.1 Review Board Charter and Membership Definition
+#### GV-4.4.1: Review Board Charter and Membership Definition
 
 **Description:** Charter the board, stating its purpose, its standing membership by position across the mission, security, legal, privacy, and data science functions, its quorum, which decisions it makes itself and which it recommends to the AO or the steering committee, and the turnaround it commits to at each risk tier.
 
@@ -1880,7 +1880,7 @@ Naming what the board cannot decide costs a paragraph and prevents decisions tha
 
 It is Level 2 rather than Level 1 because a program too small to sustain a separate standing body discharges the function as a named recurring agenda item of the Security Governance and Steering Committee, drawing the mission, legal, and data science participants in for it; what is mandatory is the tier-gated decision below, not the existence of a second forum to take it in.
 
-#### GV-4.4.2 Use-Case Review/Approval Workflow
+#### GV-4.4.2: Use-Case Review/Approval Workflow
 
 **Description:** Define the review path each risk tier follows, from a recorded desk review by the ISSE for the lowest tier through full board adjudication for the highest, and record an approval, an approval with named conditions, or a rejection for every use case before any data engineering or training work is authorized to begin.
 
@@ -1906,7 +1906,7 @@ Approval with conditions is the decision that does the most work and the one mos
 
 A rejection needs a stated basis and a route back, because a board that only ever says no to a proposal it could have conditioned will stop receiving proposals.
 
-#### GV-4.4.3 Review Board Decision Tracking and Escalation
+#### GV-4.4.3: Review Board Decision Tracking and Escalation
 
 **Description:** Record every board decision against its use case with the assigned tier, the conditions imposed, and their owners, verify each condition has been met before the use case reaches certification, and escalate a decision the board cannot reach or a condition a team will not accept to the Security Governance and Steering Committee.
 
@@ -1932,7 +1932,7 @@ Escalation follows the pattern Governance Decision/Action Item Tracking sets for
 
 A decision that was made but never recorded is indistinguishable at assessment time from one that was never made, and for this board the record is also the only evidence that a use case was reviewed before the work began rather than after.
 
-### GV-4.5 AI/ML Regulatory Mapping (NIST AI RMF, DoD RAI)
+### GV-4.5: AI/ML Regulatory Mapping (NIST AI RMF, DoD RAI)
 
 **Description:** The obligations an AI system carries arrive through instruments no security control catalog contains, and a program that has mapped only its tailored 800-53 baseline has not answered any of them. Identify which AI-specific frameworks, directives, and departmental policies actually bind the program, decompose each into discrete requirements, and map every requirement to the outcomes and controls that satisfy it, recording what is left over as an owned gap rather than as an assumption, which is the framework's own gap identification step from the Control Mapping Methodology run in the opposite direction: starting from an external requirement and asking which outcome covers it. Keep the resulting traceability current in both directions and re-run the analysis when an instrument is revised or a new one reaches the program, since this is the fastest-moving obligation set the program carries.
 
@@ -1952,7 +1952,7 @@ A decision that was made but never recorded is indistinguishable at assessment t
 
 **Security Impact:** Low, and the divergence from Zero Trust Maturity Assessment and Roadmap's Moderate is deliberate: that outcome measures the program against an architecture whose closure work is genuinely absent from the estate, whereas the substantive obligations this crosswalk identifies are implemented by outcomes elsewhere that carry their own ratings, including the sibling policy and board outcomes and the Artificial Intelligence domain's card, red team, and robustness work, so what is added here is the ability to answer an external question rather than a change in posture; a program that finds the crosswalk producing large uncovered areas should treat that as a signal to revisit this rating rather than as a property of the outcome.
 
-#### GV-4.5.1 Regulatory/Framework Requirement Mapping and Gap Analysis
+#### GV-4.5.1: Regulatory/Framework Requirement Mapping and Gap Analysis
 
 **Description:** Determine which AI-specific frameworks, directives, and departmental policies bind the program and on what basis, decompose each into discrete testable requirements, and map every requirement to the outcomes that satisfy it, recording each unmatched requirement as a gap with a named owner.
 
@@ -1980,7 +1980,7 @@ These three are recorded as owned gaps rather than routed to a new technical or 
 
 Requirement rows produced here join the combined register the Compliance domain's Regulatory Compliance Mapping maintains rather than a second one kept by this capability.
 
-#### GV-4.5.2 Control-to-Requirement Traceability Maintenance
+#### GV-4.5.2: Control-to-Requirement Traceability Maintenance
 
 **Description:** Maintain the traceability record in both directions, so that a change to an outcome identifies the AI framework requirements it affects and a revised requirement identifies the outcomes that must change with it.
 
@@ -2004,7 +2004,7 @@ The record lives with the program's existing traceability tooling rather than in
 
 Reconciliation against the Security Controls Traceability Matrix (SCTM) is what keeps the two from diverging, and the direction of authority is worth fixing in advance: the SCTM governs on what a control's implementation is, and this record governs only on which external requirement that implementation also answers.
 
-#### GV-4.5.3 Regulatory Landscape Monitoring and Update Process
+#### GV-4.5.3: Regulatory Landscape Monitoring and Update Process
 
 **Description:** Assign a named position responsibility for watching the AI policy and regulatory landscape, and re-run the mapping and gap analysis whenever an instrument the program is bound by is revised, a new one reaches it, or a use case changes in a way that brings it into scope of requirements that did not previously apply.
 
@@ -2028,7 +2028,7 @@ An identically named activity sits under the Compliance domain's Regulatory Comp
 
 The trigger that matters most is internal rather than external: a use case that becomes autonomous, reaches a public-facing audience, or begins informing a consequential decision moves into scope of requirements that did not previously apply to it, and this activity takes that signal from the sibling AI/ML Use Case Inventory's reassessment rather than from watching for new publications.
 
-### GV-4.6 AI/ML Vendor/Model Risk Assessment
+### GV-4.6: AI/ML Vendor/Model Risk Assessment
 
 **Description:** Four assessments already examine the program's AI/ML suppliers and none of them decides what the program will do about what they returned. Take the findings the Artificial Intelligence domain's Model Selection and Justification, Label Integrity Verification, and Third-Party/Foundation Model API Dependency Governance produce, together with the baseline the sibling Vendor Security Risk Assessment runs on the same vendors, and place each AI/ML supplier and adopted model in an organizational risk tier measured against the program's tolerance. Decide for every open finding whether the program will require a supplier fix, build a compensating control, carry the residual, or stop using the supplier or model, and track that decision through to a recorded disposition.
 
@@ -2051,7 +2051,7 @@ The trigger that matters most is internal rather than external: a use case that 
 
 **Security Impact:** Moderate, because the decisions made here direct and bound a supplier relationship without verifying anything themselves, the verification being held by the four assessments upstream and by the Artificial Intelligence domain's Model Provenance and Integrity Verification, and the residual the program elects to carry is recorded and expired in the Risk domain rather than here.
 
-#### GV-4.6.1 Vendor AI/ML Risk Tiering and Organizational Risk Acceptance Workflow
+#### GV-4.6.1: Vendor AI/ML Risk Tiering and Organizational Risk Acceptance Workflow
 
 **Description:** Place each AI/ML supplier and adopted model in an organizational risk tier that folds the AI-specific exposures onto the supplier tier the general vendor process already assigned, and route any residual the program elects to carry into the Risk domain's Risk Acceptance Process for an authority-tiered decision rather than granting it here.
 
@@ -2077,7 +2077,7 @@ It is Level 2 as written and rises to Level 1 wherever the program's tailored ba
 
 The acceptance decision is routed rather than taken here on the outcome's reasoning, and the routing record is what lets an assessor follow a finding from the assessment that raised it to the authority that carried it.
 
-#### GV-4.6.2 Governance-Level Risk Assessment Findings Escalation and Remediation Tracking
+#### GV-4.6.2: Governance-Level Risk Assessment Findings Escalation and Remediation Tracking
 
 **Description:** Record each AI/ML supplier or model finding escalated from the technical assessments with its severity, its decided treatment, its owner, and its target date, and drive it to a closed disposition of a supplier fix, a compensating control, an accepted residual, or a decision to stop using the supplier or model.
 
@@ -2103,7 +2103,7 @@ The available termini are narrower here than for a conventional supplier finding
 
 A finding that recurs across several model suppliers is a clause problem rather than a supplier problem and belongs back in the sibling capability's Standard Security Clause Library, which is the point Vendor Assessment Findings Remediation Tracking records for the general population.
 
-## GV-5 Authorization Management
+## GV-5: Authorization Management
 
 Everything an AO ever sees of this program arrives through this capability. It carries a tailored requirement set through design, implementation, categorization, and evidence into an adjudicated decision, then keeps that decision current rather than letting it decay into a date on a letter. Two of its artifacts are the framework's own account of where it sits: the Security Architecture and Design Document (SADD) is the design step RMF leaves unnamed between Select and Implement, and the Security Implementation Plan is what Step 3 becomes once tools, products, and sequencing are settled. Nothing technical is enforced here, which is the point: an outcome built anywhere else in the framework and recorded in none of these artifacts is, from the position the AO decides from, an outcome the program cannot show it built. The diagram below traces that package from security categorization through to the ATO decision and the ongoing authorization loop that follows it.
 
@@ -2133,7 +2133,7 @@ flowchart TB
     ONGOING -.-> CAT
 ```
 
-### GV-5.1 Security Architecture and Design Document (SADD)
+### GV-5.1: Security Architecture and Design Document (SADD)
 
 **Description:** RMF moves from Step 2, which selects and tailors the controls, to Step 3, which implements them, and names nothing in between; the SADD is that missing Step 2.5. Apply the SABER against the AO-scoped requirement set to produce it, grouping the tailored controls into coherent subsystems, settling what the architecture looks like across the program's cloud, on-premises, and cyber-physical environments, and building in the automation and posture-visualization disciplines no single control family owns. Approve it, and revise it whenever the requirement set is retailored or the estate stops matching what it describes, because every other artifact in this capability is derived from it.
 
@@ -2154,7 +2154,7 @@ flowchart TB
 
 **Security Impact:** High, because PL-8 is drawn into the Moderate and High baselines, and the condition a program without a SADD ends up in is the one the introduction describes, controls implemented reactively and component by component with no one having reasoned about how they interact.
 
-#### GV-5.1.1 SADD Development and Authoring
+#### GV-5.1.1: SADD Development and Authoring
 
 **Description:** Apply the SABER's pillars, domains, capabilities, and outcomes against the program's AO-scoped requirement set to produce the SADD, recording for each tailored control the outcome or outcomes that satisfy it, the environments it applies in, and the dependencies on external systems and services the design assumes.
 
@@ -2178,7 +2178,7 @@ Effort is High rather than Moderate because the work is interpretive rather than
 
 A tailored control the PMO ISSE cannot place under any outcome is a framework gap in the sense the Control Mapping Methodology's gap identification step describes and is recorded as one here rather than deferred to the SSP, where it would first surface as an unimplemented control with no explanation attached.
 
-#### GV-5.1.2 SADD Review and Approval
+#### GV-5.1.2: SADD Review and Approval
 
 **Description:** Put the drafted SADD in front of the performer engineering leads and the ISSM for review, secure approval from the authority the program's policy hierarchy designates, and issue the approved document to the engineers who will build against it.
 
@@ -2202,7 +2202,7 @@ Review by the performer engineering leads is not a courtesy: a design approved w
 
 Where the program routes architectural decisions through the sibling capability's Security Governance and Steering Committee, approval is taken there under its existing decision authority rather than through a workflow invented for this document.
 
-#### GV-5.1.3 SADD Periodic Review and Revision
+#### GV-5.1.3: SADD Periodic Review and Revision
 
 **Description:** Re-examine the SADD on the cadence its approval fixed, revising it when the AO retailors the requirement set, an overlay is applied, the categorization changes, or the architecture in the field diverges from the one the document describes.
 
@@ -2228,7 +2228,7 @@ The change-propagation clause is discharged by pushing each accepted revision in
 
 A change arriving through the Device and Infrastructure domain's Asset Lifecycle Change Control that alters the architecture, rather than a configuration inside it, is routed here rather than absorbed as a configuration change.
 
-### GV-5.2 Security Implementation Plan
+### GV-5.2: Security Implementation Plan
 
 **Description:** Where the SADD defines what must be built, RMF's Step 3 decides what to build it with and in what order, and in the SABER's terms that step is the Security Implementation Plan. Work the SADD through with the performer engineers, choosing the actual tools, cloud services, or on-premises products that realize each outcome, tailoring each choice to the environment it lands in, and sequencing rollout against the program's funding, dependency, and schedule constraints. Approve the result and keep it current as products are substituted and sequencing slips, since this, not the SADD, is the plan whose outcomes become issue-tracker stories and whose activities become their tasks. The introduction's Scope section states that the SABER is not the Security Implementation Plan, and nothing here disturbs that: this outcome names the plan as a deliverable the program owes and fixes who authors and approves it, without the framework absorbing the tool and vendor decisions it exists to keep out.
 
@@ -2246,7 +2246,7 @@ A change arriving through the Device and Infrastructure domain's Asset Lifecycle
 
 **Security Impact:** Moderate, because the plan chooses and orders rather than defines or enforces, the SADD above it holds the design and the SSP below it holds the record, and a program without one still builds to the SADD, just in whatever order each team reaches its own work.
 
-#### GV-5.2.1 Security Implementation Plan Development and Authoring
+#### GV-5.2.1: Security Implementation Plan Development and Authoring
 
 **Description:** Take each SADD outcome and record the tool, cloud service, or product that will implement it, the environment-specific tailoring that choice requires, the team accountable for delivering it, and its position in a rollout sequence built around funding, dependencies, and the program's schedule.
 
@@ -2270,7 +2270,7 @@ Record the outcome each product decision serves rather than only the product, be
 
 This is also the point at which the outline's structure is carried into the issue tracker, each outcome becoming a story and each activity its task, so a plan authored in a form that cannot be imported creates a transcription step that gets performed once and never again.
 
-#### GV-5.2.2 Security Implementation Plan Review and Approval
+#### GV-5.2.2: Security Implementation Plan Review and Approval
 
 **Description:** Circulate the plan to the engineering, contracting, and budget stakeholders whose commitments it assumes, obtain approval from the program authority able to commit those resources, and publish the approved sequence to the teams executing it.
 
@@ -2292,7 +2292,7 @@ This is also the point at which the outline's structure is carried into the issu
 
 Contracting is named alongside engineering because a product decision recorded here frequently requires a clause the Third-Party and Supply Chain Governance capability's Standard Security Clause Library already holds, and discovering that after award is the expensive order to do it in.
 
-#### GV-5.2.3 Security Implementation Plan Periodic Review and Revision
+#### GV-5.2.3: Security Implementation Plan Periodic Review and Revision
 
 **Description:** Revisit the plan on the cadence its approval fixed, and rework the sequence when a selected product is substituted, a SADD revision adds or removes an outcome, a dependency slips, or funding moves, so what is recorded stays what teams are actually working to.
 
@@ -2316,7 +2316,7 @@ A plan that has silently diverged from what teams are building is worse than non
 
 Where a substitution changes what a control's implementation actually is rather than only which product provides it, the change is carried into the SSP and the sibling Security Controls Traceability Matrix (SCTM) rather than closed here.
 
-### GV-5.3 System Security Plan (SSP)
+### GV-5.3: System Security Plan (SSP)
 
 **Description:** An architecture states what a program intends to build and the SSP records what it did. Author the plan that defines the system's components and operational context, names the individuals holding its security roles, identifies the information types it processes, stores, and transmits, carries the categorization and its rationale, names the baseline and overlays in force, and describes how every control in the tailored set is implemented or planned. Have the authorizing official or their designated representative approve it before it governs, distribute it to the people it binds, protect it from unauthorized disclosure and modification, and update it whenever the system, its environment, or an assessment finding makes a statement in it untrue.
 
@@ -2337,7 +2337,7 @@ Where a substitution changes what a control's implementation actually is rather 
 
 **Security Impact:** High on the baseline-compliance clause of the rating scale, PL-2 and PL-1 both being drawn into every categorization tier's baseline, and this is the single document an assessor reads to learn what the program claims to have done.
 
-#### GV-5.3.1 SSP Development and Authoring
+#### GV-5.3.1: SSP Development and Authoring
 
 **Description:** Author the SSP, defining the system's components, boundary, and operational context, naming its security role holders, carrying in the information types and categorization the sibling outcomes determined, identifying the baseline and overlays in force, and writing an implementation statement for every control in the tailored set.
 
@@ -2363,7 +2363,7 @@ Statements are written from what the Security Implementation Plan delivered rath
 
 Where the program authors in OSCAL, this activity produces the machine-readable source and the human-readable document is rendered from it rather than maintained beside it.
 
-#### GV-5.3.2 SSP Review and Approval
+#### GV-5.3.2: SSP Review and Approval
 
 **Description:** Route the drafted SSP through ISSM and stakeholder review, then have the authorizing official or their designated representative approve it before the plan is implemented, and distribute copies to the personnel and roles the program designates.
 
@@ -2387,7 +2387,7 @@ Programs that collapse the two discover the cost when an assessment begins again
 
 Distribution is bounded by the plan's own sensitivity, and the workable arrangement is the one the SCRM records, a scoped extract to the operating elements with the full document held to the approving authority and the security organization.
 
-#### GV-5.3.3 SSP Periodic Review and Revision
+#### GV-5.3.3: SSP Periodic Review and Revision
 
 **Description:** Review the SSP on the cadence its approval fixed, and update it to address changes to the system or its environment of operation and problems identified during plan implementation or control assessments.
 
@@ -2411,7 +2411,7 @@ The annual cadence is a floor, and the changes that actually drive revision arri
 
 Assessment findings enter by the same route, through the Risk domain's Security Assessment Report (SAR) and Plan of Action and Milestones (POA&M), so a finding closable only by correcting an implementation statement closes here rather than staying open against an outcome that cannot close it.
 
-#### GV-5.3.4 SSP Machine-Readable Authoring/Maintenance
+#### GV-5.3.4: SSP Machine-Readable Authoring/Maintenance
 
 **Description:** Author and maintain the SSP as OSCAL source held under version control, generate the human-readable document from that source, and validate every change against the OSCAL schema in the same pipeline the program uses for code.
 
@@ -2437,7 +2437,7 @@ It is Level 3 because an authorization is granted against a document rather than
 
 The failure mode to design out is a program that generates OSCAL from a document it continues to edit by hand, which produces two sources of truth and a rendering that drifts silently from the record, so the direction of authorship has to be settled before the first generation runs.
 
-### GV-5.4 Information Categorization and Selection Checklist (ITCSC)
+### GV-5.4: Information Categorization and Selection Checklist (ITCSC)
 
 **Description:** Nothing downstream of a categorization is any better than the information-type list it was computed from. Enumerate every information type the system processes, stores, and transmits, working from the NIST SP 800-60 catalog and the values CNSSI 1253 establishes for national security systems, and record for each type a provisional confidentiality, integrity, and availability impact value with the rationale behind it. Refresh the checklist when the system takes on a new data source, mission, or user population, since a type that entered without being recorded is a type the system-level determination above it never saw.
 
@@ -2456,7 +2456,7 @@ The failure mode to design out is a program that generates OSCAL from a document
 
 **Security Impact:** High on the baseline-compliance clause of the rating scale, RA-2 being drawn into every categorization tier's baseline, and every control selection the program makes is computed from what this checklist contains.
 
-#### GV-5.4.1 Information Type Identification and Inventory
+#### GV-5.4.1: Information Type Identification and Inventory
 
 **Description:** Enumerate every information type the system processes, stores, and transmits, mapping each to the NIST SP 800-60 catalog and to the national security system information types CNSSI 1253 defines, and record its source, its owner, and where inside the boundary it is held.
 
@@ -2482,7 +2482,7 @@ The Data domain's Data Discovery, Labeling, and Classification is the check on t
 
 Where mission data does not map cleanly to a catalog type, record the closest match and the deviation rather than inventing a type, because a locally invented type cannot be compared against any other program's categorization.
 
-#### GV-5.4.2 Provisional Impact Value Assignment per Information Type
+#### GV-5.4.2: Provisional Impact Value Assignment per Information Type
 
 **Description:** Assign each information type a provisional confidentiality, integrity, and availability impact value using the FIPS 199 levels as qualified by CNSSI 1253 for national security systems, and write down the rationale for every value departing from the catalog's recommended provisional value.
 
@@ -2508,7 +2508,7 @@ Integrity and availability are the values most often assigned carelessly, since 
 
 The values are provisional by name because the system-level determination is made in the sibling Security Categorization and may depart from the highest value here on a documented basis.
 
-#### GV-5.4.3 ITCSC Periodic Update
+#### GV-5.4.3: ITCSC Periodic Update
 
 **Description:** Re-run the checklist whenever the system takes on a new data source, mission, interconnection, or user population, and when a type is retired, so that the inventory and its provisional values describe the system as it now operates.
 
@@ -2532,7 +2532,7 @@ Connect the trigger to the security impact analysis the Device and Infrastructur
 
 An update that moves a provisional value is handed to the sibling Security Categorization for reassessment rather than being applied to the system categorization here.
 
-### GV-5.5 Security Categorization
+### GV-5.5: Security Categorization
 
 **Description:** The impact levels fixed here are inherited, unexamined, by every control selection the program makes afterward. Determine the system-level confidentiality, integrity, and availability impact levels from the provisional values the ITCSC assigned, applying the aggregation rule the program is bound by and documenting any departure from a straight high-water mark. Record the result and its supporting rationale in the System Security Plan (SSP), obtain the authorizing official's review and concurrence, and reassess when a change to the system's information, mission, or exposure would move a level.
 
@@ -2552,7 +2552,7 @@ An update that moves a provisional value is handed to the sibling Security Categ
 
 **Security Impact:** High on the baseline-compliance clause of the rating scale, RA-2 and PL-10 both being drawn into every categorization tier's baseline, and a categorization set wrong is a defect propagating into every control the program does and does not implement.
 
-#### GV-5.5.1 System-Level CIA Impact Determination
+#### GV-5.5.1: System-Level CIA Impact Determination
 
 **Description:** Compute the system's confidentiality, integrity, and availability impact levels from the ITCSC's provisional per-type values under the aggregation rule the program is bound by, and write down the reasoning for any level set above or below the highest provisional value.
 
@@ -2576,7 +2576,7 @@ A high-water mark across types is the default rather than the rule, and both dir
 
 Availability is the level a program is most tempted to understate and the one the Recovery domain will hold it to, since the recovery time and recovery point objectives the Contingency Plan (CP) commits to have to be supportable under the baseline this determination selects.
 
-#### GV-5.5.2 Categorization Documentation and AO Concurrence
+#### GV-5.5.2: Categorization Documentation and AO Concurrence
 
 **Description:** Record the determination and its supporting rationale in the System Security Plan (SSP), and route it to the authorizing official or their designated representative for review and concurrence before it is used to select the control baseline.
 
@@ -2600,7 +2600,7 @@ Concurrence taken here is what makes the baseline defensible later, because the 
 
 The record goes into the SSP rather than into a standalone memorandum, which is where the control requires it and where the sibling SSP outcome expects to find it.
 
-#### GV-5.5.3 Categorization Periodic Reassessment
+#### GV-5.5.3: Categorization Periodic Reassessment
 
 **Description:** Reassess the categorization when the ITCSC changes, a new interconnection or mission alters what the system holds or supports, or a threat or consequence assumption behind a level stops holding, and re-route any changed determination for AO concurrence.
 
@@ -2624,7 +2624,7 @@ The annual review is a floor and the real triggers arrive from the sibling ITCSC
 
 Where a reassessment moves a level, whether the change is significant enough to require reauthorization is decided by the sibling Ongoing Authorization rather than judged here.
 
-### GV-5.6 System Validation Letter
+### GV-5.6: System Validation Letter
 
 **Description:** Between a system being built and a system being authorized sits an attestation that what was built is what was designed. Draft the letter in which the program's security authority states, against named evidence, that the system has been implemented in accordance with its approved design and documented control implementations and that its Body of Evidence is complete and accurate. Submit it to the authorizing official or designated authorizing official on the program's established path, track it to a recorded response, and reissue it when a system change invalidates what it attested. Both the letter's necessity and its addressee are set by the program's AO and DAO arrangement rather than by the catalog, and where the AO requires no such letter the outcome is tailored out rather than met by a substitute artifact.
 
@@ -2642,7 +2642,7 @@ Where a reassessment moves a level, whether the change is significant enough to 
 
 **Security Impact:** Moderate, because the letter closes no exposure of its own and every fact it asserts is evidenced by an artifact carrying its own rating, but it is the point at which a named individual becomes accountable for the accuracy of the package, and a program without it distributes that accountability to nobody.
 
-#### GV-5.6.1 Validation Letter Drafting and Evidence Compilation
+#### GV-5.6.1: Validation Letter Drafting and Evidence Compilation
 
 **Description:** Draft the letter's assertions and tie each one to the specific artifact in the Body of Evidence that supports it, so that no statement in the letter rests on anything but a named, dated, and locatable document.
 
@@ -2666,7 +2666,7 @@ Draft against the sibling Body of Evidence (BOE) Compilation's inventory rather 
 
 Where a control is implemented but its evidence is not yet produced, say so in the letter with the date it will be, since an attestation later found inaccurate costs the program more than an acknowledged gap ever does.
 
-#### GV-5.6.2 Validation Letter AO/DAO Submission and Tracking
+#### GV-5.6.2: Validation Letter AO/DAO Submission and Tracking
 
 **Description:** Submit the signed letter with its package on the program's established path to the authorizing official or designated authorizing official, and track it to a recorded response, logging every request for clarification and the answer returned.
 
@@ -2690,7 +2690,7 @@ Record who signed as well as what was signed: the letter's value is that a named
 
 Where the program's arrangement routes through a designated authorizing official, record the delegation instrument alongside the submission so the chain is legible without a separate inquiry.
 
-#### GV-5.6.3 Validation Letter Renewal on System Change
+#### GV-5.6.3: Validation Letter Renewal on System Change
 
 **Description:** Reissue the letter when a system change, a categorization change, or a new interconnection invalidates an assertion it made, rather than letting a signed attestation stand against a system it no longer describes.
 
@@ -2714,7 +2714,7 @@ A stale attestation is worse than an absent one, since the AO is entitled to rel
 
 Where the change is significant enough to require reauthorization, the reissued letter accompanies the new package rather than standing on its own.
 
-### GV-5.7 System Interconnection Agreements (ISA/MOU/MOA)
+### GV-5.7: System Interconnection Agreements (ISA/MOU/MOA)
 
 **Description:** A system's risk stops being entirely its own the moment it exchanges information with another. Identify every external system the program exchanges information with, document each connection's interface characteristics, the security and privacy requirements and controls on either side, the responsibilities each party holds, and the impact level of what crosses. Put every exchange under a signed instrument, whether an interconnection security agreement, a memorandum of understanding, or a memorandum of agreement, and review and renew them on a fixed cadence so that no exchange keeps running under terms neither party has looked at since it was stood up.
 
@@ -2743,7 +2743,7 @@ Where the change is significant enough to require reauthorization, the reissued 
 
 **Security Impact:** High on the baseline-compliance clause of the rating scale, CA-3 being drawn into every categorization tier's baseline, and an undocumented exchange is an uncontrolled path into and out of the boundary that no internal control compensates for.
 
-#### GV-5.7.1 Interconnecting System Identification and Boundary Documentation
+#### GV-5.7.1: Interconnecting System Identification and Boundary Documentation
 
 **Description:** Identify every external system the program exchanges information with, document each connection's interface characteristics, the information types and impact level crossing it, the controls each side relies on and the responsibilities each party holds, and record the downstream systems that information can reach through those connections.
 
@@ -2769,7 +2769,7 @@ Reconcile the list against what the network actually carries, using the Network 
 
 Transitive exchange is where documentation most often stops early: knowing which system the program hands data to is not the same as knowing where that system forwards it, and the second question is the one the enhancement asks.
 
-#### GV-5.7.2 ISA/MOU/MOA Development and Signatory Approval
+#### GV-5.7.2: ISA/MOU/MOA Development and Signatory Approval
 
 **Description:** Develop the agreement instrument appropriate to each exchange, carry the documented interface, requirements, controls, responsibilities, and impact level into its terms, and obtain signature from the authority on each side empowered to bind their organization.
 
@@ -2795,7 +2795,7 @@ Name the terms that will be needed under pressure rather than only the ones need
 
 Signature authority is the clause most often got wrong, since a technical lead on either side can agree to an interface but cannot bind the organization whose risk it changes.
 
-#### GV-5.7.3 Interconnection Agreement Periodic Review and Renewal
+#### GV-5.7.3: Interconnection Agreement Periodic Review and Renewal
 
 **Description:** Revalidate every agreement on the program's review cycle and on any change to either system's categorization, controls, or authorization status, and renew, revise, or terminate the exchange rather than letting an expired agreement carry live traffic.
 
@@ -2821,7 +2821,7 @@ Renewal is also the natural moment to re-run the transitive question, since a pa
 
 A partner whose authorization has lapsed is a decision for the sibling Ongoing Authorization and, where the residual is carried rather than resolved, for the Risk domain's Risk Acceptance Process, not one to be taken inside the review.
 
-### GV-5.8 Authorization to Operate (ATO) Process
+### GV-5.8: Authorization to Operate (ATO) Process
 
 **Description:** This is the outcome the rest of the framework is ultimately read against. Assemble the authorization package from the artifacts this capability and the Risk and Compliance domains produce, submit it on the program's established path, and drive it through the authorizing official's risk determination to a recorded decision. Track every condition the AO attaches and every plan of action item the decision rests on through to verified closure, so that what the program is permitted to do and on what terms stays legible without being reconstructed from correspondence.
 
@@ -2841,7 +2841,7 @@ A partner whose authorization has lapsed is a decision for the sibling Ongoing A
 
 **Security Impact:** High on the baseline-compliance clause of the rating scale, CA-6 being drawn into every categorization tier's baseline, and this is the outcome without which no other outcome in the framework is permitted to operate.
 
-#### GV-5.8.1 ATO Package Assembly and Submission
+#### GV-5.8.1: ATO Package Assembly and Submission
 
 **Description:** Assemble the authorization package from the SSP, the categorization, the Body of Evidence, the assessment and risk reports, the plan of action and milestones, and the interconnection agreements, confirm it is complete against the AO's stated package requirements, and submit it on the program's established path.
 
@@ -2865,7 +2865,7 @@ Assemble against the AO's own stated package requirements rather than a generic 
 
 The mechanical work of collecting and packaging belongs to the sibling Body of Evidence (BOE) Compilation and is not repeated here; what this activity adds is the confirmation that the package as submitted is the one the AO asked for and that its artifacts agree with one another, a categorization stated one way in the SSP and another in the letter being the inconsistency reviewers find first.
 
-#### GV-5.8.2 AO Risk Determination and Adjudication Tracking
+#### GV-5.8.2: AO Risk Determination and Adjudication Tracking
 
 **Description:** Track the package through the authorizing official's review to a recorded determination, logging every request for information, every clarification returned, and the terms of the decision including its type, its duration, and any inherited common controls accepted.
 
@@ -2891,7 +2891,7 @@ Record the decision's terms and not only its outcome: an authorization carrying 
 
 Where the determination rests on a residual the AO elects to carry, the acceptance is recorded through the Risk domain's Risk Acceptance Process under its authority tiers rather than as a note in this log.
 
-#### GV-5.8.3 ATO Condition/POA&M Closure Tracking
+#### GV-5.8.3: ATO Condition/POA&M Closure Tracking
 
 **Description:** Track each condition the authorization imposed and each plan of action item it rests on to verified closure against the Risk domain's Plan of Action and Milestones (POA&M), escalating any item whose slip would reach the authorization's terms.
 
@@ -2915,7 +2915,7 @@ What it adds over the POA&M is the authorization view: most items on a program's
 
 A condition approaching its date without closure is escalated before it lapses and not after, because a lapsed condition is a change in authorization status the sibling Ongoing Authorization has to act on.
 
-### GV-5.9 Body of Evidence (BOE) Compilation
+### GV-5.9: Body of Evidence (BOE) Compilation
 
 **Description:** An AO adjudicates a package rather than a program, and an artifact that existed but was not included did not exist that day. Inventory the artifacts the authorization package must contain, collect each from the outcome that owns it, and check the set for completeness, currency, and internal consistency before it is packaged. Version the result as a single reviewable submission so that what was sent, when, and against which revision of each artifact stays recoverable afterward. The relationship to the Compliance domain's Compliance Evidence Collection and Retention is one of draw rather than duplication: that outcome operates the program's continuing evidence repository and its retention rules, and this one draws a dated, versioned subset from it for a specific submission, so a program that stands up a second repository here has built a copy that will eventually disagree with the original.
 
@@ -2933,7 +2933,7 @@ A condition approaching its date without closure is escalated before it lapses a
 
 **Security Impact:** Moderate, because no exposure is closed here and every fact in the package is evidenced elsewhere, but an incomplete or internally inconsistent package is the most common reason an authorization decision is delayed, and the compensating position is only ever as good as the artifact owners' own discipline.
 
-#### GV-5.9.1 BOE Artifact Inventory and Collection
+#### GV-5.9.1: BOE Artifact Inventory and Collection
 
 **Description:** Maintain the list of artifacts the package must contain, naming the outcome and the position accountable for each, and collect the current approved revision of every one ahead of a submission.
 
@@ -2957,7 +2957,7 @@ The list is derived from the AO's package requirements rather than invented, and
 
 Collection pulls from the Compliance domain's Compliance Evidence Collection and Retention wherever the artifact already lives there rather than asking its author for it a second time.
 
-#### GV-5.9.2 BOE Completeness/Quality Review
+#### GV-5.9.2: BOE Completeness/Quality Review
 
 **Description:** Review the assembled set for missing artifacts, superseded revisions, unsigned approvals, and statements that contradict each other across documents, returning each defect to the outcome that owns the artifact rather than correcting it inside the package.
 
@@ -2981,7 +2981,7 @@ Cross-document consistency is where the real findings are and where a checklist 
 
 Run the review far enough ahead of submission that a returned defect can actually be fixed, since a review whose findings land in the submission week produces a decision to submit anyway.
 
-#### GV-5.9.3 BOE Version Control and Submission Packaging
+#### GV-5.9.3: BOE Version Control and Submission Packaging
 
 **Description:** Package the reviewed set as a single versioned submission recording the revision of every artifact it contains and the date it was assembled, and retain it so that any past submission can be reproduced exactly as the AO received it.
 
@@ -3005,7 +3005,7 @@ The retained submission is a snapshot rather than a second copy of the live docu
 
 Package sensitivity is the aggregate of its contents rather than the maximum of them, which usually places the assembled submission above every individual artifact inside it, and that is a marking decision worth taking deliberately rather than inheriting.
 
-### GV-5.10 Security Controls Traceability Matrix (SCTM)
+### GV-5.10: Security Controls Traceability Matrix (SCTM)
 
 **Description:** A control set the program can only discuss in prose cannot be checked control by control by anybody. Build the matrix carrying every control in the tailored set to the implementation that satisfies it, the component or outcome providing it, its inheritance status, and the evidence behind it, so that a reviewer can traverse the set row by row. Validate it against the System Security Plan (SSP) so the two never disagree, and update it whenever the tailored set or an implementation changes. It is not the separately maintained JSIG traceability artifact the introduction's Scope section keeps outside the SABER: this is the program's own matrix, and the implementation narratives, assessment results, and control status constituting the evidentiary record stay in that artifact.
 
@@ -3023,7 +3023,7 @@ Package sensitivity is the aggregate of its contents rather than the maximum of 
 
 **Security Impact:** Moderate, because it makes the program's control coverage checkable without implementing or verifying anything itself, and the compensating position is the SSP, which carries the same information in a form that is complete but far slower to traverse.
 
-#### GV-5.10.1 SCTM Development
+#### GV-5.10.1: SCTM Development
 
 **Description:** Build a row for every control and enhancement in the tailored set, recording the implementation that satisfies it, the outcome or component providing it, whether it is system-specific, inherited, or hybrid, and the evidence artifact supporting it.
 
@@ -3047,7 +3047,7 @@ Seed the matrix from the framework's own outcome-level NIST Control Mapping rath
 
 A control in the tailored set with no row is the gap the Control Mapping Methodology's gap identification step describes, surfacing here at per-control granularity rather than at the outcome granularity the SADD works in.
 
-#### GV-5.10.2 SCTM Review and Validation against SSP
+#### GV-5.10.2: SCTM Review and Validation against SSP
 
 **Description:** Compare every row against the corresponding implementation statement in the SSP, and reconcile any control where the matrix and the plan describe the implementation, its provider, or its inheritance status differently.
 
@@ -3071,7 +3071,7 @@ That is the rule the sibling capability's Control-to-Requirement Traceability Ma
 
 Semi-annual is a floor rather than the working cadence, most reconciliation happening on change through the sibling update activity, and the scheduled pass exists to catch the changes that reached one document and not the other.
 
-#### GV-5.10.3 SCTM Periodic Update
+#### GV-5.10.3: SCTM Periodic Update
 
 **Description:** Update the matrix when the AO retailors the control set, an overlay is applied, the categorization moves the baseline, or an implementation is replaced, and carry the same change into the SSP so the two move together.
 
@@ -3093,7 +3093,7 @@ Semi-annual is a floor rather than the working cadence, most reconciliation happ
 
 A control removed by retailoring keeps its row with its disposition recorded rather than being deleted, because an assessor comparing this year's matrix against last year's will ask what became of it.
 
-#### GV-5.10.4 SCTM Automation via Machine-Readable Format (OSCAL) for Tool-Based Control Traceability
+#### GV-5.10.4: SCTM Automation via Machine-Readable Format (OSCAL) for Tool-Based Control Traceability
 
 **Description:** Maintain the matrix as OSCAL rather than as a spreadsheet, generating it from the same machine-readable source the SSP is authored in so that a control's implementation is stated once and rendered into both artifacts.
 
@@ -3119,7 +3119,7 @@ It pairs with the sibling SSP Machine-Readable Authoring/Maintenance and is not 
 
 It is Level 3 for the reason that activity records, an authorization being granted against content rather than format, and the return is largest for a program carrying a large tailored set or several systems sharing common controls, where the manual alternative is a spreadsheet nobody can diff.
 
-### GV-5.11 Ongoing Authorization
+### GV-5.11: Ongoing Authorization
 
 **Description:** An authorization granted on a Tuesday describes a system that changes on Wednesday. Feed the program's continuous monitoring output into a maintained view of authorization posture, agree in advance which changes and findings are significant enough to require the authorizing official to act rather than merely be informed, and report status to the AO on a committed cadence. Update the authorization on that basis, so the decision reflects the system as it now runs rather than the package submitted once.
 
@@ -3138,7 +3138,7 @@ It is Level 3 for the reason that activity records, an authorization being grant
 
 **Security Impact:** High on the baseline-compliance clause of the rating scale, CA-6 being drawn into every categorization tier's baseline, and the uncompensated condition this outcome exists to prevent is a system operating for years under a decision taken against a package that stopped describing it.
 
-#### GV-5.11.1 Continuous Monitoring Data Feed into Authorization Posture
+#### GV-5.11.1: Continuous Monitoring Data Feed into Authorization Posture
 
 **Description:** Take the control status, assessment results, drift findings, and remediation state the Compliance domain's continuous monitoring program produces, and maintain them as a current view of whether each authorization condition and each control the decision rested on still holds.
 
@@ -3162,7 +3162,7 @@ The translation is the work: a failed benchmark check is a compliance finding, a
 
 Build the view from the sources the program already has rather than waiting for all of them, since a posture view covering four control families honestly is worth more than one covering every family by assumption.
 
-#### GV-5.11.2 Risk-Based Reauthorization Trigger Criteria
+#### GV-5.11.2: Risk-Based Reauthorization Trigger Criteria
 
 **Description:** Agree with the authorizing official in advance which system changes, categorization changes, findings, and elapsed intervals require reauthorization, which require notification only, and which require nothing, and publish the criteria where the people making changes will encounter them.
 
@@ -3186,7 +3186,7 @@ Publish them where the change arrives, in the Device and Infrastructure domain's
 
 The same criteria drive the sibling System Validation Letter's renewal and the sibling Security Categorization's reassessment, so they are written once and referenced rather than restated in three places.
 
-#### GV-5.11.3 Periodic Authorization Status Reporting
+#### GV-5.11.3: Periodic Authorization Status Reporting
 
 **Description:** Report authorization posture to the authorizing official on the committed cadence, covering the standing of each condition, the changes assessed against the trigger criteria since the last report, and any control whose status has moved in a way that bears on the decision.
 

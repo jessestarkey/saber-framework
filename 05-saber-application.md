@@ -1,4 +1,4 @@
-# AP Application
+# AP: Application
 
 Application ensures that software is developed, deployed, and maintained securely, extending zero trust principles into the delivery pipeline that produces a program's applications. The domain holds the software supply chain to the same verification standard applied to the runtime environment, so that trust in an application derives from evidence rather than assumption. Its scope follows the software lifecycle: planning, requirements, and design; development and continuous integration; testing and continuous delivery; continuous certification to field; and operations and continuous monitoring. Early stages onboard each new project into the domain's obligations and establish its security requirements and threat models, while the build and test stages add automated controls such as static and dynamic analysis, secret and dependency scanning, software bills of materials, image signing, and build provenance attestation. The continuous certification to field stage evaluates deployment risk against defined thresholds and verifies artifact integrity before release, and the operations stage sustains that assurance through inventory, registry hygiene, and consolidated vulnerability reporting. The domain's current scope is server-side software and the interfaces it exposes: client-side, mobile, thick-client, and desktop application security, covering on-device protection of local data, certificate pinning, anti-tamper, and resistance to reverse engineering, is outside it, because every testing outcome the domain defines assumes a reachable server-side target rather than a binary in a user's hands, and a program fielding software of that kind carries those requirements through its own tailoring until a future revision brings them in. Many of these leaf outcomes are pipeline-integrated checks and gates that carry the Automate discipline, reflecting the engineering discipline this domain depends on.
 
@@ -50,11 +50,11 @@ flowchart TB
     AP1 --> AP2 --> AP3 --> AP4 --> AP5
 ```
 
-## AP-1 Planning, Requirements, and Design
+## AP-1: Planning, Requirements, and Design
 
 Planning, Requirements, and Design covers the work that has to be finished before a line of application code is written: knowing what application security capability the program actually has, turning the AO-tailored control set into requirements a developer can build and a tester can verify, and reasoning about how a design could be attacked while it is still cheap to change. Its four outcomes feed one another, with the gap assessment sizing the capability and funding the program will need, intake and onboarding turning a team's request to build something into a recognized project that owes the per-project work the two outcomes after it define, threat modeling surfacing the design weaknesses no downstream scanner will ever find, and requirements definition binding those into a signed baseline the later lifecycle stages measure against. Nothing in this capability is a pipeline control: the automated gates that enforce these decisions belong to Development and Continuous Integration and the stages that follow it.
 
-### AP-1.1 Capability Gap Identification and Planning
+### AP-1.1: Capability Gap Identification and Planning
 
 **Description:** Capability Gap Identification and Planning establishes where the program's application security capability stands today and what reaching the target state will take, that target being the Application domain's own leaf outcomes as tailored for the program, read together with the AO-tailored control set the introduction's Control Mapping Methodology produces, so that the gap register is expressed in the same terms the rest of the domain is built in. Assess the tooling, processes, and skills already in place, record the distance from that target as a ranked gap register, sequence the entries into a roadmap, and secure the funding and staffing each one needs. Treat the result as the planning input the rest of the Application domain draws on and not as an assessment of whether controls are implemented: the formal assessment of implemented controls against the tailored baseline is the Manage pillar's compliance work, and a gap recorded here is a missing capability rather than an assessment finding.
 
@@ -75,7 +75,7 @@ Planning, Requirements, and Design covers the work that has to be finished befor
 
 **Security Impact:** Moderate
 
-#### AP-1.1.1 Current-State Security Capability Assessment
+#### AP-1.1.1: Current-State Security Capability Assessment
 
 **Description:** Inventory the application security tooling, processes, and skills the program has in place today, and record the assessed state of each against the target capability the tailored Application domain defines.
 
@@ -95,7 +95,7 @@ Planning, Requirements, and Design covers the work that has to be finished befor
 
 **Supplemental Guidance:** Assess what is actually operating rather than what is procured or documented, since a purchased scanner nobody runs and a written process nobody follows both read as present on a paper inventory and as absent to an attacker.
 
-#### AP-1.1.2 Gap Analysis Against Control/Requirement Baseline
+#### AP-1.1.2: Gap Analysis Against Control/Requirement Baseline
 
 **Description:** Compare the assessed current state against the AO-tailored control set and the Application domain's tailored leaf outcomes, and record each shortfall as a discrete, owned entry in the gap register.
 
@@ -115,7 +115,7 @@ Planning, Requirements, and Design covers the work that has to be finished befor
 
 **Supplemental Guidance:** Keeping each gap discrete and separately owned is what makes the register usable downstream: a single entry reading "application security is immature" cannot be sequenced, costed, or closed, whereas an entry naming one missing capability can be.
 
-#### AP-1.1.3 Capability Roadmap and Prioritization
+#### AP-1.1.3: Capability Roadmap and Prioritization
 
 **Description:** Rank the gap register by security impact and dependency order, and sequence the entries into a dated roadmap showing when each capability is expected to be in place.
 
@@ -137,7 +137,7 @@ Planning, Requirements, and Design covers the work that has to be finished befor
 
 Where the program has populated the metadata schema across its tailored outcomes, this roadmap is the Application domain's own input to the sequencing and phasing decisions the Security Implementation Plan makes rather than a competing artifact.
 
-#### AP-1.1.4 Resourcing and Budget Planning for Gap Closure
+#### AP-1.1.4: Resourcing and Budget Planning for Gap Closure
 
 **Description:** Determine the staffing, tooling, and licensing each roadmap item requires, and establish a discrete application security line item in the program's budget submission to fund it.
 
@@ -159,7 +159,7 @@ Where the program has populated the metadata schema across its tailored outcomes
 
 Its Cost rating reflects the planning work itself, not the funding it allocates: the cost of the capabilities being funded is carried by the activities that build them. The annual cadence follows the program's budget cycle, so the roadmap has to be current before the submission window rather than after it.
 
-### AP-1.2 Application Intake and Onboarding
+### AP-1.2: Application Intake and Onboarding
 
 **Description:** Security requirements and threat models, and their vendor-product counterparts, attach only to projects the program knows exist, and Application Intake and Onboarding is the front door that establishes that knowledge before any design or deployment work begins. Stand up a single intake path through which a team proposes a new application, a major addition to an existing one, or the deployment of a self-hosted third-party or COTS product, capture the purpose, the accountable owner and sponsor, whether the team is building the software or acquiring it, and the team's own account of the data, exposure, and regulatory scope involved, and review the request into an approved, provisionally registered project. Keep the record deliberately thin: it is the trigger that starts the per-project work of this capability, not the authoritative inventory entry or the formal classification that later stages produce.
 
@@ -179,7 +179,7 @@ Its Cost rating reflects the planning work itself, not the funding it allocates:
 
 **Security Impact:** Moderate
 
-#### AP-1.2.1 Intake Request Submission and Initial Project Registration
+#### AP-1.2.1: Intake Request Submission and Initial Project Registration
 
 **Description:** Establish a single submission path through which a team proposes a new application, a major addition to an existing one, or the deployment of a self-hosted third-party or COTS product, recording the application's purpose, whether it is being built by the program or acquired and deployed as a vendor product, the named application owner and program sponsor accountable for its security, and the expected delivery timeline as a provisional project record.
 
@@ -203,7 +203,7 @@ A single path is the substance of the deliverable: a program with several inform
 
 The record opened here is provisional and holds only what is known before design begins, deliberately far short of the authoritative inventory entry Application Registration and Inventory Logging creates at fielding.
 
-#### AP-1.2.2 Self-Reported Data Sensitivity, Exposure, and Regulatory Scope Questionnaire
+#### AP-1.2.2: Self-Reported Data Sensitivity, Exposure, and Regulatory Scope Questionnaire
 
 **Description:** Have the requesting team answer a short, fixed questionnaire covering the kinds of data the application is expected to handle, the networks and user populations it will be reachable from, and any regulatory or contractual scope it falls under, and attach the answers to the intake record as self-reported, unverified input.
 
@@ -225,7 +225,7 @@ The record opened here is provisional and holds only what is known before design
 
 Marking the answers unverified on the record is what keeps a convenient early guess from being read months later as an authoritative classification. This activity is Level 2 rather than Level 1 because it carries no control claim of its own and its consumer, Application Threat Modeling's Risk-Based Threat Modeling Scoping and Triage, is itself Level 2: the mandatory floor is that a threat model exists and is reviewed at the design-review gate, which holds whatever a team reported at intake, so the questionnaire improves how well that effort is aimed rather than whether it happens at all.
 
-#### AP-1.2.3 Intake Review and Onboarding Approval
+#### AP-1.2.3: Intake Review and Onboarding Approval
 
 **Description:** Review each submitted request with the PMO ISSE, confirm that the ownership and reported scope are complete and plausible enough to plan against, and record an approval, a rejection, or a request for more information as the decision that admits the project into the secure development lifecycle.
 
@@ -247,7 +247,7 @@ Marking the answers unverified on the record is what keeps a convenient early gu
 
 Review turnaround is the design constraint that decides whether the front door is used: a decision returned in days is a step teams take, and one that takes weeks is an obstacle teams route around by starting work and asking afterward, which is the exact failure this outcome exists to prevent. Approval here admits a project into the lifecycle and is not an authorization decision, which remains the AO's under the RMF and JSIG process the introduction's Relationship to RMF section describes.
 
-#### AP-1.2.4 Routing and Handoff to Downstream Security Work
+#### AP-1.2.4: Routing and Handoff to Downstream Security Work
 
 **Description:** On approval, have the intake tooling open linked, tracked items for the project's downstream security work, routing a program-built application to Security Requirements Definition and Application Threat Modeling and routing the deployment of a self-hosted third-party or COTS product to Governance's Vendor Security Risk Assessment, Application Threat Modeling's COTS/Third-Party Integration Boundary Threat Modeling, and Secure Application Baselines and Vulnerability and Patch Management instead, assign them to the named owner, and carry the intake record and questionnaire answers forward as their input.
 
@@ -269,7 +269,7 @@ Review turnaround is the design constraint that decides whether the front door i
 
 The branch on the posture recorded at Intake Request Submission and Initial Project Registration exists because Security Requirements Definition assumes a team is designing or writing the software and has no control-derived requirement to trace when the "project" is instead standing up a vendor-supplied product the program did not write. For that posture, the question of whether the vendor itself can be trusted is Governance's Vendor Security Risk Assessment's, the question of what trust boundaries and data flows the program's own integration work creates around the product is Application Threat Modeling's COTS/Third-Party Integration Boundary Threat Modeling, and the question of how the deployed instance is configured and kept patched is Secure Application Baselines' (Baseline Configuration Standards) and Vulnerability and Patch Management's (Configuration Policy Orchestration), both in this domain; routing there instead of to requirements definition is a correction to where the work already lives, not a new mechanism, so this activity's only added responsibility is recognizing the posture and opening the tracked items against the right destinations.
 
-### AP-1.3 Security Requirements Definition
+### AP-1.3: Security Requirements Definition
 
 **Description:** Security Requirements Definition converts the AO-tailored control set into application-level requirements a developer can implement and a tester can verify, so that a team building to the requirements is building to the controls without ever reading the SABER. Trace each applicable control to one or more concrete requirements, specify the non-functional security behavior the application must exhibit, check the resulting set against the threats Application Threat Modeling identifies, and baseline it under formal sign-off before design proceeds. The approved requirements baseline, rather than this framework, is what the performer's design and test artifacts are written against.
 
@@ -292,7 +292,7 @@ The branch on the posture recorded at Intake Request Submission and Initial Proj
 
 **Security Impact:** High
 
-#### AP-1.3.1 Control-to-Requirement Traceability Mapping
+#### AP-1.3.1: Control-to-Requirement Traceability Mapping
 
 **Description:** Trace each control in the AO-tailored baseline that an application implements to one or more numbered application requirements, and maintain the mapping so that a control with no requirement standing behind it is visible.
 
@@ -314,7 +314,7 @@ The branch on the posture recorded at Intake Request Submission and Initial Proj
 
 It records design intent and is not the program's Security Controls Traceability Matrix, which remains the evidentiary record maintained alongside the SSP. The event-driven cadence is triggered by a change to the tailored baseline or to the application's control allocation, not by a calendar.
 
-#### AP-1.3.2 Non-Functional Security Requirements Definition
+#### AP-1.3.2: Non-Functional Security Requirements Definition
 
 **Description:** Specify the authentication, authorization, session management, input validation, output encoding, logging, and cryptographic behavior the application must exhibit, in terms concrete enough that a test case can be written directly from each requirement.
 
@@ -338,7 +338,7 @@ Requirements in this set are written to consume the identity, cryptographic, and
 
 The logging requirements are drawn from the Operate pillar's Web Application Activities Logging, whose event set (authorization denials, privilege changes made inside the application, and the state-changing transactions themselves) is the one an investigation actually asks for, so the application's logging requirement points at that outcome rather than reinventing an event list per application.
 
-#### AP-1.3.3 Requirements Validation Against Threat Model
+#### AP-1.3.3: Requirements Validation Against Threat Model
 
 **Description:** Check the drafted requirement set against the threats and design weaknesses Application Threat Modeling produced, and add or revise requirements wherever a modeled threat has no requirement that mitigates it.
 
@@ -360,7 +360,7 @@ The logging requirements are drawn from the Operate pillar's Web Application Act
 
 Validation is what catches the requirements a control-derived set will never contain, since the tailored baseline describes obligations the program owes while a threat model describes what an adversary would actually attempt against this specific design. It re-runs whenever a threat model is revised, which is why the cadence is event-driven rather than tied to the requirements drafting effort.
 
-#### AP-1.3.4 Security Requirements Sign-Off and Baseline
+#### AP-1.3.4: Security Requirements Sign-Off and Baseline
 
 **Description:** Route the completed requirement set through PMO ISSE and stakeholder review, secure the accountable authority's approval, and place the approved set under version control as the baseline that subsequent design work is measured against.
 
@@ -380,7 +380,7 @@ Validation is what catches the requirements a control-derived set will never con
 
 **Supplemental Guidance:** Baselining matters more than the signature itself, because an unbaselined requirement set silently loses requirements under schedule pressure and leaves no record that it did. Once baselined, a change to a security requirement is a tracked change with an approver rather than an edit, which is what lets a later assessor establish that a control the design was supposed to satisfy was not quietly dropped during development.
 
-### AP-1.4 Application Threat Modeling
+### AP-1.4: Application Threat Modeling
 
 **Description:** Application Threat Modeling stands up the practice through which design weaknesses are found by reasoning about the architecture rather than by scanning code that has already committed to them. Select and document a modeling methodology, deploy the tooling that supports it, triage each new project's required rigor from its data classification and exposure at initiation, require a threat model as a condition of passing design review, and route every accepted finding into the development backlog as a tracked item. Grow the practice beyond the security team through trained champions embedded in development teams, so that design review does not stall waiting on a security engineer. Extend the same reasoning to a self-hosted third-party or COTS deployment's integration surface, modeling the trust boundaries and data flows the program builds around a product it did not design without reasoning about the product's own internals.
 
@@ -405,7 +405,7 @@ Validation is what catches the requirements a control-derived set will never con
 
 **Security Impact:** High
 
-#### AP-1.4.1 Threat Modeling Methodology Standardization
+#### AP-1.4.1: Threat Modeling Methodology Standardization
 
 **Description:** Select one threat modeling methodology such as STRIDE or PASTA, document how it is applied and what a completed model must contain, and require teams to draw on the program's library of prior models rather than starting from a blank page.
 
@@ -427,7 +427,7 @@ Validation is what catches the requirements a control-derived set will never con
 
 Which methodology is chosen matters far less than that one is chosen and applied consistently, since models built under different methods cannot be compared to each other or reviewed against a common standard. The completeness standard is the substantive half of the deliverable: naming the trust boundaries, data flows, external entities, and assumptions a model must document is what keeps the design-review gate from being satisfied by a diagram with no analysis behind it.
 
-#### AP-1.4.2 Threat Modeling Tool Selection and Deployment
+#### AP-1.4.2: Threat Modeling Tool Selection and Deployment
 
 **Description:** Evaluate and deploy the threat modeling tooling that supports the chosen methodology, including a model repository that stores completed models as versioned, machine-readable artifacts in source control alongside the architecture documentation they describe, and make the tooling reachable from every environment in which design work is performed.
 
@@ -449,7 +449,7 @@ Which methodology is chosen matters far less than that one is chosen and applied
 
 Storing completed models as versioned, structured artifacts rather than static diagrams is what makes them machine-readable: Threat Model Staleness Check's Architecture-Change-to-Threat-Model Diffing depends on a model of record it can diff against, and a model that exists only as an image in a document cannot serve that purpose. This is Level 2 rather than Level 1 because the mandatory obligation is that threat models exist and are reviewed at the design gate, which a documented template can satisfy, while dedicated tooling makes the practice scale.
 
-#### AP-1.4.3 Risk-Based Threat Modeling Scoping and Triage
+#### AP-1.4.3: Risk-Based Threat Modeling Scoping and Triage
 
 **Description:** Assess each new application's data classification, external exposure, and regulatory scope at project initiation, and use that assessment to scale the required threat-modeling rigor and route the project to the appropriate review checkpoint.
 
@@ -471,7 +471,7 @@ Storing completed models as versioned, structured artifacts rather than static d
 
 What triage varies is how that requirement is met, sizing the review checkpoint, a self-service session a trained champion facilitates versus a security-engineering-led deep dive, to the risk the project actually carries, so a low-classification internal tool with no external exposure does not consume the same review bandwidth as a system handling the program's most sensitive data or exposed across an external boundary. The assessment runs at project initiation, ahead of the design work Threat Modeling Methodology Standardization's process governs, and its output determines which review path Threat Model Creation at Design-Review Gate routes the project through.
 
-#### AP-1.4.4 Threat Model Creation at Design-Review Gate
+#### AP-1.4.4: Threat Model Creation at Design-Review Gate
 
 **Description:** Make a completed, reviewed threat model a condition of passing the design review gate for every new application and for every change to an existing application's trust boundaries, authentication paths, or data flows.
 
@@ -493,7 +493,7 @@ What triage varies is how that requirement is met, sizing the review checkpoint,
 
 Scoping the trigger to trust boundary, authentication, and data flow changes rather than to every change keeps the gate proportionate, since a change that touches none of those three does not alter the model's conclusions.
 
-#### AP-1.4.5 COTS/Third-Party Integration Boundary Threat Modeling
+#### AP-1.4.5: COTS/Third-Party Integration Boundary Threat Modeling
 
 **Description:** Model the trust boundaries, data flows, and failure modes of the connections the program builds around a self-hosted third-party or COTS deployment routed here by Application Intake and Onboarding, covering identity federation, first-party API calls into the product, data exchanged with program-owned stores, and its network path, while treating the product's own internal design as an opaque boundary this activity does not reason about.
 
@@ -517,7 +517,7 @@ Findings this activity accepts are converted the same way as any other model's, 
 
 This is the only activity under this outcome that reaches Self-Hosted Third-Party Application (COTS); the outcome's Affected Components is the union across its activities, and the outcome's other seven activities remain scoped to First-Party/Custom Application Code.
 
-#### AP-1.4.6 Automated/AI-Assisted Threat Model Generation
+#### AP-1.4.6: Automated/AI-Assisted Threat Model Generation
 
 **Description:** Generate draft threat models automatically from the program's architecture diagrams, data flow definitions, and design documents, and route each draft to a human reviewer for correction and acceptance before it is treated as the design's model.
 
@@ -539,7 +539,7 @@ This is the only activity under this outcome that reaches Self-Hosted Third-Part
 
 Applicability is narrower than the outcome's Deployment Type suggests: an air-gapped program needs an accredited model hosted inside the enclave, and where none is available this activity is deferred while the outcome's other activities proceed unaffected.
 
-#### AP-1.4.7 Threat-Model-Finding-to-Backlog Conversion
+#### AP-1.4.7: Threat-Model-Finding-to-Backlog Conversion
 
 **Description:** Convert every accepted threat model finding into a tracked backlog item carrying an owner, a severity, and a remediation target date, rather than leaving it recorded only inside the model.
 
@@ -561,7 +561,7 @@ Applicability is narrower than the outcome's Deployment Type suggests: an air-ga
 
 Findings that call for a change in what the application must do, rather than in how it is built, are also routed to Security Requirements Definition, where they are reconciled against the requirements baseline through Requirements Validation Against Threat Model.
 
-#### AP-1.4.8 Security Champion Program for Threat Modeling
+#### AP-1.4.8: Security Champion Program for Threat Modeling
 
 **Description:** Train and designate a security champion on each development team to facilitate threat modeling sessions and perform first-pass model review, escalating to security engineering only the cases the champion is not equipped to judge.
 
@@ -583,11 +583,11 @@ Findings that call for a change in what the application must do, rather than in 
 
 Escalation criteria are the part to get right: the champion's authority should stop at designs introducing new trust boundaries, new external interfaces, or new handling of the program's most sensitive data, which stay with security engineering. Champion designation is a defined role with allocated time rather than a title added to an existing workload, and the role-based training that qualifies a champion is delivered through the Manage pillar's training program rather than duplicated here.
 
-## AP-2 Development and Continuous Integration
+## AP-2: Development and Continuous Integration
 
 Development and Continuous Integration is where the design decisions of the preceding stage become conditions that every commit and every build has to satisfy. Its outcomes install the scanning, gating, signing, and attestation machinery inside the pipeline so that a flaw, an embedded secret, a vulnerable dependency, or an unhardened image is caught while the artifact is still being assembled rather than after it is fielded. The capability also hardens the pipeline itself, on the reasoning that a build system an adversary can reach compromises every artifact it produces no matter how carefully the source was reviewed.
 
-### AP-2.1 IDE Security Tools
+### AP-2.1: IDE Security Tools
 
 **Description:** IDE Security Tools puts static analysis in front of the developer at the moment code is written, where a flaw costs minutes to fix instead of a pipeline cycle. Select and roll out the security plugins that cover the program's supported development environments, deploy the assistant that flags vulnerable patterns inline and proposes a correction alongside each flag, and define how a developer dispositions a finding without leaving the editor. Treat what this layer catches as a reduction in what reaches the pipeline rather than as a substitute for the authoritative scan SAST performs.
 
@@ -607,7 +607,7 @@ Development and Continuous Integration is where the design decisions of the prec
 
 **Security Impact:** Moderate
 
-#### AP-2.1.1 IDE Plugin/Tool Selection and Rollout
+#### AP-2.1.1: IDE Plugin/Tool Selection and Rollout
 
 **Description:** Evaluate the security plugins available for the program's supported development environments, select the set that covers the languages and frameworks actually in use, and distribute them through the managed workstation configuration developers already receive.
 
@@ -627,7 +627,7 @@ Development and Continuous Integration is where the design decisions of the prec
 
 **Supplemental Guidance:** Distribution through managed configuration rather than developer self-installation is what makes coverage measurable, since an optional plugin installed by part of a team produces an analysis surface nobody can characterize. Language and framework coverage is the selection criterion that outweighs the rest, because a plugin blind to the program's primary language contributes nothing regardless of how it rates on other grounds.
 
-#### AP-2.1.2 AI-Powered Code Security Assistant Deployment
+#### AP-2.1.2: AI-Powered Code Security Assistant Deployment
 
 **Description:** Deploy the AI-assisted code security assistant into the developer's editor so that vulnerable patterns are flagged inline as code is typed and a candidate remediation is offered with each flag.
 
@@ -649,7 +649,7 @@ Development and Continuous Integration is where the design decisions of the prec
 
 Applicability is narrower than the outcome's Deployment Type suggests: an assistant backed by a vendor-hosted model cannot reach an air-gapped enclave, so a program operating there either stands up an accredited in-enclave deployment or defers this activity while the outcome's others proceed. It is Level 3 because the mandatory static analysis obligation is met in the pipeline by SAST.
 
-#### AP-2.1.3 Developer Real-Time Finding Triage Workflow
+#### AP-2.1.3: Developer Real-Time Finding Triage Workflow
 
 **Description:** Define how a developer confirms, fixes, or dismisses an inline finding, and require that every dismissal be recorded with a stated reason rather than silently cleared from the editor.
 
@@ -669,7 +669,7 @@ Applicability is narrower than the outcome's Deployment Type suggests: an assist
 
 **Supplemental Guidance:** Recorded dismissals are what make the ruleset improvable, because a rule dismissed by every developer who encounters it is a false-positive source that belongs in SAST's tuning baseline instead of in front of the next developer. The workflow deliberately stops at disposition and does not create a tracked remediation item, since a finding significant enough to track will surface again in the pipeline scan that does carry a gate.
 
-### AP-2.2 Secure Coding Standards and Build Hardening
+### AP-2.2: Secure Coding Standards and Build Hardening
 
 **Description:** Secure Coding Standards and Build Hardening states how the program writes and compiles software before any scanner is asked to judge the result, on the reasoning that a flaw a standard prevents costs less than a flaw a gate catches. Publish the coding standard governing approved languages and frameworks, the functions and interfaces developers may not call, and the required patterns for the flaw classes that recur in the program's stack; maintain the vetted component set and project templates a team starts from so the secure configuration is the default rather than a step someone remembered; and require the compiler and linker exploit-mitigation settings that make a residual memory-safety defect harder to weaponize. What this outcome produces is the criteria the scanning outcomes tune against, not a restatement of what they already report. The banned-function list is the part of the standard that becomes enforceable rather than aspirational, because it converts directly into SAST rules and into the criteria Adversarial Code Review applies, and a standard carrying no such list produces no evidence that anyone followed it.
 
@@ -691,7 +691,7 @@ Applicability is narrower than the outcome's Deployment Type suggests: an assist
 
 **Security Impact:** High
 
-#### AP-2.2.1 Secure Coding Standard Definition
+#### AP-2.2.1: Secure Coding Standard Definition
 
 **Description:** Publish the program's secure coding standard covering the approved languages and frameworks, the functions, interfaces, and language constructs developers are prohibited from calling, and the required patterns for the flaw classes the program's stack produces, and revise it against what the scanning outcomes actually report.
 
@@ -713,7 +713,7 @@ Applicability is narrower than the outcome's Deployment Type suggests: an assist
 
 The annual review is driven by the period's findings rather than by the calendar alone, since a flaw class recurring across teams is a missing standard entry, and the standard is the only place where fixing it once fixes it everywhere. It is not tagged Automate because the deliverable is the written standard, with enforcement held by the SAST ruleset and the review criteria downstream.
 
-#### AP-2.2.2 Approved Component and Paved-Road Template Catalog
+#### AP-2.2.2: Approved Component and Paved-Road Template Catalog
 
 **Description:** Maintain the vetted library set and preconfigured project templates carrying the program's authentication, cryptography, input validation, and logging defaults already wired in, and publish them as the starting point every new service is scaffolded from.
 
@@ -735,7 +735,7 @@ The annual review is driven by the period's findings rather than by the calendar
 
 The catalog decays faster than the standard does, which is why the cadence is quarterly and why an entry that has fallen behind its upstream is worse than no entry at all: a team that adopted it inherits a vulnerability it never chose. Cryptographic primitives are drawn from the program's approved algorithms and key management arrangements rather than selected per project, so the catalog points at those rather than restating them. It is Level 2 because the mandatory obligation is that the standard exist and be followed, which a team can satisfy without a template to start from.
 
-#### AP-2.2.3 Compiler and Linker Hardening Flag Enforcement
+#### AP-2.2.3: Compiler and Linker Hardening Flag Enforcement
 
 **Description:** Require the exploit-mitigation compiler and linker settings on every build that produces native code, covering stack protectors, fortified source functions, full relocation read-only, position-independent executables, and the platform's control-flow integrity instrumentation, and fail the build when a produced binary does not carry them.
 
@@ -757,7 +757,7 @@ The catalog decays faster than the standard does, which is why the cadence is qu
 
 Where the program builds in a memory-safe language the applicable settings are narrower but not empty, since the runtime, its native extensions, and any linked system library still pass through a compiler the program controls. A target that cannot accept a setting is recorded as a deviation with its reason under the same waiver discipline Hardening Exception and Waiver Tracking applies to the container benchmark rather than silently dropped from the check. It is tagged Automate because the verification and the resulting build failure follow without a human inspecting each artifact.
 
-### AP-2.3 SAST
+### AP-2.3: SAST
 
 **Description:** SAST is the authoritative static analysis of the program's source, run inside the pipeline where its results are reproducible and its verdict can stop a build. Integrate the scanner into the CI workflow so that every commit and merge request is analyzed, tune the ruleset against the program's languages and frameworks until the output is credible enough to act on, and set the severity thresholds at which a build fails rather than warns. The retained results this outcome produces are the documented static code analysis the program's developer testing obligations rest on.
 
@@ -778,7 +778,7 @@ Where the program builds in a memory-safe language the applicable settings are n
 
 **Security Impact:** High
 
-#### AP-2.3.1 SAST Tool Integration Into CI Pipeline
+#### AP-2.3.1: SAST Tool Integration Into CI Pipeline
 
 **Description:** Wire the static analysis scanner into the CI workflow so that it runs automatically against every commit and merge request, publishing its findings to the pipeline result the developer already reads.
 
@@ -798,7 +798,7 @@ Where the program builds in a memory-safe language the applicable settings are n
 
 **Supplemental Guidance:** This activity carries the outcome's SA-11(1) and SA-15(7) (partial) mappings, since the scan the pipeline runs is what produces the documented analysis both citations rest on. Publishing findings into the pipeline result rather than a separate console is a deliberate choice: a finding a developer has to log into another tool to see is a finding that waits until someone else notices it.
 
-#### AP-2.3.2 Rule/Ruleset Tuning and False-Positive Baseline
+#### AP-2.3.2: Rule/Ruleset Tuning and False-Positive Baseline
 
 **Description:** Tune the scanner's ruleset to the program's languages, frameworks, and coding patterns, and record each confirmed false positive in a reviewed baseline so that it is suppressed with justification rather than ignored by habit.
 
@@ -820,7 +820,7 @@ Where the program builds in a memory-safe language the applicable settings are n
 
 It is not tagged Automate because tuning a ruleset and adjudicating false positives is analytic judgment applied to the tool's output rather than a check the tool performs. The quarterly cadence keeps the baseline aligned with the codebase as frameworks and patterns change, with off-cycle revision expected whenever the scanner's rule content is updated.
 
-#### AP-2.3.3 Build-Gate Threshold Enforcement
+#### AP-2.3.3: Build-Gate Threshold Enforcement
 
 **Description:** Set the finding severity and count at which the pipeline fails the build rather than warning, and enforce that threshold automatically so a build carrying findings above it cannot produce a promotable artifact.
 
@@ -842,7 +842,7 @@ It is not tagged Automate because tuning a ruleset and adjudicating false positi
 
 It is tagged Automate because the gate blocks the build without a human deciding each time, which is the enforcement step tuning alone does not provide.
 
-### AP-2.4 Secret Scanning
+### AP-2.4: Secret Scanning
 
 **Description:** Secret Scanning keeps credentials out of the program's source at four separate points: before a commit is created, when the push reaches the server, when the pipeline evaluates it, and retroactively across everything already committed. Deploy the scanner into the CI workflow so that no merge carries a detected secret forward, refuse the push at the server so that a matched credential never lands in server-side history, sweep the full repository history and drive every historical exposure to rotation, and enforce pre-commit hooks so that the most common exposures never leave the workstation. Treat a detected secret as compromised from the moment it was written, because history rewriting removes the record and not the exposure.
 
@@ -864,7 +864,7 @@ It is tagged Automate because the gate blocks the build without a human deciding
 
 **Security Impact:** High
 
-#### AP-2.4.1 Secret Scanning Tool Integration Into CI Pipeline
+#### AP-2.4.1: Secret Scanning Tool Integration Into CI Pipeline
 
 **Description:** Integrate the secret scanner into the CI workflow so that every commit and merge request is inspected for credentials, keys, tokens, and connection strings before the change can be merged.
 
@@ -884,7 +884,7 @@ It is tagged Automate because the gate blocks the build without a human deciding
 
 **Supplemental Guidance:** This activity carries the outcome's IA-5(7) (partial) mapping at the point where it is enforceable, since the pipeline can refuse the merge in a way a pre-commit hook running on a developer's own machine cannot. Detection patterns need to cover the program's own credential formats and not only the vendor-recognized ones, because an internally issued token that matches no published pattern is exactly the secret that survives a default configuration.
 
-#### AP-2.4.2 Historical Repository Scan and Remediation
+#### AP-2.4.2: Historical Repository Scan and Remediation
 
 **Description:** Sweep the full commit history of every program repository for secrets committed before scanning was in place, and drive each confirmed exposure to rotation and revocation rather than to deletion from history alone.
 
@@ -908,7 +908,7 @@ It is tagged Automate for the tool-driven sweep across the full history, which r
 
 Effort and duration are set by the remediation half rather than by the scan, since tracing each historical secret to a current owner and coordinating its rotation across a mature codebase is where the work is and the sweep itself finishes in an afternoon.
 
-#### AP-2.4.3 Pre-Commit Hook Enforcement
+#### AP-2.4.3: Pre-Commit Hook Enforcement
 
 **Description:** Distribute and configure pre-commit hooks that scan staged changes on the developer's workstation and refuse the commit when a credential pattern matches, so the most common exposures never reach the server.
 
@@ -930,7 +930,7 @@ Effort and duration are set by the remediation half rather than by the scan, sin
 
 Its value is that it prevents the exposure rather than detecting it, sparing the rotation that a secret reaching the server always requires. The enforceable form of the same prevention is the sibling Server-Side Push Protection, which applies the check where the developer cannot decline it.
 
-#### AP-2.4.4 Server-Side Push Protection
+#### AP-2.4.4: Server-Side Push Protection
 
 **Description:** Enable pre-receive scanning on the source platform so that a push carrying a matched credential pattern is rejected outright, returning the offending commit and path to the developer rather than accepting the objects and reporting on them afterward.
 
@@ -952,7 +952,7 @@ Its value is that it prevents the exposure rather than detecting it, sparing the
 
 The bypass path is the design decision that determines whether this stays a boundary: a per-push override any developer can exercise reduces it to the pre-commit hook with extra latency, so an override is restricted to named approvers, recorded with its justification, and treated as a disclosure requiring rotation unless the match is adjudicated a false positive. Detection patterns are the same set the pipeline scanner uses, maintained once rather than diverging into two rule sets that disagree about what a credential looks like. It is tagged Automate because the platform refuses the push without a human deciding each time.
 
-### AP-2.5 Container Scanning
+### AP-2.5: Container Scanning
 
 **Description:** Container Scanning examines each image the pipeline builds for known-vulnerable operating system packages and application libraries before the image is ever pushed or deployed. Integrate the image scanner into the build so that every layer of every image is analyzed against current vulnerability data, and set the severity thresholds at which the build fails or the push to the trusted registry is refused. This is the pre-deploy half of container vulnerability management, complementing the runtime posture that Device and Infrastructure's compliance scanning and workload protection maintain once the image is running.
 
@@ -973,7 +973,7 @@ The bypass path is the design decision that determines whether this stays a boun
 
 **Security Impact:** High
 
-#### AP-2.5.1 Container Image Vulnerability Scanning Integration
+#### AP-2.5.1: Container Image Vulnerability Scanning Integration
 
 **Description:** Integrate the container image scanner into the build so that every image and every layer it inherits is analyzed against current vulnerability data as part of producing the image, not as a separate step afterward.
 
@@ -993,7 +993,7 @@ The bypass path is the design decision that determines whether this stays a boun
 
 **Supplemental Guidance:** This activity carries the outcome's RA-5 (partial) mapping. Scanning inherited layers rather than only the application layer is what makes the result meaningful, since most of an image's vulnerable surface arrives from the base image the program did not write, which is the same surface Base Image Lineage Report tracks over time.
 
-#### AP-2.5.2 Scan-Gate Threshold Enforcement
+#### AP-2.5.2: Scan-Gate Threshold Enforcement
 
 **Description:** Define the vulnerability severity and count at which an image is refused, and enforce that threshold automatically so a failing image neither completes its build nor reaches the trusted registry.
 
@@ -1015,7 +1015,7 @@ The bypass path is the design decision that determines whether this stays a boun
 
 Where a vulnerability has no available fix, the acceptance is dispositioned through the Exception and Risk Acceptance Workflow (Vulnerability and Patch Management) rather than through a lowered threshold, so that the gate stays a statement of the program's standard rather than of its current worst image. Accepting a vulnerability is a risk decision under RA-7 and not a configuration deviation, which is why it does not route to the waiver record Hardening Exception and Waiver Tracking maintains for departures from the hardening benchmark.
 
-### AP-2.6 Malware Scanning
+### AP-2.6: Malware Scanning
 
 **Description:** A poisoned dependency or a trojanized binary becomes part of a deliverable unless something looks for it, and Malware Scanning is that inspection, applied to build artifacts and fetched packages before the pipeline ships them. Integrate anti-malware scanning of build artifacts and fetched dependencies into the pipeline, and define what happens when something is found: the artifact quarantined, its push to the trusted registry refused, and the security organization notified. This is build-time inspection of what is about to run, separate from the on-host and runtime engines Device and Infrastructure operates against what is already running.
 
@@ -1039,7 +1039,7 @@ Where a vulnerability has no available fix, the acceptance is dispositioned thro
 
 **Security Impact:** High
 
-#### AP-2.6.1 Artifact/Dependency Malware Scanning Integration
+#### AP-2.6.1: Artifact/Dependency Malware Scanning Integration
 
 **Description:** Suppress dependency install-script execution on the build runner and hold newly published package versions behind a proxy-side quarantine for a defined cooldown, and integrate anti-malware scanning of build artifacts and fetched dependencies behind those controls so that every artifact is scanned before publication and every dependency before it is cached for reuse.
 
@@ -1061,7 +1061,7 @@ Where a vulnerability has no available fix, the acceptance is dispositioned thro
 
 That proxy, the cooldown interval, and its exception path are built and owned by Trusted Internal Package Repository rather than defined a second time here, and this activity consumes them as the resolution path its scanning sits behind. Signature and behavioral scanning sits on top of that as detection rather than as the mechanism that stops anything, catching the trojanized binary and the poisoned payload that survives both preventive controls, which is also part of why Ephemeral/Isolated Build Environments treats the runner as untrusted after every job.
 
-#### AP-2.6.2 Quarantine and Alerting Workflow
+#### AP-2.6.2: Quarantine and Alerting Workflow
 
 **Description:** Move any artifact or package flagged as malicious into an isolated quarantine location, fail the build that produced or consumed it and refuse its push to the trusted registry, and alert the security organization with the artifact, its source, and the build that pulled it.
 
@@ -1083,7 +1083,7 @@ That proxy, the cooldown interval, and its exception path are built and owned by
 
 Quarantine rather than deletion preserves the sample the incident response process needs to determine what else consumed the same package, and the alert is routed into the Operate pillar's incident handling rather than resolved inside the pipeline, because a malicious dependency in the build system is an incident and not a failed test. It is tagged Automate for the automatic isolation and notification that follow detection without a human deciding each time; the disposition that follows is human work owned by the incident process.
 
-### AP-2.7 Trusted Internal Package Repository
+### AP-2.7: Trusted Internal Package Repository
 
 **Description:** A package manager resolves a dependency from whatever index its configuration points at, which leaves the resolver rather than the program deciding where the program's software comes from. Stand up the internal proxy every build resolves through, scope the upstream indexes each ecosystem's proxy may draw from, reserve the program's own package namespaces so an internally named package can never be satisfied from a public index, and hold newly published upstream versions behind a cooldown before any build may consume them. This is the single ingress path for language-ecosystem packages, which is what makes the acceptance decisions Dependency Review reaches enforceable rather than advisory.
 
@@ -1107,7 +1107,7 @@ Quarantine rather than deletion preserves the sample the incident response proce
 
 **Security Impact:** High
 
-#### AP-2.7.1 Internal Package Proxy Deployment and Upstream Scoping
+#### AP-2.7.1: Internal Package Proxy Deployment and Upstream Scoping
 
 **Description:** Deploy the internal package proxy for every language ecosystem the program builds in, configure the build environments to resolve exclusively through it, and record the explicit list of upstream indexes each ecosystem's proxy is permitted to fetch from.
 
@@ -1129,7 +1129,7 @@ Quarantine rather than deletion preserves the sample the incident response proce
 
 The permitted upstream list is a documented decision rather than a tool default, since the difference between one curated index and every mirror a package manager will accept is the entire value of the proxy. Ecosystem coverage is where programs come up short, as a proxy standing in front of the primary language while a second ecosystem's builds still reach the public internet leaves the ingress path open at its least-watched point. It is tagged Automate because resolution is enforced by the build environment's configuration rather than by asking developers to point at the right index.
 
-#### AP-2.7.2 Internal Namespace Reservation and Public Fallback Prohibition
+#### AP-2.7.2: Internal Namespace Reservation and Public Fallback Prohibition
 
 **Description:** Reserve the program's own package names and organization scopes in the internal proxy and disable public-index fallback for those namespaces, so that a failed internal resolution returns an error rather than a package a stranger published under the same name.
 
@@ -1151,7 +1151,7 @@ The permitted upstream list is a documented decision rather than a tool default,
 
 The internal names have to be treated as sensitive in their own right, since they leak through published SBOMs, error messages, and committed lockfiles, and a program that relies on the names being unguessable has a secret rather than a control. It is tagged Automate because the prohibition is enforced by the proxy's resolution behavior on every build.
 
-#### AP-2.7.3 Newly Published Version Quarantine Window
+#### AP-2.7.3: Newly Published Version Quarantine Window
 
 **Description:** Hold every upstream version published inside the program's defined cooldown interval in proxy-side quarantine until it has aged past that window, and document the interval and its exception path alongside the program's other gate criteria.
 
@@ -1175,7 +1175,7 @@ The window works on the empirical observation that most typosquatted and account
 
 It is Level 2 because the mandatory obligations are the controlled ingress path and the namespace protection, with the cooldown a timing control layered on top of them, and it is tagged Automate because the hold is applied by the proxy on publication date without a human reviewing each version.
 
-### AP-2.8 Dependency Review
+### AP-2.8: Dependency Review
 
 **Description:** Dependency Review evaluates each third-party component at the moment a developer proposes adding or upgrading it, when substituting a different version still costs nothing. Run automated review against every pull request that changes a dependency manifest, surfacing known-vulnerable versions, and enforce against each change the two acceptance policies this outcome maintains: the licenses the program will accept, settled with program counsel, and the origin evidence a component must carry, set by the PMO ISSE. The decision this outcome makes is whether a component is allowed in at all, distinct from the composition record SBOM Generation and Enrichment produces once it is.
 
@@ -1197,7 +1197,7 @@ It is Level 2 because the mandatory obligations are the controlled ingress path 
 
 **Security Impact:** High
 
-#### AP-2.8.1 Automated Dependency Review Integration
+#### AP-2.8.1: Automated Dependency Review Integration
 
 **Description:** Integrate automated dependency review into the pull request workflow so that any change to a dependency manifest is analyzed and its findings posted to the review before a human approves the merge.
 
@@ -1217,7 +1217,7 @@ It is Level 2 because the mandatory obligations are the controlled ingress path 
 
 **Supplemental Guidance:** This activity carries the outcome's RA-5 and SR-5(2) (partial) mappings, performing the pre-acceptance assessment at the one moment the reviewer is already looking at the change. Reviewing the transitive graph rather than only the directly declared dependency is what gives the check its value, since the component a developer adds is rarely the one that carries the vulnerability.
 
-#### AP-2.8.2 License Acceptance Policy Definition
+#### AP-2.8.2: License Acceptance Policy Definition
 
 **Description:** Settle with program counsel which software licenses the program accepts outright, which it refuses, and which require a case-by-case determination, and record the resulting list as the license criterion the review gate evaluates every dependency against.
 
@@ -1239,7 +1239,7 @@ It is Level 2 because the mandatory obligations are the controlled ingress path 
 
 The categories worth naming explicitly are the ones a reviewer will otherwise decide alone under release pressure: strong copyleft in a distributed artifact, licenses whose terms depend on whether the software is conveyed or merely operated, dual-licensed components whose permissive option carries conditions, and components published with no license statement at all, which is the refusal case most often mistaken for a permissive one. It is not tagged Automate because the deliverable is the policy decision itself, following the same separation the framework draws elsewhere between defining compliance criteria and the tool-driven evaluation of them; enforcement runs through Automated Dependency Review Integration.
 
-#### AP-2.8.3 Component Provenance Admissibility Criteria
+#### AP-2.8.3: Component Provenance Admissibility Criteria
 
 **Description:** Define the origin, publisher, and repository evidence a third-party component must carry before it may be accepted, express each criterion as a threshold the review gate can evaluate rather than a judgment call, and record the criteria and their exception path alongside the program's other gate conditions.
 
@@ -1263,7 +1263,7 @@ Each threshold needs a recorded number and a recorded exception path, because a 
 
 The criteria govern what a component's declared origin must satisfy and not what the program's own build produced, the provenance record for that being owned by SBOM Generation and Enrichment and Build Provenance and Attestation (SLSA). The cadence is semi-annual rather than annual because the signals these thresholds rest on, scorecard tooling, attestation formats, and ecosystem publishing practice, move faster than a license set does. It is not tagged Automate because the deliverable is the criteria themselves, with their per-dependency evaluation running through Automated Dependency Review Integration.
 
-### AP-2.9 External Runtime Service and Client-Side Code Governance
+### AP-2.9: External Runtime Service and Client-Side Code Governance
 
 **Description:** Build-time component review governs what the program compiles in and says nothing about the third parties an application reaches once it is running. Record every external service the fielded application depends on at request time, covering the commercial APIs, identity providers, payment, geolocation, and analytics endpoints it calls, together with what the application sends each one and where that provider is permitted to process and store it; then govern the externally hosted code the application causes a browser to execute on its behalf, pinning each included script to a verified digest and refusing execution when the served bytes change. A dependency the program never compiled is still a dependency that can change under it without a build. This outcome does not reopen the domain's exclusion of client-side, mobile, and thick-client application security: what it governs is the reference the program's own server emits, the integrity attribute attached to it, and the source policy that server declares, all properties of the page a server-side application serves, while on-device protection of local data, certificate pinning, anti-tamper, and reverse-engineering resistance stay outside the domain.
 
@@ -1287,7 +1287,7 @@ The criteria govern what a component's declared origin must satisfy and not what
 
 **Security Impact:** High
 
-#### AP-2.9.1 External Runtime Service Dependency Inventory and Governance
+#### AP-2.9.1: External Runtime Service Dependency Inventory and Governance
 
 **Description:** Record each external service the application calls at runtime with its owner, the purpose of the call, the data classes transmitted to it, the credential it authenticates with, and the residency, retention, and incident-notification terms the provider is held to, and require an entry to exist before a new external dependency reaches a fielded release.
 
@@ -1309,7 +1309,7 @@ The criteria govern what a component's declared origin must satisfy and not what
 
 The entry is reconciled against the network egress the Network and Environment domain permits, so a service in this inventory with no corresponding allowed destination, or an allowed destination with no entry here, is a finding in one direction or the other. It is not tagged Automate because the deliverable is the recorded governance decision, with the credential handling and the egress enforcement owned elsewhere.
 
-#### AP-2.9.2 Client-Side Script Integrity and Third-Party Tag Control
+#### AP-2.9.2: Client-Side Script Integrity and Third-Party Tag Control
 
 **Description:** Pin every externally hosted script the application includes to a verified digest through subresource integrity, restrict the sources a browser may load executable content from through the content security policy the runtime baseline requires, and refuse to serve a release that references an externally hosted script carrying neither.
 
@@ -1333,7 +1333,7 @@ Self-hosting the script is strictly stronger than pinning it, because it moves t
 
 It is Level 2 because a program whose application serves no externally hosted client-side code satisfies the outcome through the inventory alone and records that architectural fact, and it is tagged Automate because the release check and the browser-side refusal both execute without a reviewer inspecting each page.
 
-### AP-2.10 Adversarial Code Review
+### AP-2.10: Adversarial Code Review
 
 **Description:** Adversarial Code Review applies human judgment to the changes no scanner will reason about correctly, reading high-risk code the way an attacker would rather than checking it against a rule set. Define the review process and who performs it, establish objective criteria for which changes qualify as high-risk enough to require it, and track every finding through to a verified fix. The review itself is the manual counterpart to the automated analysis the rest of this capability performs, and it exists because authorization logic, cryptographic use, and trust boundary handling fail in ways that pattern matching does not detect.
 
@@ -1352,7 +1352,7 @@ It is Level 2 because a program whose application serves no externally hosted cl
 
 **Security Impact:** High
 
-#### AP-2.10.1 Adversarial/Red-Team Code Review Process Definition
+#### AP-2.10.1: Adversarial/Red-Team Code Review Process Definition
 
 **Description:** Document how an adversarial code review is conducted, who is qualified to perform it, what the reviewer is expected to attempt against the change, and what a completed review must record.
 
@@ -1374,7 +1374,7 @@ It is Level 2 because a program whose application serves no externally hosted cl
 
 The record a review produces should state what was attempted and found sound as well as what failed, since a review that documents only findings cannot later demonstrate coverage.
 
-#### AP-2.10.2 High-Risk Change Identification Criteria
+#### AP-2.10.2: High-Risk Change Identification Criteria
 
 **Description:** Establish objective, checkable criteria for which changes require adversarial review, naming the code paths, data classes, and design surfaces that qualify, and document them alongside the review process.
 
@@ -1396,7 +1396,7 @@ The record a review produces should state what was attempted and found sound as 
 
 Authentication and authorization logic, cryptographic operations, deserialization and parsing of untrusted input, changes that cross a trust boundary the threat model names, and anything touching the program's most sensitive data classes are the durable qualifying categories; the criteria should be checkable from the change itself rather than requiring a judgment call about whether the reviewer has time. Criteria are revisited annually and whenever a threat model revision introduces a new trust boundary.
 
-#### AP-2.10.3 AI-Assisted Adversarial Analysis Generation
+#### AP-2.10.3: AI-Assisted Adversarial Analysis Generation
 
 **Description:** Run an AI agent across each change that meets the high-risk criteria to produce a written adversarial analysis of the complete change set, and deliver that analysis to the human reviewer as preparatory input rather than as the review itself.
 
@@ -1420,7 +1420,7 @@ The failure mode to design against is a reviewer who reads the generated analysi
 
 Applicability is narrower than the outcome's Deployment Type suggests, since submitting program source to a model requires an accredited in-enclave deployment in an air-gapped environment and may be limited by the program's data handling rules regardless of environment; where neither condition can be met the activity is deferred while the outcome's other three proceed unaffected. It is Level 3 because the mandatory manual review obligation is fully met without it.
 
-#### AP-2.10.4 Findings Tracking and Remediation
+#### AP-2.10.4: Findings Tracking and Remediation
 
 **Description:** Convert every accepted adversarial review finding into a tracked item with an owner, a severity, and a target date, and verify the fix by re-review rather than closing the item on the developer's assertion.
 
@@ -1442,7 +1442,7 @@ Applicability is narrower than the outcome's Deployment Type suggests, since sub
 
 Re-review closure is what distinguishes this from ordinary defect tracking, because an adversarial finding is usually a reasoning error and a plausible-looking fix can leave the underlying assumption intact.
 
-### AP-2.11 SBOM Generation and Enrichment
+### AP-2.11: SBOM Generation and Enrichment
 
 **Description:** SBOM Generation and Enrichment produces the authoritative record of what the program's own software is actually made of, emitted by the build that assembled it rather than reconstructed afterward. Generate a machine-readable bill of materials for every build in a standard format, correlate its component list against vulnerability and license data so the record answers questions rather than merely listing names, and store and distribute it so downstream consumers and assessors can retrieve the SBOM for any given artifact. An SBOM generated anywhere other than the build that produced the artifact is an assertion about the software rather than a record of it. This is the produced side of the bill of materials pairing, with the consumed side, covering software the program acquires rather than builds, owned by Vendor SBOM Intake.
 
@@ -1464,7 +1464,7 @@ Re-review closure is what distinguishes this from ordinary defect tracking, beca
 
 **Security Impact:** High
 
-#### AP-2.11.1 Automated SBOM Generation in Build Pipeline
+#### AP-2.11.1: Automated SBOM Generation in Build Pipeline
 
 **Description:** Emit a machine-readable bill of materials in a standard format as an output of every build, capturing the resolved component set and versions the build actually used rather than the ones the manifest declared.
 
@@ -1486,7 +1486,7 @@ Re-review closure is what distinguishes this from ordinary defect tracking, beca
 
 Format choice should follow whatever the program's consumers and the Government customer can ingest, since an SBOM in a format nobody downstream parses satisfies the letter of the requirement and none of its purpose.
 
-#### AP-2.11.2 SBOM Enrichment
+#### AP-2.11.2: SBOM Enrichment
 
 **Description:** Correlate each generated bill of materials against vulnerability and license data sources so that the record carries the known exposures and license obligations of its components rather than component names alone.
 
@@ -1508,7 +1508,7 @@ Format choice should follow whatever the program's consumers and the Government 
 
 Re-correlating stored SBOMs as new vulnerability data is published is the part that carries lasting value, since a component judged clean at build time does not stay clean. It is Level 2 because the mandatory obligation is that an accurate bill of materials exists, which generation alone satisfies.
 
-#### AP-2.11.3 Vulnerability Exploitability eXchange (VEX) Statement Production
+#### AP-2.11.3: Vulnerability Exploitability eXchange (VEX) Statement Production
 
 **Description:** Record the program's exploitability determination for each vulnerability the enrichment correlation matches against a component the program ships, and publish the result as a machine-readable exploitability statement keyed to the same artifact digest the bill of materials describes.
 
@@ -1532,7 +1532,7 @@ A statement says which status applies to a specific vulnerability in a specific 
 
 A not-affected justification rests on a configuration and a call graph a later release can change, so each statement is bound to an artifact digest and re-decided rather than inherited by the next build. It is not tagged Automate because the determination is a reachability and configuration judgment, with only its emission and distribution riding the machinery the sibling activities already build.
 
-#### AP-2.11.4 SBOM Storage and Distribution
+#### AP-2.11.4: SBOM Storage and Distribution
 
 **Description:** Store every generated bill of materials in a retrievable repository keyed to the artifact it describes, and establish how it is distributed to the Government customer, downstream consumers, and assessors on request.
 
@@ -1554,7 +1554,7 @@ A not-affected justification rests on a configuration and a call graph a later r
 
 Retention needs to outlast the artifact's deployment, because the question an SBOM answers most often arrives after the software has been in the field for some time. It is not tagged Automate because the deliverable is the repository and distribution path itself rather than a check or gate that replaces manual review.
 
-### AP-2.12 Vendor SBOM Intake
+### AP-2.12: Vendor SBOM Intake
 
 **Description:** Vendor SBOM Intake handles the composition records for software the program integrates but does not build, where the supplier is the only party who knows what is inside. Establish the process by which a supplier bill of materials is requested, received, validated for format and completeness, and recorded against the product it describes, then correlate its declared components against vulnerability data so that a third-party product's exposure is visible on the same terms as the program's own. A vendor SBOM accepted without validation records the supplier's claim and nothing more.
 
@@ -1576,7 +1576,7 @@ Retention needs to outlast the artifact's deployment, because the question an SB
 
 **Security Impact:** Moderate rather than High because the record informs risk decisions about acquired software without itself preventing anything, and the program's compensating position is that acquired components still pass the same scanning gates as anything else it deploys.
 
-#### AP-2.12.1 Vendor SBOM Ingestion and Validation Process
+#### AP-2.12.1: Vendor SBOM Ingestion and Validation Process
 
 **Description:** Define and operate the process that receives a supplier bill of materials, validates its format and completeness against the program's acceptance criteria, and records it against the specific product version it describes.
 
@@ -1598,7 +1598,7 @@ Retention needs to outlast the artifact's deployment, because the question an SB
 
 It is tagged Automate for the tool-driven format and completeness validation that replaces manual inspection of a document format no reviewer can meaningfully read by eye, and it is event-driven because intake runs on delivery of a product or product update.
 
-#### AP-2.12.2 Vendor SBOM Vulnerability Correlation
+#### AP-2.12.2: Vendor SBOM Vulnerability Correlation
 
 **Description:** Correlate the components a validated vendor bill of materials declares against vulnerability data, and route each material exposure to the program's risk process rather than treating it as a supplier-side concern.
 
@@ -1620,7 +1620,7 @@ It is tagged Automate for the tool-driven format and completeness validation tha
 
 Correlation is re-run against stored vendor SBOMs as new vulnerability data is published, on the same reasoning that makes re-correlation the durable half of the program's own SBOM enrichment. It is tagged Automate for the tool-driven correlation across component lists no analyst could maintain manually.
 
-#### AP-2.12.3 Vendor VEX Statement Intake and Application
+#### AP-2.12.3: Vendor VEX Statement Intake and Application
 
 **Description:** Request each supplier's exploitability statements alongside its bill of materials, validate that every statement resolves to a product version the program actually fields, and apply the accepted statuses to the correlation output so that a supplier-assessed non-exploitable finding is suppressed with an attributed justification rather than silently dropped.
 
@@ -1644,7 +1644,7 @@ Statements that do not resolve to a fielded version are the common failure and t
 
 It is tagged Automate because the ingestion, validation, and application to the correlation output run as tooling over machine-readable statements no analyst could reconcile by hand.
 
-### AP-2.13 Image Signing
+### AP-2.13: Image Signing
 
 **Description:** Image Signing binds each container image the pipeline produces to a cryptographic signature, so that what runs in the environment can be proven to be what the program's own build system created. Stand up the signing keys and infrastructure, sign every image automatically as a build step rather than as a manual release action, and refuse to admit an unsigned or invalidly signed image at deployment. Signing without verification is a record nobody checks, which is why the enforcement half belongs to this outcome and not to a later stage.
 
@@ -1666,7 +1666,7 @@ It is tagged Automate because the ingestion, validation, and application to the 
 
 **Security Impact:** High
 
-#### AP-2.13.1 Signing Key Management and Infrastructure
+#### AP-2.13.1: Signing Key Management and Infrastructure
 
 **Description:** Establish the signing identity, key protection, and transparency or attestation storage the image signing scheme depends on, drawing the keys and their protection from the program's key management infrastructure and documenting the arrangement in the KMP.
 
@@ -1688,7 +1688,7 @@ It is tagged Automate because the ingestion, validation, and application to the 
 
 Keyless, transparency-log-based signing of the Sigstore kind is the arrangement that most often fails this decision late: it depends on a reachable OIDC issuer for the short-lived certificate, Fulcio in that implementation, and on a public transparency log, Rekor in that implementation, and a disconnected enclave has neither unless the program deploys both inside the boundary, so an air-gapped posture chooses in advance between that in-enclave deployment and a fallback to traditional key-based signing with local key custody, and records which it chose in the KMP.
 
-#### AP-2.13.2 Automated Image Signing in Build Pipeline
+#### AP-2.13.2: Automated Image Signing in Build Pipeline
 
 **Description:** Sign every image as an automatic step of the build that produced it, recording the signature and its attestation alongside the image in the trusted registry.
 
@@ -1708,7 +1708,7 @@ Keyless, transparency-log-based signing of the Sigstore kind is the arrangement 
 
 **Supplemental Guidance:** Signing inside the build rather than at a release step is what makes the signature meaningful, because a signature applied later attests to whatever was handed to the signer instead of to what the build produced.
 
-#### AP-2.13.3 Signature Verification Enforcement at Deploy
+#### AP-2.13.3: Signature Verification Enforcement at Deploy
 
 **Description:** Configure the deployment path to verify each image's signature against the program's recognized keys and to refuse any image whose signature is absent, invalid, or signed by an unrecognized identity.
 
@@ -1728,7 +1728,7 @@ Keyless, transparency-log-based signing of the Sigstore kind is the arrangement 
 
 **Supplemental Guidance:** This activity carries the outcome's CM-14 and SI-7(15) (partial) mappings, since both citations turn on refusing an unverified component rather than on producing the signature. Enforcement is exercised through the same admission and policy engine Policy-as-Code Evaluation deploys, so the verification rule is expressed and version controlled like every other admission policy rather than configured as a one-off.
 
-### AP-2.14 Base Image Lineage Report
+### AP-2.14: Base Image Lineage Report
 
 **Description:** Base Image Lineage Report keeps a standing record of which base images the program's containers were built from and how far each has fallen behind its upstream. Capture the base image identity and digest at build time for every image produced, and report the resulting lineage so that an aging, end-of-life, or unpatched base can be found across the portfolio and its consumers alerted before the drift becomes a fielded exposure. Most of a container's vulnerable surface is inherited rather than written, which is what makes lineage worth tracking separately from the image's own scan results.
 
@@ -1753,7 +1753,7 @@ Keyless, transparency-log-based signing of the Sigstore kind is the arrangement 
 
 **Security Impact:** Moderate because the lineage record informs and accelerates remediation without blocking anything itself, the blocking function being held by Container Scanning.
 
-#### AP-2.14.1 Base Image Provenance Tracking
+#### AP-2.14.1: Base Image Provenance Tracking
 
 **Description:** Record the identity, digest, and source registry of every base image each build inherits from, and store that lineage against the produced image so the chain can be resolved later without rebuilding.
 
@@ -1775,7 +1775,7 @@ Keyless, transparency-log-based signing of the Sigstore kind is the arrangement 
 
 The authoritative base images this tracking resolves back to are the ones Container Golden Images maintains in Device and Infrastructure's Baseline Configuration Standards, so a lineage entry pointing outside that set is itself a finding. It is tagged Automate for the pipeline-integrated capture that replaces any expectation of developers recording it by hand.
 
-#### AP-2.14.2 Lineage Reporting and Staleness Alerting
+#### AP-2.14.2: Lineage Reporting and Staleness Alerting
 
 **Description:** Report base image lineage across the program's image portfolio and alert the owning teams when a base image has been superseded, has passed its end-of-life date, or has exceeded the program's defined age threshold.
 
@@ -1797,7 +1797,7 @@ The authoritative base images this tracking resolves back to are the ones Contai
 
 Alerting the consuming teams rather than only the platform team is what makes the report actionable, since the rebuild that resolves staleness happens in each consuming application's pipeline. It is tagged Automate for the tool-driven evaluation and notification rather than Visualize, because the deliverable is a generated lineage record and an alert rather than a dashboard view.
 
-### AP-2.15 IaC Scanning
+### AP-2.15: IaC Scanning
 
 **Description:** IaC Scanning evaluates infrastructure-as-code templates for insecure settings while the infrastructure is still a text file, before a misconfiguration becomes a provisioned resource with data in it. Integrate the template scanner into the CI workflow so that every change to infrastructure code is checked, and tune the policy rules and misconfiguration baseline so the findings reflect the program's own approved configuration rather than a generic default. What this outcome checks is the declared intent; the runtime state of the resources that intent produces is watched by Device and Infrastructure's baselines and drift detection.
 
@@ -1818,7 +1818,7 @@ Alerting the consuming teams rather than only the platform team is what makes th
 
 **Security Impact:** High
 
-#### AP-2.15.1 IaC Scanning Tool Integration Into CI Pipeline
+#### AP-2.15.1: IaC Scanning Tool Integration Into CI Pipeline
 
 **Description:** Integrate the infrastructure-as-code scanner into the CI workflow so that every change to a template is evaluated against the policy rule set before the change can be merged or applied.
 
@@ -1838,7 +1838,7 @@ Alerting the consuming teams rather than only the platform team is what makes th
 
 **Supplemental Guidance:** This activity carries the outcome's CM-6(1) (partial) mapping. Scanning the rendered plan in addition to the source template is what catches the misconfiguration that only appears once variables, modules, and defaults resolve, which is where template scanning most often produces a false sense of coverage.
 
-#### AP-2.15.2 Policy Rule Tuning and Misconfiguration Baseline
+#### AP-2.15.2: Policy Rule Tuning and Misconfiguration Baseline
 
 **Description:** Tune the scanner's policy rules to the program's approved baseline configurations, and record each accepted deviation in a reviewed misconfiguration baseline so that a suppression carries a justification and an owner.
 
@@ -1860,7 +1860,7 @@ Alerting the consuming teams rather than only the platform team is what makes th
 
 It is not tagged Automate because rule tuning and deviation adjudication are judgment applied to the tool's output, following the same separation the framework draws between defining compliance criteria and evaluating them. The quarterly cadence keeps rules current as cloud provider services and the baselines themselves change.
 
-### AP-2.16 Container Hardening Verification
+### AP-2.16: Container Hardening Verification
 
 **Description:** Container Hardening Verification checks each image and its declared runtime configuration against the program's hardening benchmark before the image is allowed to ship. Integrate benchmark checks into the pipeline so that privileged execution, root users, writable filesystems, missing resource limits, and the rest of the benchmark's criteria are evaluated on every build, and maintain the record of any deviation the program has formally accepted. The benchmark this outcome verifies against is the orchestration and image baseline Device and Infrastructure defines, which owns the cluster's running configuration while this outcome owns the pre-ship check. The benchmark itself is adopted rather than authored here: select a recognized container and orchestration benchmark, reconcile it with the baselines Device and Infrastructure publishes, and verify conformance to the result.
 
@@ -1881,7 +1881,7 @@ It is not tagged Automate because rule tuning and deviation adjudication are jud
 
 **Security Impact:** High
 
-#### AP-2.16.1 CIS/Benchmark Hardening Check Integration
+#### AP-2.16.1: CIS/Benchmark Hardening Check Integration
 
 **Description:** Integrate the container and orchestration benchmark checks into the pipeline so that every image and its declared runtime configuration are evaluated against the adopted benchmark as part of the build.
 
@@ -1901,7 +1901,7 @@ It is not tagged Automate because rule tuning and deviation adjudication are jud
 
 **Supplemental Guidance:** This activity carries the outcome's CM-6(1) (partial) mapping. Checking the declared runtime configuration alongside the image is what gives the verification reach, since privilege escalation, host mounts, and capability grants are properties of how the container is asked to run rather than of what is inside it.
 
-#### AP-2.16.2 Hardening Exception and Waiver Tracking
+#### AP-2.16.2: Hardening Exception and Waiver Tracking
 
 **Description:** Record every accepted deviation from the hardening benchmark with its justification, approving authority, compensating control, and expiration, and re-review each waiver when it expires rather than letting it stand indefinitely.
 
@@ -1923,7 +1923,7 @@ It is not tagged Automate because rule tuning and deviation adjudication are jud
 
 The record's scope is configuration-benchmark deviations and nothing else, and stating that boundary here is what keeps it from eroding: a vulnerability the program accepts because no fix exists is a risk response under RA-7 rather than a departure from a configuration setting, so it is dispositioned through the Exception and Risk Acceptance Workflow (Vulnerability and Patch Management), which is where Scan-Gate Threshold Enforcement, DAST's Finding Triage and Remediation SLA, and every other finding acceptance in this domain route. Two registers each holding half of the program's accepted risk is the failure the split prevents, since neither one can then answer what the program has agreed to live with.
 
-### AP-2.17 Network Policy Verification
+### AP-2.17: Network Policy Verification
 
 **Description:** Network Policy Verification confirms that the network policy shipping with a workload actually denies by default and matches what was approved, checked before the workload is admitted rather than discovered from flow logs afterward. Validate that every workload's declared policy denies unmatched traffic and permits only the flows the approved communication baseline authorizes, and detect where a proposed policy has drifted from that baseline while the change is still a reviewable diff. Enforcement of these policies at runtime stays with Network and Environment's micro segmentation; this outcome is the pre-deploy check that the policy being enforced is the right one.
 
@@ -1944,7 +1944,7 @@ The record's scope is configuration-benchmark deviations and nothing else, and s
 
 **Security Impact:** High
 
-#### AP-2.17.1 Default-Deny Network Policy Validation
+#### AP-2.17.1: Default-Deny Network Policy Validation
 
 **Description:** Validate that every workload ships with a network policy that denies unmatched ingress and egress by default and permits only the flows the approved communication baseline authorizes, failing the pipeline when no policy is present at all.
 
@@ -1964,7 +1964,7 @@ The record's scope is configuration-benchmark deviations and nothing else, and s
 
 **Supplemental Guidance:** This activity carries the outcome's AC-4 and SC-7(5) (partial) mappings at the pre-deployment point. Treating a missing policy as a failure rather than as nothing to check is the case worth being explicit about, because most orchestration platforms default to permitting all traffic when no policy is attached, so silence is the most permissive configuration available.
 
-#### AP-2.17.2 Policy Drift Detection Pre-Deploy
+#### AP-2.17.2: Policy Drift Detection Pre-Deploy
 
 **Description:** Compare each proposed network policy against the approved communication baseline and surface every added, broadened, or removed rule in the change review so that a widened flow is an explicit decision rather than an unnoticed edit.
 
@@ -1986,7 +1986,7 @@ The record's scope is configuration-benchmark deviations and nothing else, and s
 
 It is Level 2 because the mandatory obligation is met by the default-deny validation, while drift detection keeps the deployed policy set converging on the approved model over time.
 
-### AP-2.18 Pre-Merge Sensitive Repo File Change Detection
+### AP-2.18: Pre-Merge Sensitive Repo File Change Detection
 
 **Description:** Pre-Merge Sensitive Repo File Change Detection watches the small set of files whose modification changes what the pipeline itself enforces, rather than what the application does. Define the paths that qualify as sensitive, including pipeline definitions, infrastructure code, admission policy, dependency manifests, and security configuration, detect any pull request that touches them, and route those changes for security review before the merge completes. A change that quietly weakens a gate is worth more to an adversary than a vulnerability in the application the gate protects. The sensitive path list is the deliverable that determines whether the outcome works, and it is deliberately kept short: a list broad enough to catch most merges retrains reviewers to approve without reading.
 
@@ -2008,7 +2008,7 @@ It is Level 2 because the mandatory obligation is met by the default-deny valida
 
 **Security Impact:** High
 
-#### AP-2.18.1 Sensitive File/Path Change Detection Rules
+#### AP-2.18.1: Sensitive File/Path Change Detection Rules
 
 **Description:** Define the repository paths whose modification requires security review, and configure the pull request checks that detect and flag any change touching them before the merge is permitted.
 
@@ -2028,7 +2028,7 @@ It is Level 2 because the mandatory obligation is met by the default-deny valida
 
 **Supplemental Guidance:** This activity carries the detection dimension of the outcome's CM-3(1) (partial) mapping. Protecting the detection rules themselves as a sensitive path closes the obvious circumvention, since a change that removes a path from the list is otherwise the one change nobody is notified about. It is tagged Automate because the path matching runs on every pull request without a person deciding which changes to examine.
 
-#### AP-2.18.2 Alert Routing and Review Workflow
+#### AP-2.18.2: Alert Routing and Review Workflow
 
 **Description:** Route each flagged change to the designated security reviewer, require that reviewer's explicit approval before the merge can complete, and record the disposition with the pull request.
 
@@ -2050,7 +2050,7 @@ It is Level 2 because the mandatory obligation is met by the default-deny valida
 
 Where the volume of flagged changes makes a dedicated security reviewer impractical, first-line review falls to a designated reviewer holding security context for the affected path rather than to whoever is next in the general review rotation, with escalation reserved for changes that relax a gate rather than adjust one. The champion role Security Champion Program for Threat Modeling establishes is scoped to threat modeling and does not by itself qualify someone to triage a sensitive-path change, so a program intending to use its champions here defines that broader scope and the training behind it rather than assuming it.
 
-### AP-2.19 Policy-as-Code Evaluation
+### AP-2.19: Policy-as-Code Evaluation
 
 **Description:** Policy-as-Code Evaluation gives the program one engine where deployment and admission rules are expressed as code, evaluated automatically, and changed only through review. Deploy the admission and policy engine into the pipeline and the deployment path, author the program's rules as version-controlled policy alongside the code they govern, and define how a violation blocks and how an exception is granted and expires. This is the shared enforcement layer several other outcomes in this capability express their specific rules through, signature verification, network policy validation, and hardening checks among them, which is why those outcomes describe rules and this one describes the machinery.
 
@@ -2072,7 +2072,7 @@ Where the volume of flagged changes makes a dedicated security reviewer impracti
 
 **Security Impact:** High
 
-#### AP-2.19.1 Admission/Policy-as-Code Engine Deployment
+#### AP-2.19.1: Admission/Policy-as-Code Engine Deployment
 
 **Description:** Deploy the policy engine into the pipeline and into the cluster admission path so that a single evaluation point decides whether a build artifact or a workload is permitted to proceed.
 
@@ -2094,7 +2094,7 @@ Where the volume of flagged changes makes a dedicated security reviewer impracti
 
 Placing the engine at admission as well as in the pipeline matters because a workload can reach a cluster by paths the pipeline does not own, and an evaluation point only the pipeline enforces is one an operator can walk around.
 
-#### AP-2.19.2 Policy Rule Authoring and Version Control
+#### AP-2.19.2: Policy Rule Authoring and Version Control
 
 **Description:** Author the program's admission and deployment rules as policy code held in version control, reviewed through the same pull request process as application code, and tested against known-good and known-bad inputs before release.
 
@@ -2116,7 +2116,7 @@ Placing the engine at admission as well as in the pipeline matters because a wor
 
 Testing a rule against inputs it should reject as well as inputs it should permit is the step most often skipped, and a rule that permits everything is indistinguishable from a rule that is working until something bad is presented to it. Policy rule files belong on the sensitive path list Pre-Merge Sensitive Repo File Change Detection maintains.
 
-#### AP-2.19.3 Policy Violation Blocking and Exception Workflow
+#### AP-2.19.3: Policy Violation Blocking and Exception Workflow
 
 **Description:** Configure the engine to block anything that violates policy, and define the exception path by which a documented, time-limited, approved waiver permits a specific violation without weakening the rule for everyone else.
 
@@ -2138,7 +2138,7 @@ Testing a rule against inputs it should reject as well as inputs it should permi
 
 An exception is scoped to a named artifact or workload and carries an expiration, because the alternative a team under schedule pressure will otherwise reach for is a permanent relaxation of the rule itself, which converts one accepted risk into a standing one. It is tagged Automate for the blocking enforcement the engine performs; the adjudication of an exception request is human work performed within that recorded path.
 
-### AP-2.20 Threat Model Staleness Check
+### AP-2.20: Threat Model Staleness Check
 
 **Description:** Threat Model Staleness Check detects when an application's architecture has moved away from the threat model that was reviewed at its design gate. Compare architecture-affecting changes against the model of record, and alert the owning team and trigger a re-review when the divergence crosses the program's threshold or the model has simply aged past it. A threat model is only as good as its currency, and an unrevised model quietly becomes a record of an architecture the program no longer runs. Everything downstream of the trigger belongs to Application Threat Modeling: the re-review is performed under that outcome's methodology and gate, and any resulting requirement change is reconciled by Security Requirements Definition.
 
@@ -2158,7 +2158,7 @@ An exception is scoped to a named artifact or workload and carries an expiration
 
 **Security Impact:** Moderate because the outcome sustains a control rather than enforcing one, with the mandatory design-gate obligation held by Application Threat Modeling.
 
-#### AP-2.20.1 Architecture-Change-to-Threat-Model Diffing
+#### AP-2.20.1: Architecture-Change-to-Threat-Model Diffing
 
 **Description:** Compare each change touching the application's trust boundaries, authentication paths, external interfaces, or data flows against the threat model of record, and record where the implemented architecture and the modeled one no longer agree.
 
@@ -2180,7 +2180,7 @@ An exception is scoped to a named artifact or workload and carries an expiration
 
 The change categories checked here are deliberately the same three the design-review gate scopes on, so that the same class of change triggers a first model and a revised one. It is tagged Automate for the tool-driven comparison that replaces an expectation that developers will notice their change invalidated a model.
 
-#### AP-2.20.2 Staleness Alerting and Re-Review Trigger
+#### AP-2.20.2: Staleness Alerting and Re-Review Trigger
 
 **Description:** Alert the owning team and open a re-review item whenever the diff exceeds the program's divergence threshold or the model has gone unreviewed longer than the program's defined interval.
 
@@ -2202,7 +2202,7 @@ The change categories checked here are deliberately the same three the design-re
 
 It is tagged Automate for the automatic evaluation and item creation; the re-review it opens is human work performed under Application Threat Modeling.
 
-### AP-2.21 Ephemeral/Isolated Build Environments
+### AP-2.21: Ephemeral/Isolated Build Environments
 
 **Description:** Ephemeral/Isolated Build Environments makes every build run in a fresh, disposable environment that no previous build has touched and no subsequent build inherits. Provision containerized runners on demand for each job, enforce isolation between concurrently running builds, and destroy the environment and its filesystem when the job completes. A long-lived shared build host accumulates credentials, caches, and whatever the last compromised dependency left behind, and it turns one poisoned build into a foothold across every project that runs there afterward.
 
@@ -2225,7 +2225,7 @@ It is tagged Automate for the automatic evaluation and item creation; the re-rev
 
 **Security Impact:** High
 
-#### AP-2.21.1 Ephemeral, Containerized Build Runner Provisioning
+#### AP-2.21.1: Ephemeral, Containerized Build Runner Provisioning
 
 **Description:** Provision a fresh containerized runner from a known image for each build job, and configure the CI system so that no job ever executes on a runner a previous job has used.
 
@@ -2247,7 +2247,7 @@ It is tagged Automate for the automatic evaluation and item creation; the re-rev
 
 Persistent build caches are the usual exception teams request for speed, and where one is granted it should be content-addressed and read-only to the job rather than a writable directory the next build inherits.
 
-#### AP-2.21.2 Build Environment Isolation and Teardown Enforcement
+#### AP-2.21.2: Build Environment Isolation and Teardown Enforcement
 
 **Description:** Enforce that concurrent build jobs cannot reach each other's processes, filesystems, or networks, and that each environment and its storage are destroyed when the job ends whether it succeeded or failed.
 
@@ -2269,7 +2269,7 @@ Persistent build caches are the usual exception teams request for speed, and whe
 
 Where debugging access to a failed environment is genuinely required, it belongs behind the same privileged access path the Identity domain governs, with the environment destroyed on a timer regardless. It is tagged Automate for the enforced isolation and unconditional teardown the platform performs rather than a human remembering to clean up.
 
-### AP-2.22 Least-Privilege CI/Build Infrastructure Access
+### AP-2.22: Least-Privilege CI/Build Infrastructure Access
 
 **Description:** Least-Privilege CI/Build Infrastructure Access constrains what the build system itself can reach, on the premise that a CI service account is one of the most powerful identities a program operates and is rarely treated that way. Scope every CI service account to the specific repositories, registries, and deployment targets its pipelines actually require, and review both those grants and the human administrative access to build infrastructure on a defined cadence. A pipeline that can deploy anywhere is a single credential away from being an adversary that can deploy anywhere.
 
@@ -2295,7 +2295,7 @@ Where debugging access to a failed environment is genuinely required, it belongs
 
 **Security Impact:** High
 
-#### AP-2.22.1 CI Service Account Least-Privilege Scoping
+#### AP-2.22.1: CI Service Account Least-Privilege Scoping
 
 **Description:** Scope each CI service account to the specific repositories, registries, artifact stores, and deployment targets its pipelines require, replacing shared organization-wide build identities with per-pipeline or per-project identities.
 
@@ -2317,7 +2317,7 @@ Where debugging access to a failed environment is genuinely required, it belongs
 
 Write access to a production deployment target is the grant that deserves the most scrutiny, and where a pipeline needs it, the short-lived credential model CI Credential and Secrets Management establishes is what should carry it. It is not tagged Automate because the deliverable is the scoping decision and its configuration rather than a check or gate that replaces manual review.
 
-#### AP-2.22.2 Build Infrastructure Access Review
+#### AP-2.22.2: Build Infrastructure Access Review
 
 **Description:** Review the human administrative access to the CI platform, build runners, and artifact registries alongside the standing service account grants, and remove every entitlement the reviewer cannot justify against a current need.
 
@@ -2339,7 +2339,7 @@ Write access to a production deployment target is the grant that deserves the mo
 
 Administrative access to the CI platform is privileged access in the fullest sense, since it can alter what every gate in this capability enforces, and it should be held through the privileged access path the Identity domain governs rather than as a standing role. The semi-annual cadence reflects the volatility of build infrastructure access relative to the annual application review cycle.
 
-### AP-2.23 Signed/Verified Pipeline Definitions
+### AP-2.23: Signed/Verified Pipeline Definitions
 
 **Description:** Signed/Verified Pipeline Definitions protects the pipeline configuration itself, so that the sequence of steps a build executes cannot be altered without detection. Sign pipeline-as-code definitions and verify those signatures before the CI system executes them, and detect any modification to a pipeline definition that did not arrive through the reviewed, signed path. Every gate in this capability is expressed as steps in a pipeline definition, which makes that file the shortest route to disabling all of them at once.
 
@@ -2359,7 +2359,7 @@ Administrative access to the CI platform is privileged access in the fullest sen
 
 **Security Impact:** High
 
-#### AP-2.23.1 Pipeline-as-Code Signing and Verification
+#### AP-2.23.1: Pipeline-as-Code Signing and Verification
 
 **Description:** Sign each pipeline definition when it is approved, and configure the CI system to verify the signature against a recognized key before executing the definition, refusing to run an unsigned or invalidly signed pipeline.
 
@@ -2381,7 +2381,7 @@ Administrative access to the CI platform is privileged access in the fullest sen
 
 It is Level 2 because the mandatory obligation for controlling pipeline changes is met by the reviewed merge path and the sensitive-path review gate, while signing raises the assurance that what executes is what was reviewed.
 
-#### AP-2.23.2 Unauthorized Pipeline Modification Detection
+#### AP-2.23.2: Unauthorized Pipeline Modification Detection
 
 **Description:** Compare the pipeline definitions the CI system is actually configured to run against the approved, version-controlled definitions, and alert on any divergence that did not arrive through the reviewed merge path.
 
@@ -2403,7 +2403,7 @@ It is Level 2 because the mandatory obligation for controlling pipeline changes 
 
 Alerts route into the Operate pillar's incident handling rather than to the pipeline owner alone, since an unexplained pipeline change is a build system integrity event and not a configuration drift item.
 
-### AP-2.24 Build Provenance and Attestation (SLSA)
+### AP-2.24: Build Provenance and Attestation (SLSA)
 
 **Description:** Build Provenance and Attestation (SLSA) attaches to each artifact a signed statement of how it was produced: which source revision, which builder, which pipeline definition, and which inputs went into it. Generate that attestation as an output of the build itself, and verify it at the deployment gate so an artifact whose provenance is missing, unverifiable, or inconsistent with the expected builder is refused. Provenance is what turns the rest of this capability's controls into a claim that can be checked at deploy time rather than a set of steps someone asserts were run. The SLSA reference in the heading names the model the attestation format and its level definitions follow, the framework targeting SLSA v1.0, whose Build track defines Build L1 through L3: select which of those levels the program is building toward rather than inheriting one, and record that decision with the pipeline's other gate criteria. This outcome and Image Signing answer different questions and neither substitutes for the other, since a signature establishes who produced the artifact while an attestation establishes how.
 
@@ -2425,7 +2425,7 @@ Alerts route into the Operate pillar's incident handling rather than to the pipe
 
 **Security Impact:** High
 
-#### AP-2.24.1 Build Provenance Attestation Generation
+#### AP-2.24.1: Build Provenance Attestation Generation
 
 **Description:** Emit a signed provenance attestation as an output of every build, recording the source revision, the builder identity, the pipeline definition, and the inputs the build consumed.
 
@@ -2447,7 +2447,7 @@ Alerts route into the Operate pillar's incident handling rather than to the pipe
 
 Its trustworthiness rests on the isolation Ephemeral/Isolated Build Environments provides, since an attestation produced on a runner a previous job could have tampered with describes a build nobody can vouch for.
 
-#### AP-2.24.2 Provenance Verification at Deploy Gate
+#### AP-2.24.2: Provenance Verification at Deploy Gate
 
 **Description:** Verify each artifact's provenance attestation at the deployment gate against the expected builder, source repository, and pipeline definition, and refuse any artifact whose attestation is absent, unverifiable, or inconsistent with those expectations.
 
@@ -2469,7 +2469,7 @@ Its trustworthiness rests on the isolation Ephemeral/Isolated Build Environments
 
 Expectations are expressed as policy against the specific source repository and builder rather than as a general requirement that some attestation exist, since an attestation from an unexpected builder is exactly what a compromised pipeline would produce.
 
-### AP-2.25 CI Credential and Secrets Management
+### AP-2.25: CI Credential and Secrets Management
 
 **Description:** CI Credential and Secrets Management removes standing, long-lived credentials from the build system and replaces them with short-lived ones retrieved at the moment a job needs them. Issue ephemeral, workload-bound credentials to each pipeline run, and integrate the pipeline with the program's secrets vault so that no credential is written into pipeline configuration, environment variables held in the CI platform, or the repository. A static token in a CI configuration is a credential with no expiry, held by a system that logs verbosely and is read by everyone who can see the build. The vault, the workload identity federation, and the rotation machinery this outcome consumes are owned by the Identity and Data domains rather than provisioned here; what this outcome owns is the pipeline's use of them.
 
@@ -2491,7 +2491,7 @@ Expectations are expressed as policy against the specific source repository and 
 
 **Security Impact:** High
 
-#### AP-2.25.1 Short-Lived/Ephemeral CI Credential Issuance
+#### AP-2.25.1: Short-Lived/Ephemeral CI Credential Issuance
 
 **Description:** Issue each pipeline run a short-lived, workload-bound credential obtained through federation with the program's identity platform, so that the credential expires with the job rather than persisting as a stored secret.
 
@@ -2513,7 +2513,7 @@ Expectations are expressed as policy against the specific source repository and 
 
 Federation with the identity platform is preferred over vault-issued tokens where the target supports it, because it removes the bootstrap secret entirely rather than reducing it to one.
 
-#### AP-2.25.2 CI Secrets Vault Integration
+#### AP-2.25.2: CI Secrets Vault Integration
 
 **Description:** Integrate the pipeline with the program's secrets vault so that every secret a job needs is retrieved at run time and none is written into pipeline definitions, CI platform variables, or the repository.
 
@@ -2535,11 +2535,11 @@ Federation with the identity platform is preferred over vault-issued tokens wher
 
 Masking secrets in build logs is a necessary complement and not a substitute, since a masked value that a job base64-encodes before printing is no longer masked. It is not tagged Automate because the deliverable is the integration path itself rather than a scan or gate replacing manual review.
 
-## AP-3 Testing and Continuous Delivery
+## AP-3: Testing and Continuous Delivery
 
 Testing and Continuous Delivery begins where the build ends, with a finished artifact and somewhere to run it, on the reasoning that analysis of source can only report what code appears to do while an exercised, running instance shows what it actually does. Its outcomes stand up the dynamic, protocol-level, and adversarial testing the program performs against a deployed or deployment-like target, govern the data those target environments may be populated with, and settle whether the artifact satisfies the application-layer security checklist it is scored against before promotion. Everything here happens after a promotable artifact exists and before it is fielded, which is what separates this capability from the build-time scanning of Development and Continuous Integration and from the release decision Continuous Certification to Field makes on the result.
 
-### AP-3.1 Test Data Management and Preproduction Data Controls
+### AP-3.1: Test Data Management and Preproduction Data Controls
 
 **Description:** The quickest way to make a test environment realistic is also the quickest way to put operational data somewhere carrying none of production's protections, and the pressure to do it comes from the testing this capability itself requires. Produce the datasets lower environments run on by masking, tokenizing, or synthesizing the fields the program has classified as sensitive, and require a recorded approval, a bounded retention period, and a disposal step before any live or operational data is permitted into a preproduction environment at all. An environment that was never authorized to hold operational data does not become authorized because a test needed it.
 
@@ -2562,7 +2562,7 @@ Testing and Continuous Delivery begins where the build ends, with a finished art
 
 **Security Impact:** High
 
-#### AP-3.1.1 Masked and Synthetic Test Data Generation
+#### AP-3.1.1: Masked and Synthetic Test Data Generation
 
 **Description:** Generate the datasets lower environments run on by masking, tokenizing, or synthesizing every field the program's data classification marks as sensitive, preserving referential integrity and value distribution so the result remains usable for testing without carrying the original content.
 
@@ -2584,7 +2584,7 @@ Testing and Continuous Delivery begins where the build ends, with a finished art
 
 Masking has to be irreversible in practice as well as in intent: a format-preserving transform applied to a small or low-entropy field, a postal code, a date of birth, a status flag, is re-identifiable by anyone holding the same reference data, so those fields are generated rather than transformed. Where a defect can only be reproduced against production data the correct path is the sibling approval workflow rather than an exception to masking, and the pipeline that produces the masked set runs on a schedule so the data does not drift so far from the production schema that it stops exercising current code. It is tagged Automate because the generation runs as a pipeline over the source data rather than as an extract someone prepares by hand.
 
-#### AP-3.1.2 Live Data Use Approval and Preproduction Handling Workflow
+#### AP-3.1.2: Live Data Use Approval and Preproduction Handling Workflow
 
 **Description:** Require a recorded approval before any live or operational data enters a preproduction environment, capturing the approving authority, the data classes involved, the environment and the controls it actually enforces, the authorized retention period, and the disposal step that ends the authorization.
 
@@ -2606,7 +2606,7 @@ Masking has to be irreversible in practice as well as in intent: a format-preser
 
 Approval is conditioned on the receiving environment rather than on the request, which means the environment's access model, encryption, logging, and network exposure are stated in the record and are what the approver is actually approving; where they fall short of the source system's, the answer is a masked extract instead. Disposal is verified rather than asserted, following the position Audit Finding Remediation and Rotation takes toward exposed credentials, since the copies that matter are the derived ones the requester did not make. A refusal is a legitimate outcome and should be recorded as such, because a workflow that has never declined a request is a logging mechanism rather than an approval.
 
-### AP-3.2 DAST
+### AP-3.2: DAST
 
 **Description:** DAST attacks the running application from the outside, exercising it over HTTP the way an anonymous and then an authenticated client would rather than reading the source that produced it. Integrate the dynamic scanner into the CD pipeline so that every candidate build is scanned against a deployed instance, configure it to reach the post-login functionality where most of the application's real attack surface lives, and set the severity thresholds and remediation clock its findings are worked against. This is the deployed-artifact counterpart to the build-time analysis SAST performs: the two reach different classes of flaw, and neither substitutes for the other. A result is only as good as the target it ran against, so scan the artifact the pipeline is about to promote, deployed to an environment configured the way the fielded one is, rather than a developer instance carrying debug settings and seeded data the real system will not have.
 
@@ -2628,7 +2628,7 @@ Approval is conditioned on the receiving environment rather than on the request,
 
 **Security Impact:** High
 
-#### AP-3.2.1 DAST Tool Integration Into CD Pipeline
+#### AP-3.2.1: DAST Tool Integration Into CD Pipeline
 
 **Description:** Wire the dynamic scanner into the CD pipeline so that each candidate build is deployed to a scan target and exercised automatically before it can be promoted toward production.
 
@@ -2650,7 +2650,7 @@ Approval is conditioned on the receiving environment rather than on the request,
 
 Scan duration is the constraint that decides whether the integration survives contact with the pipeline, because a full crawl and attack of a large application does not fit inside a normal deployment window; the workable pattern is a bounded scan on every build and a full scan on a scheduled cadence, rather than a choice between an unusable pipeline and no scan at all.
 
-#### AP-3.2.2 Interactive Application Security Testing (IAST) Instrumentation
+#### AP-3.2.2: Interactive Application Security Testing (IAST) Instrumentation
 
 **Description:** Instrument the deployed scan target with an interactive analysis agent so the dynamic scan's traffic is observed from inside the running process, reporting the code path, data flow, and query each request actually reached rather than only the response it produced.
 
@@ -2674,7 +2674,7 @@ The agent belongs in the test environment's build and never in the artifact prom
 
 Runtime support is the practical constraint on adoption, since the agent depends on a language runtime the vendor instruments, and a program whose stack is unsupported records that fact rather than leaving the activity open. It is Level 3 because the mandatory dynamic testing obligation is met by the outcome's pipeline-integrated scan, and it rises to Level 1 wherever the tailored baseline includes SA-11(9), since the instrumentation is then the control rather than an improvement on it. It is tagged Automate because the agent reports continuously alongside that scan without a separate review step.
 
-#### AP-3.2.3 Authenticated Scan Configuration
+#### AP-3.2.3: Authenticated Scan Configuration
 
 **Description:** Configure the scanner with credentials, session handling, and coverage for each of the application's user roles so that the functionality behind the authentication boundary is exercised rather than only the pages an anonymous client can reach.
 
@@ -2696,7 +2696,7 @@ Runtime support is the practical constraint on adoption, since the agent depends
 
 Scan accounts are non-person entities issued through the Identity domain's credential machinery and scoped to the test environment, since a scanner holding a production credential is an attack path of its own. It is not tagged Automate because the deliverable is the scanner's configuration rather than a scan or gate that displaces manual review, and the cadence is event-driven because the configuration is revised when the application's authentication flows or roles change.
 
-#### AP-3.2.4 Finding Triage and Remediation SLA
+#### AP-3.2.4: Finding Triage and Remediation SLA
 
 **Description:** Set the severity-tiered timeframes a confirmed dynamic finding must be corrected within, triage each result to separate real findings from scanner noise, and track every confirmed finding to closure against that clock.
 
@@ -2718,7 +2718,7 @@ Scan accounts are non-person entities issued through the Identity domain's crede
 
 Triage is not a maturity step the program grows into: dynamic scanners report reflected content, error-page differences, and version banners that are not vulnerabilities, and a queue nobody trusts gets worked at the speed of a queue nobody trusts. A confirmed finding that cannot be corrected within its tier is dispositioned through the Exception and Risk Acceptance Workflow (Vulnerability and Patch Management) rather than left to age.
 
-### AP-3.3 Application Security Development (ASD) STIG Compliance
+### AP-3.3: Application Security Development (ASD) STIG Compliance
 
 **Description:** Application Security Development (ASD) STIG Compliance holds the program's application to DISA's application-layer security requirements and demonstrates conformance before the artifact is fielded. Map each applicable STIG requirement to the concrete application control, setting, or design element that satisfies it, evaluate the checklist automatically against every candidate build, and correct the findings the CD gate refuses to promote past. The mapping is what makes the checklist assessable, since a requirement with no named implementation behind it is an open finding no matter how the application behaves.
 
@@ -2738,7 +2738,7 @@ Triage is not a maturity step the program grows into: dynamic scanners report re
 
 **Security Impact:** High
 
-#### AP-3.3.1 ASD STIG Checklist Mapping to Application Controls
+#### AP-3.3.1: ASD STIG Checklist Mapping to Application Controls
 
 **Description:** Map every applicable ASD STIG requirement to the specific application control, configuration setting, or design element that satisfies it, and record each requirement the application cannot meet with its justification and compensating control.
 
@@ -2760,7 +2760,7 @@ Triage is not a maturity step the program grows into: dynamic scanners report re
 
 Requirements that do not apply are dispositioned here with a written rationale rather than left blank, since an unanswered item and a justified not-applicable one look identical in a scan result and entirely different to an assessor. The cadence is event-driven because a new STIG release or a change to the application's architecture is what triggers a remapping, not a calendar.
 
-#### AP-3.3.2 Automated STIG Compliance Scanning
+#### AP-3.3.2: Automated STIG Compliance Scanning
 
 **Description:** Evaluate the automatable subset of the ASD STIG checklist against every candidate build and its deployed configuration, emitting a machine-readable result that carries an explicit not-evaluated status for the manual-review items and that the pipeline gate and the program's compliance reporting both consume.
 
@@ -2782,7 +2782,7 @@ Requirements that do not apply are dispositioned here with a written rationale r
 
 The machine-readable format matters as much as the evaluation, because the same output has to serve the gate, the finding register Operations and Continuous Monitoring keeps, and the Manage pillar's technical compliance aggregation, and a result that exists only as a rendered report is retyped into each of them with a transcription error at every hop. Manual-review items do not disappear because the evaluation is automated: they are dispositioned through the checklist mapping, and a program that counts them as passing because the tool could not evaluate them has automated a false result rather than a control.
 
-#### AP-3.3.3 STIG Finding Remediation Within CD Gate
+#### AP-3.3.3: STIG Finding Remediation Within CD Gate
 
 **Description:** Set the finding severity at which the CD pipeline refuses to promote the artifact, and correct or formally exempt every finding at or above that line before deployment proceeds.
 
@@ -2804,7 +2804,7 @@ The machine-readable format matters as much as the evaluation, because the same 
 
 An accepted deviation is recorded with its justification, approving authority, compensating control, and expiration in the deviation record ASD STIG Checklist Mapping to Application Controls maintains, under the same waiver discipline Hardening Exception and Waiver Tracking applies to the container benchmark, rather than accommodated by lowering the threshold. A STIG finding is a departure from a configuration benchmark, which is what keeps it on that path; a vulnerability or test finding the program decides to field with is a risk acceptance instead and routes to the Exception and Risk Acceptance Workflow (Vulnerability and Patch Management) like every other finding acceptance in this domain. It is tagged Automate because the gate refuses the promotion without a human deciding each time.
 
-### AP-3.4 API Security Testing
+### AP-3.4: API Security Testing
 
 **Description:** An API exposes the program's data and operations directly, without the user interface that shapes how everyone else reaches them, and API Security Testing exercises that surface on its own terms. Drive test cases from the application's published schema so that every declared operation, parameter, and response is attacked as an authorized client, as an unauthorized one, and as one sending input the contract does not permit. Cover the four failure modes this surface produces most reliably: authorization enforced at the endpoint but not at the object, throttling that never engages, input that reaches a query, a command, or a parser unvalidated, and a workflow whose steps can be reordered, replayed, or skipped without any single request being malformed.
 
@@ -2827,7 +2827,7 @@ An accepted deviation is recorded with its justification, approving authority, c
 
 **Security Impact:** High
 
-#### AP-3.4.1 API Schema/Contract Security Testing
+#### AP-3.4.1: API Schema/Contract Security Testing
 
 **Description:** Generate and execute security test cases directly from the application's OpenAPI or Swagger definition so that every declared operation, parameter, and response is exercised, and flag each divergence between the deployed API's actual behavior and the contract it publishes.
 
@@ -2849,7 +2849,7 @@ An accepted deviation is recorded with its justification, approving authority, c
 
 Scope is not limited to OpenAPI even though the tooling assumes it, and a program fielding a GraphQL endpoint or a gRPC service owes test classes an OpenAPI-driven generator will never emit. GraphQL needs checks on whether introspection is exposed in the fielded configuration, whether query depth, complexity, and alias batching are bounded so that one request cannot cost the server a denial of service, whether authorization is enforced at the field rather than only at the entry resolver, and whether batched mutations can be composed into an operation the API would refuse if it were sent alone. gRPC needs a check on whether server reflection is exposed, and it has no schema-driven scanner coverage at all until the proto descriptor is supplied to the tooling, which is what turns its methods from opaque HTTP/2 paths into an enumerable operation set the way an OpenAPI document already does.
 
-#### AP-3.4.2 Authentication/Authorization Abuse Testing
+#### AP-3.4.2: Authentication/Authorization Abuse Testing
 
 **Description:** Attempt each API operation as an unauthenticated client, as an authenticated client holding lower privilege, and as one requesting another user's or tenant's objects, and record every request the API serves that it should have refused.
 
@@ -2871,7 +2871,7 @@ Scope is not limited to OpenAPI even though the tooling assumes it, and a progra
 
 The cases are therefore designed from the application's authorization model and refreshed when that model changes, which is why the cadence is event-driven, and it is not tagged Automate because the cases are human-designed even where a harness executes them. Results are application defects worked under the same clock Finding Triage and Remediation SLA sets for dynamic findings.
 
-#### AP-3.4.3 Rate Limiting and Injection Testing
+#### AP-3.4.3: Rate Limiting and Injection Testing
 
 **Description:** Send request volumes above the API's declared limits and payloads carrying SQL, command, template, and deserialization injection patterns into every parameter the schema exposes, and record where throttling fails to engage or a payload reaches an interpreter.
 
@@ -2893,7 +2893,7 @@ The cases are therefore designed from the application's authorization model and 
 
 Rate limiting is tested for engagement and for behavior on engagement, since a limiter that returns a distinguishable error, discloses its threshold, or counts per connection instead of per identity is only partly a limiter. Volume testing runs against a test environment on a schedule the program controls, because an uncoordinated throughput test against a shared environment is indistinguishable from the denial of service it is checking for.
 
-#### AP-3.4.4 Business Logic and Abuse Case Testing
+#### AP-3.4.4: Business Logic and Abuse Case Testing
 
 **Description:** Derive test cases from the threat models Application Threat Modeling produces and execute them against the running application, exercising step reordering and skipping, concurrent and replayed submission of a multi-step approval, and manipulation of the quantity, price, and state values the workflow assumes only it can set.
 
@@ -2917,7 +2917,7 @@ The recurring cases generalize across applications and are worth naming for that
 
 Its relationship to Penetration Testing is coverage rather than duplication, since an annual engagement samples this class opportunistically inside a fixed budget while these cases are designed once from the program's own models and re-run whenever the workflow changes, which is why the cadence is event-driven rather than annual. It is not tagged Automate for the reason the framework excludes human-led analysis generally, the design of each case being the work even where a harness replays it, and it is Level 1 because the enhancement's testing obligation rests on it and no sibling activity discharges it.
 
-### AP-3.5 Penetration Testing
+### AP-3.5: Penetration Testing
 
 **Description:** Penetration Testing puts a skilled human adversary against the fielded system under agreed rules of engagement, to reach the chained, business-logic, and assumption-level weaknesses no scanner is built to reason about. Define the target set, rules, and cadence for each engagement, carry every finding through remediation with an owner and a date, and confirm closure by retest instead of by the developer's assertion that the issue is fixed. A test whose findings are recorded and never retested has measured the system once and improved it not at all. These engagements are commissioned against a scope the program itself defined, which distinguishes them from the researcher-reported findings Vulnerability Disclosure Program handles, arriving unscheduled and from outside the program.
 
@@ -2941,7 +2941,7 @@ Its relationship to Penetration Testing is coverage rather than duplication, sin
 
 **Security Impact:** High
 
-#### AP-3.5.1 Penetration Test Scoping and Scheduling
+#### AP-3.5.1: Penetration Test Scoping and Scheduling
 
 **Description:** Define the target set, rules of engagement, permitted techniques, and testing frequency for each engagement, and schedule tests so that a major release or architecture change is followed by one rather than covered by an expired result.
 
@@ -2963,7 +2963,7 @@ Its relationship to Penetration Testing is coverage rather than duplication, sin
 
 The annual cadence is a floor rather than the plan, since a release that changes the authentication model or exposes a new external interface has already invalidated the last test's conclusions about that surface. It is not tagged Automate for the reason the framework excludes human-led assessment work generally, the deliverable being a scoped engagement rather than a tool-driven check.
 
-#### AP-3.5.2 Findings Remediation Tracking and Validation
+#### AP-3.5.2: Findings Remediation Tracking and Validation
 
 **Description:** Convert every accepted penetration test finding into a tracked item carrying an owner, a severity, and a remediation date, and validate each proposed fix against the technique that produced the finding rather than against its written description.
 
@@ -2985,7 +2985,7 @@ The annual cadence is a floor rather than the plan, since a release that changes
 
 A penetration test finding usually names one exploited instance of a pattern, so the tracking should record whether the program fixed the instance or the pattern, because fixing only the instance leaves the next engagement to find the same weakness at a different endpoint.
 
-#### AP-3.5.3 Retest/Closure Verification
+#### AP-3.5.3: Retest/Closure Verification
 
 **Description:** Have the tester re-execute the original attack path against the remediated system, and close the finding only on a documented failed exploitation attempt.
 
@@ -3007,7 +3007,7 @@ A penetration test finding usually names one exploited instance of a pattern, so
 
 The failed attempt is the evidence: a closure record stating that a finding was remediated, without stating what was retried and what happened, is an assertion rather than a verification. Where a finding is closed by compensating control instead of by fix, the retest establishes what that control actually blocks, which is the input the risk acceptance decision needs.
 
-### AP-3.6 Fuzz Testing
+### AP-3.6: Fuzz Testing
 
 **Description:** Fuzz Testing drives malformed, mutated, and unexpected input into the application's parsers, deserializers, and interfaces until something crashes, hangs, or corrupts state, reaching failure modes that cases written from the specification never produce. Stand up coverage-guided fuzzing against the targets that consume untrusted structured input, seed it with a corpus representative of real traffic, and run it continuously rather than as a one-time campaign. Treat every crash as a defect with a reproducer attached, and assess exploitability before the defect is prioritized.
 
@@ -3027,7 +3027,7 @@ The failed attempt is the evidence: a closure record stating that a finding was 
 
 **Security Impact:** Moderate rather than High because the flaw classes fuzzing reaches best, memory corruption and parser state confusion, are partly compensated by the memory-safe runtimes much of a modern application is written in and by the validation API Security Testing verifies; a program whose software parses untrusted binary formats, implements its own protocol, or links native code should treat this outcome as High and its activities as mandatory rather than optimal.
 
-#### AP-3.6.1 Fuzz Testing Tool Integration
+#### AP-3.6.1: Fuzz Testing Tool Integration
 
 **Description:** Deploy coverage-guided fuzzing against the application's parsers, deserializers, and API entry points, build a harness and seed corpus for each selected target, and run the campaign continuously against the current build rather than as a scheduled pass.
 
@@ -3049,7 +3049,7 @@ The failed attempt is the evidence: a closure record stating that a finding was 
 
 Coverage instrumentation is what makes a run converge instead of wander, which is why the fuzzed build is compiled with it and is never the artifact that ships. Continuous operation matters because yield is a function of machine time, and a campaign cut short by a pipeline timeout has sampled the shallow input space and concluded nothing from it.
 
-#### AP-3.6.2 Crash/Finding Triage and Remediation Workflow
+#### AP-3.6.2: Crash/Finding Triage and Remediation Workflow
 
 **Description:** Deduplicate each crash to the underlying defect, attach a minimized reproducer, assess exploitability, and route the result into the development backlog with a severity and an owner.
 
@@ -3071,11 +3071,11 @@ Coverage instrumentation is what makes a run converge instead of wander, which i
 
 The minimized reproducer is the deliverable a developer actually needs, since a crash reported without one is a defect the team cannot confirm it has fixed, which is the same closure problem Retest/Closure Verification solves for penetration test findings.
 
-## AP-4 Continuous Certification to Field (CCTF)
+## AP-4: Continuous Certification to Field (CCTF)
 
 Continuous Certification to Field is where the program decides whether a particular build is fit to field, which makes it the only capability in this domain whose deliverable is a decision rather than a finding. Its outcomes establish the conditions that decision rests on (a protected source, approvals that were real and separated, a deployable bundle identical to what the build produced, and a known runtime configuration) and then weigh the findings Development and Continuous Integration and Testing and Continuous Delivery already produced against a threshold the program set in advance. It also holds the release paths surrounding that decision, the reversal a bad release is withdrawn through, the progressive exposure that bounds what a bad release reaches before anyone notices, and the runtime switches that can change fielded behavior without a release at all, and it closes by registering what was certified in the program's authoritative inventory as a condition of fielding it. Several of those conditions converge on one enforcement point rather than standing as separate gates: Signature Verification Enforcement at Deploy, Provenance Verification at Deploy Gate, Build-to-Deploy Artifact Hash/Signature Verification, Pre-Deployment Baseline Conformance Check, and the admission-controller allowlist Trusted Registry Source Validation relies on all execute as conditions of the same composite deployment-admission decision, most of them expressed as rules in the engine Policy-as-Code Evaluation deploys, so the outcomes that define them read as separate deliverables while what an artifact actually meets at deployment is a single decision it either satisfies or does not. Certification is continuous because that judgment is made again for every candidate release rather than granted once and inherited by everything shipped afterward.
 
-### AP-4.1 Branch Protection Policy Report
+### AP-4.1: Branch Protection Policy Report
 
 **Description:** Branch Protection Policy Report establishes that every repository feeding the pipeline is configured so no change reaches a protected branch without review and passing checks, and that it has stayed configured that way. Scan the program's repositories against the required protection settings, drive each non-conforming repository back into conformance through a defined workflow, and report standing conformance across the portfolio. A gate any repository owner can switch off from a settings page is not a gate the program can claim in an authorization package.
 
@@ -3096,7 +3096,7 @@ Continuous Certification to Field is where the program decides whether a particu
 
 **Security Impact:** High
 
-#### AP-4.1.1 Branch Protection Rule Enforcement Scanning
+#### AP-4.1.1: Branch Protection Rule Enforcement Scanning
 
 **Description:** Enumerate every repository directly from the source platform and evaluate each against the program's required branch protection settings, emitting a machine-readable finding for every rule that is missing, weakened, or exempts administrators.
 
@@ -3118,7 +3118,7 @@ Continuous Certification to Field is where the program decides whether a particu
 
 Enumeration comes from the platform rather than from a maintained list of repositories, since a scan covering only the repositories it was told about reports a clean portfolio while the repository created last week merges unreviewed.
 
-#### AP-4.1.2 Non-Compliant Repository Remediation Workflow
+#### AP-4.1.2: Non-Compliant Repository Remediation Workflow
 
 **Description:** Route each non-conforming repository to its owner with the specific settings to restore, apply the required configuration centrally wherever the platform supports organization-level policy, and hold any repository that cannot conform under a recorded, expiring exception.
 
@@ -3140,7 +3140,7 @@ Enumeration comes from the platform rather than from a maintained list of reposi
 
 A repository that genuinely cannot carry the standard configuration, such as a vendor mirror or a read-only import, is dispositioned as an exception with an owner and an expiration under the same waiver discipline Hardening Exception and Waiver Tracking applies, rather than removed from the scan's scope, which is how an exception becomes permanent and invisible at the same time.
 
-#### AP-4.1.3 Branch Protection Compliance Reporting
+#### AP-4.1.3: Branch Protection Compliance Reporting
 
 **Description:** Publish the portfolio's branch protection conformance as a standing report showing which repositories conform, which do not, which are operating under exception, and how long each open deviation has been outstanding.
 
@@ -3162,7 +3162,7 @@ A repository that genuinely cannot carry the standard configuration, such as a v
 
 The report is the evidence artifact an assessor asks for when the control question is whether change restrictions were enforced over the assessment period rather than on the day of the review, which is why it is retained rather than regenerated on request.
 
-### AP-4.2 Artifact Bundle Integrity Verification
+### AP-4.2: Artifact Bundle Integrity Verification
 
 **Description:** The artifact that gets deployed and the artifact that was built and tested are the same thing only if something checks, and Artifact Bundle Integrity Verification is that check applied to the whole deployable bundle rather than to any single member of it. Record the cryptographic digest of every bundle member at the moment the build produces it, covering container images, deployment manifests, charts, configuration, database migrations, and the attestations that travel with them, re-verify the full set at the deployment boundary, and refuse the deployment when any member fails to match or arrives unaccounted for. Nothing here re-runs a check another outcome already owns: the image signature check Image Signing holds and the attestation check Provenance Verification at Deploy Gate performs execute through the admission engine as their own conditions, and what this adds is the completeness and consistency of the set, since an artifact that individually passes every check and was never part of the tested release is the failure no per-component check can see. The window between a passed test and a started deployment is the one place in the delivery path where an artifact changes hands without being re-examined.
 
@@ -3184,7 +3184,7 @@ The report is the evidence artifact an assessor asks for when the control questi
 
 **Security Impact:** High
 
-#### AP-4.2.1 Build-to-Deploy Artifact Hash/Signature Verification
+#### AP-4.2.1: Build-to-Deploy Artifact Hash/Signature Verification
 
 **Description:** Record the digest and signature of every bundle member at build time in a signed release manifest, and re-compute and re-verify each member against that manifest at the deployment boundary.
 
@@ -3206,7 +3206,7 @@ The report is the evidence artifact an assessor asks for when the control questi
 
 Air-gapped delivery makes this the highest-value check in the capability, since the bundle crosses a transfer boundary and physical media between the two points and the manifest is the only evidence that what arrived is what left. It is also where the check is easiest to render meaningless, because the integrity manifest usually crosses on the same media as the bundle it describes, and anyone who could alter one could alter the other: the verification says something only if the verifying key or trust anchor reached the receiving enclave by an independent path established in advance rather than travelling alongside what it authenticates.
 
-#### AP-4.2.2 Artifact Bundle Tamper Detection and Blocking
+#### AP-4.2.2: Artifact Bundle Tamper Detection and Blocking
 
 **Description:** Halt the deployment on any digest mismatch, missing member, or unexpected addition, and raise the failure as a security event routed into the program's incident response process rather than as a pipeline error.
 
@@ -3228,7 +3228,7 @@ Air-gapped delivery makes this the highest-value check in the capability, since 
 
 Treating a mismatch as flaky and retrying is precisely the response this activity exists to prevent, which is why the block is unconditional and the disposition runs through incident response rather than through the release gate's own override workflow.
 
-### AP-4.3 Approver and Reviewer Audit Log
+### AP-4.3: Approver and Reviewer Audit Log
 
 **Description:** Approver and Reviewer Audit Log preserves who approved each change that reached the field, what they approved, and whether they were entitled to approve it at all. Capture every review, approval, dismissal, and override event from the source platform into a store that platform's own administrators cannot rewrite, and validate on each merge that the approving identity is not the authoring one. An approval record held only in the system that produced it is evidence for exactly as long as nobody with administrative access has a reason to change it.
 
@@ -3252,7 +3252,7 @@ Treating a mismatch as flaky and retrying is precisely the response this activit
 
 **Security Impact:** Moderate rather than High because the preventive enforcement of the review requirement is held by Branch Protection Policy Report, and what is added here is the durable record and the approver check on top of that existing compensating coverage.
 
-#### AP-4.3.1 Approval/Review Event Capture and Immutable Logging
+#### AP-4.3.1: Approval/Review Event Capture and Immutable Logging
 
 **Description:** Export every review submission, approval, dismissal, and protection-override event from the source platform to an append-only store outside that platform's administrative control, binding each record cryptographically so later modification is detectable.
 
@@ -3274,7 +3274,7 @@ Treating a mismatch as flaky and retrying is precisely the response this activit
 
 The destination is the program's own log pipeline rather than a second bespoke store, so retention, protection, and search are inherited from the Operate pillar's aggregation rather than reimplemented for this event class.
 
-#### AP-4.3.2 Separation-of-Duties Validation
+#### AP-4.3.2: Separation-of-Duties Validation
 
 **Description:** Verify on every merge to a protected branch that no approving identity also authored a commit in the change, and refuse the merge where the two resolve to the same person or the same non-person identity.
 
@@ -3296,7 +3296,7 @@ The destination is the program's own log pipeline rather than a second bespoke s
 
 That resolution is also why the Level of Effort is Moderate rather than Low: commit authorship is a self-asserted string and is frequently a bot or a noreply address, so turning it into a person is an integration with another system's account records rather than a setting enabled on a protected branch. A program small enough that some changes have no eligible second approver documents that condition and its compensating review arrangement rather than disabling the check, because the exception is a staffing fact the AO should see rather than a configuration setting.
 
-### AP-4.4 Runtime Security Baseline
+### AP-4.4: Runtime Security Baseline
 
 **Description:** Runtime Security Baseline names the security-relevant settings a release is required to actually run with, then holds the assembled release to them before it ships rather than after it is live. Define the baseline as a versioned artifact covering workload identity, privilege and filesystem posture, resource limits, exposed interfaces, transport settings, telemetry, and the diagnostic features that must be off in a fielded environment, and evaluate every candidate release against it at the certification gate. The upstream checks each hold one component to its own standard, and none of them looks at the release as the single running thing it becomes.
 
@@ -3318,7 +3318,7 @@ That resolution is also why the Level of Effort is Moderate rather than Low: com
 
 **Security Impact:** Moderate because those per-component checks already cover most of the same settings individually, leaving this outcome to close the composition gap between them.
 
-#### AP-4.4.1 Runtime Configuration Baseline Definition
+#### AP-4.4.1: Runtime Configuration Baseline Definition
 
 **Description:** Define and version the security-relevant runtime settings every release must satisfy, covering workload identity, privilege and filesystem posture, resource limits, exposed interfaces, transport configuration, the HTTP security response headers and cookie attributes the application must emit (content security policy, HTTP Strict Transport Security, X-Content-Type-Options, frame-ancestors, and the Secure, HttpOnly, and SameSite cookie flags), the cross-origin resource sharing allowed-origin policy, logging, and disabled diagnostic features, and publish the result where the conformance check reads it.
 
@@ -3340,7 +3340,7 @@ That resolution is also why the Level of Effort is Moderate rather than Low: com
 
 It is derived from the standards the program has already adopted, the hosting platform's application baseline, the container benchmark, and the applicable ASD STIG requirements, and adds only the settings specific to this application that none of those name, since duplicating the ones they do name creates two records that drift apart. The cadence is event-driven because a baseline changes when the application's architecture, hosting platform, or adopted standard changes rather than on a calendar.
 
-#### AP-4.4.2 Pre-Deployment Baseline Conformance Check
+#### AP-4.4.2: Pre-Deployment Baseline Conformance Check
 
 **Description:** Evaluate each candidate release as composed for deployment against the runtime baseline, and fail the certification gate on any deviation the program has not formally accepted.
 
@@ -3362,7 +3362,7 @@ It is derived from the standards the program has already adopted, the hosting pl
 
 Rules are expressed through the engine Policy-as-Code Evaluation deploys rather than as a separate checker, which is what keeps the same baseline enforceable at admission as well as at the gate.
 
-### AP-4.5 Deployment Risk Threshold Evaluation
+### AP-4.5: Deployment Risk Threshold Evaluation
 
 **Description:** Deployment Risk Threshold Evaluation is the point where everything the pipeline learned about a build becomes one score and one answer. Aggregate the structured findings the build-time and deploy-time capabilities produced, spanning container, malware, IaC, secret, and dependency results, SAST, DAST, and fuzz testing output, STIG and API testing results, container hardening, network policy, runtime baseline, and branch protection conformance results, and open penetration test findings, into a composite risk score for the candidate release, gate promotion on a threshold the program set and documented in advance, and route any release above the line through a recorded acceptance decision rather than a quiet override. Scoring here is a one-time computation about one release, not a standing view of program risk: building the gate on top of the data model Operations and Continuous Monitoring's Vulnerability Data Aggregation Across Scanning Tools maintains is sensible, but treating that dashboard as the gate is not, because a view that changes as findings arrive cannot serve as the record of what was known at the moment a release was certified.
 
@@ -3384,7 +3384,7 @@ Rules are expressed through the engine Policy-as-Code Evaluation deploys rather 
 
 **Security Impact:** High
 
-#### AP-4.5.1 Risk Scoring Model Definition
+#### AP-4.5.1: Risk Scoring Model Definition
 
 **Description:** Define how the structured output of each upstream scanning and testing outcome is normalized, weighted, and combined into a single release risk score, and document the model, its weights, and its inputs alongside the program's other gate criteria.
 
@@ -3406,7 +3406,7 @@ Rules are expressed through the engine Policy-as-Code Evaluation deploys rather 
 
 The weights encode program judgment, favoring exploitability and reachability over raw count and findings on externally reachable paths over internal ones, and they should be set with the AO's expectations in view, since the threshold derived from them is what the program will be held to. A tool that cannot emit machine-readable results cannot participate in the score at all, which is a constraint on tool selection upstream rather than a limitation to work around here.
 
-#### AP-4.5.2 Automated Go/No-Go Gate Enforcement
+#### AP-4.5.2: Automated Go/No-Go Gate Enforcement
 
 **Description:** Enforce the promotion decision automatically by comparing each release's computed score and its individually disqualifying findings against the documented threshold, and stop the deployment when either is exceeded.
 
@@ -3428,7 +3428,7 @@ The weights encode program judgment, favoring exploitability and reachability ov
 
 The decision, its inputs, and the score at the moment of promotion are recorded with the release, because the certification claim is about what was known then and the same query run a month later will not reproduce it.
 
-#### AP-4.5.3 Risk Acceptance and Exception Workflow for Threshold Overrides
+#### AP-4.5.3: Risk Acceptance and Exception Workflow for Threshold Overrides
 
 **Description:** Route every request to field a release above the threshold through a recorded decision carrying the accepting authority, the specific findings accepted, the compensating controls, and an expiration, and hold promotion until that record exists.
 
@@ -3450,7 +3450,7 @@ The decision, its inputs, and the score at the moment of promotion are recorded 
 
 Acceptances expire and are re-decided rather than inherited by the next release, and one that persists past its expiration becomes a POA&M item through the Manage pillar rather than a standing allowance in the gate's configuration. The accepting authority is the PMO ISSE or above per the program's delegation, and it is never the engineer whose release is blocked.
 
-### AP-4.6 Application Rollback, Progressive Delivery, and Feature Flag Governance
+### AP-4.6: Application Rollback, Progressive Delivery, and Feature Flag Governance
 
 **Description:** Certifying a release records what the program believed at the moment it shipped, and every gate in this capability quietly assumes something can be done when that belief turns out to be wrong. Provide a rollback path to a release that passed the same gates the current one did, expose each new release progressively so a security signal aborts the rollout before it reaches the whole environment, and bring the runtime switches that alter security-relevant behavior under the review and access control this domain already requires of code. A feature flag flipped in production changes what the application does with no merge, no build, no scan, no signature, no attestation, and no gate.
 
@@ -3475,7 +3475,7 @@ Acceptances expire and are re-decided rather than inherited by the next release,
 
 **Security Impact:** High
 
-#### AP-4.6.1 Verified Rollback Path to a Previously Certified Release
+#### AP-4.6.1: Verified Rollback Path to a Previously Certified Release
 
 **Description:** Provide a single operator action that returns a fielded environment to a designated prior release within the program's stated recovery time, and condition that action on the target still carrying the signature, attestation, and certification record the deployment gate would require of it today.
 
@@ -3499,7 +3499,7 @@ The rollback unit is the deployment as a set rather than the container image alo
 
 The retention depth that makes a target available at all is set by Registry Hygiene Report, and a stated recovery time nothing ever exercises is an intention, which is the argument the Artificial Intelligence domain's readiness check makes for drilling it.
 
-#### AP-4.6.2 Progressive Delivery and Automated Abort on Security Signal
+#### AP-4.6.2: Progressive Delivery and Automated Abort on Security Signal
 
 **Description:** Expose each new release to a bounded population first and advance it through defined stages only while the promotion criteria hold, aborting the rollout automatically back to the prior release when an authentication failure rate, authorization denial pattern, runtime protection event, or error signature the program has designated crosses its threshold.
 
@@ -3523,7 +3523,7 @@ The stages are worth designing rather than accepting as a platform default, on t
 
 It is Level 2 because the mandatory obligation is that a reversal exists and is exercisable, which the sibling activity satisfies, and progressive exposure bounds the damage before anyone has to use it, and it is tagged Automate because the abort fires on the signal without waiting for an operator to interpret a dashboard.
 
-#### AP-4.6.3 Security-Relevant Feature Flag Change Control
+#### AP-4.6.3: Security-Relevant Feature Flag Change Control
 
 **Description:** Classify which flags alter security-relevant behavior, restrict who may change those flags in a fielded environment, require the same review and approval a code change to that behavior would receive, and record every change with its actor, prior value, new value, and justification.
 
@@ -3547,7 +3547,7 @@ Flags are also a configuration surface that accumulates, so a stale flag left pe
 
 A program that fields no runtime flag mechanism satisfies this activity by recording that architectural fact rather than leaving it open. It is tagged Automate because the platform enforces the restriction and writes the record on every change without a reviewer inspecting each one.
 
-### AP-4.7 Application Registration and Inventory Logging
+### AP-4.7: Application Registration and Inventory Logging
 
 **Description:** An application the program cannot name, locate, or attribute to an owner is one nobody will patch, assess, or decommission, and Application Registration and Inventory Logging closes that gap at the moment of fielding. Register each application in the program's authoritative inventory as a condition of its deployment, keep the record current as versions and environments change, and enrich it with the ownership, criticality, and data classification downstream security processes read. Registration belongs at the certification gate because that is the last moment the information is known with certainty and the first moment anyone else needs it, and the record written here is the expected state Deployment Inventory Report in Operations and Continuous Monitoring reads, so an application registered with the wrong version or environment is what that outcome reports as drift.
 
@@ -3569,7 +3569,7 @@ A program that fields no runtime flag mechanism satisfies this activity by recor
 
 **Security Impact:** Moderate
 
-#### AP-4.7.1 Application Registration in Authoritative Inventory
+#### AP-4.7.1: Application Registration in Authoritative Inventory
 
 **Description:** Create or update the application's record in the program's authoritative inventory as a required step of the deployment, capturing its identity, version, environment, exposed endpoints, and the source repository and build that produced it.
 
@@ -3591,7 +3591,7 @@ A program that fields no runtime flag mechanism satisfies this activity by recor
 
 Linking the record back to the source repository and the build that produced it is what makes the inventory usable during an incident, because the question asked under time pressure is which running things contain a given component, and only that link answers it.
 
-#### AP-4.7.2 Inventory Record Enrichment
+#### AP-4.7.2: Inventory Record Enrichment
 
 **Description:** Populate each application record with its accountable owner, mission criticality, and the classification of the data it processes, drawing those values from the taxonomies the program already maintains rather than defining new ones.
 
@@ -3613,11 +3613,11 @@ Linking the record back to the source repository and the build that produced it 
 
 Criticality is the field programs guess at and then rely on, since it drives incident prioritization and recovery sequencing, so it is set from the mission dependency the program has already documented rather than from the owning team's estimate of its own importance. The cadence is event-driven because ownership, criticality, and classification change on reassignment, mission change, or a change in what data the application handles rather than on a schedule.
 
-## AP-5 Operations and Continuous Monitoring
+## AP-5: Operations and Continuous Monitoring
 
 Operations and Continuous Monitoring turns the Application domain's attention from the release being assembled to the software already fielded, where the questions are what is running, what is still open against it, and whether the assumptions the build and certification gates made about it still hold. Every capability before this one answers its question once, at a fixed point in the delivery path, and those answers begin decaying the moment the artifact ships. This capability maintains the standing registers, inventories, reports, and evidence feeds that keep them current, it audits the credentials a fielded deployment carries against the record of what was issued, it operates the one channel through which a finding arrives from outside the program entirely, and it holds the only protective mechanism this domain places inside the running application itself. What they surface is routed into the Manage pillar's risk, POA&M, and compliance processes rather than resolved here.
 
-### AP-5.1 Architecture Risk Tracking
+### AP-5.1: Architecture Risk Tracking
 
 **Description:** A design weakness the program knowingly accepted stays accepted only for as long as someone can still name it, and Architecture Risk Tracking is what keeps that memory in a form the AO can read a year later. Maintain a standing register of the architecture-level risks the program's threat models identified and then accepted, partially mitigated, or deferred, carry each entry forward across releases with its current disposition and accountable owner, and report how that population moves so a risk quietly aging past its review date becomes visible before something else surfaces it. The register tracks what the design process already produced rather than re-deriving it.
 
@@ -3638,7 +3638,7 @@ Operations and Continuous Monitoring turns the Application domain's attention fr
 
 **Security Impact:** Moderate
 
-#### AP-5.1.1 Architecture Risk Register Maintenance
+#### AP-5.1.1: Architecture Risk Register Maintenance
 
 **Description:** Record every accepted, partially mitigated, or deferred architecture risk the program's threat models produce as a register entry carrying its affected component, current disposition, compensating controls, accountable owner, and review date, and keep those entries current as later releases change the design they describe.
 
@@ -3660,7 +3660,7 @@ Operations and Continuous Monitoring turns the Application domain's attention fr
 
 Entries reference the threat model finding that produced them rather than restating the analysis, so a re-modeled component updates one record instead of leaving two accounts of the same weakness to diverge. The cadence is event-driven because the trigger is a threat model, a design change, or a review date coming due rather than a calendar.
 
-#### AP-5.1.2 Risk Trend Reporting and Escalation
+#### AP-5.1.2: Risk Trend Reporting and Escalation
 
 **Description:** Report the register's movement on a fixed cadence, showing what opened, what closed, and what has aged past its review date, and escalate any risk that crosses the program's documented tolerance to the PMO ISSE and the AO.
 
@@ -3682,7 +3682,7 @@ Entries reference the threat model finding that produced them rather than restat
 
 Escalation needs a defined trigger written down in advance, since a risk that only escalates when someone feels strongly about it escalates according to who is in the room. The quarterly cadence suits a population that changes on design decisions rather than on scan results, and an escalation-worthy item does not wait for it.
 
-### AP-5.2 STIG Risk Tracking
+### AP-5.2: STIG Risk Tracking
 
 **Description:** An ASD STIG evaluation describes the build that was scanned, and the findings it left open become the program's standing compliance debt the moment that build is fielded. Maintain the register of open STIG findings against the deployed application, bind each one to the POA&M item that carries its remediation milestone, and report how the population moves so a finding drifting past its milestone is escalated rather than inherited by the next release. This is the post-deployment counterpart to the pre-deployment gate check ASD STIG Compliance performs, which decides one release and keeps no register.
 
@@ -3703,7 +3703,7 @@ Escalation needs a defined trigger written down in advance, since a risk that on
 
 **Security Impact:** High
 
-#### AP-5.2.1 STIG Finding Register and Ongoing ConMon POA&M Linkage
+#### AP-5.2.1: STIG Finding Register and Ongoing ConMon POA&M Linkage
 
 **Description:** Maintain the register of every open ASD STIG finding on the fielded application, carrying its severity, the release it was found in, its accepted deviation record where one exists, and the identifier of the POA&M item that owns its remediation.
 
@@ -3725,7 +3725,7 @@ Escalation needs a defined trigger written down in advance, since a risk that on
 
 Populate the register from the machine-readable evaluation output rather than by transcription, since a hand-kept register is accurate on the day it is built and diverges from the next scan onward. A finding closed by a code change and a finding closed by an accepted deviation are both closed and are not the same thing, so the register records which, because an assessor asked how many findings were fixed is asking about the first.
 
-#### AP-5.2.2 STIG Risk Trend Reporting and Escalation
+#### AP-5.2.2: STIG Risk Trend Reporting and Escalation
 
 **Description:** Report on a fixed cadence how the open STIG finding population changed since the last period, and escalate to the PMO ISSE and the ISSM any finding that passes its POA&M milestone or any severity band that accumulates above the program's documented tolerance.
 
@@ -3747,7 +3747,7 @@ Populate the register from the machine-readable evaluation output rather than by
 
 Escalation goes to the ISSM as well as the PMO ISSE because a milestone slip on an ATO condition is a change in the program's authorization posture, not an engineering scheduling matter.
 
-### AP-5.3 Trusted Registry ConMon Report
+### AP-5.3: Trusted Registry ConMon Report
 
 **Description:** Every push gate in this domain rests on an assumption nothing downstream verifies, that the environment pulls what it runs from the registry those gates protect. Verify continuously that deployed workloads resolve to the program's trusted registry and alert when an image arrives from anywhere else, because an operator deploying a manually pulled image bypasses container scanning, malware scanning, and signature verification in one step without failing any of them. What this report answers is where an artifact came from, not what is wrong with it.
 
@@ -3769,7 +3769,7 @@ Escalation goes to the ISSM as well as the PMO ISSE because a milestone slip on 
 
 **Security Impact:** High
 
-#### AP-5.3.1 Trusted Registry Source Validation
+#### AP-5.3.1: Trusted Registry Source Validation
 
 **Description:** Resolve the registry source of every running workload's image against the program's list of approved registries on an ongoing basis, and record each result against the deployment it describes.
 
@@ -3791,7 +3791,7 @@ Escalation goes to the ISSM as well as the PMO ISSE because a milestone slip on 
 
 Where the platform supports an admission controller that enforces the registry allowlist, enforce there and treat this report as the assurance that the enforcement is switched on and covers every namespace, because a preventive control nobody verifies is indistinguishable from one that was disabled for a migration and never restored. Mirrored and proxy registries need an explicit decision recorded in the approved list, as a pull-through cache is a trusted registry only if the program says which upstreams it may cache from.
 
-#### AP-5.3.2 Non-Trusted Registry Usage Detection and Alerting
+#### AP-5.3.2: Non-Trusted Registry Usage Detection and Alerting
 
 **Description:** Alert the security organization whenever a workload resolves to a registry outside the approved list, identifying the image, the namespace or host running it, and the identity that deployed it.
 
@@ -3813,7 +3813,7 @@ Where the platform supports an admission controller that enforces the registry a
 
 The alert routes into the Operate pillar's incident handling rather than into a build queue: an untrusted image running in a fielded environment has already bypassed every build-time control the program relies on, and treating it as a pipeline defect defers the only question worth asking, which is what else that path was used for. Suppressing repeat alerts for a known-benign source is a request to add that source to the approved list, decided and recorded there rather than in the alerting rule.
 
-### AP-5.4 Registry Hygiene Report
+### AP-5.4: Registry Hygiene Report
 
 **Description:** Registries accumulate, since every build leaves an image behind and the ones nothing references any longer are still perfectly deployable. Detect stale and orphaned images against the program's retention rules, remove what has passed its window, and report standing conformance to those rules so the registry's contents remain a bounded and explainable set. Retention has a floor as well as a ceiling, because the prior versions a rollback depends on are precisely the ones an age-based cleanup takes first.
 
@@ -3835,7 +3835,7 @@ The alert routes into the Operate pillar's incident handling rather than into a 
 
 **Security Impact:** Low, because an image left in the registry is not thereby deployable into a fielded environment, the deployment gates and admission checks standing between the two, but it is not negligible either, since an orphaned image can carry embedded credentials and unpatched libraries indefinitely and no scanner reports on what nothing references.
 
-#### AP-5.4.1 Stale/Orphaned Image Detection and Cleanup
+#### AP-5.4.1: Stale/Orphaned Image Detection and Cleanup
 
 **Description:** Identify images that no running deployment or tagged release references and that fall outside the retention window, and delete them on a scheduled basis once no rollback target depends on them.
 
@@ -3857,7 +3857,7 @@ The alert routes into the Operate pillar's incident handling rather than into a 
 
 Reachability is computed from the observed deployment state Deployment Inventory Report collects rather than from what the pipeline believes it deployed, since an image still running somewhere the pipeline has forgotten about is the one case where the two answers differ and the only case that matters. An image and the signature, SBOM, and attestations that reference it are removed together, as an attestation whose subject no longer exists is a dangling record that will eventually be read as evidence of something.
 
-#### AP-5.4.2 Registry Retention Policy Compliance Reporting
+#### AP-5.4.2: Registry Retention Policy Compliance Reporting
 
 **Description:** Report registry contents against the program's documented retention rules, showing which repositories exceed their window, which have fallen below the minimum rollback depth, and what was removed in the period.
 
@@ -3879,7 +3879,7 @@ Reachability is computed from the observed deployment state Deployment Inventory
 
 Reporting what was removed matters as much as reporting what remains, because a deletion of something still referenced is the failure mode of this capability and it is silent unless the report names it.
 
-### AP-5.5 Deployment Inventory Report
+### AP-5.5: Deployment Inventory Report
 
 **Description:** Knowing what the program authorized for deployment is a different question from knowing what is deployed, and only the second one can be put to a running environment. Collect the application versions actually running in each environment directly from the platforms running them, compare that observed state against the record the certification gate created, and raise every difference as drift. A version nobody authorized, an environment nobody expected, and a release still serving traffic months after its successor shipped are all invisible in the authorized record and obvious in the observed one.
 
@@ -3901,7 +3901,7 @@ Reporting what was removed matters as much as reporting what remains, because a 
 
 **Security Impact:** Moderate
 
-#### AP-5.5.1 Deployed Version/Environment Inventory Collection
+#### AP-5.5.1: Deployed Version/Environment Inventory Collection
 
 **Description:** Collect the running application version, image digest, environment, and host or namespace from each deployment platform continuously, and write the result into the program's authoritative inventory as observed state held alongside the authorized record.
 
@@ -3923,7 +3923,7 @@ Reporting what was removed matters as much as reporting what remains, because a 
 
 Collection reads the platform's own API rather than the pipeline's record of what it deployed, since the pipeline can only report what it believes it did and every interesting divergence is a case where that belief is wrong. In an air-gapped enclave the collection runs inside the boundary and its output crosses out with the program's other reporting, which makes collection frequency the constraint rather than reachability.
 
-#### AP-5.5.2 Inventory Drift Detection
+#### AP-5.5.2: Inventory Drift Detection
 
 **Description:** Compare observed deployment state against the authorized record on every collection cycle, and raise each unmatched version, unexpected environment, and missing deployment as a drift finding routed for disposition.
 
@@ -3945,7 +3945,7 @@ Collection reads the platform's own API rather than the pipeline's record of wha
 
 The disposition that must never be available is closing a drift finding by updating the authorized record to match what was found, which converts a drift detector into an inventory refresher and produces a permanently clean report.
 
-### AP-5.6 Unified Vulnerability Dashboard
+### AP-5.6: Unified Vulnerability Dashboard
 
 **Description:** Each scanning and testing outcome in this domain reports truthfully about one narrow surface, and none of them describes the application, which is why an engineer asked what is currently open against a fielded system has to visit eight consoles to answer. Aggregate the findings those outcomes produce into one continuously updated store, correlate them so that one weakness reported by three tools is one item and an exposure path that exists only across tools becomes visible, and present the result as a prioritized view the program's stakeholders read instead of the individual tools. What this outcome holds is the standing posture of the fielded portfolio rather than a certification decision about any single release.
 
@@ -3969,7 +3969,7 @@ The disposition that must never be available is closing a drift finding by updat
 
 **Security Impact:** Moderate
 
-#### AP-5.6.1 Vulnerability Data Aggregation Across Scanning Tools
+#### AP-5.6.1: Vulnerability Data Aggregation Across Scanning Tools
 
 **Description:** Ingest the machine-readable output of every scanning and testing outcome in the domain into a common finding schema, normalized through SARIF for scan and test tool output and through the CycloneDX and VEX documents the dependency-scanning activities already produce, deduplicate the findings that describe the same weakness in the same component, and correlate across sources so that exposure paths no single tool reports become visible.
 
@@ -3993,7 +3993,7 @@ A tool that cannot emit machine-readable output cannot participate at all, the s
 
 The component-identity resolution and the cross-source correlation built on top of it are what put this beyond a typical Moderate-term, High-effort integration: every producing tool has to be onboarded to a common schema, every component identifier has to be reconciled across ecosystems that name the same library differently, and the correlation logic has to be validated against known-duplicate cases before anyone will trust a count, which is a multi-team build against a moving set of sources rather than a connector. It is Automate rather than Visualize because this is the ingestion and correlation pipeline underneath the views its sibling activities present, and it produces no view of its own.
 
-#### AP-5.6.2 Unified Risk Scoring and Prioritization View
+#### AP-5.6.2: Unified Risk Scoring and Prioritization View
 
 **Description:** Present the aggregated findings as a ranked view driven by exploitability, reachability, asset criticality, and remediation-clock status, so that the order the list is worked in reflects program risk rather than raw severity counts.
 
@@ -4017,7 +4017,7 @@ Ranking has to be actionable to be worth building, which means the top of the li
 
 Two of the four ranking inputs are weaker than the view will make them look, and the limitation is worth recording rather than discovering. Exploitability ranking depends on externally published feeds, CISA KEV and EPSS among them, which are network-published and reach an isolated enclave only through an in-enclave mirror whose refresh cadence the program has to document, since a stale mirror silently ranks a newly weaponized vulnerability as ordinary. Reachability depends on call-graph or runtime instrumentation this domain does not currently establish anywhere, so until it does, reachability is an analyst judgment recorded against a finding rather than a computed property, and the view should present it as such rather than implying a precision it does not have.
 
-#### AP-5.6.3 Dashboard Access and Stakeholder Reporting
+#### AP-5.6.3: Dashboard Access and Stakeholder Reporting
 
 **Description:** Give the PMO ISSE, ISSM, development teams, and the AO scoped access to the cut of the view each one needs, and issue a recurring posture report generated from the same data so the program's written status statements and its dashboard cannot disagree.
 
@@ -4039,7 +4039,7 @@ Two of the four ranking inputs are weaker than the view will make them look, and
 
 Access is scoped rather than open, because a complete, current, ranked list of what is exploitable in a fielded system is a targeting document, and the same aggregation that makes it useful to the program makes it useful to anyone else who reaches it. The recurring report is generated from the store rather than assembled by hand, so the figures briefed and the figures displayed have one source.
 
-### AP-5.7 Runtime API Inventory and Governance
+### AP-5.7: Runtime API Inventory and Governance
 
 **Description:** Schema-driven testing can only attack the interfaces a schema declares, so the endpoints that matter most are often the ones no contract mentions: the debug route left enabled, the internal service quietly reachable from outside, the version-one API nobody retired. Discover the APIs actually answering requests in the running environment, reconcile them against the declared contract, and enrich every surviving entry with the owner, data classification, and authentication method that determine how it must be governed. Reach a retire-or-govern determination on each undeclared interface the reconciliation surfaces and hand the resulting inventory to the Network and Environment domain's Web Application Firewall, whose gateway enforcement is what keeps an interface nobody declared from remaining reachable.
 
@@ -4061,7 +4061,7 @@ Access is scoped rather than open, because a complete, current, ranked list of w
 
 **Security Impact:** High
 
-#### AP-5.7.1 Shadow/Undocumented API Discovery
+#### AP-5.7.1: Shadow/Undocumented API Discovery
 
 **Description:** Discover the API endpoints actually serving traffic by observing gateway, service-mesh, and load-balancer telemetry, and flag every route no published schema declares as an undocumented interface requiring disposition.
 
@@ -4083,7 +4083,7 @@ Access is scoped rather than open, because a complete, current, ranked list of w
 
 Route-level observation is the mechanism's limit for two interface styles a program may field, and the gap is silent rather than obvious: a GraphQL endpoint presents to a gateway or a service mesh as a single route, so route-level discovery reports one endpoint and none of the operation surface behind it, and a gRPC service presents as HTTP/2 paths the observer cannot reconcile against anything without the proto descriptor. The correction in both cases is operation-level parsing rather than a second discovery mechanism: read the GraphQL operation name from the request body, and resolve the gRPC method from the :path pseudo-header against the program's proto registry, so the inventory holds operations rather than one entry standing in for hundreds.
 
-#### AP-5.7.2 API Inventory Enrichment
+#### AP-5.7.2: API Inventory Enrichment
 
 **Description:** Record for each inventoried API its accountable owner, the classification of the data it carries, and the authentication and authorization method it enforces, drawing those values from the taxonomies the program already maintains rather than defining new ones.
 
@@ -4105,7 +4105,7 @@ Route-level observation is the mechanism's limit for two interface styles a prog
 
 An API whose authentication method is recorded as unknown is not an API with no authentication, it is an API nobody has looked at, and the two are worth distinguishing in the record because the second is a task and the first is a finding. The cadence is event-driven because these values change when ownership moves, when the data handled changes, or when the authentication method is altered, none of which follows a calendar.
 
-### AP-5.8 Secrets Management Audit
+### AP-5.8: Secrets Management Audit
 
 **Description:** Secrets Management Audit answers a question source scanning cannot: which credentials a deployed workload actually holds, where each one came from, and whether anything is still calling it. Enumerate the secrets present in every deployed environment, reconcile that inventory against what the program's vault issued, and audit usage so that an orphaned or idle credential is retired rather than left live. Drive each finding to rotation and revocation, treating any secret found outside the vault as compromised from the moment it was placed there.
 
@@ -4127,7 +4127,7 @@ An API whose authentication method is recorded as unknown is not an API with no 
 
 **Security Impact:** High
 
-#### AP-5.8.1 Runtime Secrets Inventory and Usage Audit
+#### AP-5.8.1: Runtime Secrets Inventory and Usage Audit
 
 **Description:** Enumerate every secret present in each deployed environment, reconcile the result against what the vault issued, and correlate each entry with vault access records so that unvaulted, orphaned, and idle credentials all become visible in one inventory.
 
@@ -4149,7 +4149,7 @@ An API whose authentication method is recorded as unknown is not an API with no 
 
 The surfaces worth enumerating are the ones deployment adds rather than the ones the repository already carried, which is what keeps this distinct from the source-level sweep Secret Scanning performs. It is tagged Automate because the enumeration and reconciliation run continuously across every deployed environment, replacing an audit no team performs by hand at that frequency.
 
-#### AP-5.8.2 Audit Finding Remediation and Rotation
+#### AP-5.8.2: Audit Finding Remediation and Rotation
 
 **Description:** Close each audit finding by rotating and revoking the exposed credential through the program's vault, moving the consuming workload onto a vault-issued reference, and retiring the credentials the usage audit shows nothing is calling.
 
@@ -4171,7 +4171,7 @@ The surfaces worth enumerating are the ones deployment adds rather than the ones
 
 The rotation itself runs through the Identity domain's vault machinery, so what this activity owns is the disposition and the verification that the consuming workload still functions once the credential changes, which is the step programs skip and then learn about during a release. Retiring an idle credential needs that same verification, because "nothing is calling it" is a statement about the observation window rather than about the credential.
 
-### AP-5.9 Runtime Application Self-Protection (RASP)
+### AP-5.9: Runtime Application Self-Protection (RASP)
 
 **Description:** A fielded request is inspected at the network edge by a filter that reads bytes without knowing what the application will do with them, and on the host by an agent that watches processes without knowing which application call produced them, and by nothing at all inside the code making the decision. Instrument the fielded application so the interpreter, deserialization, file, and outbound-call operations a request actually triggers are evaluated in their calling context, and define which detections are reported and which are refused outright. What in-process instrumentation contributes is the certainty the two outer layers never have, since a suspicious payload is only a probe until the process is about to act on it. Performance is the adoption constraint and belongs in the decision rather than being discovered afterward, because instrumentation on every request through a hot path is a capacity question before it is a security one.
 
@@ -4192,7 +4192,7 @@ The rotation itself runs through the Identity domain's vault machinery, so what 
 
 **Security Impact:** Moderate because the edge and host layers give real if partial compensating coverage for most of the same attack classes; it rises for a program whose application deserializes untrusted objects, renders templates from user-supplied content, or builds interpreted queries from request data, which is precisely where those layers are weakest.
 
-#### AP-5.9.1 RASP Agent Deployment and Application Instrumentation
+#### AP-5.9.1: RASP Agent Deployment and Application Instrumentation
 
 **Description:** Deploy the runtime self-protection agent into each fielded application's runtime, verify continuously that it is loaded and reporting for every deployed instance, and treat an instance running without it as a coverage gap rather than a tolerated exception.
 
@@ -4214,7 +4214,7 @@ The rotation itself runs through the Identity domain's vault machinery, so what 
 
 Instrumentation is bound to the runtime and not to the program's intent, so an application on an unsupported language runtime records that fact and relies on the edge and host layers rather than leaving the activity open indefinitely. The agent runs inside the application's own trust boundary with the ability to halt a request, which makes it a component whose supply chain, update path, and failure mode belong under the same scrutiny as any other dependency, and its fail-open or fail-closed behavior is an availability decision the program makes deliberately rather than inherits. It is tagged Automate because the evaluation and the enforcement run on every request without a person examining any of them.
 
-#### AP-5.9.2 RASP Detection and Blocking Policy Definition
+#### AP-5.9.2: RASP Detection and Blocking Policy Definition
 
 **Description:** Define which detection classes the agent refuses outright, which it reports without interrupting the request, and which are suppressed, and record the policy along with each per-application deviation alongside the program's other runtime baseline decisions.
 
@@ -4236,7 +4236,7 @@ Instrumentation is bound to the runtime and not to the program's intent, so an a
 
 A blocked request is a security event and not only a rejected one, so the policy states where the event is routed as well as what it does to the request, and a blocking decision made in the agent but recorded nowhere is a control with no evidence behind it. The policy is a documented risk decision the PMO ISSE owns and belongs with the program's other gate and baseline criteria, so an assessor can see what the fielded application was configured to refuse; it rises to Level 1 with its sibling wherever the tailored baseline includes SI-7(17).
 
-### AP-5.10 Vulnerability Disclosure Program
+### AP-5.10: Vulnerability Disclosure Program
 
 **Description:** Someone outside the program will eventually find a weakness in something the program fields, and the only variable is whether they have a way to report it. Publish a disclosure policy stating what the program authorizes a researcher to test, what it commits to in return, and where a report goes, then triage what arrives against a defined clock and coordinate publication with the reporter. A finding that arrives through an unclear or unanswered channel does not disappear, it goes somewhere else.
 
@@ -4257,7 +4257,7 @@ A blocked request is a security event and not only a rejected one, so the policy
 
 **Security Impact:** Moderate
 
-#### AP-5.10.1 Vulnerability Disclosure Policy Publication and Researcher Intake Channel
+#### AP-5.10.1: Vulnerability Disclosure Policy Publication and Researcher Intake Channel
 
 **Description:** Publish a disclosure policy naming the systems in scope, the testing a researcher is authorized to perform, the program's response commitments, and a monitored intake channel, and operate that channel so a report reaches a named recipient rather than an unread mailbox.
 
@@ -4279,7 +4279,7 @@ A blocked request is a security event and not only a rejected one, so the policy
 
 Scope and authorization language is settled with counsel and the PSO before publication, since stating what testing is authorized against a Government system is not a determination the PMO ISSE makes alone. The channel is continuous because it is operated rather than issued, and the policy itself is revised when the program's external footprint changes.
 
-#### AP-5.10.2 Reported Finding Triage and Disposition Workflow
+#### AP-5.10.2: Reported Finding Triage and Disposition Workflow
 
 **Description:** Validate each received report against the fielded system within a defined acknowledgment and triage window, rate it using the program's existing severity scheme, and route confirmed findings into the same remediation and POA&M path an internally discovered finding takes.
 
@@ -4301,7 +4301,7 @@ Scope and authorization language is settled with counsel and the PSO before publ
 
 Confirmed findings enter the existing remediation register rather than a parallel one, so a researcher-reported issue and a scanner-reported issue compete for the same capacity on the same terms instead of being worked on urgency of embarrassment.
 
-#### AP-5.10.3 Researcher Acknowledgment and Coordinated Disclosure Timeline
+#### AP-5.10.3: Researcher Acknowledgment and Coordinated Disclosure Timeline
 
 **Description:** Agree a disclosure date with the reporter at triage, keep them informed as remediation proceeds, and credit them at publication unless they decline.
 
@@ -4323,7 +4323,7 @@ Confirmed findings enter the existing remediation register rather than a paralle
 
 Credit costs the program nothing and is most of what a researcher is working for, and a program that withholds it will find its next finding published before it is reported.
 
-### AP-5.11 Compliance Evidence Collection Automation
+### AP-5.11: Compliance Evidence Collection Automation
 
 **Description:** The artifacts an assessor asks for already exist across this domain as scan results, gate decisions, approval records, attestations, and conformance reports, scattered across the tools that produced them and accurate only as of the day each was generated. Collect those artifacts automatically as they are produced, tag each to the control or controls it supports, and track how current each one is so an expired artifact surfaces before an assessor finds it. This is the Application domain's feed into the Manage pillar's program-level evidence repository rather than a second repository standing beside it.
 
@@ -4345,7 +4345,7 @@ Credit costs the program nothing and is most of what a researcher is working for
 
 **Security Impact:** Moderate
 
-#### AP-5.11.1 Automated Evidence Artifact Collection and Control Tagging
+#### AP-5.11.1: Automated Evidence Artifact Collection and Control Tagging
 
 **Description:** Collect each evidence artifact the domain's capabilities emit at the moment it is produced, store it with the release, environment, and timestamp it describes, and tag it to the control or controls that artifact supports.
 
@@ -4367,7 +4367,7 @@ Credit costs the program nothing and is most of what a researcher is working for
 
 Tags are derived from the NIST Control Mapping values the outline's outcomes already carry rather than assigned by hand per artifact, which keeps one statement of what supports what and makes a mapping change propagate instead of being re-entered. Artifacts are stored immutably with their generating context, since an evidence record that can be edited after the fact is worth exactly what its weakest write permission allows.
 
-#### AP-5.11.2 Evidence Freshness/Staleness Tracking
+#### AP-5.11.2: Evidence Freshness/Staleness Tracking
 
 **Description:** Assign each evidence type a validity window derived from the cadence of the activity that produces it, and flag every artifact and every control whose most recent artifact has passed that window.
 
@@ -4389,7 +4389,7 @@ Tags are derived from the NIST Control Mapping values the outline's outcomes alr
 
 Validity windows are read from each producing activity's own ConMon Activity value rather than set independently, so a quarterly review produces evidence that expires quarterly and nobody has to maintain a second schedule. A control with no artifact at all is a distinct and more serious state than one with a stale artifact, and the tracking reports the two separately.
 
-#### AP-5.11.3 Evidence Export Pipeline
+#### AP-5.11.3: Evidence Export Pipeline
 
 **Description:** Export the tagged, current evidence set in a structured format the program's traceability artifact and its assessors consume directly, on a defined cadence and on demand ahead of an assessment.
 
