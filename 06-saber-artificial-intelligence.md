@@ -40,7 +40,7 @@ flowchart TB
     end
 
     subgraph AI6["Model Serving (AI-6)"]
-        SERVE["see the model serving<br/>flow diagram below"]
+        SERVE["see the model serving<br/>flow diagram in AI-6"]
     end
 
     subgraph AI7["Validation and Continuous Delivery (AI-7)"]

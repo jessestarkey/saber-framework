@@ -44,3 +44,8 @@ format:
         \setlist[itemize]{label=\textbullet}
         \usepackage{caption}
         \captionsetup[figure]{labelformat=empty,labelsep=none}
+
+  docx:
+    toc: true
+    number-sections: false
+    reference-doc: saber-reference-doc.docx
