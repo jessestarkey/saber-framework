@@ -4,6 +4,14 @@ on:
   push:
     branches:
       - '**'
+    paths:
+      - 'index.md'
+      - '[0-9][0-9]-saber-*.md'
+      - '_quarto.yml'
+      - '_extensions/**'
+      - 'saber-reference-doc.docx'
+      - 'puppeteer-config.json'
+      - '.github/workflows/build-quarto.yml'
   workflow_dispatch:
 
 jobs:
