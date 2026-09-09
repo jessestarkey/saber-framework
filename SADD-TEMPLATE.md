@@ -197,7 +197,7 @@
 
 ## 5. Pillar, Domain, and Capability Design
 
-> Work through each domain below. For a domain entirely out of scope for this program, say so explicitly with a one-line rationale rather than deleting the heading — a missing section reads as an oversight, a scoped-out section reads as a decision. Within an in-scope domain, add a `###` capability heading per relevant SABER capability, then one outcome block (Section 4's pattern) per selected outcome underneath it.
+> Work through each domain below. For a domain entirely out of scope for this program, say so explicitly with a one-line rationale rather than deleting the heading — a missing section reads as an oversight, a scoped-out section reads as a decision. Within an in-scope domain, add a `#####` capability heading (one level below the `####` domain heading) per relevant SABER capability, titled exactly as the framework itself titles it, then one outcome block (Section 4's pattern) per selected outcome underneath it.
 >
 > Before adding a block, check the candidate outcome's own Affected Components against Section 3's footprint, not just whether its parent domain is in scope. A domain being in scope doesn't mean every outcome inside it applies: an AI/ML program with no `Fine-Tuned Model` in its Section 3 footprint skips Continuous Training's outcomes and any other activity whose own Affected Components cite that sub-value specifically, the same way a program with no `Cyber-Physical System (OT/ICS)` deployment skips outcomes scoped to `OT/ICS Device`. When an outcome's Affected Components sit at the bare parent category rather than a sub-value, treat it as in scope whenever any checked sub-value under that category applies.
 

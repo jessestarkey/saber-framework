@@ -86,7 +86,7 @@
 
 ## 4. Implementation Records by Domain
 
-> Mirror the SADD's own domain structure so each record traces back to its outcome 1:1. Only include domains/outcomes the SADD actually selected into scope — don't re-litigate scope here, that decision was already made and approved in the SADD.
+> Mirror the SADD's own domain structure so each record traces back to its outcome 1:1. Only include domains/outcomes the SADD actually selected into scope — don't re-litigate scope here, that decision was already made and approved in the SADD. Within an in-scope domain, add a `#####` capability heading (one level below the `####` domain heading) per relevant SABER capability, titled exactly as the framework itself titles it and exactly as the SADD's own Section 5 titles it, then one implementation record per outcome underneath it — the same domain→capability→outcome nesting every document in this family reuses, not a structure invented per document.
 
 ### Protect (Zero Trust Protections)
 

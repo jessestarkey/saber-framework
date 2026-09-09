@@ -114,7 +114,7 @@
 
 ## 6. Outcome Status Narratives by Domain
 
-> Mirror the SADD's and SIP's own domain structure so every outcome traces across all three documents by the same ID. Only include domains/outcomes the SADD actually selected into scope.
+> Mirror the SADD's and SIP's own domain structure so every outcome traces across all three documents by the same ID. Only include domains/outcomes the SADD actually selected into scope. Within an in-scope domain, add a `#####` capability heading (one level below the `####` domain heading) per relevant SABER capability, titled exactly as the framework itself titles it and exactly as the SADD's and SIP's own Section 5/4 title it, then one outcome status narrative underneath it — the same domain→capability→outcome nesting every document in this family reuses. A domain with many capabilities (Identity has five; Application and AI have five and nine) reads as an unstructured wall of narratives without this level; don't skip it just because Section 5's block doesn't itself carry a capability field.
 
 ### Protect (Zero Trust Protections)
 

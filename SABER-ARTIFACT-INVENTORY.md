@@ -286,11 +286,11 @@ Compliance (CO)
 
 ## AMP Document Outline
 
-A proposed table of contents for the AMP itself, now that its `Includes:` list runs to 36 items and reads as a wall of text rather than something scannable. The four sections below aren't invented — they're the AMP's own four contributing capabilities (`ID-1` through `ID-4`) with document-appropriate section titles instead of raw IDs, so the outline traces back to the framework without forcing an arbitrary new taxonomy on top of it.
+A proposed table of contents for the AMP itself, now that its `Includes:` list runs to 36 items and reads as a wall of text rather than something scannable. The four sections below aren't invented — they're the AMP's own four contributing capabilities (`ID-1` through `ID-4`), titled exactly as the framework itself titles them, so the outline traces back without introducing a second name for the same thing.
 
 ```
 Account Management Plan (AMP)
-├── Section 1: Identity Lifecycle and Access Governance          [ID-1]
+├── Section 1: Identity Platform and Management                  [ID-1]
 │   ├── Identity Assurance Level (IAL) Determination Criteria
 │   ├── Status Taxonomy and Marking Convention
 │   ├── Re-Proofing Trigger Conditions
@@ -298,7 +298,7 @@ Account Management Plan (AMP)
 │   ├── Tier 0/Local Administrator Credential Rotation Cadences
 │   ├── Entitlement Catalog
 │   └── Access Review Scope and Objectives Record
-├── Section 2: Human Authentication and Session Management       [ID-2]
+├── Section 2: User Identity Protection                          [ID-2]
 │   ├── Approved Authenticator Types and Permitted Use Record
 │   ├── AAL-to-Resource-Sensitivity Mapping
 │   ├── Fallback/Step-Up Authenticator Policy
@@ -310,7 +310,7 @@ Account Management Plan (AMP)
 │   ├── Adaptive Risk-Based Access Policy
 │   ├── Session Risk Scoring Inputs/Thresholds Record
 │   └── Session and Token Lifetime Policy
-├── Section 3: Non-Person Entity and Service Account Management  [ID-3]
+├── Section 3: Non-Person Entity Identity Protection             [ID-3]
 │   ├── Service Account Provisioning Process Record
 │   ├── Agent Identity Registration Process
 │   ├── External Tool-Provider Registry
