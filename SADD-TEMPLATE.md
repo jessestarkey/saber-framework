@@ -79,6 +79,89 @@
 - [ ] Cyber-Physical System (OT/ICS)
 - [ ] Air-Gapped/Isolated
 
+**Affected Components footprint for this program.** This is the SABER's own finer-grained filter, one level below Deployment Type: a parent category being in scope does not mean every sub-value under it is. A program can field `AI/ML System` while never fine-tuning anything, in which case `Fine-Tuned Model` stays unchecked and every outcome scoped specifically to it (Continuous Training's capability, and any activity whose own Affected Components cite `Fine-Tuned Model` rather than the bare parent) drops out of Section 5, even though the AI/ML domain overall stays in scope. Check every sub-value the program actually has, not just the parent category:
+
+- [ ] **Compute**
+    - [ ] Virtual Machine/Server
+    - [ ] Container
+    - [ ] Container Orchestration Control Plane
+    - [ ] Serverless/Platform Service
+    - [ ] Cryptographic Hardware/HSM
+    - [ ] Cloud Account/Subscription/Tenant Boundary
+- [ ] **Storage/Database**
+    - [ ] Database Service
+    - [ ] Object/File Storage
+    - [ ] Artifact/Model Registry
+    - [ ] Removable Media
+    - [ ] Message Queue/Event Stream
+    - [ ] Cache
+    - [ ] Search Index
+    - [ ] Analytics/Warehouse Service
+    - [ ] Vector Store/Embedding Index
+    - [ ] Security Information and Event Management (SIEM) Platform
+    - [ ] Secrets Vault
+    - [ ] Backup/Archive Repository
+- [ ] **Network Infrastructure**
+    - [ ] Routing/Switching Fabric
+    - [ ] Wireless/RF Infrastructure
+    - [ ] Segmentation Policy
+    - [ ] Network Firewall
+    - [ ] Load Balancer/Reverse Proxy/API Gateway
+    - [ ] Web Application Firewall
+    - [ ] DDoS Protection
+    - [ ] Intrusion Detection/Prevention System (IDPS)
+    - [ ] Service-Native/Resource-Level Firewall
+    - [ ] DNS Infrastructure
+    - [ ] Remote Access/VPN Gateway
+    - [ ] Network Access Control (NAC)
+    - [ ] Private Connectivity/Dedicated Circuit
+    - [ ] Managed Service Network Integration
+    - [ ] Cross-Domain/Boundary Transfer
+    - [ ] Industrial Protocol Filtering (OT DPI)
+    - [ ] OT/ICS Zone-Conduit Segmentation (IEC 62443)
+    - [ ] OT/ICS Passive Network Monitoring
+    - [ ] Network Telemetry/Monitoring Platform
+- [ ] **Identity Platform**
+    - [ ] Directory/Platform Core Infrastructure
+    - [ ] Identity Lifecycle and Governance
+    - [ ] Human Authentication
+    - [ ] Cloud Workload/Native Platform Identity
+    - [ ] Application and Service Account Identity
+    - [ ] AI Agent Identity
+    - [ ] OT/Legacy Device Identity
+    - [ ] Privileged Access Management
+    - [ ] PKI/Certificate Authority
+    - [ ] External/Federated Trust
+- [ ] **Device/Workstation**
+    - [ ] Managed Device (Laptop/Desktop)
+    - [ ] Mobile Device
+    - [ ] Virtual Desktop Infrastructure (VDI)
+    - [ ] Privileged Access Workstation (PAW)
+- [ ] **Application/API**
+    - [ ] First-Party/Custom Application Code
+    - [ ] Third-Party Dependency (Embedded Library/Package)
+    - [ ] Self-Hosted Third-Party Application (COTS)
+    - [ ] API/Interface Contract
+    - [ ] Client-Side/Browser-Executed Code
+    - [ ] Third-Party Runtime Service Dependency
+    - [ ] Infrastructure-as-Code (IaC)
+    - [ ] CI/CD Pipeline
+- [ ] **AI/ML System**
+    - [ ] Third-Party API Model
+    - [ ] Self-Hosted Model
+    - [ ] Base/Pretrained Model
+    - [ ] Fine-Tuned Model
+    - [ ] Foundation Model
+    - [ ] Embedding Model
+    - [ ] Retrieval-Augmented Generation (RAG)
+    - [ ] AI Agent
+    - [ ] Prompt/Instruction Layer
+    - [ ] AI Interface/Inference Endpoint
+- [ ] **OT/ICS Device**
+    - [ ] Industrial Controller/SCADA
+    - [ ] Legacy IT (Unpatchable, Non-Industrial)
+    - [ ] Edge/Embedded AI Device
+
 **POMAV summary:**
 
 | Element | Role in this program |
@@ -115,6 +198,8 @@
 ## 5. Pillar, Domain, and Capability Design
 
 > Work through each domain below. For a domain entirely out of scope for this program, say so explicitly with a one-line rationale rather than deleting the heading — a missing section reads as an oversight, a scoped-out section reads as a decision. Within an in-scope domain, add a `###` capability heading per relevant SABER capability, then one outcome block (Section 4's pattern) per selected outcome underneath it.
+>
+> Before adding a block, check the candidate outcome's own Affected Components against Section 3's footprint, not just whether its parent domain is in scope. A domain being in scope doesn't mean every outcome inside it applies: an AI/ML program with no `Fine-Tuned Model` in its Section 3 footprint skips Continuous Training's outcomes and any other activity whose own Affected Components cite that sub-value specifically, the same way a program with no `Cyber-Physical System (OT/ICS)` deployment skips outcomes scoped to `OT/ICS Device`. When an outcome's Affected Components sit at the bare parent category rather than a sub-value, treat it as in scope whenever any checked sub-value under that category applies.
 
 ### Protect (Zero Trust Protections)
 
