@@ -1,0 +1,223 @@
+# Security Architecture and Design Document (SADD) — Template
+
+> **How to use this template.** This is a fill-in scaffold for producing a program's Security Architecture and Design Document per the SABER framework (`saber-framework` repo), which defines the SADD as RMF's missing "Step 2.5: Design" — the artifact a PMO ISSE produces by applying the SABER's pillar/domain/capability/outcome hierarchy against the program's AO-scoped, JSIG-tailored requirement set. Replace every `[bracketed]` placeholder, delete guidance callouts (blockquotes like this one) once a section is populated, and delete any domain/capability the program's categorization and tailoring genuinely places out of scope — don't leave a domain section empty without saying so explicitly (see Section 5).
+>
+> **What this document is not** (carry these boundaries into the populated version, don't just read them here):
+> - **Not the JSIG requirements traceability artifact.** This records design intent — which outcome is meant to satisfy which control — not implementation narratives, assessment results, or continuous monitoring status. Those live in the separately maintained traceability artifact and, downstream, the SSP.
+> - **Not the Security Implementation Plan.** Name no specific tools, vendors, or products here. A control is described by what it does ("secrets vault access policy configuration"), not by the commercial product that happens to implement it. Tool/product selection and rollout sequencing happen downstream, in the Security Implementation Plan.
+> - **Not the SSP.** This states what the program will build; the SSP records what it built. Per-control implementation statements belong there, not here.
+
+---
+
+## Document Control
+
+| Field | Value |
+|---|---|
+| Program / System Name | `[program name]` |
+| SADD Version | `[e.g., 1.0]` |
+| Date | `[YYYY-MM-DD]` |
+| Prepared By | `[PMO ISSE name/role]` |
+| Approved By | `[approving authority per the program's policy hierarchy]` |
+| Classification / Handling | `[marking]` |
+| Security Categorization | `[Low / Moderate / High — see Section 2]` |
+
+### Version History
+
+| Version | Date | Author | Description of Changes |
+|---|---|---|---|
+| 0.1 | `[date]` | `[name]` | Initial draft |
+
+> Append a new row for every revision significant enough to warrant one; never edit or renumber a prior row. A SADD is a living document — revise it whenever the AO retailors the requirement set, an overlay is applied, the categorization changes, or the fielded architecture diverges from what this document describes.
+
+---
+
+## 1. Purpose and Scope
+
+`[One or two paragraphs stating: this SADD translates the AO-tailored, JSIG-scoped requirement set for [program name] into an implementable security architecture, applying the SABER framework's POMAV model (Protect, Operate, Manage, Automate, Visualize). It sits between RMF Step 2 (Select — the tailored requirement set) and RMF Step 3 (Implement — the Security Implementation Plan), and its own boundary ends where implementation begins.]`
+
+**Boundary case-outs (if any):** `[Note anything explicitly outside this program's scope — e.g., personnel/physical security, which the SABER itself excludes as the Program Security Officer's domain under JSIG, not the PMO ISSE's.]`
+
+---
+
+## 2. System Categorization and Tailoring Basis
+
+| Element | Value |
+|---|---|
+| FIPS 199 / CNSSI 1253 Impact Level — Confidentiality | `[Low / Moderate / High]` |
+| FIPS 199 / CNSSI 1253 Impact Level — Integrity | `[Low / Moderate / High]` |
+| FIPS 199 / CNSSI 1253 Impact Level — Availability | `[Low / Moderate / High]` |
+| Resulting NIST SP 800-53 Baseline | `[Low / Moderate / High]` |
+| AO / SCA Tailoring Basis | `[cite the tailoring decision record / memo this SADD is built against]` |
+
+`[State how the baseline was determined and by whom, and reference the categorization record. This is the input the Control Mapping Methodology's Baseline Selection step consumes — this SADD does not re-derive it.]`
+
+**Applicable overlays.** The SABER's own text names only the SAP-specific overlay explicitly (it's scoped to JSIG programs), but CNSSI 1253 tailoring can stack several overlay types independently of SAP status — check every one that applies rather than assuming SAP-specific is the only one relevant:
+
+| Overlay | Applies? | Notes |
+|---|---|---|
+| SAP-Specific Overlay(s) | `[Yes/No]` | `[name the specific overlay(s) under JSIG]` |
+| Classified Information Overlay | `[Yes/No]` | |
+| Privacy Overlay (Low / Moderate / High) | `[Yes/No — if yes, which tier]` | `[based on PII sensitivity, not the system's own C/I/A categorization]` |
+| Intelligence Community (IC) Overlay | `[Yes/No]` | |
+| Space Platform Overlay | `[Yes/No]` | |
+| Cloud Computing Overlay | `[Yes/No]` | |
+| Cross Domain Solution (CDS) Overlay | `[Yes/No]` | `[if the program includes a CDS per Network and Environment's Cross Domain Solution Transfer Procedures]` |
+| `[other overlay applicable to this program]` | `[Yes/No]` | |
+
+> **Adjacent compliance regimes, not CNSSI overlays.** Accessibility (Section 508 / the Rehabilitation Act) is a real, often-mandatory requirement for a fielded system, but it is not selected through CNSSI 1253's overlay mechanism the way the overlays above are — it doesn't modify the NIST SP 800-53 control baseline. Track it (and anything similarly adjacent — environmental, safety, export control) separately rather than folding it into the overlay table above, so a reader can't mistake it for a control-baseline tailoring decision: `[note applicable adjacent regimes and who owns them here, or reference where the program tracks them]`
+
+---
+
+## 3. Architecture Overview
+
+`[1–2 paragraphs summarizing the program's architecture at a glance: its cloud/on-premises/hybrid/cyber-physical/air-gapped footprint, its major system boundaries, and a pointer to an architecture diagram if one exists. Detail belongs in Section 5; this is the orientation a reader gets before descending into it.]`
+
+**Deployment footprint for this program:** `[check all that apply, per the SABER's Deployment Type taxonomy]`
+- [ ] Cloud
+- [ ] On-Premises
+- [ ] Hybrid
+- [ ] Cyber-Physical System (OT/ICS)
+- [ ] Air-Gapped/Isolated
+
+**POMAV summary:**
+
+| Element | Role in this program |
+|---|---|
+| **Protect** (Zero Trust Protections) | `[which of Identity, Device and Infrastructure, Network and Environment, Application, Artificial Intelligence, Data are in scope, and why any are excluded]` |
+| **Operate** (Defensive Cyber Operations) | `[Detection, Response, Recovery — scope note]` |
+| **Manage** (Mission Assurance Management) | `[Governance, Risk, Compliance — scope note]` |
+| **Automate** (cross-cutting) | `[how the program applies automation discipline across pillars; a rollup of `[A]`-tagged / Cross-Cutting Discipline: Automate activities lives in Section 8]` |
+| **Visualize** (cross-cutting) | `[how the program surfaces posture; a rollup of `[V]`-tagged / Cross-Cutting Discipline: Visualize activities lives in Section 8]` |
+
+---
+
+## 4. Reusable Outcome Block (copy this pattern into Section 5)
+
+> Every SABER leaf outcome selected into this program's architecture gets one of these blocks. Copy this pattern once per outcome under the relevant domain/capability heading in Section 5, then delete this section. The fields below mirror the SABER's own Outcome-Level Metadata Methodology — don't invent new fields, and don't populate Activity-level fields (Control Type, Cross-Cutting Discipline, Maturity Model, ConMon Activity, Level of Effort, Cost, Time Estimation) here; those belong in the Security Implementation Plan once tool/sequencing decisions are made, not in the SADD.
+
+#### `[Outcome ID, e.g. ID-1.1]`: `[Outcome Title]`
+
+**Design Intent:** `[What this outcome requires, in this program's terms — adapt the SABER's own outcome Description to the program's specific context rather than copying it verbatim.]`
+
+**NIST Control Mapping:**
+- `[Control ID (full/partial)]` — `[why full or partial, and if partial, what other outcome(s) carry the rest]`
+
+**Deployment Type:** `[which of Cloud / On-Premises / Hybrid / Cyber-Physical System (OT/ICS) / Air-Gapped/Isolated this outcome applies to in this program]`
+
+**Affected Components:** `[which of the SABER's eight top-level Affected Components categories, and sub-values where the scope is narrower than the parent category]`
+
+**External Dependencies:** `[systems, services, or common-control providers this outcome's design assumes — e.g., inherited from an enterprise identity provider, a cloud platform's native control, another program's common control]`
+
+**Security Impact:** `[Low / Moderate / High, per the SABER's rating criteria]`
+
+---
+
+## 5. Pillar, Domain, and Capability Design
+
+> Work through each domain below. For a domain entirely out of scope for this program, say so explicitly with a one-line rationale rather than deleting the heading — a missing section reads as an oversight, a scoped-out section reads as a decision. Within an in-scope domain, add a `###` capability heading per relevant SABER capability, then one outcome block (Section 4's pattern) per selected outcome underneath it.
+
+### Protect (Zero Trust Protections)
+
+#### ID: Identity
+
+`[In scope / out of scope — rationale if out of scope]`
+
+`[Capability and outcome blocks]`
+
+#### DI: Device and Infrastructure
+
+`[Capability and outcome blocks]`
+
+#### NE: Network and Environment
+
+`[Capability and outcome blocks]`
+
+#### AP: Application
+
+`[Capability and outcome blocks]`
+
+#### AI: Artificial Intelligence
+
+`[Capability and outcome blocks — if the program fields no AI/ML systems, state that explicitly rather than omitting the domain]`
+
+#### DA: Data
+
+`[Capability and outcome blocks]`
+
+### Operate (Defensive Cyber Operations)
+
+#### DE: Detection
+
+`[Capability and outcome blocks]`
+
+#### RS: Response
+
+`[Capability and outcome blocks]`
+
+#### RC: Recovery
+
+`[Capability and outcome blocks]`
+
+### Manage (Mission Assurance Management)
+
+#### GV: Governance
+
+`[Capability and outcome blocks]`
+
+#### RK: Risk
+
+`[Capability and outcome blocks]`
+
+#### CO: Compliance
+
+`[Capability and outcome blocks]`
+
+---
+
+## 6. External System and Service Dependencies
+
+> PL-8 requires the SADD to state its assumptions about and dependencies on external systems and services. This section rolls up every "External Dependencies" field from Section 5 into one traversable list — an assessor or a performer engineer should be able to read this table without hunting through every outcome block for the one dependency that matters to them.
+
+| Dependency | Depended On By (Outcome ID(s)) | Nature of Dependency | Owning Party |
+|---|---|---|---|
+| `[e.g., enterprise identity provider]` | `[e.g., ID-1.2, ID-2.3]` | `[e.g., inherited common control for federated authentication]` | `[e.g., enterprise IT, not this program]` |
+
+---
+
+## 7. Control Mapping Coverage Summary
+
+> One row per control or enhancement in the AO-tailored baseline, regardless of how many outcomes it takes to satisfy it. This is the traversable index into Section 5 — build the program's Security Controls Traceability Matrix from this table once the SADD is approved, rather than re-deriving the mapping a second time.
+
+| Control ID | Full / Partial | Owning Outcome(s) | Pillar / Domain |
+|---|---|---|---|
+| `[e.g., AC-2(1)]` | `[Full / Partial]` | `[e.g., ID-1.1, ID-1.5]` | `[e.g., Protect / Identity]` |
+
+---
+
+## 8. Cross-Cutting Discipline Rollup (Automate / Visualize)
+
+> Per the Control Mapping Methodology, Automate and Visualize are tagged on individual activities rather than structured as their own pillar. This section is optional at the SADD level (the tagging itself lives at the activity level once the Security Implementation Plan populates full outcome/activity metadata) — include it if the program wants an early architecture-level view of where automation and posture-visualization discipline concentrate.
+
+**Automate:** `[list or summarize the pipeline-integrated/tool-driven scans, gates, or automated-enforcement actions this architecture relies on]`
+
+**Visualize:** `[list or summarize the dashboards/views/reporting this architecture relies on for posture awareness]`
+
+---
+
+## 9. Gap Register
+
+> Per the Control Mapping Methodology's Gap Identification step: a tailored control with no corresponding outcome anywhere in this design is a framework gap. Resolve each one of two ways — a new outcome is added to close it, or the control is noted as addressed outside this SADD's scope entirely (the clearest instance being personnel and physical controls, owned by the Program Security Officer under JSIG rather than any SABER pillar).
+
+| Control ID | Gap Description | Resolution | Status |
+|---|---|---|---|
+| `[control ID]` | `[why no outcome currently satisfies it]` | `[new outcome added / addressed outside SABER scope, and why]` | `[Open / Closed]` |
+
+---
+
+## 10. Approval and Periodic Review
+
+**Approved By:** `[name, role, date]`
+
+**Review Cadence:** `[fixed at approval — this is the cadence Section-11-style periodic-review activities run against]`
+
+**Revision Triggers:** `[AO retailoring of the requirement set, an overlay applied, a categorization change, or the fielded architecture diverging from what this document describes]`
