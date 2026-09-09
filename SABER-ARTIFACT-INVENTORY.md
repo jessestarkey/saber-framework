@@ -22,7 +22,7 @@ Every inventory/register/catalog is rolled up under the plan or compendium it mo
 
 ### Identity (ID)
 - **Account Management Plan (AMP)**
-    - *Includes:* Entitlement Catalog, Privileged Role Catalog / GBAC Baseline, External Certificate Authority / Cross-Certification Trust List, External Tool-Provider Registry, Tool-Provider Catalog Baseline
+    - *Includes:* Identity Assurance Level (IAL) Determination Criteria, Status Taxonomy and Marking Convention, Re-Proofing Trigger Conditions, Tier 0/Local Administrator Credential Rotation Cadences, Entitlement Catalog, Access Review Scope and Objectives Record, Approved Authenticator Types and Permitted Use Record, AAL-to-Resource-Sensitivity Mapping, Fallback/Step-Up Authenticator Policy, Password Security Requirements, OT/Legacy Authentication Compensating Controls Document, PIV-Denied and Degraded-Connectivity Fallback Procedures, SSO Federation Plan, Default Permissions Baseline, Adaptive Risk-Based Access Policy, Session Risk Scoring Inputs/Thresholds Record, Session and Token Lifetime Policy, Service Account Provisioning Process Record, Agent Identity Registration Process, External Tool-Provider Registry, Tool-Provider Catalog Baseline, Client Application Certificate Trust Configuration, Developer Workflow for Secrets, Secret Rotation Cadence Record, Remediated OT/Legacy Devices and Exceptions Record, Constrained-Device Certificate Lifecycle Record, OT Credential Rotation Schedule, Privileged Role Catalog / GBAC Baseline, Administrative Tier Model and Tier Assignments, Time-Bound Role Eligibility and Duration Policy, Emergency Account Custody and Retrieval Procedures, Maintenance Window Schedule, Window Extension and Escalation Process Document, Emergency Access Test Cadence and Results Record, Vendor Support Access Policy, External Certificate Authority / Cross-Certification Trust List
 
 ### Device and Infrastructure (DI)
 - **Configuration Management Plan (CMP)** *(shared with Network and Environment — see below)*
@@ -108,11 +108,42 @@ A plain nesting of the consolidated list above, one rule only: indentation means
 ```
 Identity (ID)
 └── Account Management Plan (AMP)
+    ├── Identity Assurance Level (IAL) Determination Criteria
+    ├── Status Taxonomy and Marking Convention
+    ├── Re-Proofing Trigger Conditions
+    ├── Tier 0/Local Administrator Credential Rotation Cadences
     ├── Entitlement Catalog
-    ├── Privileged Role Catalog / GBAC Baseline
-    ├── External Certificate Authority / Cross-Certification Trust List
+    ├── Access Review Scope and Objectives Record
+    ├── Approved Authenticator Types and Permitted Use Record
+    ├── AAL-to-Resource-Sensitivity Mapping
+    ├── Fallback/Step-Up Authenticator Policy
+    ├── Password Security Requirements
+    ├── OT/Legacy Authentication Compensating Controls Document
+    ├── PIV-Denied and Degraded-Connectivity Fallback Procedures
+    ├── SSO Federation Plan
+    ├── Default Permissions Baseline
+    ├── Adaptive Risk-Based Access Policy
+    ├── Session Risk Scoring Inputs/Thresholds Record
+    ├── Session and Token Lifetime Policy
+    ├── Service Account Provisioning Process Record
+    ├── Agent Identity Registration Process
     ├── External Tool-Provider Registry
-    └── Tool-Provider Catalog Baseline
+    ├── Tool-Provider Catalog Baseline
+    ├── Client Application Certificate Trust Configuration
+    ├── Developer Workflow for Secrets
+    ├── Secret Rotation Cadence Record
+    ├── Remediated OT/Legacy Devices and Exceptions Record
+    ├── Constrained-Device Certificate Lifecycle Record
+    ├── OT Credential Rotation Schedule
+    ├── Privileged Role Catalog / GBAC Baseline
+    ├── Administrative Tier Model and Tier Assignments
+    ├── Time-Bound Role Eligibility and Duration Policy
+    ├── Emergency Account Custody and Retrieval Procedures
+    ├── Maintenance Window Schedule
+    ├── Window Extension and Escalation Process Document
+    ├── Emergency Access Test Cadence and Results Record
+    ├── Vendor Support Access Policy
+    └── External Certificate Authority / Cross-Certification Trust List
 
 Device and Infrastructure (DI)
 ├── Configuration Management Plan (CMP)                       [shared with Network and Environment, see below]
@@ -253,12 +284,62 @@ Compliance (CO)
 
 ---
 
+## AMP Document Outline
+
+A proposed table of contents for the AMP itself, now that its `Includes:` list runs to 36 items and reads as a wall of text rather than something scannable. The four sections below aren't invented — they're the AMP's own four contributing capabilities (`ID-1` through `ID-4`) with document-appropriate section titles instead of raw IDs, so the outline traces back to the framework without forcing an arbitrary new taxonomy on top of it.
+
+```
+Account Management Plan (AMP)
+├── Section 1: Identity Lifecycle and Access Governance          [ID-1]
+│   ├── Identity Assurance Level (IAL) Determination Criteria
+│   ├── Status Taxonomy and Marking Convention
+│   ├── Re-Proofing Trigger Conditions
+│   ├── External Certificate Authority / Cross-Certification Trust List
+│   ├── Tier 0/Local Administrator Credential Rotation Cadences
+│   ├── Entitlement Catalog
+│   └── Access Review Scope and Objectives Record
+├── Section 2: Human Authentication and Session Management       [ID-2]
+│   ├── Approved Authenticator Types and Permitted Use Record
+│   ├── AAL-to-Resource-Sensitivity Mapping
+│   ├── Fallback/Step-Up Authenticator Policy
+│   ├── Password Security Requirements
+│   ├── OT/Legacy Authentication Compensating Controls Document
+│   ├── PIV-Denied and Degraded-Connectivity Fallback Procedures
+│   ├── SSO Federation Plan
+│   ├── Default Permissions Baseline
+│   ├── Adaptive Risk-Based Access Policy
+│   ├── Session Risk Scoring Inputs/Thresholds Record
+│   └── Session and Token Lifetime Policy
+├── Section 3: Non-Person Entity and Service Account Management  [ID-3]
+│   ├── Service Account Provisioning Process Record
+│   ├── Agent Identity Registration Process
+│   ├── External Tool-Provider Registry
+│   ├── Tool-Provider Catalog Baseline
+│   ├── Client Application Certificate Trust Configuration
+│   ├── Developer Workflow for Secrets
+│   ├── Secret Rotation Cadence Record
+│   ├── Remediated OT/Legacy Devices and Exceptions Record
+│   ├── Constrained-Device Certificate Lifecycle Record
+│   └── OT Credential Rotation Schedule
+└── Section 4: Privileged Access Management                      [ID-4]
+    ├── Privileged Role Catalog / GBAC Baseline
+    ├── Administrative Tier Model and Tier Assignments
+    ├── Time-Bound Role Eligibility and Duration Policy
+    ├── Maintenance Window Schedule
+    ├── Window Extension and Escalation Process Document
+    ├── Emergency Account Custody and Retrieval Procedures
+    ├── Emergency Access Test Cadence and Results Record
+    └── Vendor Support Access Policy
+```
+
+---
+
 ## Full Inventory (Unfiltered)
 
 Everything the consolidated list above rolled up or excluded, in the same detail as before — every dashboard, registry, log, and technical artifact, organized by domain with no filtering.
 
 ### Identity (ID)
-Account Management Plan (AMP) · AMP-to-Configuration Variance Report · Identity Assurance Level (IAL) Determination Criteria · Status Taxonomy and Marking Convention · Re-Proofing Trigger Conditions · Proofing, Verification, and Binding Record · External Certificate Authority / Cross-Certification Trust List · Tier 0/Local Administrator Credential Rotation Cadences · Entitlement Catalog · Identity/Access Posture Dashboard · Access Review Scope and Objectives Record · Access Review Campaign Records · Approved Authenticator Types and Permitted Use Record · AAL-to-Resource-Sensitivity Mapping · Fallback/Step-Up Authenticator Policy · Password Security Requirements · OT/Legacy Authentication Compensating Controls Document · System Use Notification Banner · PIV-Denied and Degraded-Connectivity Fallback Procedures · SSO Federation Plan · Default Permissions Baseline · Adaptive, Risk-Based Access Policy · Session Risk Scoring Inputs/Thresholds Record · Session and Token Lifetime Policy · Service Account Provisioning Process Record · Agent Identity Registration Record · External Tool-Provider Registry · Tool-Provider Catalog Baseline · Client Application Certificate Trust Configuration · Developer Workflow for Secrets · Secret Rotation Cadence Record · Remediated OT/Legacy Devices and Exceptions Record · Constrained-Device Certificate Lifecycle Record · OT Credential Rotation Schedule · Privileged Role Catalog / GBAC Baseline · Administrative Tier Model and Tier Assignments · Time-Bound Role Eligibility and Duration Policy · Privileged Session Recording · Maintenance Window Schedule · Window Extension and Escalation Process Document · Maintenance Session Recording · Post-Maintenance Access Review Record · Emergency Access Test Cadence and Results Record · Vendor Support Access Policy
+Account Management Plan (AMP) · AMP-to-Configuration Variance Report · Identity Assurance Level (IAL) Determination Criteria · Status Taxonomy and Marking Convention · Re-Proofing Trigger Conditions · Proofing, Verification, and Binding Record · External Certificate Authority / Cross-Certification Trust List · Tier 0/Local Administrator Credential Rotation Cadences · Entitlement Catalog · Identity/Access Posture Dashboard · Access Review Scope and Objectives Record · Access Review Campaign Records · Approved Authenticator Types and Permitted Use Record · AAL-to-Resource-Sensitivity Mapping · Fallback/Step-Up Authenticator Policy · Password Security Requirements · OT/Legacy Authentication Compensating Controls Document · System Use Notification Banner · PIV-Denied and Degraded-Connectivity Fallback Procedures · SSO Federation Plan · Default Permissions Baseline · Adaptive, Risk-Based Access Policy · Session Risk Scoring Inputs/Thresholds Record · Session and Token Lifetime Policy · Service Account Provisioning Process Record · Agent Identity Registration Process · External Tool-Provider Registry · Tool-Provider Catalog Baseline · Client Application Certificate Trust Configuration · Developer Workflow for Secrets · Secret Rotation Cadence Record · Remediated OT/Legacy Devices and Exceptions Record · Constrained-Device Certificate Lifecycle Record · OT Credential Rotation Schedule · Privileged Role Catalog / GBAC Baseline · Administrative Tier Model and Tier Assignments · Time-Bound Role Eligibility and Duration Policy · Emergency Account Custody and Retrieval Procedures · Privileged Session Recording · Maintenance Window Schedule · Window Extension and Escalation Process Document · Maintenance Session Recording · Post-Maintenance Access Review Record · Emergency Access Test Cadence and Results Record · Vendor Support Access Policy
 
 ### Device and Infrastructure (DI)
 Configuration Management Plan (CMP) · Vulnerability and Patch Management Plan (VPMP) · Asset Inventory Record · Asset Inventory Dashboard · Enrolled-Account Register · Tagging Framework · Change Record · Secure Decommissioning Procedures · Orphaned Resource Findings/Disposition Record · End-of-Life/End-of-Support Refresh Justification Record · Architecture Frameworks · Configuration Frameworks · Infrastructure-as-Code (IaC) Templates · Virtual Desktop Golden Image · Virtual Machine Golden Images · Container Golden Images · Container Orchestration Secure Baseline · BMC Hardening Baseline · Cloud Storage Secure Baseline · Cloud Database Secure Baseline · On-Premises Storage Secure Baseline · On-Premises Database Secure Baseline · Cloud Platform Services Secure Baseline · Secure Application Baseline · OT/ICS Vendor Hardening Guide · Compensating Control Baseline (OT/Legacy) · Firmware Version and Patch-Level Baseline · BYOD Posture Determination Record · Device Compliance Policy · Service Restriction Policy · Compute Configuration Compliance Dashboard · Storage Configuration Compliance Dashboard · Platform/Application Configuration Compliance Dashboard · Exception and Risk Acceptance Record · Application Allowlist · Custom File Indicators (IOC set) · Custom Network Indicators (IOC set)
