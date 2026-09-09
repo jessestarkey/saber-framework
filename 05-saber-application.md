@@ -4411,3 +4411,86 @@ Validity windows are read from each producing activity's own ConMon Activity val
 
 The flow is one-way: a correction belongs in the system that produced the artifact and re-exports from there, because an evidence set edited downstream and an evidence set exported upstream will disagree, and the disagreement will be found during an assessment.
 
+## AP-6: Application Security Planning
+
+Application Security Planning consolidates the secure-development determinations produced across the domain's other capabilities (Planning, Requirements, and Design; Development and Continuous Integration; Continuous Certification to Field; and Operations and Continuous Monitoring) into a single governing document rather than leaving each capability's standards, criteria, and policy scattered across separate outcomes. It exists because non-functional security requirements, threat modeling methodology, secure coding and component standards, release risk-scoring, and runtime hardening and disclosure policy are all secure-development decisions in substance, even though they are made by different capabilities across the software delivery lifecycle; the Application Security Plan (ASP) is where they become one referenceable, AO-facing artifact. Unlike the Identity domain's Account Management Plan, this capability does not need its own compliance-verification outcome: Continuous Certification to Field's Branch Protection Compliance Report and Operations and Continuous Monitoring's Unified Vulnerability Dashboard already check live pipeline configuration and fielded application posture against what the ASP documents on an ongoing basis domain-wide, so a duplicate verification function here would only re-cover ground those outcomes already own.
+
+### AP-6.1: Application Security Plan (ASP)
+
+**Description:** The Application Security Plan (ASP) is the governing secure-development plan-type deliverable for the Application domain. Planning, Requirements, and Design, Development and Continuous Integration, Continuous Certification to Field, and Operations and Continuous Monitoring each hand their standards, criteria, and policy determinations to this single authoritative document rather than leaving them scattered across their own outcomes: Non-Functional Security Requirements Specification and Threat Modeling Methodology Standardization from the first; Secure Coding Standard Development, Approved Component and Paved-Road Template Catalog, License Acceptance Policy, Component Provenance Admissibility Criteria, and Sensitive Path List Definition from the second; Runtime Security/Configuration Baseline and Risk Scoring Model Definition from the third; and RASP Detection and Blocking Policy and Vulnerability Disclosure Policy from the fourth. It is the concrete artifact that operationalizes the program's secure software development process, giving the requirements, engineering, certification, and operations activities built around it one referenceable source.
+
+**NIST Control Mapping:**
+
+- **SA-15 (partial):** claimed for the control's periodic-review clause, requiring the documented development process, standards, and tools be reviewed on a defined frequency to determine whether they still satisfy the program's security requirements. This is a genuinely open dimension: Threat Modeling Methodology Standardization, Secure Coding Standard Development, Approved Component and Paved-Road Template Catalog, and the other outcomes contributing to this plan each already hold their own SA-15 (partial) for the process, standards, and tools dimensions of their own individual determination, and none of them reviews the complete documented process as one package on a fixed cadence, which is what only becomes possible once those determinations are consolidated into a single document here. The claim is disjoint by clause from all of them and tracked jointly; SA-15's other clauses are not reopened, ASP Development and Authoring and ASP Review and Approval carrying no independent mapping of their own.
+- **Declined:** CM-9 is not claimed: its subject is a configuration management plan, held in full by the Device and Infrastructure domain's Configuration Management Plan (CMP), and the application-layer service-restriction and execution-control decisions nearest to it are already inside that plan's scope rather than this one's. PL-2 is not claimed: its subject is the System Security Plan, held by the Governance domain's System Security Plan (SSP) outcome, and this plan documents the program's development process rather than any one system's control implementation. SA-3 is not reopened here: its planning-and-resourcing stage is held partial by the sibling Capability Gap Identification and Planning, and the remaining lifecycle stages it names are carried individually by this domain's later capabilities rather than by this plan, which compiles their standards rather than performing the lifecycle stages itself.
+
+**Deployment Type:**
+
+- **Cloud, On-Premises, Hybrid, Cyber-Physical System (OT/ICS), Air-Gapped/Isolated:** the ASP is a governing document authored, approved, and periodically revised for the program as a whole, so it is produced wherever the program develops software, ahead of and independent of where the resulting application is hosted.
+
+**Affected Components:**
+
+- **Application/API:** the application and interface estate whose secure-development standards, criteria, and policy the plan consolidates.
+
+**Security Impact:** Moderate
+
+#### AP-6.1.1: ASP Development and Authoring
+
+**Description:** Author the Application Security Plan, consolidating the non-functional security requirements, threat modeling methodology, secure coding and component standards, release risk-scoring model, and runtime hardening and disclosure policy produced across the domain's capabilities into a single governing document.
+
+**Control Type:** Documentation
+
+**Cross-Cutting Discipline:** None
+
+**Maturity Model:** Level 1 (Mandatory, required for ATO)
+
+**ConMon Activity:** One-Time
+
+**Level of Effort:** Moderate
+
+**Cost:** One-Time: Moderate; Recurring: Low
+
+**Time Estimation:** Short-term (1–3 months)
+
+**Supplemental Guidance:** This activity is where the determinations produced across Planning, Requirements, and Design; Development and Continuous Integration; Continuous Certification to Field; and Operations and Continuous Monitoring are captured, including Non-Functional Security Requirements Specification, Secure Coding Standard Development, Approved Component and Paved-Road Template Catalog, and Risk Scoring Model Definition among others; it is authored once those determinations exist and depends on them rather than defining them from scratch. It carries no independent NIST Control Mapping claim of its own, the outcome's SA-15 (partial) periodic-review claim resting on ASP Periodic Review and Revision instead. Its One-Time issuance is thereafter kept current by ASP Periodic Review and Revision.
+
+#### AP-6.1.2: ASP Review and Approval
+
+**Description:** Route the drafted ASP through stakeholder review and secure formal approval from the accountable authority before it takes effect.
+
+**Control Type:** Process
+
+**Cross-Cutting Discipline:** None
+
+**Maturity Model:** Level 1 (Mandatory, required for ATO)
+
+**ConMon Activity:** Periodic (Event-Driven)
+
+**Level of Effort:** Low
+
+**Cost:** One-Time: Low; Recurring: Low
+
+**Time Estimation:** Short-term (1–3 months)
+
+**Supplemental Guidance:** This activity carries no independent NIST Control Mapping claim beyond the outcome's. Approval matters here for the same reason it does for the sibling Device and Infrastructure domain's Configuration Management Plan: an approved ASP describes the program's coding standards, approved components, and release risk thresholds in one place, and is therefore a document whose distribution and modification rights are worth fixing deliberately at approval rather than left implicit.
+
+#### AP-6.1.3: ASP Periodic Review and Revision
+
+**Description:** Review the ASP on a defined cadence and revise it to reflect changes in the program's secure coding standards, approved component catalog, threat landscape, or governing requirements.
+
+**Control Type:** Documentation
+
+**Cross-Cutting Discipline:** None
+
+**Maturity Model:** Level 1 (Mandatory, required for ATO)
+
+**ConMon Activity:** Periodic (Annual)
+
+**Level of Effort:** Low
+
+**Cost:** One-Time: Low; Recurring: Low
+
+**Time Estimation:** Short-term (1–3 months)
+
+**Supplemental Guidance:** This activity carries the outcome's SA-15 (partial) periodic-review claim: reviewing the complete documented development process, standards, and tools as one package on a fixed cadence is what consolidating them into a single plan makes possible, a review no individual originating outcome performs on its own determination alone. It supersedes the One-Time issuance produced by ASP Development and Authoring, keeping the plan current as the determinations it consolidates across the domain's capabilities change over time.
+
