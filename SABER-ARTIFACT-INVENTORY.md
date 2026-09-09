@@ -8,6 +8,297 @@ It is **not part of the rendered SABER book**: it is not listed in `_quarto.yml`
 
 ---
 
+## Consolidated Document List (SCA/AO-Facing)
+
+This is the trimmed list: **plans, policies, charters, formal reports/assessments, letters, agreements, and the inventories/registers/catalogs that stand as records of what the program actually has** — the things an SCA or AO reads as one coherent document, whether narrative or tabular. What's excluded is specifically **dashboards** (live views, not documents), **logs and per-transaction records** (event streams, not records-of-position), and **machine-generated technical artifacts** (SBOMs, signed manifests, hashes, rule sets) — genuinely operational/telemetry outputs rather than authored documentation.
+
+**Two different rules produced this list, and they're worth telling apart:**
+1. **RMF/JSIG-named artifacts stay separate no matter what.** SADD, Security Implementation Plan, SSP, SCTM, BOE, ATO Package, ITCSC, System Validation Letter, ISAs, Security Assessment Plan, SAR, RAR, POA&M, Risk Register, PIA, and Periodic Authorization Status Report are each a specifically named artifact an assessor or AO expects to see by that name — merging any of these would break assessor expectations, not just tidy up paperwork. The pre-existing `-1`-family-paired plans (AMP, CMP, VPMP, KMP, DMP, Media Protection Policy) and the domain plans this framework added (ASP, AISP) are already doing real consolidation work and stay as-is too.
+2. **Everything else is the SABER's own outcome-level breakdown, not an RMF naming requirement** — dozens of charters, policies, methodologies, and reports that exist as separate outcomes because that's how the framework tracks disjoint NIST control citations, not because real-world practice requires them as separate physical documents. Four of those are bundled below into **proposed compendiums** — grouped by the audience that actually reads them, not by which control they satisfy — the same way the AMP already bundles ~15 unrelated determinations into one file. These are marked *(proposed compendium)* since they're not a literal SABER-native title; the framework's own text still describes each ingredient as its own outcome, this is a document-management choice layered on top, not a framework change.
+
+Every inventory/register/catalog is rolled up under the plan or compendium it most logically belongs with, shown as an **Includes:** line, rather than left as a separate flat entry. A few items are genuinely orphaned, with no governing plan in their domain to roll into (e.g., Detection's Honeytoken Inventory) — those keep their own line. The full, unfiltered inventory is still below for anything this rolled up or excluded.
+
+**A few items below are per-instance, not one-time:** Model Card, AI Threat Model, and Threat Model (per application/change) are produced once per model or per application/change, not once for the whole program — everything else here is a single program-level document.
+
+### Identity (ID)
+- **Account Management Plan (AMP)**
+    - *Includes:* Entitlement Catalog, Privileged Role Catalog / GBAC Baseline, External Certificate Authority / Cross-Certification Trust List, External Tool-Provider Registry, Tool-Provider Catalog Baseline
+
+### Device and Infrastructure (DI)
+- **Configuration Management Plan (CMP)** *(shared with Network and Environment — see below)*
+    - *Includes:* Asset Inventory Record, Enrolled-Account Register, Tagging Framework
+- **Vulnerability and Patch Management Plan (VPMP)**
+
+### Network and Environment (NE)
+- **Configuration Management Plan (CMP)** *(shared with Device and Infrastructure; Network and Environment has no plan of its own — its architecture, segmentation, and access-control determinations record into this one)*
+    - *Includes:* Firewall and Routing Configuration Baseline, Network Device Hardening Baseline, Network Topology Design, Subnet Allocation and Segmentation Plan, Communication Requirements Map / Approved-Flow Baseline, Zone-and-Conduit Model, Security Level Target (SL-T) Assignments, NAC Device Compliance/Posture Policy, Wireless Access Policy, Hub-and-Spoke Cloud Network Topology Design, Firewall Policy/Rule Set, API Protection Policy, Unidirectional Gateway Boundary and Direction Map, Diode Permitted Data Flow/Protocol List, Approved PPS Baseline, Secure DNS Deployment Standard/Guidelines
+- **Ports, Protocols, and Services Matrix (PPSM)**
+
+### Application (AP)
+- **Application Security Plan (ASP)**
+    - *Includes:* External Runtime Service Dependency Inventory, Runtime API Inventory, Runtime Secrets Inventory, Application Registration/Inventory Record, Architecture Risk Register, STIG Finding Register
+- **Threat Model** *(per application/change)*
+
+### Artificial Intelligence (AI)
+- **AI/ML Security Plan (AISP)**
+    - *Includes:* Approved Training Data Source Registry, Approved Labeling Source/Pipeline Registry, AI/ML Model Registry / Authoritative Model Inventory Entry
+- **Model Card** *(per model)*
+- **AI Threat Model** *(per model)*
+- **Risk Acceptance and Approval Log**
+
+### Data (DA)
+- **Data Management Plan (DMP)**
+    - *Includes:* Classification Labels / Classification Inventory, Data Source/Origin Register
+- **Key Management Plan (KMP)**
+    - *Includes:* FIPS 140-Validated Module Inventory, Certificate Inventory
+- **Media Protection Policy and Procedures**
+
+### Detection (DE)
+- **Security Alert and Detection Data Retention/Archival Policy**
+- **Planted Token/Honeytoken Inventory** *(orphaned — no governing plan in this domain)*
+
+### Response (RS)
+- **Incident Response Plan (IRP)**
+    - *Includes:* Security Contact Records
+
+### Recovery (RC)
+- **Contingency Plan (CP)**
+
+### Governance (GV)
+- **Security Architecture and Design Document (SADD)**
+- **Security Implementation Plan**
+- **System Security Plan (SSP)**
+- **Information Categorization and Selection Checklist (ITCSC)**
+- **System Validation Letter**
+- **System Interconnection Agreements (ISA/MOU/MOA)**
+- **Authorization to Operate (ATO) Package**
+- **Body of Evidence (BOE)**
+- **Security Controls Traceability Matrix (SCTM)**
+- **Periodic Authorization Status Report**
+- **Governance Program Charter** *(proposed compendium)*
+    - *Includes:* Security Policy Framework (+ Policy-to-Control Mapping, Policy Taxonomy and Scope/Applicability Statements), Responsibility Matrix (RACI), Governance and Steering Committee Charter (+ ISSO/ISSM Appointment Letters, Appointment Letter Register), Configuration Control Board (CCB) Charter, Zero Trust Maturity Assessment, Zero Trust Roadmap, Rules of Behavior and Acceptable Use Policy
+- **Supply Chain Risk Management Plan (SCRM)**
+    - *Includes:* Vendor Assessment Findings Register, Critical Component/Vendor Dependency Map, Supply Chain Risk Finding Register, Firmware Provenance Record, Software/Hardware Supply Chain Risk Assessment
+- **AI/ML Governance Charter** *(proposed compendium — the Posture Report becomes this same document's own periodically-refreshed closing section rather than a separate file)*
+    - *Includes:* Risk Tiering Methodology and Criteria (AI), MITRE ATLAS Program-Level Threat Ranking, Responsible AI Policy (+ Principle-to-Control Mapping (AI)), AI/ML Use Case Inventory, Review Board Decision/Condition Tracking Record, AI/ML Regulatory/Framework Requirement Map and Gap Analysis (+ Control-to-Requirement Traceability Record (AI)), AI/ML Governance Posture Report (+ AI/ML Vendor/Model Risk Escalation and Remediation Register)
+
+### Risk (RK)
+- **Risk Management Framework** *(proposed compendium)*
+    - *Includes:* Risk Assessment Methodology, Risk Appetite and Tolerance Statement (+ Tolerance-to-Acceptance-Authority Tier Mapping), Threat Intelligence Program Charter (+ Threat Actor/Campaign Tracking Register), Threat Landscape Assessment Report, Business Impact Analysis (BIA)
+- **Risk Register**
+    - *Includes:* Emerging Technology Watch List
+- **Security Assessment Plan**
+- **Security Assessment Report (SAR)**
+- **Risk Assessment Report (RAR)**
+- **Plan of Action and Milestones (POA&M)**
+
+### Compliance (CO)
+- **Continuous Monitoring Plan (ConMon)**
+- **Compliance Program Plan** *(proposed compendium)*
+    - *Includes:* Regulatory/Framework Requirement Inventory (+ Requirement-to-Control Mapping / Gap Analysis Register), Internal Audit Charter, Privacy Program Charter and Policy (+ Personally Identifiable Information (PII) System/Collection Inventory)
+- **External Audit Response Package**
+- **Privacy Impact Assessment (PIA)**
+
+---
+
+## Document Tree
+
+A plain nesting of the consolidated list above, one rule only: indentation means genuine *containment* — the indented item is a section within its parent document, whether that's a native `Includes:` relationship or an ingredient folded into one of the four proposed compendiums below. Sequential or feeds-into relationships between otherwise-standalone documents (the authorization package, the risk/assessment chain) are still listed flat, not nested — see the note above the consolidated list for why.
+
+```
+Identity (ID)
+└── Account Management Plan (AMP)
+    ├── Entitlement Catalog
+    ├── Privileged Role Catalog / GBAC Baseline
+    ├── External Certificate Authority / Cross-Certification Trust List
+    ├── External Tool-Provider Registry
+    └── Tool-Provider Catalog Baseline
+
+Device and Infrastructure (DI)
+├── Configuration Management Plan (CMP)                       [shared with Network and Environment, see below]
+│   ├── Asset Inventory Record
+│   ├── Enrolled-Account Register
+│   └── Tagging Framework
+└── Vulnerability and Patch Management Plan (VPMP)
+
+Network and Environment (NE)
+├── Configuration Management Plan (CMP)                       [shared with Device and Infrastructure]
+│   ├── Firewall and Routing Configuration Baseline
+│   ├── Network Device Hardening Baseline
+│   ├── Network Topology Design
+│   ├── Subnet Allocation and Segmentation Plan
+│   ├── Communication Requirements Map / Approved-Flow Baseline
+│   ├── Zone-and-Conduit Model
+│   ├── Security Level Target (SL-T) Assignments
+│   ├── NAC Device Compliance/Posture Policy
+│   ├── Wireless Access Policy
+│   ├── Hub-and-Spoke Cloud Network Topology Design
+│   ├── Firewall Policy/Rule Set
+│   ├── API Protection Policy
+│   ├── Unidirectional Gateway Boundary and Direction Map
+│   ├── Diode Permitted Data Flow/Protocol List
+│   ├── Approved PPS Baseline
+│   └── Secure DNS Deployment Standard/Guidelines
+└── Ports, Protocols, and Services Matrix (PPSM)
+
+Application (AP)
+├── Application Security Plan (ASP)
+│   ├── External Runtime Service Dependency Inventory
+│   ├── Runtime API Inventory
+│   ├── Runtime Secrets Inventory
+│   ├── Application Registration/Inventory Record
+│   ├── Architecture Risk Register
+│   └── STIG Finding Register
+└── Threat Model                                              [standalone; per application/change]
+
+Artificial Intelligence (AI)
+├── AI/ML Security Plan (AISP)
+│   ├── Approved Training Data Source Registry
+│   ├── Approved Labeling Source/Pipeline Registry
+│   └── AI/ML Model Registry / Authoritative Model Inventory Entry
+├── Model Card                                                [standalone; per model]
+├── AI Threat Model                                           [standalone; per model]
+└── Risk Acceptance and Approval Log                          [standalone]
+
+Data (DA)
+├── Data Management Plan (DMP)
+│   ├── Classification Labels / Classification Inventory
+│   └── Data Source/Origin Register
+├── Key Management Plan (KMP)
+│   ├── FIPS 140-Validated Module Inventory
+│   └── Certificate Inventory
+└── Media Protection Policy and Procedures                    [standalone]
+
+Detection (DE)
+├── Security Alert and Detection Data Retention/Archival Policy
+└── Planted Token/Honeytoken Inventory                        [orphaned — no governing plan in this domain]
+
+Response (RS)
+└── Incident Response Plan (IRP)
+    └── Security Contact Records
+
+Recovery (RC)
+└── Contingency Plan (CP)
+
+Governance (GV)
+├── Security Architecture and Design Document (SADD)          [standalone]
+├── Security Implementation Plan                               [standalone]
+├── System Security Plan (SSP)                                [standalone]
+├── Information Categorization and Selection Checklist (ITCSC) [standalone]
+├── System Validation Letter                                   [standalone]
+├── System Interconnection Agreements (ISA/MOU/MOA)            [standalone]
+├── Authorization to Operate (ATO) Package                     [standalone]
+├── Body of Evidence (BOE)                                     [standalone]
+├── Security Controls Traceability Matrix (SCTM)               [standalone]
+├── Periodic Authorization Status Report                       [standalone]
+├── Governance Program Charter                                 [proposed compendium]
+│   ├── Security Policy Framework
+│   │   ├── Policy-to-Control Mapping
+│   │   └── Policy Taxonomy and Scope/Applicability Statements
+│   ├── Responsibility Matrix (RACI)
+│   ├── Governance and Steering Committee Charter
+│   │   ├── ISSO/ISSM Appointment Letters
+│   │   └── Appointment Letter Register
+│   ├── Configuration Control Board (CCB) Charter
+│   ├── Zero Trust Maturity Assessment
+│   ├── Zero Trust Roadmap
+│   └── Rules of Behavior and Acceptable Use Policy
+├── Supply Chain Risk Management Plan (SCRM)
+│   ├── Vendor Assessment Findings Register
+│   ├── Critical Component/Vendor Dependency Map
+│   ├── Supply Chain Risk Finding Register
+│   ├── Firmware Provenance Record
+│   └── Software/Hardware Supply Chain Risk Assessment
+└── AI/ML Governance Charter                                   [proposed compendium]
+    ├── Risk Tiering Methodology and Criteria (AI)
+    ├── MITRE ATLAS Program-Level Threat Ranking
+    ├── Responsible AI Policy
+    │   └── Principle-to-Control Mapping (AI)
+    ├── AI/ML Use Case Inventory
+    ├── Review Board Decision/Condition Tracking Record
+    ├── AI/ML Regulatory/Framework Requirement Map and Gap Analysis
+    │   └── Control-to-Requirement Traceability Record (AI)
+    └── AI/ML Governance Posture Report                        [this compendium's own periodically-refreshed closing section]
+        └── AI/ML Vendor/Model Risk Escalation and Remediation Register
+
+Risk (RK)
+├── Risk Management Framework                                  [proposed compendium]
+│   ├── Risk Assessment Methodology
+│   ├── Risk Appetite and Tolerance Statement
+│   │   └── Tolerance-to-Acceptance-Authority Tier Mapping
+│   ├── Threat Intelligence Program Charter
+│   │   └── Threat Actor/Campaign Tracking Register
+│   ├── Threat Landscape Assessment Report
+│   └── Business Impact Analysis (BIA)
+├── Risk Register
+│   └── Emerging Technology Watch List
+├── Security Assessment Plan                                   [standalone]
+├── Security Assessment Report (SAR)                           [standalone]
+├── Risk Assessment Report (RAR)                               [standalone]
+└── Plan of Action and Milestones (POA&M)                      [standalone]
+
+Compliance (CO)
+├── Continuous Monitoring Plan (ConMon)                        [standalone]
+├── Compliance Program Plan                                    [proposed compendium]
+│   ├── Regulatory/Framework Requirement Inventory
+│   │   └── Requirement-to-Control Mapping / Gap Analysis Register
+│   ├── Internal Audit Charter
+│   └── Privacy Program Charter and Policy
+│       └── Personally Identifiable Information (PII) System/Collection Inventory
+├── External Audit Response Package                            [standalone]
+└── Privacy Impact Assessment (PIA)                             [standalone]
+```
+
+**Net effect of the four compendiums:** 21 separately-tracked SABER outcomes collapse into 4 physical documents. Combined with everything else that was already consolidated (AMP, CMP, ASP, AISP, DMP, KMP, SCRM, etc.), the program-facing document count drops from roughly 55-60 to about 40 — the RMF/JSIG-named artifacts hold the line at their full count; the SABER's own internal breakdown is where the reduction comes from.
+
+---
+
+## Full Inventory (Unfiltered)
+
+Everything the consolidated list above rolled up or excluded, in the same detail as before — every dashboard, registry, log, and technical artifact, organized by domain with no filtering.
+
+### Identity (ID)
+Account Management Plan (AMP) · AMP-to-Configuration Variance Report · Identity Assurance Level (IAL) Determination Criteria · Status Taxonomy and Marking Convention · Re-Proofing Trigger Conditions · Proofing, Verification, and Binding Record · External Certificate Authority / Cross-Certification Trust List · Tier 0/Local Administrator Credential Rotation Cadences · Entitlement Catalog · Identity/Access Posture Dashboard · Access Review Scope and Objectives Record · Access Review Campaign Records · Approved Authenticator Types and Permitted Use Record · AAL-to-Resource-Sensitivity Mapping · Fallback/Step-Up Authenticator Policy · Password Security Requirements · OT/Legacy Authentication Compensating Controls Document · System Use Notification Banner · PIV-Denied and Degraded-Connectivity Fallback Procedures · SSO Federation Plan · Default Permissions Baseline · Adaptive, Risk-Based Access Policy · Session Risk Scoring Inputs/Thresholds Record · Session and Token Lifetime Policy · Service Account Provisioning Process Record · Agent Identity Registration Record · External Tool-Provider Registry · Tool-Provider Catalog Baseline · Client Application Certificate Trust Configuration · Developer Workflow for Secrets · Secret Rotation Cadence Record · Remediated OT/Legacy Devices and Exceptions Record · Constrained-Device Certificate Lifecycle Record · OT Credential Rotation Schedule · Privileged Role Catalog / GBAC Baseline · Administrative Tier Model and Tier Assignments · Time-Bound Role Eligibility and Duration Policy · Privileged Session Recording · Maintenance Window Schedule · Window Extension and Escalation Process Document · Maintenance Session Recording · Post-Maintenance Access Review Record · Emergency Access Test Cadence and Results Record · Vendor Support Access Policy
+
+### Device and Infrastructure (DI)
+Configuration Management Plan (CMP) · Vulnerability and Patch Management Plan (VPMP) · Asset Inventory Record · Asset Inventory Dashboard · Enrolled-Account Register · Tagging Framework · Change Record · Secure Decommissioning Procedures · Orphaned Resource Findings/Disposition Record · End-of-Life/End-of-Support Refresh Justification Record · Architecture Frameworks · Configuration Frameworks · Infrastructure-as-Code (IaC) Templates · Virtual Desktop Golden Image · Virtual Machine Golden Images · Container Golden Images · Container Orchestration Secure Baseline · BMC Hardening Baseline · Cloud Storage Secure Baseline · Cloud Database Secure Baseline · On-Premises Storage Secure Baseline · On-Premises Database Secure Baseline · Cloud Platform Services Secure Baseline · Secure Application Baseline · OT/ICS Vendor Hardening Guide · Compensating Control Baseline (OT/Legacy) · Firmware Version and Patch-Level Baseline · BYOD Posture Determination Record · Device Compliance Policy · Service Restriction Policy · Compute Configuration Compliance Dashboard · Storage Configuration Compliance Dashboard · Platform/Application Configuration Compliance Dashboard · Exception and Risk Acceptance Record · Application Allowlist · Custom File Indicators (IOC set) · Custom Network Indicators (IOC set)
+
+### Network and Environment (NE)
+Firewall and Routing Configuration Baseline · Network Device Hardening Baseline · Network Topology Design · Subnet Allocation and Segmentation Plan · Communication Requirements Map / Approved-Flow Baseline · Micro-Segmentation Allow/Deny Ruleset · Zone-and-Conduit Model · Security Level Target (SL-T) Assignments · NAC Device Compliance/Posture Policy · Wireless Access Policy · Hub-and-Spoke Cloud Network Topology Design · Firewall Policy/Rule Set · WAF Rule Set / Policy Configuration · API Protection Policy · Unidirectional Gateway Boundary and Direction Map · Diode Permitted Data Flow/Protocol List · Transfer Audit Log (Cross Domain Solution) · Industrial Protocol Function Code/Command Allow-List · Ports, Protocols, and Services Matrix (PPSM) · Approved PPS Baseline · Network Security Posture Dashboard · DNS Firewall Rule Set · Secure DNS Deployment Standard/Guidelines · OT/Legacy Segment Traffic Baseline Profile · GNSS/PNT Signal Profile
+
+### Application (AP)
+Application Security Plan (ASP) · Capability Gap Register · Capability Roadmap · Provisional Project/Intake Record · Self-Reported Data Sensitivity, Exposure, and Regulatory Scope Questionnaire · Control-to-Requirement Traceability Mapping · Non-Functional Security Requirements Specification · Security Requirements Baseline · Threat Modeling Methodology Standard · Threat Model Repository · Threat Model · Secure Coding Standard · Approved Component and Paved-Road Template Catalog · SAST False-Positive Suppression Baseline · License Acceptance Policy · Component Provenance Admissibility Criteria · External Runtime Service Dependency Inventory · Adversarial/Red-Team Code Review Process Document · High-Risk Change Identification Criteria · SBOM (Software Bill of Materials) · VEX (Vulnerability Exploitability eXchange) Statement · Vendor SBOM · Vendor VEX Statement · Image Signature and Attestation · Base Image Lineage Report · IaC Misconfiguration Baseline · Hardening Exception and Waiver Record · Sensitive Path List · Policy-as-Code Rule Set · Build Provenance Attestation (SLSA) · Live Data Use Approval Record · ASD STIG Checklist Mapping · Branch Protection Compliance Report · Signed Release Manifest · Approver and Reviewer Audit Log · Runtime Security/Configuration Baseline · Risk Scoring Model Definition · Risk Acceptance/Exception Record (Threshold Override) · Feature Flag Change Record · Application Registration/Inventory Record · Architecture Risk Register · STIG Finding Register · Trusted Registry ConMon Report · Registry Hygiene Report · Deployment Inventory Report · Unified Vulnerability Dashboard · Runtime API Inventory · Runtime Secrets Inventory · RASP Detection and Blocking Policy · Vulnerability Disclosure Policy · Compliance Evidence Export Package (OSCAL)
+
+### Artificial Intelligence (AI)
+AI/ML Security Plan (AISP) · Provisional Use-Case Record · Self-Reported AI Risk and Data Profile Questionnaire · Privacy Requirement Set · Differential Privacy/Anonymization Requirement Specification · Model Architecture/Vendor Selection Criteria · Model Risk Assessment · Selection Justification Documentation · Approved AI Component Catalog · New Component Request Process · Model Source/Provenance Record · Robustness Acceptance Criteria and Testing Scope · AI-Specific Threat Taxonomy · AI Threat Model · Threat-Model-Finding Backlog Items · OT-Adjacent AI Prohibited Use Case Policy · OT-Adjacent AI Risk Assessment · AI/OT Boundary Isolation Architecture · Human Authorization Gate Log · Approved Training Data Source Registry · Poisoned Sample Quarantine Record · Approved Labeling Source/Pipeline Registry · Dataset Snapshot · Dataset Lineage Record · Experiment/Run Record · Signed/Hashed Reference Model Checkpoint · Signed Training Pipeline Definitions · Ruleset Tuning / Accepted-Finding Baseline · Training Infrastructure Misconfiguration Policy Baseline · Misuse/Abuse Case Scenario Document · Signing Key Management Record · Signed Training Artifacts · AI-BOM (AI Bill of Materials) · Training Job Audit Log · Dependency Update/Patch Policy · Registered Feedback Submitter List · Third-Party Model API Data Governance Record · Retrieval Corpus Access Control and Source Trust Boundary Definition · System Prompt Inventory · System Prompt Change Records · Content/Harm Policy Category Definitions · Model Watermark Release Register · Signed Offline Model Package · Jailbreak Prompt Corpus · Prompt Injection Test Suite · Poisoning Susceptibility Curve / Detection-Floor Record · Out-of-Distribution (OOD) Test Set · Red Team Exercise Scope and Rules of Engagement · Red Team Finding Tracked Items · Model Card · Consolidated Validation Report · Validation Report Sign-Off / Gate Decision Record · Model Card Sign-Off Record · Red-Team Findings Sign-Off / Residual-Risk Record · Risk Acceptance and Approval Log · Rollback Readiness Sign-Off Record · AI/ML Model Registry / Authoritative Model Inventory Entry · Inventory Record Enrichment · Approved Optimization Technique Catalog · Optimization Event Registry Record · Model Health/Performance Dashboard · Canary Prompt Suite · Registry Retention Policy Compliance Report · Model Disposal Policy · Per-Model Disposal Asset Inventory · Model Decommissioning Completion Record
+
+### Data (DA)
+Data Management Plan (DMP) · Key Management Plan (KMP) · Classification Labels / Classification Inventory · Attribute and Policy Schema · Data Source/Origin Register · Provenance Ledger / Provenance Metadata Record · DLP Policy/Rule Set · Data Security Posture Dashboard · DRM Policy Classification Mapping · Media Protection Policy and Procedures · Media Marking and Labeling Procedures · Removable Media Handling and Transport Controls · Media Sanitization and Destruction Procedures · Media Downgrading Procedures · Data Retention and Disposition Schedule · Classification-Label-to-Encryption-Policy Mapping · Minimum TLS Version/Cipher Suite Policy · TLS Certificates · File Transfer Audit Log · Customer-Managed-Key Adoption Decision/Requirements · Data Classification-to-Key-Ownership-Tier Mapping · FIPS 140-Validated Module Inventory · Approved Cryptographic Algorithm/Protocol Baseline · Cryptographic Inventory for PQC Migration · CNSA 2.0 Algorithm Transition Plan · Crypto-Agility Design Requirements · Vault Service Tier Selection · Key Escrow and Recovery Procedures · Key Access Monitoring Log · Certificate Profiles and Issuance Policy · Certificate Inventory and Dashboard · Revocation Procedures
+
+### Detection (DE)
+Detection Coverage Assessment · Detection Coverage/MITRE ATT&CK Mapping Visualization Dashboard · Custom XDR/Platform-Native Detection Rule Set · Detection-Rule-as-Code Repository · Indicator of Compromise (IOC) Feed · Hunt Hypothesis Backlog · Hunt Execution Record · Planted Token/Honeytoken Inventory · Behavioral Baseline Profile (UEBA) · Identity Security Posture Score · Structured Application Log Schema · SIEM Operational Dashboards · Security Alert and Detection Data Retention/Archival Policy
+
+### Response (RS)
+Incident Response Plan (IRP) · Cloud Platform-Native Incident Response Runbooks · AI/ML Incident Runbooks · Incident Response Team Structure Record · Role-Specific Incident Response Training Curriculum · AI Incident Escalation Path / Model Owner Accountability Record · Tabletop Exercise Scenario Packets · Exercise Findings and Plan Update Tracking Log · Security Contact Records · Regulatory/AO Incident Reporting Workflow and Timelines Document · Report Template(s) · External Stakeholder and Authority Notification Procedures · Cross-Organization Correlation and Incident Information Sharing Procedure · Incident Record/Ticket · Preserved Investigative Queries and Result Sets · Event Timeline / Entity Relationship Views · Evidence Store / Immutable Evidence Repository · Evidence Custody Record (Chain of Custody) · Forensic Analysis Findings · Business Impact Classification Scheme · Severity Scoring Model · AI Incident Type Taxonomy and Severity Mapping · Incident Response Metrics Dashboard · SOAR Playbooks · OT/Safety-Critical Asset Containment-Action Risk Classification · Pre-Approved Manual Containment Runbook · Spillage Reporting and Authority Notification Procedure · Sanitization Verification Record · Lessons-Learned Improvement Tracking Log
+
+### Recovery (RC)
+Contingency Plan (CP) · Backup Coverage Baseline · Backup Coverage Gap Analysis · OT Asset Firmware and Configuration Version Archive · OT Backup Restoration Coordination Agreement · Backup Policy Definition/Scope-Retention Standard · Backup/DR Posture Dashboard · Backup Policy/Retention Compliance Report · Destructive Backup Operation Request Record · Recovery Testing Strategy · DR Exercise Findings Log · Alternate Processing/Work Site Agreement · Alternate Telecommunications Service Agreement · Manual Operational Procedure Documentation · Fallback Trigger Criteria and Activation Authority Document
+
+### Governance (GV)
+Security Architecture and Design Document (SADD) · Security Implementation Plan · System Security Plan (SSP) · Information Categorization and Selection Checklist (ITCSC) · System Validation Letter · System Interconnection Agreements (ISA/MOU/MOA) · Authorization to Operate (ATO) Package · Body of Evidence (BOE) · Security Controls Traceability Matrix (SCTM) · Risk-Based Reauthorization Trigger Criteria · Periodic Authorization Status Report · Security Policy Framework · Policy-to-Control Mapping · Policy Taxonomy and Scope/Applicability Statements · Responsibility Matrix (RACI) · ISSO/ISSM Appointment Letters · Appointment Letter Register · Governance and Steering Committee Charter · Governance Decision/Action Item Log · Security Program Metrics/Posture Dashboard · Configuration Control Board (CCB) Charter · Board Decision and Escalation Log · Zero Trust Maturity Assessment · Zero Trust Roadmap · Policy Repository · Policy-as-Code · Policy Exception Register · Exception Trend Report · Training Completion Records · Rules of Behavior and Acceptable Use Policy · User Acknowledgment Record · Supply Chain Risk Management Plan (SCRM) · Vendor Security Questionnaire/Assessment · Vendor Assessment Findings Register · Standard Security Clause Library · Software/Hardware Supply Chain Risk Assessment · Critical Component/Vendor Dependency Map · Supply Chain Risk Finding Register · Trusted Supplier and Authorized Reseller Sourcing Requirements · Firmware Provenance Record · Component Disposal and Sanitization Verification · AI/ML Use Case Inventory · Risk Tiering Methodology and Criteria · AI Program Architecture and Trust Zone Map · MITRE ATLAS Program-Level Threat Ranking · Responsible AI Policy · Principle-to-Control Mapping (AI) · AI/ML Governance Review Board Charter · Review Board Decision/Condition Tracking Record · AI/ML Governance Posture Report · AI/ML Regulatory/Framework Requirement Map and Gap Analysis · Control-to-Requirement Traceability Record (AI) · AI/ML Vendor/Model Risk Escalation and Remediation Register
+
+### Risk (RK)
+Risk Assessment Methodology · Risk Appetite and Tolerance Statement · Tolerance-to-Acceptance-Authority Tier Mapping · Risk Register · Enterprise Risk Posture Dashboard · Security Assessment Plan · Security Assessment Report (SAR) · Risk Assessment Report (RAR) · Plan of Action and Milestones (POA&M) · Emerging Technology Watch List · Threat Intelligence Program Charter · Threat Actor/Campaign Tracking Register · Threat Landscape Assessment Report · Enterprise Remediation Ranking Model · Business Impact Analysis (BIA)
+
+### Compliance (CO)
+Regulatory/Framework Requirement Inventory · Requirement-to-Control Mapping / Gap Analysis Register · Compliance Status Store · Program Evidence Repository · Compliance Posture Dashboard · Continuous Monitoring Plan (ConMon) · Control Assessment Calendar/Cadence · Annual Security Review Scope and Methodology Definition · Annual Security Review Determination Record · Internal Audit Charter · Audit Schedule/Cadence · External Audit Intake Record · External Audit Response Package · Privacy Program Charter and Policy · Personally Identifiable Information (PII) System/Collection Inventory · Privacy Roles and Data Steward Assignments · PII Accuracy and Correction Request Records · PIA Trigger Criteria and Intake Process · Privacy Impact Assessment (PIA)
+
+---
+
+## Detailed Reference
+
+The sections below give each artifact's context — what it contains, which capability/outcome produces it, and how it relates to governing plans. Use the checklist above for a quick scope pass; use this when you need to know what a given artifact actually is.
+
 ## Cross-Cutting Governing Plans and Packages
 
 These are the artifacts nearly every other entry in this inventory ultimately feeds into. Most are the plan-type deliverables the framework's own naming convention marks with a trailing acronym (`account management plan (amp)`, etc.); a few are the authorization-package chain that Governance's GV-5 capability assembles from every other pillar's outputs.
@@ -17,7 +308,7 @@ These are the artifacts nearly every other entry in this inventory ultimately fe
 | **Account Management Plan (AMP)** | Identity (ID-5) | Assurance-level criteria, authenticator/session policy, service-account and OT credential rotation, privileged-elevation eligibility, emergency-access procedures — nearly every ID-1 through ID-4 determination |
 | **AI/ML Security Plan (AISP)** | Artificial Intelligence (AI-10) | ML-specific threat taxonomy, robustness testing scope, approved-component and approved-optimization criteria, misuse/abuse scenarios, training-infrastructure hardening baseline, certification risk-scoring model, and disposal policy — the AI-1 through AI-9 standards-type determinations that previously had no consolidating plan, the AI/ML-domain counterpart to Application's ASP |
 | **Application Security Plan (ASP)** | Application (AP-6) | Non-functional security requirements, threat modeling methodology, secure coding and component standards, license/provenance criteria, release risk-scoring, and runtime hardening/disclosure policy — the AP-1 through AP-5 standards-type determinations that previously had no consolidating plan the way Identity, Device/Infrastructure, and Data each do |
-| **Configuration Management Plan (CMP)** | Device and Infrastructure (DI-6) | Provisioning, change control, decommissioning, compliance, service-restriction, and endpoint-protection determinations across DI-1 through DI-5; also the recording destination for most of Network and Environment's baselines and designs |
+| **Configuration Management Plan (CMP)** | Device and Infrastructure (DI-6), shared with Network and Environment | Provisioning, change control, decommissioning, compliance, service-restriction, and endpoint-protection determinations across DI-1 through DI-5; also the recording destination for Network and Environment's own baselines, designs, and access-control policy (NE has no configuration-management plan of its own) |
 | **Vulnerability and Patch Management Plan (VPMP)** | Device and Infrastructure (DI-7) | Remediation SLAs, prioritization criteria, staged-rollout/rollback rules, exception workflow for vulnerability and patch management program-wide, including AI/ML-specific dependency patching |
 | **Key Management Plan (KMP)** | Data (DA-3) | Algorithm baselines, key ownership/hierarchy, rotation cadences, escrow/recovery, certificate/revocation policy, vault tier and access arrangements; also the recording destination for TLS, remote-access, DNS-signing, and TT&C key material across Network and Environment |
 | **Data Management Plan (DMP)** | Data (DA-1) | Classification scheme/inventory, attribute/ABAC schema, DLP rules, rights-management mapping, retention/disposition schedule |
@@ -31,7 +322,7 @@ These are the artifacts nearly every other entry in this inventory ultimately fe
 | **Security Controls Traceability Matrix (SCTM)** | Governance (GV-5) | Every tailored control/enhancement mapped to its implementation, provider, inheritance status, and evidence |
 | **Body of Evidence (BOE)** | Governance (GV-5) | Versioned compilation of every artifact an authorization package must contain, collected from each owning outcome |
 | **Authorization to Operate (ATO) Package** | Governance (GV-5) | Assembled from the SSP, categorization, BOE, assessment/risk reports, POA&M, and interconnection agreements |
-| **Security Assessment Plan (SAP)** | Risk (RK-1) | Controls/enhancements to be assessed, assessment procedures, environment/team/role assignments; requires AO approval |
+| **Security Assessment Plan** | Risk (RK-1) | Controls/enhancements to be assessed, assessment procedures, environment/team/role assignments; requires AO approval |
 | **Security Assessment Report (SAR)** | Risk (RK-1) | Per-control determination reached, evidence examined, weaknesses behind any non-satisfied determination |
 | **Risk Assessment Report (RAR)** | Risk (RK-1) | Synthesizes SAR findings, risk register entries, and threat picture into the risk basis for the authorization decision |
 | **Plan of Action and Milestones (POA&M)** | Risk (RK-1) | Every weakness the program intends to remediate, with corrective action, resources, milestones, dates, owner |
@@ -564,7 +855,7 @@ These are the artifacts nearly every other entry in this inventory ultimately fe
 - Tolerance-to-Acceptance-Authority Tier Mapping
 - **Risk Register** — see cross-cutting table above
 - Enterprise Risk Posture Dashboard
-- **Security Assessment Plan (SAP)** — see cross-cutting table above
+- **Security Assessment Plan** — see cross-cutting table above
 - **Security Assessment Report (SAR)** — see cross-cutting table above
 - **Risk Assessment Report (RAR)** — see cross-cutting table above
 - **Plan of Action and Milestones (POA&M)** — see cross-cutting table above
