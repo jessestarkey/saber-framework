@@ -276,7 +276,7 @@ That is why a departure is worth wiring to this activity through the same person
 **NIST Control Mapping:**
 
 - **PM-29 (partial):** claimed for establishing a risk executive function that views and analyzes risk from an organization-wide perspective and keeps risk management consistent across the program, which is what the charter, membership, and decision-authority activities produce. The appointment of a Senior Accountable Official for Risk Management that the control's other clause requires is made above the program at the organizational level and is recorded in the charter rather than performed here, so the claim stays partial; where the program does make it, the sibling ISSO/ISSM Appointment Letters supplies the instrument. PM-29 has no enhancements in SP 800-53 Rev 5.
-- **PM-6 (partial):** claimed for the leadership-facing measures of performance the dashboard activity develops, monitors, and reports, scoped to the program-level view rather than to the registers behind it, with the Risk domain's Enterprise Risk Posture Dashboard and the Compliance domain's Compliance Posture Dashboard producing the feeder views whose own slices settle when those capabilities are populated. PM-6 has no enhancements in SP 800-53 Rev 5 either.
+- **PM-6 (partial):** claimed for the leadership-facing measures of performance the dashboard activity develops, monitors, and reports, scoped to the program-level view rather than to the registers behind it, with the Risk domain's Enterprise Risk Posture Dashboard, the Compliance domain's Compliance Posture Dashboard, and the sibling AI/ML Governance Review Board producing the feeder views whose own slices settle when those capabilities are populated. PM-6 has no enhancements in SP 800-53 Rev 5 either.
 - **Declined:** three nearby controls are deliberately not claimed. PM-9 is the Risk domain's, produced by Risk Assessment Methodology and Risk Appetite and Tolerance Definition: this committee consumes the appetite and tolerance thresholds those outcomes set rather than setting them, and the acceptances it grants run through Risk Acceptance Process's authority tiers. PM-31 is the Compliance domain's Continuous Monitoring Plan (ConMon), whose reporting clause is discharged against that plan's own cadence; what is reported here is program posture to leadership, which PM-6 describes more precisely. CA-7 is not reopened, being held extensively across the Protect and Operate pillars for system-level continuous monitoring, and this outcome performs no assessment of its own.
 
 **Deployment Type:**
@@ -357,7 +357,7 @@ Items that resolve into accepted risk are handed to the Risk domain's Risk Accep
 
 #### GV-1.4.4: Security Program Metrics/Posture Dashboard for Leadership Reporting
 
-**Description:** Build the leadership-facing dashboard that reports the program's security posture measures, drawing its figures from the risk register, the POA&M, compliance status, and the Operate pillar's detection and response feeds rather than recomputing them.
+**Description:** Build the leadership-facing dashboard that reports the program's security posture measures, drawing its figures from the risk register, the POA&M, compliance status, the AI/ML governance estate, and the Operate pillar's detection and response feeds rather than recomputing them.
 
 **Control Type:** Technical
 
@@ -375,7 +375,7 @@ Items that resolve into accepted risk are handed to the Risk domain's Risk Accep
 
 **Supplemental Guidance:** It is tagged Visualize as a dashboard that surfaces program posture in a consumable form, and it carries the outcome's PM-6 (partial) mapping, the measures of performance being what it develops, monitors, and reports.
 
-It aggregates rather than calculates: the Risk domain's Enterprise Risk Posture Dashboard and the Compliance domain's Compliance Posture Dashboard hold the register-level and control-level views, and reproducing their arithmetic here would give leadership two answers to the same question, which is the failure a decision-support view can least afford.
+It aggregates rather than calculates: the Risk domain's Enterprise Risk Posture Dashboard, the Compliance domain's Compliance Posture Dashboard, and the sibling AI/ML Governance Review Board's AI/ML Governance Posture Report hold the register-level, control-level, and AI/ML-estate views, and reproducing their arithmetic here would give leadership two answers to the same question, which is the failure a decision-support view can least afford.
 
 It is Level 2 because PM-6's reporting obligation can be met by a periodic written report, with the dashboard form strengthening the committee's ability to decide against current rather than quarter-old figures.
 
@@ -1842,6 +1842,7 @@ A policy circulated only inside the security organization reaches the population
 **NIST Control Mapping:**
 
 - **PM-11 (partial):** claimed for the control's third element, reviewing and revising the mission and business processes until an achievable set of protection needs is obtained, which is exactly what a board does when it returns a use case with conditions: inserting a human review step before an output may be acted on, withdrawing a data source, or capping the autonomy of what the model drives are revisions to an AI/ML-enabled mission process made because its protection needs were otherwise unachievable. The claim is disjoint by element from the sibling AI/ML Use Case Inventory (risk tiering), which holds PM-11b; both are partial and tracked together, and PM-11 has no enhancements in SP 800-53 Rev 5.
+- **PM-6 (partial):** claimed for the reporting activity, by prior reservation: the Governance domain's Security Governance and Steering Committee, the Risk domain's Risk Register and Tracking, and the Compliance domain's Compliance Evidence Collection and Retention each claimed their own slice and named this outcome's AI/ML Governance Posture Report as the AI/ML-estate feeder view whose slice settles here. The four claims are disjoint by population and tracked together, and PM-6 has no enhancements in SP 800-53 Rev 5.
 - **Declined:** CA-6 was examined at length and is deliberately not claimed, and the conclusion is reached independently rather than carried over from the two engineering gates that reached it before. Those two, the Application and Artificial Intelligence domains' Deployment Risk Threshold Evaluation outcomes, declined the control because a per-build or per-model promotion operates inside an authorization the AO has already granted, and treating it as the authorization act would misstate who authorized what. This board sits at the opposite end of the same lifecycle, deciding before any system, model, or boundary exists, and that timing difference does not produce a different answer: there is nothing yet to authorize, and the control's elements are unperformed either way, no authorizing official being assigned, no system authorized to operate, no inheritance of common controls accepted, and no authorization updated at a defined frequency. What the board issues is permission to begin engineering work under the authorization the program already holds, and the system eventually built from an approved use case still reaches the AO through the Authorization Management capability's Authorization to Operate (ATO) Process, where CA-6 is reserved by name; the Artificial Intelligence domain's Governance Risk-Tier Routing and Review Board Submission recorded the same conclusion from the submitting side, and PM-10 is likewise left to that capability, the organization's authorization process being its subject rather than this board's. PM-29 is not claimed: the risk executive function is held partial by the sibling capability's Security Governance and Steering Committee, a program has one such function rather than one per subject area, and this board is a subordinate body whose unresolved decisions escalate to that committee and whose thresholds align to the Risk domain's Tolerance-to-Acceptance-Authority Tier Alignment rather than establishing a competing ladder.
 
 **Deployment Type:**
@@ -1931,6 +1932,32 @@ The natural verification point is the Artificial Intelligence domain's Continuou
 Escalation follows the pattern Governance Decision/Action Item Tracking sets for the steering committee, and a residual the board is asked to carry rather than resolve goes to the Risk domain's Risk Acceptance Process under its authority tiers instead of being accepted at the board's own table, which is the same boundary Policy Exception Management draws between granting a deviation and accepting the risk it leaves.
 
 A decision that was made but never recorded is indistinguishable at assessment time from one that was never made, and for this board the record is also the only evidence that a use case was reviewed before the work began rather than after.
+
+#### GV-4.4.4: AI/ML Governance Posture Report
+
+**Description:** Maintain the AI/ML estate's governance state as a single record in the program's security repository, drawing the use-case count by risk tier from the sibling AI/ML Use Case Inventory, the board's decision backlog and condition-closure status from Review Board Decision Tracking and Escalation, outstanding findings from AI/ML Vendor/Model Risk Assessment, and open items from AI/ML Regulatory Mapping rather than recomputing any of them, and export it on a committed cadence as a report the AO can read without standing access to any of the underlying registers.
+
+**Control Type:** Process
+
+**Cross-Cutting Discipline:** None
+
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+
+**ConMon Activity:** Periodic (Quarterly)
+
+**Level of Effort:** Low
+
+**Cost:** One-Time: Low; Recurring: Low
+
+**Time Estimation:** Short-term (1–3 months)
+
+**Supplemental Guidance:** This activity carries the outcome's PM-6 (partial) mapping and is the activity the reservations recorded by the Governance domain's Security Governance and Steering Committee, the Risk domain's Risk Register and Tracking, and the Compliance domain's Compliance Evidence Collection and Retention were written for; the slice taken here is the AI/ML governance population's own measures of performance, disjoint from the leadership aggregation above it and from the Risk and Compliance domains' slices, and tracked with all three.
+
+It is a maintained markdown record in the program's security repository rather than a live system, the same authoring pattern the SABER framework's own source documents use, exported to PDF on the committed cadence for delivery to the AO. Cross-Cutting Discipline is None rather than Visualize because what is delivered is a periodic reported determination rather than a queried view, the same distinction the sibling Periodic Authorization Status Reporting draws.
+
+It is Level 2 rather than Level 1 because the program's per-domain gates, the Use Case Inventory's tiering, the board's own decisions, and the Regulatory Mapping's traceability, already carry whatever Level 1 obligation applies; this report aggregates and externally communicates state those gates already establish rather than closing a gap none of them otherwise leaves open.
+
+Feed the compiled state into the sibling Security Governance and Steering Committee's Security Program Metrics/Posture Dashboard for Leadership Reporting as the AI/ML slice of that view rather than opening a second reporting line to leadership.
 
 ### GV-4.5: AI/ML Regulatory Mapping (NIST AI RMF, DoD RAI)
 
