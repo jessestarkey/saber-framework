@@ -2,15 +2,15 @@
 
 > **How to use this template.** This is a fill-in scaffold for producing a program's System Security Plan per the SABER framework (`saber-framework` repo, `GV-5.3`). "An architecture states what a program intends to build and the SSP records what it did" — this is the realized counterpart to the SADD's prospective design and the Security Implementation Plan's prospective tool choices. It carries `High` Security Impact for two reasons: `PL-2` and `PL-1` are both drawn into every categorization tier's baseline, and it is the single document an assessor reads to learn what the program claims to have done.
 >
-> **Write every implementation statement from what the Security Implementation Plan actually delivered, not from what the SADD designed.** A statement describing an intended product rather than the deployed one is the defect an assessor finds first.
+> **Write every outcome narrative from what the Security Implementation Plan actually delivered, not from what the SADD designed.** A narrative describing an intended product rather than the deployed one is the defect an assessor finds first.
 >
 > **What this document is not:**
 > - **Not the SADD.** The SADD states design intent; this states realized fact. Don't restate Design Intent here — reference the SADD outcome ID and write what was actually built against it.
 > - **Not the Security Implementation Plan.** That plan is still prospective (tool chosen, not yet necessarily deployed everywhere); this plan is the record of what's actually in place. Reference the SIP's implementation record by outcome ID rather than re-deriving tool choices here.
-> - **Not the SCTM.** The Security Controls Traceability Matrix renders this same obligation as a matrix rather than narrative — citing `PL-2` against both would count one obligation twice. Keep the two reconciled (the SCTM's own review activity does this), but don't maintain a third copy of the same coverage index anywhere else.
+> - **Not the SCTM, and not organized like one.** The Security Controls Traceability Matrix is the control-by-control checklist an assessor traverses row by row; this document is deliberately *not* a second rendering of that same list. Section 5's reusable unit is the SADD **outcome**, not the control — a narrative per outcome, listing its related controls without re-arguing them, telling the story of what the system does, doesn't do, or plans to do. `PL-2`'s "every control is implemented or planned" element is still satisfied, but through the outcome→control chain the SCTM makes traceable, not by this document separately enumerating controls one at a time. Citing `PL-2` against both would still count one obligation twice — the SCTM's row-by-row claim and this document's narrative claim stay reconciled (the SCTM's own review activity does this), not duplicated.
 > - **Not the JSIG requirements traceability artifact.** That's a separately maintained evidentiary record outside the SABER's own scope; this plan feeds it, it isn't it.
 >
-> **This document's own NIST Control Mapping** (the SABER's `GV-5.3` outcome, which this template as a whole exists to satisfy): `PL-2 (full)`, split clause by clause across three activities of authorship — *developing* the plan's content (Sections 1-6, the bulk of this template) and *protecting* it (Section 7's marking and storage restrictions) both happen at authoring time; *approving and distributing* it happens at Section 8; *reviewing and updating* it on an ongoing basis happens at Section 9 — review is Section 9's clause alone, not Section 8's; Section 8's own stakeholder circulation is a different, non-`PL-2` sense of "review." `PL-1 (partial)`, the planning-family *procedures* dimension — the *policy* tier is held elsewhere, by the Governance domain's Security Policy Framework, the same disjoint-by-layer split that outcome records for `SC-1`/KMP, `IR-1`/IRP, and `SR-1`/SCRM; this document is the still-missing procedures counterpart. `PL-7 (partial)`, the CONOPS content in Section 2's Operational Context and Security Role Holders fields (how the system is used to accomplish the mission, its operational environment, and the individuals holding its key roles), partial because `PL-7` also covers relationships with other organizations that can extend past what fits here. **Declined:** `PL-4` is not touched — the Governance domain's Rules of Behavior and Acceptable Use Policy holds it in full.
+> **This document's own NIST Control Mapping** (the SABER's `GV-5.3` outcome, which this template as a whole exists to satisfy): `PL-2 (full)`, split clause by clause across three activities of authorship — *developing* the plan's content (Sections 1-6, the bulk of this template) and *protecting* it (Section 7's marking and storage restrictions) both happen at authoring time; *approving and distributing* it happens at Section 8; *reviewing and updating* it on an ongoing basis happens at Section 9 — review is Section 9's clause alone, not Section 8's; Section 8's own stakeholder circulation is a different, non-`PL-2` sense of "review." The "every control implemented or planned" element of that same `PL-2` claim is discharged outcome by outcome in Section 5/6, each outcome narrative covering whatever controls its own NIST Control Mapping already cites, with the SCTM as the artifact that proves the chain from outcome to control is complete. `PL-1 (partial)`, the planning-family *procedures* dimension — the *policy* tier is held elsewhere, by the Governance domain's Security Policy Framework, the same disjoint-by-layer split that outcome records for `SC-1`/KMP, `IR-1`/IRP, and `SR-1`/SCRM; this document is the still-missing procedures counterpart. `PL-7 (partial)`, the CONOPS content in Section 2's Operational Context and Security Role Holders fields (how the system is used to accomplish the mission, its operational environment, and the individuals holding its key roles), partial because `PL-7` also covers relationships with other organizations that can extend past what fits here. **Declined:** `PL-4` is not touched — the Governance domain's Rules of Behavior and Acceptable Use Policy holds it in full.
 >
 > **Organizing principle.** The SABER's own introduction states that "a program's System Security Plan... can adopt the same pillar, domain, and capability structure [as the SABER's own outline] to organize its own content instead of an ad hoc control-family ordering, inheriting the same navigability without the SABER governing or producing either document." This template does exactly that — Section 6 is organized by the same twelve domains SADD-TEMPLATE.md and SECURITY-IMPLEMENTATION-PLAN-TEMPLATE.md use, not by NIST SP 800-53 control family, so a reader can trace one outcome across all three documents without re-sorting. The trailing clause matters: adopting this structure is this program's own choice, not something the SABER itself governs or produces for this document.
 
@@ -26,7 +26,7 @@
 | Prepared By | `[PMO ISSE name/role]` |
 | Approving Authority | `[the authorizing official (AO) or their designated representative]` |
 | Security Categorization | `[Low / Moderate / High — see Section 3; recorded here per Security Categorization's own requirement, GV-5.5, that this plan is where the categorization result is documented]` |
-| Source SADD Version | `[the SADD this plan's implementation statements trace to]` |
+| Source SADD Version | `[the SADD this plan's outcome narratives trace to]` |
 | Source SIP Version | `[the Security Implementation Plan this plan's statements are written from]` |
 | Classification / Handling | `[marking]` |
 
@@ -92,75 +92,77 @@
 
 ---
 
-## 5. Reusable Control Implementation Statement (copy this pattern into Section 6)
+## 5. Reusable Outcome Status Narrative (copy this pattern into Section 6)
 
-> One statement per control or enhancement in the tailored set. Copy this pattern into the relevant domain subsection in Section 6. Trace every statement back to the SADD outcome(s) that satisfy the control and the SIP record that chose how — this section is where those two prospective documents become one realized fact.
+> One narrative per SADD outcome — **not** per control. This is the structural choice that keeps this document a story someone can actually read start to finish, rather than a second, slower rendering of the SCTM's own control-by-control matrix. List the outcome's related controls so the mapping is visible, but don't describe or re-argue each one here — that reasoning already lives in the SADD's own NIST Control Mapping, and repeating it is exactly the duplication this design avoids. An outcome's status narrative implicitly covers every control on its list; the SCTM is what proves, control by control, that the chain from outcome to control is complete.
+>
+> **Configuration specifics belong in the governing plan, not here.** If this outcome is satisfied by a program-wide plan (AMP, CMP, KMP, ASP, AISP, etc.), the narrative says *that* and points to the plan's own section — it doesn't restate the plan's content. The AMP's Privileged Access Management section carries the actual GBAC role list; this document just says which system uses it and how. That split is what keeps this document readable at a high level while the specifics stay precise and in one place.
 
-#### `[Control ID, e.g. AC-2(1)]`
+#### `[SADD Outcome ID, e.g. ID-1.1]`: `[Outcome Title]`
 
-**Implementation Status:** `[Implemented / Partially Implemented / Planned / Alternative Implementation / Not Applicable]`
+**Related NIST Controls:** `[bare list, no elaboration — e.g., AC-2, AC-2(1), IA-2. Carried from the outcome's own NIST Control Mapping in the SADD; don't re-derive or re-argue the citations here.]`
 
-**Responsibility:** `[System-Specific / Hybrid / Inherited — if inherited, name the common control provider]`
+**Status:** `[Currently Does / Partially Does / Does Not / Planned]`
 
-**Implementation Statement:** `[what was actually built and how it satisfies this control — written from the SIP's deployed choice, not the SADD's design intent. State the realized fact: what runs, where, configured how, not what was planned to run.]`
+**Narrative:** `[the story, in plain language: what the system currently does for this outcome, what it doesn't do, or what's planned — written from what the SIP actually delivered, not what the SADD designed. If "Does Not," name the gap and reference the POA&M item tracking it. If "Planned," reference the SIP's rollout phase and target date rather than restating it.]`
 
-**Source SADD Outcome(s):** `[outcome ID(s) this control's design intent traces to]`
+**Configuration Detail:** `[optional — where the granular specifics live, if a governing plan carries them. E.g., "see AMP Section 4: Privileged Access Management for the full GBAC role list." Point to it; don't restate it.]`
 
 **Source SIP Record:** `[the SIP outcome record naming the actual tool/product/service deployed]`
 
 ---
 
-## 6. Control Implementation Statements by Domain
+## 6. Outcome Status Narratives by Domain
 
-> Mirror the SADD's and SIP's own domain structure so every control traces across all three documents by the same outcome ID. Only include domains/outcomes the SADD actually selected into scope.
+> Mirror the SADD's and SIP's own domain structure so every outcome traces across all three documents by the same ID. Only include domains/outcomes the SADD actually selected into scope.
 
 ### Protect (Zero Trust Protections)
 
 #### ID: Identity
-`[Control implementation statements]`
+`[Outcome status narratives]`
 
 #### DI: Device and Infrastructure
-`[Control implementation statements]`
+`[Outcome status narratives]`
 
 #### NE: Network and Environment
-`[Control implementation statements]`
+`[Outcome status narratives]`
 
 #### AP: Application
-`[Control implementation statements]`
+`[Outcome status narratives]`
 
 #### AI: Artificial Intelligence
-`[Control implementation statements]`
+`[Outcome status narratives]`
 
 #### DA: Data
-`[Control implementation statements]`
+`[Outcome status narratives]`
 
 ### Operate (Defensive Cyber Operations)
 
 #### DE: Detection
-`[Control implementation statements]`
+`[Outcome status narratives]`
 
 #### RS: Response
-`[Control implementation statements]`
+`[Outcome status narratives]`
 
 #### RC: Recovery
-`[Control implementation statements]`
+`[Outcome status narratives]`
 
 ### Manage (Mission Assurance Management)
 
 #### GV: Governance
-`[Control implementation statements]`
+`[Outcome status narratives]`
 
 #### RK: Risk
-`[Control implementation statements]`
+`[Outcome status narratives]`
 
 #### CO: Compliance
-`[Control implementation statements]`
+`[Outcome status narratives]`
 
 ---
 
 ## 7. Distribution and Protection
 
-> This document, in full, is a targeting aid for anyone who obtains it — it lists every control, its implementation, and by implication its weaknesses. Bound its distribution deliberately rather than treating it as generally readable.
+> This document, in full, is a targeting aid for anyone who obtains it — its outcome narratives name what's implemented, what isn't, and by implication where the weaknesses are. Bound its distribution deliberately rather than treating it as generally readable.
 
 **Distribution model:** a scoped extract to the operating elements that need it, with the full document held to the approving authority and the security organization. `[name the program's actual extract/full-document split here]`
 
@@ -188,7 +190,7 @@
 
 **Revision Triggers (event-driven, not calendar-driven):** `GV-5.3.3` names four — changes to the system, changes to its environment of operation, problems identified during plan implementation, and problems identified during control assessments. In practice, two feeder mechanisms carry nearly all four:
 - **System and environment changes:** a security impact analysis performed under Asset Lifecycle Change Control (`DI` domain, which holds `CM-4` in full) is the most reliable single source. Connect the two so this plan stays current without anyone having to separately audit it for currency.
-- **Problems identified during plan implementation or control assessments:** enters through the Security Assessment Report (SAR) and the Plan of Action and Milestones (POA&M). A finding closable only by correcting an implementation statement closes here, not against an outcome elsewhere that can't close it — this covers both implementation-time problems the program finds itself and assessment-time problems an assessor finds.
+- **Problems identified during plan implementation or control assessments:** enters through the Security Assessment Report (SAR) and the Plan of Action and Milestones (POA&M). A finding closable only by correcting an outcome's status narrative closes here, not against an outcome elsewhere that can't close it — this covers both implementation-time problems the program finds itself and assessment-time problems an assessor finds.
 
 ---
 
