@@ -51,7 +51,7 @@
 
 `[State how the baseline was determined and by whom, and reference the categorization record. This is the input the Control Mapping Methodology's Baseline Selection step consumes — this SADD does not re-derive it.]`
 
-**Applicable overlays.** The SABER's own text names only the SAP-specific overlay explicitly (it's scoped to JSIG programs), but CNSSI 1253 tailoring can stack several overlay types independently of SAP status — check every one that applies rather than assuming SAP-specific is the only one relevant:
+**Applicable overlays.** CNSSI 1253 tailoring can stack several overlay types independently of one another — check every one that applies rather than assuming SAP-specific is the only one relevant, which is the same breadth the SABER's own Control Mapping Methodology (Tailoring step, `01-saber-intro.md`) tailors against:
 
 | Overlay | Applies? | Notes |
 |---|---|---|
