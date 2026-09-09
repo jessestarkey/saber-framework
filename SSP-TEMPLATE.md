@@ -106,7 +106,7 @@
 
 **Narrative:** `[the story, in plain language: what the system currently does for this outcome, what it doesn't do, or what's planned — written from what the SIP actually delivered, not what the SADD designed. If "Does Not," name the gap and reference the POA&M item tracking it. If "Planned," reference the SIP's rollout phase and target date rather than restating it.]`
 
-**Configuration Detail:** `[optional — where the granular specifics live, if a governing plan carries them. E.g., "see AMP Section 4: Privileged Access Management for the full GBAC role list." Point to it; don't restate it.]`
+**Configuration Detail:** `[optional — where the granular specifics live, if a governing plan carries them. E.g., "see AMP Section 5: Privileged Access Management for the full GBAC role list." Point to it; don't restate it.]`
 
 **Source SIP Record:** `[the SIP outcome record naming the actual tool/product/service deployed]`
 
