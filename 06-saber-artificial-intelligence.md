@@ -5722,3 +5722,86 @@ Verification by scan rather than by a checklist marked complete is the same disc
 
 The signed completion record is this outcome's evidentiary artifact, and the registry status change is what the sibling Model Registry Hygiene Report's reachability check then reads to confirm no deployment still references a version its own record shows decommissioned.
 
+## AI-10: AI/ML Security Planning
+
+AI/ML Security Planning consolidates the secure-development determinations produced across the domain's other capabilities (Scoping, Requirements, and Design; Development and Continuous Integration; Continuous Certification to Field; and Operations and Continuous Monitoring) into a single governing document rather than leaving each capability's standards, criteria, and policy scattered across separate outcomes. It exists because the ML-specific threat taxonomy, robustness testing scope, approved-component and approved-optimization criteria, misuse/abuse scenarios, training-infrastructure hardening baseline, certification risk-scoring model, and disposal policy are all secure-development decisions in substance, even though they are made by different capabilities across the model lifecycle; the AI/ML Security Plan (AISP) is where they become one referenceable, AO-facing artifact. Unlike the Identity domain's Account Management Plan, this capability does not need its own compliance-verification outcome: Continuous Certification to Field's Model Card, Consolidated Validation Report, and Risk Acceptance and Approval Log already check each candidate model against what the AISP documents before it is certified, so a duplicate verification function here would only re-cover ground those outcomes already own.
+
+### AI-10.1: AI/ML Security Plan (AISP)
+
+**Description:** The AI/ML Security Plan (AISP) is the governing secure-development plan-type deliverable for the Artificial Intelligence domain. Scoping, Requirements, and Design; Development and Continuous Integration; Continuous Certification to Field; and Operations and Continuous Monitoring each hand their standards, criteria, and policy determinations to this single authoritative document rather than leaving them scattered across their own outcomes: Approved AI Component Catalog, Robustness Acceptance Criteria and Testing Scope Definition, AI-Specific Threat Taxonomy Adoption, and OT-Adjacent AI Prohibited Use Case Policy from the first; Misconfiguration Policy Baseline and Gating and Misuse/Abuse Case Scenario Definition from the second; Risk Scoring Model Definition and Approved Optimization Technique Catalog from the third; and Model Disposal Policy and Vendor Coordination Requirements from the fourth. It is the concrete artifact that operationalizes the program's secure AI/ML development process, giving the scoping, engineering, certification, and operations activities built around it one referenceable source.
+
+**NIST Control Mapping:**
+
+- **SA-15 (partial):** claimed for the control's periodic-review clause, requiring the documented development process, standards, and tools be reviewed on a defined frequency to determine whether they still satisfy the program's security requirements. This is a genuinely open dimension: AI-Specific Threat Taxonomy Adoption, Robustness Acceptance Criteria and Testing Scope Definition, Approved AI Component Catalog, Misconfiguration Policy Baseline and Gating, and Reproducibility Validation each already hold their own SA-15 (partial) for the taxonomy, testing-scope, catalog, tool-configuration, and recording-standard dimensions of their own individual determination, and none of them reviews the complete documented process as one package on a fixed cadence, which is what only becomes possible once those determinations are consolidated into a single document here. The claim is disjoint by clause from all of them, and disjoint by population from the Application domain's own equivalent claim under its Application Security Plan (ASP), which reviews the conventional-software development process rather than the AI/ML one; both are tracked jointly. SA-15's other clauses are not reopened, AISP Development and Authoring and AISP Review and Approval carrying no independent mapping of their own.
+- **Declined:** CM-9 is not claimed: its subject is a configuration management plan, held in full by the Device and Infrastructure domain's Configuration Management Plan (CMP). PL-2 is not claimed: its subject is the System Security Plan, held by the Governance domain's System Security Plan (SSP) outcome, and this plan documents the program's AI/ML development process rather than any one system's control implementation. SA-3 is not reopened here: its risk-management-integration and roles-and-responsibilities dimensions are held partial by the sibling AI Use Case Intake and Onboarding, and the remaining lifecycle stages it names are carried individually by this domain's later capabilities rather than by this plan, which compiles their standards rather than performing the lifecycle stages itself.
+
+**Deployment Type:**
+
+- **Cloud, On-Premises, Hybrid, Cyber-Physical System (OT/ICS), Air-Gapped/Isolated:** the AISP is a governing document authored, approved, and periodically revised for the program as a whole, so it is produced wherever the program develops or fields AI/ML systems, ahead of and independent of where a given model is hosted.
+
+**Affected Components:**
+
+- **AI/ML System:** the model estate whose secure-development standards, criteria, and policy the plan consolidates.
+
+**Security Impact:** Moderate
+
+#### AI-10.1.1: AISP Development and Authoring
+
+**Description:** Author the AI/ML Security Plan, consolidating the ML-specific threat taxonomy, robustness testing scope, approved-component and approved-optimization criteria, misuse/abuse scenarios, training-infrastructure hardening baseline, certification risk-scoring model, and disposal policy produced across the domain's capabilities into a single governing document.
+
+**Control Type:** Documentation
+
+**Cross-Cutting Discipline:** None
+
+**Maturity Model:** Level 1 (Mandatory, required for ATO)
+
+**ConMon Activity:** One-Time
+
+**Level of Effort:** Moderate
+
+**Cost:** One-Time: Moderate; Recurring: Low
+
+**Time Estimation:** Short-term (1–3 months)
+
+**Supplemental Guidance:** This activity is where the determinations produced across Scoping, Requirements, and Design; Development and Continuous Integration; Continuous Certification to Field; and Operations and Continuous Monitoring are captured, including AI-Specific Threat Taxonomy Adoption, Approved AI Component Catalog, Misconfiguration Policy Baseline and Gating, and Risk Scoring Model Definition among others; it is authored once those determinations exist and depends on them rather than defining them from scratch. It carries no independent NIST Control Mapping claim of its own, the outcome's SA-15 (partial) periodic-review claim resting on AISP Periodic Review and Revision instead. Its One-Time issuance is thereafter kept current by AISP Periodic Review and Revision.
+
+#### AI-10.1.2: AISP Review and Approval
+
+**Description:** Route the drafted AISP through stakeholder review and secure formal approval from the accountable authority before it takes effect.
+
+**Control Type:** Process
+
+**Cross-Cutting Discipline:** None
+
+**Maturity Model:** Level 1 (Mandatory, required for ATO)
+
+**ConMon Activity:** Periodic (Event-Driven)
+
+**Level of Effort:** Low
+
+**Cost:** One-Time: Low; Recurring: Low
+
+**Time Estimation:** Short-term (1–3 months)
+
+**Supplemental Guidance:** This activity carries no independent NIST Control Mapping claim beyond the outcome's. Approval matters here for the same reason it does for the sibling Application domain's Application Security Plan: an approved AISP describes the program's approved-component criteria, robustness thresholds, and disposal policy in one place, and is therefore a document whose distribution and modification rights are worth fixing deliberately at approval rather than left implicit.
+
+#### AI-10.1.3: AISP Periodic Review and Revision
+
+**Description:** Review the AISP on a defined cadence and revise it to reflect changes in the program's ML threat landscape, approved-component and approved-optimization criteria, robustness testing scope, or governing requirements.
+
+**Control Type:** Documentation
+
+**Cross-Cutting Discipline:** None
+
+**Maturity Model:** Level 1 (Mandatory, required for ATO)
+
+**ConMon Activity:** Periodic (Annual)
+
+**Level of Effort:** Low
+
+**Cost:** One-Time: Low; Recurring: Low
+
+**Time Estimation:** Short-term (1–3 months)
+
+**Supplemental Guidance:** This activity carries the outcome's SA-15 (partial) periodic-review claim: reviewing the complete documented development process, standards, and tools as one package on a fixed cadence is what consolidating them into a single plan makes possible, a review no individual originating outcome performs on its own determination alone. It supersedes the One-Time issuance produced by AISP Development and Authoring, keeping the plan current as the determinations it consolidates across the domain's capabilities change over time.
+
