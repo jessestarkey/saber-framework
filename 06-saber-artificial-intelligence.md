@@ -89,7 +89,7 @@ Scoping, Requirements, and Design settles what an ML system is allowed to be bef
 
 #### AI-1.1.1: Intake Request Submission and Initial Use-Case Registration
 
-**Description:** Establish a single submission path through which a data scientist or product owner proposes a new ML use case or a materially new use of a model the program already fields, recording the decision the model is meant to support, the named model owner and program sponsor accountable for its security, and the expected delivery timeline as a provisional use-case record.
+**Description:** Establish a single submission path through which a data scientist or product owner proposes a new ML use case or a materially new use of a model the program already fields, recording the decision the model is meant to support, the named model owner and program sponsor accountable for its security, and the expected delivery timeline as a provisional use-case record, and document the intake form's required fields in the AISP.
 
 **Control Type:** Process
 
@@ -111,7 +111,7 @@ Registering a materially new use of a model the program already fields is delibe
 
 #### AI-1.1.2: Self-Reported AI Risk and Data Profile Questionnaire
 
-**Description:** Have the requesting team answer a short, fixed questionnaire covering the data sources and personal information the use case expects to consume, whether the model will be trained from scratch, fine-tuned, or obtained from an external publisher or hosted service, who will be able to reach the inference interface, and whether the output is advisory or acted on automatically, and attach the answers to the intake record as self-reported, unverified input.
+**Description:** Have the requesting team answer a short, fixed questionnaire covering the data sources and personal information the use case expects to consume, whether the model will be trained from scratch, fine-tuned, or obtained from an external publisher or hosted service, who will be able to reach the inference interface, and whether the output is advisory or acted on automatically, attach the answers to the intake record as self-reported, unverified input, and document the questionnaire's fixed content in the AISP.
 
 **Control Type:** Documentation
 
@@ -298,7 +298,7 @@ Where the program has a privacy office or a designated privacy official, that re
 
 #### AI-1.3.1: Model Architecture/Vendor Selection Criteria Definition
 
-**Description:** Define, before candidates are shortlisted, the security criteria a model architecture, vendor, or pretrained checkpoint must satisfy to be eligible, covering disclosed training data, licensing terms, update and support commitments, and the evidence the producer is willing to provide.
+**Description:** Define, before candidates are shortlisted, the security criteria a model architecture, vendor, or pretrained checkpoint must satisfy to be eligible, covering disclosed training data, licensing terms, update and support commitments, and the evidence the producer is willing to provide, and document the criteria in the AISP.
 
 **Control Type:** Documentation
 
@@ -381,7 +381,7 @@ An undisclosed training corpus is the normal case rather than the exception for 
 
 #### AI-1.4.1: AI Component Vetting Criteria and Catalog Publication
 
-**Description:** Define the vetting criteria for each component category, provenance, CVE history, and MITRE ATLAS results for a publisher, provenance, classification, and trust determination for a dataset, and CVE status, hash verification, and maintenance activity for a library, and publish the resulting catalog in an access-controlled, authoritative location linked from the model registry, SBOM documentation, and the intake workflow.
+**Description:** Define the vetting criteria for each component category, provenance, CVE history, and MITRE ATLAS results for a publisher, provenance, classification, and trust determination for a dataset, and CVE status, hash verification, and maintenance activity for a library, publish the resulting catalog in an access-controlled, authoritative location linked from the model registry, SBOM documentation, and the intake workflow, and document the catalog in the AISP.
 
 **Control Type:** Documentation
 
@@ -451,7 +451,7 @@ A deployment that cannot be remediated inside the defined window is not left sil
 
 #### AI-1.4.4: New Component Request Process
 
-**Description:** Document the path by which a development or ML team requests a new publisher, dataset, or library for the catalog, naming the required fields, component name and category, use case, vetting evidence, and business justification, the review steps and their SLA, and the update the catalog and any dependent SBOM entries receive on approval.
+**Description:** Document the path by which a development or ML team requests a new publisher, dataset, or library for the catalog, naming the required fields, component name and category, use case, vetting evidence, and business justification, the review steps and their SLA, and the update the catalog and any dependent SBOM entries receive on approval, and document the resulting process in the AISP.
 
 **Control Type:** Documentation
 
@@ -582,7 +582,7 @@ Serialization format is a related exposure the hash does not address, since a ch
 
 #### AI-1.6.2: Robustness Acceptance Criteria and Testing Scope Definition
 
-**Description:** State the measurable thresholds the model must meet under adversarial perturbation, distribution shift, and degraded input, and define the attack classes, perturbation budgets, and datasets the robustness testing has to cover.
+**Description:** State the measurable thresholds the model must meet under adversarial perturbation, distribution shift, and degraded input, define the attack classes, perturbation budgets, and datasets the robustness testing has to cover, and document the criteria and testing scope in the AISP.
 
 **Control Type:** Documentation
 
@@ -628,7 +628,7 @@ The criteria are handed to the Validation and Continuous Delivery capability as 
 
 #### AI-1.7.1: AI-Specific Threat Taxonomy Adoption
 
-**Description:** Adopt and document a threat taxonomy covering the AI-specific attack classes, including training data poisoning, model extraction, adversarial examples, membership and attribute inference, and model supply chain compromise, and define what a completed AI threat model must contain.
+**Description:** Adopt and document a threat taxonomy covering the AI-specific attack classes, including training data poisoning, model extraction, adversarial examples, membership and attribute inference, and model supply chain compromise, define what a completed AI threat model must contain, and document the taxonomy in the AISP.
 
 **Control Type:** Documentation
 
@@ -714,7 +714,7 @@ Findings that change what the model must withstand, rather than how it is built,
 
 #### AI-1.8.1: OT-Adjacent AI Prohibited Use Case Policy
 
-**Description:** Define and maintain, for governance board approval, the AI use cases prohibited outright in or adjacent to an OT environment, autonomous safety decisions, autonomous mission-critical control, and unsupervised OT process changes among them, communicate the restrictions to OT and AI program staff, and route every use case matching the list to rejection under the AI/ML Governance Review Board's existing decision workflow.
+**Description:** Define and maintain, for governance board approval, the AI use cases prohibited outright in or adjacent to an OT environment, autonomous safety decisions, autonomous mission-critical control, and unsupervised OT process changes among them, communicate the restrictions to OT and AI program staff, route every use case matching the list to rejection under the AI/ML Governance Review Board's existing decision workflow, and document the policy in the AISP.
 
 **Control Type:** Documentation
 
@@ -760,7 +760,7 @@ Linking the assessment to the model registry entry is what the Artificial Intell
 
 #### AI-1.8.3: AI/OT Boundary Isolation Architecture
 
-**Description:** Design and document the architecture separating AI decision-making functions from OT control paths, so that no path exists by which an AI system's output reaches an actuator without first passing through a human-authorized mediation point, produce a diagram of the boundary, and require review and sign-off by the ISSO and the OT security lead before the architecture is fielded.
+**Description:** Design and document the architecture separating AI decision-making functions from OT control paths, so that no path exists by which an AI system's output reaches an actuator without first passing through a human-authorized mediation point, produce a diagram of the boundary, require review and sign-off by the ISSO and the OT security lead before the architecture is fielded, and document the architecture in the AISP.
 
 **Control Type:** Documentation
 
@@ -1905,7 +1905,7 @@ Refusal is the default rather than a warning an engineer can acknowledge, and a 
 
 #### AI-4.8.2: Misconfiguration Policy Baseline and Gating
 
-**Description:** Author the policy rules expressing the program's approved training-platform configuration, set the severity at which a template change is blocked rather than reported, and record each accepted deviation with an expiry.
+**Description:** Author the policy rules expressing the program's approved training-platform configuration, set the severity at which a template change is blocked rather than reported, record each accepted deviation with an expiry, and document the policy baseline in the AISP.
 
 **Control Type:** Process
 
@@ -2085,7 +2085,7 @@ It is not tagged Automate because the substitution cases are constructed from kn
 
 #### AI-4.11.1: Misuse/Abuse Case Scenario Definition
 
-**Description:** Write, from the ML threat model's findings, the concrete abuse scenarios that apply to the program's own training pipeline, stating for each one the attacker's position, the action attempted, and the result that would count as a failure.
+**Description:** Write, from the ML threat model's findings, the concrete abuse scenarios that apply to the program's own training pipeline, stating for each one the attacker's position, the action attempted, and the result that would count as a failure, and document the scenarios in the AISP.
 
 **Control Type:** Documentation
 
@@ -3139,7 +3139,7 @@ A reinstatement path has to exist and be written down, because the alternative i
 
 #### AI-6.3.1: Third-Party Model API Data Governance
 
-**Description:** Determine which data classifications, personal information categories, and mission content may be transmitted to each vendor-hosted model API, and record the residency, retention, deletion, and training-use terms the vendor is contractually held to for that content.
+**Description:** Determine which data classifications, personal information categories, and mission content may be transmitted to each vendor-hosted model API, record the residency, retention, deletion, and training-use terms the vendor is contractually held to for that content, and document the governance policy in the AISP.
 
 **Control Type:** Documentation
 
@@ -4886,7 +4886,7 @@ The destination is the program's existing log pipeline rather than a second stor
 
 #### AI-8.5.1: Risk Scoring Model Definition
 
-**Description:** Specify how the results of this domain's robustness, jailbreak, injection, poisoning, out-of-distribution, and privacy-attack suites, the open red team findings, and the disclosed model card limitations are normalized and weighted into one score for a candidate model version, and record that scheme alongside the program's other documented gate criteria.
+**Description:** Specify how the results of this domain's robustness, jailbreak, injection, poisoning, out-of-distribution, and privacy-attack suites, the open red team findings, and the disclosed model card limitations are normalized and weighted into one score for a candidate model version, and record that scheme alongside the program's other documented gate criteria in the AISP.
 
 **Control Type:** Documentation
 
@@ -5084,7 +5084,7 @@ Criticality is set from the mission dependency the program has already documente
 
 #### AI-8.8.1: Approved Optimization Technique Catalog
 
-**Description:** Document each optimization technique the program permits, quantization, pruning, and distillation among them, stating for each its use cases, known trade-offs, quality-impact risks, and security implications, require ISSO and governance board approval before an unlisted technique may be applied to any candidate, and review the catalog at least annually to incorporate new techniques, updated security research, and red team findings.
+**Description:** Document each optimization technique the program permits, quantization, pruning, and distillation among them, stating for each its use cases, known trade-offs, quality-impact risks, and security implications, require ISSO and governance board approval before an unlisted technique may be applied to any candidate, review the catalog at least annually to incorporate new techniques, updated security research, and red team findings, and document the catalog in the AISP.
 
 **Control Type:** Documentation
 
@@ -5686,7 +5686,7 @@ Retention windows for models are decided per model family rather than globally, 
 
 #### AI-9.8.1: Model Disposal Policy and Vendor Coordination Requirements
 
-**Description:** Define the disposal or destruction method required for each asset class a fielded model accumulates, weights, training data, embeddings, inference logs, cryptographic keys, and SBOM records among them, by the classification it carries, and define for a vendor-hosted or third-party API model the contractual notification, deletion confirmation, and evidence-retention requirements the program holds its providers to.
+**Description:** Define the disposal or destruction method required for each asset class a fielded model accumulates, weights, training data, embeddings, inference logs, cryptographic keys, and SBOM records among them, by the classification it carries, define for a vendor-hosted or third-party API model the contractual notification, deletion confirmation, and evidence-retention requirements the program holds its providers to, and document the policy in the AISP.
 
 **Control Type:** Documentation
 

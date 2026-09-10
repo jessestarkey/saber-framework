@@ -37,14 +37,14 @@ Every inventory/register/catalog is rolled up under the plan or compendium it mo
 
 ### Application (AP)
 - **Application Security Plan (ASP)**
-    - *Includes:* External Runtime Service Dependency Inventory, Runtime API Inventory, Runtime Secrets Inventory, Application Registration/Inventory Record, Architecture Risk Register, STIG Finding Register
+    - *Includes:* Intake Form Required Fields, Data Sensitivity/Exposure/Regulatory Scope Questionnaire, Non-Functional Security Requirements, Threat Modeling Methodology, Secure Coding Standard, Approved Component and Paved-Road Template Catalog, License Acceptance Policy, Component Provenance Admissibility Criteria, Adversarial Code Review Process, High-Risk Change Identification Criteria, Runtime Configuration Baseline, Release Risk Scoring Model, RASP Detection and Blocking Policy, Vulnerability Disclosure Policy
 - **Threat Model** *(per application/change)*
 - **Vulnerability and Patch Management Plan (VPMP)** *(shared with Device and Infrastructure and Artificial Intelligence; see above — the application dependency-patch timeframe policy records into that same plan rather than a separate AP-domain one)*
     - *Includes:* Application Dependency Patch Timeframe Policy
 
 ### Artificial Intelligence (AI)
 - **AI/ML Security Plan (AISP)**
-    - *Includes:* Approved Training Data Source Registry, Approved Labeling Source/Pipeline Registry, AI/ML Model Registry / Authoritative Model Inventory Entry
+    - *Includes:* Intake Form Required Fields, AI Risk and Data Profile Questionnaire, Model Architecture/Vendor Selection Criteria, AI Component Vetting Criteria and Catalog, New Component Request Process, Robustness Acceptance Criteria and Testing Scope, AI-Specific Threat Taxonomy, OT-Adjacent AI Prohibited Use Case Policy, AI/OT Boundary Isolation Architecture, Misconfiguration Policy Baseline, Misuse/Abuse Case Scenarios, Third-Party Model API Data Governance, Risk Scoring Model, Approved Optimization Technique Catalog, Model Disposal Policy and Vendor Coordination Requirements
 - **Model Card** *(per model)*
 - **AI Threat Model** *(per model)*
 - **Risk Acceptance and Approval Log**
@@ -53,9 +53,9 @@ Every inventory/register/catalog is rolled up under the plan or compendium it mo
 
 ### Data (DA)
 - **Data Management Plan (DMP)**
-    - *Includes:* Classification Labels / Classification Inventory, Data Source/Origin Register
+    - *Includes:* Attribute and Policy Schema, Provenance Verification Block/Flag Decision Criteria, Anomalous Query/Access Pattern Alert Thresholds, DLP Rule Set and Exception Process, Insider Risk Behavioral Monitoring Scope, DRM Policy Classification Mapping, De-Identification Technique-to-Classification Mapping and Utility Floor, Data Retention and Disposition Schedule, Data Minimization Requirements, Classification-to-Encryption-Policy Mapping
 - **Key Management Plan (KMP)**
-    - *Includes:* FIPS 140-Validated Module Inventory, Certificate Inventory
+    - *Includes:* TLS Version/Cipher Suite Enforcement Policy, Customer-Managed-Key Adoption Decision and Requirements, Approved Cryptographic Algorithm/Protocol Baseline, CNSA 2.0 Algorithm Transition Plan, Vault Service Tier Selection, Automated Key Rotation Cadences, Key Hierarchy and BYOK Path, Key Escrow and Recovery Procedures, Certificate Profiles and Issuance Policy, Certificate Revocation Procedures, Secrets Vault Access Policy
 - **Media Protection Policy and Procedures**
 
 ### Detection (DE)
@@ -214,21 +214,41 @@ Network and Environment (NE)
 
 Application (AP)
 ├── Application Security Plan (ASP)
-│   ├── External Runtime Service Dependency Inventory
-│   ├── Runtime API Inventory
-│   ├── Runtime Secrets Inventory
-│   ├── Application Registration/Inventory Record
-│   ├── Architecture Risk Register
-│   └── STIG Finding Register
+│   ├── Intake Form Required Fields
+│   ├── Data Sensitivity/Exposure/Regulatory Scope Questionnaire
+│   ├── Non-Functional Security Requirements
+│   ├── Threat Modeling Methodology
+│   ├── Secure Coding Standard
+│   ├── Approved Component and Paved-Road Template Catalog
+│   ├── License Acceptance Policy
+│   ├── Component Provenance Admissibility Criteria
+│   ├── Adversarial Code Review Process
+│   ├── High-Risk Change Identification Criteria
+│   ├── Runtime Configuration Baseline
+│   ├── Release Risk Scoring Model
+│   ├── RASP Detection and Blocking Policy
+│   └── Vulnerability Disclosure Policy
 ├── Threat Model                                              [standalone; per application/change]
 └── Vulnerability and Patch Management Plan (VPMP)             [shared with Device and Infrastructure and Artificial Intelligence, see above]
     └── Application Dependency Patch Timeframe Policy
 
 Artificial Intelligence (AI)
 ├── AI/ML Security Plan (AISP)
-│   ├── Approved Training Data Source Registry
-│   ├── Approved Labeling Source/Pipeline Registry
-│   └── AI/ML Model Registry / Authoritative Model Inventory Entry
+│   ├── Intake Form Required Fields
+│   ├── AI Risk and Data Profile Questionnaire
+│   ├── Model Architecture/Vendor Selection Criteria
+│   ├── AI Component Vetting Criteria and Catalog
+│   ├── New Component Request Process
+│   ├── Robustness Acceptance Criteria and Testing Scope
+│   ├── AI-Specific Threat Taxonomy
+│   ├── OT-Adjacent AI Prohibited Use Case Policy
+│   ├── AI/OT Boundary Isolation Architecture
+│   ├── Misconfiguration Policy Baseline
+│   ├── Misuse/Abuse Case Scenarios
+│   ├── Third-Party Model API Data Governance
+│   ├── Risk Scoring Model
+│   ├── Approved Optimization Technique Catalog
+│   └── Model Disposal Policy and Vendor Coordination Requirements
 ├── Model Card                                                [standalone; per model]
 ├── AI Threat Model                                           [standalone; per model]
 ├── Risk Acceptance and Approval Log                          [standalone]
@@ -237,11 +257,28 @@ Artificial Intelligence (AI)
 
 Data (DA)
 ├── Data Management Plan (DMP)
-│   ├── Classification Labels / Classification Inventory
-│   └── Data Source/Origin Register
+│   ├── Attribute and Policy Schema
+│   ├── Provenance Verification Block/Flag Decision Criteria
+│   ├── Anomalous Query/Access Pattern Alert Thresholds
+│   ├── DLP Rule Set and Exception Process
+│   ├── Insider Risk Behavioral Monitoring Scope
+│   ├── DRM Policy Classification Mapping
+│   ├── De-Identification Technique-to-Classification Mapping and Utility Floor
+│   ├── Data Retention and Disposition Schedule
+│   ├── Data Minimization Requirements
+│   └── Classification-to-Encryption-Policy Mapping
 ├── Key Management Plan (KMP)
-│   ├── FIPS 140-Validated Module Inventory
-│   └── Certificate Inventory
+│   ├── TLS Version/Cipher Suite Enforcement Policy
+│   ├── Customer-Managed-Key Adoption Decision and Requirements
+│   ├── Approved Cryptographic Algorithm/Protocol Baseline
+│   ├── CNSA 2.0 Algorithm Transition Plan
+│   ├── Vault Service Tier Selection
+│   ├── Automated Key Rotation Cadences
+│   ├── Key Hierarchy and BYOK Path
+│   ├── Key Escrow and Recovery Procedures
+│   ├── Certificate Profiles and Issuance Policy
+│   ├── Certificate Revocation Procedures
+│   └── Secrets Vault Access Policy
 └── Media Protection Policy and Procedures                    [standalone]
 
 Detection (DE)
@@ -536,6 +573,173 @@ Vulnerability and Patch Management Plan (VPMP)
     └── AI-4: Development and Continuous Integration
         └── AI-4.6: AI Dependency Vulnerability Scanning
             └── AI-4.6.2: Dependency Update/Patch Policy Enforcement
+```
+
+---
+
+## ASP Document Outline
+
+A proposed table of contents for the ASP (`AP-6.1`), the Application domain's own governing plan-type deliverable. Unlike the AMP, CMP, and VPMP, the ASP is a very recent addition to the framework and is barely referenced outside its own governing outcome: no activity anywhere in `05-saber-application.md` said "document this in the ASP" before this outline's construction — the only grounding available was `AP-6.1`'s own enumeration of what it consolidates ("non-functional security requirements, threat modeling methodology, secure coding and component standards, license/provenance criteria, release risk-scoring, and runtime hardening/disclosure policy") and, from there, judgment about which other activities share that same "standard the program defines once" shape. Every one of the 14 items below has since had an explicit "document this in the ASP" clause added to its own Description in `05-saber-application.md`, closing that gap the same way the AMP, CMP, and VPMP gaps were closed — the difference is that here, essentially the whole outline needed that treatment, not a handful of items within an otherwise well-cited list.
+
+**How the 14 items were found:**
+- **10 items `AP-6.1`'s own Description already names** by title: `AP-1.3.2`, `AP-1.4.1`, `AP-2.2.1`, `AP-2.2.2`, `AP-2.8.2`, `AP-2.8.3`, `AP-4.4.1`, `AP-4.5.1`, `AP-5.9.2`, `AP-5.10.1`.
+- **2 items found by shape, not by citation:** `AP-2.10.1` and `AP-2.10.2` (Adversarial Code Review's process definition and high-risk-change criteria) — an outcome `AP-6.1` doesn't mention at all, but whose two Documentation-type activities are the same "methodology standard" and "objective criteria" shape as several of the 10 named items.
+- **2 items recovered from activities that already contained the content, just blended with per-project execution:** `AP-1.2.1` and `AP-1.2.2` (Application Intake and Onboarding) each already specified a reusable standard — the intake form's required fields, the questionnaire's fixed content — inside an activity whose primary verb is per-project execution, the same blended shape `AP-2.8.2`'s License Acceptance Policy already has. No new framework content was needed for either; a proposal to instead invent a dedicated new activity for this was raised and correctly rejected — the content already existed, it just needed the citation.
+- **The rest of the domain was checked and correctly excluded:** every remaining `Control Type: Documentation` activity across `AP-1` through `AP-5` was read and found to be a register, report, traceability mapping, or waiver-tracking record rather than a defined standard (`AP-1.1.2`/`.3`, `AP-1.2.3`, `AP-1.3.1`, `AP-2.9.1`, `AP-2.16.2`, `AP-3.3.1`, `AP-4.1.3`, `AP-4.7.2`, `AP-5.1.1`, `AP-5.2.1`, `AP-5.4.2`, `AP-5.7.2`, among others), and `AP-3` (Testing and Continuous Delivery) contributes nothing at all. The prior version of the ASP `Includes:` line (`External Runtime Service Dependency Inventory`, `Runtime API Inventory`, `Runtime Secrets Inventory`, `Application Registration/Inventory Record`, `Architecture Risk Register`, `STIG Finding Register`) consisted entirely of exactly this kind of item — inventories and registers, not standards — and has been replaced rather than extended.
+
+```
+Application Security Plan (ASP)
+├── AP-1: Planning, Requirements, and Design
+│   ├── AP-1.2: Application Intake and Onboarding
+│   │   ├── AP-1.2.1: Intake Request Submission and Initial Project Registration
+│   │   └── AP-1.2.2: Self-Reported Data Sensitivity, Exposure, and Regulatory Scope Questionnaire
+│   ├── AP-1.3: Security Requirements Definition
+│   │   └── AP-1.3.2: Non-Functional Security Requirements Definition
+│   └── AP-1.4: Application Threat Modeling
+│       └── AP-1.4.1: Threat Modeling Methodology Standardization
+├── AP-2: Development and Continuous Integration
+│   ├── AP-2.2: Secure Coding Standards and Build Hardening
+│   │   ├── AP-2.2.1: Secure Coding Standard Definition
+│   │   └── AP-2.2.2: Approved Component and Paved-Road Template Catalog
+│   ├── AP-2.8: Dependency Review
+│   │   ├── AP-2.8.2: License Acceptance Policy Definition
+│   │   └── AP-2.8.3: Component Provenance Admissibility Criteria
+│   └── AP-2.10: Adversarial Code Review
+│       ├── AP-2.10.1: Adversarial/Red-Team Code Review Process Definition
+│       └── AP-2.10.2: High-Risk Change Identification Criteria
+├── AP-4: Continuous Certification to Field (CCTF)
+│   ├── AP-4.4: Runtime Security Baseline
+│   │   └── AP-4.4.1: Runtime Configuration Baseline Definition
+│   └── AP-4.5: Deployment Risk Threshold Evaluation
+│       └── AP-4.5.1: Risk Scoring Model Definition
+└── AP-5: Operations and Continuous Monitoring
+    ├── AP-5.9: Runtime Application Self-Protection (RASP)
+    │   └── AP-5.9.2: RASP Detection and Blocking Policy Definition
+    └── AP-5.10: Vulnerability Disclosure Program
+        └── AP-5.10.1: Vulnerability Disclosure Policy Publication and Researcher Intake Channel
+```
+
+---
+
+## AISP Document Outline
+
+A proposed table of contents for the AISP (`AI-10.1`), the Artificial Intelligence domain's own governing plan-type deliverable. Like the ASP, the AISP is a very recent addition to the framework and is barely referenced outside its own governing outcome — no activity anywhere in `06-saber-artificial-intelligence.md` said "document this in the AISP" before this outline's construction. Every one of the 15 items below has since had an explicit "document this in the AISP" clause added to its own Description in `06-saber-artificial-intelligence.md`, using the same shape-matching methodology built for the ASP.
+
+**How the 15 items were found:**
+- **9 items `AI-10.1.1`'s own Description already names**, directly or as an unambiguous pair: `AI-1.7.1` (ML-specific threat taxonomy), `AI-1.6.2` (robustness testing scope), `AI-1.4.1` and `AI-1.4.4` (approved-component criteria and its intake process), `AI-8.8.1` (approved-optimization criteria), `AI-4.11.1` (misuse/abuse scenarios), `AI-4.8.2` (training-infrastructure hardening baseline), `AI-8.5.1` (certification risk-scoring model), `AI-9.8.1` (disposal policy). An earlier pass miscounted this list at 10 by treating the disposal-policy phrase as two separate items; `AI-9.8` contributes exactly one combined activity, `AI-9.8.1`, not two.
+- **4 items found by shape, not by citation:** `AI-1.3.1` (Model Architecture/Vendor Selection Criteria Definition), `AI-1.8.1` (OT-Adjacent AI Prohibited Use Case Policy), `AI-1.8.3` (AI/OT Boundary Isolation Architecture), and `AI-6.3.1` (Third-Party Model API Data Governance) — each a "standard the program defines once" shape `AI-10.1` doesn't name, matching outcomes it also doesn't mention (`AI-1.3`, `AI-1.8`, `AI-6.3`).
+- **2 items recovered from activities that already contained the content, just blended with per-instance execution:** `AI-1.1.1` and `AI-1.1.2` (AI Use Case Intake and Onboarding) — the same blended shape as the ASP's `AP-1.2.1`/`AP-1.2.2`, each already specifying a reusable standard (the intake form's required fields, the questionnaire's fixed content) inside an activity whose primary verb is per-instance execution. No new framework content was needed.
+- **The rest of the domain was checked and correctly excluded:** every remaining `Control Type: Documentation` activity across `AI-1` through `AI-9` was read and found to be a register, report, or per-instance validation record rather than a defined standard, including `AI-3.2.2` (Reproducibility Validation) — a per-run comparison against a recorded configuration, not a reusable standard.
+
+```
+AI/ML Security Plan (AISP)
+├── AI-1: Scoping, Requirements, and Design
+│   ├── AI-1.1: AI Use Case Intake and Onboarding
+│   │   ├── AI-1.1.1: Intake Request Submission and Initial Use-Case Registration
+│   │   └── AI-1.1.2: Self-Reported AI Risk and Data Profile Questionnaire
+│   ├── AI-1.3: Model Selection and Justification
+│   │   └── AI-1.3.1: Model Architecture/Vendor Selection Criteria Definition
+│   ├── AI-1.4: Approved AI Component Catalog
+│   │   ├── AI-1.4.1: AI Component Vetting Criteria and Catalog Publication
+│   │   └── AI-1.4.4: New Component Request Process
+│   ├── AI-1.6: Robustness Requirements Definition
+│   │   └── AI-1.6.2: Robustness Acceptance Criteria and Testing Scope Definition
+│   ├── AI-1.7: AI Threat Modeling
+│   │   └── AI-1.7.1: AI-Specific Threat Taxonomy Adoption
+│   └── AI-1.8: OT and Safety-Critical AI Governance
+│       ├── AI-1.8.1: OT-Adjacent AI Prohibited Use Case Policy
+│       └── AI-1.8.3: AI/OT Boundary Isolation Architecture
+├── AI-4: Development and Continuous Integration
+│   ├── AI-4.8: Training Infrastructure IaC Scanning
+│   │   └── AI-4.8.2: Misconfiguration Policy Baseline and Gating
+│   └── AI-4.11: Training Pipeline Misuse/Abuse Case Testing
+│       └── AI-4.11.1: Misuse/Abuse Case Scenario Definition
+├── AI-6: Model Serving
+│   └── AI-6.3: Third-Party/Foundation Model API Dependency Governance
+│       └── AI-6.3.1: Third-Party Model API Data Governance
+├── AI-8: Continuous Certification to Field (CCTF)
+│   ├── AI-8.5: Deployment Risk Threshold Evaluation
+│   │   └── AI-8.5.1: Risk Scoring Model Definition
+│   └── AI-8.8: Model Optimization Governance
+│       └── AI-8.8.1: Approved Optimization Technique Catalog
+└── AI-9: Operations and Continuous Monitoring
+    └── AI-9.8: Model Decommissioning and Disposal
+        └── AI-9.8.1: Model Disposal Policy and Vendor Coordination Requirements
+```
+
+---
+
+## DMP Document Outline
+
+A proposed table of contents for the DMP (`DA-1.9`), the Data domain's governing plan-type deliverable, covering the classification, provenance, detection, loss-prevention, and rights-management determinations `DA-1.9`'s own Description names by name — plus one crossing over from the sibling Data Encryption capability that its Description doesn't. The tree below keeps the same capability → outcome → activity shape the AMP, CMP, and VPMP outlines use.
+
+**Three different kinds of correction went into this outline, worth telling apart:**
+- **A framework gap in an existing activity, fixed at the source:** `DA-1.9`'s own Description credits `DA-1.7.1: De-Identification Technique Application for Release Datasets` with producing "the release technique and parameter decisions," but `DA-1.7.1`'s own Description only said it *applies* "the technique and parameters the DMP assigns" — a circular reference, since nothing else in the framework ever decided that mapping. Fixed in `07-saber-data.md`: `DA-1.7.1` now decides the technique-to-classification mapping and utility floor the first time a classification is encountered, and applies it thereafter.
+- **An outline-construction gap, not a framework defect:** `DA-2.1.1: Classification-Label-to-Encryption-Policy Mapping` already said "record the resulting mapping in the DMP" in its own Description before this outline existed, but `DA-1.9`'s own consolidating Description never names it as a contributor — it only enumerates `DA-1`'s own outcomes. Found by the exhaustive `DMP` substring search this outline's construction ran across the whole domain file rather than by `DA-1.9`'s own text; no source edit was needed for the citation itself.
+- **Two items authored directly within the plan's own outcome, not contributed from elsewhere:** `DA-1.9.2: Data Retention and Disposition Schedule Definition` and `DA-1.9.3: Data Minimization Requirement Definition` are `DA-1.9`'s own child activities — the retention/disposition and minimization determinations are decided here, not consolidated in from a separate capability.
+
+A note on citation granularity, same as the CMP's: most items cite the DMP in their own Description, but `DA-1.3.3: Provenance Verification at Consumption/Use Points` and `DA-1.5.2: Insider Risk Behavioral Analytics` only carry the citation in Supplemental Guidance.
+
+```
+Data Management Plan (DMP)
+├── DA-1: Data Awareness and Classification
+│   ├── DA-1.2: Attribute-Based Data and Application Access Enforcement (ABAC)
+│   │   └── DA-1.2.1: Attribute and Policy Schema Definition
+│   ├── DA-1.3: Data Provenance and Lineage Verification
+│   │   └── DA-1.3.3: Provenance Verification at Consumption/Use Points
+│   ├── DA-1.4: Database and Storage Threat Detection
+│   │   └── DA-1.4.2: Anomalous Query/Access Pattern Alerting
+│   ├── DA-1.5: Data Loss Prevention (DLP) and Monitoring
+│   │   ├── DA-1.5.1: DLP Policy/Rule Definition
+│   │   └── DA-1.5.2: Insider Risk Behavioral Analytics
+│   ├── DA-1.6: Data Rights Management (DRM)
+│   │   └── DA-1.6.1: DRM Policy Classification Mapping
+│   ├── DA-1.7: Dataset De-Identification and Disclosure Review
+│   │   └── DA-1.7.1: De-Identification Technique Application for Release Datasets
+│   └── DA-1.9: Data Management Plan (DMP)
+│       ├── DA-1.9.2: Data Retention and Disposition Schedule Definition
+│       └── DA-1.9.3: Data Minimization Requirement Definition
+└── DA-2: Data Encryption
+    └── DA-2.1: Classification-Tied Document/Field-Level Encryption
+        └── DA-2.1.1: Classification-Label-to-Encryption-Policy Mapping
+```
+
+---
+
+## KMP Document Outline
+
+A proposed table of contents for the KMP (`DA-3.13`), the Data domain's second governing plan-type deliverable, standing alongside the DMP rather than folded into it — the DMP governs the data itself while the KMP governs the cryptographic machinery (algorithms, keys, certificates, vaults) that protects it, and the domain's own capability intro draws that line explicitly ("Where the sibling Data Encryption capability decides what must be encrypted and who must hold the key, this capability supplies the machinery those answers depend on"). `DA-3.13.1`'s own Supplemental Guidance names four contributors explicitly and adds "among others" — an acknowledged incomplete list — so this outline's construction ran the same exhaustive `KMP` substring search across the whole domain file that the DMP outline's did.
+
+**Two different kinds of correction went into this outline, worth telling apart:**
+- **Framework gaps in existing activities, fixed at the source:** `DA-3.13`'s own Description claims the KMP consolidates "certificate and revocation policy" and "vault tier and access arrangements," but four activities that plainly produce exactly that content carried no "document this in the KMP" instruction anywhere in their text: `DA-3.5.2: Key Hierarchy and BYOK` (the "key ownership and hierarchy decisions" `DA-3.13` names), `DA-3.7.1: Certificate Management Infrastructure` (certificate profiles/issuance policy), `DA-3.9.3: Revocation Procedures`, and `DA-3.10.1: Secrets Vault Access Policy Configuration` (the "access" half of "vault tier and access arrangements," the tier half already held by `DA-3.3.2`). All four fixed in `07-saber-data.md`.
+- **Outline-construction gaps, not framework defects:** `DA-2.2.1: Minimum TLS Version/Cipher Suite Enforcement Policy`, `DA-2.5.1: Customer-Managed-Key Adoption Decision and Requirements Definition`, and `DA-3.2.2: CNSA 2.0 Algorithm Transition Planning` all already said "record this in the KMP" in their own Description before this outline existed — caught by the exhaustive search rather than by `DA-3.13.1`'s own "among others" list; no source edit was needed for these three.
+
+`DA-2.5.2: Data Classification-to-Key-Ownership-Tier Mapping` was checked and correctly excluded: its own Supplemental Guidance says it is deliberately published as machine-readable data a compliance check consumes "rather than as prose in the plan alone," the same reasoning that excludes dashboards and machine-generated artifacts elsewhere in this inventory.
+
+```
+Key Management Plan (KMP)
+├── DA-2: Data Encryption
+│   ├── DA-2.2: TLS Encryption Enforcement
+│   │   └── DA-2.2.1: Minimum TLS Version/Cipher Suite Enforcement Policy
+│   └── DA-2.5: Encryption Key Ownership and Control
+│       └── DA-2.5.1: Customer-Managed-Key Adoption Decision and Requirements Definition
+└── DA-3: Cryptographic Management
+    ├── DA-3.1: FIPS 140 / Approved Cryptographic Module Baseline
+    │   └── DA-3.1.2: Approved Cryptographic Algorithm/Protocol Baseline Enforcement
+    ├── DA-3.2: Post-Quantum Cryptography Readiness
+    │   └── DA-3.2.2: CNSA 2.0 Algorithm Transition Planning
+    ├── DA-3.3: Key Management Policies and Infrastructure
+    │   └── DA-3.3.2: Vault Service Tier Selection
+    ├── DA-3.5: Key Lifecycle Automation
+    │   ├── DA-3.5.1: Automated Key Rotation
+    │   ├── DA-3.5.2: Key Hierarchy and BYOK
+    │   └── DA-3.5.4: Key Escrow and Recovery Procedures
+    ├── DA-3.7: Certificate Policies and Integration
+    │   └── DA-3.7.1: Certificate Management Infrastructure
+    ├── DA-3.9: Certificate Lifecycle and Revocation
+    │   └── DA-3.9.3: Revocation Procedures
+    └── DA-3.10: Secrets Vault Access Controls
+        └── DA-3.10.1: Secrets Vault Access Policy Configuration
 ```
 
 ---
@@ -965,10 +1169,12 @@ These are the artifacts nearly every other entry in this inventory ultimately fe
 - Crypto-Agility Design Requirements
 - Vault Service Tier Selection (record, in KMP)
 - Key Escrow and Recovery Procedures (in KMP)
+- Key Hierarchy and BYOK Path (in KMP)
 - Key Access Monitoring Log
-- Certificate Profiles and Issuance Policy
+- Certificate Profiles and Issuance Policy (in KMP)
 - Certificate Inventory and Dashboard
-- Revocation Procedures
+- Revocation Procedures (in KMP)
+- Secrets Vault Access Policy (in KMP)
 
 ---
 

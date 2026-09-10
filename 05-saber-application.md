@@ -181,7 +181,7 @@ Its Cost rating reflects the planning work itself, not the funding it allocates:
 
 #### AP-1.2.1: Intake Request Submission and Initial Project Registration
 
-**Description:** Establish a single submission path through which a team proposes a new application, a major addition to an existing one, or the deployment of a self-hosted third-party or COTS product, recording the application's purpose, whether it is being built by the program or acquired and deployed as a vendor product, the named application owner and program sponsor accountable for its security, and the expected delivery timeline as a provisional project record.
+**Description:** Establish a single submission path through which a team proposes a new application, a major addition to an existing one, or the deployment of a self-hosted third-party or COTS product, recording the application's purpose, whether it is being built by the program or acquired and deployed as a vendor product, the named application owner and program sponsor accountable for its security, and the expected delivery timeline as a provisional project record, and document the intake form's required fields in the ASP.
 
 **Control Type:** Process
 
@@ -205,7 +205,7 @@ The record opened here is provisional and holds only what is known before design
 
 #### AP-1.2.2: Self-Reported Data Sensitivity, Exposure, and Regulatory Scope Questionnaire
 
-**Description:** Have the requesting team answer a short, fixed questionnaire covering the kinds of data the application is expected to handle, the networks and user populations it will be reachable from, and any regulatory or contractual scope it falls under, and attach the answers to the intake record as self-reported, unverified input.
+**Description:** Have the requesting team answer a short, fixed questionnaire covering the kinds of data the application is expected to handle, the networks and user populations it will be reachable from, and any regulatory or contractual scope it falls under, attach the answers to the intake record as self-reported, unverified input, and document the questionnaire's fixed content in the ASP.
 
 **Control Type:** Documentation
 
@@ -316,7 +316,7 @@ It records design intent and is not the program's Security Controls Traceability
 
 #### AP-1.3.2: Non-Functional Security Requirements Definition
 
-**Description:** Specify the authentication, authorization, session management, input validation, output encoding, logging, and cryptographic behavior the application must exhibit, in terms concrete enough that a test case can be written directly from each requirement.
+**Description:** Specify the authentication, authorization, session management, input validation, output encoding, logging, and cryptographic behavior the application must exhibit, in terms concrete enough that a test case can be written directly from each requirement, and document the resulting requirements in the ASP.
 
 **Control Type:** Documentation
 
@@ -407,7 +407,7 @@ Validation is what catches the requirements a control-derived set will never con
 
 #### AP-1.4.1: Threat Modeling Methodology Standardization
 
-**Description:** Select one threat modeling methodology such as STRIDE or PASTA, document how it is applied and what a completed model must contain, and require teams to draw on the program's library of prior models rather than starting from a blank page.
+**Description:** Select one threat modeling methodology such as STRIDE or PASTA, document how it is applied and what a completed model must contain, require teams to draw on the program's library of prior models rather than starting from a blank page, and document the resulting methodology in the ASP.
 
 **Control Type:** Documentation
 
@@ -693,7 +693,7 @@ Applicability is narrower than the outcome's Deployment Type suggests: an assist
 
 #### AP-2.2.1: Secure Coding Standard Definition
 
-**Description:** Publish the program's secure coding standard covering the approved languages and frameworks, the functions, interfaces, and language constructs developers are prohibited from calling, and the required patterns for the flaw classes the program's stack produces, and revise it against what the scanning outcomes actually report.
+**Description:** Publish the program's secure coding standard covering the approved languages and frameworks, the functions, interfaces, and language constructs developers are prohibited from calling, and the required patterns for the flaw classes the program's stack produces, revise it against what the scanning outcomes actually report, and document the standard in the ASP.
 
 **Control Type:** Documentation
 
@@ -715,7 +715,7 @@ The annual review is driven by the period's findings rather than by the calendar
 
 #### AP-2.2.2: Approved Component and Paved-Road Template Catalog
 
-**Description:** Maintain the vetted library set and preconfigured project templates carrying the program's authentication, cryptography, input validation, and logging defaults already wired in, and publish them as the starting point every new service is scaffolded from.
+**Description:** Maintain the vetted library set and preconfigured project templates carrying the program's authentication, cryptography, input validation, and logging defaults already wired in, publish them as the starting point every new service is scaffolded from, and document the catalog in the ASP.
 
 **Control Type:** Technical
 
@@ -1219,7 +1219,7 @@ It is Level 2 because the mandatory obligations are the controlled ingress path 
 
 #### AP-2.8.2: License Acceptance Policy Definition
 
-**Description:** Settle with program counsel which software licenses the program accepts outright, which it refuses, and which require a case-by-case determination, and record the resulting list as the license criterion the review gate evaluates every dependency against.
+**Description:** Settle with program counsel which software licenses the program accepts outright, which it refuses, and which require a case-by-case determination, record the resulting list as the license criterion the review gate evaluates every dependency against, and document the policy in the ASP.
 
 **Control Type:** Process
 
@@ -1241,7 +1241,7 @@ The categories worth naming explicitly are the ones a reviewer will otherwise de
 
 #### AP-2.8.3: Component Provenance Admissibility Criteria
 
-**Description:** Define the origin, publisher, and repository evidence a third-party component must carry before it may be accepted, express each criterion as a threshold the review gate can evaluate rather than a judgment call, and record the criteria and their exception path alongside the program's other gate conditions.
+**Description:** Define the origin, publisher, and repository evidence a third-party component must carry before it may be accepted, express each criterion as a threshold the review gate can evaluate rather than a judgment call, record the criteria and their exception path alongside the program's other gate conditions, and document them in the ASP.
 
 **Control Type:** Process
 
@@ -1354,7 +1354,7 @@ It is Level 2 because a program whose application serves no externally hosted cl
 
 #### AP-2.10.1: Adversarial/Red-Team Code Review Process Definition
 
-**Description:** Document how an adversarial code review is conducted, who is qualified to perform it, what the reviewer is expected to attempt against the change, and what a completed review must record.
+**Description:** Document how an adversarial code review is conducted, who is qualified to perform it, what the reviewer is expected to attempt against the change, and what a completed review must record, and document the resulting process in the ASP.
 
 **Control Type:** Documentation
 
@@ -1376,7 +1376,7 @@ The record a review produces should state what was attempted and found sound as 
 
 #### AP-2.10.2: High-Risk Change Identification Criteria
 
-**Description:** Establish objective, checkable criteria for which changes require adversarial review, naming the code paths, data classes, and design surfaces that qualify, and document them alongside the review process.
+**Description:** Establish objective, checkable criteria for which changes require adversarial review, naming the code paths, data classes, and design surfaces that qualify, and document them alongside the review process in the ASP.
 
 **Control Type:** Documentation
 
@@ -3320,7 +3320,7 @@ That resolution is also why the Level of Effort is Moderate rather than Low: com
 
 #### AP-4.4.1: Runtime Configuration Baseline Definition
 
-**Description:** Define and version the security-relevant runtime settings every release must satisfy, covering workload identity, privilege and filesystem posture, resource limits, exposed interfaces, transport configuration, the HTTP security response headers and cookie attributes the application must emit (content security policy, HTTP Strict Transport Security, X-Content-Type-Options, frame-ancestors, and the Secure, HttpOnly, and SameSite cookie flags), the cross-origin resource sharing allowed-origin policy, logging, and disabled diagnostic features, and publish the result where the conformance check reads it.
+**Description:** Define and version the security-relevant runtime settings every release must satisfy, covering workload identity, privilege and filesystem posture, resource limits, exposed interfaces, transport configuration, the HTTP security response headers and cookie attributes the application must emit (content security policy, HTTP Strict Transport Security, X-Content-Type-Options, frame-ancestors, and the Secure, HttpOnly, and SameSite cookie flags), the cross-origin resource sharing allowed-origin policy, logging, and disabled diagnostic features, publish the result where the conformance check reads it, and document the baseline in the ASP.
 
 **Control Type:** Documentation
 
@@ -3386,7 +3386,7 @@ Rules are expressed through the engine Policy-as-Code Evaluation deploys rather 
 
 #### AP-4.5.1: Risk Scoring Model Definition
 
-**Description:** Define how the structured output of each upstream scanning and testing outcome is normalized, weighted, and combined into a single release risk score, and document the model, its weights, and its inputs alongside the program's other gate criteria.
+**Description:** Define how the structured output of each upstream scanning and testing outcome is normalized, weighted, and combined into a single release risk score, and document the model, its weights, and its inputs alongside the program's other gate criteria in the ASP.
 
 **Control Type:** Documentation
 
@@ -4216,7 +4216,7 @@ Instrumentation is bound to the runtime and not to the program's intent, so an a
 
 #### AP-5.9.2: RASP Detection and Blocking Policy Definition
 
-**Description:** Define which detection classes the agent refuses outright, which it reports without interrupting the request, and which are suppressed, and record the policy along with each per-application deviation alongside the program's other runtime baseline decisions.
+**Description:** Define which detection classes the agent refuses outright, which it reports without interrupting the request, and which are suppressed, and record the policy along with each per-application deviation alongside the program's other runtime baseline decisions in the ASP.
 
 **Control Type:** Documentation
 
@@ -4259,7 +4259,7 @@ A blocked request is a security event and not only a rejected one, so the policy
 
 #### AP-5.10.1: Vulnerability Disclosure Policy Publication and Researcher Intake Channel
 
-**Description:** Publish a disclosure policy naming the systems in scope, the testing a researcher is authorized to perform, the program's response commitments, and a monitored intake channel, and operate that channel so a report reaches a named recipient rather than an unread mailbox.
+**Description:** Publish a disclosure policy naming the systems in scope, the testing a researcher is authorized to perform, the program's response commitments, and a monitored intake channel, operate that channel so a report reaches a named recipient rather than an unread mailbox, and document the policy in the ASP.
 
 **Control Type:** Documentation
 

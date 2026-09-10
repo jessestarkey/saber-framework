@@ -623,7 +623,7 @@ Expiration is worth configuring even where revocation exists, since a rights set
 
 #### DA-1.7.1: De-Identification Technique Application for Release Datasets
 
-**Description:** Apply the masking, generalization, or differential-privacy technique and parameters the DMP assigns to a dataset slated for release or sharing outside the program, and document the basis on which the resulting de-identified dataset is released.
+**Description:** For a classification tier with no technique yet on record, decide the masking, generalization, or differential-privacy technique and the utility floor the released dataset has to meet, and document that mapping in the DMP; apply the technique and parameters the DMP assigns to a dataset slated for release or sharing outside the program, and document the basis on which the resulting de-identified dataset is released.
 
 **Control Type:** Technical
 
@@ -1796,7 +1796,7 @@ Rotation cadence and re-encryption of existing data are separate decisions worth
 
 #### DA-3.5.2: Key Hierarchy and BYOK
 
-**Description:** Define the program's key hierarchy, separating root and key-encryption keys from the data-encryption keys they wrap, and establish the bring-your-own-key path by which externally generated key material is imported under that hierarchy where the program must originate its own keys.
+**Description:** Define the program's key hierarchy, separating root and key-encryption keys from the data-encryption keys they wrap, establish the bring-your-own-key path by which externally generated key material is imported under that hierarchy where the program must originate its own keys, and document the hierarchy and BYOK path in the KMP.
 
 **Control Type:** Technical
 
@@ -1954,7 +1954,7 @@ The records land in the program's central log store and are correlated by the Op
 
 #### DA-3.7.1: Certificate Management Infrastructure
 
-**Description:** Deploy the certificate management service that requests, issues, stores, and distributes the program's certificates, integrate it with the key management service so private keys are generated and held under program key infrastructure, and define the certificate profiles and issuance policy each certificate purpose uses.
+**Description:** Deploy the certificate management service that requests, issues, stores, and distributes the program's certificates, integrate it with the key management service so private keys are generated and held under program key infrastructure, define the certificate profiles and issuance policy each certificate purpose uses, and document the profiles and issuance policy in the KMP.
 
 **Control Type:** Technical
 
@@ -2134,7 +2134,7 @@ The unmanaged population, meaning certificates observed on endpoints that the is
 
 #### DA-3.9.3: Revocation Procedures
 
-**Description:** Establish and exercise the procedures for revoking a certificate on compromise, decommissioning, or role change, defining who may authorize a revocation, and publish the resulting status through the program's CRL and OCSP responders within a defined time.
+**Description:** Establish and exercise the procedures for revoking a certificate on compromise, decommissioning, or role change, defining who may authorize a revocation, publish the resulting status through the program's CRL and OCSP responders within a defined time, and document the revocation procedures in the KMP.
 
 **Control Type:** Process
 
@@ -2181,7 +2181,7 @@ Revocation is coordinated with the sibling Automated Certificate Renewal so that
 
 #### DA-3.10.1: Secrets Vault Access Policy Configuration
 
-**Description:** Configure the vault's access policy so that each principal is granted only the specific secrets, keys, and operations its function requires, separating the ability to manage a secret from the ability to read it and the ability to use a key from the ability to export or delete it.
+**Description:** Configure the vault's access policy so that each principal is granted only the specific secrets, keys, and operations its function requires, separate the ability to manage a secret from the ability to read it and the ability to use a key from the ability to export or delete it, and document the access policy in the KMP.
 
 **Control Type:** Technical
 
