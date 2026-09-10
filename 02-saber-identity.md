@@ -2212,7 +2212,7 @@ It is closer in kind to a change-approval workflow or step-up authentication tha
 
 #### ID-3.3.8: Agentic Session Timeout and Forced Termination
 
-**Description:** Define a maximum session duration per agentic deployment, automatically terminate any session that exceeds it, suspend a session and alert the ISSO if its action sequence approaches a prohibited action boundary before the duration limit is reached, and require human re-authorization, logged with the authorizing individual and timestamp, before a suspended or timed-out session resumes.
+**Description:** Define a maximum session duration per agentic deployment, automatically terminate any session that exceeds it, suspend a session and alert the ISSO if its action sequence approaches a prohibited action boundary before the duration limit is reached, require human re-authorization, logged with the authorizing individual and timestamp, before a suspended or timed-out session resumes, and document the duration limits and boundary-approach thresholds in the AMP.
 
 **Control Type:** Technical
 
