@@ -22,22 +22,25 @@ Every inventory/register/catalog is rolled up under the plan or compendium it mo
 
 ### Identity (ID)
 - **Account Management Plan (AMP)**
-    - *Includes:* Identity Assurance Level (IAL) Determination Criteria, Status Taxonomy and Marking Convention, Re-Proofing Trigger Conditions, Tier 0/Local Administrator Credential Rotation Cadences, Entitlement Catalog, Access Review Scope and Objectives Record, Approved Authenticator Types and Permitted Use Record, AAL-to-Resource-Sensitivity Mapping, Fallback/Step-Up Authenticator Policy, Password Security Requirements, OT/Legacy Authentication Compensating Controls Document, PIV-Denied and Degraded-Connectivity Fallback Procedures, SSO Federation Plan, Default Permissions Baseline, Adaptive Risk-Based Access Policy, Session Risk Scoring Inputs/Thresholds Record, Session and Token Lifetime Policy, Service Account Provisioning Process Record, Agent Identity Registration Process, External Tool-Provider Registry, Tool-Provider Catalog Baseline, Client Application Certificate Trust Configuration, Developer Workflow for Secrets, Secret Rotation Cadence Record, Remediated OT/Legacy Devices and Exceptions Record, Constrained-Device Certificate Lifecycle Record, OT Credential Rotation Schedule, Privileged Role Catalog / GBAC Baseline, Administrative Tier Model and Tier Assignments, Time-Bound Role Eligibility and Duration Policy, Emergency Account Custody and Retrieval Procedures, Maintenance Window Schedule, Window Extension and Escalation Process Document, Emergency Access Test Cadence and Results Record, Vendor Support Access Policy, External Certificate Authority / Cross-Certification Trust List
+    - *Includes:* Identity Assurance Level (IAL) Determination Criteria, Status Taxonomy and Marking Convention, Re-Proofing Trigger Conditions, Tier 0/Local Administrator Credential Rotation Cadences, Entitlement Catalog, Access Review Scope and Objectives Record, Approved Authenticator Types and Permitted Use Record, AAL-to-Resource-Sensitivity Mapping, Fallback/Step-Up Authenticator Policy, Password Security Requirements, OT/Legacy Authentication Compensating Controls Document, PIV-Denied and Degraded-Connectivity Fallback Procedures, SSO Federation Plan, Default Permissions Baseline, Non-Privileged Role Catalog / GBAC Baseline, Adaptive Risk-Based Access Policy, Session Risk Scoring Inputs/Thresholds Record, Session and Token Lifetime Policy, Service Account Provisioning Process Record, Agent Identity Registration Process, External Tool-Provider Registry, Tool-Provider Catalog Baseline, Client Application Certificate Trust Configuration, Developer Workflow for Secrets, Secret Rotation Cadence Record, Remediated OT/Legacy Devices and Exceptions Record, Constrained-Device Certificate Lifecycle Record, OT Credential Rotation Schedule, Privileged Role Catalog / GBAC Baseline, Administrative Tier Model and Tier Assignments, Time-Bound Role Eligibility and Duration Policy, Emergency Account Custody and Retrieval Procedures, Maintenance Window Schedule, Window Extension and Escalation Process Document, Emergency Access Test Cadence and Results Record, Vendor Support Access Policy, External Certificate Authority / Cross-Certification Trust List
 
 ### Device and Infrastructure (DI)
 - **Configuration Management Plan (CMP)** *(shared with Network and Environment — see below)*
-    - *Includes:* Asset Inventory Record, Enrolled-Account Register, Tagging Framework
-- **Vulnerability and Patch Management Plan (VPMP)**
+    - *Includes:* Secure-by-Default Provisioning Baseline, Provisioning Approval Workflow, Change Approval Workflow, Change Risk Assessment Criteria and Results, Emergency Change Criteria and After-Action Review Requirement, Secure Decommissioning Procedures, Orphaned Resource Findings/Disposition Record, End-of-Life/End-of-Support Refresh Justification Record, Adopted Hardening Framework and Tailoring Record, BYOD Posture Determination Record, Device Compliance Policy, Compliance Remediation Actions and Enforcement Thresholds, Service Restriction Policy, Service Restriction Policy Scope and Enforcement Points, Unapproved Service Severity Thresholds and Disposition Workflow, Permitted Device Classes and Exception Process, Application Allowlist and Exception Process, Host Firewall Rule Baseline, EDR Block-Mode Policy Scope and Exclusions, Automated-Response Scope and Approval Boundaries, Device Isolation Scope and Release Criteria
+- **Vulnerability and Patch Management Plan (VPMP)** *(shared with Artificial Intelligence and Application — see below)*
+    - *Includes:* Patch/Vulnerability Remediation SLA Policy, Risk-Based Prioritization Criteria, Patch Staged-Rollout and Rollback Plan, OT/ICS Patch Vendor-Validation and Window Coordination Record, Exception and Risk Acceptance Workflow, IAVM/Security Directive Intake and Compliance Tracking Procedure
 
 ### Network and Environment (NE)
 - **Configuration Management Plan (CMP)** *(shared with Device and Infrastructure; Network and Environment has no plan of its own — its architecture, segmentation, and access-control determinations record into this one)*
-    - *Includes:* Firewall and Routing Configuration Baseline, Network Device Hardening Baseline, Network Topology Design, Subnet Allocation and Segmentation Plan, Communication Requirements Map / Approved-Flow Baseline, Zone-and-Conduit Model, Security Level Target (SL-T) Assignments, NAC Device Compliance/Posture Policy, Wireless Access Policy, Hub-and-Spoke Cloud Network Topology Design, Firewall Policy/Rule Set, API Protection Policy, Unidirectional Gateway Boundary and Direction Map, Diode Permitted Data Flow/Protocol List, Approved PPS Baseline, Secure DNS Deployment Standard/Guidelines
+    - *Includes:* Network Resource Configuration Governance Process, Network Device Hardening Baseline, IPv6/Dual-Stack Disposition Record, Subnet Allocation and Segmentation Plan, Zone-and-Conduit Model, NAC Device Compliance/Posture Policy, Wireless Access Policy, Hub-and-Spoke Cloud Network Topology Design, Firewall Policy/Rule Set, WAF Rule Set / Policy Configuration, API Protection Policy, JIT Port/Service Eligibility and Approval Criteria, Split-Tunneling Exception Safeguards Record, Unidirectional Gateway Boundary and Direction Map, Inspection Point Fail-Open/Fail-Closed Disposition Record, Industrial Protocol Function Code/Command Allow-List, DPI Tuning Decision Record, Approved PPS Baseline, IDPS Alert-to-Deny Promotion Record, IDPS Signature Tuning Decision Record, DNS Resolution Architecture Design, Secure DNS Deployment Standard, Isolated-Enclave DNS Resolution Architecture, DNS Threat-Protection Exception Record, DMARC Enforcement Progression Record, Passive-Monitoring Tuning Decision and Sensitivity Record
 - **Ports, Protocols, and Services Matrix (PPSM)**
 
 ### Application (AP)
 - **Application Security Plan (ASP)**
     - *Includes:* External Runtime Service Dependency Inventory, Runtime API Inventory, Runtime Secrets Inventory, Application Registration/Inventory Record, Architecture Risk Register, STIG Finding Register
 - **Threat Model** *(per application/change)*
+- **Vulnerability and Patch Management Plan (VPMP)** *(shared with Device and Infrastructure and Artificial Intelligence; see above — the application dependency-patch timeframe policy records into that same plan rather than a separate AP-domain one)*
+    - *Includes:* Application Dependency Patch Timeframe Policy
 
 ### Artificial Intelligence (AI)
 - **AI/ML Security Plan (AISP)**
@@ -45,6 +48,8 @@ Every inventory/register/catalog is rolled up under the plan or compendium it mo
 - **Model Card** *(per model)*
 - **AI Threat Model** *(per model)*
 - **Risk Acceptance and Approval Log**
+- **Vulnerability and Patch Management Plan (VPMP)** *(shared with Device and Infrastructure and Application; see above — the AI/ML dependency-patch timeframe policy records into that same plan rather than a separate AI-domain one)*
+    - *Includes:* AI/ML Dependency Patch Timeframe Policy
 
 ### Data (DA)
 - **Data Management Plan (DMP)**
@@ -122,6 +127,7 @@ Identity (ID)
     ├── PIV-Denied and Degraded-Connectivity Fallback Procedures
     ├── SSO Federation Plan
     ├── Default Permissions Baseline
+    ├── Non-Privileged Role Catalog / GBAC Baseline
     ├── Adaptive Risk-Based Access Policy
     ├── Session Risk Scoring Inputs/Thresholds Record
     ├── Session and Token Lifetime Policy
@@ -147,29 +153,63 @@ Identity (ID)
 
 Device and Infrastructure (DI)
 ├── Configuration Management Plan (CMP)                       [shared with Network and Environment, see below]
-│   ├── Asset Inventory Record
-│   ├── Enrolled-Account Register
-│   └── Tagging Framework
-└── Vulnerability and Patch Management Plan (VPMP)
+│   ├── Secure-by-Default Provisioning Baseline
+│   ├── Provisioning Approval Workflow
+│   ├── Change Approval Workflow
+│   ├── Change Risk Assessment Criteria and Results
+│   ├── Emergency Change Criteria and After-Action Review Requirement
+│   ├── Secure Decommissioning Procedures
+│   ├── Orphaned Resource Findings/Disposition Record
+│   ├── End-of-Life/End-of-Support Refresh Justification Record
+│   ├── Adopted Hardening Framework and Tailoring Record
+│   ├── BYOD Posture Determination Record
+│   ├── Device Compliance Policy
+│   ├── Compliance Remediation Actions and Enforcement Thresholds
+│   ├── Service Restriction Policy
+│   ├── Service Restriction Policy Scope and Enforcement Points
+│   ├── Unapproved Service Severity Thresholds and Disposition Workflow
+│   ├── Permitted Device Classes and Exception Process
+│   ├── Application Allowlist and Exception Process
+│   ├── Host Firewall Rule Baseline
+│   ├── EDR Block-Mode Policy Scope and Exclusions
+│   ├── Automated-Response Scope and Approval Boundaries
+│   └── Device Isolation Scope and Release Criteria
+└── Vulnerability and Patch Management Plan (VPMP)             [shared with Application and Artificial Intelligence, see below]
+    ├── Patch/Vulnerability Remediation SLA Policy
+    ├── Risk-Based Prioritization Criteria
+    ├── Patch Staged-Rollout and Rollback Plan
+    ├── OT/ICS Patch Vendor-Validation and Window Coordination Record
+    ├── Exception and Risk Acceptance Workflow
+    └── IAVM/Security Directive Intake and Compliance Tracking Procedure
 
 Network and Environment (NE)
 ├── Configuration Management Plan (CMP)                       [shared with Device and Infrastructure]
-│   ├── Firewall and Routing Configuration Baseline
+│   ├── Network Resource Configuration Governance Process
 │   ├── Network Device Hardening Baseline
-│   ├── Network Topology Design
+│   ├── IPv6/Dual-Stack Disposition Record
 │   ├── Subnet Allocation and Segmentation Plan
-│   ├── Communication Requirements Map / Approved-Flow Baseline
 │   ├── Zone-and-Conduit Model
-│   ├── Security Level Target (SL-T) Assignments
 │   ├── NAC Device Compliance/Posture Policy
 │   ├── Wireless Access Policy
 │   ├── Hub-and-Spoke Cloud Network Topology Design
 │   ├── Firewall Policy/Rule Set
+│   ├── WAF Rule Set / Policy Configuration
 │   ├── API Protection Policy
+│   ├── JIT Port/Service Eligibility and Approval Criteria
+│   ├── Split-Tunneling Exception Safeguards Record
 │   ├── Unidirectional Gateway Boundary and Direction Map
-│   ├── Diode Permitted Data Flow/Protocol List
+│   ├── Inspection Point Fail-Open/Fail-Closed Disposition Record
+│   ├── Industrial Protocol Function Code/Command Allow-List
+│   ├── DPI Tuning Decision Record
 │   ├── Approved PPS Baseline
-│   └── Secure DNS Deployment Standard/Guidelines
+│   ├── IDPS Alert-to-Deny Promotion Record
+│   ├── IDPS Signature Tuning Decision Record
+│   ├── DNS Resolution Architecture Design
+│   ├── Secure DNS Deployment Standard
+│   ├── Isolated-Enclave DNS Resolution Architecture
+│   ├── DNS Threat-Protection Exception Record
+│   ├── DMARC Enforcement Progression Record
+│   └── Passive-Monitoring Tuning Decision and Sensitivity Record
 └── Ports, Protocols, and Services Matrix (PPSM)
 
 Application (AP)
@@ -180,7 +220,9 @@ Application (AP)
 │   ├── Application Registration/Inventory Record
 │   ├── Architecture Risk Register
 │   └── STIG Finding Register
-└── Threat Model                                              [standalone; per application/change]
+├── Threat Model                                              [standalone; per application/change]
+└── Vulnerability and Patch Management Plan (VPMP)             [shared with Device and Infrastructure and Artificial Intelligence, see above]
+    └── Application Dependency Patch Timeframe Policy
 
 Artificial Intelligence (AI)
 ├── AI/ML Security Plan (AISP)
@@ -189,7 +231,9 @@ Artificial Intelligence (AI)
 │   └── AI/ML Model Registry / Authoritative Model Inventory Entry
 ├── Model Card                                                [standalone; per model]
 ├── AI Threat Model                                           [standalone; per model]
-└── Risk Acceptance and Approval Log                          [standalone]
+├── Risk Acceptance and Approval Log                          [standalone]
+└── Vulnerability and Patch Management Plan (VPMP)             [shared with Device and Infrastructure and Application, see above]
+    └── AI/ML Dependency Patch Timeframe Policy
 
 Data (DA)
 ├── Data Management Plan (DMP)
@@ -286,50 +330,209 @@ Compliance (CO)
 
 ## AMP Document Outline
 
-A proposed table of contents for the AMP itself, now that its `Includes:` list runs to 36 items and reads as a wall of text rather than something scannable. The four sections below aren't invented — they're the AMP's own four contributing capabilities (`ID-1` through `ID-4`), titled exactly as the framework itself titles them, so the outline traces back without introducing a second name for the same thing.
+A proposed table of contents for the AMP itself, now that its `Includes:` list runs to 37 items and reads as a wall of text rather than something scannable. The tree mirrors `AMP-TEMPLATE.md`'s own heading hierarchy exactly — capability, then outcome, then activity, each labeled by its framework ID and titled exactly as the framework itself titles it — so the outline traces back to `02-saber-identity.md` at every level without introducing a second name for the same thing anywhere in the chain.
+
+**A framework gap found and fixed along the way:** `Privileged Role Catalog / GBAC Baseline` (`ID-4.1.1`/`ID-4.1.2`/`ID-4.1.3`) had been included in this outline on consolidation judgment alone — none of those three activities' own Description fields directed their output into the AMP by name. Checking for a reason turned up none, and turned up a mirror-image gap in the process: `ID-2.4.2`/`ID-2.4.3`/`ID-2.4.4` (Platform-Defined Non-Privileged Roles, Custom Non-Privileged Roles, Non-Privileged Group Access Control (GBAC) Baseline) are the near-identical non-privileged counterpart — same `Control Type: Technical`, same three-activity catalog/custom/GBAC-baseline shape — and weren't in the outline at all. `02-saber-identity.md` was corrected for both sides: all six activities now carry their own "document this in the AMP" clause, so `Privileged Role Catalog / GBAC Baseline` is no longer an ungrounded inclusion and `Non-Privileged Role Catalog / GBAC Baseline` is added below on the same, now-explicit, footing.
 
 ```
 Account Management Plan (AMP)
-├── Section 1: Identity Platform and Management                  [ID-1]
-│   ├── Identity Assurance Level (IAL) Determination Criteria
-│   ├── Status Taxonomy and Marking Convention
-│   ├── Re-Proofing Trigger Conditions
-│   ├── External Certificate Authority / Cross-Certification Trust List
-│   ├── Tier 0/Local Administrator Credential Rotation Cadences
-│   ├── Entitlement Catalog
-│   └── Access Review Scope and Objectives Record
-├── Section 2: User Identity Protection                          [ID-2]
-│   ├── Approved Authenticator Types and Permitted Use Record
-│   ├── AAL-to-Resource-Sensitivity Mapping
-│   ├── Fallback/Step-Up Authenticator Policy
-│   ├── Password Security Requirements
-│   ├── OT/Legacy Authentication Compensating Controls Document
-│   ├── PIV-Denied and Degraded-Connectivity Fallback Procedures
-│   ├── SSO Federation Plan
-│   ├── Default Permissions Baseline
-│   ├── Adaptive Risk-Based Access Policy
-│   ├── Session Risk Scoring Inputs/Thresholds Record
-│   └── Session and Token Lifetime Policy
-├── Section 3: Non-Person Entity Identity Protection             [ID-3]
-│   ├── Service Account Provisioning Process Record
-│   ├── Agent Identity Registration Process
-│   ├── External Tool-Provider Registry
-│   ├── Tool-Provider Catalog Baseline
-│   ├── Client Application Certificate Trust Configuration
-│   ├── Developer Workflow for Secrets
-│   ├── Secret Rotation Cadence Record
-│   ├── Remediated OT/Legacy Devices and Exceptions Record
-│   ├── Constrained-Device Certificate Lifecycle Record
-│   └── OT Credential Rotation Schedule
-└── Section 4: Privileged Access Management                      [ID-4]
-    ├── Privileged Role Catalog / GBAC Baseline
-    ├── Administrative Tier Model and Tier Assignments
-    ├── Time-Bound Role Eligibility and Duration Policy
-    ├── Maintenance Window Schedule
-    ├── Window Extension and Escalation Process Document
-    ├── Emergency Account Custody and Retrieval Procedures
-    ├── Emergency Access Test Cadence and Results Record
-    └── Vendor Support Access Policy
+├── ID-1: Identity Platform and Management
+│   ├── ID-1.1: Identity Proofing and Enrollment
+│   │   ├── ID-1.1.1: Identity Assurance Level Determination
+│   │   ├── ID-1.1.4: Contractor and Foreign National Identifier Marking
+│   │   └── ID-1.1.6: Re-Proofing Triggers
+│   ├── ID-1.2: External PKI Trust and Sponsorship
+│   │   └── ID-1.2.1: External PKI Trust Chain Management
+│   ├── ID-1.5: Directory and Tier 0 Infrastructure Hardening
+│   │   └── ID-1.5.4: Tier 0 and Local Administrator Credential Rotation
+│   ├── ID-1.7: Identities and Entitlements Lifecycle
+│   │   └── ID-1.7.1: Entitlement Management
+│   └── ID-1.9: Access Reviews
+│       └── ID-1.9.1: Access Review Scope and Objectives
+├── ID-2: User Identity Protection
+│   ├── ID-2.1: User Authentication Controls
+│   │   ├── ID-2.1.1: Phishing-Resistant Authenticator Selection (PIV/CAC/FIDO2)
+│   │   ├── ID-2.1.2: Assurance-Level-to-Resource-Sensitivity Mapping
+│   │   ├── ID-2.1.4: Fallback/Step-Up Authenticator Policy
+│   │   ├── ID-2.1.5: Password Security
+│   │   └── ID-2.1.6: OT/Legacy Authentication Compensating Controls
+│   ├── ID-2.2: Credential Management
+│   │   └── ID-2.2.3: PIV-Denied and Degraded-Connectivity Fallback
+│   ├── ID-2.3: Single Sign on (SSO)
+│   │   └── ID-2.3.1: SSO Planning
+│   ├── ID-2.4: Non-Privileged Access Control
+│   │   ├── ID-2.4.1: Default Permissions
+│   │   └── ID-2.4.2–ID-2.4.4: Non-Privileged Role Catalog / GBAC Baseline
+│   ├── ID-2.5: Adaptive, Risk-Based Access Control
+│   │   └── ID-2.5.2: Adaptive, Risk-Based Access Policy Definition
+│   └── ID-2.6: Continuous Authentication
+│       ├── ID-2.6.1: Session Risk Scoring
+│       └── ID-2.6.5: Session and Token Lifetime Policy
+├── ID-3: Non-Person Entity Identity Protection
+│   ├── ID-3.2: Application and Service Account Identities
+│   │   └── ID-3.2.1: Service Account Creation
+│   ├── ID-3.3: AI Agent Identities
+│   │   ├── ID-3.3.1: Agent Identity Registration
+│   │   ├── ID-3.3.3: External Tool-Provider Registration and Approval
+│   │   └── ID-3.3.5: Tool-Provider Catalog Drift Detection
+│   ├── ID-3.4: Server and Services Authentication
+│   │   └── ID-3.4.2: Client Application Certificate Trust
+│   ├── ID-3.6: Secrets and Credentials Protection
+│   │   ├── ID-3.6.2: Automated Secret Rotation
+│   │   └── ID-3.6.3: Developer Workflow for Secrets
+│   └── ID-3.7: OT/Legacy Device Identity Controls
+│       ├── ID-3.7.1: Default Credential Remediation
+│       ├── ID-3.7.4: Constrained-Device Certificate Lifecycle Management
+│       └── ID-3.7.5: Credential Rotation via Maintenance Windows
+└── ID-4: Privileged Access Management
+    ├── ID-4.1: Privileged Access Control
+    │   └── ID-4.1.1–ID-4.1.3: Privileged Role Catalog / GBAC Baseline
+    ├── ID-4.2: Privileged Access Workstations and Administrative Tiering
+    │   └── ID-4.2.1: Administrative Tier Model Definition
+    ├── ID-4.3: Just in Time Access
+    │   └── ID-4.3.2: Time-Bound Role Eligibility Configuration
+    ├── ID-4.5: OT/Legacy Scheduled Maintenance-Window Access
+    │   ├── ID-4.5.1: Maintenance Window Scheduling and Change Coordination
+    │   └── ID-4.5.5: Window Extension and Escalation Process
+    ├── ID-4.6: Emergency Access
+    │   ├── ID-4.6.1: Emergency Access Account Creation
+    │   └── ID-4.6.5: Emergency Account Testing and Maintenance Procedures
+    └── ID-4.7: Access Process for Third-Party Support
+        └── ID-4.7.1: Vendor Support Access Approval
+```
+
+---
+
+## CMP Document Outline
+
+A proposed table of contents for the CMP itself, unique among the framework's governing plans in spanning two domains rather than one. Device and Infrastructure names it directly as the consolidation point for four of its own capabilities — Asset Lifecycle, Baseline Configuration Standards, Configuration Policy Orchestration, and Endpoint Security (`DI-6.1`'s own words) — while Network and Environment has no configuration-management plan of its own and records its architecture, segmentation, and access-control determinations into this same document instead. The tree mirrors the same domain/capability/outcome/activity hierarchy `AMP-TEMPLATE.md` and the AMP Document Outline above use, one level deeper here (domain, then capability, then outcome, then activity) to carry both of CMP's contributing domains, each node labeled by its framework ID and titled exactly as the framework itself titles it.
+
+**Note:** building this outline required rebuilding the CMP `Includes:` lines above for both domains — verified item by item against every activity in `03-saber-device-and-infrastructure.md` and `04-saber-network-and-environment.md` that documents its determination "in the CMP" by name. The prior version of those two lines carried several items (Device and Infrastructure's `Asset Inventory Record`, `Enrolled-Account Register`, and `Tagging Framework`; Network and Environment's `Network Topology Design`, `Communication Requirements Map / Approved-Flow Baseline`, `Security Level Target (SL-T) Assignments`, `NAC Device Compliance/Posture Policy`, and `Diode Permitted Data Flow/Protocol List`) that do not trace to any activity's own "document this in the CMP" instruction — dropped here for the same reason.
+
+**Framework gaps found and fixed along the way:**
+- `Firewall Policy/Rule Set` (`NE-2.4.6`), `WAF Rule Set / Policy Configuration` (`NE-2.6.2`), and `API Protection Policy` (`NE-2.6.7`) were initially dropped on the same grounds, but the asymmetry didn't hold up — `DI-5.3.3: Host Firewalls` is the same `Control Type: Technical`, same `ConMon Activity: Continuous` classification, and it *does* route its rule baseline into the CMP by name. There was no principled reason for the network-level firewall/WAF/API rule sets to be treated differently from the host-level one, so `03-saber-device-and-infrastructure.md` and `04-saber-network-and-environment.md`'s own text — not just this inventory — was corrected: `NE-2.4.6`, `NE-2.6.2`, and `NE-2.6.7` now each carry their own "document this in the CMP" clause, and all three are included below on that basis.
+- `NAC Device Compliance/Posture Policy` (`NE-1.7.2`) had the same defect for the same reason: `DI-4.1.3: Compliance Policy Definitions` defines the near-identical thing (UEM device compliance criteria) and explicitly routes it into the CMP, while `NE-1.7.2` defined the NAC admission population's compliance criteria and didn't. Fixed in `04-saber-network-and-environment.md` the same way, and included below.
+- `Adopted Hardening Framework and Tailoring Record` (`DI-3.1.2: Configuration Frameworks`) was missing entirely — the activity that decides which hardening-framework baseline (CIS Benchmarks, DISA STIGs) the program adopts is the thing `NE-1.2.1`'s network hardening baseline and `DI-2.1.1`'s secure-default provisioning both cite as their own source, yet it never routed its own decision into the CMP. Fixing this added a fourth Device and Infrastructure capability to the CMP's own contributor list — Baseline Configuration Standards — so `DI-6`'s and `DI-6.1`'s own descriptive text in `03-saber-device-and-infrastructure.md` were updated alongside the activity itself to keep the framework's self-description accurate, not just this inventory.
+
+```
+Configuration Management Plan (CMP)
+├── Device and Infrastructure
+│   ├── DI-2: Asset Lifecycle
+│   │   ├── DI-2.1: Secure Resource Provisioning
+│   │   │   ├── DI-2.1.1: Secure-By-Default Provisioning
+│   │   │   └── DI-2.1.2: Provisioning Approval Workflows
+│   │   ├── DI-2.2: Asset Lifecycle Change Control
+│   │   │   ├── DI-2.2.1: Change Approval Workflow
+│   │   │   ├── DI-2.2.2: Change Risk Assessment
+│   │   │   └── DI-2.2.5: Emergency Change Process
+│   │   └── DI-2.3: Resource Decommissioning Governance
+│   │       ├── DI-2.3.1: Secure Decommissioning Procedures
+│   │       ├── DI-2.3.2: Orphaned Resource Detection
+│   │       └── DI-2.3.3: End-of-Life and End-of-Support Refresh Planning
+│   ├── DI-3: Baseline Configuration Standards
+│   │   └── DI-3.1: Secure Configurations
+│   │       └── DI-3.1.2: Configuration Frameworks
+│   ├── DI-4: Configuration Policy Orchestration
+│   │   ├── DI-4.1: Device Compliance
+│   │   │   ├── DI-4.1.1: Personally-Owned Device (BYOD) Posture Determination
+│   │   │   ├── DI-4.1.3: Compliance Policy Definitions
+│   │   │   └── DI-4.1.5: Compliance Remediation
+│   │   ├── DI-4.2: Policy Service Restrictions
+│   │   │   ├── DI-4.2.1: Service Restriction Policy Framework
+│   │   │   └── DI-4.2.2: Policy Scope and Enforcement
+│   │   └── DI-4.3: Unapproved Service Usage Monitoring and Alerting
+│   │       └── DI-4.3.2: Alert and Response Workflows
+│   └── DI-5: Endpoint Security
+│       ├── DI-5.1: Execution and Device Control
+│       │   ├── DI-5.1.2: Device Control
+│       │   └── DI-5.1.3: Application Control
+│       ├── DI-5.3: Host Hardening and Integrity Protection
+│       │   └── DI-5.3.3: Host Firewalls
+│       ├── DI-5.4: Endpoint Detection
+│       │   └── DI-5.4.6: EDR Blocking/Enforcement Mode
+│       └── DI-5.5: Endpoint Response
+│           ├── DI-5.5.2: Automated Investigation and Response
+│           └── DI-5.5.4: Device Isolation
+└── Network and Environment
+    ├── NE-1: Network Management and Segmentation
+    │   ├── NE-1.1: Network Centralization and Standardization
+    │   │   └── NE-1.1.3: Network Resource Configuration Governance
+    │   ├── NE-1.2: Network Infrastructure Device Hardening
+    │   │   ├── NE-1.2.1: Network Device Hardening Baseline Definition
+    │   │   └── NE-1.2.3: IPv6 and Dual-Stack Disposition
+    │   ├── NE-1.4: Network Macro Segmentation
+    │   │   └── NE-1.4.3: Subnet Allocation and Segmentation Plan
+    │   ├── NE-1.6: IT/OT Zone and Conduit Segmentation (IEC 62443)
+    │   │   └── NE-1.6.1: Zone and Conduit Model Definition
+    │   ├── NE-1.7: Network Access Control (NAC/802.1X)
+    │   │   └── NE-1.7.2: NAC Device Compliance/Posture Policy Definition
+    │   └── NE-1.8: Wireless Network Access Control
+    │       └── NE-1.8.1: Wireless Access Policy and Authorization
+    ├── NE-2: Network Boundary Security
+    │   ├── NE-2.4: Network Firewall
+    │   │   ├── NE-2.4.1: Hub and Spoke Cloud Network Topology
+    │   │   └── NE-2.4.6: Firewall Policies and Filtering Rules
+    │   ├── NE-2.6: Web Application Firewall
+    │   │   ├── NE-2.6.2: WAF Policy Configurations and Custom Rules
+    │   │   └── NE-2.6.7: API Protection Policy and Schema Validation
+    │   ├── NE-2.7: Secure Remote Access
+    │   │   ├── NE-2.7.2: JIT Network Port Access
+    │   │   └── NE-2.7.7: Split Tunneling Prevention
+    │   ├── NE-2.9: Unidirectional Gateways
+    │   │   └── NE-2.9.1: Gateway Placement and Boundary Identification
+    │   ├── NE-2.11: Industrial Protocol Filtering (DPI)
+    │   │   ├── NE-2.11.1: Protocol-Aware DPI Deployment
+    │   │   ├── NE-2.11.2: Allowed Function Code/Command Allow-Listing
+    │   │   └── NE-2.11.4: DPI Rule Tuning and False-Positive Management
+    │   └── NE-2.12: Ports, Protocols, and Services Matrix (PPSM)
+    │       └── NE-2.12.2: PPS Baseline Documentation and Approval
+    └── NE-3: Network Visibility
+        ├── NE-3.2: IDPS
+        │   ├── NE-3.2.4: IDPS Mode Configuration
+        │   └── NE-3.2.5: Signature Fine-Tuning
+        ├── NE-3.3: Trusted DNS Service
+        │   ├── NE-3.3.1: Managed DNS Service Selection
+        │   └── NE-3.3.4: Secure DNS Deployment Guidelines
+        ├── NE-3.4: Private DNS Service
+        │   └── NE-3.4.3: Custom DNS for Restricted Resolution
+        ├── NE-3.5: DNS Advanced Protection
+        │   └── NE-3.5.1: Managed DNS Threat Protection
+        ├── NE-3.6: Native Email Messaging Service
+        │   └── NE-3.6.3: Internal Sender Authentication (DKIM/SPF/DMARC)
+        └── NE-3.8: OT/Legacy Passive Monitoring
+            └── NE-3.8.2: Anomaly Detection Rule/Model Tuning
+```
+
+---
+
+## VPMP Document Outline
+
+A proposed table of contents for the VPMP, Device and Infrastructure's second governing plan-type deliverable (`DI-7.1`), standing alongside the CMP rather than folded into it "because the two are consumed by different readers on different cadences: the CMP is the standing configuration baseline an engineer builds and audits against, whereas the VPMP is the remediation clock an assessor and an operations team measure open findings against" (`DI-7.1`'s own words). Most of it still draws from `DI-4.8: Vulnerability and Patch Management`, but the framework's own Cross-Cutting Governing Plans table already flagged an exception, "AI/ML-specific dependency patching," and checking that exception turned up a second, real gap alongside it: neither `DI-4.8` nor anything else in the framework covered a newly-disclosed vulnerability in an already-approved, already-fielded third-party application dependency — `DI-4.8`'s own boundary text draws the line at vendor-issued updates and first-party code, leaving open-source library dependencies embedded in application code unclaimed. A new Application-domain outcome, `AP-5.12: Fielded Dependency Vulnerability Monitoring`, was added to the framework to close that gap, mirroring the shape `AI-4.6` already used for the same problem in ML training environments. The tree below keeps the same capability → outcome → activity shape the AMP and CMP outlines use, grouped by domain the same way the CMP's is, each node labeled by its framework ID and titled exactly as the framework itself titles it.
+
+**Three different kinds of correction went into this outline, worth telling apart:**
+- **A framework gap in an existing activity**, fixed at the source: `DI-7.1.1: VPMP Development and Authoring`'s own Description names "security-directive intake and compliance-tracking procedure" as one of the four things it consolidates — that's `DI-4.8.8: IAVM/Security Directive Intake and Compliance Tracking` — but `DI-4.8.8`'s own Description didn't route its output into the VPMP by name. Same pattern as the CMP gaps found earlier: the governing outcome's own text named a contributor the contributing activity didn't route to by name. Fixed in `03-saber-device-and-infrastructure.md`, and `DI-4.8.8` is included below on that now-explicit basis.
+- **An outline-construction gap, not a framework defect:** `AI-4.6.2` already explicitly said "document it in the VPMP" in its own Description before this outline existed — nothing in the framework needed fixing. It was missed on the first pass simply because that pass searched only `03-saber-device-and-infrastructure.md`, not every domain file the VPMP might reach into. Caught and added here; no source edit was needed for this one.
+- **A genuine coverage gap, closed with new framework content:** unlike the two corrections above, no existing activity anywhere already said "document this in the VPMP" for a fielded application's own open-source dependency drift — the determination didn't exist yet. `AP-5.12: Fielded Dependency Vulnerability Monitoring` (two activities: `AP-5.12.1` continuous re-scan, `AP-5.12.2` the severity-tiered patch clock) was written into `05-saber-application.md` to hold it, placed under `AP-5: Operations and Continuous Monitoring` rather than `AP-2`'s build-time capability, since the concern is a fielded application's ongoing posture, not a development-time gate — the same distinction that already separates `AP-2.8` (admission-time dependency review) from this new outcome (ongoing rescan of what's already running).
+
+```
+Vulnerability and Patch Management Plan (VPMP)
+├── Device and Infrastructure
+│   └── DI-4: Configuration Policy Orchestration
+│       └── DI-4.8: Vulnerability and Patch Management
+│           ├── DI-4.8.1: Patch/Vulnerability Remediation SLA Policy
+│           ├── DI-4.8.2: Risk-Based Prioritization Criteria
+│           ├── DI-4.8.3: Patch Testing, Staged Rollout, and Rollback
+│           ├── DI-4.8.5: OT/ICS Vendor-Validated Patch Remediation
+│           ├── DI-4.8.7: Exception and Risk Acceptance Workflow
+│           └── DI-4.8.8: IAVM/Security Directive Intake and Compliance Tracking
+├── Application
+│   └── AP-5: Operations and Continuous Monitoring
+│       └── AP-5.12: Fielded Dependency Vulnerability Monitoring
+│           └── AP-5.12.2: Dependency Patch Timeframe Policy
+└── Artificial Intelligence
+    └── AI-4: Development and Continuous Integration
+        └── AI-4.6: AI Dependency Vulnerability Scanning
+            └── AI-4.6.2: Dependency Update/Patch Policy Enforcement
 ```
 
 ---
@@ -390,7 +593,7 @@ These are the artifacts nearly every other entry in this inventory ultimately fe
 | **AI/ML Security Plan (AISP)** | Artificial Intelligence (AI-10) | ML-specific threat taxonomy, robustness testing scope, approved-component and approved-optimization criteria, misuse/abuse scenarios, training-infrastructure hardening baseline, certification risk-scoring model, and disposal policy — the AI-1 through AI-9 standards-type determinations that previously had no consolidating plan, the AI/ML-domain counterpart to Application's ASP |
 | **Application Security Plan (ASP)** | Application (AP-6) | Non-functional security requirements, threat modeling methodology, secure coding and component standards, license/provenance criteria, release risk-scoring, and runtime hardening/disclosure policy — the AP-1 through AP-5 standards-type determinations that previously had no consolidating plan the way Identity, Device/Infrastructure, and Data each do |
 | **Configuration Management Plan (CMP)** | Device and Infrastructure (DI-6), shared with Network and Environment | Provisioning, change control, decommissioning, compliance, service-restriction, and endpoint-protection determinations across DI-1 through DI-5; also the recording destination for Network and Environment's own baselines, designs, and access-control policy (NE has no configuration-management plan of its own) |
-| **Vulnerability and Patch Management Plan (VPMP)** | Device and Infrastructure (DI-7) | Remediation SLAs, prioritization criteria, staged-rollout/rollback rules, exception workflow for vulnerability and patch management program-wide, including AI/ML-specific dependency patching |
+| **Vulnerability and Patch Management Plan (VPMP)** | Device and Infrastructure (DI-7) | Remediation SLAs, prioritization criteria, staged-rollout/rollback rules, exception workflow for vulnerability and patch management program-wide, including AI/ML-specific dependency patching and fielded-application dependency patching |
 | **Key Management Plan (KMP)** | Data (DA-3) | Algorithm baselines, key ownership/hierarchy, rotation cadences, escrow/recovery, certificate/revocation policy, vault tier and access arrangements; also the recording destination for TLS, remote-access, DNS-signing, and TT&C key material across Network and Environment |
 | **Data Management Plan (DMP)** | Data (DA-1) | Classification scheme/inventory, attribute/ABAC schema, DLP rules, rights-management mapping, retention/disposition schedule |
 | **Incident Response Plan (IRP)** | Response (RS-4) | Team structure/authorities, reportable-incident definitions and deadlines, severity model, evidence-handling terms, OT/safety-critical containment rules, spillage notification paths |

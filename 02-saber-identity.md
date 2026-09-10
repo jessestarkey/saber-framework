@@ -1471,7 +1471,7 @@ It is Level 1 where its two siblings are Level 2 because it is conditionally man
 
 #### ID-2.4.2: Platform-Defined Non-Privileged Roles
 
-**Description:** Catalog and adopt the out-of-the-box non-privileged roles the identity platform ships, mapping each to the program's access needs and disabling those that grant more than a non-privileged identity should hold.
+**Description:** Catalog and adopt the out-of-the-box non-privileged roles the identity platform ships, mapping each to the program's access needs and disabling those that grant more than a non-privileged identity should hold, and document the resulting catalog in the AMP.
 
 **Control Type:** Technical
 
@@ -1491,7 +1491,7 @@ It is Level 1 where its two siblings are Level 2 because it is conditionally man
 
 #### ID-2.4.3: Custom Non-Privileged Roles
 
-**Description:** Design and build program-defined non-privileged roles for the access needs the platform's built-in roles do not cover, scoping each to the minimum permissions its function requires.
+**Description:** Design and build program-defined non-privileged roles for the access needs the platform's built-in roles do not cover, scoping each to the minimum permissions its function requires, and document the resulting catalog in the AMP.
 
 **Control Type:** Technical
 
@@ -1511,7 +1511,7 @@ It is Level 1 where its two siblings are Level 2 because it is conditionally man
 
 #### ID-2.4.4: Non-Privileged Group Access Control (GBAC) Baseline
 
-**Description:** Define the group-based access control baseline that ties the platform-defined and custom non-privileged roles to resource access, establishing the standard groups, their role assignments, and the resources each group reaches.
+**Description:** Define the group-based access control baseline that ties the platform-defined and custom non-privileged roles to resource access, establishing the standard groups, their role assignments, and the resources each group reaches, and document the resulting baseline in the AMP.
 
 **Control Type:** Technical
 
@@ -2629,7 +2629,7 @@ flowchart TB
 
 #### ID-4.1.1: Platform-Defined Privileged Roles
 
-**Description:** Catalog and adopt the out-of-the-box privileged roles the identity platform ships, mapping each to the program's administrative needs and disabling those that grant broader elevation than any role legitimately requires.
+**Description:** Catalog and adopt the out-of-the-box privileged roles the identity platform ships, mapping each to the program's administrative needs and disabling those that grant broader elevation than any role legitimately requires, and document the resulting catalog in the AMP.
 
 **Control Type:** Technical
 
@@ -2649,7 +2649,7 @@ flowchart TB
 
 #### ID-4.1.2: Custom Privileged Roles
 
-**Description:** Design and build program-defined privileged roles for the administrative needs the platform's built-in privileged roles do not cover, scoping each to the minimum elevated permissions its function requires.
+**Description:** Design and build program-defined privileged roles for the administrative needs the platform's built-in privileged roles do not cover, scoping each to the minimum elevated permissions its function requires, and document the resulting catalog in the AMP.
 
 **Control Type:** Technical
 
@@ -2669,7 +2669,7 @@ flowchart TB
 
 #### ID-4.1.3: Privileged Group Access Control (GBAC) Baseline
 
-**Description:** Define the group-based access control baseline that ties the platform-defined and custom privileged roles to the resources they administer, establishing the standard privileged groups, their role assignments, and the resources each group reaches.
+**Description:** Define the group-based access control baseline that ties the platform-defined and custom privileged roles to the resources they administer, establishing the standard privileged groups, their role assignments, and the resources each group reaches, and document the resulting baseline in the AMP.
 
 **Control Type:** Technical
 

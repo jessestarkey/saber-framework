@@ -757,7 +757,7 @@ It is the standing authentication enforcement point itself rather than a pipelin
 
 #### NE-1.7.2: NAC Device Compliance/Posture Policy Definition
 
-**Description:** Define the device compliance and posture policy (the patch level, endpoint-protection state, and configuration criteria a device must satisfy) that the NAC admission decision applies alongside authentication, and document it as the admission standard the enforcement points are configured against.
+**Description:** Define the device compliance and posture policy (the patch level, endpoint-protection state, and configuration criteria a device must satisfy) that the NAC admission decision applies alongside authentication, and document it as the admission standard the enforcement points are configured against, recording the resulting policy in the CMP.
 
 **Control Type:** Documentation
 
@@ -1374,7 +1374,7 @@ It is the standing firewall appliance itself rather than a pipeline-integrated s
 
 #### NE-2.4.6: Firewall Policies and Filtering Rules
 
-**Description:** Author the firewall's network and application rule collections that permit only the approved source, destination, port, and protocol combinations and deny all other traffic at the hub boundary.
+**Description:** Author the firewall's network and application rule collections that permit only the approved source, destination, port, and protocol combinations and deny all other traffic at the hub boundary, and document the resulting rule set in the CMP.
 
 **Control Type:** Technical
 
@@ -1597,7 +1597,7 @@ It is the standing rate and storm enforcement itself rather than a pipeline-inte
 
 #### NE-2.6.2: WAF Policy Configurations and Custom Rules
 
-**Description:** Configure the managed rule sets (the provider's OWASP core rule set and known-exploit signatures) and author any application-specific custom rules so the WAF inspects each HTTP and HTTPS request and blocks SQL injection, cross-site scripting, and other application-layer exploit payloads.
+**Description:** Configure the managed rule sets (the provider's OWASP core rule set and known-exploit signatures) and author any application-specific custom rules so the WAF inspects each HTTP and HTTPS request and blocks SQL injection, cross-site scripting, and other application-layer exploit payloads, and document the resulting rule set and policy configuration in the CMP.
 
 **Control Type:** Technical
 
@@ -1703,7 +1703,7 @@ It is tagged Automate because classification and throttling are decided by the e
 
 #### NE-2.6.7: API Protection Policy and Schema Validation
 
-**Description:** Load each exposed API's schema into the WAF as an API protection policy, reject requests whose operation, path, parameters, types, or value ranges fall outside what that schema declares, restrict the interface to its registered client population, and enable the API-specific rule content covering broken object-level authorization, mass assignment, and the other abuse patterns generic web rules do not carry.
+**Description:** Load each exposed API's schema into the WAF as an API protection policy, reject requests whose operation, path, parameters, types, or value ranges fall outside what that schema declares, restrict the interface to its registered client population, and enable the API-specific rule content covering broken object-level authorization, mass assignment, and the other abuse patterns generic web rules do not carry, and document the resulting API protection policy in the CMP.
 
 **Control Type:** Technical
 

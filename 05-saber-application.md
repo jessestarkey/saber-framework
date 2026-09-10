@@ -3952,7 +3952,7 @@ The disposition that must never be available is closing a drift finding by updat
 **NIST Control Mapping:**
 
 - **RA-5(6) (full):** the automated comparison of the results of successive scans, which this outcome centralizes for the whole domain. STIG results reach this view through the register STIG Risk Tracking maintains, and this outcome determines nothing about a finding that its sources did not already determine.
-- **RA-5(10) (full):** correlating the output of the program's scanning tools to determine the presence of multi-vulnerability and multi-hop exposure, which is the substance of the aggregation activity rather than a byproduct of it. Both enhancements are unclaimed elsewhere in the framework, so this outcome opens them cleanly: the several RA-5 base claimants, Container Scanning, DAST, Dependency Review, Endpoint Detection, Vulnerability and Patch Management, and the Artificial Intelligence domain's AI Dependency Vulnerability Scanning and Automated Retraining Pipeline Security Assessments and Patching, each cite the base explicitly on the grounds that RA-5's enhancements address cadence, breadth and depth, privileged access, and trend analysis rather than the scanning surface they establish.
+- **RA-5(10) (full):** correlating the output of the program's scanning tools to determine the presence of multi-vulnerability and multi-hop exposure, which is the substance of the aggregation activity rather than a byproduct of it. Both enhancements are unclaimed elsewhere in the framework, so this outcome opens them cleanly: the several RA-5 base claimants, Container Scanning, DAST, Dependency Review, Fielded Dependency Vulnerability Monitoring, Endpoint Detection, Vulnerability and Patch Management, and the Artificial Intelligence domain's AI Dependency Vulnerability Scanning and Automated Retraining Pipeline Security Assessments and Patching, each cite the base explicitly on the grounds that RA-5's enhancements address cadence, breadth and depth, privileged access, and trend analysis rather than the scanning surface they establish.
 - **CA-7 (partial):** the security status reporting element of the base control, scoped to the application portfolio's vulnerability posture, an independent slice alongside the identity and account-management slice AMP Compliance Verification holds and the fielded-model behavior slice the Artificial Intelligence domain's Model Drift Detection and Alerting holds, with the strategy, metrics, and assessment-frequency elements held by the Manage pillar's Continuous Monitoring Plan (ConMon) and program-wide continuous monitoring across all control families remaining the Operate pillar's. The separation from Deployment Risk Threshold Evaluation is stated from that outcome's side and holds from this one: both read the same tool output, but that outcome computes a score bound to one candidate release and consumed once by the gate deciding whether to field it, while this one maintains the continuing view of what is open across everything already fielded, and a view that changes as findings arrive cannot serve as the record of what was known at the moment a release was certified.
 - **Declined:** RA-5(4) is held full by External Attack Surface Management and is not reopened. No RA-5 base claim is taken here either, because this outcome performs no scanning of its own and claiming the base would double-count surfaces its inputs already hold.
 
@@ -4410,6 +4410,69 @@ Validity windows are read from each producing activity's own ConMon Activity val
 **Supplemental Guidance:** The export exists because the SABER is not the traceability artifact and is not becoming one: this pipeline hands design-intent mappings and the artifacts behind them to the record that carries implementation statements and control status, and the boundary is what keeps the outline architectural. OSCAL is where the format decision earns its keep, since a structured control-oriented export is consumable by the traceability artifact, the SSP tooling, and an assessor's own tools without a transcription step at each hop.
 
 The flow is one-way: a correction belongs in the system that produced the artifact and re-exports from there, because an evidence set edited downstream and an evidence set exported upstream will disagree, and the disagreement will be found during an assessment.
+
+### AP-5.12: Fielded Dependency Vulnerability Monitoring
+
+**Description:** Fielded Dependency Vulnerability Monitoring closes the gap between the two events Dependency Review and Vulnerability and Patch Management each cover: a dependency judged clean at merge time does not stay clean, and a third-party library whose code the program did not write is neither the vendor-issued update Vulnerability and Patch Management remediates nor the first-party code SAST and DAST scan. Re-scan the resolved dependency set of every fielded application against current vulnerability data on a recurring cadence, independent of any pull request or release event, so that a CVE disclosed against a version already approved and already running is caught the same day the advisory publishes rather than at the next dependency bump a developer happens to make. Set, by severity, the maximum time a newly-disclosed vulnerable dependency may remain in a fielded application before it is remediated, and document that clock in the VPMP alongside the rest of the program's remediation schedule.
+
+**NIST Control Mapping:**
+
+- **SI-2 (partial):** fills the population Vulnerability and Patch Management's own boundary leaves silent. That outcome's own text draws its line at two populations, code the program itself writes, handed to the Application domain's SAST/DAST remediation SLAs, and a vendor-issued update for infrastructure, platform, or a self-hosted third-party or COTS product's own code; a third-party open-source library embedded in first-party code is neither. Partial because Dependency Patch Timeframe Policy sets the clock and Continuous Dependency Vulnerability Rescanning performs the ongoing identification, while the deployment mechanism and the program-wide compliance tracking and exception workflow remain with Vulnerability and Patch Management's own activities for the populations it already owns.
+- **RA-5 (partial):** the fielded, already-approved dependency scanning surface, a further slice alongside Dependency Review's admission-time scanning, Container Scanning's pre-deploy image scanning, and the Artificial Intelligence domain's AI Dependency Vulnerability Scanning, each disjoint by population and lifecycle stage and tracked together on the base control for the same reason the others cite it: RA-5's enhancements address update cadence, breadth and depth, privileged scanning access, and trend analysis rather than the scanning surface a scan establishes.
+- **Declined:** SR-3 and SR-5(2) are not reopened, both being held by Dependency Review's own admission-time acceptance policy; this outcome re-scans a population already admitted under that policy rather than re-deciding whether it should have been.
+
+**Deployment Type:**
+
+- **Cloud, On-Premises, Hybrid:** the rescan runs against the program's fielded application inventory wherever it operates.
+- **Air-Gapped/Isolated:** retained on the same terms as Dependency Review and Container Scanning — the scanner runs inside the enclave against a mirrored advisory feed, which makes the mirror's refresh cadence the operational constraint rather than applicability.
+- **Cyber-Physical System (OT/ICS):** included on the same basis Dependency Review records: the mechanism re-scans a dependency manifest and the transitive graph behind it, which is the same object regardless of what the resulting software controls, so where the program fields control-system software through this pipeline its dependencies are monitored on the same terms as any other.
+
+**Affected Components:**
+
+- **Third-Party Dependency (Embedded Library/Package):** the fielded, already-approved population this outcome re-scans, the same population Dependency Review admits and Base Image Lineage Report tracks at the base-image layer.
+- **Application/API:** the fielded application the monitored dependencies are embedded in.
+
+**Security Impact:** High
+
+#### AP-5.12.1: Continuous Dependency Vulnerability Rescanning
+
+**Description:** Re-scan the resolved dependency set of every fielded application against current vulnerability data on a recurring cadence, independent of any pull request or release event, and route each newly-disclosed finding to Dependency Patch Timeframe Policy's clock.
+
+**Control Type:** Technical
+
+**Cross-Cutting Discipline:** Automate
+
+**Maturity Model:** Level 1 (Mandatory, required for ATO)
+
+**ConMon Activity:** Continuous
+
+**Level of Effort:** Moderate
+
+**Cost:** One-Time: Moderate; Recurring: Moderate
+
+**Time Estimation:** Medium-term (3–6 months)
+
+**Supplemental Guidance:** This activity carries the outcome's RA-5 (partial) mapping. The resolved set is the one to scan rather than the declared one, for the same reason the Artificial Intelligence domain's AI Dependency Vulnerability Scanning scans the resolved set of a training environment: a manifest names a handful of direct dependencies and resolves to a much larger transitive graph, most of which a developer never directly chose. Findings feed the Unified Vulnerability Dashboard's aggregation alongside every other scanning outcome in the domain, and route to Dependency Patch Timeframe Policy for a remediation clock rather than to Dependency Review, which governs admission of a new or changed dependency rather than remediation of one already running.
+
+#### AP-5.12.2: Dependency Patch Timeframe Policy
+
+**Description:** Set by severity the maximum time a newly-disclosed vulnerable dependency version may remain in a fielded application before it is remediated, and document the resulting timeframes in the VPMP.
+
+**Control Type:** Documentation
+
+**Cross-Cutting Discipline:** None
+
+**Maturity Model:** Level 1 (Mandatory, required for ATO)
+
+**ConMon Activity:** Periodic (Event-Driven)
+
+**Level of Effort:** Low
+
+**Cost:** One-Time: Low; Recurring: Low
+
+**Time Estimation:** Short-term (1–3 months)
+
+**Supplemental Guidance:** This activity carries the outcome's SI-2 (partial) mapping, setting the organization-defined time period Continuous Dependency Vulnerability Rescanning's findings are measured against. It is the fielded-application-dependency counterpart to Patch/Vulnerability Remediation SLA Policy (Vulnerability and Patch Management, Device and Infrastructure) and to the Artificial Intelligence domain's own Dependency Update/Patch Policy Enforcement, each setting the same kind of severity-tiered clock for the population its own domain owns.
 
 ## AP-6: Application Security Planning
 
