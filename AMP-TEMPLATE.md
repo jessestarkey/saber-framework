@@ -160,7 +160,7 @@
 
 ## `ID-3`: Non-Person Entity Identity Protection
 
-> Ten items, grouped under the five outcomes they trace to.
+> Eleven items, grouped under the five outcomes they trace to.
 
 ### `ID-3.2`: Application and Service Account Identities
 
@@ -185,6 +185,10 @@
 > `ID-3.3.5`'s own Description does not direct this baseline into the AMP by name — included on the outline's consolidation judgment, per the note above.
 
 `[The hash/signed baseline of an admitted tool-provider server's declared tool catalog, names, descriptions, and parameter schemas, recorded at approval time and compared against what the server presents on each connection.]`
+
+#### `ID-3.3.8`: Agentic Session Timeout and Forced Termination
+
+`[The maximum session duration per agentic deployment, the threshold at which an in-progress action sequence approaching a prohibited action boundary triggers suspension and an ISSO alert before the duration limit is reached, and the human re-authorization required — logged with the authorizing individual and timestamp — before a suspended or timed-out session resumes.]`
 
 ### `ID-3.4`: Server and Services Authentication
 
