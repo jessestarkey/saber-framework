@@ -1484,11 +1484,11 @@ What this check can establish is that the setting is present and pointed somewhe
 
 ### DE-2.4: Application/API Logging
 
-**Description:** An application knows things about a request that no layer beneath it can see: which authenticated principal the session belonged to, which authorization decision was made, and which business transaction the request completed. Instrument the program's web applications, APIs, serverless functions, and workflows to emit that knowledge as structured records, fix the schema every one of those records must conform to, and correlate the application performance telemetry those services already produce against the same request identifiers. The record format is as much of the deliverable as the record itself, because a log nothing can parse is a log nothing will read.
+**Description:** An application knows things about a request that no layer beneath it can see: which authenticated principal the session belonged to, which authorization decision was made, and which business transaction the request completed. Instrument the program's web applications, APIs, serverless functions, workflows, and agentic tool-calling loops to emit that knowledge as structured records, fix the schema every one of those records must conform to, and correlate the application performance telemetry those services already produce against the same request identifiers. The record format is as much of the deliverable as the record itself, because a log nothing can parse is a log nothing will read.
 
 **NIST Control Mapping:**
 
-- **AU-12 (partial):** the fourth of this capability's eight source-class slices, scoped to application, API, serverless, and workflow events on the basis the sibling Infrastructure and Identity Logging outcome sets out.
+- **AU-12 (partial):** the fourth of this capability's eight source-class slices, scoped to application, API, serverless, workflow, and agentic tool-call and action execution events on the basis the sibling Infrastructure and Identity Logging outcome sets out.
 - **AU-3 (partial):** claimed for Structured Application Logging and the framework's first citation of the control, which two Identity domain activities anticipated: Maintenance Session Monitoring and Recording and Vendor Support Access Monitoring and Audit Logging both record that they draw on audit-logging controls including AU-3 owned by the Network and Operate content rather than defining their own, and this is that claimant. The claim is partial because record content for the provider-emitted source classes elsewhere in this capability is a property of what those services emit rather than a program design decision, verified through the coverage-enforcement activities rather than taken as a second slice.
 - **Declined:** the AU-3 base is cited rather than an enhancement because AU-3(1) describes additional detail beyond the required element set rather than the establishment of it, AU-3(2) describes centralized configuration of audit content on system components rather than an application record format, and AU-3(3) addresses limiting personally identifiable information.
 
@@ -1502,6 +1502,7 @@ What this check can establish is that the setting is present and pointed somewhe
 - **Application/API:** the application tier the remaining activities instrument directly, from the request and session records through the structured schema those records conform to.
 - **Serverless/Platform Service:** cited on the strength of Serverless Function Execution Tracking, the invocation record being the only artifact a function leaves behind.
 - **Load Balancer/Reverse Proxy/API Gateway:** cited on the strength of API Gateway Operations Monitoring alone, the gateway being an edge listener the program configures rather than application code it writes.
+- **AI/ML System:** cited on the strength of Agentic AI Tool-Call and Action Logging alone, the AI Agent sub-value being the tool-calling loop instrumented for its own record class rather than the application code that hosts it.
 
 **Security Impact:** High
 
@@ -1662,6 +1663,30 @@ It is Level 3 as an enrichment above the audit record set the outcome's other ac
 **Supplemental Guidance:** This activity carries part of the outcome's AU-12 (partial) mapping and is separated from Web Application Activities Logging because a security event buried in a general request log at a ratio of thousands to one is present without being findable, and detection content written against it will not survive the first schema change.
 
 The events named are the ones only the application can observe: an authorization denial reflects a decision nothing outside the application made, and an input-validation rejection reflects a payload the edge tier had already allowed through.
+
+#### DE-2.4.8: Agentic AI Tool-Call and Action Logging
+
+**Description:** Instrument each agentic tool-calling loop to emit a structured record of every tool call and action it takes, timestamp, tool called, parameters, result, agent session identifier, and, where applicable, the session termination reason.
+
+**Control Type:** Technical
+
+**Cross-Cutting Discipline:** None
+
+**Maturity Model:** Level 1 (Mandatory, required for ATO)
+
+**ConMon Activity:** Continuous
+
+**Level of Effort:** Moderate
+
+**Cost:** One-Time: Moderate; Recurring: Low
+
+**Time Estimation:** Short-term (1–3 months)
+
+**Supplemental Guidance:** This activity carries part of the outcome's AU-12 (partial) mapping, the same allocation Web Application Activities Logging and Application Security Event Logging carry for their own event classes, and generates a record whether the call was dispatched, blocked, or escalated rather than a sampled transcript review. It is separated from Application Security Event Logging on the reasoning that activity already recorded for its own split from the general request log: an agentic action buried in a general application log at a ratio of thousands to one is present without being findable, and the schema an agent's tool call needs, action identifier, parameters, and result, is not the schema an authentication failure or an authorization denial needs.
+
+What is captured here is what the Artificial Intelligence domain's Agentic Tool-Call/Action Output Validation decides at the point of dispatch: a call Tool-Call Schema and Parameter Validation Against Action Contract blocks, one Provenance-Gated Escalation to Human Approval escalates, and one that clears both and runs inside Sandboxed Tool-Call Execution Environment are each written here as they occur, so a call whose parameters were rewritten mid-session, a session that issued the same high-risk action twice after a first denial, and a sequence of ordinarily low-risk calls that in combination reach a prohibited outcome are each visible in the action-by-action record rather than reconstructed after the fact. The principal each record attributes an action to is the one the Identity domain's Delegated Authority Attribution resolves; this activity writes that resolved principal into the record rather than re-deriving attribution of its own.
+
+This record set is what the Response domain's AI/ML Incident Runbook Development activity reads to investigate an agentic scope violation or an unauthorized tool-call chain and what the Artificial Intelligence domain's Red Team Finding Remediation Tracking and Validation reads to confirm a finding actually closed, so an investigator or a red team reconstructing an agentic incident reads one record rather than reconciling several.
 
 ### DE-2.5: Host and Endpoint Logging
 
