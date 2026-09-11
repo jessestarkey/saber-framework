@@ -25,15 +25,14 @@ Every inventory/register/catalog is rolled up under the plan or compendium it mo
     - *Includes:* Identity Assurance Level (IAL) Determination Criteria, Status Taxonomy and Marking Convention, Re-Proofing Trigger Conditions, Tier 0/Local Administrator Credential Rotation Cadences, Entitlement Catalog, Dormant Account Inactivity Threshold and Detection Cadence, Access Review Scope and Objectives Record, Approved Authenticator Types and Permitted Use Record, AAL-to-Resource-Sensitivity Mapping, Fallback/Step-Up Authenticator Policy, Password Security Requirements, OT/Legacy Authentication Compensating Controls Document, PIV-Denied and Degraded-Connectivity Fallback Procedures, SSO Federation Plan, Default Permissions Baseline, Non-Privileged Role Catalog / GBAC Baseline, Adaptive Risk-Based Access Policy, Session Risk Scoring Inputs/Thresholds Record, Session and Token Lifetime Policy, Service Account Provisioning Process Record, Agent Identity Registration Process, Agent Session Duration and Boundary-Approach Thresholds, Client Application Certificate Trust Configuration, Developer Workflow for Secrets, Secret Rotation Cadence Record, Constrained-Device Certificate Lifecycle Record, OT Credential Rotation Schedule, Privileged Role Catalog / GBAC Baseline, Administrative Tier Model and Tier Assignments, Time-Bound Role Eligibility and Duration Policy, Maintenance Window Schedule, Window Extension and Escalation Process Document, Emergency Access Test Cadence Record, Vendor Support Access Policy, External Certificate Authority / Cross-Certification Trust List
 
 ### Device and Infrastructure (DI)
-- **Configuration Management Plan (CMP)** *(shared with Network and Environment — see below)*
+- **Configuration Management Plan (CMP)** *(shared with Network and Environment and Detection — see below)*
     - *Includes:* Secure-by-Default Provisioning Baseline, Provisioning Approval Workflow, Change Approval Workflow, Change Risk Assessment Criteria and Results, Emergency Change Criteria and After-Action Review Requirement, Secure Decommissioning Procedures, Orphaned Resource Findings/Disposition Record, End-of-Life/End-of-Support Refresh Justification Record, Adopted Hardening Framework and Tailoring Record, OT/ICS Vendor Hardening Guide Adoption, Compensating Control Baseline (Non-Hardenable OT/Legacy Devices), Firmware Version and Patch-Level Baseline, BYOD Posture Determination Record, Device Compliance Policy, Compliance Remediation Actions and Enforcement Thresholds, Service Restriction Policy, Service Restriction Policy Scope and Enforcement Points, Unapproved Service Severity Thresholds and Disposition Workflow, Permitted Device Classes and Exception Process, Application Allowlist and Exception Process, Host Firewall Rule Baseline, EDR Block-Mode Policy Scope and Exclusions, Automated-Response Scope and Approval Boundaries, Device Isolation Scope and Release Criteria
 - **Vulnerability and Patch Management Plan (VPMP)** *(shared with Artificial Intelligence and Application — see below)*
     - *Includes:* Patch/Vulnerability Remediation SLA Policy, Risk-Based Prioritization Criteria, Patch Staged-Rollout and Rollback Plan, OT/ICS Patch Vendor-Validation and Window Coordination Record, Exception and Risk Acceptance Workflow, IAVM/Security Directive Intake and Compliance Tracking Procedure
 
 ### Network and Environment (NE)
-- **Configuration Management Plan (CMP)** *(shared with Device and Infrastructure; Network and Environment has no plan of its own — its architecture, segmentation, and access-control determinations record into this one)*
-    - *Includes:* Network Resource Configuration Governance Process, Firewall Ruleset and Routing Configuration Baseline, Network Device Hardening Baseline, IPv6/Dual-Stack Disposition Record, Subnet Allocation and Segmentation Plan, Communication Requirements Mapping / Approved-Flow Baseline, Zone-and-Conduit Model, NAC Device Compliance/Posture Policy, Wireless Access Policy, Hub-and-Spoke Cloud Network Topology Design, Firewall Policy/Rule Set, WAF Rule Set / Policy Configuration, API Protection Policy, JIT Port/Service Eligibility and Approval Criteria, Split-Tunneling Exception Safeguards Record, Unidirectional Gateway Boundary and Direction Map, Allowed Data Flow/Protocol Definition (Diode), Inspection Point Fail-Open/Fail-Closed Disposition Record, Industrial Protocol Function Code/Command Allow-List, DPI Tuning Decision Record, Approved PPS Baseline, IDPS Alert-to-Deny Promotion Record, IDPS Signature Tuning Decision Record, DNS Resolution Architecture Design, Secure DNS Deployment Standard, Isolated-Enclave DNS Resolution Architecture, DNS Threat-Protection Exception Record, DMARC Enforcement Progression Record, Passive-Monitoring Tuning Decision and Sensitivity Record
-- **Ports, Protocols, and Services Matrix (PPSM)**
+- **Configuration Management Plan (CMP)** *(shared with Device and Infrastructure and Detection; Network and Environment has no plan of its own — its architecture, segmentation, and access-control determinations record into this one)*
+    - *Includes:* Network Resource Configuration Governance Process, Firewall Ruleset and Routing Configuration Baseline, Network Device Hardening Baseline, IPv6/Dual-Stack Disposition Record, Subnet Allocation and Segmentation Plan, Communication Requirements Mapping / Approved-Flow Baseline, Zone-and-Conduit Model, NAC Device Compliance/Posture Policy, Wireless Access Policy, Hub-and-Spoke Cloud Network Topology Design, Firewall Policy/Rule Set, WAF Rule Set / Policy Configuration, API Protection Policy, JIT Port/Service Eligibility and Approval Criteria, Split-Tunneling Exception Safeguards Record, Unidirectional Gateway Boundary and Direction Map, Allowed Data Flow/Protocol Definition (Diode), Inspection Point Fail-Open/Fail-Closed Disposition Record, Industrial Protocol Function Code/Command Allow-List, DPI Tuning Decision Record, Approved PPS Baseline / Ports, Protocols, and Services Matrix (PPSM), IDPS Alert-to-Deny Promotion Record, IDPS Signature Tuning Decision Record, DNS Resolution Architecture Design, Secure DNS Deployment Standard, Isolated-Enclave DNS Resolution Architecture, DNS Threat-Protection Exception Record, DMARC Enforcement Progression Record, Passive-Monitoring Tuning Decision and Sensitivity Record
 
 ### Application (AP)
 - **Application Security Plan (ASP)**
@@ -60,7 +59,8 @@ Every inventory/register/catalog is rolled up under the plan or compendium it mo
 - **Media Protection Policy and Procedures**
 
 ### Detection (DE)
-- **Security Alert and Detection Data Retention/Archival Policy**
+- **Configuration Management Plan (CMP)** *(shared with Device and Infrastructure and Network and Environment; Detection has no plan of its own — its record-retention determinations record into this one — see above)*
+    - *Includes:* Tiered Storage Boundary Determination, Long-Term/Archive Retention Period Determination, Security Alert and Detection Data Retention/Archival Policy
 - **Planted Token/Honeytoken Inventory** *(orphaned — no governing plan in this domain)*
 
 ### Response (RS)
@@ -152,7 +152,7 @@ Identity (ID)
     └── External Certificate Authority / Cross-Certification Trust List
 
 Device and Infrastructure (DI)
-├── Configuration Management Plan (CMP)                       [shared with Network and Environment, see below]
+├── Configuration Management Plan (CMP)                       [shared with Network and Environment and Detection, see below]
 │   ├── Secure-by-Default Provisioning Baseline
 │   ├── Provisioning Approval Workflow
 │   ├── Change Approval Workflow
@@ -186,7 +186,7 @@ Device and Infrastructure (DI)
     └── IAVM/Security Directive Intake and Compliance Tracking Procedure
 
 Network and Environment (NE)
-├── Configuration Management Plan (CMP)                       [shared with Device and Infrastructure]
+├── Configuration Management Plan (CMP)                       [shared with Device and Infrastructure and Detection]
 │   ├── Network Resource Configuration Governance Process
 │   ├── Firewall Ruleset and Routing Configuration Baseline
 │   ├── Network Device Hardening Baseline
@@ -207,7 +207,7 @@ Network and Environment (NE)
 │   ├── Inspection Point Fail-Open/Fail-Closed Disposition Record
 │   ├── Industrial Protocol Function Code/Command Allow-List
 │   ├── DPI Tuning Decision Record
-│   ├── Approved PPS Baseline
+│   ├── Approved PPS Baseline / Ports, Protocols, and Services Matrix (PPSM)
 │   ├── IDPS Alert-to-Deny Promotion Record
 │   ├── IDPS Signature Tuning Decision Record
 │   ├── DNS Resolution Architecture Design
@@ -216,7 +216,6 @@ Network and Environment (NE)
 │   ├── DNS Threat-Protection Exception Record
 │   ├── DMARC Enforcement Progression Record
 │   └── Passive-Monitoring Tuning Decision and Sensitivity Record
-└── Ports, Protocols, and Services Matrix (PPSM)
 
 Application (AP)
 ├── Application Security Plan (ASP)
@@ -293,7 +292,10 @@ Data (DA)
 └── Media Protection Policy and Procedures                    [standalone]
 
 Detection (DE)
-├── Security Alert and Detection Data Retention/Archival Policy
+├── Configuration Management Plan (CMP)                       [shared with Device and Infrastructure and Network and Environment]
+│   ├── Tiered Storage Boundary Determination
+│   ├── Long-Term/Archive Retention Period Determination
+│   └── Security Alert and Detection Data Retention/Archival Policy
 └── Planted Token/Honeytoken Inventory                        [orphaned — no governing plan in this domain]
 
 Response (RS)
@@ -423,7 +425,7 @@ Account Management Plan (AMP)
 
 ## CMP Document Outline
 
-A proposed table of contents for the CMP itself, unique among the framework's governing plans in spanning two domains rather than one. Device and Infrastructure names it directly as the consolidation point for four of its own capabilities — Asset Lifecycle, Baseline Configuration Standards, Configuration Policy Orchestration, and Endpoint Security (`DI-6.1`'s own words) — while Network and Environment has no configuration-management plan of its own and records its architecture, segmentation, and access-control determinations into this same document instead. The tree mirrors the same domain/capability/outcome/activity hierarchy `AMP-TEMPLATE.md` and the AMP Document Outline above use, one level deeper here (domain, then capability, then outcome, then activity) to carry both of CMP's contributing domains, each node labeled by its framework ID and titled exactly as the framework itself titles it.
+A proposed table of contents for the CMP itself, unique among the framework's governing plans in spanning three domains rather than one. Device and Infrastructure names it directly as the consolidation point for four of its own capabilities — Asset Lifecycle, Baseline Configuration Standards, Configuration Policy Orchestration, and Endpoint Security (`DI-6.1`'s own words) — while Network and Environment has no configuration-management plan of its own and records its architecture, segmentation, and access-control determinations into this same document instead, and Detection likewise has none of its own and records three record-retention determinations here. The tree mirrors the same domain/capability/outcome/activity hierarchy `AMP-TEMPLATE.md` and the AMP Document Outline above use, one level deeper here (domain, then capability, then outcome, then activity) to carry all three of CMP's contributing domains, each node labeled by its framework ID and titled exactly as the framework itself titles it.
 
 **Note:** building this outline required rebuilding the CMP `Includes:` lines above for both domains — verified item by item against every activity in `03-saber-device-and-infrastructure.md` and `04-saber-network-and-environment.md` that documents its determination "in the CMP" by name. The prior version of those two lines carried several items (Device and Infrastructure's `Asset Inventory Record`, `Enrolled-Account Register`, and `Tagging Framework`; Network and Environment's `Network Topology Design`, `Communication Requirements Map / Approved-Flow Baseline`, `Security Level Target (SL-T) Assignments`, `NAC Device Compliance/Posture Policy`, and `Diode Permitted Data Flow/Protocol List`) that do not trace to any activity's own "document this in the CMP" instruction — dropped here for the same reason.
 
@@ -433,7 +435,10 @@ A proposed table of contents for the CMP itself, unique among the framework's go
 - `Adopted Hardening Framework and Tailoring Record` (`DI-3.1.2: Configuration Frameworks`) was missing entirely — the activity that decides which hardening-framework baseline (CIS Benchmarks, DISA STIGs) the program adopts is the thing `NE-1.2.1`'s network hardening baseline and `DI-2.1.1`'s secure-default provisioning both cite as their own source, yet it never routed its own decision into the CMP. Fixing this added a fourth Device and Infrastructure capability to the CMP's own contributor list — Baseline Configuration Standards — so `DI-6`'s and `DI-6.1`'s own descriptive text in `03-saber-device-and-infrastructure.md` were updated alongside the activity itself to keep the framework's self-description accurate, not just this inventory.
 - A later, independent re-sweep of the whole domain found six more: `DI-3.5.1: OT/ICS Vendor Hardening Guide Adoption`, `DI-3.5.2: Compensating Control Baseline Definition`, and `DI-3.5.3: Firmware Version and Patch-Level Baseline Tracking` — the sibling outcome to `DI-3.1` within the same Baseline Configuration Standards capability, same Documentation control type, same "the program's authoritative baseline" shape, but none of the three routed into the CMP until now. `NE-1.1.2: Firewall Standardization and Routing Management` (the approved firewall ruleset and routing configuration baseline, sibling to already-included `NE-1.1.3`'s governance process), `NE-1.5.1: Communication Requirements Mapping` (the approved-flow baseline the allow/deny rules derive from — an entire outcome the CMP outline had missed), and `NE-2.9.3: Allowed Data Flow/Protocol Definition` (the diode's permitted-flow definition, sibling to already-included `NE-2.9.1`) had the same defect. All six fixed in their respective domain files.
 
-**This outline now mirrors `CMP-TEMPLATE.md`'s thematic structure rather than the framework's own domain/capability/outcome/activity nesting.** The 53 items above group into 12 sections by subject, spanning both contributing domains without a domain-level split — provisioning and network architecture sit in whichever theme they actually belong to, not under a `DI-` or `NE-` heading. 9 activities that are reference data rather than policy prose (rule sets, allow-lists, a subnet table, a firmware-version-per-device-model table) are pulled into an appendix. 4 activities (`NE-2.11.4`, `NE-3.2.5`, `NE-3.8.2`, and part of `NE-3.5.1`) are flagged rather than resolved — their framework text reads as a log of individual tuning events rather than a decided standard, the same shape that got four items removed from the AMP outline, but no fix has been made here yet. See `CMP-TEMPLATE.md` for the full reasoning; the tree below reflects it.
+- **A third contributing domain, surfaced as an outline-construction gap rather than a framework defect:** a later audit of the Consolidated Document List's standalone bullets found `Security Alert and Detection Data Retention/Archival Policy` sitting on its own line under Detection even though its source, `DE-3.2.4`, already says "document the period, its basis, and what each retained alert must carry in the CMP" in its own Description. Checking its outcome sibling activities under `DE-3.2: Log Retention Strategy` turned up two more with the identical shape: `DE-3.2.1: Tiered Storage Routing` ("document the tier boundaries and their basis in the CMP") and `DE-3.2.2: Long-Term/Archive Retention Policy Configuration` ("record each period and its basis in the CMP"). None of the three needed a source fix — like `AI-4.6.2` in the VPMP outline above, the citation was already there; it was missed because the CMP's own citation search, when it was built, covered only `03-saber-device-and-infrastructure.md` and `04-saber-network-and-environment.md`, not every domain file the CMP might reach into. Detection becomes the CMP's third contributing domain on this basis, added below as a new Section 13 and reflected in `CMP-TEMPLATE.md`.
+- **A stale duplicate, found during the same audit, not a new gap:** `Ports, Protocols, and Services Matrix (PPSM)` was carried as its own standalone entry in the Consolidated Document List's Network and Environment section even though it was already correctly captured here — `NE-2.12.2: PPS Baseline Documentation and Approval` routes its output "in the CMP" by name, and that same output is already the appendix's ninth item below, as `Approved PPS Baseline`. The standalone bullet and the appendix entry name the same artifact, not two different ones. Removed the standalone duplicate; renamed the `Includes:` line and appendix entries to `Approved PPS Baseline / Ports, Protocols, and Services Matrix (PPSM)` so the PPSM's own name stays discoverable in the one place it now lives.
+
+**This outline now mirrors `CMP-TEMPLATE.md`'s thematic structure rather than the framework's own domain/capability/outcome/activity nesting.** The 56 items above group into 13 sections by subject, spanning all three contributing domains without a domain-level split — provisioning, network architecture, and detection-data retention each sit in whichever theme they actually belong to, not under a `DI-`, `NE-`, or `DE-` heading. 9 activities that are reference data rather than policy prose (rule sets, allow-lists, a subnet table, a firmware-version-per-device-model table) are pulled into an appendix. 4 activities (`NE-2.11.4`, `NE-3.2.5`, `NE-3.8.2`, and part of `NE-3.5.1`) are flagged rather than resolved — their framework text reads as a log of individual tuning events rather than a decided standard, the same shape that got four items removed from the AMP outline, but no fix has been made here yet. See `CMP-TEMPLATE.md` for the full reasoning; the tree below reflects it.
 
 ```
 Configuration Management Plan (CMP)
@@ -449,6 +454,7 @@ Configuration Management Plan (CMP)
 ├── 10. Boundary and API Protection (NE-2.6.7, NE-2.7.2, NE-2.7.7)
 ├── 11. Traffic Inspection Tuning (NE-2.11.1, NE-2.11.4*, NE-3.2.4, NE-3.2.5*, NE-3.8.2*)  [*flagged, see above]
 ├── 12. DNS and Email Authentication Architecture (NE-3.3.1, NE-3.3.4, NE-3.4.3, NE-3.5.1*, NE-3.6.3)  [*flagged, see above]
+├── 13. Detection and Alert Data Retention (DE-3.2.1, DE-3.2.2, DE-3.2.4)
 └── Appendix: Reference Data and Configuration Baselines
     ├── Firmware Version and Patch-Level Baseline (DI-3.5.3)
     ├── Host Firewall Rule Baseline (DI-5.3.3)
@@ -458,7 +464,7 @@ Configuration Management Plan (CMP)
     ├── WAF Rule Set / Policy Configuration (NE-2.6.2)
     ├── Allowed Data Flow/Protocol Definition (Diode) (NE-2.9.3)
     ├── Allowed Function Code/Command Allow-List (NE-2.11.2)
-    └── Ports, Protocols, and Services Matrix (PPSM) (NE-2.12.2)
+    └── Approved PPS Baseline / Ports, Protocols, and Services Matrix (PPSM) (NE-2.12.2)
 ```
 
 ---
@@ -915,7 +921,7 @@ These are the artifacts nearly every other entry in this inventory ultimately fe
 | **Account Management Plan (AMP)** | Identity (ID-5) | Assurance-level criteria, authenticator/session policy, service-account and OT credential rotation, privileged-elevation eligibility, emergency-access procedures — nearly every ID-1 through ID-4 determination |
 | **AI/ML Security Plan (AISP)** | Artificial Intelligence (AI-10) | ML-specific threat taxonomy, robustness testing scope, approved-component and approved-optimization criteria, misuse/abuse scenarios, training-infrastructure hardening baseline, certification risk-scoring model, and disposal policy — the AI-1 through AI-9 standards-type determinations that previously had no consolidating plan, the AI/ML-domain counterpart to Application's ASP |
 | **Application Security Plan (ASP)** | Application (AP-6) | Non-functional security requirements, threat modeling methodology, secure coding and component standards, license/provenance criteria, release risk-scoring, and runtime hardening/disclosure policy — the AP-1 through AP-5 standards-type determinations that previously had no consolidating plan the way Identity, Device/Infrastructure, and Data each do |
-| **Configuration Management Plan (CMP)** | Device and Infrastructure (DI-6), shared with Network and Environment | Provisioning, change control, decommissioning, compliance, service-restriction, and endpoint-protection determinations across DI-1 through DI-5; also the recording destination for Network and Environment's own baselines, designs, and access-control policy (NE has no configuration-management plan of its own) |
+| **Configuration Management Plan (CMP)** | Device and Infrastructure (DI-6), shared with Network and Environment and Detection | Provisioning, change control, decommissioning, compliance, service-restriction, and endpoint-protection determinations across DI-1 through DI-5; also the recording destination for Network and Environment's own baselines, designs, and access-control policy, and for Detection's record-tiering, archive-retention, and alert-retention determinations (neither NE nor Detection has a configuration-management plan of its own) |
 | **Vulnerability and Patch Management Plan (VPMP)** | Device and Infrastructure (DI-7) | Remediation SLAs, prioritization criteria, staged-rollout/rollback rules, exception workflow for vulnerability and patch management program-wide, including AI/ML-specific dependency patching and fielded-application dependency patching |
 | **Key Management Plan (KMP)** | Data (DA-3) | Algorithm baselines, key ownership/hierarchy, rotation cadences, escrow/recovery, certificate/revocation policy, vault tier and access arrangements; also the recording destination for TLS, remote-access, DNS-signing, and TT&C key material across Network and Environment |
 | **Data Management Plan (DMP)** | Data (DA-1) | Classification scheme/inventory, attribute/ABAC schema, DLP rules, rights-management mapping, retention/disposition schedule |
@@ -1076,8 +1082,7 @@ These are the artifacts nearly every other entry in this inventory ultimately fe
 - Diode Permitted Data Flow/Protocol List
 - Transfer Audit Log (Cross Domain Solution)
 - Industrial Protocol Function Code/Command Allow-List
-- Ports, Protocols, and Services Matrix (PPSM)
-- Approved PPS Baseline
+- Approved PPS Baseline / Ports, Protocols, and Services Matrix (PPSM) (in CMP)
 
 **NE-3: Network Visibility**
 - Network Security Posture Dashboard
@@ -1316,7 +1321,9 @@ These are the artifacts nearly every other entry in this inventory ultimately fe
 
 **DE-3: SIEM Platform**
 - SIEM Operational Dashboards
-- Security Alert and Detection Data Retention/Archival Policy
+- Tiered Storage Boundary Determination (in CMP)
+- Long-Term/Archive Retention Period Determination (in CMP)
+- Security Alert and Detection Data Retention/Archival Policy (in CMP)
 
 ---
 

@@ -1,8 +1,8 @@
 # Configuration Management Plan (CMP) — Template
 
-> **How to use this template.** This is a fill-in scaffold for producing a program's Configuration Management Plan per the SABER framework (`saber-framework` repo, `DI-6.1`) — the governing plan-type deliverable shared between the Device and Infrastructure and Network and Environment domains. Replace every `[bracketed]` placeholder and delete guidance callouts once a section is populated.
+> **How to use this template.** This is a fill-in scaffold for producing a program's Configuration Management Plan per the SABER framework (`saber-framework` repo, `DI-6.1`) — the governing plan-type deliverable shared across the Device and Infrastructure, Network and Environment, and Detection domains. Replace every `[bracketed]` placeholder and delete guidance callouts once a section is populated.
 >
-> **Why this template isn't organized like the SABER outline.** 53 activities across two domains route into the CMP — the right unit for tracing NIST control coverage, the wrong unit for a document a person reads. This template groups them into **12 thematic sections** by subject (provisioning, change management, hardening baselines, endpoint controls, network segmentation, DNS, and so on) instead of by which SABER capability produced them. It also pulls **9 activities that are reference data, not policy prose** — rule sets, allow-lists, subnet tables, a firmware-version-per-device-model table — into their own appendix, the same split `AMP-TEMPLATE.md` uses for its role catalogs. Every section and appendix entry still names the SABER activity IDs it traces to.
+> **Why this template isn't organized like the SABER outline.** 56 activities across three domains route into the CMP — the right unit for tracing NIST control coverage, the wrong unit for a document a person reads. This template groups them into **13 thematic sections** by subject (provisioning, change management, hardening baselines, endpoint controls, network segmentation, DNS, detection-data retention, and so on) instead of by which SABER capability produced them. Section 13 is Detection's own contribution — three record-retention determinations (`DE-3.2.1`, `DE-3.2.2`, `DE-3.2.4`) that already named the CMP in their own text but were never picked up here until a later audit of the framework's standalone document list caught the gap. It also pulls **9 activities that are reference data, not policy prose** — rule sets, allow-lists, subnet tables, a firmware-version-per-device-model table — into their own appendix, the same split `AMP-TEMPLATE.md` uses for its role catalogs. Every section and appendix entry still names the SABER activity IDs it traces to.
 >
 > **Four items are flagged, not resolved.** `NE-2.11.4`, `NE-3.2.5`, and `NE-3.8.2` are each phrased as "the tuning decisions made when..." — that reads like a log of individual tuning events rather than a single decided standard, the same shape that got four items pulled from the AMP entirely. `NE-3.5.1` is split: its exception *path* is a genuine policy, but it also cites "the record of every exception granted," which is a log. None of the four have been changed here — they're left in their sections below with a note, the same way three debatable AMP items were left in place rather than resolved by default. Section 11 and Section 12 carry the flags.
 >
@@ -42,7 +42,7 @@
 
 ## Purpose and Scope
 
-`[One paragraph: this CMP consolidates the secure-provisioning criteria, adopted hardening frameworks, change-control workflows, decommissioning requirements, compliance and service-restriction policy, and endpoint-protection and response thresholds produced across Device and Infrastructure's four capabilities, together with the network architecture, segmentation, and access-control determinations produced across the whole of Network and Environment, into a single governing document for [program name] — giving provisioning, baseline enforcement, compliance, and endpoint- and network-protection activities one referenceable source.]`
+`[One paragraph: this CMP consolidates the secure-provisioning criteria, adopted hardening frameworks, change-control workflows, decommissioning requirements, compliance and service-restriction policy, and endpoint-protection and response thresholds produced across Device and Infrastructure's four capabilities, together with the network architecture, segmentation, and access-control determinations produced across the whole of Network and Environment, and the record-tiering and retention determinations Detection's Log Retention Strategy outcome produces, into a single governing document for [program name] — giving provisioning, baseline enforcement, compliance, endpoint- and network-protection, and detection-data-retention activities one referenceable source.]`
 
 ---
 
@@ -142,6 +142,14 @@
 
 ---
 
+## 13. Detection and Alert Data Retention
+
+*Traces to `DE-3.2.1`, `DE-3.2.2`, `DE-3.2.4`.*
+
+`[State the hot, cold, and archive tier boundaries set for each detection record class and their basis — the reach of a live investigation without an analyst needing a restore — weighed against the rehydration latency and per-query cost measured for the colder tiers before the boundary was drawn. State the long-term/archive retention period each record class must meet, its basis against the program's investigation window and its AO-approved and regulatory obligations, and the restore-and-read test performed periodically to keep the archive's retrievability claim demonstrable rather than assumed. State that alerts, incident records, detection results, and analyst dispositions are retained on a separate, longer clock than the raw telemetry that produced them, what that period is and why it costs little to extend, and the context — sufficient to stand on its own — that each retained alert record must carry once the telemetry behind it has aged out. Note that incident case records are retained on the terms the Incident Response Plan (IRP) sets, with the longer of the two periods governing wherever they differ.]`
+
+---
+
 ## Appendix: Reference Data and Configuration Baselines
 
 > The nine items below are reusable, program-wide determinations the same way the twelve sections above are — but they're tables, rule sets, and allow-lists a system consults or an enforcement point loads, not policy a person reads, so they don't belong in the plan's narrative body. Maintain each as living data (a firewall/WAF rule export, a spreadsheet, a network diagram) and reference it from here rather than transcribing it into prose.
@@ -162,7 +170,7 @@
 
 **Allowed Function Code/Command Allow-List** *(`NE-2.11.2`)* — `[per protocol and per source, the function codes and commands each communicating party is sanctioned to issue]`
 
-**Ports, Protocols, and Services Matrix (PPSM)** *(`NE-2.12.2`)* — `[each registered port, protocol, and service with its boundary, mission justification, and approving authority]`
+**Approved PPS Baseline / Ports, Protocols, and Services Matrix (PPSM)** *(`NE-2.12.2`)* — `[each registered port, protocol, and service with its boundary, mission justification, and approving authority]`
 
 ---
 
