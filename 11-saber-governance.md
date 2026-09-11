@@ -1031,7 +1031,7 @@ Most of what a program fields, it did not build, and every control in the Protec
 
 #### GV-3.1.1: Vendor Security Questionnaire/Assessment Process
 
-**Description:** Establish the security questionnaire and assessment process every vendor completes before onboarding, fixing the questions asked, the evidence and attestations accepted in place of an answer, the reviewer who adjudicates the response, and the disposition that lets an engagement proceed.
+**Description:** Establish the security questionnaire and assessment process every vendor completes before onboarding, fixing the questions asked, the evidence and attestations accepted in place of an answer, the reviewer who adjudicates the response, and the disposition that lets an engagement proceed, and record the questionnaire and process in the SCRM.
 
 **Control Type:** Process
 
@@ -1055,7 +1055,7 @@ What this activity owns for FOCI is narrower than it sounds: recording a vendor'
 
 #### GV-3.1.2: Vendor Risk Tiering and Periodic Reassessment
 
-**Description:** Define the criteria that place each vendor in a risk tier, covering the sensitivity of the data it handles, the access its products or personnel hold, and the mission consequence of its failure, and set the reassessment frequency each tier carries so that the highest-consequence suppliers are revisited on a schedule rather than at renewal.
+**Description:** Define the criteria that place each vendor in a risk tier, covering the sensitivity of the data it handles, the access its products or personnel hold, and the mission consequence of its failure, set the reassessment frequency each tier carries so that the highest-consequence suppliers are revisited on a schedule rather than at renewal, and record the tiering criteria and reassessment frequencies in the SCRM.
 
 **Control Type:** Process
 
@@ -1127,7 +1127,7 @@ Findings that recur across several vendors are the ones worth reading as a claus
 
 #### GV-3.2.1: Standard Security Clause Library
 
-**Description:** Build and maintain the library of reusable security clauses acquisitions draw from, covering the security functional and assurance requirements, documentation and its protection, allocation of responsibility for security, privacy, and supply chain risk management, acceptance criteria, right-to-audit and assessment access, compromise and audit-result notification obligations, personnel and data handling terms, and the obligation to flow the same clauses down to subcontractors.
+**Description:** Build and maintain the library of reusable security clauses acquisitions draw from, covering the security functional and assurance requirements, documentation and its protection, allocation of responsibility for security, privacy, and supply chain risk management, acceptance criteria, right-to-audit and assessment access, compromise and audit-result notification obligations, personnel and data handling terms, and the obligation to flow the same clauses down to subcontractors, and record the clause library in the SCRM.
 
 **Control Type:** Documentation
 
@@ -1220,7 +1220,7 @@ Findings raised here are recorded against the vendor in the sibling Vendor Secur
 
 #### GV-3.3.1: Software/Hardware Supply Chain Risk Assessment
 
-**Description:** Assess the supply chain risk carried by the software, hardware, and services the program acquires, examining each source's origin, ownership and control, development and delivery practices, and support commitments, and update the assessment on the program's cadence and whenever the supply chain, the system, or its operating environment changes materially.
+**Description:** Assess the supply chain risk carried by the software, hardware, and services the program acquires, examining each source's origin, ownership and control, development and delivery practices, and support commitments, update the assessment on the program's cadence and whenever the supply chain, the system, or its operating environment changes materially, and record the assessment method and scoring scale in the SCRM.
 
 **Control Type:** Process
 
@@ -1244,7 +1244,7 @@ Assessment results are scored on the program's existing scale from the Risk doma
 
 #### GV-3.3.2: Critical Component/Vendor Dependency Mapping
 
-**Description:** Map which components, services, and vendors the program's mission-essential functions actually depend on, reading criticality from the program's shared asset register rather than rating it again, and record where a single supplier, component, or country of origin carries more of that dependency than the program has decided to accept.
+**Description:** Map which components, services, and vendors the program's mission-essential functions actually depend on, reading criticality from the program's shared asset register rather than rating it again, record where a single supplier, component, or country of origin carries more of that dependency than the program has decided to accept, and record the mapping methodology and concentration criteria in the SCRM.
 
 **Control Type:** Documentation
 
@@ -1324,7 +1324,7 @@ Recording the treatment path alongside the finding is what makes the difference 
 
 #### GV-3.4.1: Trusted Supplier and Authorized Reseller Sourcing Requirements
 
-**Description:** Define the sourcing requirement that binds procurement to original manufacturers, authorized resellers, and suppliers the program has qualified, name the evidence a supplier provides to establish that status, and state the approval path for the exceptions a sole-source or obsolescence situation forces.
+**Description:** Define the sourcing requirement that binds procurement to original manufacturers, authorized resellers, and suppliers the program has qualified, name the evidence a supplier provides to establish that status, state the approval path for the exceptions a sole-source or obsolescence situation forces, and record the sourcing requirement in the SCRM.
 
 **Control Type:** Documentation
 
@@ -1348,7 +1348,7 @@ An exception granted here is recorded through Policy and Awareness's Policy Exce
 
 #### GV-3.4.2: Counterfeit and Tamper Detection at Receipt
 
-**Description:** Inspect incoming hardware and components on receipt, and again when a serviced or repaired component returns, against the program's defined counterfeit and tamper indicators, covering packaging and seal integrity, markings, serial and lot verification against the supplier's record, and physical characteristics, and report a detected counterfeit to its source and to the roles the program names.
+**Description:** Inspect incoming hardware and components on receipt, and again when a serviced or repaired component returns, against the program's defined counterfeit and tamper indicators, covering packaging and seal integrity, markings, serial and lot verification against the supplier's record, and physical characteristics, report a detected counterfeit to its source and to the roles the program names, and record the indicator set and reporting path in the SCRM.
 
 **Control Type:** Process
 
@@ -1400,7 +1400,7 @@ Prioritize the annual rescan against equipment installed in physically less-cont
 
 #### GV-3.4.4: Firmware Provenance and Integrity Verification
 
-**Description:** Obtain firmware only from the manufacturer or an authorized distribution channel, verify its signature or published hash against the producer before installation, and record the verified version, source, and verification result for each device so the provenance of what is running is answerable later.
+**Description:** Obtain firmware only from the manufacturer or an authorized distribution channel, verify its signature or published hash against the producer before installation, record the verified version, source, and verification result for each device so the provenance of what is running is answerable later, and record the sourcing-and-verification requirement itself in the SCRM — the per-device version and result record stays in the device inventory this activity's Supplemental Guidance names, not the plan.
 
 **Control Type:** Technical
 
@@ -1428,7 +1428,7 @@ Applicability is narrower than the outcome's Affected Components in one respect:
 
 #### GV-3.4.5: Component Disposal and Sanitization Verification
 
-**Description:** Dispose of a hardware or firmware component retired from service or replaced for a supply-chain reason using the defined destruction or disposal technique its classification requires, verify and record that disposition, and confirm the component cannot be recovered for counterfeit re-introduction elsewhere in the supply chain or retained for the intelligence value its design and configuration carry.
+**Description:** Dispose of a hardware or firmware component retired from service or replaced for a supply-chain reason using the defined destruction or disposal technique its classification requires, verify and record that disposition, confirm the component cannot be recovered for counterfeit re-introduction elsewhere in the supply chain or retained for the intelligence value its design and configuration carry, and record the disposal technique-by-classification policy in the SCRM.
 
 **Control Type:** Process
 
@@ -1452,7 +1452,7 @@ Event-driven cadence follows from the trigger: disposal is performed per retirem
 
 ### GV-3.5: Supply Chain Risk Management Plan (SCRM)
 
-**Description:** Author the supply chain risk management plan (SCRM) as this capability's governing deliverable, consolidating the vendor assessment questions and tiering criteria, the contract clause standards and flow-down obligations, the supply chain risk assessment method and the critical component and vendor dependency picture, the sourcing, inspection, and firmware verification requirements, and the team that leads the work with the roles it holds. Approve it, distribute it to the elements it names, protect it from unauthorized disclosure and modification, and revise it as the determinations feeding it change. The plan consolidates rather than originates, each contributing outcome depositing into it from its own side, and the SR-8 supplier notification terms Contract Security Requirements produces are recorded in it beside the reporting path the Response domain's IRP holds so that no responder has to infer which document governs a supplier compromise. A program that made every determination in this capability and recorded none of them has, from the position an assessor reads from, made none of them.
+**Description:** Author the supply chain risk management plan (SCRM) as this capability's governing deliverable, consolidating the vendor assessment questions and tiering criteria, the contract clause standards and flow-down obligations, the supply chain risk assessment method and the critical component and vendor dependency picture, the sourcing, inspection, firmware verification, and disposal and sanitization requirements, and the team that leads the work with the roles it holds. Approve it, distribute it to the elements it names, protect it from unauthorized disclosure and modification, and revise it as the determinations feeding it change. The plan consolidates rather than originates, each contributing outcome depositing into it from its own side, and the SR-8 supplier notification terms Contract Security Requirements produces are recorded in it beside the reporting path the Response domain's IRP holds so that no responder has to infer which document governs a supplier compromise. A program that made every determination in this capability and recorded none of them has, from the position an assessor reads from, made none of them.
 
 **NIST Control Mapping:**
 
@@ -1474,7 +1474,7 @@ Event-driven cadence follows from the trigger: disposal is performed per retirem
 
 #### GV-3.5.1: SCRM Development and Authoring
 
-**Description:** Author the supply chain risk management plan, consolidating the vendor assessment and tiering criteria, contract clause and flow-down standards, supply chain risk assessment method and dependency picture, and sourcing, inspection, and firmware verification requirements this capability produced, naming the supply chain risk management team, its members' roles and responsibilities, and the activities it leads, and marking and storing the result at the classification and access restriction its content requires.
+**Description:** Author the supply chain risk management plan, consolidating the vendor assessment and tiering criteria, contract clause and flow-down standards, supply chain risk assessment method and dependency picture, and sourcing, inspection, firmware verification, and disposal and sanitization requirements this capability produced, naming the supply chain risk management team, its members' roles and responsibilities, and the activities it leads, and marking and storing the result at the classification and access restriction its content requires.
 
 **Control Type:** Documentation
 

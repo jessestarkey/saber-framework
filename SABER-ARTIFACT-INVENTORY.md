@@ -85,7 +85,7 @@ Every inventory/register/catalog is rolled up under the plan or compendium it mo
 - **Governance Program Charter** *(proposed compendium)*
     - *Includes:* Security Policy Framework (+ Policy-to-Control Mapping, Policy Taxonomy and Scope/Applicability Statements, Policy Drafting/Review/Retirement Workflow), Governance Roles and Responsibilities (+ Responsibility Matrix (RACI), ISSO/ISSM Appointment Letters and Register), Governance and Steering Committee Charter, Configuration Control Board (CCB) Charter, Policy Exception Approval Workflow, Zero Trust Maturity Assessment and Roadmap, Rules of Behavior and Acceptable Use Policy
 - **Supply Chain Risk Management Plan (SCRM)**
-    - *Includes:* Vendor Assessment Findings Register, Critical Component/Vendor Dependency Map, Supply Chain Risk Finding Register, Firmware Provenance Record, Software/Hardware Supply Chain Risk Assessment
+    - *Includes:* SCRM Team and Roles, Vendor Security Questionnaire/Assessment Process, Vendor Risk Tiering Criteria, Standard Security Clause Library, Supply Chain Risk Assessment Methodology, Critical Component/Vendor Dependency Mapping Methodology, Trusted Supplier and Authorized Reseller Sourcing Requirements, Counterfeit and Tamper Detection Indicator Set, Firmware Sourcing-and-Verification Requirement, Component Disposal and Sanitization Policy
 - **AI/ML Governance Charter** *(proposed compendium — the Posture Report becomes this same document's own periodically-refreshed closing section rather than a separate file)*
     - *Includes:* Risk Tiering Methodology and Criteria (AI), MITRE ATLAS Program-Level Threat Ranking, Responsible AI Policy (+ Principle-to-Control Mapping (AI)), AI/ML Use Case Inventory, Review Board Decision/Condition Tracking Record, AI/ML Regulatory/Framework Requirement Map and Gap Analysis (+ Control-to-Requirement Traceability Record (AI)), AI/ML Governance Posture Report (+ AI/ML Vendor/Model Risk Escalation and Remediation Register)
 
@@ -673,6 +673,40 @@ Governance Program Charter
 
 ---
 
+## SCRM Document Outline
+
+A proposed table of contents for the SCRM (`GV-3.5`), the Governance domain's Third-Party and Supply Chain Governance capability's governing plan-type deliverable, and a fourth document in the framework grounded in a control whose own subject is a named plan (`SR-2`, full) rather than the generic `-1`-family policy-and-procedures pairing — the CMP (`CM-9`), the IRP (`IR-8`), and the CP (`CP-2`) are the other three. `SR-2` has one enhancement, `SR-2(1)` (full, the SCRM team), also claimed here.
+
+This outline's construction found something the CP and IRP outlines did not: `GV-3.5`'s own Description claims the plan "consolidates rather than originates, each contributing outcome depositing into it from its own side," language nearly identical to `RC-4.1`'s and `RS-4.1`'s — but an exhaustive `SCRM`/"record...in the SCRM" substring search across the whole of the capability's other four outcomes (`GV-3.1`–`GV-3.4`, 14 activities) returned **zero matches** before this pass. Every single content-producing activity needed the citation added; this is the outline-construction-gap pattern applied to essentially a whole capability at once rather than to one or two activities.
+
+**Three kinds of correction went into this outline:**
+- **A capability-wide citation gap, fixed at the source:** `GV-3.1.1`, `GV-3.1.2`, `GV-3.2.1`, `GV-3.3.1`, `GV-3.3.2`, `GV-3.4.1`, `GV-3.4.2`, and `GV-3.4.4` each produce content `GV-3.5`'s own Description names by name (vendor assessment questions and tiering criteria, contract clause standards, the risk assessment method and dependency picture, sourcing/inspection/firmware verification requirements) but carried no citation back to the SCRM anywhere in their own text. All eight fixed in `11-saber-governance.md`.
+- **A real scope omission, closed by tightening the governing outcome's own Description:** `GV-3.5`'s Description named "sourcing, inspection, and firmware verification requirements" but never disposal, even though the capability's own opening paragraph describes `GV-3.4` as covering the component's life "from sourcing through disposal," and `GV-3.4.5: Component Disposal and Sanitization Verification` is exactly the kind of decide-once narrative policy the rest of the bundle is made of. `GV-3.5`'s Description and `GV-3.5.1`'s Description were both extended to name it, and `GV-3.4.5` itself was given the same citation fix as the eight above.
+- **A genuine misattribution, corrected in the inventory rather than the source:** the per-device firmware version/source/verification-result record `GV-3.4.4` produces is written, by that activity's own Supplemental Guidance, into "the same device inventory the Device and Infrastructure domain's Secure OT/Legacy Device Baselines tracks... rather than a second inventory maintained by this capability." The prior inventory's SCRM `Includes:` line nonetheless listed "Firmware Provenance Record" as SCRM content. That line has been corrected: the SCRM narrative draws the sourcing-and-verification *requirement* `GV-3.4.4` now cites, not the per-device record, which stays attributed to Device and Infrastructure.
+
+`GV-3.1.3: Vendor Assessment Findings Remediation Tracking` and `GV-3.3.3: Supply Chain Risk Finding Remediation Tracking` were checked and correctly excluded from the narrative body on the decide-once-vs-record test — both are continuous tracking registers with an owner/date/status shape, not one-time decisions — and pulled into the appendix as pointers instead. `GV-3.3.1`'s own completed risk-assessment report was split the same way `RC-1.5.2`'s policy tiers and the KMP's algorithm baseline were: the narrative body carries the assessment *methodology and scoring scale* `GV-3.3.1` now cites into the SCRM, while the periodic assessment report itself — already labeled "(report)" in the framework's own flat inventory — is an appendix pointer, not template content.
+
+**This outline mirrors `SCRM-TEMPLATE.md`'s thematic structure rather than the framework's own capability → outcome → activity nesting**, the same choice made for the other nine templates. The 10 in-domain content items group into **6 thematic sections**, plus an appendix for the clause library's full text, the dependency map itself, and the three registers/reports that stay outside the narrative body. `GV-3.5.1`'s plan-authoring/consolidation clause and marking requirement, `GV-3.5.2`'s review and distribution, and `GV-3.5.3`'s periodic revision are handled the way `RC-4.1.1`–`.3` and `RS-4.1.1`–`.3` are for the CP and IRP: referenced from Document Control, Approval, and Periodic Review and Revision rather than as numbered thematic sections, since they are the plan-production mechanism rather than content it originates — except the SCRM team itself, a genuine narrative determination `GV-3.5.1` makes, which gets its own section below. See `SCRM-TEMPLATE.md` for the full reasoning; the tree below reflects it.
+
+```
+Supply Chain Risk Management Plan (SCRM)
+├── 1. SCRM Team and Roles (GV-3.5.1)
+├── 2. Vendor Assessment and Risk Tiering (GV-3.1.1, GV-3.1.2)
+├── 3. Contract Security Requirements (GV-3.2.1)
+├── 4. Supply Chain Risk Assessment and Dependency Mapping (GV-3.3.1, GV-3.3.2)
+├── 5. Sourcing, Inspection, and Firmware Provenance (GV-3.4.1, GV-3.4.2, GV-3.4.4)
+├── 6. Component Disposal and Sanitization (GV-3.4.5)
+└── Appendix: Reference Data and Live Registers
+    ├── Standard Security Clause Library, full text (GV-3.2.1)
+    ├── Critical Component/Vendor Dependency Map (GV-3.3.2)
+    ├── Vendor Assessment Findings Register (GV-3.1.3)
+    ├── Supply Chain Risk Finding Register (GV-3.3.3)
+    ├── Software/Hardware Supply Chain Risk Assessment, completed report (GV-3.3.1)
+    └── Note: the per-device Firmware Provenance Record (GV-3.4.4) is Device and Infrastructure's, not SCRM's — see the misattribution finding above
+```
+
+---
+
 ## Full Inventory (Unfiltered)
 
 Everything the consolidated list above rolled up or excluded, in the same detail as before — every dashboard, registry, log, and technical artifact, organized by domain with no filtering.
@@ -705,7 +739,7 @@ Incident Response Plan (IRP) · Cloud Platform-Native Incident Response Runbooks
 Contingency Plan (CP) · Contingency Roster and Contact Information · Contingency Information Sharing and Disclosure Procedures · Backup Coverage Baseline · Backup Coverage Gap Analysis · OT Asset Firmware and Configuration Version Archive · OT Backup Restoration Coordination Agreement · Backup Policy Definition/Scope-Retention Standard · Backup Immutability/Retention-Lock Configuration · Backup Geographic Redundancy Configuration · Backup/DR Posture Dashboard · Backup Policy/Retention Compliance Report · Destructive Backup Operation Request Record · RTO/RPO Determination per Criticality Tier · Recovery Testing Strategy · DR Exercise Findings Log · Alternate Processing/Work Site Agreement · Alternate Telecommunications Service Agreement · Manual Operational Procedure Documentation · Fallback Trigger Criteria and Activation Authority Document
 
 ### Governance (GV)
-Security Architecture and Design Document (SADD) · Security Implementation Plan · System Security Plan (SSP) · Information Categorization and Selection Checklist (ITCSC) · System Validation Letter · System Interconnection Agreements (ISA/MOU/MOA) · Authorization to Operate (ATO) Package · Body of Evidence (BOE) · Security Controls Traceability Matrix (SCTM) · Risk-Based Reauthorization Trigger Criteria · Periodic Authorization Status Report · Security Policy Framework · Policy-to-Control Mapping · Policy Taxonomy and Scope/Applicability Statements · Responsibility Matrix (RACI) · ISSO/ISSM Appointment Letters · Appointment Letter Register · Governance and Steering Committee Charter · Governance Decision/Action Item Log · Security Program Metrics/Posture Dashboard · Configuration Control Board (CCB) Charter · Board Decision and Escalation Log · Zero Trust Maturity Assessment · Zero Trust Roadmap · Policy Repository · Policy-as-Code · Policy Exception Register · Exception Trend Report · Training Completion Records · Rules of Behavior and Acceptable Use Policy · User Acknowledgment Record · Supply Chain Risk Management Plan (SCRM) · Vendor Security Questionnaire/Assessment · Vendor Assessment Findings Register · Standard Security Clause Library · Software/Hardware Supply Chain Risk Assessment · Critical Component/Vendor Dependency Map · Supply Chain Risk Finding Register · Trusted Supplier and Authorized Reseller Sourcing Requirements · Firmware Provenance Record · Component Disposal and Sanitization Verification · AI/ML Use Case Inventory · Risk Tiering Methodology and Criteria · AI Program Architecture and Trust Zone Map · MITRE ATLAS Program-Level Threat Ranking · Responsible AI Policy · Principle-to-Control Mapping (AI) · AI/ML Governance Review Board Charter · Review Board Decision/Condition Tracking Record · AI/ML Governance Posture Report · AI/ML Regulatory/Framework Requirement Map and Gap Analysis · Control-to-Requirement Traceability Record (AI) · AI/ML Vendor/Model Risk Escalation and Remediation Register
+Security Architecture and Design Document (SADD) · Security Implementation Plan · System Security Plan (SSP) · Information Categorization and Selection Checklist (ITCSC) · System Validation Letter · System Interconnection Agreements (ISA/MOU/MOA) · Authorization to Operate (ATO) Package · Body of Evidence (BOE) · Security Controls Traceability Matrix (SCTM) · Risk-Based Reauthorization Trigger Criteria · Periodic Authorization Status Report · Security Policy Framework · Policy-to-Control Mapping · Policy Taxonomy and Scope/Applicability Statements · Responsibility Matrix (RACI) · ISSO/ISSM Appointment Letters · Appointment Letter Register · Governance and Steering Committee Charter · Governance Decision/Action Item Log · Security Program Metrics/Posture Dashboard · Configuration Control Board (CCB) Charter · Board Decision and Escalation Log · Zero Trust Maturity Assessment · Zero Trust Roadmap · Policy Repository · Policy-as-Code · Policy Exception Register · Exception Trend Report · Training Completion Records · Rules of Behavior and Acceptable Use Policy · User Acknowledgment Record · Supply Chain Risk Management Plan (SCRM) · SCRM Team and Roles · Vendor Security Questionnaire/Assessment Process · Vendor Risk Tiering Criteria · Vendor Assessment Findings Register · Standard Security Clause Library · Supply Chain Risk Assessment Methodology · Software/Hardware Supply Chain Risk Assessment · Critical Component/Vendor Dependency Mapping Methodology · Critical Component/Vendor Dependency Map · Supply Chain Risk Finding Register · Trusted Supplier and Authorized Reseller Sourcing Requirements · Counterfeit and Tamper Detection Indicator Set · Firmware Sourcing-and-Verification Requirement · Firmware Provenance Record · Component Disposal and Sanitization Policy · Component Disposal and Sanitization Verification · AI/ML Use Case Inventory · Risk Tiering Methodology and Criteria · AI Program Architecture and Trust Zone Map · MITRE ATLAS Program-Level Threat Ranking · Responsible AI Policy · Principle-to-Control Mapping (AI) · AI/ML Governance Review Board Charter · Review Board Decision/Condition Tracking Record · AI/ML Governance Posture Report · AI/ML Regulatory/Framework Requirement Map and Gap Analysis · Control-to-Requirement Traceability Record (AI) · AI/ML Vendor/Model Risk Escalation and Remediation Register
 
 ### Risk (RK)
 Risk Assessment Methodology · Risk Appetite and Tolerance Statement · Tolerance-to-Acceptance-Authority Tier Mapping · Risk Register · Enterprise Risk Posture Dashboard · Security Assessment Plan · Security Assessment Report (SAR) · Risk Assessment Report (RAR) · Plan of Action and Milestones (POA&M) · Emerging Technology Watch List · Threat Intelligence Program Charter · Threat Actor/Campaign Tracking Register · Threat Landscape Assessment Report · Enterprise Remediation Ranking Model · Business Impact Analysis (BIA)
@@ -735,7 +769,7 @@ These are the artifacts nearly every other entry in this inventory ultimately fe
 | **Incident Response Plan (IRP)** | Response (RS-4) | Team structure/authorities, resourcing and management support, reportable-incident definitions and deadlines, severity model, evidence-handling and retention terms, OT/safety-critical containment rules, automated-response approval workflow, spillage notification paths, response metrics definitions, lessons-learned review framework; also the recording destination for Detection's anomaly alert triage and escalation workflow, since Detection has no governing plan of its own |
 | **Contingency Plan (CP)** | Recovery (RC-4) | Essential functions, critical assets, contingency roster and contact information, RTO/RPO and restoration priorities, coverage baseline, backup policy and protection, tested restoration procedures, manual fallbacks, alternate site/telecom arrangements, coordination and information-sharing procedures |
 | **Continuous Monitoring Plan (ConMon)** | Compliance (CO-2) | Metrics, monitoring/assessment frequencies, security-status reporting cadence and recipients, assessment procedures; AO-approved |
-| **Supply Chain Risk Management Plan (SCRM)** | Governance (GV-3) | Vendor assessment criteria, contract clause standards, critical-dependency mapping, sourcing/inspection/firmware requirements |
+| **Supply Chain Risk Management Plan (SCRM)** | Governance (GV-3) | SCRM team and roles, vendor assessment criteria and risk tiering, contract clause standards, supply chain risk assessment methodology, critical-dependency mapping, sourcing/inspection/firmware-verification/disposal requirements |
 | **Security Architecture and Design Document (SADD)** | Governance (GV-5) | RMF "Step 2.5" design artifact — the SABER's own primary output, grouping tailored controls into subsystems and architecture decisions |
 | **Security Implementation Plan** | Governance (GV-5) | The tool/product/service chosen to implement each SADD outcome, environment tailoring, accountable team, rollout sequence |
 | **System Security Plan (SSP)** | Governance (GV-5) | System boundary/context, role holders, information types, categorization, baseline/overlays, per-control implementation statements |
@@ -1255,14 +1289,21 @@ These are the artifacts nearly every other entry in this inventory ultimately fe
 
 **GV-3: Third-Party and Supply Chain Governance**
 - **Supply Chain Risk Management Plan (SCRM)** — see cross-cutting table above
-- Vendor Security Questionnaire/Assessment (instrument)
+- SCRM Team and Roles (in SCRM)
+- Vendor Security Questionnaire/Assessment Process (in SCRM)
+- Vendor Risk Tiering Criteria (in SCRM)
 - Vendor Assessment Findings Register
-- Standard Security Clause Library
+- Standard Security Clause Library (in SCRM)
+- Supply Chain Risk Assessment Methodology (in SCRM)
 - Software/Hardware Supply Chain Risk Assessment (report)
+- Critical Component/Vendor Dependency Mapping Methodology (in SCRM)
 - Critical Component/Vendor Dependency Map
 - Supply Chain Risk Finding Register
-- Trusted Supplier and Authorized Reseller Sourcing Requirements
-- Firmware Provenance Record
+- Trusted Supplier and Authorized Reseller Sourcing Requirements (in SCRM)
+- Counterfeit and Tamper Detection Indicator Set (in SCRM)
+- Firmware Sourcing-and-Verification Requirement (in SCRM)
+- Firmware Provenance Record *(recorded in Device and Infrastructure's device inventory, not SCRM — see the SCRM outline's misattribution finding)*
+- Component Disposal and Sanitization Policy (in SCRM)
 - Component Disposal and Sanitization Verification (record)
 
 **GV-4: AI/ML Governance**
