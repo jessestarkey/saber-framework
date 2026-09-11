@@ -83,7 +83,7 @@ Every inventory/register/catalog is rolled up under the plan or compendium it mo
 - **Security Controls Traceability Matrix (SCTM)**
 - **Periodic Authorization Status Report**
 - **Governance Program Charter** *(proposed compendium)*
-    - *Includes:* Security Policy Framework (+ Policy-to-Control Mapping, Policy Taxonomy and Scope/Applicability Statements), Responsibility Matrix (RACI), Governance and Steering Committee Charter (+ ISSO/ISSM Appointment Letters, Appointment Letter Register), Configuration Control Board (CCB) Charter, Zero Trust Maturity Assessment, Zero Trust Roadmap, Rules of Behavior and Acceptable Use Policy
+    - *Includes:* Security Policy Framework (+ Policy-to-Control Mapping, Policy Taxonomy and Scope/Applicability Statements, Policy Drafting/Review/Retirement Workflow), Governance Roles and Responsibilities (+ Responsibility Matrix (RACI), ISSO/ISSM Appointment Letters and Register), Governance and Steering Committee Charter, Configuration Control Board (CCB) Charter, Policy Exception Approval Workflow, Zero Trust Maturity Assessment and Roadmap, Rules of Behavior and Acceptable Use Policy
 - **Supply Chain Risk Management Plan (SCRM)**
     - *Includes:* Vendor Assessment Findings Register, Critical Component/Vendor Dependency Map, Supply Chain Risk Finding Register, Firmware Provenance Record, Software/Hardware Supply Chain Risk Assessment
 - **AI/ML Governance Charter** *(proposed compendium — the Posture Report becomes this same document's own periodically-refreshed closing section rather than a separate file)*
@@ -638,6 +638,37 @@ Contingency Plan (CP)
 ├── 5. Restoration Testing and Manual/Degraded-Mode Fallback (RC-3.2.1, RC-3.5.1, RC-3.5.3)
 ├── 6. Alternate Site and Telecommunications Arrangements (RC-3.4.1, RC-3.4.2, RC-4.1.1)
 └── 7. Coordination with Related Plans and Information Sharing (RC-4.1.1, RC-4.1.5)
+```
+
+---
+
+## Governance Program Charter Document Outline
+
+A proposed table of contents for the Governance Program Charter — architecturally different from the other nine outlines above, worth stating plainly before the tree: this compendium is not grounded in any single NIST control the way the AMP is in AC-1 or the IRP is in IR-8. It is marked *(proposed compendium)* in the Consolidated Document List precisely because it has no SABER-native title at all; a full-file search of `11-saber-governance.md` for "Governance Program Charter" and "compendium" returns zero matches. Every ingredient below keeps its own independent NIST Control Mapping (PM-1, PM-2, PM-29, PM-6, CM-3, PL-4, or none at all for the Zero Trust and Exception Management outcomes, both explicitly left unmapped in their own source text) — grouping them into one document is a pure authoring convenience for the audience that reads governance-level policy and charter material, the same document-management choice layered on top of the framework that the AI/ML Governance Charter makes for its own audience. Because nothing in the source text anticipates this compendium, there were no "record this in the Governance Program Charter" citations to find or fix, and no outcome-level text to correct for overclaiming — the entire exercise here is scope and grouping, not framework correction.
+
+**Two kinds of scope decision went into this outline:**
+- **Two missed-contributor items were added**, each flagged because leaving them out looked like an inconsistency rather than a deliberate boundary: `GV-2.1: Policy Lifecycle Management`'s three narrative activities (drafting workflow, review cadence, retirement process) are decide-once content that governs how every policy in the framework — including this compendium's own six original ingredients — gets authored and kept current, so they join `GV-1.1`'s Security Policy Framework in Section 1. `GV-2.2.1: Exception Request and Risk-Based Approval Workflow` names the approval-tier criteria for granting a policy exception; its siblings (the register, the trend report) were already correctly treated as reference data, which made leaving the workflow itself out of the bundle look like an oversight rather than a choice, so it becomes its own Section 5.
+- **One item was regrouped, not added or removed:** the inventory's Consolidated Document List nests ISSO/ISSM Appointment Letters under the Governance and Steering Committee item, but `GV-1.3`'s own Description ties the letters to conferring the roles `GV-1.2`'s responsibility matrix defines, not to committee membership. This outline and `GOVERNANCE-PROGRAM-CHARTER-TEMPLATE.md` group them with Roles and Responsibilities instead; the Consolidated Document List above has been updated to match.
+
+`GV-2.3: Security Awareness and Training Program` was checked and excluded: its narrative activities are decide-once documentation, but the population they bind is "every person with access," not governance leadership, which fails the audience test the rest of this compendium is built on. `GV-3` (SCRM), `GV-4` (AI/ML Governance, routed to its own separate proposed compendium), and `GV-5` (the RMF/JSIG-named authorization-package chain) were each checked and correctly excluded on the inventory's own stated rules.
+
+**Six of the seven source outcomes each produce a log, register, or dashboard the charter's narrative content should point at rather than embed**, the same appendix pattern the other nine templates use: the Governance Decision/Action Item Log and Security Program Metrics/Posture Dashboard from the Steering Committee, the Board Decision and Escalation Log from the CCB, the Exception Register and Trend Report from Exception Management, and the User Acknowledgment Record from Rules of Behavior. The Appointment Letter Register is the one exception kept in the narrative body rather than the appendix — it is a state-of-position register ("who currently holds a role right now"), not an event stream, the same distinction the inventory's own Consolidated Document List draws between records and logs.
+
+```
+Governance Program Charter
+├── 1. Purpose, Scope, and Policy Framework (GV-1.1.1, GV-1.1.2, GV-1.1.3, GV-2.1.1, GV-2.1.2, GV-2.1.3)
+├── 2. Governance Roles, Responsibilities, and Appointments (GV-1.2.1, GV-1.2.2, GV-1.2.3, GV-1.3.1, GV-1.3.2, GV-1.3.3)
+├── 3. Security Governance and Steering Committee (GV-1.4.1, GV-1.4.2)
+├── 4. Configuration Control Board (GV-1.5.1, GV-1.5.2)
+├── 5. Policy Exception Authority (GV-2.2.1)
+├── 6. Zero Trust Maturity and Roadmap (GV-1.6.1, GV-1.6.2, GV-1.6.3)
+├── 7. Rules of Behavior and Acceptable Use (GV-2.4.1, GV-2.4.3)
+└── Appendix: Reference Data and Live Registers
+    ├── Governance Decision/Action Item Log (GV-1.4.3)
+    ├── Security Program Metrics/Posture Dashboard (GV-1.4.4)
+    ├── Board Decision and Escalation Log (GV-1.5.3)
+    ├── Policy Exception Register and Trend Report (GV-2.2.2, GV-2.2.3)
+    └── User Acknowledgment Record (GV-2.4.2)
 ```
 
 ---
