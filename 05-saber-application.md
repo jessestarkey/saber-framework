@@ -3837,7 +3837,7 @@ The alert routes into the Operate pillar's incident handling rather than into a 
 
 #### AP-5.4.1: Stale/Orphaned Image Detection and Cleanup
 
-**Description:** Identify images that no running deployment or tagged release references and that fall outside the retention window, and delete them on a scheduled basis once no rollback target depends on them.
+**Description:** For a repository with no retention window yet on record, decide the window and the minimum rollback depth, drawing the depth from Application Rollback, Progressive Delivery, and Feature Flag Governance's recovery-path requirement, and document both in the ASP; identify images that no running deployment or tagged release references and that fall outside the window on record, and delete them on a scheduled basis once no rollback target depends on them.
 
 **Control Type:** Technical
 

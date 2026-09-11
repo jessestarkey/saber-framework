@@ -762,7 +762,7 @@ In an Air-Gapped/Isolated deployment only the on-premises effective-permissions 
 
 #### ID-1.8.3: Orphaned and Dormant Account Remediation
 
-**Description:** Detect accounts with no valid owner or no recent activity and disable or remove them on a defined cadence to shrink the standing attack surface of unused credentials.
+**Description:** Define the inactivity threshold and detection cadence at which an account is considered dormant, and document them in the AMP; detect accounts with no valid owner or no recent activity against that threshold and disable or remove them on the defined cadence to shrink the standing attack surface of unused credentials.
 
 **Control Type:** Technical
 
@@ -2510,7 +2510,7 @@ Control Type is Process because what this activity delivers is a documented work
 
 #### ID-3.7.1: Default Credential Remediation
 
-**Description:** Inventory the OT and legacy devices that ship with vendor-default or well-known credentials, replace each default credential with a unique managed one, and document the remediated devices and any that cannot be changed in the AMP.
+**Description:** Inventory the OT and legacy devices that ship with vendor-default or well-known credentials, replace each default credential with a unique managed one, and record the remediated devices and any that cannot be changed.
 
 **Control Type:** Technical
 
@@ -3237,7 +3237,7 @@ It is Process rather than Technical because the inspection is performed by peopl
 
 #### ID-4.6.1: Emergency Access Account Creation
 
-**Description:** Provision the minimal set of break-glass emergency accounts and seal their credentials under split-knowledge, out-of-band custody whose retrieval path does not depend on the primary identity platform (a hardware token or printed credential held in a safe under two-person control, or a vault instance authenticating against an independent local path), and document each account's purpose, custodians, sealed-custody arrangement, and retrieval procedure in the AMP.
+**Description:** Provision the minimal set of break-glass emergency accounts and seal their credentials under split-knowledge, out-of-band custody whose retrieval path does not depend on the primary identity platform (a hardware token or printed credential held in a safe under two-person control, or a vault instance authenticating against an independent local path), and record each account's purpose, custodians, sealed-custody arrangement, and retrieval procedure.
 
 **Control Type:** Technical
 
@@ -3331,7 +3331,7 @@ The Automate tag is withheld because what this activity delivers is a standing a
 
 #### ID-4.6.5: Emergency Account Testing and Maintenance Procedures
 
-**Description:** Periodically exercise each emergency account and its documented break-glass procedure to confirm the credentials still function and the path is executable, rotate the credentials after every real or test use, and document the test cadence and results in the AMP.
+**Description:** Periodically exercise each emergency account and its documented break-glass procedure to confirm the credentials still function and the path is executable, rotate the credentials after every real or test use, document the test cadence in the AMP, and record the results of each test.
 
 **Control Type:** Process
 

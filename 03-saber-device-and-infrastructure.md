@@ -1183,7 +1183,7 @@ Unlike the cloud-only Cloud Platform Services Secure Baselines, this activity ap
 
 #### DI-3.5.1: OT/ICS Vendor Hardening Guide Adoption
 
-**Description:** Adopt and document the OT and ICS device vendors' own published, device- and model-specific hardening guides as the authoritative secure baseline for each OT and legacy device that can be configured directly, in place of the generic CIS and STIG benchmarks the IT-asset baselines derive from.
+**Description:** Adopt and document the OT and ICS device vendors' own published, device- and model-specific hardening guides as the authoritative secure baseline for each OT and legacy device that can be configured directly, in place of the generic CIS and STIG benchmarks the IT-asset baselines derive from, and record the adopted guides in the CMP.
 
 **Control Type:** Documentation
 
@@ -1205,7 +1205,7 @@ It covers only the configurable subset of the asset class (the devices that can 
 
 #### DI-3.5.2: Compensating Control Baseline Definition
 
-**Description:** For the OT and legacy devices that cannot be hardened or configured directly at all, define and document the baseline of compensating controls required around each device (network-layer isolation, gateway-based protection, and passive monitoring) that stands in for the device-level baseline the device itself cannot support.
+**Description:** For the OT and legacy devices that cannot be hardened or configured directly at all, define and document the baseline of compensating controls required around each device (network-layer isolation, gateway-based protection, and passive monitoring) that stands in for the device-level baseline the device itself cannot support, and record the baseline in the CMP.
 
 **Control Type:** Documentation
 
@@ -1227,7 +1227,7 @@ It draws on the compensating-control mechanisms other outcomes already implement
 
 #### DI-3.5.3: Firmware Version and Patch-Level Baseline Tracking
 
-**Description:** Establish and maintain the approved firmware version and patch level for each OT and legacy device model as a documented baseline, so that downstream drift and compliance monitoring has a known-good version standard to check actual devices against, distinct from applying the patches themselves.
+**Description:** Establish and maintain the approved firmware version and patch level for each OT and legacy device model as a documented baseline, so that downstream drift and compliance monitoring has a known-good version standard to check actual devices against, distinct from applying the patches themselves, and record the baseline in the CMP.
 
 **Control Type:** Documentation
 

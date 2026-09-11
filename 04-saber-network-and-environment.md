@@ -53,7 +53,7 @@ It is the standing enforcement platform itself rather than a pipeline-integrated
 
 #### NE-1.1.2: Firewall Standardization and Routing Management
 
-**Description:** Define and document the approved firewall ruleset and routing configuration baseline that network devices must conform to, and record it as the network-infrastructure standard the enforcement and drift-detection layers measure against.
+**Description:** Define and document the approved firewall ruleset and routing configuration baseline that network devices must conform to, record it as the network-infrastructure standard the enforcement and drift-detection layers measure against, and document the baseline in the CMP.
 
 **Control Type:** Documentation
 
@@ -428,7 +428,7 @@ It is the standing isolated network itself rather than a pipeline-integrated sca
 
 #### NE-1.5.1: Communication Requirements Mapping
 
-**Description:** Map the workload-to-workload and application-to-application communication each system legitimately requires, and record it as the approved-flow baseline the allow and deny rules are derived from.
+**Description:** Map the workload-to-workload and application-to-application communication each system legitimately requires, record it as the approved-flow baseline the allow and deny rules are derived from, and document the baseline in the CMP.
 
 **Control Type:** Documentation
 
@@ -2106,7 +2106,7 @@ It is the standing diode hardware itself rather than a pipeline-integrated scan 
 
 #### NE-2.9.3: Allowed Data Flow/Protocol Definition
 
-**Description:** Define the specific data types, files, and protocols permitted to traverse the gateway in the sanctioned direction, deny everything else, and record the permitted one-way flows as the required information-type separations the diode enforces.
+**Description:** Define the specific data types, files, and protocols permitted to traverse the gateway in the sanctioned direction, deny everything else, record the permitted one-way flows as the required information-type separations the diode enforces, and document the definition in the CMP.
 
 **Control Type:** Documentation
 

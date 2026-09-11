@@ -209,7 +209,7 @@ Carrying the answers forward is what lets Privacy Requirement Derivation from Da
 
 #### AI-1.2.1: Privacy Requirement Derivation from Data Classification and Regulatory Scope
 
-**Description:** Determine which regulatory regimes and data categories apply to the datasets and inference inputs in scope, and derive from the Data domain's assigned classifications a numbered set of privacy requirements the ML system must satisfy.
+**Description:** Determine which regulatory regimes and data categories apply to the datasets and inference inputs in scope, derive from the Data domain's assigned classifications a numbered set of privacy requirements the ML system must satisfy, and document the requirements in the AISP.
 
 **Control Type:** Documentation
 
@@ -231,7 +231,7 @@ Purpose compatibility is the question most often skipped: a dataset the program 
 
 #### AI-1.2.2: Differential Privacy/Anonymization Requirement Definition
 
-**Description:** Specify which de-identification technique applies to each data category in scope, whether removal or masking of direct identifiers, generalization, or differential privacy, and state the parameters and the utility floor the chosen technique has to meet.
+**Description:** Specify which de-identification technique applies to each data category in scope, whether removal or masking of direct identifiers, generalization, or differential privacy, state the parameters and the utility floor the chosen technique has to meet, and document the requirement in the AISP.
 
 **Control Type:** Documentation
 
@@ -562,7 +562,7 @@ Serialization format is a related exposure the hash does not address, since a ch
 
 #### AI-1.6.1: Robustness Requirement Derivation from Threat Model and Use Case Criticality
 
-**Description:** Derive the robustness properties the model must exhibit from the threats AI Threat Modeling identified and from an assessment of how much the mission depends on that model's output being correct.
+**Description:** Derive the robustness properties the model must exhibit from the threats AI Threat Modeling identified and from an assessment of how much the mission depends on that model's output being correct, and document the required properties in the AISP.
 
 **Control Type:** Documentation
 
