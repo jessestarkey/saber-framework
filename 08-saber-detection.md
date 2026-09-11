@@ -773,7 +773,7 @@ It is Level 2 because the mandatory OT detection floor is met by the passive mon
 
 #### DE-1.7.3: Anomaly Alert Triage and Escalation Workflow
 
-**Description:** Define the workflow that triages each network and OT anomaly, naming the network and control engineers who must participate in adjudicating one, the evidence collected at triage rather than at escalation, and the criteria that promote a triaged anomaly to an incident.
+**Description:** Define the workflow that triages each network and OT anomaly, naming the network and control engineers who must participate in adjudicating one, the evidence collected at triage rather than at escalation, and the criteria that promote a triaged anomaly to an incident, and document the triage workflow and promotion criteria in the IRP.
 
 **Control Type:** Process
 

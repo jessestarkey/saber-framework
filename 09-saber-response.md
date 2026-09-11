@@ -172,7 +172,7 @@ IR-2(1) is not claimed here, the simulated events it names being delivered throu
 
 #### RS-1.2.3: AI Incident Escalation Path and Model Owner Accountability
 
-**Description:** Name the model owner as the accountable role for a model implicated in an incident, extend the response team's escalation path to route an AI-specific incident to the Manage pillar's AI/ML Governance Review Board at the severity threshold the domain's severity model sets, and record the external reporting triggers an AI incident carries beyond the program's standing regulatory obligations.
+**Description:** Name the model owner as the accountable role for a model implicated in an incident, extend the response team's escalation path to route an AI-specific incident to the Manage pillar's AI/ML Governance Review Board at the severity threshold the domain's severity model sets, record the external reporting triggers an AI incident carries beyond the program's standing regulatory obligations, and document the escalation path and accountability role in the IRP.
 
 **Control Type:** Process
 
@@ -193,6 +193,30 @@ IR-2(1) is not claimed here, the simulated events it names being delivered throu
 Routing to the governance board rather than to the response team's own leadership is the substantive difference from the sibling activity: an AI incident routinely raises a disposition question, whether a model is retired, retrained, or fielded with a narrowed use case, that sits with the body holding that authority rather than with the incident commander, whose authority ends at containment and eradication.
 
 External reporting triggers specific to an AI incident are recorded here rather than folded into the sibling capability's Regulatory/AO Incident Reporting Workflow and Timelines activity, since the AO's expectations for an AI failure mode are a determination the AI/ML Governance Review Board carries to the AO under JSIG rather than a reporting deadline discovered independently.
+
+#### RS-1.2.4: Response Capability Resourcing and Management Support
+
+**Description:** Determine the staffing level, on-call coverage capacity, and tooling and platform budget the response capability requires to sustain the coverage the team structure commits to and the cadence the training program repeats on, secure management's endorsement of that determination as a standing commitment rather than a one-time budget line, and document the resourcing determination and management support commitment in the IRP.
+
+**Control Type:** Process
+
+**Cross-Cutting Discipline:** None
+
+**Maturity Model:** Level 1 (Mandatory, required for ATO)
+
+**ConMon Activity:** Periodic (Annual)
+
+**Level of Effort:** Low
+
+**Cost:** One-Time: Low; Recurring: Low
+
+**Time Estimation:** Short-term (1–3 months)
+
+**Supplemental Guidance:** This activity carries no independent citation, existing to make the determination IR-8a's resources and management support element asks the plan to state; the base IR-8 obligation is carried in full by the domain's Incident Response Plan (IRP) outcome, which authors the plan and draws this activity in as one of its sources the same way it draws in the sibling Organize Team Structure activity for the plan's structural element.
+
+The staffing level and on-call coverage capacity are set against the roster the sibling Organize Team Structure activity's coverage commitment requires and the cadence the sibling Develop Team Training activity repeats training on, rather than determined independently, and the same determination states the tooling and platform budget the team's runbooks and detection dependencies assume are funded.
+
+Management's endorsement is captured as a standing commitment revisited on the outcome's review cycle rather than a one-time approval, since a response capability funded once and never revisited is the gap an assessor finds when the roster the IRP describes has grown past the budget that was last approved for it.
 
 ### RS-1.3: Incident Response Plan Testing and Exercises
 
@@ -848,7 +872,7 @@ This store is deliberately not the centralized audit log repository the Detectio
 
 #### RS-2.3.4: Compliance and Legal Requirements
 
-**Description:** Determine with program counsel, the PSO, and the AO how long each class of evidence must be held, what triggers a legal hold and who may release one, and what the custody record must capture, and maintain that record so every collection, access, transfer, and release of an item is bound to the identity that performed it.
+**Description:** Determine with program counsel, the PSO, and the AO how long each class of evidence must be held, what triggers a legal hold and who may release one, and what the custody record must capture, maintain that record so every collection, access, transfer, and release of an item is bound to the identity that performed it, and document the retention terms and legal-hold triggers in the IRP.
 
 **Control Type:** Documentation
 
@@ -989,7 +1013,7 @@ Bind the top tier to the reporting deadlines the sibling capability's Regulatory
 
 #### RS-2.5.2: AI Incident Type Taxonomy and Severity Mapping
 
-**Description:** Enumerate the AI-specific incident types the program's fielded models can produce, adversarial or jailbroken output, data poisoning, prompt injection exploitation, model theft, inference manipulation, PII leakage via model output, adversarial concept drift, agentic scope violation, high-risk-action approval gate bypass, and unauthorized tool-call chaining among them, map each to the severity model's tier boundaries, and embed the taxonomy in the incident ticketing system so an AI-flagged record classifies consistently regardless of who is on shift.
+**Description:** Enumerate the AI-specific incident types the program's fielded models can produce, adversarial or jailbroken output, data poisoning, prompt injection exploitation, model theft, inference manipulation, PII leakage via model output, adversarial concept drift, agentic scope violation, high-risk-action approval gate bypass, and unauthorized tool-call chaining among them, map each to the severity model's tier boundaries, embed the taxonomy in the incident ticketing system so an AI-flagged record classifies consistently regardless of who is on shift, and document the taxonomy and severity mapping in the IRP.
 
 **Control Type:** Documentation
 
@@ -1037,7 +1061,7 @@ Test the path for every tier rather than for one, since the highest tier is exer
 
 #### RS-2.5.4: Incident Response Metrics Dashboard
 
-**Description:** Build the view the security organization and program leadership read incident performance from, covering mean time to detect and to respond, open incidents by severity and by age, and adherence to the acknowledgment and reporting commitments each tier carries.
+**Description:** Build the view the security organization and program leadership read incident performance from, covering mean time to detect and to respond, open incidents by severity and by age, and adherence to the acknowledgment and reporting commitments each tier carries, and document which metrics are tracked and what each one measures in the IRP.
 
 **Control Type:** Technical
 
@@ -1136,7 +1160,7 @@ It is deliberately not tagged Automate, the framework excluding generic integrat
 
 #### RS-3.1.3: Automated Response Action Approval Workflow
 
-**Description:** Classify every automated response action by the disruption it can cause, let the low-impact ones execute unattended, and route the rest to a named approver with the incident context, a decision deadline, and a recorded outcome before the action runs.
+**Description:** Classify every automated response action by the disruption it can cause, let the low-impact ones execute unattended, route the rest to a named approver with the incident context, a decision deadline, and a recorded outcome before the action runs, and document the classification and approval workflow in the IRP.
 
 **Control Type:** Process
 
@@ -1651,7 +1675,7 @@ Reinfection inside this window is ordinarily a signal that eradication was incom
 
 #### RS-3.7.1: Lessons Learned Framework
 
-**Description:** Define the review that follows an incident, naming which severity tiers trigger one, how soon it convenes, who attends, and the blameless format it runs in, and require each review to produce findings against the detection, the procedure, and the architecture rather than against the responders.
+**Description:** Define the review that follows an incident, naming which severity tiers trigger one, how soon it convenes, who attends, and the blameless format it runs in, require each review to produce findings against the detection, the procedure, and the architecture rather than against the responders, and document the review framework in the IRP.
 
 **Control Type:** Process
 
@@ -1708,7 +1732,7 @@ Incident Response Planning is where the determinations the domain's other three 
 **NIST Control Mapping:**
 
 - **IR-1 (partial):** this outcome operationalizes the incident-response-specific procedures slice, on the reasoning the Data domain's Key Management Plan (KMP) records for SC-1 and the Identity domain's Account Management Plan (AMP) for AC-1, while the family-level policy hierarchy sits with the Manage pillar's Security Policy Framework, which is still bare. IR-1 has no enhancements in SP 800-53 Rev 5, so the base-control citation is already the maximum available specificity.
-- **IR-8 (full):** claimed full rather than partial, the exception among the framework's plan-type outcomes, because the KMP and the AMP each operationalize one slice of a policy control written far more broadly than the plan itself whereas IR-8's own subject is the incident response plan, and the three activities below cover it end to end: authoring produces the plan and the elements IR-8a enumerates (roadmap, structure, organizational fit, reportable-incident definitions, metrics, resourcing, and information sharing), review and approval satisfy IR-8a.9 and the distribution obligation in IR-8b, periodic review and revision satisfy IR-8c, and IR-8d's protection of the plan from unauthorized disclosure and modification is met by holding it under the marking, version control, and access restriction the program applies to its other authorization artifacts. Those IR-8a elements are drawn from determinations the domain's other capabilities reached, Organize Team Structure, Business Impact Classifications, Severity Scoring Model Definition, Regulatory/AO Incident Reporting Workflow and Timelines, and Compliance and Legal Requirements among them, rather than made here.
+- **IR-8 (full):** claimed full rather than partial, the exception among the framework's plan-type outcomes, because the KMP and the AMP each operationalize one slice of a policy control written far more broadly than the plan itself whereas IR-8's own subject is the incident response plan, and the three activities below cover it end to end: authoring produces the plan and the elements IR-8a enumerates (roadmap, structure, organizational fit, reportable-incident definitions, metrics, resourcing, and information sharing), review and approval satisfy IR-8a.9 and the distribution obligation in IR-8b, periodic review and revision satisfy IR-8c, and IR-8d's protection of the plan from unauthorized disclosure and modification is met by holding it under the marking, version control, and access restriction the program applies to its other authorization artifacts. Those IR-8a elements are drawn from determinations the domain's other capabilities reached rather than made here: Organize Team Structure and Response Capability Resourcing and Management Support for the structure, organizational fit, and resourcing elements, Business Impact Classifications and Severity Scoring Model Definition for the severity model, Regulatory/AO Incident Reporting Workflow and Timelines for the reportable-incident definitions, and Compliance and Legal Requirements among the rest.
 - **Declined:** IR-8 has one enhancement in Rev 5, IR-8(1), scoped to breaches involving personally identifiable information, and it is not cited because that is not what these activities produce; where the program does process such information the enhancement is a tailoring decision for the AO rather than an assumed element of this plan. IR-7 remains unclaimed at the base despite Security Contact Information's guidance leaving it available here, because the control asks for a support resource offering advice and assistance to users of the system, which a plan document describes rather than fields.
 
 **Deployment Type:**

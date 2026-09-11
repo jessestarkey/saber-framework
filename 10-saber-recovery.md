@@ -740,7 +740,7 @@ The recovery direction deserves a test of its own, since a program whose key mat
 
 #### RC-2.3.1: Immutability Configuration
 
-**Description:** Lock stored copies under a write-once, read-many retention policy for the period each criticality tier requires, choosing the platform's compliance-mode lock over a governance-mode lock the account that set it can also release, and confirm that no administrative role retains a path to shorten or remove it.
+**Description:** Lock stored copies under a write-once, read-many retention policy for the period each criticality tier requires, choosing the platform's compliance-mode lock over a governance-mode lock the account that set it can also release, confirm that no administrative role retains a path to shorten or remove it, and record the retention-lock period per tier in the CP.
 
 **Control Type:** Technical
 
@@ -764,7 +764,7 @@ Prove the property by attempting a deletion with a privileged account against a 
 
 #### RC-2.3.2: Geographic Redundancy
 
-**Description:** Replicate a copy of each critical system's backup to a facility or region far enough from the primary that no single fire, flood, power event, or regional platform outage reaches both, and set the transfer window so the secondary copy is never staler than the recovery point objective its tier was assigned.
+**Description:** Replicate a copy of each critical system's backup to a facility or region far enough from the primary that no single fire, flood, power event, or regional platform outage reaches both, set the transfer window so the secondary copy is never staler than the recovery point objective its tier was assigned, and record the placement and transfer-window arrangements in the CP.
 
 **Control Type:** Technical
 
@@ -1076,7 +1076,7 @@ Findings route by what they change rather than all into the CP: a missed objecti
 
 #### RC-3.4.1: Alternate Processing/Work Site Designation and Agreement
 
-**Description:** Select and contract the alternate processing and work sites with priority-of-service provisions and a stated activation window, stage the equipment, connectivity, capacity, and access the essential functions require so that operations can begin there rather than be arranged there, and analyze what would render the site unreachable during an area-wide event.
+**Description:** Select and contract the alternate processing and work sites with priority-of-service provisions and a stated activation window, stage the equipment, connectivity, capacity, and access the essential functions require so that operations can begin there rather than be arranged there, analyze what would render the site unreachable during an area-wide event, and record the site and agreement arrangements in the CP.
 
 **Control Type:** Process
 
@@ -1102,7 +1102,7 @@ Preparation for use extends to the things nobody inventories: workstation images
 
 #### RC-3.4.2: Alternate Telecommunications Service Agreement and Redundancy
 
-**Description:** Contract an alternate telecommunications service sized for the essential functions, confirm that its physical path, carrier, and building entry share no failure domain with the primary, require both providers to hold their own contingency plans, and fail production traffic onto the alternate on a defined cycle to prove it carries the load.
+**Description:** Contract an alternate telecommunications service sized for the essential functions, confirm that its physical path, carrier, and building entry share no failure domain with the primary, require both providers to hold their own contingency plans, fail production traffic onto the alternate on a defined cycle to prove it carries the load, and record the agreement and circuit arrangements in the CP.
 
 **Control Type:** Technical
 
@@ -1154,7 +1154,7 @@ In an air-gapped enclave the obligation applies to the transport between the pri
 
 #### RC-3.5.1: Manual Operational Procedure Documentation
 
-**Description:** Write, for each mission-critical process, the procedure that carries it without its supporting systems, naming the inputs to be captured by hand, the approvals that substitute for automated ones, the limits of what can be done in that mode, and the reconciliation that returns the manual record to the system when it comes back.
+**Description:** Write, for each mission-critical process, the procedure that carries it without its supporting systems, naming the inputs to be captured by hand, the approvals that substitute for automated ones, the limits of what can be done in that mode, and the reconciliation that returns the manual record to the system when it comes back, and record the procedures in the CP.
 
 **Control Type:** Documentation
 
@@ -1230,12 +1230,12 @@ A determination nobody can find during the outage was not really made, and the t
 
 ### RC-4.1: Contingency Plan (CP)
 
-**Description:** A disruption in progress is the worst available moment to discover that the restoration order was never agreed, that the contingency contact list predates two reorganizations, or that the alternate site agreement says nothing about who declares it activated. Author the contingency plan (CP) as the Recovery domain's governing plan-type deliverable, consolidating the essential mission functions and the critical assets supporting them, the recovery objectives and restoration priorities per tier, the contingency roles and their contact information, the coverage baseline and backup policy standard, the tested restoration procedures and manual fallbacks with the conditions that trigger them, the alternate storage, processing, and telecommunications arrangements and the terms for transferring functions to them, the coordination with related plans and external service providers, and the circumstances under which the program would not return to the primary site at all. Approve it, distribute it to the contingency personnel and organizational elements it names, hold it under the marking and access restriction its content requires, and revise it as the determinations feeding it change: it is where every outcome in this domain that recorded a figure, a schedule, or a procedure in the CP has been depositing it.
+**Description:** A disruption in progress is the worst available moment to discover that the restoration order was never agreed, that the contingency contact list predates two reorganizations, or that the alternate site agreement says nothing about who declares it activated. Author the contingency plan (CP) as the Recovery domain's governing plan-type deliverable, consolidating the essential mission functions and the critical assets supporting them, the recovery objectives and restoration priorities per tier, the contingency roles and their contact information, the coverage baseline and backup policy standard, the tested restoration procedures and manual fallbacks with the conditions that trigger them, the alternate storage, processing, and telecommunications arrangements and the terms for transferring functions to them, the coordination with related plans and external service providers, the terms under which contingency information may be shared with an external party during a disruption, and the circumstances under which the program would not return to the primary site at all. Approve it, distribute it to the contingency personnel and organizational elements it names, hold it under the marking and access restriction its content requires, and revise it as the determinations feeding it change: it is where every outcome in this domain that recorded a figure, a schedule, or a procedure in the CP has been depositing it.
 
 **NIST Control Mapping:**
 
 - **CP-1 (partial):** claimed partial on the reasoning the Data domain's Key Management Plan (KMP) records for SC-1, the Identity domain's Account Management Plan (AMP) for AC-1, and the IRP for IR-1: this outcome operationalizes the contingency-specific procedures slice while the family-level policy hierarchy sits with the Manage pillar's Security Policy Framework, and CP-1's dissemination and review clauses run alongside the CP-2 clauses in the second and third activities rather than in an activity of their own. CP-1 has no enhancements in Rev 5, so the base is already the maximum available specificity.
-- **CP-2 (full):** claimed full on the reasoning the Response domain's Incident Response Plan (IRP) recorded for IR-8, and the comparison is worth making explicitly because the two controls are not shaped alike: IR-8's subject is the plan and nothing beyond it, and its single enhancement is scoped to breaches involving personally identifiable information, so the full claim there met no competing claimant, whereas CP-2 carries seven live enhancements in SP 800-53 Rev 5, CP-2(4) having been withdrawn into CP-2(3), and three of them are already held by sibling outcomes: CP-2(2) by Alternate Site and Telecommunications Readiness for capacity planning, CP-2(3) by Recovery Objective Definition (RTO/RPO) for the resumption time period, and CP-2(5) by Manual/Fail-Safe Operational Fallback Readiness for continued operation until restoration. That division is a reason to state the base claim carefully rather than a reason to weaken it, because an enhancement adds an element to the plan rather than removing one from the base, and each of those three outcomes recorded from its own side that what it holds is the determination while the plan section carrying it belongs here. The base's own clauses are performed end to end by the three activities below: development and authoring produce the plan and the elements CP-2a.1 through CP-2a.6 enumerate, together with the coordination with incident handling activities CP-2c requires and the protection from unauthorized disclosure and modification CP-2h requires; review and approval satisfy CP-2a.7 and the distribution obligation in CP-2b; and periodic review and revision satisfy CP-2d through CP-2g, including the incorporation of lessons learned from testing, training, and real activations back into contingency testing and training. What CP-2a enumerates the plan consolidates rather than originates, each contributing outcome naming its deferral from its own side: from Backup Automation and Coverage, Backup Scope/Coverage Requirements Definition records the coverage baseline and Backup Policy Definition and Scope/Retention Standards records the tier schedule, retention period, and capture scope; from Backup Data Protection, the storage placement, immutability, and geographic separation arrangements that capability settles are consolidated here rather than restated there; and from Recovery Readiness, RTO/RPO Determination per System/Data Criticality Tier records both objectives per tier, Recovery Testing Strategy records the restore-test schedule and success criteria, Manual Operational Procedure Documentation supplies the degraded-mode procedures, Fallback Trigger Criteria and Activation Authority Definition records the conditions that invoke them and the roles that declare and end the fallback, Alternate Site and Telecommunications Readiness supplies the site, agreement, and circuit arrangements, and DR Exercise Findings Remediation and Plan Update drives exercise defects to named plan sections. CP-2c is also where the boundary against the IRP sits, the one that outcome states from its side, the IRP governing response to an adversary and the CP governing restoration of the mission: its mirror is the IR-4 slice Recovery and Return-to-Operations Validation holds for coordinating incident handling with contingency planning, that outcome deciding whether a restoration may begin and this domain performing it under the plan written here.
+- **CP-2 (full):** claimed full on the reasoning the Response domain's Incident Response Plan (IRP) recorded for IR-8, and the comparison is worth making explicitly because the two controls are not shaped alike: IR-8's subject is the plan and nothing beyond it, and its single enhancement is scoped to breaches involving personally identifiable information, so the full claim there met no competing claimant, whereas CP-2 carries seven live enhancements in SP 800-53 Rev 5, CP-2(4) having been withdrawn into CP-2(3), and three of them are already held by sibling outcomes: CP-2(2) by Alternate Site and Telecommunications Readiness for capacity planning, CP-2(3) by Recovery Objective Definition (RTO/RPO) for the resumption time period, and CP-2(5) by Manual/Fail-Safe Operational Fallback Readiness for continued operation until restoration. That division is a reason to state the base claim carefully rather than a reason to weaken it, because an enhancement adds an element to the plan rather than removing one from the base, and each of those three outcomes recorded from its own side that what it holds is the determination while the plan section carrying it belongs here. The base's own clauses are performed end to end by the five activities below: development and authoring produce the plan and the elements CP-2a.1, CP-2a.2, CP-2a.4, and CP-2a.5 enumerate, together with the coordination with incident handling activities CP-2c requires and the protection from unauthorized disclosure and modification CP-2h requires; the contingency roster satisfies CP-2a.3; the information-sharing determination satisfies CP-2a.6; review and approval satisfy CP-2a.7 and the distribution obligation in CP-2b; and periodic review and revision satisfy CP-2d through CP-2g, including the incorporation of lessons learned from testing, training, and real activations back into contingency testing and training. What CP-2a enumerates the plan consolidates rather than originates, each contributing outcome naming its deferral from its own side: from Backup Automation and Coverage, Backup Scope/Coverage Requirements Definition records the coverage baseline and Backup Policy Definition and Scope/Retention Standards records the tier schedule, retention period, and capture scope; from Backup Data Protection, the storage placement, immutability, and geographic separation arrangements that capability settles are consolidated here rather than restated there; and from Recovery Readiness, RTO/RPO Determination per System/Data Criticality Tier records both objectives per tier, Recovery Testing Strategy records the restore-test schedule and success criteria, Manual Operational Procedure Documentation supplies the degraded-mode procedures, Fallback Trigger Criteria and Activation Authority Definition records the conditions that invoke them and the roles that declare and end the fallback, Alternate Site and Telecommunications Readiness supplies the site, agreement, and circuit arrangements, and DR Exercise Findings Remediation and Plan Update drives exercise defects to named plan sections. CP-2a.3 and CP-2a.6 are the exception to that consolidation pattern: no sibling outcome anywhere in the domain was positioned to name the contingency roster or settle the terms of external information sharing, so both are decided directly within this capability on the same reservation the restoration sequence and CP-7(6) below record. CP-2c is also where the boundary against the IRP sits, the one that outcome states from its side, the IRP governing response to an adversary and the CP governing restoration of the mission: its mirror is the IR-4 slice Recovery and Return-to-Operations Validation holds for coordinating incident handling with contingency planning, that outcome deciding whether a restoration may begin and this domain performing it under the plan written here.
 - **CP-2(1) (full):** claimed for coordinating contingency plan development with the organizational elements responsible for related plans, on the boundary Disaster Recovery Capabilities drew when it took CP-4(1): coordination during plan development is claimed here and coordination of testing is claimed there, because the testing is run there.
 - **CP-2(6) (full), CP-2(7) (full):** claimed for the plan elements covering transfer of essential functions to the alternate processing and storage sites and coordination with external service providers, both reserved here by Alternate Site and Telecommunications Readiness, which negotiates the agreements those elements describe and claimed only the telecommunications-specific provider case, CP-8(4), because that one is a requirement written into an agreement it signs; CP-2(6) is distinct from the CP-2(5) claim Manual/Fail-Safe Operational Fallback Readiness holds, since CP-2(5) plans for continuity by whatever means remain available while CP-2(6) plans for the continuity obtained specifically by moving the functions to the alternate sites.
 - **CP-2(8) (full):** claimed for identifying the critical system assets supporting essential mission and business functions, and claiming it here closes the framework's longest-running deferral: the Response domain's Asset Criticality and Business Impact Assessment declined it and named the capability that owns the CP, and this domain's Backup Coverage Strategy and Recovery Objective Definition (RTO/RPO) each declined it again on the same ground, that one shared asset register should serve both the response and the availability determinations rather than two scales that disagree. What is claimed is accordingly the identification recorded in the plan, read from that register and from the Manage pillar's Business Impact Analysis (BIA), not a fourth rating of the same assets on a fourth scale.
@@ -1258,7 +1258,7 @@ A determination nobody can find during the outage was not really made, and the t
 
 #### RC-4.1.1: CP Development and Authoring
 
-**Description:** Consolidate the coverage baseline, recovery objectives and restoration priorities, critical assets and the essential functions they support, tested restoration procedures, manual fallbacks, alternate site, telecommunications, and external provider arrangements the domain's other capabilities produced, and the known-state definition and reconstitution criteria that validate a restored system before it returns to normal operations, into a single contingency plan, and mark, store, and restrict access to it at the level its content requires.
+**Description:** Consolidate the coverage baseline, recovery objectives and restoration priorities, critical assets and the essential functions they support, tested restoration procedures, manual fallbacks, alternate site, telecommunications, and external provider arrangements the domain's other capabilities produced, the known-state definition and reconstitution criteria that validate a restored system before it returns to normal operations, and the circumstances under which the program would not return to the primary site at all, into a single contingency plan, and mark, store, and restrict access to it at the level its content requires.
 
 **Control Type:** Documentation
 
@@ -1274,7 +1274,7 @@ A determination nobody can find during the outage was not really made, and the t
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the plan-development clauses of the outcome's CP-2 (full) mapping, CP-2a.1 through CP-2a.6 together with CP-2c and CP-2h, and its CP-2(1), CP-2(6), CP-2(7), CP-2(8), CP-7(6), and CP-10 (full) mappings, plus the procedures half of its CP-1 (partial) mapping. Marking, storage, and access restriction appear in the Description rather than being assumed because CP-2h is an obligation in its own right and this is a document worth obtaining: it names where the standby sits, how long the mission can run degraded, which assets are critical, and which systems come back first.
+**Supplemental Guidance:** This activity carries the plan-development clauses of the outcome's CP-2 (full) mapping, CP-2a.1, CP-2a.2, CP-2a.4, and CP-2a.5 together with CP-2c and CP-2h, and its CP-2(1), CP-2(6), CP-2(7), CP-2(8), CP-7(6), and CP-10 (full) mappings, plus the procedures half of its CP-1 (partial) mapping. CP-2a.3 and CP-2a.6 are carried by the sibling Contingency Roster and Contact Information and Contingency Information Sharing and Disclosure Procedures activities rather than by this one. Marking, storage, and access restriction appear in the Description rather than being assumed because CP-2h is an obligation in its own right and this is a document worth obtaining: it names where the standby sits, how long the mission can run degraded, which assets are critical, and which systems come back first.
 
 Coordination under CP-2(1) happens while the plan is being written rather than after it is issued, and the elements to bring in are the ones whose own plans a real event would activate alongside this one, the incident response plan owner, the organization's continuity of operations and occupant emergency plans, the alternate site operator, the plant operations authority for any control-system segment, and the external service providers CP-2(7) covers.
 
@@ -1327,3 +1327,51 @@ Copies have to be reachable while the systems are down, the same constraint Manu
 CP-2g routes what was learned back into contingency testing and training rather than only into the plan text, so a finding that a procedure could not be followed belongs in Recovery Testing Strategy's next sample and in the scenarios Fail-Safe/Degraded-Mode Operational Training and Drills runs, not only in a revised paragraph.
 
 Annual review is the floor and is rarely what actually triggers a revision: DR Exercise Findings Remediation and Plan Update, RTO/RPO Validation against Actual Recovery Test Results, and the procedure defects Recovery Procedure Validation raises all aim tracked items at named plan sections, and a system that has just entered the coverage baseline carries no restoration priority until someone revises the plan to give it one.
+
+#### RC-4.1.4: Contingency Roster and Contact Information
+
+**Description:** Name the recovery coordinator, the disaster recovery execution team, the alternate site and telecommunications liaisons, and the plant operations authority for any control-system segment, the contact information that reaches each on a channel outside business hours, and a backup for any role a single point of failure would otherwise leave unfilled, and record the roster in the CP.
+
+**Control Type:** Process
+
+**Cross-Cutting Discipline:** None
+
+**Maturity Model:** Level 1 (Mandatory, required for ATO)
+
+**ConMon Activity:** Periodic (Annual)
+
+**Level of Effort:** Moderate
+
+**Cost:** One-Time: Low; Recurring: Low
+
+**Time Estimation:** Short-term (1–3 months)
+
+**Supplemental Guidance:** This activity carries the CP-2a.3 clause of the outcome's CP-2 (full) mapping, a determination no sibling outcome in this domain was positioned to make: Fail-Safe/Degraded-Mode Operational Training and Drills trains people who hold a contingency role and Fallback Trigger Criteria and Activation Authority Definition names the role authorized to declare and end a fallback, but neither activity names who actually fills either role, which is the gap this one closes.
+
+Contact information is kept reachable the same way Manual Operational Procedure Documentation's procedures are, since a roster that resolves only through the identity platform a disruption may have just taken down is a roster the program does not actually have.
+
+Name a backup for every role the roster carries, the same single-point-of-failure discipline Alternate Site and Telecommunications Readiness applies to circuits and facilities, applied here to the people instead.
+
+#### RC-4.1.5: Contingency Information Sharing and Disclosure Procedures
+
+**Description:** Determine what contingency-plan information may be shared with a mutual aid partner, another agency, or an external service provider during an active disruption, at what classification or handling restriction, and who is authorized to release it, consistent with the program's legal and regulatory disclosure obligations, and record the determination in the CP.
+
+**Control Type:** Documentation
+
+**Cross-Cutting Discipline:** None
+
+**Maturity Model:** Level 1 (Mandatory, required for ATO)
+
+**ConMon Activity:** Periodic (Annual)
+
+**Level of Effort:** Moderate
+
+**Cost:** One-Time: Low; Recurring: Low
+
+**Time Estimation:** Short-term (1–3 months)
+
+**Supplemental Guidance:** This activity carries the CP-2a.6 clause of the outcome's CP-2 (full) mapping, made with program counsel and the PSO on the same reasoning the Response domain's Compliance and Legal Requirements activity records for evidence disclosure: what may be told to an external party is a classification and legal determination before it is a communications one.
+
+It is distinct from the coordination CP-2(1), CP-2(6), and CP-2(7) already claim under CP Development and Authoring, which negotiate the agreements and coordinate the plan's own development with related plan owners and providers; what this activity adds is the disclosure boundary for the plan's content and for disruption-specific information once an event is underway, not the existence of the relationship itself.
+
+Where the disruption is also a reportable security incident, this activity states which of the Response domain's external notification procedures governs rather than creating a second disclosure path beside the IRP's, the same deference Fallback Trigger Criteria and Activation Authority Definition records for a security-triggered fallback.
