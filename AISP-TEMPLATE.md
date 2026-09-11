@@ -5,6 +5,7 @@
 > **Why this template isn't organized like the SABER outline.** 18 activities route into the AISP — the right unit for tracing NIST control coverage, the wrong unit for a document a person reads. This template groups them into **8 thematic sections** by subject instead of by which SABER capability produced them. It also pulls **1 activity that is reference data, not policy prose** — the approved optimization technique catalog — into its own appendix, the same split `AMP-TEMPLATE.md` and `ASP-TEMPLATE.md` use. Every section and appendix entry still names the SABER activity IDs it traces to.
 >
 > **What this document is, and is not:**
+> - **Not the home for OT-adjacent AI's prohibited-use-case policy.** That categorical "never" list — autonomous safety decisions, autonomous mission-critical control, unsupervised OT process changes — is a governance boundary the AI/ML Governance Review Board enforces at intake, not an engineering standard. It lives in the AI/ML Governance Charter's Review Board section instead; this plan carries only the risk-assessment gate and the boundary architecture that apply once a use case has already passed that gate.
 > - **Not a compliance-verification report.** Unlike the Identity domain's AMP, this plan has no dedicated verification outcome of its own: Continuous Certification to Field's Model Card, Consolidated Validation Report, and Risk Acceptance and Approval Log already check each candidate model against what this plan documents, before it is certified. Don't duplicate that checking function here — this document states the standard, those outcomes verify conformance to it.
 > - **Not the Security Implementation Plan.** This plan states the determination itself — which model architectures/vendors are eligible, what the robustness acceptance thresholds are, what the disposal policy requires per asset class — not the specific scanning tool, gate product, or pipeline that enforces it. Tool and product selection belongs in the Security Implementation Plan.
 > - **Not the SSP.** The SSP's Artificial Intelligence domain outcome narratives point here for standard specifics rather than restating them. This document is where those specifics actually live; keep them precise and in one place.
@@ -38,7 +39,7 @@
 
 ## Purpose and Scope
 
-`[One paragraph: this AISP consolidates the AI use-case intake and onboarding standards, privacy and differential-privacy/anonymization requirements, model architecture/vendor selection criteria, approved AI component catalog and its intake process, robustness requirements and acceptance criteria/testing scope, AI-specific threat taxonomy, OT-adjacent AI governance policy and boundary isolation architecture, training-infrastructure misconfiguration policy, misuse/abuse case scenarios, third-party model API data governance, certification risk-scoring model, approved optimization technique catalog, and model disposal policy produced across the Artificial Intelligence domain into a single governing document for [program name], giving scoping, engineering, certification, and operations activities one referenceable source.]`
+`[One paragraph: this AISP consolidates the AI use-case intake and onboarding standards, privacy and differential-privacy/anonymization requirements, model architecture/vendor selection criteria, approved AI component catalog and its intake process, robustness requirements and acceptance criteria/testing scope, AI-specific threat taxonomy, the OT-adjacent AI risk-assessment gate and boundary isolation architecture, training-infrastructure misconfiguration policy, misuse/abuse case scenarios, third-party model API data governance, certification risk-scoring model, approved optimization technique catalog, and model disposal policy produced across the Artificial Intelligence domain into a single governing document for [program name], giving scoping, engineering, certification, and operations activities one referenceable source. The OT-adjacent AI *prohibited use case policy* is deliberately not restated here — it is a categorical governance boundary the AI/ML Governance Review Board enforces, and lives in the AI/ML Governance Charter instead.]`
 
 ---
 
@@ -74,11 +75,11 @@
 
 ---
 
-## 5. OT and Safety-Critical AI Governance
+## 5. OT and Safety-Critical AI Risk Assessment and Architecture
 
-*Traces to `AI-1.8.1`, `AI-1.8.3`.*
+*Traces to `AI-1.8.2`, `AI-1.8.3`.*
 
-`[This section lists the AI use cases prohibited outright in or adjacent to an OT environment — autonomous safety decisions, autonomous mission-critical control, and unsupervised changes to an OT process — and states that any proposed use case matching one of these is routed to automatic rejection through the governance review board's workflow. It also describes the architecture that separates AI decision-making from OT control paths so that no AI output reaches an actuator without passing through a human-authorized mediation point, backed by a boundary diagram and requiring documented ISSO and OT security lead sign-off before the system is fielded.]`
+`[This section states the risk-assessment gate an AI capability must pass before it deploys in or adjacent to an OT environment, and on a recurring annual and trigger-driven cadence afterward — naming the triggers that force re-assessment (a material change to the OT environment, a model update or redeployment, a new OT integration point, or a red team finding touching an OT-adjacent control), the inputs the assessment must combine (the domain's existing adversarial-risk and mission-dependency findings with a current safety-impact determination from the systems-safety discipline), the escalation path for a high-risk finding (to the AI/ML Governance Review Board and the ISSO), and the requirement to link the completed assessment to the model's registry entry. It also states the architecture requirement that keeps AI decision-making separated from OT control paths, so no AI output can reach an actuator without passing through a human-authorized mediation point, and requires that this boundary be documented as a diagram and signed off by the ISSO and the OT security lead before it is fielded.]`
 
 ---
 
