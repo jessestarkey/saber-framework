@@ -12,7 +12,7 @@
 >
 > **This document's own NIST Control Mapping:** `CM-1 (partial)` (`DI-6.1`) — this plan operationalizes the configuration-management slice of the policy-and-procedures requirement, paired disjoint-by-layer with `GV-1.1`'s policy-tier claim of the same control, the same split the AMP/`AC-1`, `KMP`/`SC-1`, `IRP`/`IR-1`, and the Media Protection Policy/`MP-1` each hold with their own family. `CM-9 (full)` — the on-point control for this outcome, the framework's only citation of it; claimed full rather than partial because no other outcome contributes to the configuration-management-plan obligation, and the Manage pillar's Security Implementation Plan guidance expressly declines `CM-9` and reserves it here. **Declined:** `CM-9(1)` — its subject is assigning development of the configuration-management process to personnel not directly involved in system development, a separation-of-duties arrangement this outcome does not take on.
 >
-> **A note on citation granularity.** Like the AMP, this document's reusable unit is the activity, cited at that granularity rather than its parent outcome's — `DI-2.2` (Asset Lifecycle Change Control) alone contributes three such items below (`DI-2.2.1`, `DI-2.2.2`, `DI-2.2.5`). Unlike the AMP, every one of the 47 items below traces to an activity whose own text — Description in most cases, Supplemental Guidance in a handful (`NE-2.11.1`, `NE-3.2.4`, `NE-3.5.1`, `NE-3.6.3`) — explicitly directs its determination "into the CMP" by name; none are included on consolidation judgment alone. Two asymmetries the framework itself had (a device-compliance-policy activity and a hardening-framework-adoption activity that should have routed into this plan and didn't) were found and corrected in `03-saber-device-and-infrastructure.md` and `04-saber-network-and-environment.md` during this outline's construction rather than left as unflagged gaps — see the CMP Document Outline's own "Framework gaps found and fixed" note in `SABER-ARTIFACT-INVENTORY.md`.
+> **A note on citation granularity.** Like the AMP, this document's reusable unit is the activity, cited at that granularity rather than its parent outcome's — `DI-2.2` (Asset Lifecycle Change Control) alone contributes three such items below (`DI-2.2.1`, `DI-2.2.2`, `DI-2.2.5`). Unlike the AMP, every one of the 53 items below traces to an activity whose own text — Description in most cases, Supplemental Guidance in a handful (`NE-2.11.1`, `NE-3.2.4`, `NE-3.5.1`, `NE-3.6.3`) — explicitly directs its determination "into the CMP" by name; none are included on consolidation judgment alone. Several asymmetries the framework itself had (activities that should have routed into this plan and didn't, including a device-compliance-policy activity, a hardening-framework-adoption activity, and — found on a later, independent re-sweep — six more spanning both domains) were found and corrected in `03-saber-device-and-infrastructure.md` and `04-saber-network-and-environment.md` during this outline's construction rather than left as unflagged gaps — see the CMP Document Outline's own "Framework gaps found and fixed" note in `SABER-ARTIFACT-INVENTORY.md`.
 
 ---
 
@@ -92,13 +92,27 @@
 
 ## `DI-3`: Baseline Configuration Standards
 
-> One item.
+> Four items, grouped under the two outcomes they trace to.
 
 ### `DI-3.1`: Secure Configurations
 
 #### `DI-3.1.2`: Configuration Frameworks
 
 `[The configuration-hardening frameworks the program's baselines derive from (such as CIS Benchmarks and DISA STIGs) and the tailoring applied to them — the authoritative source every concrete baseline in this plan and elsewhere in the program points back to.]`
+
+### `DI-3.5`: Secure OT/Legacy Device Baselines
+
+#### `DI-3.5.1`: OT/ICS Vendor Hardening Guide Adoption
+
+`[The OT and ICS device vendors' own published, device- and model-specific hardening guides adopted as the authoritative secure baseline for each OT and legacy device that can be configured directly, in place of the generic CIS/STIG benchmarks the IT-asset baseline derives from.]`
+
+#### `DI-3.5.2`: Compensating Control Baseline Definition
+
+`[For OT and legacy devices that cannot be hardened or configured directly at all, the baseline of compensating controls required around each device — network-layer isolation, gateway-based protection, and passive monitoring — that stands in for the device-level baseline it cannot support.]`
+
+#### `DI-3.5.3`: Firmware Version and Patch-Level Baseline Tracking
+
+`[The approved firmware version and patch level for each OT and legacy device model, as the known-good version standard downstream drift and compliance monitoring checks actual devices against.]`
 
 ---
 
@@ -178,9 +192,13 @@
 
 ## `NE-1`: Network Management and Segmentation
 
-> Seven items, grouped under the six outcomes they trace to.
+> Nine items, grouped under the seven outcomes they trace to.
 
 ### `NE-1.1`: Network Centralization and Standardization
+
+#### `NE-1.1.2`: Firewall Standardization and Routing Management
+
+`[The approved firewall ruleset and routing configuration baseline that network devices must conform to — the network-infrastructure standard the enforcement and drift-detection layers measure against.]`
 
 #### `NE-1.1.3`: Network Resource Configuration Governance
 
@@ -201,6 +219,12 @@
 #### `NE-1.4.3`: Subnet Allocation and Segmentation Plan
 
 `[The subnet and network segment allocation scheme that realizes the network topology design, and its segment-to-boundary assignments.]`
+
+### `NE-1.5`: Network Micro Segmentation
+
+#### `NE-1.5.1`: Communication Requirements Mapping
+
+`[The workload-to-workload and application-to-application communication each system legitimately requires — the approved-flow baseline the allow and deny rules are derived from.]`
 
 ### `NE-1.6`: IT/OT Zone and Conduit Segmentation (IEC 62443)
 
@@ -224,7 +248,7 @@
 
 ## `NE-2`: Network Boundary Security
 
-> Eleven items, grouped under the six outcomes they trace to.
+> Twelve items, grouped under the six outcomes they trace to.
 
 ### `NE-2.4`: Network Firewall
 
@@ -261,6 +285,10 @@
 #### `NE-2.9.1`: Gateway Placement and Boundary Identification
 
 `[Each point on the IT/OT boundary where telemetry must leave a control environment while no return path may exist, the placement of a unidirectional gateway at each point, and the required data direction.]`
+
+#### `NE-2.9.3`: Allowed Data Flow/Protocol Definition
+
+`[The specific data types, files, and protocols permitted to traverse the gateway in the sanctioned direction — the permitted one-way flows as the required information-type separations the diode enforces, denying everything else.]`
 
 ### `NE-2.11`: Industrial Protocol Filtering (DPI)
 

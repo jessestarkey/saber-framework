@@ -10,7 +10,7 @@
 >
 > **This document's own NIST Control Mapping:** `SA-15 (partial)` (`AI-10.1`) — claimed for the control's periodic-review clause, reviewing the program's complete documented secure-development process, standards, and tools as one package on a fixed cadence, a review only possible once the individual determinations behind it are consolidated here. The contributing outcomes each hold their own disjoint SA-15 (partial) slice for their own individual determination alone (AI-Specific Threat Taxonomy Adoption, Approved AI Component Catalog, Reproducibility Validation, Robustness Acceptance Criteria and Testing Scope Definition's more specific SA-15(1), and Approved Optimization Technique Catalog); this plan's claim is disjoint by clause from all of them, disjoint by population from the Application domain's own equivalent claim under the ASP, and carried by AISP Periodic Review and Revision (`AI-10.1.3`), not by AISP Development and Authoring (`AI-10.1.1`) or AISP Review and Approval (`AI-10.1.2`), neither of which carries an independent mapping. CM-9, PL-2, and SA-3 are explicitly declined — held instead by the Device and Infrastructure domain's CMP, the SSP, and the sibling AI Use Case Intake and Onboarding outcome, respectively.
 >
-> **A note on citation granularity.** This document's reusable unit is the *activity*, not its parent outcome — each item in the five capability sections below traces to one specific activity, cited at that granularity. Like the ASP, the AISP is a very recent addition to the framework and was barely referenced outside its own governing outcome before this template was built: every one of the 15 items below has had an explicit "document this in the AISP" clause added to its own Description in `06-saber-artificial-intelligence.md` as part of constructing this template and the matching AISP Document Outline — see that outline in `SABER-ARTIFACT-INVENTORY.md` for the full methodology, including which items `AI-10.1` names directly, which were found by shape-matching, and which were recovered from activities that already contained the needed content blended with per-instance execution.
+> **A note on citation granularity.** This document's reusable unit is the *activity*, not its parent outcome — each item in the five capability sections below traces to one specific activity, cited at that granularity. Like the ASP, the AISP is a very recent addition to the framework and was barely referenced outside its own governing outcome before this template was built: every one of the 18 items below has had an explicit "document this in the AISP" clause added to its own Description in `06-saber-artificial-intelligence.md` as part of constructing this template and the matching AISP Document Outline — see that outline in `SABER-ARTIFACT-INVENTORY.md` for the full methodology, including which items `AI-10.1` names directly, which were found by shape-matching, which were recovered from activities that already contained the needed content blended with per-instance execution, and which three (an entire outcome plus one sibling activity) were caught on a later, independent re-sweep of the domain.
 
 ---
 
@@ -38,7 +38,7 @@
 
 ## Purpose and Scope
 
-`[One paragraph: this AISP consolidates the AI use-case intake and onboarding standards, model architecture/vendor selection criteria, approved AI component catalog and its intake process, robustness acceptance criteria and testing scope, AI-specific threat taxonomy, OT-adjacent AI governance policy and boundary isolation architecture, training-infrastructure misconfiguration policy, misuse/abuse case scenarios, third-party model API data governance, certification risk-scoring model, approved optimization technique catalog, and model disposal policy produced across the Artificial Intelligence domain's five capabilities (AI-1, AI-4, AI-6, AI-8, AI-9) into a single governing document for [program name], giving scoping, engineering, certification, and operations activities one referenceable source.]`
+`[One paragraph: this AISP consolidates the AI use-case intake and onboarding standards, privacy and differential-privacy/anonymization requirements, model architecture/vendor selection criteria, approved AI component catalog and its intake process, robustness requirements and acceptance criteria/testing scope, AI-specific threat taxonomy, OT-adjacent AI governance policy and boundary isolation architecture, training-infrastructure misconfiguration policy, misuse/abuse case scenarios, third-party model API data governance, certification risk-scoring model, approved optimization technique catalog, and model disposal policy produced across the Artificial Intelligence domain's five capabilities (AI-1, AI-4, AI-6, AI-8, AI-9) into a single governing document for [program name], giving scoping, engineering, certification, and operations activities one referenceable source.]`
 
 **Note on section identity:** the five capability sections below (`AI-1`, `AI-4`, `AI-6`, `AI-8`, `AI-9`) are the AISP Document Outline's own five capability branches (`SABER-ARTIFACT-INVENTORY.md`), carried over by capability code, so each heading matches the outcome and activity headings nested beneath it — and matches the outline's own headings node for node. `AI-2` (Data Engineering), `AI-3` (Experimentation), `AI-5` (Continuous Training), and `AI-7` (Validation and Continuous Delivery) contribute nothing to this plan and have no section here. The other sections in this template — Purpose and Scope above, and Approval and Periodic Review and Revision below — are this template's own front and back matter, not part of the outline, and carry no code for the same reason.
 
@@ -46,7 +46,7 @@
 
 ## `AI-1`: Scoping, Requirements, and Design
 
-> Seven items, grouped under the five outcomes they trace to.
+> Ten items, grouped under the seven outcomes they trace to.
 
 ### `AI-1.1`: AI Use Case Intake and Onboarding
 
@@ -57,6 +57,16 @@
 #### `AI-1.1.2`: Self-Reported AI Risk and Data Profile Questionnaire
 
 `[The fixed content of the short questionnaire every requesting team answers at intake, covering the data sources and personal information the use case expects to consume, whether the model is trained from scratch, fine-tuned, or obtained externally, who can reach the inference interface, and whether the output is advisory or acted on automatically.]`
+
+### `AI-1.2`: Privacy Requirements Definition
+
+#### `AI-1.2.1`: Privacy Requirement Derivation from Data Classification and Regulatory Scope
+
+`[Which regulatory regimes and data categories apply to the datasets and inference inputs in scope, and the numbered set of privacy requirements the ML system must satisfy, derived from the Data domain's assigned classifications.]`
+
+#### `AI-1.2.2`: Differential Privacy/Anonymization Requirement Definition
+
+`[Which de-identification technique applies to each data category in scope — removal/masking of direct identifiers, generalization, or differential privacy — and the parameters and utility floor the chosen technique has to meet.]`
 
 ### `AI-1.3`: Model Selection and Justification
 
@@ -75,6 +85,10 @@
 `[The path by which a team requests a new publisher, dataset, or library for the catalog: required fields (component name/category, use case, vetting evidence, business justification), the review steps and their SLA, and the catalog/SBOM update on approval.]`
 
 ### `AI-1.6`: Robustness Requirements Definition
+
+#### `AI-1.6.1`: Robustness Requirement Derivation from Threat Model and Use Case Criticality
+
+`[The robustness properties the model must exhibit, derived from the threats AI Threat Modeling identified and from an assessment of how much the mission depends on the model's output being correct.]`
 
 #### `AI-1.6.2`: Robustness Acceptance Criteria and Testing Scope Definition
 

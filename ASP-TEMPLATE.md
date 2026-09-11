@@ -10,7 +10,7 @@
 >
 > **This document's own NIST Control Mapping:** `SA-15 (partial)` (`AP-6.1`) — claimed for the control's periodic-review clause, reviewing the program's complete documented secure-development process, standards, and tools as one package on a fixed cadence, a review only possible once the individual determinations behind it are consolidated here. The contributing outcomes each hold their own disjoint SA-15 (partial) slice for their own individual determination alone; this plan's claim is disjoint by clause from all of them and carried by ASP Periodic Review and Revision (`AP-6.1.3`), not by ASP Development and Authoring (`AP-6.1.1`) or ASP Review and Approval (`AP-6.1.2`), neither of which carries an independent mapping. CM-9, PL-2, and SA-3 are explicitly declined — held instead by the Device and Infrastructure domain's CMP, the SSP, and the sibling Capability Gap Identification and Planning outcome, respectively.
 >
-> **A note on citation granularity.** This document's reusable unit is the *activity*, not its parent outcome — each item in the four capability sections below traces to one specific activity, cited at that granularity. Unlike the AMP, CMP, and VPMP, the ASP is a very recent addition to the framework and was barely referenced outside its own governing outcome before this template was built: every one of the 14 items below has had an explicit "document this in the ASP" clause added to its own Description in `05-saber-application.md` as part of constructing this template and the matching ASP Document Outline — see that outline in `SABER-ARTIFACT-INVENTORY.md` for the full methodology, including which items `AP-6.1` names directly, which were found by shape-matching, and which were recovered from activities that already contained the needed content blended with per-project execution.
+> **A note on citation granularity.** This document's reusable unit is the *activity*, not its parent outcome — each item in the four capability sections below traces to one specific activity, cited at that granularity. Unlike the AMP, CMP, and VPMP, the ASP is a very recent addition to the framework and was barely referenced outside its own governing outcome before this template was built: every one of the 15 items below has had an explicit "document this in the ASP" clause added to its own Description in `05-saber-application.md` as part of constructing this template and the matching ASP Document Outline — see that outline in `SABER-ARTIFACT-INVENTORY.md` for the full methodology, including which items `AP-6.1` names directly, which were found by shape-matching, which were recovered from activities that already contained the needed content blended with per-project execution, and the one genuine content gap (a retention window and rollback depth nothing ever decided) closed on a later, independent re-sweep of the domain.
 
 ---
 
@@ -128,7 +128,13 @@
 
 ## `AP-5`: Operations and Continuous Monitoring
 
-> Two items, grouped under the two outcomes they trace to.
+> Three items, grouped under the three outcomes they trace to.
+
+### `AP-5.4`: Registry Hygiene Report
+
+#### `AP-5.4.1`: Stale/Orphaned Image Detection and Cleanup
+
+`[For a repository with no retention window yet on record: the retention window and the minimum rollback depth, the latter drawn from Application Rollback, Progressive Delivery, and Feature Flag Governance's (AP-4.6) recovery-path requirement. Images that fall outside the window and that no running deployment, tagged release, or rollback target references are then deleted on a scheduled basis.]`
 
 ### `AP-5.9`: Runtime Application Self-Protection (RASP)
 

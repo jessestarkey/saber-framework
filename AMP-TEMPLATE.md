@@ -10,7 +10,7 @@
 >
 > **This document's own NIST Control Mapping:** `AC-1 (partial)` (`ID-5.1`) — this plan operationalizes the account-management slice of the access-control policy-and-procedures requirement, paired disjoint-by-layer with `GV-1.1`'s policy-tier claim of the same control, the same split `CMP`/`CM-1`, `KMP`/`SC-1`, `IRP`/`IR-1`, and the Media Protection Policy/`MP-1` each hold with their own family. `AC-1` has no control enhancements defined in SP 800-53 Rev 5, so the base-control citation is already the maximum available specificity. A second, related outcome — AMP Compliance Verification (`ID-5.2`) — holds `CA-7 (partial)` for periodically reconciling this plan against live identity-platform and PAM tool configuration; that outcome is cross-referenced in Compliance Verification Cross-Reference, below, rather than restated here, since it verifies this plan rather than being part of it.
 >
-> **A note on citation granularity.** The SADD, Security Implementation Plan, and SSP all cite at the outcome level (`ID-1.1`, not `ID-1.1.6`) because their own reusable unit — the design/implementation/status record — is the outcome. This document's reusable unit is different: each item in the four capability sections below traces to one specific *activity*, cited at that granularity rather than its parent outcome's. Most items trace to an activity whose own Description explicitly directs its determination "into the AMP" by name — `ID-1.1: Identity Proofing and Enrollment` alone contributes three such items below (`ID-1.1.1`, `ID-1.1.4`, `ID-1.1.6`). A handful of items, flagged individually where they occur, are included on the AMP Document Outline's own consolidation judgment rather than an explicit instruction in the cited activity's own text — the activity is still the most specific correct source for the item, just not one that names the AMP by name.
+> **A note on citation granularity.** The SADD, Security Implementation Plan, and SSP all cite at the outcome level (`ID-1.1`, not `ID-1.1.6`) because their own reusable unit — the design/implementation/status record — is the outcome. This document's reusable unit is different: each item below traces to one specific *activity*, cited at that granularity rather than its parent outcome's. Most items trace to an activity whose own Description explicitly directs its determination "into the AMP" by name — three of the items in `ID-1` below (`ID-1.1.1`, `ID-1.1.4`, `ID-1.1.6`) come from the same outcome, Identity Proofing and Enrollment, for exactly that reason. A handful of items, flagged individually where they occur, are included on the AMP Document Outline's own consolidation judgment rather than an explicit instruction in the cited activity's own text — the activity is still the most specific correct source for the item, just not one that names the AMP by name. The outline in `SABER-ARTIFACT-INVENTORY.md` still shows the full capability → outcome → activity structure if you need to trace an item back to its parent outcome; this template flattens that to capability → activity, since the outcome layer added nesting without adding information a reader needed here.
 
 ---
 
@@ -40,235 +40,179 @@
 
 `[One paragraph: this AMP consolidates the identity assurance-level criteria, authenticator and session policy, service-account and non-person-entity identity procedures, non-person entity and OT credential-rotation procedures, and privileged-elevation eligibility and emergency-access procedures produced across the Identity domain's four capabilities (ID-1 through ID-4) into a single governing document for [program name], giving proofing, credentialing, authentication, lifecycle, elevation, and access-review activities one referenceable source.]`
 
-**Note on section identity:** the four capability sections below (`ID-1` through `ID-4`) are the AMP Document Outline's own four capability branches (`SABER-ARTIFACT-INVENTORY.md`), carried over by capability code, so each heading matches the outcome and activity headings nested beneath it — and matches the outline's own headings node for node. The other sections in this template — Purpose and Scope above, and Compliance Verification Cross-Reference, Approval, and Periodic Review and Revision below — are this template's own front and back matter, not part of the outline, and carry no code for the same reason.
+**Note on section identity:** the four capability sections below (`ID-1` through `ID-4`) are the AMP Document Outline's own four capability branches (`SABER-ARTIFACT-INVENTORY.md`), carried over by capability code. Each activity heading beneath a capability names its own framework ID directly — this template doesn't show the outcome each activity belongs to as a separate heading, since that layer of nesting wasn't adding information a reader filling in the plan needed. The other sections in this template — Purpose and Scope above, and Compliance Verification Cross-Reference, Approval, and Periodic Review and Revision below — are this template's own front and back matter, not part of the outline, and carry no code for the same reason.
 
 ---
 
 ## `ID-1`: Identity Platform and Management
 
-> Seven items, grouped under the five outcomes they trace to. Each traces to a specific activity, cited at activity granularity per the note above, so a reader can pull the activity's own Description and its parent outcome's NIST Control Mapping, Deployment Type, and Affected Components fields from the SADD or the framework itself rather than this plan re-deriving them.
+> Eight items. Each traces to a specific activity, cited at activity granularity per the note above, so a reader can pull the activity's own Description and its parent outcome's NIST Control Mapping, Deployment Type, and Affected Components fields from the SADD or the framework itself rather than this plan re-deriving them.
 
-### `ID-1.1`: Identity Proofing and Enrollment
+### `ID-1.1.1`: Identity Assurance Level Determination
 
-#### `ID-1.1.1`: Identity Assurance Level Determination
+`[List each identity population the program manages and the Identity Assurance Level (IAL1, IAL2, or IAL3) assigned to it, per NIST SP 800-63. For each population, state the basis for that level — specifically, the consequence of an identity-proofing failure for that population — so the assigned level is traceable to a risk determination rather than a default choice.]`
 
-`[The IAL (IAL1/IAL2/IAL3) required for each identity population, derived from the consequence of an identity-proofing failure for that population, per the digital identity risk assessment NIST SP 800-63 prescribes.]`
+### `ID-1.1.4`: Contractor and Foreign National Identifier Marking
 
-#### `ID-1.1.4`: Contractor and Foreign National Identifier Marking
+`[Define the set of status categories the program must be able to distinguish on an identifier — at minimum contractor, foreign national, and non-organizational user — and the marking convention used to encode each one (e.g., a naming suffix, an attribute field, or a flag in the authoritative source). State the point in the identity-binding process at which the marking is applied.]`
 
-`[The status characteristics the program must distinguish — contractor, foreign national, non-organizational user among them — and the marking convention applied at the moment an identity is bound to the authoritative source.]`
+### `ID-1.1.6`: Re-Proofing Triggers
 
-#### `ID-1.1.6`: Re-Proofing Triggers
+`[List the specific events and time-based conditions that require an identity to be re-proofed, such as a role change, an elevation to a higher access-sensitivity tier, or a credential lifecycle milestone (e.g., renewal or reissuance). Each trigger should be stated as a concrete, detectable condition, not a general category.]`
 
-`[The events and time-based conditions — role change, elevation of access sensitivity, credential lifecycle milestones — that trigger re-proofing of an identity.]`
+### `ID-1.2.1`: External PKI Trust Chain Management
 
-### `ID-1.2`: External PKI Trust and Sponsorship
+> Included on judgment, not by an explicit AMP citation in the framework — and flagged as debatable (a maintained trust list vs. a decided standard). See the AMP Document Outline in `SABER-ARTIFACT-INVENTORY.md`.
 
-#### `ID-1.2.1`: External PKI Trust Chain Management
+`[List the external certificate authorities and cross-certification paths the program trusts for validating externally issued credentials, such as the Federal PKI bridge or specific partner-agency roots. State what makes a CA or path eligible for inclusion and who approves additions or removals to the trusted set.]`
 
-> `ID-1.2.1`'s own Description does not direct this list into the AMP by name — included on the outline's consolidation judgment, per the note above. It's also the narrower of two related activities: validating a credential against this list and checking its revocation status is `ID-1.2.2: External Credential Validation and Revocation Checking`'s separate scope, not this one's — kept out of the guidance below for that reason.
+### `ID-1.5.4`: Tier 0 and Local Administrator Credential Rotation
 
-`[The external certificate authorities and cross-certification paths the program accepts — including the Federal PKI bridge and partner-agency roots.]`
+`[State the rotation cadence for each tier 0 credential type: the krbtgt key (rotated twice, with at least one full replication interval between the two rotations), directory/connector/certificate-authority service-account credentials (on a defined recurring cadence), and local administrator passwords (randomized to a unique value per host and retrieved from a protected store). Give the actual cadence for each, not just that rotation occurs.]`
 
-### `ID-1.5`: Directory and Tier 0 Infrastructure Hardening
+### `ID-1.7.1`: Entitlement Management
 
-#### `ID-1.5.4`: Tier 0 and Local Administrator Credential Rotation
+> Included on judgment, not by an explicit AMP citation in the framework.
 
-`[The rotation cadence for tier 0 credentials: the directory's krbtgt key (rotated twice, at least one full replication interval apart), directory/connector/certificate-authority service-account credentials, and every host's local administrator password (randomized to a unique value retrieved from a protected store).]`
+`[Define the catalog of entitlements the program manages — access packages, resource roles, and group memberships — as governable, assignable units rather than raw permissions. State how entitlements are structured and named so they can be requested, approved, and reviewed as discrete items.]`
 
-### `ID-1.7`: Identities and Entitlements Lifecycle
+### `ID-1.8.3`: Orphaned and Dormant Account Remediation
 
-#### `ID-1.7.1`: Entitlement Management
+`[State the inactivity threshold (e.g., number of days with no sign-in or no valid owner) beyond which an account is classified as dormant, and the cadence at which accounts are checked against that threshold. Give the specific numeric values used, not just that a threshold exists.]`
 
-> `ID-1.7.1`'s own Description does not direct this catalog into the AMP by name — included on the outline's consolidation judgment, per the note above.
+### `ID-1.9.1`: Access Review Scope and Objectives
 
-`[The catalog of entitlements — access packages, resource roles, and group memberships — that identities can hold, bundling raw permissions into governable, assignable units.]`
-
-### `ID-1.9`: Access Reviews
-
-#### `ID-1.9.1`: Access Review Scope and Objectives
-
-`[Which identities, entitlements, and resources each access review campaign covers, and what the review is intended to certify.]`
+`[For each access review campaign, define the identities, entitlements, and resources it covers and what a completed review is meant to certify (e.g., continued need for access, correctness of role assignment, removal of unused entitlements). State the scope boundaries precisely enough that reviewers know what falls inside and outside the campaign.]`
 
 ---
 
 ## `ID-2`: User Identity Protection
 
-> Twelve items, grouped under the six outcomes they trace to.
+> Twelve items.
 
-### `ID-2.1`: User Authentication Controls
+### `ID-2.1.1`: Phishing-Resistant Authenticator Selection (PIV/CAC/FIDO2)
 
-#### `ID-2.1.1`: Phishing-Resistant Authenticator Selection (PIV/CAC/FIDO2)
+`[State that PIV, CAC, and FIDO2/WebAuthn are the program's mandated, primary authentication mechanisms. Identify which authenticator type applies to which population (e.g., PIV/CAC for DoD personnel, FIDO2/WebAuthn where PIV/CAC issuance isn't available).]`
 
-`[The phishing-resistant authenticator types (PIV, CAC, FIDO2/WebAuthn) selected and mandated as the program's primary authentication mechanism, and their permitted use.]`
+### `ID-2.1.2`: Assurance-Level-to-Resource-Sensitivity Mapping
 
-#### `ID-2.1.2`: Assurance-Level-to-Resource-Sensitivity Mapping
+`[For each resource-sensitivity tier, state the required Authenticator Assurance Level (AAL1, AAL2, or AAL3) and the specific phishing-resistant authenticator strength needed to access it. Base each mapping on the consequence of an authentication failure at that tier, determined independently — not derived from the identity assurance level assigned in ID-1.1.1.]`
 
-`[The authenticator assurance level (AAL1/AAL2/AAL3) and phishing-resistant authenticator strength each resource-sensitivity tier requires at access time, determined from the consequence of an authentication failure at that tier — its own risk assessment, not derived from the IAL. Record this pairing together with the IAL determination above so the mapping for each population is explicit, both sitting beneath the AO-tailored, DoD/STIG-derived baseline rather than SP 800-63 alone.]`
+### `ID-2.1.4`: Fallback/Step-Up Authenticator Policy
 
-#### `ID-2.1.4`: Fallback/Step-Up Authenticator Policy
+`[Define the conditions under which a weaker fallback authenticator may substitute for the primary phishing-resistant authenticator, and the conditions that require a stronger step-up authenticator before a sensitive action is permitted. State both directions of the policy as specific triggers, not general statements of intent.]`
 
-`[The policy governing when a weaker fallback authenticator may substitute for the primary phishing-resistant authenticator, and when a stronger step-up authenticator is required for sensitive actions.]`
+### `ID-2.1.5`: Password Security
 
-#### `ID-2.1.5`: Password Security
+`[State the password composition rules, the requirement to screen candidate passwords against breached-password lists, and the lifecycle requirements (e.g., rotation, reuse limits) that apply per NIST SP 800-63B. Frame these as the requirements governing the residual cases where a password serves as a fallback authenticator, not as the primary mechanism.]`
 
-`[Password composition, breached-password-list screening, and lifecycle requirements per NIST SP 800-63B, for the residual cases where a password must serve as a fallback authenticator.]`
+### `ID-2.1.6`: OT/Legacy Authentication Compensating Controls
 
-#### `ID-2.1.6`: OT/Legacy Authentication Compensating Controls
+`[List the compensating controls used for legacy and OT systems that cannot support phishing-resistant authentication — such as gateway-mediated authentication, network-enforced access restrictions, and monitored shared-credential handling — and state which control applies to which class of system. Specify how each control substitutes for the missing phishing resistance.]`
 
-`[Compensating authentication controls — gateway-mediated authentication, network-enforced access restrictions, monitored shared-credential handling — for legacy and OT systems that cannot support phishing-resistant authenticators.]`
+### `ID-2.2.3`: PIV-Denied and Degraded-Connectivity Fallback
 
-### `ID-2.2`: Credential Management
+`[Define the fallback authentication procedure used when PIV/CAC issuance or validation infrastructure is unavailable, or when connectivity to revocation services is degraded. State the conditions that trigger the fallback and any restrictions or compensating measures (e.g., reduced access scope, additional monitoring) applied while it's in effect.]`
 
-#### `ID-2.2.3`: PIV-Denied and Degraded-Connectivity Fallback
+### `ID-2.3.1`: SSO Planning
 
-`[Fallback authentication procedures for when PIV/CAC issuance or validation infrastructure is unavailable, or connectivity to revocation services is degraded.]`
+`[State which federation protocols (SAML, OIDC, or both) the program uses, the strategy for onboarding applications into SSO (e.g., prioritization criteria, phased rollout), and the scope of session sharing across federated applications. Each of the three elements should be stated as a concrete decision, not a description of SSO in general.]`
 
-### `ID-2.3`: Single Sign on (SSO)
+### `ID-2.4.1`: Default Permissions
 
-#### `ID-2.3.1`: SSO Planning
+`[Define the minimal baseline set of permissions every non-privileged identity receives automatically, before any role is assigned. State the specific permissions included in that baseline and confirm they represent least privilege — i.e., the minimum needed for a new identity to function, nothing more.]`
 
-`[The federation protocol(s) selected (SAML/OIDC), the application onboarding strategy, and the session-sharing scope for single sign-on.]`
+### `ID-2.4.2`–`ID-2.4.4`: Non-Privileged Role Catalog / GBAC Baseline
 
-### `ID-2.4`: Non-Privileged Access Control
+`[Catalog the identity platform's built-in non-privileged roles the program uses, list any custom non-privileged roles created to cover needs the built-in roles don't address, and define the group-based access control baseline that maps both sets of roles to the resources they grant access to. State the actual roles and group-to-resource mappings, not just that a catalog exists.]`
 
-#### `ID-2.4.1`: Default Permissions
+### `ID-2.5.2`: Adaptive, Risk-Based Access Policy Definition
 
-`[The minimal baseline set of permissions every non-privileged identity receives by default before any role is assigned, held to least privilege.]`
+`[Define the risk-based access policies the adaptive access engine enforces: the specific risk thresholds, the signal combinations evaluated, and the resource-sensitivity conditions, each mapped to an outcome of allow, deny, or step-up authentication. State the actual thresholds and signal-to-outcome mappings used.]`
 
-#### `ID-2.4.2`–`ID-2.4.4`: Non-Privileged Role Catalog / GBAC Baseline
+### `ID-2.6.1`: Session Risk Scoring
 
-`[The platform-provided non-privileged roles the identity platform ships (ID-2.4.2), the custom non-privileged roles built to cover access needs those don't reach (ID-2.4.3), and the group-based access control baseline binding those roles to resource access (ID-2.4.4) — the non-privileged counterpart to ID-4's privileged role catalog, the same catalog/custom/GBAC-baseline shape applied to the non-elevated half of the program's access model.]`
+`[Define the inputs used to compute a session's continuous risk score — identity threat signals, device posture, and behavioral or location changes — and the thresholds at which a score changes the session's access outcome. State the inputs and thresholds themselves, not the resulting scores of any particular session.]`
 
-### `ID-2.5`: Adaptive, Risk-Based Access Control
+### `ID-2.6.5`: Session and Token Lifetime Policy
 
-#### `ID-2.5.2`: Adaptive, Risk-Based Access Policy Definition
-
-`[The risk-based access policies the adaptive access engine enforces — the risk thresholds, signal combinations, and resource-sensitivity conditions that map to an allow, deny, or step-up-authentication outcome.]`
-
-### `ID-2.6`: Continuous Authentication
-
-#### `ID-2.6.1`: Session Risk Scoring
-
-`[The inputs (identity threat signals, device posture, behavioral and location changes) and thresholds behind the per-session risk score continuously computed for already-active sessions.]`
-
-#### `ID-2.6.5`: Session and Token Lifetime Policy
-
-`[The maximum session lifetime, idle-timeout, and token/refresh-token rotation requirements governing both direct platform sessions and SSO-established sessions.]`
+`[State the maximum session lifetime, the idle-timeout value, and the token and refresh-token rotation requirements that apply to both direct platform sessions and SSO-established sessions. Give the actual time values for each, and note where the values differ between direct and SSO sessions.]`
 
 ---
 
 ## `ID-3`: Non-Person Entity Identity Protection
 
-> Eleven items, grouped under the five outcomes they trace to.
+> Eight items.
 
-### `ID-3.2`: Application and Service Account Identities
+### `ID-3.2.1`: Service Account Creation
 
-#### `ID-3.2.1`: Service Account Creation
+`[Define the governed request-and-approval process used to provision service accounts, including the requirement that each account have a named owner, a defined purpose, and a lifecycle tied to that purpose. State who approves requests and what information must be captured at creation.]`
 
-`[The governed request-and-approval process through which service accounts are provisioned — each with a named owner, a defined purpose, and a lifecycle bound to that purpose, never ad hoc.]`
+### `ID-3.3.1`: Agent Identity Registration
 
-### `ID-3.3`: AI Agent Identities
+`[Define the process for provisioning each AI agent as its own governed non-person identity — never a person account or a shared generic service account — and the information captured at registration: owning team, purpose, underlying model, and the specific tools and data sources the agent is authorized to reach. State what triggers deregistration or review of an agent identity.]`
 
-#### `ID-3.3.1`: Agent Identity Registration
+### `ID-3.3.8`: Agentic Session Timeout and Forced Termination
 
-`[The process by which each AI agent is provisioned as its own governed non-person identity — never a person account or shared generic service account — recording its owning team, purpose, underlying model, and the tools and data sources it is authorized to reach.]`
+`[State the maximum session duration for each agentic deployment and the threshold at which an in-progress action sequence is considered to be approaching a prohibited-action boundary, triggering suspension and an alert to the ISSO. Give the actual duration limits and boundary-approach thresholds used, not just that limits exist.]`
 
-#### `ID-3.3.3`: External Tool-Provider Registration and Approval
+### `ID-3.4.2`: Client Application Certificate Trust
 
-> `ID-3.3.3`'s own Description does not direct this registry into the AMP by name — included on the outline's consolidation judgment, per the note above.
+> Flagged as debatable (a maintained trust list vs. a decided standard) — see the AMP Document Outline in `SABER-ARTIFACT-INVENTORY.md`.
 
-`[The registry of external, dynamically-discovered tool-providing servers vetted and admitted into an agent's reachable set.]`
+`[Define the trust anchors and the specific set of client certificates each service is configured to accept, so that only approved client applications can authenticate to it. State how a client certificate becomes approved and added to that set.]`
 
-#### `ID-3.3.5`: Tool-Provider Catalog Drift Detection
+### `ID-3.6.2`: Automated Secret Rotation
 
-> `ID-3.3.5`'s own Description does not direct this baseline into the AMP by name — included on the outline's consolidation judgment, per the note above.
+`[State the rotation cadence for vaulted non-person-entity secrets, and confirm that rotation also occurs on demand after suspected exposure, with both the stored credential and its consumers updated automatically. Give the actual cadence used.]`
 
-`[The hash/signed baseline of an admitted tool-provider server's declared tool catalog, names, descriptions, and parameter schemas, recorded at approval time and compared against what the server presents on each connection.]`
+### `ID-3.6.3`: Developer Workflow for Secrets
 
-#### `ID-3.3.8`: Agentic Session Timeout and Forced Termination
+`[Define the developer workflow that keeps secrets out of code: pre-commit scanning hooks that block commits containing secrets, local retrieval of secrets from the vault instead of local files, and guardrails that eliminate any need to hardcode a secret. State which tools enforce each part of the workflow.]`
 
-`[The maximum session duration per agentic deployment, the threshold at which an in-progress action sequence approaching a prohibited action boundary triggers suspension and an ISSO alert before the duration limit is reached, and the human re-authorization required — logged with the authorizing individual and timestamp — before a suspended or timed-out session resumes.]`
+### `ID-3.7.4`: Constrained-Device Certificate Lifecycle Management
 
-### `ID-3.4`: Server and Services Authentication
+`[Define the constrained certificate lifecycle used for OT and legacy devices that support lightweight certificates but not full enterprise PKI: the validity period, the simplified enrollment method, and the renewal approach tied to maintenance windows. State how issuance is coordinated with the Data domain's key management.]`
 
-#### `ID-3.4.2`: Client Application Certificate Trust
+### `ID-3.7.5`: Credential Rotation via Maintenance Windows
 
-`[The trust anchors and client certificates each service is configured to accept, so that only approved client applications can authenticate to it.]`
-
-### `ID-3.6`: Secrets and Credentials Protection
-
-#### `ID-3.6.2`: Automated Secret Rotation
-
-`[The defined cadence for automatic rotation of vaulted non-person-entity secrets, and the on-demand rotation trigger after suspected exposure.]`
-
-#### `ID-3.6.3`: Developer Workflow for Secrets
-
-`[The developer workflow that keeps secrets out of code from the start — pre-commit scanning hooks, local secret retrieval from the vault instead of local files, and guardrails removing any need to hardcode a secret.]`
-
-### `ID-3.7`: OT/Legacy Device Identity Controls
-
-#### `ID-3.7.1`: Default Credential Remediation
-
-`[The inventory of OT and legacy devices that shipped with vendor-default or well-known credentials, which have been remediated to a unique managed credential, and any that cannot be changed and why.]`
-
-#### `ID-3.7.4`: Constrained-Device Certificate Lifecycle Management
-
-`[The adapted certificate lifecycle — longer validity, simplified enrollment, maintenance-window renewal — for OT and legacy devices that can support lightweight certificates but not the full enterprise PKI lifecycle, coordinated with the Data domain's key management.]`
-
-#### `ID-3.7.5`: Credential Rotation via Maintenance Windows
-
-`[The schedule aligning rotation of remediated OT credentials, gateway credentials, and constrained certificates with planned maintenance windows rather than a continuous cadence.]`
+`[State that rotation of remediated credentials, gateway credentials, and constrained certificates for OT devices is scheduled to align with planned maintenance windows rather than run on a continuous cadence, and give the actual schedule or frequency used. Note which credential types this window-based approach applies to.]`
 
 ---
 
 ## `ID-4`: Privileged Access Management
 
-> Eight items, grouped under the six outcomes they trace to.
+> Seven items.
 
-### `ID-4.1`: Privileged Access Control
+### `ID-4.1.1`–`ID-4.1.3`: Privileged Role Catalog / GBAC Baseline
 
-#### `ID-4.1.1`–`ID-4.1.3`: Privileged Role Catalog / GBAC Baseline
+`[Catalog the identity platform's built-in privileged roles the program uses, list any custom privileged roles created for administrative needs the built-in roles don't cover, and define the group-based access control baseline that maps both role sets to the resources they administer. State the actual roles and group-to-resource mappings used.]`
 
-`[The platform-provided privileged roles the identity platform ships (ID-4.1.1), the custom privileged roles built to cover administrative needs those don't reach (ID-4.1.2), and the group-based access control baseline binding those roles to the resources they administer (ID-4.1.3) — the authoritative role set Just in Time Access later activates rather than redefines.]`
+### `ID-4.2.1`: Administrative Tier Model Definition
 
-### `ID-4.2`: Privileged Access Workstations and Administrative Tiering
+`[Define the program's administrative tier model, assigning every system, service, and privileged role to a tier by blast radius: tier 0 for identity and directory control planes, tier 1 for servers and enterprise applications, and tier 2 for end-user workstations and devices. List which specific systems and roles fall into each tier.]`
 
-#### `ID-4.2.1`: Administrative Tier Model Definition
+### `ID-4.3.2`: Time-Bound Role Eligibility Configuration
 
-`[The program's administrative tier model, assigning every system, service, and privileged role to a tier by the blast radius of what it controls — identity/directory control planes at tier 0, servers and enterprise applications at tier 1, end-user workstations and devices at tier 2.]`
+`[State which identities are eligible to activate which privileged roles in the PAM tool, and the maximum activation duration permitted for each role. Give the actual eligibility mappings and duration limits, not just that time-bound activation is configured.]`
 
-### `ID-4.3`: Just in Time Access
+### `ID-4.5.1`: Maintenance Window Scheduling and Change Coordination
 
-#### `ID-4.3.2`: Time-Bound Role Eligibility Configuration
+> Flagged as debatable (a recurring cadence vs. a living calendar of actual windows) — see the AMP Document Outline in `SABER-ARTIFACT-INVENTORY.md`.
 
-`[Which identities are eligible to activate which privileged roles in the PAM tool, and the maximum activation duration each role permits.]`
+`[Define the recurring schedule of maintenance windows for OT and legacy systems, and state how each window is coordinated with the change-management process and with the device-credential rotation that occurs during the same window. Give the actual schedule (frequency and timing), not just that windows exist.]`
 
-### `ID-4.5`: OT/Legacy Scheduled Maintenance-Window Access
+### `ID-4.5.5`: Window Extension and Escalation Process
 
-#### `ID-4.5.1`: Maintenance Window Scheduling and Change Coordination
+`[Define the re-approval path required when maintenance runs past its scheduled window: who must approve an extension or escalation before access continues. State that access does not silently continue past the window without this explicit approval.]`
 
-`[The recurring schedule of maintenance windows for OT and legacy systems, coordinated with the change-management process and with the device-credential rotation that rides the same windows.]`
+### `ID-4.6.5`: Emergency Account Testing and Maintenance Procedures
 
-#### `ID-4.5.5`: Window Extension and Escalation Process
+`[State the cadence at which each emergency (break-glass) account and its documented procedure is exercised to confirm the credentials still work and the path is executable. State that credentials are rotated after every real or test use, and give the actual test frequency used.]`
 
-`[The re-approval path for maintenance that legitimately runs past its scheduled window — an explicit extension approval or escalation, not a silent continuation of access.]`
+### `ID-4.7.1`: Vendor Support Access Approval
 
-### `ID-4.6`: Emergency Access
-
-#### `ID-4.6.1`: Emergency Access Account Creation
-
-`[The minimal set of break-glass emergency accounts, each with its purpose, custodians, sealed split-knowledge/out-of-band custody arrangement, and retrieval procedure — a path that does not depend on the primary identity platform.]`
-
-#### `ID-4.6.5`: Emergency Account Testing and Maintenance Procedures
-
-`[The cadence on which each emergency account and its break-glass procedure is exercised to confirm the credentials function and the path is executable, and the results of each test — including the mandatory credential rotation after every real or test use.]`
-
-### `ID-4.7`: Access Process for Third-Party Support
-
-#### `ID-4.7.1`: Vendor Support Access Approval
-
-`[The requirement that each vendor support engagement be requested against a specific, open support case and routed to an authorized sponsor or approver, who determines the vendor engineer's eligibility, the systems in scope, and the time bound of the access.]`
+`[Define the approval policy for vendor support access: that each engagement must be tied to a specific, open support case and routed to an authorized sponsor or approver, who determines the vendor engineer's eligibility, the systems in scope, and the time bound of the access. State who holds sponsor/approver authority and what criteria they apply.]`
 
 ---
 
