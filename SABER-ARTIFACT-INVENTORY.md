@@ -13,7 +13,7 @@ It is **not part of the rendered SABER book**: it is not listed in `_quarto.yml`
 This is the trimmed list: **plans, policies, charters, formal reports/assessments, letters, agreements, and the inventories/registers/catalogs that stand as records of what the program actually has** — the things an SCA or AO reads as one coherent document, whether narrative or tabular. What's excluded is specifically **dashboards** (live views, not documents), **logs and per-transaction records** (event streams, not records-of-position), and **machine-generated technical artifacts** (SBOMs, signed manifests, hashes, rule sets) — genuinely operational/telemetry outputs rather than authored documentation.
 
 **Two different rules produced this list, and they're worth telling apart:**
-1. **RMF/JSIG-named artifacts stay separate no matter what.** SADD, Security Implementation Plan, SSP, SCTM, BOE, ATO Package, ITCSC, System Validation Letter, ISAs, Security Assessment Plan, SAR, RAR, POA&M, Risk Register, PIA, and Periodic Authorization Status Report are each a specifically named artifact an assessor or AO expects to see by that name — merging any of these would break assessor expectations, not just tidy up paperwork. The pre-existing `-1`-family-paired plans (AMP, CMP, VPMP, KMP, DMP, Media Protection Policy) and the domain plans this framework added (ASP, AISP) are already doing real consolidation work and stay as-is too.
+1. **RMF/JSIG-named artifacts stay separate no matter what.** SADD, Security Implementation Plan, SSP, SCTM, BOE, ATO Package, ITCSC, System Validation Letter, ISAs, Security Assessment Plan, SAR, RAR, POA&M, Risk Register, PIA, and Periodic Authorization Status Report are each a specifically named artifact an assessor or AO expects to see by that name — merging any of these would break assessor expectations, not just tidy up paperwork. The pre-existing `-1`-family-paired plans (AMP, CMP, VPMP, KMP, DMP, Media Protection Policy) and the domain plans this framework added (ASP, AISP, IRP, CP, SCRM) are already doing real consolidation work and stay as-is too — as does the Privacy Program Charter and Policy, grounded in `PT-1`/`PM-18`/`PM-19`/`PM-5(1)`/`AT-3(5)`/`PM-22` (all full), the same "control literally names a plan" pattern, discovered by auditing what had been mis-bundled into the Compliance Program Plan compendium.
 2. **Everything else is the SABER's own outcome-level breakdown, not an RMF naming requirement** — dozens of charters, policies, methodologies, and reports that exist as separate outcomes because that's how the framework tracks disjoint NIST control citations, not because real-world practice requires them as separate physical documents. Four of those are bundled below into **proposed compendiums** — grouped by the audience that actually reads them, not by which control they satisfy — the same way the AMP already bundles ~15 unrelated determinations into one file. These are marked *(proposed compendium)* since they're not a literal SABER-native title; the framework's own text still describes each ingredient as its own outcome, this is a document-management choice layered on top, not a framework change.
 
 Every inventory/register/catalog is rolled up under the plan or compendium it most logically belongs with, shown as an **Includes:** line, rather than left as a separate flat entry. A few items are genuinely orphaned, with no governing plan in their domain to roll into (e.g., Detection's Honeytoken Inventory) — those keep their own line. The full, unfiltered inventory is still below for anything this rolled up or excluded.
@@ -102,8 +102,9 @@ Every inventory/register/catalog is rolled up under the plan or compendium it mo
 ### Compliance (CO)
 - **Continuous Monitoring Plan (ConMon)**
 - **Compliance Program Plan** *(proposed compendium)*
-    - *Includes:* Regulatory/Framework Requirement Inventory (+ Requirement-to-Control Mapping / Gap Analysis Register), Internal Audit Charter, Privacy Program Charter and Policy (+ Personally Identifiable Information (PII) System/Collection Inventory)
-- **External Audit Response Package**
+    - *Includes:* Regulatory/Framework Requirement Inventory (+ Requirement-to-Control Mapping and Gap Analysis Methodology, Regulatory Landscape Monitoring Process), Control Assessment Calendar Methodology and Assessor Assignment/Independence Criteria, Annual Security Review Scope and Methodology, Internal Audit Charter and Schedule Methodology, External Audit Intake and Evidence-Packaging Coordination
+- **Privacy Program Charter and Policy** *(elevated from the compendium above — grounded in `PT-1`, `PM-18`, `PM-19`, `PM-5(1)`, `AT-3(5)`, `PM-22`, all full, the same "control names a plan" pattern as the CMP/IRP/CP/SCRM, not a document-management bundle)*
+    - *Includes:* Privacy Roles and Responsibilities, PII Accuracy and Correction Request Handling Process, Personally Identifiable Information (PII) System/Collection Inventory
 - **Privacy Impact Assessment (PIA)**
 
 ---
@@ -365,11 +366,14 @@ Compliance (CO)
 ├── Continuous Monitoring Plan (ConMon)                        [standalone]
 ├── Compliance Program Plan                                    [proposed compendium]
 │   ├── Regulatory/Framework Requirement Inventory
-│   │   └── Requirement-to-Control Mapping / Gap Analysis Register
-│   ├── Internal Audit Charter
-│   └── Privacy Program Charter and Policy
-│       └── Personally Identifiable Information (PII) System/Collection Inventory
-├── External Audit Response Package                            [standalone]
+│   │   ├── Requirement-to-Control Mapping and Gap Analysis Methodology
+│   │   └── Regulatory Landscape Monitoring Process
+│   ├── Control Assessment Calendar Methodology and Assessor Assignment/Independence Criteria
+│   ├── Annual Security Review Scope and Methodology
+│   ├── Internal Audit Charter and Schedule Methodology
+│   └── External Audit Intake and Evidence-Packaging Coordination
+├── Privacy Program Charter and Policy                         [standalone — elevated from the compendium]
+│   └── Personally Identifiable Information (PII) System/Collection Inventory
 └── Privacy Impact Assessment (PIA)                             [standalone]
 ```
 
@@ -793,6 +797,69 @@ Risk Management Program Charter
 
 ---
 
+## Privacy Program Charter and Policy Document Outline
+
+A proposed table of contents for the Privacy Program Charter and Policy (`CO-4.1`), the Compliance domain's Privacy Compliance capability's governing plan-type deliverable — and, as of this outline, a fifth document in the framework grounded in a control whose own subject is a named plan, alongside the CMP (`CM-9`), the IRP (`IR-8`), the CP (`CP-2`), and the SCRM (`SR-2`). `CO-4.1` claims **six full controls**, more and stronger than any of the other four: `PT-1` (the entire privacy policy-and-procedures family, not a partial residual — the same full claim `AC-1`/AMP and `SC-1`/KMP would carry if either family's policy tier were undefined elsewhere), `PM-18` (whose own NIST title is literally "Privacy Program Plan" — the privacy counterpart of `PM-1` clause for clause), `PM-19` (the privacy official's appointment), `PM-5(1)` (the PII system/collection inventory), `AT-3(5)` (privacy-specific training content), and `PM-22` (the correction/amendment process).
+
+**This document was discovered mid-audit, not built from scratch.** It was originally bundled as one of three ingredients in the "Compliance Program Plan" proposed compendium's `Includes:` line — but the inventory's own cross-cutting table already listed "Privacy Program Charter and Policy" as its own peer row alongside AMP/CMP/ConMon/KMP, an internal inconsistency the compendium's `Includes:` line never caught up to. Reading `CO-4.1`'s own NIST Control Mapping directly confirmed the cross-cutting table was right and the compendium's `Includes:` line was wrong: six full claims, the strongest grounding of any plan-type document in the framework, is not "SABER's own document-management choice" the way the four proposed compendiums are — it is exactly the pattern that keeps CMP/IRP/CP/SCRM as mandatory separate documents. Elevated here to its own standalone outline; removed from the Compliance Program Plan's `Includes:` line and rule-1 list of separately-staying artifacts.
+
+**Two things worth naming about its shape, both different from the other four control-named plans:**
+- **No dedicated "Review and Approval" activity.** `CO-4.1` has only four activities — Charter/Policy Development (`CO-4.1.1`), Roles and Responsibilities (`CO-4.1.2`), PII Accuracy and Correction Handling (`CO-4.1.3`), and Periodic Review (`CO-4.1.4`) — where AMP/KMP/DMP/VPMP/SCRM each also have a distinct "X Review and Approval" sibling. `CO-4.1.1`'s own Supplemental Guidance explains why: "it is versioned, approved, and republished through Policy Lifecycle Management like every other program policy" — approval is externalized to the Governance domain's `GV-2.1.2` (Policy Review and Approval Cadence), not held inside this outcome. The template's own Approval section reflects that rather than inventing an activity that doesn't exist.
+- **The PII System/Collection Inventory is a register the charter *establishes* but does not itself populate.** `CO-4.1.1` creates it; the sibling `CO-4.2.1` (PIA Trigger Criteria and Intake Process, in the RMF/JSIG-named PIA capability) populates it, "since a system tripping the PIA trigger is by definition one that processes personal information"; `CO-4.1.4` updates it on cadence. It is appendix content here regardless of which activity touches it, on the same register-vs-narrative test applied throughout — but the cross-reference to `CO-4.2.1` as the actual population mechanism is worth keeping visible rather than implying this plan's own charter activity does the populating.
+
+**This outline mirrors `PRIVACY-PROGRAM-CHARTER-AND-POLICY-TEMPLATE.md`'s thematic structure.** The 3 narrative activities group into **3 thematic sections**. Given the pushback that a 3-activity document is thin enough to question as its own template at all, the PII inventory register was reconsidered too: rather than a fourth, near-empty `## Appendix` heading holding one item, it's noted as a callout inside Section 1 (the activity that establishes it) instead — the same content, without the ceremony of a heading a one-item appendix doesn't earn. See `PRIVACY-PROGRAM-CHARTER-AND-POLICY-TEMPLATE.md` for the full reasoning; the tree below reflects it.
+
+```
+Privacy Program Charter and Policy
+├── 1. Privacy Policy and Program Charter (CO-4.1.1)
+│   └── Note: the Personally Identifiable Information (PII) System/Collection Inventory this activity establishes (populated by the PIA capability's CO-4.2.1, updated by CO-4.1.4) is a continuously-maintained register, not narrative content — no separate appendix section for it
+├── 2. Privacy Roles and Responsibilities (CO-4.1.2)
+└── 3. PII Accuracy and Correction Request Handling (CO-4.1.3)
+```
+
+---
+
+## Compliance Program Plan Document Outline
+
+A proposed table of contents for what remains of the Compliance Program Plan after `CO-4.1` (Privacy Program Charter and Policy) was found to be mis-bundled and elevated to its own standalone plan — see that outline above. Architecturally, what's left sits in the same category as the Governance Program Charter, the AI/ML Governance Charter, and the Risk Management Program Charter: no outcome under `CO-1`, `CO-2`, or `CO-3` claims a control whose own subject is a named plan. `CO-1.1` (Regulatory Compliance Mapping) carries **no NIST Control Mapping at all**, explicitly declined at length; `CO-2.2` (Control Assessment Scheduling), `CO-2.3` (Annual Security Review), and `CO-3.1`/`CO-3.2` (Audit Management) each carry only partial claims split disjointly across as many as four sibling outcomes (`CA-2`'s four-way split among the Risk domain's Security Assessment Plan/SAR and these two siblings is the widest disjoint split found anywhere in the framework to date). A full-text search of `13-saber-compliance.md` for "Compliance Program Plan" and "compendium" returns zero matches, the same result the other three ungrounded compendiums recorded.
+
+**The Continuous Monitoring Plan (`CO-2.1`, `ConMon`) and the Privacy Impact Assessment (`CO-4.2`, `PIA`) were both checked and confirmed correctly excluded** — `ConMon` is independently grounded via `CA-1` on the same `-1`-family pattern as `AC-1`/AMP and `CM-1`/CMP; `PIA` is named explicitly in the inventory's own rule-1 list of RMF/JSIG artifacts that stay separate no matter what. Neither was ever part of this compendium's `Includes:` line, and neither needed to move.
+
+**Three missed contributors, none previously represented anywhere in the inventory's governing-plan structure, close the gap between what this compendium claimed to cover and what its own outcomes actually decide:**
+- **`CO-2.2` (Control Assessment Scheduling) and `CO-2.3` (Annual Security Review)** had no narrative home at all — only their live outputs (a dated calendar, a determination record) were tracked, as bare Full Inventory bullets with no governing-plan attribution. `CO-2.2.1`'s calendar-tiering methodology ("tier by how quickly a control's implementation decays and by what its failure costs") and `CO-2.2.2`'s assessor-independence and external-result-acceptance criteria are genuine decide-once narrative; `CO-2.3.1`'s review scope/methodology definition is the same shape. Added as new sections.
+- **`CO-3.2` (External Audit Coordination) had zero narrative representation anywhere** — the inventory tracked only its output records (External Audit Intake Record, External Audit Response Package) as orphaned standalone bullets, never the intake-triage process or the evidence-packaging/releasability-review policy that produce them. `CO-3.2.1`'s intake-and-triage process and `CO-3.2.2`'s single-coordination-point/releasability-review policy are genuine decide-once narrative. Added as a new section; the two output records move from standalone top-level bullets into this compendium's appendix.
+- **`CO-1.1.3` (Regulatory Landscape Monitoring and Update Process)** was already `CO-1.1`'s own third activity but was never named in the `Includes:` line alongside `CO-1.1.1`/`CO-1.1.2` — a completeness gap, not a scope one. Added.
+
+**A discretionary candidate was considered and left out:** `CO-1.3.2` (Evidence Repository Management and Retention Policy Enforcement) carries one policy line (a retention period per evidence class) inside an otherwise `Control Type: Technical` activity dominated by implementation detail (append-only store, versioning). Left out as too weak to carry a section on its own.
+
+**Every section this compendium holds throws off at least one live register, dated schedule, or completed report, and all of them move to the appendix** — the same split applied to the SCRM's risk assessment, the Risk Management Program Charter's BIA and Threat Landscape Monitoring, and the AI/ML Governance Charter's MITRE ATLAS ranking: `CO-1.1.2`'s populated Requirement-to-Control Mapping/Gap Analysis Register, `CO-2.2.1`'s dated Control Assessment Calendar, `CO-2.2.3`'s Assessment Completion Tracking (which "surfaces through the sibling Compliance Evidence Collection and Retention's Compliance Posture Dashboard... rather than through a tracker of its own"), `CO-2.3.2`'s Annual Security Review Determination Record, `CO-3.1.2`'s dated Audit Schedule, `CO-3.1.3`'s Audit Findings Tracking (same dashboard-surfaced pattern), `CO-3.2.1`'s External Audit Intake Record, `CO-3.2.2`'s External Audit Response Package, and `CO-3.2.3`'s External Audit Findings Tracking. `CO-2.3.3` (Annual Review Findings Integration into Risk Register/POA&M) was checked and confirmed to hold no register of its own at all — "nothing here is a second plan of action or a second register" — so it is folded into Section 3's narrative as a routing clause rather than given its own appendix line. `CO-3.1.4` (Internal Audit Charter Periodic Review) is likewise folded into Section 4 as its own revision-cadence clause rather than a separate section, the same way `RC-4.1.1`–`.3`-style plan-production activities are handled elsewhere, since it carries no independent citation and exists only to keep the charter itself current.
+
+**This outline mirrors `COMPLIANCE-PROGRAM-PLAN-TEMPLATE.md`'s thematic structure.** The content groups into **5 thematic sections** with an appendix for the nine registers/schedules/reports named above. See `COMPLIANCE-PROGRAM-PLAN-TEMPLATE.md` for the full reasoning; the tree below reflects it.
+
+```
+Compliance Program Plan
+├── 1. Regulatory and Framework Requirement Mapping (CO-1.1.1, CO-1.1.2, CO-1.1.3)
+├── 2. Control Assessment Scheduling and Assessor Coordination (CO-2.2.1, CO-2.2.2)
+├── 3. Annual Security Review Scope and Methodology (CO-2.3.1, CO-2.3.3)
+├── 4. Internal Audit Program (CO-3.1.1, CO-3.1.2, CO-3.1.4)
+├── 5. External Audit Coordination (CO-3.2.1, CO-3.2.2)
+└── Appendix: Reference Data and Live Registers
+    ├── Requirement-to-Control Mapping / Gap Analysis Register, populated (CO-1.1.2)
+    ├── Control Assessment Calendar/Cadence, dated schedule (CO-2.2.1)
+    ├── Assessment Completion Tracking (CO-2.2.3) — surfaces via Compliance Posture Dashboard
+    ├── Annual Security Review Determination Record (CO-2.3.2)
+    ├── Audit Schedule/Cadence, dated schedule (CO-3.1.2)
+    ├── Audit Findings Tracking (CO-3.1.3) — surfaces via Compliance Posture Dashboard
+    ├── External Audit Intake Record (CO-3.2.1)
+    ├── External Audit Response Package, furnished evidence set (CO-3.2.2)
+    ├── External Audit Findings Tracking (CO-3.2.3)
+    ├── Note: the Continuous Monitoring Plan (ConMon, CO-2.1) is a fully separate standalone plan, not part of this compendium
+    ├── Note: the Privacy Impact Assessment (PIA, CO-4.2) is RMF/JSIG-named and fully separate
+    └── Note: Privacy Program Charter and Policy (CO-4.1) is now its own standalone plan — see that outline above
+```
+
+---
+
 ## Full Inventory (Unfiltered)
 
 Everything the consolidated list above rolled up or excluded, in the same detail as before — every dashboard, registry, log, and technical artifact, organized by domain with no filtering.
@@ -831,7 +898,7 @@ Security Architecture and Design Document (SADD) · Security Implementation Plan
 Risk Assessment Methodology · Risk Appetite and Tolerance Statement · Tolerance-to-Acceptance-Authority Tier Table · Risk Register · Enterprise Risk Posture Dashboard · Security Assessment Plan · Security Assessment Report (SAR) · Risk Assessment Report (RAR) · Plan of Action and Milestones (POA&M) · Emerging Technology Watch List · Threat Intelligence Program Charter · Threat Landscape Monitoring Methodology · Threat Actor/Campaign Tracking Register · Threat Landscape Assessment Report · Enterprise Remediation Ranking Model · Business Impact Analysis (BIA)
 
 ### Compliance (CO)
-Regulatory/Framework Requirement Inventory · Requirement-to-Control Mapping / Gap Analysis Register · Compliance Status Store · Program Evidence Repository · Compliance Posture Dashboard · Continuous Monitoring Plan (ConMon) · Control Assessment Calendar/Cadence · Annual Security Review Scope and Methodology Definition · Annual Security Review Determination Record · Internal Audit Charter · Audit Schedule/Cadence · External Audit Intake Record · External Audit Response Package · Privacy Program Charter and Policy · Personally Identifiable Information (PII) System/Collection Inventory · Privacy Roles and Data Steward Assignments · PII Accuracy and Correction Request Records · PIA Trigger Criteria and Intake Process · Privacy Impact Assessment (PIA)
+Regulatory/Framework Requirement Inventory · Regulatory Landscape Monitoring Process · Requirement-to-Control Mapping and Gap Analysis Methodology · Requirement-to-Control Mapping / Gap Analysis Register · Compliance Status Store · Program Evidence Repository · Compliance Posture Dashboard · Continuous Monitoring Plan (ConMon) · Control Assessment Calendar Methodology and Assessor Assignment/Independence Criteria · Control Assessment Calendar/Cadence · Assessment Completion Tracking · Annual Security Review Scope and Methodology Definition · Annual Security Review Determination Record · Internal Audit Charter and Schedule Methodology · Audit Schedule/Cadence · Audit Findings Tracking · External Audit Intake and Evidence-Packaging Coordination · External Audit Intake Record · External Audit Response Package · External Audit Findings Tracking · Privacy Program Charter and Policy · Privacy Roles and Data Steward Assignments · PII Accuracy and Correction Request Handling Process · Personally Identifiable Information (PII) System/Collection Inventory · PII Accuracy and Correction Request Records · PIA Trigger Criteria and Intake Process · Privacy Impact Assessment (PIA)
 
 ---
 
@@ -867,7 +934,7 @@ These are the artifacts nearly every other entry in this inventory ultimately fe
 | **Risk Assessment Report (RAR)** | Risk (RK-1) | Synthesizes SAR findings, risk register entries, and threat picture into the risk basis for the authorization decision |
 | **Plan of Action and Milestones (POA&M)** | Risk (RK-1) | Every weakness the program intends to remediate, with corrective action, resources, milestones, dates, owner |
 | **Risk Register** | Risk (RK-1) | Single register receiving identified risks from every source, integrated with the POA&M and SCTM |
-| **Privacy Program Charter and Policy** | Compliance (CO-4) | Privacy policy and procedures: collection/use/retention/disclosure/disposal rules |
+| **Privacy Program Charter and Policy** | Compliance (CO-4) | Privacy policy and procedures (collection/use/retention/disclosure/disposal rules), privacy roles and data stewards, the PII system/collection inventory, and the PII accuracy/correction request process |
 | **Privacy Impact Assessment (PIA)** | Compliance (CO-4) | Per system/collection: authority, purposes, data collected/sources, use/share/retain/dispose, risks and mitigations |
 
 ---
@@ -1440,28 +1507,36 @@ These are the artifacts nearly every other entry in this inventory ultimately fe
 ### Compliance (CO)
 
 **CO-1: Regulatory and Framework Compliance**
-- Regulatory/Framework Requirement Inventory
-- Requirement-to-Control Mapping / Gap Analysis Register
+- Regulatory/Framework Requirement Inventory (in Compliance Program Plan)
+- Regulatory Landscape Monitoring Process (in Compliance Program Plan)
+- Requirement-to-Control Mapping and Gap Analysis Methodology (in Compliance Program Plan)
+- Requirement-to-Control Mapping / Gap Analysis Register (in Compliance Program Plan appendix)
 - Compliance Status Store
 - Program Evidence Repository
 - Compliance Posture Dashboard
 
 **CO-2: Continuous Monitoring Program** (governing capability)
 - **Continuous Monitoring Plan (ConMon)** — see cross-cutting table above
-- Control Assessment Calendar/Cadence
-- Annual Security Review Scope and Methodology Definition (document)
-- Annual Security Review Determination Record
+- Control Assessment Calendar Methodology and Assessor Assignment/Independence Criteria (in Compliance Program Plan)
+- Control Assessment Calendar/Cadence, dated schedule (in Compliance Program Plan appendix)
+- Assessment Completion Tracking (in Compliance Program Plan appendix — surfaces via Compliance Posture Dashboard)
+- Annual Security Review Scope and Methodology Definition (in Compliance Program Plan)
+- Annual Security Review Determination Record (in Compliance Program Plan appendix)
 
 **CO-3: Audit Management**
-- Internal Audit Charter
-- Audit Schedule/Cadence (record)
-- External Audit Intake Record
-- External Audit Response Package (furnished evidence set)
+- Internal Audit Charter and Schedule Methodology (in Compliance Program Plan)
+- Audit Schedule/Cadence, dated schedule (in Compliance Program Plan appendix)
+- Audit Findings Tracking (in Compliance Program Plan appendix — surfaces via Compliance Posture Dashboard)
+- External Audit Intake and Evidence-Packaging Coordination (in Compliance Program Plan)
+- External Audit Intake Record (in Compliance Program Plan appendix)
+- External Audit Response Package, furnished evidence set (in Compliance Program Plan appendix)
+- External Audit Findings Tracking (in Compliance Program Plan appendix)
 
 **CO-4: Privacy Compliance**
 - **Privacy Program Charter and Policy** — see cross-cutting table above
-- Personally Identifiable Information (PII) System/Collection Inventory
-- Privacy Roles and Data Steward Assignments
+- Privacy Roles and Data Steward Assignments (in Privacy Program Charter and Policy)
+- PII Accuracy and Correction Request Handling Process (in Privacy Program Charter and Policy)
+- Personally Identifiable Information (PII) System/Collection Inventory (in Privacy Program Charter and Policy appendix)
 - PII Accuracy and Correction Request Records
 - PIA Trigger Criteria and Intake Process (document)
 - **Privacy Impact Assessment (PIA)** — see cross-cutting table above
