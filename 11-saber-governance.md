@@ -1017,6 +1017,7 @@ Most of what a program fields, it did not build, and every control in the Protec
 
 - **PM-30(1) (partial):** claimed for the prioritization and assessment of suppliers of critical or mission-essential products and services, which the tiering and questionnaire activities perform; the identification half of that enhancement, determining which components and services are critical in the first place, is held by the sibling Supply Chain Risk Assessment and Dependency Mapping, and the two are tracked together.
 - **SR-6 (partial):** claimed as a fourth slice, disjoint by population from the three the Protect pillar's Artificial Intelligence domain already holds: Model Selection and Justification assesses the supplier of a model or pretrained checkpoint before adoption, Label Integrity Verification assesses an external labeling supplier, and Third-Party/Foundation Model API Dependency Governance performs the recurring review of a foundation-model API vendor. This outcome holds the general supplier population none of them reaches, and the relationship is additive rather than alternative: an AI/ML vendor is assessed here on the same baseline as any other supplier and then receives the model-specific scrutiny those outcomes and the sibling AI/ML Governance capability add on top. All four are partial and tracked together, since the control's obligation is to assess and review supply chain risks associated with suppliers at a defined frequency and no one population discharges it. The base is cited on the reasoning those three outcomes already recorded, SR-6(1) addressing testing and analysis of delivered elements rather than review of the supplier, and testing a delivered element is work the Application and Artificial Intelligence domains perform under their own claims.
+- **CM-8 (partial):** claimed as a further disjoint slice of the component-inventory obligation, the self-hosted third-party and vendor-hosted application population the Application domain's Application Registration and Inventory Logging does not reach, that outcome's own Affected Components scoping it to First-Party/Custom Application Code alone; an application the program acquires rather than builds is still a component CM-8 obliges the program to inventory, and this is where that population is registered.
 - **Declined:** SA-9 is not claimed here: its subject is the external system service specifically rather than the supplier population generally, and it is held by the sibling Contract Security Requirements for the compliance obligation and its monitoring, and by the Artificial Intelligence domain's foundation-model API outcome for that vendor. CA-5 and PM-4 are not claimed by the remediation-tracking activity, both being the plan of action and milestones, reserved by name for the Risk domain's Plan of Action and Milestones (POA&M); a vendor finding the program cannot close through the vendor becomes an accepted risk or a POA&M item there rather than a second plan of action maintained here.
 
 **Deployment Type:**
@@ -1026,6 +1027,7 @@ Most of what a program fields, it did not build, and every control in the Protec
 **Affected Components:**
 
 - **Compute, Storage/Database, Network Infrastructure, Identity Platform, Device/Workstation, Application/API, AI/ML System, OT/ICS Device:** every component class is listed because a supplier stands behind every class the program fields, and the questionnaire, tier criteria, and findings register apply to a vendor without regard to which of them its product lands in.
+- **Self-Hosted Third-Party Application (COTS):** cited specifically for the registration activity's own CM-8 (partial) slice, the population that activity names by name.
 
 **Security Impact:** Moderate rather than High, because the assessment informs and constrains a supplier decision without preventing anything itself, and the program's compensating position is that anything a vendor delivers still passes the technical acceptance gates the Protect pillar operates. SR-6 is allocated to the Moderate and High baselines rather than to Low, so a Low-categorized program carries this outcome only where the AO tailors the control in.
 
@@ -1100,6 +1102,30 @@ Reassessment on a tier's cadence rather than at contract renewal is the operativ
 It has a terminus the other tracking registers in this framework do not: the program cannot remediate on a vendor's behalf, so an open finding resolves as a vendor fix, a compensating control the program builds around the product, an accepted risk carried through the Risk domain's Risk Acceptance Process, or a decision not to use the vendor, and a register whose items simply age is recording the fourth of those without anyone having chosen it.
 
 Findings that recur across several vendors are the ones worth reading as a clause problem rather than a vendor problem, and they belong back in the sibling Contract Security Requirements clause library.
+
+#### GV-3.1.4: Third-Party Application Registration in Authoritative Inventory
+
+**Description:** Register each self-hosted third-party or vendor-hosted application the program adopts in the program's authoritative inventory once its vendor assessment and risk tier are recorded, capturing the vendor, the product name and version, the endpoint or environment it is reached through, its accountable owner, mission criticality, and classification, and linking to its vendor risk tier, its composition record, and its contractual terms rather than restating them.
+
+**Control Type:** Process
+
+**Cross-Cutting Discipline:** None
+
+**Maturity Model:** Level 1 (Mandatory, required for ATO)
+
+**ConMon Activity:** Periodic (Event-Driven)
+
+**Level of Effort:** Moderate
+
+**Cost:** One-Time: Low; Recurring: Low
+
+**Time Estimation:** Short-term (1–3 months)
+
+**Supplemental Guidance:** This activity carries a further disjoint slice of the outcome's CM-8 (partial) mapping, the self-hosted third-party and vendor-hosted application population neither the Application domain's Application Registration and Inventory Logging, scoped by its own Affected Components to First-Party/Custom Application Code alone, nor Device and Infrastructure's Asset Inventory and Discovery, which registers the compute and platform assets an application runs on rather than the application itself, reaches. An application the program did not build is still an application the program cannot name, locate, or attribute to an owner, and that gap is what this activity closes for the vendor population the same way Application Registration and Inventory Logging closes it for the first-party one.
+
+Registration happens once, at the point the vendor assessment and risk tier the sibling Vendor Security Questionnaire/Assessment Process and Vendor Risk Tiering and Periodic Reassessment activities produce are recorded, rather than as a second onboarding step a team can independently skip; the record is a byproduct of the assessment being completed, the same relationship Application Registration in Authoritative Inventory holds to the certification gate that triggers it.
+
+The record links to, rather than restates, the vendor risk tier Vendor Risk Tiering and Periodic Reassessment already assigns, the composition record the Application domain's Vendor SBOM Intake already produces, and the contractual terms the sibling Standard Security Clause Library already fixes, so a change to any of the three is read from its own source rather than reconciled against a duplicate copy here.
 
 ### GV-3.2: Contract Security Requirements
 
@@ -1935,7 +1961,7 @@ A decision that was made but never recorded is indistinguishable at assessment t
 
 #### GV-4.4.4: AI/ML Governance Posture Report
 
-**Description:** Maintain the AI/ML estate's governance state as a single record in the program's security repository, drawing the use-case count by risk tier from the sibling AI/ML Use Case Inventory, the board's decision backlog and condition-closure status from Review Board Decision Tracking and Escalation, outstanding findings from AI/ML Vendor/Model Risk Assessment, and open items from AI/ML Regulatory Mapping rather than recomputing any of them, and export it on a committed cadence as a report the AO can read without standing access to any of the underlying registers.
+**Description:** Maintain the AI/ML estate's governance state as a single record in the program's security repository, drawing the use-case count by risk tier from the sibling AI/ML Use Case Inventory, the board's decision backlog and condition-closure status from Review Board Decision Tracking and Escalation, outstanding findings and the organizational risk tier from AI/ML Vendor/Model Risk Assessment, open items from AI/ML Regulatory Mapping, and the per-model inventory, each fielded model's registry identifier, vendor, approved deployment environments, accountable owner, mission criticality, and classification, from the Artificial Intelligence domain's Model Registration and Inventory Logging, rather than recomputing any of them, and export it on a committed cadence as a report the AO can read without standing access to any of the underlying registers.
 
 **Control Type:** Process
 
@@ -1958,6 +1984,8 @@ It is a maintained markdown record in the program's security repository rather t
 It is Level 2 rather than Level 1 because the program's per-domain gates, the Use Case Inventory's tiering, the board's own decisions, and the Regulatory Mapping's traceability, already carry whatever Level 1 obligation applies; this report aggregates and externally communicates state those gates already establish rather than closing a gap none of them otherwise leaves open.
 
 Feed the compiled state into the sibling Security Governance and Steering Committee's Security Program Metrics/Posture Dashboard for Leadership Reporting as the AI/ML slice of that view rather than opening a second reporting line to leadership.
+
+The per-model inventory drawn from Model Registration and Inventory Logging carries the fields a governance reader needs to identify and assess a model, its registry identifier, vendor, approved deployment environments, owner, criticality, and classification, and deliberately excludes the fields only an engineering or incident-response reader needs, the artifact digest, training run and dataset versions, and serving configuration, which stay in that activity's own technical record rather than being restated in a governance report; an AO who needs those reads the registry directly rather than through this summary. The organizational risk tier alongside each model's row is read from the sibling AI/ML Vendor/Model Risk Assessment rather than recomputed here, the same source that outcome's own findings draw from.
 
 ### GV-4.5: AI/ML Regulatory Mapping (NIST AI RMF, DoD RAI)
 
@@ -2062,6 +2090,7 @@ The trigger that matters most is internal rather than external: a use case that 
 **NIST Control Mapping:**
 
 - **RA-7 (partial):** claimed for responding to the technical assessments' findings in accordance with the program's risk tolerance, a slice disjoint by finding population from the six the framework already holds: remediation prioritization in Vulnerability and Patch Management, compensating-control disposition in Unpatchable/Legacy Asset Compensating Controls, design-risk disposition in Architecture Risk Tracking, the release-level and model-version-level gate responses in the Application and Artificial Intelligence domains' Deployment Risk Threshold Evaluation outcomes, and the per-model-version acceptance record in Risk Acceptance and Approval Log. None of the six reaches a supplier or acquired-model finding, all are partial and tracked together, and RA-7 has no enhancements in SP 800-53 Rev 5, so the base citation is the maximum available specificity.
+- **CM-8 (partial):** claimed as a further disjoint slice of the component-inventory obligation, the vendor-hosted and supplier-delivered model population the Artificial Intelligence domain's Model Registration and Inventory Logging does not reach, that outcome's own Affected Components scoping it to Self-Hosted Model alone; a model the program acquires rather than trains is still a component CM-8 obliges the program to inventory, and this is where that population is registered.
 - **Declined:** SR-6 is deliberately not claimed as a fifth slice. The control's obligation is to assess and review supplier risk, and the four slices already tracked jointly, the Artificial Intelligence domain's Model Selection and Justification, Label Integrity Verification, and Third-Party/Foundation Model API Dependency Governance together with the sibling Vendor Security Risk Assessment's general baseline, perform all the assessing there is to perform; what this outcome adds is the disposition of what they found, which is a different verb, and a program that reads this outcome as a fifth questionnaire has built a duplicate of the four. PM-30(1) is not claimed a third time: its prioritization element is held by Vendor Risk Tiering and Periodic Reassessment and its identification element by Critical Component/Vendor Dependency Mapping, and the tier assigned here is an AI/ML overlay folded onto the supplier tier that outcome already assigned rather than a competing rating, since a vendor should carry one tier and what is added are the exposures a general questionnaire does not ask about. CA-5 and PM-4 are not claimed by the tracking activity, both being the plan of action and milestones and reserved by name for the Risk domain's Plan of Action and Milestones (POA&M), the same reservation the sibling capability's Vendor Assessment Findings Remediation Tracking and Supply Chain Risk Finding Remediation Tracking honored; a finding the program cannot close through the supplier becomes an accepted risk through the Risk domain's Risk Acceptance Process or an item on that POA&M rather than a third register maintained here. The acceptance authority tiers are likewise the Risk domain's, and this outcome routes a decision into them and records the routing rather than operating a parallel ladder, which is the arrangement Policy Exception Management established for deviations.
 
 **Deployment Type:**
@@ -2127,6 +2156,30 @@ The acceptance decision is routed rather than taken here on the outcome's reason
 It is Level 1 where the tiering above it is Level 2 because an assessment finding with no recorded disposition is an unanswered control obligation rather than an unrefined one, and it is the condition an assessor reading the four upstream assessments will look for.
 
 The available termini are narrower here than for a conventional supplier finding and are worth stating before the first one arrives: a model producer will not retroactively fix a training-corpus disclosure gap, and no compensating control removes the exposure of a foundation model whose weights the program cannot inspect, so the honest dispositions for that population are acceptance, substitution for the runner-up the Artificial Intelligence domain's Model Selection and Justification record already names, or withdrawal of the use case through the sibling AI/ML Governance Review Board.
+
+#### GV-4.6.3: Third-Party Model Registration in Authoritative Inventory
+
+**Description:** Register each vendor-hosted or supplier-delivered model the program adopts in the program's authoritative inventory once its organizational risk tier is recorded, capturing the vendor, the model name and version, the endpoint the program reaches it through, its accountable owner, mission criticality, and classification, and linking to its organizational risk tier and its data governance terms rather than restating them.
+
+**Control Type:** Process
+
+**Cross-Cutting Discipline:** None
+
+**Maturity Model:** Level 1 (Mandatory, required for ATO)
+
+**ConMon Activity:** Periodic (Event-Driven)
+
+**Level of Effort:** Moderate
+
+**Cost:** One-Time: Low; Recurring: Low
+
+**Time Estimation:** Short-term (1–3 months)
+
+**Supplemental Guidance:** This activity carries a further disjoint slice of a CM-8 (partial) mapping new to this outcome, the vendor-hosted and supplier-delivered model population the Artificial Intelligence domain's Model Registration and Inventory Logging does not reach, that outcome's own Affected Components scoping it to Self-Hosted Model alone. A model the program calls at a vendor's endpoint or receives delivered on media is still a model the program cannot name, locate, or attribute to an owner without this record, the same gap Model Registration and Inventory Logging closes for the self-hosted population; this is the AI-specific counterpart to the sibling Vendor Security Risk Assessment's own Third-Party Application Registration in Authoritative Inventory, split by population the same way the rest of this outcome splits from that one.
+
+Registration happens once, at the point the organizational risk tier the sibling Vendor AI/ML Risk Tiering and Organizational Risk Acceptance Workflow activity assigns is recorded, rather than as a second onboarding step a team can independently skip.
+
+The record links to, rather than restates, the risk tier that sibling activity assigns and the data governance terms the Artificial Intelligence domain's Third-Party Model API Data Governance activity fixes, so a change to either is read from its own source rather than reconciled against a duplicate copy here.
 
 A finding that recurs across several model suppliers is a clause problem rather than a supplier problem and belongs back in the sibling capability's Standard Security Clause Library, which is the point Vendor Assessment Findings Remediation Tracking records for the general population.
 

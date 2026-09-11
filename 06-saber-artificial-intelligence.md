@@ -714,7 +714,7 @@ Findings that change what the model must withstand, rather than how it is built,
 
 #### AI-1.8.1: OT-Adjacent AI Prohibited Use Case Policy
 
-**Description:** Define and maintain, for governance board approval, the AI use cases prohibited outright in or adjacent to an OT environment, autonomous safety decisions, autonomous mission-critical control, and unsupervised OT process changes among them, communicate the restrictions to OT and AI program staff, route every use case matching the list to rejection under the AI/ML Governance Review Board's existing decision workflow, and document the policy in the AISP.
+**Description:** Define and maintain, for governance board approval, the AI use cases prohibited outright in or adjacent to an OT environment, autonomous safety decisions, autonomous mission-critical control, and unsupervised OT process changes among them, communicate the restrictions to OT and AI program staff, route every use case matching the list to rejection under the AI/ML Governance Review Board's existing decision workflow, and document the policy as one of the board's standing rejection criteria in the AI/ML Governance Charter.
 
 **Control Type:** Documentation
 
@@ -736,7 +736,7 @@ Staff communication and acknowledgment is delivered through the Manage pillar's 
 
 #### AI-1.8.2: OT-Adjacent AI Risk Assessment Gate
 
-**Description:** Require, before any AI capability deploys in or adjacent to an OT environment and on a defined annual and trigger-driven cadence thereafter, a risk assessment composing the domain's existing adversarial-risk and mission-dependency findings with a current safety-impact determination from the program's systems-safety discipline, escalate a high-risk finding to the AI/ML Governance Review Board and the ISSO, and link the completed assessment to the model's registry entry.
+**Description:** Require, before any AI capability deploys in or adjacent to an OT environment and on a defined annual and trigger-driven cadence thereafter, a risk assessment composing the domain's existing adversarial-risk and mission-dependency findings with a current safety-impact determination from the program's systems-safety discipline, escalate a high-risk finding to the AI/ML Governance Review Board and the ISSO, link the completed assessment to the model's registry entry, and document the gate's trigger, composition, and escalation path in the AISP.
 
 **Control Type:** Process
 
@@ -4998,7 +4998,7 @@ The measurement is reported against the committed time rather than against the p
 
 ### AI-8.7: Model Registration and Inventory Logging
 
-**Description:** Certification produces a model version that several other processes have to be able to find: the drift monitor needs to know which version it is watching, the incident responder needs to know where a compromised artifact is serving, and the retirement decision needs to know what is still deployed. Write each certified version into the program's authoritative inventory as a condition of the gate passing, capture the lineage and configuration that identify it unambiguously, and enrich the record with the ownership, criticality, and classification values downstream processes read. The gate is where these facts are known with certainty and the first place anyone else needs them.
+**Description:** Certification produces a model version that several other processes have to be able to find: the drift monitor needs to know which version it is watching, the incident responder needs to know where a compromised artifact is serving, and the retirement decision needs to know what is still deployed. Write each certified version into the program's authoritative inventory as a condition of the gate passing, capture the lineage and configuration that identify it unambiguously, and enrich the record with the ownership, criticality, classification, and vendor values downstream processes read. The gate is where these facts are known with certainty and the first place anyone else needs them.
 
 **NIST Control Mapping:**
 
@@ -5042,7 +5042,7 @@ The certified serving configuration is recorded alongside the artifact digest be
 
 #### AI-8.7.2: Inventory Record Enrichment
 
-**Description:** Attach to each model record its accountable owner, the mission criticality of the decisions it informs, and the classification of both its training corpus and its inference inputs, resolving each value to the taxonomy that already defines it rather than restating it.
+**Description:** Attach to each model record its accountable owner, the mission criticality of the decisions it informs, the classification of both its training corpus and its inference inputs, and the vendor or publisher of the architecture or pretrained checkpoint it derives from, resolving each value to the taxonomy that already defines it rather than restating it.
 
 **Control Type:** Documentation
 
@@ -5059,6 +5059,8 @@ The certified serving configuration is recorded alongside the artifact digest be
 **Time Estimation:** Short-term (1–3 months)
 
 **Supplemental Guidance:** Classification is recorded on two axes for a model where an application needs only one, because a model trained on controlled information and serving unclassified inference requests carries the handling requirements of its corpus into every environment it is fielded in, and a single classification field forces a choice that loses one of the two facts. The owner is the accountable model owner rather than the platform team operating the serving infrastructure, since the decision to retrain, restrict, or retire a model is a mission decision and the record has to point at whoever can make it.
+
+The vendor value resolves to the entry the model's architecture, vendor, or pretrained checkpoint was vetted against in Model Architecture/Vendor Selection Criteria Definition's Approved AI Component Catalog, the same resolve-rather-than-restate pattern the other three fields follow; a model with no catalog entry behind it is a selection-criteria gap surfacing here rather than a field left blank.
 
 Criticality is set from the mission dependency the program has already documented rather than from the owning team's estimate, on the reasoning the Application domain's equivalent recorded, and it drives the kill-switch and rollback expectations as directly as it drives incident prioritization. The cadence is event-driven because ownership, criticality, and classification change on reassignment, mission change, or a change in what data the model handles rather than on a schedule.
 
