@@ -1,16 +1,16 @@
 # AI/ML Security Plan (AISP) — Template
 
-> **How to use this template.** This is a fill-in scaffold for producing a program's AI/ML Security Plan per the SABER framework (`saber-framework` repo, `AI-10.1`) — the Artificial Intelligence domain's governing secure-development plan-type deliverable. Scoping, Requirements, and Design; Development and Continuous Integration; Continuous Certification to Field; and Operations and Continuous Monitoring each hand their standards, criteria, and policy determinations to this single document rather than leaving them scattered across their own outcomes; this template's five capability sections (below) are exactly the AISP Document Outline in `SABER-ARTIFACT-INVENTORY.md`, carried over item for item. Replace every `[bracketed]` placeholder and delete guidance callouts once a section is populated.
+> **How to use this template.** This is a fill-in scaffold for producing a program's AI/ML Security Plan per the SABER framework (`saber-framework` repo, `AI-10.1`) — the Artificial Intelligence domain's governing secure-development plan-type deliverable. Replace every `[bracketed]` placeholder and delete guidance callouts once a section is populated.
+>
+> **Why this template isn't organized like the SABER outline.** 18 activities route into the AISP — the right unit for tracing NIST control coverage, the wrong unit for a document a person reads. This template groups them into **8 thematic sections** by subject instead of by which SABER capability produced them. It also pulls **1 activity that is reference data, not policy prose** — the approved optimization technique catalog — into its own appendix, the same split `AMP-TEMPLATE.md` and `ASP-TEMPLATE.md` use. Every section and appendix entry still names the SABER activity IDs it traces to.
 >
 > **What this document is, and is not:**
 > - **Not a compliance-verification report.** Unlike the Identity domain's AMP, this plan has no dedicated verification outcome of its own: Continuous Certification to Field's Model Card, Consolidated Validation Report, and Risk Acceptance and Approval Log already check each candidate model against what this plan documents, before it is certified. Don't duplicate that checking function here — this document states the standard, those outcomes verify conformance to it.
 > - **Not the Security Implementation Plan.** This plan states the determination itself — which model architectures/vendors are eligible, what the robustness acceptance thresholds are, what the disposal policy requires per asset class — not the specific scanning tool, gate product, or pipeline that enforces it. Tool and product selection belongs in the Security Implementation Plan.
-> - **Not the SSP.** The SSP's Artificial Intelligence domain outcome narratives point here for standard specifics rather than restating them — "see AISP `AI-1.7`: AI Threat Modeling for the full threat taxonomy," not a second copy of it. This document is where those specifics actually live; keep them precise and in one place.
+> - **Not the SSP.** The SSP's Artificial Intelligence domain outcome narratives point here for standard specifics rather than restating them. This document is where those specifics actually live; keep them precise and in one place.
 > - **Not the SCTM.** No control-by-control classification (System-Specific/Hybrid/Inherited) belongs here — that's the SCTM's own field (`GV-5.10.1`).
 >
-> **This document's own NIST Control Mapping:** `SA-15 (partial)` (`AI-10.1`) — claimed for the control's periodic-review clause, reviewing the program's complete documented secure-development process, standards, and tools as one package on a fixed cadence, a review only possible once the individual determinations behind it are consolidated here. The contributing outcomes each hold their own disjoint SA-15 (partial) slice for their own individual determination alone (AI-Specific Threat Taxonomy Adoption, Approved AI Component Catalog, Reproducibility Validation, Robustness Acceptance Criteria and Testing Scope Definition's more specific SA-15(1), and Approved Optimization Technique Catalog); this plan's claim is disjoint by clause from all of them, disjoint by population from the Application domain's own equivalent claim under the ASP, and carried by AISP Periodic Review and Revision (`AI-10.1.3`), not by AISP Development and Authoring (`AI-10.1.1`) or AISP Review and Approval (`AI-10.1.2`), neither of which carries an independent mapping. CM-9, PL-2, and SA-3 are explicitly declined — held instead by the Device and Infrastructure domain's CMP, the SSP, and the sibling AI Use Case Intake and Onboarding outcome, respectively.
->
-> **A note on citation granularity.** This document's reusable unit is the *activity*, not its parent outcome — each item in the five capability sections below traces to one specific activity, cited at that granularity. Like the ASP, the AISP is a very recent addition to the framework and was barely referenced outside its own governing outcome before this template was built: every one of the 18 items below has had an explicit "document this in the AISP" clause added to its own Description in `06-saber-artificial-intelligence.md` as part of constructing this template and the matching AISP Document Outline — see that outline in `SABER-ARTIFACT-INVENTORY.md` for the full methodology, including which items `AI-10.1` names directly, which were found by shape-matching, which were recovered from activities that already contained the needed content blended with per-instance execution, and which three (an entire outcome plus one sibling activity) were caught on a later, independent re-sweep of the domain.
+> **This document's own NIST Control Mapping:** `SA-15 (partial)` (`AI-10.1`) — claimed for the control's periodic-review clause, reviewing the program's complete documented secure-development process, standards, and tools as one package on a fixed cadence, a review only possible once the individual determinations behind it are consolidated here. The contributing outcomes each hold their own disjoint SA-15 (partial) slice for their own individual determination alone; this plan's claim is disjoint by clause from all of them, disjoint by population from the Application domain's own equivalent claim under the ASP, and carried by AISP Periodic Review and Revision (`AI-10.1.3`). CM-9, PL-2, and SA-3 are explicitly declined — held instead by the Device and Infrastructure domain's CMP, the SSP, and the sibling AI Use Case Intake and Onboarding outcome, respectively.
 
 ---
 
@@ -38,137 +38,79 @@
 
 ## Purpose and Scope
 
-`[One paragraph: this AISP consolidates the AI use-case intake and onboarding standards, privacy and differential-privacy/anonymization requirements, model architecture/vendor selection criteria, approved AI component catalog and its intake process, robustness requirements and acceptance criteria/testing scope, AI-specific threat taxonomy, OT-adjacent AI governance policy and boundary isolation architecture, training-infrastructure misconfiguration policy, misuse/abuse case scenarios, third-party model API data governance, certification risk-scoring model, approved optimization technique catalog, and model disposal policy produced across the Artificial Intelligence domain's five capabilities (AI-1, AI-4, AI-6, AI-8, AI-9) into a single governing document for [program name], giving scoping, engineering, certification, and operations activities one referenceable source.]`
-
-**Note on section identity:** the five capability sections below (`AI-1`, `AI-4`, `AI-6`, `AI-8`, `AI-9`) are the AISP Document Outline's own five capability branches (`SABER-ARTIFACT-INVENTORY.md`), carried over by capability code, so each heading matches the outcome and activity headings nested beneath it — and matches the outline's own headings node for node. `AI-2` (Data Engineering), `AI-3` (Experimentation), `AI-5` (Continuous Training), and `AI-7` (Validation and Continuous Delivery) contribute nothing to this plan and have no section here. The other sections in this template — Purpose and Scope above, and Approval and Periodic Review and Revision below — are this template's own front and back matter, not part of the outline, and carry no code for the same reason.
+`[One paragraph: this AISP consolidates the AI use-case intake and onboarding standards, privacy and differential-privacy/anonymization requirements, model architecture/vendor selection criteria, approved AI component catalog and its intake process, robustness requirements and acceptance criteria/testing scope, AI-specific threat taxonomy, OT-adjacent AI governance policy and boundary isolation architecture, training-infrastructure misconfiguration policy, misuse/abuse case scenarios, third-party model API data governance, certification risk-scoring model, approved optimization technique catalog, and model disposal policy produced across the Artificial Intelligence domain into a single governing document for [program name], giving scoping, engineering, certification, and operations activities one referenceable source.]`
 
 ---
 
-## `AI-1`: Scoping, Requirements, and Design
+## 1. Use Case Intake and Privacy Requirements
 
-> Ten items, grouped under the seven outcomes they trace to.
+*Traces to `AI-1.1.1`, `AI-1.1.2`, `AI-1.2.1`, `AI-1.2.2`.*
 
-### `AI-1.1`: AI Use Case Intake and Onboarding
-
-#### `AI-1.1.1`: Intake Request Submission and Initial Use-Case Registration
-
-`[The single submission path through which a data scientist or product owner proposes a new ML use case or a materially new use of a model the program already fields — and the required fields the intake form captures: the decision the model is meant to support, the named model owner and program sponsor, and the expected delivery timeline.]`
-
-#### `AI-1.1.2`: Self-Reported AI Risk and Data Profile Questionnaire
-
-`[The fixed content of the short questionnaire every requesting team answers at intake, covering the data sources and personal information the use case expects to consume, whether the model is trained from scratch, fine-tuned, or obtained externally, who can reach the inference interface, and whether the output is advisory or acted on automatically.]`
-
-### `AI-1.2`: Privacy Requirements Definition
-
-#### `AI-1.2.1`: Privacy Requirement Derivation from Data Classification and Regulatory Scope
-
-`[Which regulatory regimes and data categories apply to the datasets and inference inputs in scope, and the numbered set of privacy requirements the ML system must satisfy, derived from the Data domain's assigned classifications.]`
-
-#### `AI-1.2.2`: Differential Privacy/Anonymization Requirement Definition
-
-`[Which de-identification technique applies to each data category in scope — removal/masking of direct identifiers, generalization, or differential privacy — and the parameters and utility floor the chosen technique has to meet.]`
-
-### `AI-1.3`: Model Selection and Justification
-
-#### `AI-1.3.1`: Model Architecture/Vendor Selection Criteria Definition
-
-`[The security criteria a model architecture, vendor, or pretrained checkpoint must satisfy to be eligible before candidates are shortlisted — disclosed training data, licensing terms, update and support commitments, and the evidence the producer is willing to provide.]`
-
-### `AI-1.4`: Approved AI Component Catalog
-
-#### `AI-1.4.1`: AI Component Vetting Criteria and Catalog Publication
-
-`[The vetting criteria for each component category — provenance/CVE history/MITRE ATLAS results for a publisher, provenance/classification/trust determination for a dataset, CVE status/hash verification/maintenance activity for a library — and the access-controlled, authoritative catalog location linked from the model registry, SBOM documentation, and intake workflow.]`
-
-#### `AI-1.4.4`: New Component Request Process
-
-`[The path by which a team requests a new publisher, dataset, or library for the catalog: required fields (component name/category, use case, vetting evidence, business justification), the review steps and their SLA, and the catalog/SBOM update on approval.]`
-
-### `AI-1.6`: Robustness Requirements Definition
-
-#### `AI-1.6.1`: Robustness Requirement Derivation from Threat Model and Use Case Criticality
-
-`[The robustness properties the model must exhibit, derived from the threats AI Threat Modeling identified and from an assessment of how much the mission depends on the model's output being correct.]`
-
-#### `AI-1.6.2`: Robustness Acceptance Criteria and Testing Scope Definition
-
-`[The measurable thresholds a model must meet under adversarial perturbation, distribution shift, and degraded input, and the attack classes, perturbation budgets, and datasets robustness testing has to cover.]`
-
-### `AI-1.7`: AI Threat Modeling
-
-#### `AI-1.7.1`: AI-Specific Threat Taxonomy Adoption
-
-`[The adopted threat taxonomy covering AI-specific attack classes — training data poisoning, model extraction, adversarial examples, membership and attribute inference, model supply chain compromise — and what a completed AI threat model must contain.]`
-
-### `AI-1.8`: OT and Safety-Critical AI Governance
-
-#### `AI-1.8.1`: OT-Adjacent AI Prohibited Use Case Policy
-
-`[The AI use cases prohibited outright in or adjacent to an OT environment — autonomous safety decisions, autonomous mission-critical control, unsupervised OT process changes among them — and the routing of any matching use case to rejection under the AI/ML Governance Review Board's decision workflow.]`
-
-#### `AI-1.8.3`: AI/OT Boundary Isolation Architecture
-
-`[The architecture separating AI decision-making functions from OT control paths, such that no path exists by which an AI system's output reaches an actuator without first passing through a human-authorized mediation point, with a boundary diagram and required ISSO/OT security lead sign-off before fielding.]`
+`[This section names the single intake path through which a data scientist or product owner proposes a new ML use case or a materially new use of a fielded model, and lists the required intake fields: the decision or action the model supports, the named model owner and program sponsor, and the expected delivery timeline. It gives the fixed questionnaire every requesting team must answer at intake — the data sources and personal information categories the use case expects to consume, whether the model is trained from scratch, fine-tuned, or obtained externally, who and what can reach the inference interface, and whether the model's output is advisory or acted on automatically without human review. It states which regulatory regimes and data categories apply to the datasets and inference inputs in scope, and lists the numbered set of privacy requirements the ML system must satisfy, derived directly from the classifications the Data domain has assigned to that data. It also specifies, for each data category in scope, which de-identification technique applies — removal/masking, generalization, or differential privacy — along with the specific parameters (e.g., epsilon budget, generalization level) and the minimum utility floor the chosen technique must preserve.]`
 
 ---
 
-## `AI-4`: Development and Continuous Integration
+## 2. Model Selection, Component Vetting, and Third-Party API Governance
 
-> Two items, grouped under the two outcomes they trace to.
+*Traces to `AI-1.3.1`, `AI-1.4.1`, `AI-1.4.4`, `AI-6.3.1`.*
 
-### `AI-4.8`: Training Infrastructure IaC Scanning
-
-#### `AI-4.8.2`: Misconfiguration Policy Baseline and Gating
-
-`[The policy rules expressing the program's approved training-platform configuration, the severity at which a template change is blocked rather than reported, and each accepted deviation with its expiry.]`
-
-### `AI-4.11`: Training Pipeline Misuse/Abuse Case Testing
-
-#### `AI-4.11.1`: Misuse/Abuse Case Scenario Definition
-
-`[The concrete abuse scenarios, drawn from the ML threat model's findings, that apply to the program's own training pipeline — the attacker's position, the action attempted, and the result that would count as a failure, for each scenario.]`
+`[This section states the security criteria a model architecture, vendor, or pretrained checkpoint must meet before it is shortlisted as a candidate — disclosed training data composition, licensing terms, the vendor's update and support commitments, and the evidence the producer must be able to provide on request. It gives the vetting criteria for each component category the catalog covers: provenance, CVE history, and MITRE ATLAS results for a model publisher; provenance, classification, and trust determination for a dataset; CVE status, hash verification, and maintenance activity for a library — and names the access-controlled catalog location that the model registry, SBOM documentation, and intake workflow all link back to. It describes the process by which a team requests a new publisher, dataset, or library be added to the catalog — the fields the request must include, the review steps and SLA the request goes through, and the catalog/SBOM update that follows approval. It also states, for each vendor-hosted model API in use, which data classifications, personal information categories, and mission content are permitted to be transmitted to it, and the contractual residency, retention, deletion, and training-use terms the vendor is held to.]`
 
 ---
 
-## `AI-6`: Model Serving
+## 3. Robustness Requirements
 
-> One item, under the one outcome it traces to.
+*Traces to `AI-1.6.1`, `AI-1.6.2`.*
 
-### `AI-6.3`: Third-Party/Foundation Model API Dependency Governance
-
-#### `AI-6.3.1`: Third-Party Model API Data Governance
-
-`[Which data classifications, personal information categories, and mission content may be transmitted to each vendor-hosted model API, and the residency, retention, deletion, and training-use terms the vendor is contractually held to for that content.]`
+`[This section states the robustness properties the model must exhibit, derived from the threats identified in the AI threat model and from an assessment of how heavily the mission depends on the model producing correct output. It gives the measurable acceptance thresholds the model must meet under adversarial perturbation, distribution shift, and degraded or malformed input, and defines the scope of robustness testing required to demonstrate them — the attack classes covered, the perturbation budgets applied, and the datasets used.]`
 
 ---
 
-## `AI-8`: Continuous Certification to Field (CCTF)
+## 4. AI Threat Modeling and Abuse Scenarios
 
-> Two items, grouped under the two outcomes they trace to.
+*Traces to `AI-1.7.1`, `AI-4.11.1`.*
 
-### `AI-8.5`: Deployment Risk Threshold Evaluation
-
-#### `AI-8.5.1`: Risk Scoring Model Definition
-
-`[How the results of this domain's robustness, jailbreak, injection, poisoning, out-of-distribution, and privacy-attack suites, the open red team findings, and the disclosed model card limitations are normalized and weighted into one score for a candidate model version.]`
-
-### `AI-8.8`: Model Optimization Governance
-
-#### `AI-8.8.1`: Approved Optimization Technique Catalog
-
-`[Each optimization technique the program permits — quantization, pruning, distillation among them — with its use cases, known trade-offs, quality-impact risks, and security implications, the requirement for ISSO and governance board approval before an unlisted technique may be applied, and the at-least-annual catalog review.]`
+`[This section names the threat taxonomy the program has adopted for AI-specific attack classes — training data poisoning, model extraction, adversarial examples, membership and attribute inference, and model supply chain compromise — and specifies what a completed AI threat model must contain for each applicable class. It also lays out the concrete misuse and abuse scenarios, drawn from the ML threat model's findings, that apply to the program's own training pipeline, with each scenario stating the attacker's position, the action attempted, and the specific result that would count as a failure.]`
 
 ---
 
-## `AI-9`: Operations and Continuous Monitoring
+## 5. OT and Safety-Critical AI Governance
 
-> One item, under the one outcome it traces to.
+*Traces to `AI-1.8.1`, `AI-1.8.3`.*
 
-### `AI-9.8`: Model Decommissioning and Disposal
+`[This section lists the AI use cases prohibited outright in or adjacent to an OT environment — autonomous safety decisions, autonomous mission-critical control, and unsupervised changes to an OT process — and states that any proposed use case matching one of these is routed to automatic rejection through the governance review board's workflow. It also describes the architecture that separates AI decision-making from OT control paths so that no AI output reaches an actuator without passing through a human-authorized mediation point, backed by a boundary diagram and requiring documented ISSO and OT security lead sign-off before the system is fielded.]`
 
-#### `AI-9.8.1`: Model Disposal Policy and Vendor Coordination Requirements
+---
 
-`[The disposal or destruction method required for each asset class a fielded model accumulates — weights, training data, embeddings, inference logs, cryptographic keys, SBOM records — by classification, and the contractual notification, deletion confirmation, and evidence-retention requirements held over vendor-hosted or third-party API models.]`
+## 6. Training Infrastructure Configuration
+
+*Traces to `AI-4.8.2`.*
+
+`[This section defines the policy rules that express the program's approved training-platform configuration baseline, states the severity level at which a proposed template change is blocked outright rather than merely reported, and lists each accepted deviation from the baseline along with its expiration date.]`
+
+---
+
+## 7. Deployment Risk and Optimization Governance
+
+*Traces to `AI-8.5.1`; the approved optimization technique catalog (`AI-8.8.1`) is in the Appendix.*
+
+`[This section defines how the results of the domain's robustness, jailbreak, prompt-injection, data-poisoning, out-of-distribution, and privacy-attack test suites are normalized and weighted, together with any open red-team findings and the limitations disclosed in the model's model card, into a single risk score for a candidate model version, including the score's accept/block thresholds.]`
+
+---
+
+## 8. Model Disposal
+
+*Traces to `AI-9.8.1`.*
+
+`[This section specifies the disposal or destruction method required for each asset class a fielded model accumulates — weights, training data, embeddings, inference logs, cryptographic keys, and SBOM records — mapped to its classification level, and states the contractual notification, deletion-confirmation, and evidence-retention requirements the program holds over any vendor-hosted or third-party API model when that model or its associated data is disposed of.]`
+
+---
+
+## Appendix: Reference Catalogs
+
+> The item below is a reusable, program-wide determination the same way the eight sections above are — but it's a structured catalog a pipeline consults, not policy a person reads, so it doesn't belong in the plan's narrative body. Maintain it as living data and reference it from here rather than transcribing it into prose.
+
+**Approved Optimization Technique Catalog** *(`AI-8.8.1`)* — `[each optimization technique the program permits — quantization, pruning, distillation among them — with its use cases, known trade-offs, quality-impact risks, and security implications, the requirement for ISSO and governance board approval before an unlisted technique may be applied, and the at-least-annual catalog review]`
 
 ---
 
@@ -178,7 +120,7 @@
 
 **Approved By:** `[name, role — the accountable authority]`
 
-**Circulated To:** `[stakeholders across the domain's five contributing capabilities whose determinations this plan consolidates]`
+**Circulated To:** `[stakeholders across the domain's contributing capabilities whose determinations this plan consolidates]`
 
 **Approval Date:** `[date]`
 
