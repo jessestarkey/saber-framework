@@ -4,7 +4,7 @@
 >
 > **Write every outcome narrative from what the Security Implementation Plan actually delivered, not from what the SADD designed.** A narrative describing an intended product rather than the deployed one is the defect an assessor finds first.
 >
-> **What this document is not:**
+> **What this document is, and is not:**
 > - **Not the SADD.** The SADD states design intent; this states realized fact. Don't restate Design Intent here — reference the SADD outcome ID and write what was actually built against it.
 > - **Not the Security Implementation Plan.** That plan is still prospective (tool chosen, not yet necessarily deployed everywhere); this plan is the record of what's actually in place. Reference the SIP's implementation record by outcome ID rather than re-deriving tool choices here.
 > - **Not the SCTM, and not organized like one.** The Security Controls Traceability Matrix is the control-by-control checklist an assessor traverses row by row; this document is deliberately *not* a second rendering of that same list. Section 5's reusable unit is the SADD **outcome**, not the control — a narrative per outcome, listing its related controls without re-arguing them, telling the story of what the system does, doesn't do, or plans to do. `PL-2`'s "every control is implemented or planned" element is still satisfied, but through the outcome→control chain the SCTM makes traceable, not by this document separately enumerating controls one at a time. Citing `PL-2` against both would still count one obligation twice — the SCTM's row-by-row claim and this document's narrative claim stay reconciled (the SCTM's own review activity does this), not duplicated.
@@ -106,7 +106,7 @@
 
 **Narrative:** `[the story, in plain language: what the system currently does for this outcome, what it doesn't do, or what's planned — written from what the SIP actually delivered, not what the SADD designed. If "Does Not," name the gap and reference the POA&M item tracking it. If "Planned," reference the SIP's rollout phase and target date rather than restating it.]`
 
-**Configuration Detail:** `[optional — where the granular specifics live, if a governing plan carries them. E.g., "see AMP `ID-4`: Privileged Access Management for the full GBAC role list." Point to it; don't restate it.]`
+**Configuration Detail:** `[optional — where the granular specifics live, if a governing plan carries them. E.g., "see AMP ID-4: Privileged Access Management for the full GBAC role list." Point to it; don't restate it.]`
 
 **Source SIP Record:** `[the SIP outcome record naming the actual tool/product/service deployed]`
 

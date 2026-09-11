@@ -8,6 +8,7 @@
 > - **Not the KMP.** The two are a disjoint-by-subject pair: this plan governs what data exists, how it is classified, and what handling each class requires; the Key Management Plan governs the algorithms, keys, certificates, and vaults that protect it. A determination about encryption *strength* or *key ownership infrastructure* belongs in the KMP; a determination about which classification requires which encryption *and rights-protection level* belongs here.
 > - **Not the Security Implementation Plan.** This plan states the determination itself — what the retention schedule requires, which datasets need rights protection — not the specific discovery scanner, DLP product, or DRM tool that enforces it. Tool and product selection belongs in the Security Implementation Plan.
 > - **Not the SSP.** The SSP's Data domain outcome narratives point here for specifics rather than restating them. This document is where those specifics actually live; keep them precise and in one place.
+> - **Not the Privacy Program Charter and Policy.** This plan classifies and governs data broadly — including PII's technical classification, minimization, retention, and encryption requirements — across every data type the program holds. The Privacy Program Charter and Policy governs PII specifically as a privacy-accountability matter: who's accountable, the correction-request process, the PII System/Collection Inventory itself. Don't restate that plan's privacy-program governance here.
 > - **Not the SCTM.** No control-by-control classification (System-Specific/Hybrid/Inherited) belongs here — that's the SCTM's own field (`GV-5.10.1`).
 >
 > **This document's own NIST Control Mapping:** `SI-12 (partial)`, `SI-12(1) (partial)`, `SI-12(2) (partial)` (`DA-1.9`) — the retention/disposition of the program's data holdings, the deciding half of personal-information minimization (the applying half sitting with the Artificial Intelligence domain's Inference-Time PII Handling), and minimizing personal information in test/training/research data respectively. `SI-12(3)` is explicitly declined — the disposal techniques themselves are held by Media Sanitization and Destruction Procedures, not this plan.
@@ -86,7 +87,7 @@
 
 > The item below is a reusable, program-wide determination the same way the five sections above are — but it's a rule set a DLP platform loads and evaluates against, not policy a person reads, so it doesn't belong in the plan's narrative body. Maintain it as living data and reference it from here rather than transcribing it into prose.
 
-**DLP Rule Set** *(`DA-1.5.1`)* — `[the content patterns, classification labels, and destination conditions that constitute a DLP violation for each data class, the action each violation triggers, and the exception process]`
+**DLP Rule Set and Exception Process** *(`DA-1.5.1`)* — `[the content patterns, classification labels, and destination conditions that constitute a DLP violation for each data class, the action each violation triggers, and the exception process]`
 
 ---
 

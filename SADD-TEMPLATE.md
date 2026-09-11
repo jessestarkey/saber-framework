@@ -2,7 +2,7 @@
 
 > **How to use this template.** This is a fill-in scaffold for producing a program's Security Architecture and Design Document per the SABER framework (`saber-framework` repo), which defines the SADD as RMF's missing "Step 2.5: Design" — the artifact a PMO ISSE produces by applying the SABER's pillar/domain/capability/outcome hierarchy against the program's AO-scoped, JSIG-tailored requirement set. Replace every `[bracketed]` placeholder, delete guidance callouts (blockquotes like this one) once a section is populated, and delete any domain/capability the program's categorization and tailoring genuinely places out of scope — don't leave a domain section empty without saying so explicitly (see Section 5).
 >
-> **What this document is not** (carry these boundaries into the populated version, don't just read them here):
+> **What this document is, and is not** (carry these boundaries into the populated version, don't just read them here):
 > - **Not the JSIG requirements traceability artifact.** This records design intent — which outcome is meant to satisfy which control — not implementation narratives, assessment results, or continuous monitoring status. Those live in the separately maintained traceability artifact and, downstream, the SSP.
 > - **Not the Security Implementation Plan.** Name no specific tools, vendors, or products here. A control is described by what it does ("secrets vault access policy configuration"), not by the commercial product that happens to implement it. Tool/product selection and rollout sequencing happen downstream, in the Security Implementation Plan.
 > - **Not the SSP.** This states what the program will build; the SSP records what it built. Per-control implementation statements belong there, not here.
@@ -303,6 +303,6 @@
 
 **Approved By:** `[name, role, date]`
 
-**Review Cadence:** `[fixed at approval — this is the cadence Section-11-style periodic-review activities run against]`
+**Review Cadence:** `[fixed at approval — the cadence this document is held to going forward, revised only through the triggers below]`
 
 **Revision Triggers:** `[AO retailoring of the requirement set, an overlay applied, a categorization change, or the fielded architecture diverging from what this document describes]`

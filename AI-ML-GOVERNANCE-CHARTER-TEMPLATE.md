@@ -70,6 +70,8 @@ This addendum clarifies that the inventory entry is the use case itself — the 
 
 `[This section states the program's commitments on fairness and unwanted bias, on disclosing when and how an AI system participates in a decision, on who is accountable for a model's output, and on safety and human oversight — each written as a testable commitment a reviewer can check a specific design against, not an aspiration, so a fairness commitment names the affected population and the measure used to evaluate it. It also maps each stated principle to the specific technical outcomes that enforce it, so that a principle with nothing implementing it shows up as a gap instead of standing as an unverified claim.]`
 
+> **Note:** this policy's subject is deliberately not privacy. `GV-4.3`'s own source text states its principles "neither restate nor compete with" the Compliance domain's Privacy Program Charter and Policy Development (`PT-1`) or the Artificial Intelligence domain's Privacy Requirements Definition (`PT-2`/`PT-3`/`RA-8`). The program-wide privacy position lives in the Privacy Program Charter and Policy, not here — this section states only what's specific to AI/ML use cases on top of it.
+
 ---
 
 ## 4. AI/ML Governance Review Board

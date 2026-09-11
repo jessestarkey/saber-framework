@@ -2,9 +2,8 @@
 
 > **How to use this template.** This is a fill-in scaffold for producing a program's Security Implementation Plan per the SABER framework (`saber-framework` repo, `GV-5.2`). Where the SADD defines *what* must be built, this is RMF Step 3: it works the approved SADD through with performer engineers, choosing the actual tools, cloud services, or products that realize each outcome, tailoring each choice to the environment it lands in, and sequencing rollout against funding, dependency, and schedule constraints. This, not the SADD, is the plan whose outcomes become issue-tracker stories and whose activities become their tasks.
 >
-> **What this document is, that the SADD is not:** this is where vendor, product, and tool names belong. The SADD is deliberately silent on them ("secrets vault access policy configuration," not the commercial product that implements it); this plan is where that silence ends.
->
-> **What this document is not:**
+> **What this document is, and is not:**
+> - **Where vendor, product, and tool names belong, unlike the SADD.** The SADD is deliberately silent on them ("secrets vault access policy configuration," not the commercial product that implements it); this plan is where that silence ends.
 > - **Not the SADD.** Don't restate or re-derive design intent here — reference the SADD outcome ID and pull its NIST Control Mapping by reference, don't re-map controls in this document. This plan has no NIST Control Mapping section of its own: no SP 800-53 control takes product selection and rollout sequencing as its subject (checked and explicitly declined at the framework level — `PL-2` belongs to the SSP, `PL-8` to the SADD, `SA-3` to the Application and Artificial Intelligence domains jointly, `SA-2` to the Application domain alone, `CM-9` to the CMP, and `PM-3` to none of them at all, its subject being capital planning and investment requests made above the program).
 > - **Not the SSP.** This records what is *planned*; the SSP records what was actually implemented once this plan executes. Don't write implementation statements here — that's downstream, after the choices below are carried out.
 > - **Not a second traceability matrix.** Trace each record back to its SADD outcome ID; don't re-derive control coverage here.
@@ -29,7 +28,7 @@
 |---|---|---|---|
 | 0.1 | `[date]` | `[name]` | Initial draft |
 
-> This is the fastest-moving document in the authorization package family — it tracks procurement and delivery reality, not design intent. Revise it on the cadence Section 8 fixes (quarterly by default), not annually; an annual review of a rollout sequence produces a document describing last year's plan and this year's excuses.
+> This is the fastest-moving document in the authorization package family — it tracks procurement and delivery reality, not design intent. Revise it on the cadence Periodic Review and Revision, below, fixes (quarterly by default), not annually; an annual review of a rollout sequence produces a document describing last year's plan and this year's excuses.
 
 ---
 
@@ -157,7 +156,7 @@
 
 ---
 
-## 7. Approval
+## Approval
 
 **Approved By:** `[name, role — the authority able to commit engineering, contracting, and budget resources]`
 
@@ -169,7 +168,7 @@
 
 ---
 
-## 8. Periodic Review and Revision
+## Periodic Review and Revision
 
 **Review Cadence:** `[Quarterly by default — this is the fastest-moving plan in the authorization package family; an annual cadence is too slow to track procurement and delivery reality]`
 
