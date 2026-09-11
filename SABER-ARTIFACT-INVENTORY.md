@@ -87,11 +87,11 @@ Every inventory/register/catalog is rolled up under the plan or compendium it mo
 - **Supply Chain Risk Management Plan (SCRM)**
     - *Includes:* SCRM Team and Roles, Vendor Security Questionnaire/Assessment Process, Vendor Risk Tiering Criteria, Standard Security Clause Library, Supply Chain Risk Assessment Methodology, Critical Component/Vendor Dependency Mapping Methodology, Trusted Supplier and Authorized Reseller Sourcing Requirements, Counterfeit and Tamper Detection Indicator Set, Firmware Sourcing-and-Verification Requirement, Component Disposal and Sanitization Policy
 - **AI/ML Governance Charter** *(proposed compendium — the Posture Report becomes this same document's own periodically-refreshed closing section rather than a separate file)*
-    - *Includes:* Risk Tiering Methodology and Criteria (AI), MITRE ATLAS Program-Level Threat Ranking, Responsible AI Policy (+ Principle-to-Control Mapping (AI)), AI/ML Use Case Inventory, Review Board Decision/Condition Tracking Record, AI/ML Regulatory/Framework Requirement Map and Gap Analysis (+ Control-to-Requirement Traceability Record (AI)), AI/ML Governance Posture Report (+ AI/ML Vendor/Model Risk Escalation and Remediation Register)
+    - *Includes:* AI/ML Use Case Inventory Intake Process (+ Risk Tiering Methodology and Criteria), AI Program Architecture and Trust Zone Mapping (+ MITRE ATLAS Threat Ranking Approach), Responsible AI Policy (+ Principle-to-Control Mapping (AI)), AI/ML Governance Review Board Charter, AI/ML Regulatory/Framework Requirement Mapping (narrative determination and named gaps), Vendor AI/ML Risk Tiering and Organizational Risk Acceptance Workflow, AI/ML Governance Posture Report (closing section)
 
 ### Risk (RK)
-- **Risk Management Framework** *(proposed compendium)*
-    - *Includes:* Risk Assessment Methodology, Risk Appetite and Tolerance Statement (+ Tolerance-to-Acceptance-Authority Tier Mapping), Threat Intelligence Program Charter (+ Threat Actor/Campaign Tracking Register), Threat Landscape Assessment Report, Business Impact Analysis (BIA)
+- **Risk Management Program Charter** *(proposed compendium — named to avoid collision with NIST's own Risk Management Framework (RMF), the process this whole SABER framework exists to feed into)*
+    - *Includes:* Risk Assessment Methodology, Risk Appetite and Tolerance Statement (+ Tolerance-to-Acceptance-Authority Tier Table), Threat Intelligence Program Charter, Threat Landscape Monitoring Methodology (+ Threat Actor/Campaign Tracking Register, Threat Landscape Assessment Reports), Enterprise Remediation Ranking Model, Business Impact Analysis (BIA) Methodology and Criticality Tiering
 - **Risk Register**
     - *Includes:* Emerging Technology Watch List
 - **Security Assessment Plan**
@@ -344,7 +344,7 @@ Governance (GV)
         └── AI/ML Vendor/Model Risk Escalation and Remediation Register
 
 Risk (RK)
-├── Risk Management Framework                                  [proposed compendium]
+├── Risk Management Program Charter                             [proposed compendium]
 │   ├── Risk Assessment Methodology
 │   ├── Risk Appetite and Tolerance Statement
 │   │   └── Tolerance-to-Acceptance-Authority Tier Mapping
@@ -707,6 +707,74 @@ Supply Chain Risk Management Plan (SCRM)
 
 ---
 
+## AI/ML Governance Charter Document Outline
+
+A proposed table of contents for the AI/ML Governance Charter — architecturally in the same category as the Governance Program Charter, not the CMP/IRP/CP/SCRM family: no outcome under `GV-4: AI/ML Governance` claims a control whose own subject is a named plan or charter document the way `GV-3.5` claims `SR-2` for the SCRM. Checked directly: `GV-4.3` (Responsible AI Policy) and `GV-4.5` (Regulatory Mapping) both carry **no NIST Control Mapping at all**, explicitly declined at length in their own source text; `GV-4.1`, `GV-4.2`, `GV-4.4`, and `GV-4.6` each carry only partial claims on controls whose subject is an inventory, an assessment, or a review process, not a plan. A full-text search of `11-saber-governance.md` for "AI/ML Governance Charter" and "compendium" returns zero matches, the same result the Governance Program Charter's own outline recorded. Every ingredient below keeps its own independent citation; the compendium itself is a document-management grouping for the audience that reads AI/ML governance material, not a framework requirement.
+
+**Three kinds of correction went into this outline:**
+- **Two missed contributors, already named elsewhere in this inventory but dropped from the bundle:** `GV-4.4.1: Review Board Charter and Membership Definition` and `GV-4.2.1: AI Program Architecture and Trust Zone Mapping` were both already listed as their own distinct items in this inventory's Full Inventory GV-4 checklist, but the compendium's own `Includes:` line named neither — an inconsistency rather than a deliberate boundary, the same class of gap found for the Governance Program Charter's `GV-2.1`/`GV-2.2.1`.
+- **A deeper inventory gap, not just a bundling gap:** `GV-4.6.1: Vendor AI/ML Risk Tiering and Organizational Risk Acceptance Workflow` was missing from this inventory's Full Inventory GV-4 checklist entirely, not merely from the compendium — the direct structural analog of the SCRM's included Vendor Risk Tiering Criteria (`GV-3.1.2`). Added to both the checklist and the compendium.
+- **A misattribution, corrected in the inventory rather than the source:** `GV-4.5.2: Control-to-Requirement Traceability Maintenance`'s own Supplemental Guidance states the record it produces "lives with the program's existing traceability tooling rather than in a document maintained by this capability" — reconciled against the OSCAL/SSP authoring path and the SCTM, not a document `GV-4` itself holds. The prior inventory nonetheless listed "Control-to-Requirement Traceability Record (AI)" as embedded Charter content. Corrected to a pointer note, the same treatment the SCRM outline gave the Firmware Provenance Record.
+
+**Four items were split between narrative methodology and a populated or completed output, the same pattern the SCRM applied to its own risk-assessment report:** `GV-4.1`'s Use Case Inventory (the intake/discovery *process* is narrative; the populated list of use cases is an appendix pointer), `GV-4.2.2`'s MITRE ATLAS ranking (the *approach* — assess against the adopted taxonomy, rank by likelihood and impact, roll per-model findings into the aggregate — is narrative; the completed periodic ranking, already labeled `(report)` in this inventory's own flat checklist, is an appendix pointer), and `GV-4.5.1`'s regulatory mapping (the determination of which frameworks bind the program and the named, owned gaps stay narrative; the granular row-level crosswalk joins the Compliance domain's own Regulatory Compliance Mapping register rather than restating it here). `GV-4.4.3: Review Board Decision Tracking and Escalation` and `GV-4.6.2: Governance-Level Risk Assessment Findings Escalation and Remediation Tracking` were checked and correctly excluded to the appendix outright on the decide-once-vs-record test — both are continuous tracking logs, the direct structural twins of the Governance Program Charter's excluded `GV-1.4.3` and the SCRM's excluded `GV-3.1.3`/`GV-3.3.3`.
+
+`GV-4.4.4: AI/ML Governance Posture Report` was checked and confirmed correctly embedded rather than excluded: unlike `GV-1.4.4`'s dashboard (Technical, Visualize, Continuous — excluded from the Governance Program Charter), `GV-4.4.4`'s own Supplemental Guidance states explicitly that "what is delivered is a periodic reported determination rather than a queried view" and that it is "a maintained markdown record in the program's security repository rather than a live system." This inventory's prior design — the Posture Report as the Charter's own periodically-refreshed closing section rather than a separate file — is well-supported by the source text and is kept as-is.
+
+**This outline mirrors `AI-ML-GOVERNANCE-CHARTER-TEMPLATE.md`'s thematic structure** the same way the Governance Program Charter and SCRM outlines mirror their own templates. The content groups into **7 thematic sections** — six ordinary sections plus the Posture Report as a distinct closing section — with an appendix for the two excluded registers, the two split-off outputs, and the two pointer notes. See `AI-ML-GOVERNANCE-CHARTER-TEMPLATE.md` for the full reasoning; the tree below reflects it.
+
+```
+AI/ML Governance Charter
+├── 1. AI/ML Use Case Inventory and Risk Tiering (GV-4.1.1, GV-4.1.2, GV-4.1.3)
+├── 2. Program-Level AI Threat Assessment (GV-4.2.1, GV-4.2.2)
+├── 3. Responsible AI Policy and Principles (GV-4.3.1, GV-4.3.2)
+├── 4. AI/ML Governance Review Board (GV-4.4.1, GV-4.4.2)
+├── 5. AI/ML Regulatory and Framework Mapping (GV-4.5.1)
+├── 6. AI/ML Vendor/Model Risk Tiering (GV-4.6.1)
+├── 7. AI/ML Governance Posture Report — closing section (GV-4.4.4)
+└── Appendix: Reference Data and Live Registers
+    ├── Review Board Decision/Condition Tracking Record (GV-4.4.3)
+    ├── AI/ML Vendor/Model Risk Escalation and Remediation Register (GV-4.6.2)
+    ├── MITRE ATLAS Program-Level Threat Ranking, completed output (GV-4.2.2)
+    ├── AI/ML Use Case Inventory, populated register (GV-4.1.1, GV-4.1.3)
+    ├── Note: the Control-to-Requirement Traceability Record (GV-4.5.2) lives in the program's OSCAL/SSP tooling, reconciled against the SCTM — not this capability's document
+    └── Note: GV-4.5.1's row-level crosswalk joins the Compliance domain's Regulatory Compliance Mapping register rather than a second one kept here
+```
+
+---
+
+## Risk Management Program Charter Document Outline
+
+A proposed table of contents for what this inventory renamed from **"Risk Management Framework"** to the **Risk Management Program Charter**, owned by the Risk (RK) domain and marked a *(proposed compendium)*. The rename came first, before any of this outline's research: "Risk Management Framework" collides directly with NIST's own well-known Risk Management Framework (RMF) — the seven-step Categorize/Select/Implement/Assess/Authorize/Monitor process this entire SABER framework exists to feed into — and a SABER-native document sharing that name would confuse the two at exactly the moment an assessor or AO needs them kept apart. "Risk Management Program Charter" follows the naming shape the Governance Program Charter and Compliance Program Plan already use.
+
+Architecturally, this compendium sits in the same category as the Governance Program Charter and the AI/ML Governance Charter, not the CMP/IRP/CP/SCRM family: no outcome under `RK-1`, `RK-2`, or `RK-3` is itself named as a plan and claims a control whose own literal subject is that named plan, the way `GV-3.5` claims `SR-2 (full)` for the SCRM. Every control citation touching this compendium's content is marked partial and split across multiple sibling outcomes, often across domains (`PM-9` split between `RK-1.1` and `RK-1.2`; `PM-16` split between `RK-2.1` and `RK-2.3`; `PM-11` split three ways between `RK-3.2` and two AI/ML Governance outcomes; `PM-4` split between `RK-1.8` and `RK-3.1`). A full-text search of `12-saber-risk.md` for "Risk Management Framework," "Risk Management Program Charter," and "compendium" returns zero matches, the same result both prior ungrounded compendiums recorded.
+
+**The five RMF/JSIG-named artifacts this domain also owns stay separate no matter what, and none of them belongs in this compendium:** the Risk Register (`RK-1.3`), the Security Assessment Plan (`RK-1.5`), the Security Assessment Report/SAR (`RK-1.6`), the Risk Assessment Report/RAR (`RK-1.7`), and the Plan of Action and Milestones/POA&M (`RK-1.8`) are each a specifically named package artifact an assessor expects to see by that name — confirmed still correctly excluded, with no RK source text redirecting any of their content into this charter.
+
+**Four kinds of correction went into this outline:**
+- **A missed contributor, already listed elsewhere in this inventory but dropped from the bundle:** `RK-3.1.1: Enterprise Remediation Ranking Model` was already present in this inventory's own Full Inventory RK-3 checklist but never made it into the compendium's `Includes:` line. It is a decide-once narrative model definition that consumes the already-included Risk Assessment Methodology, Risk Appetite and Tolerance Definition, and BIA by name — an odd sibling to have left out. Added as its own section.
+- **A discretionary candidate, considered and left out:** `RK-2.3.1: Threat Intelligence Program Charter and Source/Feed Strategy`'s sibling within Indicator Sharing and Enrichment is charter/membership-shaped in the abstract, but `RK-2.3.2`'s own text states the governing policy for the related curation and vetting work "belong[s] to the Operate pillar's Indicator of Compromise (IOC) Feed Management under the policy recorded in the CMP" — a signal the domain's own design already routes this outcome's policy content elsewhere. Left out of the bundle.
+- **A mis-nesting, corrected in the inventory:** the prior `Includes:` line nested "Threat Actor/Campaign Tracking Register" under "Threat Intelligence Program Charter" (`RK-2.1`), but the register is actually `RK-2.2.1: Strategic Threat Actor/Campaign Tracking`, which belongs to the separate outcome `RK-2.2: Threat Landscape Monitoring`. Corrected, and a new section (`Threat Landscape Monitoring and Reporting`) was added to hold `RK-2.2`'s own methodology content, which the prior bundle had never named at all — only its downstream report (`RK-2.2.3`) was listed, and only as a whole outcome rather than one activity of it.
+- **Four narrative-vs-reference-data splits, the same pattern used for the SCRM and the AI/ML Governance Charter:** the Tolerance-to-Acceptance-Authority ladder's *rationale* (`RK-1.2.2`) stays narrative, its tier-by-role table moves to the appendix; the Threat Landscape Monitoring's tracking *criteria* (`RK-2.2.1`) and reporting *cadence/recipients* (`RK-2.2.3`) stay narrative, the continuously-maintained register and the completed quarterly reports move to the appendix; the BIA's *methodology and tiering* (`RK-3.2.1`, `RK-3.2.3`) stays narrative, the per-process execution results (`RK-3.2.2`) point to the shared Response-domain asset register `RK-3.2.1`'s own Supplemental Guidance already names, rather than being duplicated here.
+
+**This outline mirrors `RISK-MANAGEMENT-PROGRAM-CHARTER-TEMPLATE.md`'s thematic structure**, the same choice made for the Governance Program Charter and the AI/ML Governance Charter. The content groups into **6 thematic sections** with an appendix for the tier table, the tracking register, the completed reports, and the BIA execution pointer. See `RISK-MANAGEMENT-PROGRAM-CHARTER-TEMPLATE.md` for the full reasoning; the tree below reflects it.
+
+```
+Risk Management Program Charter
+├── 1. Risk Assessment Methodology (RK-1.1.1, RK-1.1.2, RK-1.1.3)
+├── 2. Risk Appetite, Tolerance, and Acceptance-Authority Tiering (RK-1.2.1, RK-1.2.2, RK-1.2.3)
+├── 3. Threat Intelligence Program Charter (RK-2.1.1, RK-2.1.2, RK-2.1.3)
+├── 4. Threat Landscape Monitoring and Reporting (RK-2.2.1, RK-2.2.2, RK-2.2.3)
+├── 5. Enterprise Remediation Ranking Model (RK-3.1.1, RK-3.1.2, RK-3.1.3)
+├── 6. Business Impact Analysis Methodology and Criticality Tiering (RK-3.2.1, RK-3.2.3)
+└── Appendix: Reference Data and Live Registers
+    ├── Tolerance-to-Acceptance-Authority Tier Table (RK-1.2.2)
+    ├── Threat Actor/Campaign Tracking Register (RK-2.2.1)
+    ├── Threat Landscape Assessment Reports, completed instances (RK-2.2.3)
+    └── Note: BIA per-process execution results (RK-3.2.2) live in the shared asset register the Response domain's Business Impact Classifications reads, not duplicated here
+```
+
+---
+
 ## Full Inventory (Unfiltered)
 
 Everything the consolidated list above rolled up or excluded, in the same detail as before — every dashboard, registry, log, and technical artifact, organized by domain with no filtering.
@@ -739,10 +807,10 @@ Incident Response Plan (IRP) · Cloud Platform-Native Incident Response Runbooks
 Contingency Plan (CP) · Contingency Roster and Contact Information · Contingency Information Sharing and Disclosure Procedures · Backup Coverage Baseline · Backup Coverage Gap Analysis · OT Asset Firmware and Configuration Version Archive · OT Backup Restoration Coordination Agreement · Backup Policy Definition/Scope-Retention Standard · Backup Immutability/Retention-Lock Configuration · Backup Geographic Redundancy Configuration · Backup/DR Posture Dashboard · Backup Policy/Retention Compliance Report · Destructive Backup Operation Request Record · RTO/RPO Determination per Criticality Tier · Recovery Testing Strategy · DR Exercise Findings Log · Alternate Processing/Work Site Agreement · Alternate Telecommunications Service Agreement · Manual Operational Procedure Documentation · Fallback Trigger Criteria and Activation Authority Document
 
 ### Governance (GV)
-Security Architecture and Design Document (SADD) · Security Implementation Plan · System Security Plan (SSP) · Information Categorization and Selection Checklist (ITCSC) · System Validation Letter · System Interconnection Agreements (ISA/MOU/MOA) · Authorization to Operate (ATO) Package · Body of Evidence (BOE) · Security Controls Traceability Matrix (SCTM) · Risk-Based Reauthorization Trigger Criteria · Periodic Authorization Status Report · Security Policy Framework · Policy-to-Control Mapping · Policy Taxonomy and Scope/Applicability Statements · Responsibility Matrix (RACI) · ISSO/ISSM Appointment Letters · Appointment Letter Register · Governance and Steering Committee Charter · Governance Decision/Action Item Log · Security Program Metrics/Posture Dashboard · Configuration Control Board (CCB) Charter · Board Decision and Escalation Log · Zero Trust Maturity Assessment · Zero Trust Roadmap · Policy Repository · Policy-as-Code · Policy Exception Register · Exception Trend Report · Training Completion Records · Rules of Behavior and Acceptable Use Policy · User Acknowledgment Record · Supply Chain Risk Management Plan (SCRM) · SCRM Team and Roles · Vendor Security Questionnaire/Assessment Process · Vendor Risk Tiering Criteria · Vendor Assessment Findings Register · Standard Security Clause Library · Supply Chain Risk Assessment Methodology · Software/Hardware Supply Chain Risk Assessment · Critical Component/Vendor Dependency Mapping Methodology · Critical Component/Vendor Dependency Map · Supply Chain Risk Finding Register · Trusted Supplier and Authorized Reseller Sourcing Requirements · Counterfeit and Tamper Detection Indicator Set · Firmware Sourcing-and-Verification Requirement · Firmware Provenance Record · Component Disposal and Sanitization Policy · Component Disposal and Sanitization Verification · AI/ML Use Case Inventory · Risk Tiering Methodology and Criteria · AI Program Architecture and Trust Zone Map · MITRE ATLAS Program-Level Threat Ranking · Responsible AI Policy · Principle-to-Control Mapping (AI) · AI/ML Governance Review Board Charter · Review Board Decision/Condition Tracking Record · AI/ML Governance Posture Report · AI/ML Regulatory/Framework Requirement Map and Gap Analysis · Control-to-Requirement Traceability Record (AI) · AI/ML Vendor/Model Risk Escalation and Remediation Register
+Security Architecture and Design Document (SADD) · Security Implementation Plan · System Security Plan (SSP) · Information Categorization and Selection Checklist (ITCSC) · System Validation Letter · System Interconnection Agreements (ISA/MOU/MOA) · Authorization to Operate (ATO) Package · Body of Evidence (BOE) · Security Controls Traceability Matrix (SCTM) · Risk-Based Reauthorization Trigger Criteria · Periodic Authorization Status Report · Security Policy Framework · Policy-to-Control Mapping · Policy Taxonomy and Scope/Applicability Statements · Responsibility Matrix (RACI) · ISSO/ISSM Appointment Letters · Appointment Letter Register · Governance and Steering Committee Charter · Governance Decision/Action Item Log · Security Program Metrics/Posture Dashboard · Configuration Control Board (CCB) Charter · Board Decision and Escalation Log · Zero Trust Maturity Assessment · Zero Trust Roadmap · Policy Repository · Policy-as-Code · Policy Exception Register · Exception Trend Report · Training Completion Records · Rules of Behavior and Acceptable Use Policy · User Acknowledgment Record · Supply Chain Risk Management Plan (SCRM) · SCRM Team and Roles · Vendor Security Questionnaire/Assessment Process · Vendor Risk Tiering Criteria · Vendor Assessment Findings Register · Standard Security Clause Library · Supply Chain Risk Assessment Methodology · Software/Hardware Supply Chain Risk Assessment · Critical Component/Vendor Dependency Mapping Methodology · Critical Component/Vendor Dependency Map · Supply Chain Risk Finding Register · Trusted Supplier and Authorized Reseller Sourcing Requirements · Counterfeit and Tamper Detection Indicator Set · Firmware Sourcing-and-Verification Requirement · Firmware Provenance Record · Component Disposal and Sanitization Policy · Component Disposal and Sanitization Verification · AI/ML Use Case Inventory · Risk Tiering Methodology and Criteria · AI Program Architecture and Trust Zone Map · MITRE ATLAS Program-Level Threat Ranking · Responsible AI Policy · Principle-to-Control Mapping (AI) · AI/ML Governance Review Board Charter · Review Board Decision/Condition Tracking Record · AI/ML Governance Posture Report · AI/ML Regulatory/Framework Requirement Map and Gap Analysis · Control-to-Requirement Traceability Record (AI) · Vendor AI/ML Risk Tiering and Organizational Risk Acceptance Workflow · AI/ML Vendor/Model Risk Escalation and Remediation Register
 
 ### Risk (RK)
-Risk Assessment Methodology · Risk Appetite and Tolerance Statement · Tolerance-to-Acceptance-Authority Tier Mapping · Risk Register · Enterprise Risk Posture Dashboard · Security Assessment Plan · Security Assessment Report (SAR) · Risk Assessment Report (RAR) · Plan of Action and Milestones (POA&M) · Emerging Technology Watch List · Threat Intelligence Program Charter · Threat Actor/Campaign Tracking Register · Threat Landscape Assessment Report · Enterprise Remediation Ranking Model · Business Impact Analysis (BIA)
+Risk Assessment Methodology · Risk Appetite and Tolerance Statement · Tolerance-to-Acceptance-Authority Tier Table · Risk Register · Enterprise Risk Posture Dashboard · Security Assessment Plan · Security Assessment Report (SAR) · Risk Assessment Report (RAR) · Plan of Action and Milestones (POA&M) · Emerging Technology Watch List · Threat Intelligence Program Charter · Threat Landscape Monitoring Methodology · Threat Actor/Campaign Tracking Register · Threat Landscape Assessment Report · Enterprise Remediation Ranking Model · Business Impact Analysis (BIA)
 
 ### Compliance (CO)
 Regulatory/Framework Requirement Inventory · Requirement-to-Control Mapping / Gap Analysis Register · Compliance Status Store · Program Evidence Repository · Compliance Posture Dashboard · Continuous Monitoring Plan (ConMon) · Control Assessment Calendar/Cadence · Annual Security Review Scope and Methodology Definition · Annual Security Review Determination Record · Internal Audit Charter · Audit Schedule/Cadence · External Audit Intake Record · External Audit Response Package · Privacy Program Charter and Policy · Personally Identifiable Information (PII) System/Collection Inventory · Privacy Roles and Data Steward Assignments · PII Accuracy and Correction Request Records · PIA Trigger Criteria and Intake Process · Privacy Impact Assessment (PIA)
@@ -1307,27 +1375,28 @@ These are the artifacts nearly every other entry in this inventory ultimately fe
 - Component Disposal and Sanitization Verification (record)
 
 **GV-4: AI/ML Governance**
-- AI/ML Use Case Inventory
-- Risk Tiering Methodology and Criteria (document)
-- AI Program Architecture and Trust Zone Map
-- MITRE ATLAS Program-Level Threat Ranking (report)
-- Responsible AI Policy
-- Principle-to-Control Mapping (AI)
-- AI/ML Governance Review Board Charter
-- Review Board Decision/Condition Tracking Record
-- **AI/ML Governance Posture Report** (GV-4.4.4) — a maintained markdown record in the program's security repository, exported to PDF on a committed cadence and delivered to the AO; rolls up the AI/ML Use Case Inventory's tier counts, the Review Board's decision backlog and condition-closure status, open AI/ML Vendor/Model Risk Assessment findings, and open AI/ML Regulatory Mapping gaps into a single program-level AI/ML governance view. Feeds GV-1.4.4's Security Program Metrics/Posture Dashboard as its AI/ML slice, alongside the Risk domain's Enterprise Risk Posture Dashboard and the Compliance domain's Compliance Posture Dashboard.
-- AI/ML Regulatory/Framework Requirement Map and Gap Analysis
-- Control-to-Requirement Traceability Record (AI)
-- AI/ML Vendor/Model Risk Escalation and Remediation Register
+- AI/ML Use Case Inventory *(in AI/ML Governance Charter — intake methodology narrative; populated register to appendix)*
+- Risk Tiering Methodology and Criteria (document) *(in AI/ML Governance Charter)*
+- AI Program Architecture and Trust Zone Map *(in AI/ML Governance Charter)*
+- MITRE ATLAS Program-Level Threat Ranking (report) *(in AI/ML Governance Charter — ranking approach narrative; completed output to appendix)*
+- Responsible AI Policy *(in AI/ML Governance Charter)*
+- Principle-to-Control Mapping (AI) *(in AI/ML Governance Charter)*
+- AI/ML Governance Review Board Charter *(in AI/ML Governance Charter)*
+- Review Board Decision/Condition Tracking Record *(in AI/ML Governance Charter appendix)*
+- **AI/ML Governance Posture Report** (GV-4.4.4) — a maintained markdown record in the program's security repository, exported to PDF on a committed cadence and delivered to the AO; rolls up the AI/ML Use Case Inventory's tier counts, the Review Board's decision backlog and condition-closure status, open AI/ML Vendor/Model Risk Assessment findings, and open AI/ML Regulatory Mapping gaps into a single program-level AI/ML governance view. Feeds GV-1.4.4's Security Program Metrics/Posture Dashboard as its AI/ML slice, alongside the Risk domain's Enterprise Risk Posture Dashboard and the Compliance domain's Compliance Posture Dashboard. *(This same document's own periodically-refreshed closing section — see the AI/ML Governance Charter outline.)*
+- AI/ML Regulatory/Framework Requirement Map and Gap Analysis *(in AI/ML Governance Charter — narrative determination and named gaps only; row-level crosswalk joins Compliance's Regulatory Compliance Mapping register)*
+- Control-to-Requirement Traceability Record (AI) *(in AI/ML Governance Charter appendix as a pointer note only — the record itself lives in the program's OSCAL/SSP tooling, reconciled against the SCTM)*
+- Vendor AI/ML Risk Tiering and Organizational Risk Acceptance Workflow *(in AI/ML Governance Charter — new inventory item, previously missing entirely)*
+- AI/ML Vendor/Model Risk Escalation and Remediation Register *(in AI/ML Governance Charter appendix)*
 
 ---
 
 ### Risk (RK)
 
 **RK-1: Risk Assessment and Treatment** (governing capability)
-- Risk Assessment Methodology
-- Risk Appetite and Tolerance Statement
-- Tolerance-to-Acceptance-Authority Tier Mapping
+- Risk Assessment Methodology *(in Risk Management Program Charter)*
+- Risk Appetite and Tolerance Statement *(in Risk Management Program Charter)*
+- Tolerance-to-Acceptance-Authority Tier Table *(in Risk Management Program Charter appendix — rationale narrative stays in the body)*
 - **Risk Register** — see cross-cutting table above
 - Enterprise Risk Posture Dashboard
 - **Security Assessment Plan** — see cross-cutting table above
@@ -1337,13 +1406,14 @@ These are the artifacts nearly every other entry in this inventory ultimately fe
 - Emerging Technology Watch List
 
 **RK-2: Threat Intelligence**
-- Threat Intelligence Program Charter
-- Threat Actor/Campaign Tracking Register
-- Threat Landscape Assessment Report
+- Threat Intelligence Program Charter *(in Risk Management Program Charter)*
+- Threat Landscape Monitoring Methodology *(in Risk Management Program Charter — new item; watch/reporting approach, distinct from the register and completed reports below)*
+- Threat Actor/Campaign Tracking Register *(in Risk Management Program Charter appendix — re-parented here under Threat Landscape Monitoring, its actual owning outcome, not the Threat Intelligence Program Charter)*
+- Threat Landscape Assessment Report *(in Risk Management Program Charter appendix — completed reports; reporting methodology and cadence stay in the body)*
 
 **RK-3: Enterprise Risk Prioritization**
-- Enterprise Remediation Ranking Model
-- Business Impact Analysis (BIA)
+- Enterprise Remediation Ranking Model *(in Risk Management Program Charter)*
+- Business Impact Analysis (BIA) *(in Risk Management Program Charter — methodology and tiering stay in the body; per-process execution results point to the shared Response-domain asset register)*
 
 ---
 
