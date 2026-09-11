@@ -65,10 +65,11 @@ Every inventory/register/catalog is rolled up under the plan or compendium it mo
 
 ### Response (RS)
 - **Incident Response Plan (IRP)**
-    - *Includes:* Security Contact Records
+    - *Includes:* Incident Response Team Structure and Authorities Record, Response Capability Resourcing and Management Support Record, AI Incident Escalation Path and Model Owner Accountability Record, Business Impact Classification Scheme, Severity Scoring Model, AI Incident Type Taxonomy and Severity Mapping, Incident Response Metrics Definition Record, Regulatory/AO Incident Reporting Workflow and Timelines Document, Report Template(s), External Stakeholder and Authority Notification Procedures, Cross-Organization Correlation and Incident Information Sharing Procedure, Evidence Retention Terms and Legal-Hold Trigger Criteria, OT/Safety-Critical Asset Containment-Action Risk Classification, Human Approval Workflow Routing and Fallback Procedure, Automated Response Action Classification and Approval Workflow, Spillage Reporting and Authority Notification Procedure, Lessons Learned Review Framework, Security Contact Records
 
 ### Recovery (RC)
 - **Contingency Plan (CP)**
+    - *Includes:* Contingency Roster and Contact Information, Contingency Information Sharing and Disclosure Procedures, Recovery Objectives and Restoration Priorities (RTO/RPO), Backup Coverage Baseline, Backup Policy and Retention Standard, Backup Immutability/Retention-Lock Configuration, Backup Geographic Redundancy Configuration, Recovery Testing Strategy, Manual Operational Procedures, Fallback Trigger Criteria and Activation Authority, Alternate Processing/Work Site Agreement, Alternate Telecommunications Service Agreement, No-Return-to-Primary-Site Circumstances
 
 ### Governance (GV)
 - **Security Architecture and Design Document (SADD)**
@@ -585,6 +586,62 @@ Key Management Plan (KMP)
 
 ---
 
+## IRP Document Outline
+
+A proposed table of contents for the IRP (`RS-4.1`), the Response domain's governing plan-type deliverable and one of only three plan-type documents in the framework grounded in a control whose own subject is a named plan (`IR-8`, full) rather than the generic `-1`-family policy-and-procedures pairing the AMP, KMP, DMP, VPMP, ASP, and AISP each operationalize a slice of — the CMP (`CM-9`) and CP (`CP-2`) are the other two. This outline's construction ran an exhaustive `IRP`/"in the IRP" substring search across the whole of `09-saber-response.md`, plus a targeted sweep of `08-saber-detection.md` on the reasoning that Detection has no governing plan of its own and several of its outcomes hand confirmed findings to the Response domain "under the IRP" without necessarily contributing content back into it — worth checking explicitly rather than assuming the domain boundary and the plan boundary line up.
+
+**Three different kinds of correction went into this outline, worth telling apart:**
+- **Framework gaps in existing activities, fixed at the source:** `RS-2.3.4: Compliance and Legal Requirements` determines the evidence retention period and legal-hold triggers that `RS-4.1`'s own Description credits the plan with consolidating ("evidence and retention terms"), but carried no "document this in the IRP" instruction anywhere in its text before this outline's construction found the gap. Fixed in `09-saber-response.md`.
+- **A real content gap, closed by writing new framework content:** `IR-8a` requires the plan to state the resources and management support needed to maintain and mature the incident response capability, and no activity anywhere in the Response domain covered it — not a citation omission but an absent determination, the same class of gap `AP-5.12` closed for the VPMP. A new activity, `RS-1.2.4: Response Capability Resourcing and Management Support`, was written as a sibling to `RS-1.2.1`–`RS-1.2.3` under the outcome that already owns team structure and authorities, and `RS-4.1`'s own NIST Control Mapping — which previously overclaimed that resourcing was among the IR-8a elements "drawn from determinations the domain's other capabilities reached" without naming an actual source — was corrected to cite it.
+- **Outline-construction gaps, not framework defects:** `RS-1.2.1`, `RS-1.2.3`, `RS-1.6.1`, `RS-1.6.2`, `RS-1.6.4`, `RS-2.4.1`, `RS-2.5.1`, `RS-2.5.2`, `RS-2.5.4`, `RS-3.1.3`, `RS-3.3.1`, `RS-3.3.2`, `RS-3.5.4`, `RS-3.7.1`, and Detection's `DE-1.7.3` all now carry (or, for the six fixed earlier in this same pass — `RS-1.2.3`, `RS-2.5.2`, `RS-3.1.3`, `RS-3.7.1`, `RS-2.5.4`, `DE-1.7.3` — now carry after being fixed) an explicit "document/record this in the IRP" instruction; `RS-1.2.1`, `RS-1.6.1`, `RS-1.6.2`, `RS-1.6.4`, `RS-2.4.1`, `RS-2.5.1`, `RS-3.3.1`, and `RS-3.3.2` already said so before this outline existed.
+
+`RS-1.2.2: Develop Team Training` was checked and correctly excluded: `RS-1.2`'s own outcome Description is explicit that "the structure and its authorities are recorded in the IRP; what this outcome owns is making the determination and building the training on top of it" — the training curriculum itself is a program artifact, not IRP content. `RS-3.7.2: Improvement Implementation Tracking` was likewise checked and excluded on the decide-once-vs-record test: it is the tracking log the lessons-learned *framework* (`RS-3.7.1`, included) is applied through, a record of instances rather than a procedure a plan states once.
+
+**This outline mirrors `IRP-TEMPLATE.md`'s thematic structure rather than the framework's own capability → outcome → activity nesting**, the same choice made for the other seven plan templates. The 17 items above group into **7 thematic sections**, plus an appendix naming the three platform- and asset-specific runbooks the IRP's own Description identifies as the artifacts its platform-independent policy layer sits above rather than restates — reference documents the plan points to rather than content it states itself. See `IRP-TEMPLATE.md` for the full reasoning; the tree below reflects it.
+
+```
+Incident Response Plan (IRP)
+├── 1. Team Structure, Authorities, and Resourcing (RS-1.2.1, RS-1.2.3, RS-1.2.4)
+├── 2. Incident Classification, Severity, and Escalation Triggers (RS-2.4.1, RS-2.5.1, RS-2.5.2, DE-1.7.3)
+├── 3. Reporting, Notification, and External Communications (RS-1.6.1, RS-1.6.2, RS-1.6.4)
+├── 4. Evidence Handling and Legal/Compliance Requirements (RS-2.3.4)
+├── 5. Containment Authorities (RS-3.1.3, RS-3.3.1, RS-3.3.2)
+├── 6. Classified Data Spillage Notification (RS-3.5.4)
+├── 7. Response Performance Metrics and Continuous Improvement (RS-2.5.4, RS-3.7.1)
+└── Appendix: Referenced Companion Documents
+    ├── Cloud Platform-Native Incident Response Runbooks (RS-1.1.1)
+    ├── AI/ML Incident Runbooks (RS-1.1.3)
+    └── Pre-Approved Manual Containment Runbook (RS-3.3.3)
+```
+
+---
+
+## CP Document Outline
+
+A proposed table of contents for the CP (`RC-4.1`), the Recovery domain's governing plan-type deliverable and the third and last plan-type document in the framework grounded in a control whose own subject is a named plan (`CP-2`, full) rather than the generic `-1`-family policy-and-procedures pairing — the CMP (`CM-9`) and the IRP (`IR-8`) are the other two. This outline's construction ran an exhaustive `CP`/"record...in the CP" substring search across the whole of `10-saber-recovery.md`, checked every CP-2a sub-element (a.1 through a.6) against an actual producing activity, and swept the other domain files for an unrecognized handoff the way Detection's was found for the IRP — none turned up; the domain's existing cross-references (the Risk domain's BIA, the Response domain's asset criticality register and return-to-operations validation) were already properly declared on both sides.
+
+**Three different kinds of correction went into this outline, worth telling apart:**
+- **Outline-construction gaps, not framework defects:** `RC-2.3.1: Immutability Configuration`, `RC-2.3.2: Geographic Redundancy`, `RC-3.4.1: Alternate Processing/Work Site Designation and Agreement`, `RC-3.4.2: Alternate Telecommunications Service Agreement and Redundancy`, and `RC-3.5.1: Manual Operational Procedure Documentation` were each already named by `RC-4.1`'s own Description or NIST Control Mapping as a contributor, but carried no "record this in the CP" instruction anywhere in their own text before this outline's construction found the gap. Fixed in `10-saber-recovery.md`.
+- **A real content gap, closed by writing new framework content:** CP-2a.3 requires the plan to name contingency roles, responsibilities, and assigned individuals with contact information, and CP-2a.6 requires it to address the sharing of contingency information consistent with applicable laws and policies — and nothing anywhere in the Recovery domain covered either, the direct structural twin of the IR-8a resourcing gap closed for the IRP. Unlike that gap, neither element fit an existing preparation-phase outcome, so both were added as new activities directly within the Contingency Planning capability itself — `RC-4.1.4: Contingency Roster and Contact Information` and `RC-4.1.5: Contingency Information Sharing and Disclosure Procedures` — on the same "no sibling outcome was positioned to set it" reservation the domain's own text already uses for the restoration sequence and the CP-7(6) no-return-to-primary-site circumstances, both likewise decided directly within this capability rather than consolidated from elsewhere.
+- **A self-consistency gap in the plan's own authoring activity:** `RC-4.1.1: CP Development and Authoring`'s own Description never enumerated the CP-7(6) "no return to primary site" circumstances even though the outcome-level `RC-4.1` Description claimed the plan consolidates them, and `RC-4.1`'s NIST Control Mapping overclaimed that its (then three) activities covered CP-2a.1 through CP-2a.6 "end to end," the same overclaim pattern found and fixed for the IRP's `RS-4.1`. `RC-4.1.1`'s Description was tightened to name the clause, and the outcome's NIST Control Mapping was corrected to attribute CP-2a.3 and CP-2a.6 to the two new activities by name instead of folding them into a blanket claim.
+
+`RC-3.3.3: DR Exercise Findings Remediation and Plan Update` was checked and correctly excluded: it is a running, event-driven findings log with owners and due dates, a record of instances rather than a one-time decision, and its own text already routes each finding's *consequences* into the actual CP-content activities (a missed objective to `RC-3.1.2`, a site deficiency to `RC-3.4`, a broken restoration step to `RC-3.2`) rather than depositing anything in the CP itself. `RC-1.6.4: Backup/DR Posture Dashboard` and the domain's other monitoring/compliance outcomes (`RC-1.6.1`–`RC-1.6.3`, `RC-1.7.1`–`RC-1.7.2`) were checked on the same test and excluded for the same reason: live views and reconciliation activities, not decide-once content.
+
+**This outline mirrors `CP-TEMPLATE.md`'s thematic structure rather than the framework's own capability → outcome → activity nesting**, the same choice made for the other eight plan templates. The 12 in-domain items above, plus one cross-domain item (the Risk domain's `RK-3.2.2`, which supplies the essential-functions determination the way Detection's `DE-1.7.3` supplied triage content for the IRP), group into **7 thematic sections**. Unlike the IRP, none of the 13 turned out to be reference data — every one is a genuine decision, roster, or procedure — so there's no appendix here, the same finding the KMP outline reached. See `CP-TEMPLATE.md` for the full reasoning; the tree below reflects it.
+
+```
+Contingency Plan (CP)
+├── 1. Essential Functions, Critical Assets, and Coverage Scope (RK-3.2.2, RC-1.1.1)
+├── 2. Contingency Roster and Contact Information (RC-4.1.4)
+├── 3. Recovery Objectives and Restoration Priorities (RC-3.1.1, RC-4.1.1)
+├── 4. Backup Policy, Retention, and Geographic Protection (RC-1.5.2, RC-2.3.1, RC-2.3.2)
+├── 5. Restoration Testing and Manual/Degraded-Mode Fallback (RC-3.2.1, RC-3.5.1, RC-3.5.3)
+├── 6. Alternate Site and Telecommunications Arrangements (RC-3.4.1, RC-3.4.2, RC-4.1.1)
+└── 7. Coordination with Related Plans and Information Sharing (RC-4.1.1, RC-4.1.5)
+```
+
+---
+
 ## Full Inventory (Unfiltered)
 
 Everything the consolidated list above rolled up or excluded, in the same detail as before — every dashboard, registry, log, and technical artifact, organized by domain with no filtering.
@@ -608,13 +665,13 @@ AI/ML Security Plan (AISP) · Provisional Use-Case Record · Self-Reported AI Ri
 Data Management Plan (DMP) · Key Management Plan (KMP) · Classification Labels / Classification Inventory · Attribute and Policy Schema · Data Source/Origin Register · Provenance Ledger / Provenance Metadata Record · DLP Policy/Rule Set · Data Security Posture Dashboard · DRM Policy Classification Mapping · Media Protection Policy and Procedures · Media Marking and Labeling Procedures · Removable Media Handling and Transport Controls · Media Sanitization and Destruction Procedures · Media Downgrading Procedures · Data Retention and Disposition Schedule · Classification-Label-to-Encryption-Policy Mapping · Minimum TLS Version/Cipher Suite Policy · TLS Certificates · File Transfer Audit Log · Customer-Managed-Key Adoption Decision/Requirements · Data Classification-to-Key-Ownership-Tier Mapping · FIPS 140-Validated Module Inventory · Approved Cryptographic Algorithm/Protocol Baseline · Cryptographic Inventory for PQC Migration · CNSA 2.0 Algorithm Transition Plan · Crypto-Agility Design Requirements · Vault Service Tier Selection · Key Escrow and Recovery Procedures · Key Access Monitoring Log · Certificate Profiles and Issuance Policy · Certificate Inventory and Dashboard · Revocation Procedures
 
 ### Detection (DE)
-Detection Coverage Assessment · Detection Coverage/MITRE ATT&CK Mapping Visualization Dashboard · Custom XDR/Platform-Native Detection Rule Set · Detection-Rule-as-Code Repository · Indicator of Compromise (IOC) Feed · Hunt Hypothesis Backlog · Hunt Execution Record · Planted Token/Honeytoken Inventory · Behavioral Baseline Profile (UEBA) · Identity Security Posture Score · Structured Application Log Schema · SIEM Operational Dashboards · Security Alert and Detection Data Retention/Archival Policy
+Detection Coverage Assessment · Detection Coverage/MITRE ATT&CK Mapping Visualization Dashboard · Custom XDR/Platform-Native Detection Rule Set · Detection-Rule-as-Code Repository · Indicator of Compromise (IOC) Feed · Hunt Hypothesis Backlog · Hunt Execution Record · Planted Token/Honeytoken Inventory · Behavioral Baseline Profile (UEBA) · Identity Security Posture Score · Anomaly Alert Triage and Escalation Workflow · Structured Application Log Schema · SIEM Operational Dashboards · Security Alert and Detection Data Retention/Archival Policy
 
 ### Response (RS)
-Incident Response Plan (IRP) · Cloud Platform-Native Incident Response Runbooks · AI/ML Incident Runbooks · Incident Response Team Structure Record · Role-Specific Incident Response Training Curriculum · AI Incident Escalation Path / Model Owner Accountability Record · Tabletop Exercise Scenario Packets · Exercise Findings and Plan Update Tracking Log · Security Contact Records · Regulatory/AO Incident Reporting Workflow and Timelines Document · Report Template(s) · External Stakeholder and Authority Notification Procedures · Cross-Organization Correlation and Incident Information Sharing Procedure · Incident Record/Ticket · Preserved Investigative Queries and Result Sets · Event Timeline / Entity Relationship Views · Evidence Store / Immutable Evidence Repository · Evidence Custody Record (Chain of Custody) · Forensic Analysis Findings · Business Impact Classification Scheme · Severity Scoring Model · AI Incident Type Taxonomy and Severity Mapping · Incident Response Metrics Dashboard · SOAR Playbooks · OT/Safety-Critical Asset Containment-Action Risk Classification · Pre-Approved Manual Containment Runbook · Spillage Reporting and Authority Notification Procedure · Sanitization Verification Record · Lessons-Learned Improvement Tracking Log
+Incident Response Plan (IRP) · Cloud Platform-Native Incident Response Runbooks · AI/ML Incident Runbooks · Incident Response Team Structure Record · Response Capability Resourcing and Management Support Record · Role-Specific Incident Response Training Curriculum · AI Incident Escalation Path / Model Owner Accountability Record · Tabletop Exercise Scenario Packets · Exercise Findings and Plan Update Tracking Log · Security Contact Records · Regulatory/AO Incident Reporting Workflow and Timelines Document · Report Template(s) · External Stakeholder and Authority Notification Procedures · Cross-Organization Correlation and Incident Information Sharing Procedure · Incident Record/Ticket · Preserved Investigative Queries and Result Sets · Event Timeline / Entity Relationship Views · Evidence Store / Immutable Evidence Repository · Evidence Custody Record (Chain of Custody) · Evidence Retention Terms and Legal-Hold Trigger Criteria · Forensic Analysis Findings · Business Impact Classification Scheme · Severity Scoring Model · AI Incident Type Taxonomy and Severity Mapping · Incident Response Metrics Dashboard · Incident Response Metrics Definition Record · SOAR Playbooks · OT/Safety-Critical Asset Containment-Action Risk Classification · Human Approval Workflow Routing and Fallback Procedure · Pre-Approved Manual Containment Runbook · Automated Response Action Classification and Approval Workflow · Spillage Reporting and Authority Notification Procedure · Sanitization Verification Record · Lessons-Learned Improvement Tracking Log · Lessons Learned Review Framework
 
 ### Recovery (RC)
-Contingency Plan (CP) · Backup Coverage Baseline · Backup Coverage Gap Analysis · OT Asset Firmware and Configuration Version Archive · OT Backup Restoration Coordination Agreement · Backup Policy Definition/Scope-Retention Standard · Backup/DR Posture Dashboard · Backup Policy/Retention Compliance Report · Destructive Backup Operation Request Record · Recovery Testing Strategy · DR Exercise Findings Log · Alternate Processing/Work Site Agreement · Alternate Telecommunications Service Agreement · Manual Operational Procedure Documentation · Fallback Trigger Criteria and Activation Authority Document
+Contingency Plan (CP) · Contingency Roster and Contact Information · Contingency Information Sharing and Disclosure Procedures · Backup Coverage Baseline · Backup Coverage Gap Analysis · OT Asset Firmware and Configuration Version Archive · OT Backup Restoration Coordination Agreement · Backup Policy Definition/Scope-Retention Standard · Backup Immutability/Retention-Lock Configuration · Backup Geographic Redundancy Configuration · Backup/DR Posture Dashboard · Backup Policy/Retention Compliance Report · Destructive Backup Operation Request Record · RTO/RPO Determination per Criticality Tier · Recovery Testing Strategy · DR Exercise Findings Log · Alternate Processing/Work Site Agreement · Alternate Telecommunications Service Agreement · Manual Operational Procedure Documentation · Fallback Trigger Criteria and Activation Authority Document
 
 ### Governance (GV)
 Security Architecture and Design Document (SADD) · Security Implementation Plan · System Security Plan (SSP) · Information Categorization and Selection Checklist (ITCSC) · System Validation Letter · System Interconnection Agreements (ISA/MOU/MOA) · Authorization to Operate (ATO) Package · Body of Evidence (BOE) · Security Controls Traceability Matrix (SCTM) · Risk-Based Reauthorization Trigger Criteria · Periodic Authorization Status Report · Security Policy Framework · Policy-to-Control Mapping · Policy Taxonomy and Scope/Applicability Statements · Responsibility Matrix (RACI) · ISSO/ISSM Appointment Letters · Appointment Letter Register · Governance and Steering Committee Charter · Governance Decision/Action Item Log · Security Program Metrics/Posture Dashboard · Configuration Control Board (CCB) Charter · Board Decision and Escalation Log · Zero Trust Maturity Assessment · Zero Trust Roadmap · Policy Repository · Policy-as-Code · Policy Exception Register · Exception Trend Report · Training Completion Records · Rules of Behavior and Acceptable Use Policy · User Acknowledgment Record · Supply Chain Risk Management Plan (SCRM) · Vendor Security Questionnaire/Assessment · Vendor Assessment Findings Register · Standard Security Clause Library · Software/Hardware Supply Chain Risk Assessment · Critical Component/Vendor Dependency Map · Supply Chain Risk Finding Register · Trusted Supplier and Authorized Reseller Sourcing Requirements · Firmware Provenance Record · Component Disposal and Sanitization Verification · AI/ML Use Case Inventory · Risk Tiering Methodology and Criteria · AI Program Architecture and Trust Zone Map · MITRE ATLAS Program-Level Threat Ranking · Responsible AI Policy · Principle-to-Control Mapping (AI) · AI/ML Governance Review Board Charter · Review Board Decision/Condition Tracking Record · AI/ML Governance Posture Report · AI/ML Regulatory/Framework Requirement Map and Gap Analysis · Control-to-Requirement Traceability Record (AI) · AI/ML Vendor/Model Risk Escalation and Remediation Register
@@ -644,8 +701,8 @@ These are the artifacts nearly every other entry in this inventory ultimately fe
 | **Vulnerability and Patch Management Plan (VPMP)** | Device and Infrastructure (DI-7) | Remediation SLAs, prioritization criteria, staged-rollout/rollback rules, exception workflow for vulnerability and patch management program-wide, including AI/ML-specific dependency patching and fielded-application dependency patching |
 | **Key Management Plan (KMP)** | Data (DA-3) | Algorithm baselines, key ownership/hierarchy, rotation cadences, escrow/recovery, certificate/revocation policy, vault tier and access arrangements; also the recording destination for TLS, remote-access, DNS-signing, and TT&C key material across Network and Environment |
 | **Data Management Plan (DMP)** | Data (DA-1) | Classification scheme/inventory, attribute/ABAC schema, DLP rules, rights-management mapping, retention/disposition schedule |
-| **Incident Response Plan (IRP)** | Response (RS-4) | Team structure/authorities, reportable-incident definitions and deadlines, severity model, evidence-handling terms, OT/safety-critical containment rules, spillage notification paths |
-| **Contingency Plan (CP)** | Recovery (RC-4) | Essential functions, critical assets, RTO/RPO and restoration priorities, coverage baseline, tested restoration procedures, manual fallbacks, alternate site/telecom arrangements |
+| **Incident Response Plan (IRP)** | Response (RS-4) | Team structure/authorities, resourcing and management support, reportable-incident definitions and deadlines, severity model, evidence-handling and retention terms, OT/safety-critical containment rules, automated-response approval workflow, spillage notification paths, response metrics definitions, lessons-learned review framework; also the recording destination for Detection's anomaly alert triage and escalation workflow, since Detection has no governing plan of its own |
+| **Contingency Plan (CP)** | Recovery (RC-4) | Essential functions, critical assets, contingency roster and contact information, RTO/RPO and restoration priorities, coverage baseline, backup policy and protection, tested restoration procedures, manual fallbacks, alternate site/telecom arrangements, coordination and information-sharing procedures |
 | **Continuous Monitoring Plan (ConMon)** | Compliance (CO-2) | Metrics, monitoring/assessment frequencies, security-status reporting cadence and recipients, assessment procedures; AO-approved |
 | **Supply Chain Risk Management Plan (SCRM)** | Governance (GV-3) | Vendor assessment criteria, contract clause standards, critical-dependency mapping, sourcing/inspection/firmware requirements |
 | **Security Architecture and Design Document (SADD)** | Governance (GV-5) | RMF "Step 2.5" design artifact — the SABER's own primary output, grouping tailored controls into subsystems and architecture decisions |
@@ -1034,6 +1091,7 @@ These are the artifacts nearly every other entry in this inventory ultimately fe
 - Planted Token/Honeytoken Inventory
 - Behavioral Baseline Profile (UEBA)
 - Identity Security Posture Score
+- Anomaly Alert Triage and Escalation Workflow (in IRP)
 
 **DE-2: Comprehensive Logging**
 - Structured Application Log Schema
@@ -1053,8 +1111,9 @@ These are the artifacts nearly every other entry in this inventory ultimately fe
 - Cloud Platform-Native Incident Response Runbooks
 - AI/ML Incident Runbooks
 - Incident Response Team Structure Record (in IRP)
+- Response Capability Resourcing and Management Support Record (in IRP)
 - Role-Specific Incident Response Training Curriculum
-- AI Incident Escalation Path / Model Owner Accountability Record
+- AI Incident Escalation Path / Model Owner Accountability Record (in IRP)
 - Tabletop Exercise Scenario Packets
 - Exercise Findings and Plan Update Tracking Log
 - Security Contact Records
@@ -1069,19 +1128,24 @@ These are the artifacts nearly every other entry in this inventory ultimately fe
 - Event Timeline / Entity Relationship Views
 - Evidence Store / Immutable Evidence Repository
 - Evidence Custody Record (Chain of Custody)
+- Evidence Retention Terms and Legal-Hold Trigger Criteria (in IRP)
 - Forensic Analysis Findings
 - Business Impact Classification Scheme (in IRP)
 - Severity Scoring Model (in IRP)
-- AI Incident Type Taxonomy and Severity Mapping
+- AI Incident Type Taxonomy and Severity Mapping (in IRP)
 - Incident Response Metrics Dashboard (MTTD/MTTR)
+- Incident Response Metrics Definition Record (in IRP)
 
 **RS-3: Incident Containment, Recovery, and Lessons Learned**
 - SOAR Playbooks
 - OT/Safety-Critical Asset Containment-Action Risk Classification (in IRP)
+- Human Approval Workflow Routing and Fallback Procedure (in IRP)
 - Pre-Approved Manual Containment Runbook
+- Automated Response Action Classification and Approval Workflow (in IRP)
 - Spillage Reporting and Authority Notification Procedure (in IRP)
 - Sanitization Verification Record
 - Lessons-Learned Improvement Tracking Log
+- Lessons Learned Review Framework (in IRP)
 
 ---
 
@@ -1089,9 +1153,11 @@ These are the artifacts nearly every other entry in this inventory ultimately fe
 
 **RC-4: Contingency Planning** (governing capability)
 - **Contingency Plan (CP)** — see cross-cutting table above
+- Contingency Roster and Contact Information (in CP)
+- Contingency Information Sharing and Disclosure Procedures (in CP)
 
 **RC-1: Backup Automation and Coverage**
-- Backup Coverage Baseline
+- Backup Coverage Baseline (in CP)
 - Backup Coverage Gap Analysis
 - OT Asset Firmware and Configuration Version Archive
 - OT Backup Restoration Coordination Agreement
@@ -1100,14 +1166,17 @@ These are the artifacts nearly every other entry in this inventory ultimately fe
 - Backup Policy/Retention Compliance Report
 
 **RC-2: Backup Data Protection**
+- Backup Immutability/Retention-Lock Configuration (in CP)
+- Backup Geographic Redundancy Configuration (in CP)
 - Destructive Backup Operation Request Record
 
 **RC-3: Recovery Readiness**
+- RTO/RPO Determination per Criticality Tier (in CP)
 - Recovery Testing Strategy (in CP)
 - DR Exercise Findings Log
-- Alternate Processing/Work Site Agreement
-- Alternate Telecommunications Service Agreement
-- Manual Operational Procedure Documentation
+- Alternate Processing/Work Site Agreement (in CP)
+- Alternate Telecommunications Service Agreement (in CP)
+- Manual Operational Procedure Documentation (in CP)
 - Fallback Trigger Criteria and Activation Authority Document (in CP)
 
 ---
