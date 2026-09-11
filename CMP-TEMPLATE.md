@@ -1,6 +1,10 @@
 # Configuration Management Plan (CMP) — Template
 
-> **How to use this template.** This is a fill-in scaffold for producing a program's Configuration Management Plan per the SABER framework (`saber-framework` repo, `DI-6.1`) — the governing plan-type deliverable shared between the Device and Infrastructure and Network and Environment domains, unique among the framework's governing plans in spanning two domains rather than one. Device and Infrastructure's own text names it as the consolidation point for four of its own capabilities (Asset Lifecycle, Baseline Configuration Standards, Configuration Policy Orchestration, Endpoint Security); Network and Environment has no configuration-management plan of its own and records its architecture, segmentation, and access-control determinations into this same document instead. This template's seven capability sections (below) run straight from `DI-2` through `NE-3` with no separate domain-level heading in between — they are exactly the CMP Document Outline in `SABER-ARTIFACT-INVENTORY.md`'s seven capability branches, carried over item for item, just flattened by one level since the domain each capability belongs to is already evident from its code (`DI-` or `NE-`) and title. Replace every `[bracketed]` placeholder and delete guidance callouts once a section is populated.
+> **How to use this template.** This is a fill-in scaffold for producing a program's Configuration Management Plan per the SABER framework (`saber-framework` repo, `DI-6.1`) — the governing plan-type deliverable shared between the Device and Infrastructure and Network and Environment domains. Replace every `[bracketed]` placeholder and delete guidance callouts once a section is populated.
+>
+> **Why this template isn't organized like the SABER outline.** 53 activities across two domains route into the CMP — the right unit for tracing NIST control coverage, the wrong unit for a document a person reads. This template groups them into **12 thematic sections** by subject (provisioning, change management, hardening baselines, endpoint controls, network segmentation, DNS, and so on) instead of by which SABER capability produced them. It also pulls **9 activities that are reference data, not policy prose** — rule sets, allow-lists, subnet tables, a firmware-version-per-device-model table — into their own appendix, the same split `AMP-TEMPLATE.md` uses for its role catalogs. Every section and appendix entry still names the SABER activity IDs it traces to.
+>
+> **Four items are flagged, not resolved.** `NE-2.11.4`, `NE-3.2.5`, and `NE-3.8.2` are each phrased as "the tuning decisions made when..." — that reads like a log of individual tuning events rather than a single decided standard, the same shape that got four items pulled from the AMP entirely. `NE-3.5.1` is split: its exception *path* is a genuine policy, but it also cites "the record of every exception granted," which is a log. None of the four have been changed here — they're left in their sections below with a note, the same way three debatable AMP items were left in place rather than resolved by default. Section 11 and Section 12 carry the flags.
 >
 > **What this document is, and is not:**
 > - **Not the Security Policy Framework (`GV-1.1`).** A disjoint-by-layer pair, not duplicates: `GV-1.1` issues the family-level `CM-1` *policy*; this plan operationalizes its *procedures* — the actual provisioning, change-control, baseline, compliance, and endpoint-protection determinations. Don't restate the Security Policy Framework's policy statement here, and don't expect this plan to stand alone without it — it's the procedures half of a pairing that needs both halves to satisfy `CM-1` in full.
@@ -11,8 +15,6 @@
 > - **No dedicated compliance-verification section, unlike the AMP.** `DI-6`'s own text is explicit about why: "Unlike the Identity domain's Account Management Plan, this capability does not need its own compliance-verification outcome: Configuration Policy Orchestration's Configuration Monitoring outcomes and Device Compliance already check live configuration against what the CMP documents on an ongoing basis domain-wide, so a duplicate verification function here would only re-cover ground those outcomes already own." Don't add a Compliance Verification Cross-Reference section here on the AMP's pattern — reference those existing monitoring outcomes where relevant instead of building a parallel structure the framework deliberately didn't.
 >
 > **This document's own NIST Control Mapping:** `CM-1 (partial)` (`DI-6.1`) — this plan operationalizes the configuration-management slice of the policy-and-procedures requirement, paired disjoint-by-layer with `GV-1.1`'s policy-tier claim of the same control, the same split the AMP/`AC-1`, `KMP`/`SC-1`, `IRP`/`IR-1`, and the Media Protection Policy/`MP-1` each hold with their own family. `CM-9 (full)` — the on-point control for this outcome, the framework's only citation of it; claimed full rather than partial because no other outcome contributes to the configuration-management-plan obligation, and the Manage pillar's Security Implementation Plan guidance expressly declines `CM-9` and reserves it here. **Declined:** `CM-9(1)` — its subject is assigning development of the configuration-management process to personnel not directly involved in system development, a separation-of-duties arrangement this outcome does not take on.
->
-> **A note on citation granularity.** Like the AMP, this document's reusable unit is the activity, cited at that granularity rather than its parent outcome's — `DI-2.2` (Asset Lifecycle Change Control) alone contributes three such items below (`DI-2.2.1`, `DI-2.2.2`, `DI-2.2.5`). Unlike the AMP, every one of the 53 items below traces to an activity whose own text — Description in most cases, Supplemental Guidance in a handful (`NE-2.11.1`, `NE-3.2.4`, `NE-3.5.1`, `NE-3.6.3`) — explicitly directs its determination "into the CMP" by name; none are included on consolidation judgment alone. Several asymmetries the framework itself had (activities that should have routed into this plan and didn't, including a device-compliance-policy activity, a hardening-framework-adoption activity, and — found on a later, independent re-sweep — six more spanning both domains) were found and corrected in `03-saber-device-and-infrastructure.md` and `04-saber-network-and-environment.md` during this outline's construction rather than left as unflagged gaps — see the CMP Document Outline's own "Framework gaps found and fixed" note in `SABER-ARTIFACT-INVENTORY.md`.
 
 ---
 
@@ -42,323 +44,125 @@
 
 `[One paragraph: this CMP consolidates the secure-provisioning criteria, adopted hardening frameworks, change-control workflows, decommissioning requirements, compliance and service-restriction policy, and endpoint-protection and response thresholds produced across Device and Infrastructure's four capabilities, together with the network architecture, segmentation, and access-control determinations produced across the whole of Network and Environment, into a single governing document for [program name] — giving provisioning, baseline enforcement, compliance, and endpoint- and network-protection activities one referenceable source.]`
 
-**Note on section identity:** the seven capability sections below (`DI-2` through `DI-5`, then `NE-1` through `NE-3`) are the CMP Document Outline's own seven capability branches (`SABER-ARTIFACT-INVENTORY.md`), carried over by capability code so each heading matches the outcome and activity headings nested beneath it. The outline itself nests these seven under a Device and Infrastructure / Network and Environment domain split; this template omits that extra heading level and lets the `DI-`/`NE-` prefix carry the same information, so a reader never has to open two headings to reach a capability. The other sections in this template — Purpose and Scope above, and Approval and Periodic Review and Revision below — are this template's own front and back matter, not part of the outline, and carry no code for the same reason.
+---
+
+## 1. Provisioning and Secure Defaults
+
+*Traces to `DI-2.1.1`, `DI-2.1.2`.*
+
+`[State which infrastructure-as-code modules, hardened base images, and landing-zone guardrails are in use, and confirm that every compute, storage, and platform-service resource they provision comes up with secure configuration settings applied from the start rather than hardened after the fact. Describe the approval workflow that sits in front of deployment — who reviews a provisioning request, what they check it against (the secure-by-default baseline and the required resource tags), and how that review is documented — so that nothing reaches the environment without having passed that gate.]`
 
 ---
 
-## `DI-2`: Asset Lifecycle
+## 2. Change Management
 
-> Eight items, grouped under the three outcomes they trace to.
+*Traces to `DI-2.2.1`, `DI-2.2.2`, `DI-2.2.5`, `NE-1.1.3`.*
 
-### `DI-2.1`: Secure Resource Provisioning
-
-#### `DI-2.1.1`: Secure-By-Default Provisioning
-
-`[The provisioning mechanisms (infrastructure-as-code modules, hardened base images, and landing-zone guardrails) configured so that every compute, storage, and platform-service resource is created with secure configuration settings applied by default.]`
-
-#### `DI-2.1.2`: Provisioning Approval Workflows
-
-`[The approval workflow that reviews and authorizes a resource provisioning request — confirming the secure-by-default baseline and required tags are in place — before the resource is deployed.]`
-
-### `DI-2.2`: Asset Lifecycle Change Control
-
-#### `DI-2.2.1`: Change Approval Workflow
-
-`[The change approval workflow that routes every proposed change to a provisioned asset through review and documented approval or disapproval before the change is implemented, and the escalation path to the Manage pillar's Configuration Control Board.]`
-
-#### `DI-2.2.2`: Change Risk Assessment
-
-`[The impact-analysis criteria used to determine a proposed change's potential security impact — affected components, blast radius, control implications — and the results of that analysis, so the approval decision rests on an assessed risk.]`
-
-#### `DI-2.2.5`: Emergency Change Process
-
-`[The expedited change path for urgent changes that cannot wait for the standard approval cycle, the documented justification required at implementation, and the mandatory retrospective review and impact analysis afterward.]`
-
-### `DI-2.3`: Resource Decommissioning Governance
-
-#### `DI-2.3.1`: Secure Decommissioning Procedures
-
-`[The procedure that securely retires a resource — sanitizing or wiping its storage, deallocating the resource, and reclaiming the identities, keys, and network access it held — and that tracks, documents, and verifies each retirement.]`
-
-#### `DI-2.3.2`: Orphaned Resource Detection
-
-`[The criteria for what counts as an orphaned resource (stale, unattributed, or long-idle) and the disposition path — reconciliation with an owner, or the decommissioning procedure.]`
-
-#### `DI-2.3.3`: End-of-Life and End-of-Support Refresh Planning
-
-`[For any component authorized to stay in service once vendor support has ended: the justification, the offsetting compensating controls, and the approving authority.]`
+`[Describe the standard change workflow: how a proposed change to a provisioned asset is submitted, reviewed, and either approved or disapproved before it's implemented, and the escalation path that sends higher-impact or contested changes to the Configuration Control Board. State the impact-analysis criteria used to size up a change's potential security impact — which components it touches, how far its blast radius extends, what existing controls it affects — and confirm the approval decision rests on that assessed risk rather than on the change alone. Cover the emergency path separately: what qualifies as urgent enough to bypass standard approval, the justification that must be documented at implementation, and the retrospective review required afterward. State that changes to network resource configuration specifically are routed through the same kind of documented review and approval before being applied, regardless of which workflow handles them.]`
 
 ---
 
-## `DI-3`: Baseline Configuration Standards
+## 3. Decommissioning and End-of-Life
 
-> Four items, grouped under the two outcomes they trace to.
+*Traces to `DI-2.3.1`, `DI-2.3.2`, `DI-2.3.3`.*
 
-### `DI-3.1`: Secure Configurations
-
-#### `DI-3.1.2`: Configuration Frameworks
-
-`[The configuration-hardening frameworks the program's baselines derive from (such as CIS Benchmarks and DISA STIGs) and the tailoring applied to them — the authoritative source every concrete baseline in this plan and elsewhere in the program points back to.]`
-
-### `DI-3.5`: Secure OT/Legacy Device Baselines
-
-#### `DI-3.5.1`: OT/ICS Vendor Hardening Guide Adoption
-
-`[The OT and ICS device vendors' own published, device- and model-specific hardening guides adopted as the authoritative secure baseline for each OT and legacy device that can be configured directly, in place of the generic CIS/STIG benchmarks the IT-asset baseline derives from.]`
-
-#### `DI-3.5.2`: Compensating Control Baseline Definition
-
-`[For OT and legacy devices that cannot be hardened or configured directly at all, the baseline of compensating controls required around each device — network-layer isolation, gateway-based protection, and passive monitoring — that stands in for the device-level baseline it cannot support.]`
-
-#### `DI-3.5.3`: Firmware Version and Patch-Level Baseline Tracking
-
-`[The approved firmware version and patch level for each OT and legacy device model, as the known-good version standard downstream drift and compliance monitoring checks actual devices against.]`
+`[Describe the procedure for securely retiring a resource — how storage is sanitized or wiped, how the resource itself is deallocated, and how associated identities, keys, and network access are reclaimed — along with how each retirement is tracked, documented, and verified as complete. Define what counts as an orphaned resource (stale, unattributed, or idle beyond a set threshold) and the disposition path once one is found: reconciling it with an owner or decommissioning it outright. For any component the program allows to remain in service past its vendor's end-of-life or end-of-support date, state the justification required, the compensating controls that offset the loss of vendor support, and the authority that must approve the exception.]`
 
 ---
 
-## `DI-4`: Configuration Policy Orchestration
+## 4. Hardening Baselines and Frameworks
 
-> Six items, grouped under the three outcomes they trace to.
+*Traces to `DI-3.1.2`, `DI-3.5.1`, `DI-3.5.2`, `NE-1.2.1`, `NE-1.2.3`.*
 
-### `DI-4.1`: Device Compliance
-
-#### `DI-4.1.1`: Personally-Owned Device (BYOD) Posture Determination
-
-`[Whether personally-owned devices may connect to the program's systems and networks at all — starting from a posture of prohibition — together with any AO-approved exception, the systems and data it covers, and the conditions attached to it.]`
-
-#### `DI-4.1.3`: Compliance Policy Definitions
-
-`[The compliance policy the UEM platform evaluates each managed device against: disk encryption, passcode and screen-lock complexity, minimum OS and patch level, jailbreak or root status, and required security agents.]`
-
-#### `DI-4.1.5`: Compliance Remediation
-
-`[The remediation actions taken to bring a non-compliant device back into compliance, and the enforcement thresholds — including the point at which a device is quarantined or blocked through conditional access.]`
-
-### `DI-4.2`: Policy Service Restrictions
-
-#### `DI-4.2.1`: Service Restriction Policy Framework
-
-`[The service restriction policy for the program — the permitted set of network-facing and operating-system-level services, ports, and protocols, and the prohibited or nonsecure ones — as the authoritative least-functionality standard.]`
-
-#### `DI-4.2.2`: Policy Scope and Enforcement
-
-`[Which asset classes and environments the service restriction policy binds to, and the enforcement points that apply it — host-based firewalls, service managers, and platform service controls.]`
-
-### `DI-4.3`: Unapproved Service Usage Monitoring and Alerting
-
-#### `DI-4.3.2`: Alert and Response Workflows
-
-`[The severity thresholds and disposition steps for an out-of-policy service the detection tooling flags, and the automated alert and response workflow it's routed into.]`
+`[Identify the configuration-hardening frameworks the program's baselines are built from — CIS Benchmarks, DISA STIGs — and describe how they've been tailored, since every concrete baseline in the program traces back to this source. For OT/ICS devices that can be configured directly, state that the vendor's own published, device- and model-specific hardening guide is adopted as the authoritative baseline in place of generic CIS/STIG content, and for legacy or OT devices that cannot be hardened at all, describe the compensating-control baseline used instead — network-layer isolation, gateway-based protection, passive monitoring. Define the hardening baseline for each class of network device, derived from that same benchmark and STIG content, along with any approved deviations. For each network segment, state whether IPv6 is enabled or disabled, and wherever it's enabled, confirm filtering, logging, and first-hop protections are extended to IPv6 at the same level as IPv4.]`
 
 ---
 
-## `DI-5`: Endpoint Security
+## 5. Device Compliance
 
-> Six items, grouped under the four outcomes they trace to.
+*Traces to `DI-4.1.1`, `DI-4.1.3`, `DI-4.1.5`.*
 
-### `DI-5.1`: Execution and Device Control
-
-#### `DI-5.1.2`: Device Control
-
-`[The permitted removable-media and peripheral device classes (USB mass storage, Bluetooth, other portable I/O) and the exception process for an unauthorized device requiring one.]`
-
-#### `DI-5.1.3`: Application Control
-
-`[The application allowlist enforced on managed endpoints under a deny-by-default, permit-by-exception policy, and the exception process for adding an executable, script, or installer to it.]`
-
-### `DI-5.3`: Host Hardening and Integrity Protection
-
-#### `DI-5.3.3`: Host Firewalls
-
-`[The host-firewall rule baseline enforced on managed endpoints, servers, and mobile devices under a default-deny inbound posture, permitting only the ports and services the service restriction policy authorizes.]`
-
-### `DI-5.4`: Endpoint Detection
-
-#### `DI-5.4.6`: EDR Blocking/Enforcement Mode
-
-`[The EDR sensor's block-mode policy scope and exclusions — which detected malicious processes are automatically killed, quarantined, or blocked without waiting for analyst action, and what's excluded from that automatic action.]`
-
-### `DI-5.5`: Endpoint Response
-
-#### `DI-5.5.2`: Automated Investigation and Response
-
-`[The XDR/EDR platform's automated-response scope and approval boundaries — which alerts it triages and gathers context on automatically, and which remediation actions it may take versus only recommend.]`
-
-#### `DI-5.5.4`: Device Isolation
-
-`[The EDR/XDR platform's isolation scope and release criteria — what a network-isolated host is still permitted (its management channel, for investigation) and the conditions for releasing it back onto the network.]`
+`[Start from the default position that personally-owned devices are prohibited from connecting to program systems, then state whether an AO-approved exception exists, which systems and data it covers, and the conditions attached to it. Define the compliance policy the UEM platform evaluates every managed device against — disk encryption status, passcode and screen-lock complexity, minimum OS and patch level, jailbreak or root status, required security agents. Describe what happens when a device fails that check: the remediation actions used to bring it back into compliance, and the enforcement thresholds that determine when a non-compliant device is quarantined or blocked via conditional access.]`
 
 ---
 
-## `NE-1`: Network Management and Segmentation
+## 6. Service Restriction and Least Functionality
 
-> Nine items, grouped under the seven outcomes they trace to.
+*Traces to `DI-4.2.1`, `DI-4.2.2`, `DI-4.3.2`.*
 
-### `NE-1.1`: Network Centralization and Standardization
-
-#### `NE-1.1.2`: Firewall Standardization and Routing Management
-
-`[The approved firewall ruleset and routing configuration baseline that network devices must conform to — the network-infrastructure standard the enforcement and drift-detection layers measure against.]`
-
-#### `NE-1.1.3`: Network Resource Configuration Governance
-
-`[The governance process that routes every change to network resource configuration through documented review and approval before it is applied.]`
-
-### `NE-1.2`: Network Infrastructure Device Hardening
-
-#### `NE-1.2.1`: Network Device Hardening Baseline Definition
-
-`[The documented hardening baseline for each network device class, derived from the benchmark and STIG content Configuration Frameworks (DI-3.1.2) already adopts, together with its approved deviations.]`
-
-#### `NE-1.2.3`: IPv6 and Dual-Stack Disposition
-
-`[For each network segment, whether IPv6 is enabled or disabled, and — wherever it is enabled — the filtering, logging, and first-hop protections extended to IPv6 at parity with IPv4.]`
-
-### `NE-1.4`: Network Macro Segmentation
-
-#### `NE-1.4.3`: Subnet Allocation and Segmentation Plan
-
-`[The subnet and network segment allocation scheme that realizes the network topology design, and its segment-to-boundary assignments.]`
-
-### `NE-1.5`: Network Micro Segmentation
-
-#### `NE-1.5.1`: Communication Requirements Mapping
-
-`[The workload-to-workload and application-to-application communication each system legitimately requires — the approved-flow baseline the allow and deny rules are derived from.]`
-
-### `NE-1.6`: IT/OT Zone and Conduit Segmentation (IEC 62443)
-
-#### `NE-1.6.1`: Zone and Conduit Model Definition
-
-`[The program's OT and legacy assets grouped into criticality-based security zones, and the conduits that carry the authorized communication between those zones — the resulting zone-and-conduit model.]`
-
-### `NE-1.7`: Network Access Control (NAC/802.1X)
-
-#### `NE-1.7.2`: NAC Device Compliance/Posture Policy Definition
-
-`[The device compliance and posture policy — patch level, endpoint-protection state, configuration criteria — that the NAC admission decision applies alongside authentication, as the admission standard the enforcement points are configured against.]`
-
-### `NE-1.8`: Wireless Network Access Control
-
-#### `NE-1.8.1`: Wireless Access Policy and Authorization
-
-`[Every type of wireless access the program permits, the configuration and connection requirements and implementation guidance governing each, and the requirement that embedded radios on components not authorized for a given type be disabled.]`
+`[Define the service restriction policy itself — the permitted set of network-facing and OS-level services, ports, and protocols, and the ones explicitly prohibited as nonsecure — as the program's authoritative least-functionality standard. State which asset classes and environments that policy applies to, and the enforcement points that actually carry it out: host-based firewalls, service managers, platform service controls. Describe how an out-of-policy service gets flagged, the severity thresholds that determine how seriously it's treated, and the automated alert and response workflow it triggers.]`
 
 ---
 
-## `NE-2`: Network Boundary Security
+## 7. Endpoint Security Controls
 
-> Twelve items, grouped under the six outcomes they trace to.
+*Traces to `DI-5.1.2`, `DI-5.1.3`, `DI-5.4.6`, `DI-5.5.2`, `DI-5.5.4`.*
 
-### `NE-2.4`: Network Firewall
-
-#### `NE-2.4.1`: Hub and Spoke Cloud Network Topology
-
-`[The hub-and-spoke topology design in which a central hub network hosts the shared firewall and security services and each workload spoke connects only through that hub, consolidating external and inter-spoke connections to a single managed access point.]`
-
-#### `NE-2.4.6`: Firewall Policies and Filtering Rules
-
-`[The firewall's network and application rule collections that permit only the approved source, destination, port, and protocol combinations at the hub boundary, and deny all other traffic.]`
-
-### `NE-2.6`: Web Application Firewall
-
-#### `NE-2.6.2`: WAF Policy Configurations and Custom Rules
-
-`[The managed rule sets (provider's OWASP core rule set, known-exploit signatures) and any application-specific custom rules configured so the WAF blocks SQL injection, cross-site scripting, and other application-layer exploit payloads.]`
-
-#### `NE-2.6.7`: API Protection Policy and Schema Validation
-
-`[Each exposed API's schema loaded into the WAF as an API protection policy — rejecting requests outside what the schema declares, restricting the interface to its registered client population, and the API-specific rule content covering broken object-level authorization, mass assignment, and similar abuse patterns.]`
-
-### `NE-2.7`: Secure Remote Access
-
-#### `NE-2.7.2`: JIT Network Port Access
-
-`[The eligibility and approval criteria for time-bound, just-in-time opening of specific host ports and services — opened only when an authenticated, approved request requires them, and closed automatically when the access window expires.]`
-
-#### `NE-2.7.7`: Split Tunneling Prevention
-
-`[The full-tunnel routing requirement enforced on every remote-access client, and the documented safeguards required for the rare, specifically provisioned split-tunneling exception.]`
-
-### `NE-2.9`: Unidirectional Gateways
-
-#### `NE-2.9.1`: Gateway Placement and Boundary Identification
-
-`[Each point on the IT/OT boundary where telemetry must leave a control environment while no return path may exist, the placement of a unidirectional gateway at each point, and the required data direction.]`
-
-#### `NE-2.9.3`: Allowed Data Flow/Protocol Definition
-
-`[The specific data types, files, and protocols permitted to traverse the gateway in the sanctioned direction — the permitted one-way flows as the required information-type separations the diode enforces, denying everything else.]`
-
-### `NE-2.11`: Industrial Protocol Filtering (DPI)
-
-#### `NE-2.11.1`: Protocol-Aware DPI Deployment
-
-`[The fail-open or fail-closed disposition of each deep-packet-inspection point — decided with the process owner — for the inline DPI deployed at each IT/OT conduit and boundary point carrying industrial traffic.]`
-
-#### `NE-2.11.2`: Allowed Function Code/Command Allow-Listing
-
-`[Per protocol and per source, the function codes and commands each communicating party is sanctioned to issue — the resulting allow-list.]`
-
-#### `NE-2.11.4`: DPI Rule Tuning and False-Positive Management
-
-`[Each tuning decision made when refining the DPI rules against observed legitimate process behavior, to eliminate false positives without widening the sanctioned command scope.]`
-
-### `NE-2.12`: Ports, Protocols, and Services Matrix (PPSM)
-
-#### `NE-2.12.2`: PPS Baseline Documentation and Approval
-
-`[The approved PPS baseline — each registered port, protocol, and service with its boundary, mission justification, and approving authority — as the authoritative statement of what may cross.]`
+`[Define device control policy: which classes of removable media and peripherals (USB mass storage, Bluetooth, other portable I/O) are permitted, and the exception process for approving a device outside that list. Define application control policy as deny-by-default, permit-by-exception on managed endpoints, along with the exception process for adding a new executable, script, or installer. Describe the EDR sensor's block-mode configuration — the scope of its automatic enforcement, which categories of detected malicious process it kills, quarantines, or blocks without waiting for analyst action, and what's excluded. Describe the XDR/EDR platform's automated investigation and response boundaries: which alerts it triages and gathers context on by itself, and which remediation actions it's authorized to take automatically versus only recommend. Describe device isolation behavior — what a network-isolated host is still allowed to do while isolated, and the conditions that must be met before it's released back onto the network.]`
 
 ---
 
-## `NE-3`: Network Visibility
+## 8. Network Architecture and Segmentation
 
-> Eight items, grouped under the six outcomes they trace to.
+*Traces to `NE-1.1.2`, `NE-1.6.1`, `NE-2.4.1`, `NE-2.9.1`.*
 
-### `NE-3.2`: IDPS
+`[Describe the approved firewall ruleset and routing configuration baseline that network devices are held to, and how enforcement and drift detection against that standard work. Describe the zone and conduit model used for OT and legacy assets — how they're grouped into criticality-based security zones, and which conduits carry the authorized communication paths between zones. Describe the hub-and-spoke cloud network topology in use: the central hub hosting shared firewall and security services, and the requirement that each workload spoke connect only through that hub. Identify each point on the IT/OT boundary where telemetry must leave the control environment with no path back in, the unidirectional gateway placed at each such point, and the data direction it enforces.]`
 
-#### `NE-3.2.4`: IDPS Mode Configuration
+---
 
-`[Per rule set, whether a signature match is alerted or dropped — the promotion path from alert to deny mode once a rule set's alert behavior is understood, and any rule set deliberately left in alert.]`
+## 9. Network Access Control
 
-#### `NE-3.2.5`: Signature Fine-Tuning
+*Traces to `NE-1.7.2`, `NE-1.8.1`.*
 
-`[Each tuning decision made when suppressing or narrowing signatures that fire on known-good application behavior, without surrendering coverage of the underlying threat class.]`
+`[Define the device compliance and posture policy — patch level, endpoint-protection state, configuration criteria — that NAC checks alongside authentication before making an admission decision. Define every type of wireless access the program permits, the configuration and connection requirements attached to each, and the requirement that embedded radios on any component not authorized for wireless be disabled.]`
 
-### `NE-3.3`: Trusted DNS Service
+---
 
-#### `NE-3.3.1`: Managed DNS Service Selection
+## 10. Boundary and API Protection
 
-`[The managed DNS service selected for the program's resolution, provisioned redundantly across availability zones or regions, with the externally-reachable authoritative role separated from the internal recursive-resolution role — the resulting resolution architecture.]`
+*Traces to `NE-2.6.7`, `NE-2.7.2`, `NE-2.7.7`.*
 
-#### `NE-3.3.4`: Secure DNS Deployment Guidelines
+`[Describe how each exposed API's schema is loaded as its protection policy — rejecting any request that falls outside that schema, restricting access to registered clients, and covering abuse patterns such as broken object-level authorization and mass assignment. Define the eligibility and approval criteria for just-in-time network port access: what qualifies a request for time-bound opening of a specific host port or service, and the requirement that it close automatically once the window expires. State the full-tunnel routing requirement enforced on every remote-access client, and the documented safeguards required for the rare, specifically provisioned split-tunneling exception.]`
 
-`[The secure-DNS deployment standard: signature validation enabled on recursive resolvers, encrypted resolver transport required on supporting paths, and hosts prohibited from bypassing the approved resolver.]`
+---
 
-### `NE-3.4`: Private DNS Service
+## 11. Traffic Inspection Tuning
 
-#### `NE-3.4.3`: Custom DNS for Restricted Resolution
+*Traces to `NE-2.11.1`, `NE-2.11.4`\*, `NE-3.2.4`, `NE-3.2.5`\*, `NE-3.8.2`\*. \*Flagged — see the front-matter note on the four items whose framework text reads as a log of tuning events rather than a decided standard; included here as-is pending review.*
 
-`[The custom resolver configuration for enclaves that can reach no public or cloud-managed resolver — redundant local resolvers with internal root hints and conditional forwarders, and any upstream path off the enclave denied — the resulting resolution architecture.]`
+`[State, for each inline deep-packet-inspection point at IT/OT conduits and boundary points carrying industrial traffic, whether it's set to fail open or fail closed, and note that the decision was made jointly with the process owner. Describe the tuning decisions made to DPI rules based on observed legitimate process behavior — eliminating false positives without widening the sanctioned command scope. For IDPS, state, per rule set, whether a signature match results in an alert or a drop, the path used to promote a rule set from alert to deny mode, and identify any rule set deliberately left in alert-only mode along with the reason. Describe the signature tuning performed to suppress or narrow signatures that fire on known-good application behavior, without giving up detection coverage of the underlying threat class. Describe the tuning decisions and sensitivity settings applied to the passive monitoring platform's anomaly-detection rules and statistical models, measured against the baseline profile developed for the environment.]`
 
-### `NE-3.5`: DNS Advanced Protection
+---
 
-#### `NE-3.5.1`: Managed DNS Threat Protection
+## 12. DNS and Email Authentication Architecture
 
-`[The exception path for releasing a domain the DNS threat-protection feed has blocked as known-malicious, newly-registered, or algorithmically generated, and the record of every exception granted.]`
+*Traces to `NE-3.3.1`, `NE-3.3.4`, `NE-3.4.3`, `NE-3.5.1`\*, `NE-3.6.3`. \*Flagged — `NE-3.5.1`'s exception path is genuine policy, but it also cites "the record of every exception granted," which is a log; see the front-matter note.*
 
-### `NE-3.6`: Native Email Messaging Service
+`[Identify the managed DNS service selected for the program's name resolution, confirm it's provisioned redundantly across availability zones, and state that the externally-reachable authoritative role is kept separate from internal recursive resolution. Describe the secure-DNS deployment standard applied to that resolution path — signature validation on recursive resolvers, encrypted resolver transport wherever supported, and the requirement that hosts be prohibited from bypassing the approved resolver. For enclaves with no path to a public or cloud-managed resolver, describe the custom resolver configuration used instead — redundant local resolvers running internal root hints and conditional forwarders, with no upstream path off the enclave. Describe the exception path used to release a domain the DNS threat-protection feed has blocked as known-malicious, newly-registered, or algorithmically generated. State the DKIM signing, SPF record, and DMARC policy configuration in place for the internal mail domain, and the interim monitor-mode period observed before DMARC enforcement is turned on.]`
 
-#### `NE-3.6.3`: Internal Sender Authentication (DKIM/SPF/DMARC)
+---
 
-`[The DKIM signing, SPF record, and DMARC policy configuration for the internal mail domain, the interim monitor-mode period, and the record of when enforcement (quarantine or reject) was reached.]`
+## Appendix: Reference Data and Configuration Baselines
 
-### `NE-3.8`: OT/Legacy Passive Monitoring
+> The nine items below are reusable, program-wide determinations the same way the twelve sections above are — but they're tables, rule sets, and allow-lists a system consults or an enforcement point loads, not policy a person reads, so they don't belong in the plan's narrative body. Maintain each as living data (a firewall/WAF rule export, a spreadsheet, a network diagram) and reference it from here rather than transcribing it into prose.
 
-#### `NE-3.8.2`: Anomaly Detection Rule/Model Tuning
+**Firmware Version and Patch-Level Baseline** *(`DI-3.5.3`)* — `[the approved firmware version and patch level for each OT/legacy device model, as the known-good standard drift and compliance monitoring checks actual devices against]`
 
-`[Each tuning decision and its sensitivity setting, made when tuning the passive monitoring platform's detection rules and statistical models against the developed baseline profile.]`
+**Host Firewall Rule Baseline** *(`DI-5.3.3`)* — `[the host-firewall rule set enforced on managed endpoints, servers, and mobile devices under a default-deny inbound posture]`
+
+**Subnet Allocation and Segmentation Plan** *(`NE-1.4.3`)* — `[the subnet and network segment allocation scheme realizing the network topology design, and its segment-to-boundary assignments]`
+
+**Communication Requirements Mapping** *(`NE-1.5.1`)* — `[the workload-to-workload and application-to-application communication matrix each system legitimately requires — the approved-flow baseline the allow/deny rules derive from]`
+
+**Firewall Policies and Filtering Rules** *(`NE-2.4.6`)* — `[the firewall's network and application rule collections permitting only approved source/destination/port/protocol combinations at the hub boundary]`
+
+**WAF Rule Set / Policy Configuration** *(`NE-2.6.2`)* — `[the managed rule sets and application-specific custom rules the WAF enforces]`
+
+**Allowed Data Flow/Protocol Definition (Diode)** *(`NE-2.9.3`)* — `[the specific data types, files, and protocols permitted to traverse each unidirectional gateway in the sanctioned direction]`
+
+**Allowed Function Code/Command Allow-List** *(`NE-2.11.2`)* — `[per protocol and per source, the function codes and commands each communicating party is sanctioned to issue]`
+
+**Ports, Protocols, and Services Matrix (PPSM)** *(`NE-2.12.2`)* — `[each registered port, protocol, and service with its boundary, mission justification, and approving authority]`
 
 ---
 
@@ -368,7 +172,7 @@
 
 **Approved By:** `[name, role — the accountable authority]`
 
-**Circulated To:** `[stakeholders across Device and Infrastructure's four capabilities and Network and Environment whose determinations this plan consolidates]`
+**Circulated To:** `[stakeholders across Device and Infrastructure and Network and Environment whose determinations this plan consolidates]`
 
 **Approval Date:** `[date]`
 
