@@ -4,7 +4,7 @@
 >
 > **What this document is, and is not** (carry these boundaries into the populated version, don't just read them here):
 > - **Not the JSIG requirements traceability artifact.** This records design intent — which outcome is meant to satisfy which control — not implementation narratives, assessment results, or continuous monitoring status. Those live in the separately maintained traceability artifact and, downstream, the SSP.
-> - **Not the Security Implementation Plan.** Name no specific tools, vendors, or products here. A control is described by what it does ("secrets vault access policy configuration"), not by the commercial product that happens to implement it. Tool/product selection and rollout sequencing happen downstream, in the Security Implementation Plan.
+> - **Not the Security Implementation Plan.** Name no specific tools, vendors, or products here. A control is described by what it does ("secrets vault access policy configuration"), not by the commercial product that happens to implement it. Each activity does carry the SABER framework's own qualitative Level of Effort, Cost, and Time Estimation tiers (Section 4) as a tool-agnostic baseline — the SIP's job is to refine that baseline into tool-specific figures, an actual budget, and a calendar rollout plan once a tool is selected, not to invent estimates from nothing.
 > - **Not the SSP.** This states what the program will build; the SSP records what it built. Per-control implementation statements belong there, not here.
 
 ---
@@ -174,11 +174,17 @@
 
 ---
 
-## 4. Reusable Outcome Block (copy this pattern into Section 5)
+## 4. Reusable Outcome and Activity Block (copy this pattern into Section 5)
 
-> Every SABER leaf outcome selected into this program's architecture gets one of these blocks. Copy this pattern once per outcome under the relevant domain/capability heading in Section 5, then delete this section. The fields below mirror the SABER's own Outcome-Level Metadata Methodology — don't invent new fields, and don't populate Activity-level fields (Control Type, Cross-Cutting Discipline, Maturity Model, ConMon Activity, Level of Effort, Cost, Time Estimation) here; those belong in the Security Implementation Plan once tool/sequencing decisions are made, not in the SADD.
+> Every SABER leaf outcome selected into this program's architecture gets one of these blocks, and every activity beneath an in-scope outcome gets a nested activity item beneath it. Copy this pattern once per outcome (and once per activity within it) under the relevant domain/capability heading in Section 5, then delete this section.
+>
+> **Outcome-level fields** mirror the SABER's own Outcome-Level Metadata Methodology — don't invent new fields.
+>
+> **Activity-level fields** carry forward four design classifications (Control Type, Cross-Cutting Discipline, Maturity Model, ConMon Activity) plus three qualitative planning tiers (Level of Effort, Cost, Time Estimation), all taken directly from the SABER framework's own per-activity metadata. None of the seven require a tool or vendor to already be selected — the framework's own tiers (e.g., "Moderate effort," "Short-term") are written tool-agnostically, the same way the outcome-level fields are. Carrying them into the SADD gives the Security Implementation Plan a populated baseline to refine into tool-specific figures, an actual budget, and calendar dates, rather than requiring the SIP to re-derive effort/cost/time estimates from nothing. Sequencing itself still comes from two things this SADD captures: the Maturity Model tier (Level 1/mandatory work precedes Level 2/recommended, which precedes Level 3/optimal) and any structural dependency between activities that the source text's Description or Supplemental Guidance calls out (e.g., "consumes the anchor established by X") — carry that guidance text forward rather than dropping it, since it's the dependency graph the SIP sequences against.
+>
+> Markdown heading depth bottoms out at the outcome (`######`, six levels deep once nested under a `###` pillar, `####` domain, and `#####` capability), so activities are **not** their own heading — use a bold list-item pattern instead, as shown below.
 
-#### `[Outcome ID, e.g. ID-1.1]`: `[Outcome Title]`
+###### `[Outcome ID, e.g. ID-1.1]`: `[Outcome Title]`
 
 **Design Intent:** `[What this outcome requires, in this program's terms — adapt the SABER's own outcome Description to the program's specific context rather than copying it verbatim.]`
 
@@ -193,13 +199,28 @@
 
 **Security Impact:** `[Low / Moderate / High, per the SABER's rating criteria]`
 
+**Activities:**
+
+- **`[Activity ID, e.g. ID-1.1.1]`: `[Activity Title]`**
+    - **Description:** `[what this activity requires, adapted to the program the same way Design Intent is — carry forward any dependency on a sibling activity named in the source's Supplemental Guidance, since that's the sequencing signal the SIP needs]`
+    - **Control Type:** `[Technical / Process / Documentation]`
+    - **Cross-Cutting Discipline:** `[Automate / Visualize / None]`
+    - **Maturity Model:** `[Level 1 (Mandatory, required for ATO) / Level 2 (Recommended) / Level 3 (Optimal)]`
+    - **ConMon Activity:** `[One-Time / Periodic (Annual / Semi-Annual / Quarterly / Monthly / Event-Driven) / Continuous]`
+    - **Level of Effort:** `[Low / Moderate / High / Extensive]`
+    - **Cost:** `[One-Time: Low/Moderate/High/Extensive; Recurring: Low/Moderate/High/Extensive]`
+    - **Time Estimation:** `[Immediate (<1 sprint) / Short-term (1–3 months) / Medium-term (3–6 months) / Long-term (6+ months)]`
+    - **Supplemental Guidance:** `[optional; omit the line entirely if the source outcome carries none]`
+
+- `[repeat one item per activity beneath this outcome]`
+
 ---
 
 ## 5. Pillar, Domain, and Capability Design
 
-> Work through each domain below. For a domain entirely out of scope for this program, say so explicitly with a one-line rationale rather than deleting the heading — a missing section reads as an oversight, a scoped-out section reads as a decision. Within an in-scope domain, add a `#####` capability heading (one level below the `####` domain heading) per relevant SABER capability, titled exactly as the framework itself titles it, then one outcome block (Section 4's pattern) per selected outcome underneath it.
+> Work through each domain below. For a domain entirely out of scope for this program, say so explicitly with a one-line rationale rather than deleting the heading — a missing section reads as an oversight, a scoped-out section reads as a decision. Within an in-scope domain, add a `#####` capability heading (one level below the `####` domain heading) per relevant SABER capability, titled exactly as the framework itself titles it, then one outcome block (Section 4's pattern, at `######`) per selected outcome underneath it, with that outcome's in-scope activities nested inside it as bold list items per Section 4's Activities pattern.
 >
-> Before adding a block, check the candidate outcome's own Affected Components against Section 3's footprint, not just whether its parent domain is in scope. A domain being in scope doesn't mean every outcome inside it applies: an AI/ML program with no `Fine-Tuned Model` in its Section 3 footprint skips Continuous Training's outcomes and any other activity whose own Affected Components cite that sub-value specifically, the same way a program with no `Cyber-Physical System (OT/ICS)` deployment skips outcomes scoped to `OT/ICS Device`. When an outcome's Affected Components sit at the bare parent category rather than a sub-value, treat it as in scope whenever any checked sub-value under that category applies.
+> Before adding a block, check the candidate outcome's own Affected Components against Section 3's footprint, not just whether its parent domain is in scope. A domain being in scope doesn't mean every outcome inside it applies: an AI/ML program with no `Fine-Tuned Model` in its Section 3 footprint skips Continuous Training's outcomes and any other activity whose own Affected Components cite that sub-value specifically, the same way a program with no `Cyber-Physical System (OT/ICS)` deployment skips outcomes scoped to `OT/ICS Device`. When an outcome's Affected Components sit at the bare parent category rather than a sub-value, treat it as in scope whenever any checked sub-value under that category applies. Apply the same in/out-of-scope test to each individual activity beneath an in-scope outcome — an outcome can stay in scope while one of its own activities (scoped narrowly to an excluded component or environment) drops out.
 
 ### Protect (Zero Trust Protections)
 
