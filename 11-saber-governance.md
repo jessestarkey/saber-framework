@@ -1953,7 +1953,7 @@ A rejection needs a stated basis and a route back, because a board that only eve
 
 **Supplemental Guidance:** This activity carries no independent claim beyond the outcome's, and condition verification is what decides whether the board's decisions mean anything at all.
 
-The natural verification point is the Artificial Intelligence domain's Continuous Certification to Field capability, where the model card, the validation report, and the acceptance log are already being reviewed before a version is fielded, so a condition attached at approval is checked by a gate that exists rather than by a follow-up nobody owns.
+The natural verification point is the Artificial Intelligence domain's Certification to Field capability, where the model card, the validation report, and the acceptance log are already being reviewed before a version is fielded, so a condition attached at approval is checked by a gate that exists rather than by a follow-up nobody owns.
 
 Escalation follows the pattern Governance Decision/Action Item Tracking sets for the steering committee, and a residual the board is asked to carry rather than resolve goes to the Risk domain's Risk Acceptance Process under its authority tiers instead of being accepted at the board's own table, which is the same boundary Policy Exception Management draws between granting a deviation and accepting the risk it leaves.
 

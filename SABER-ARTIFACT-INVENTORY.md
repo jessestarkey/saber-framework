@@ -47,7 +47,7 @@ Every inventory/register/catalog is rolled up under the plan or compendium it mo
 - **Model Card** *(per model)*
 - **AI Threat Model** *(per model)*
 - **Risk Acceptance and Approval Log**
-- **AI/ML Model Registry / Authoritative Model Inventory** *(per model, an entry written to it — `AI-8.7.1`/`AI-8.7.2`, a certification-gate record of every fielded model version, its lineage, and its enrichment fields, distinct from the AISP's program-wide standards and from the AI/ML Governance Charter's use-case-level `AI/ML Use Case Inventory`)*
+- **AI/ML Model Registry / Authoritative Model Inventory** *(per model, an entry written to it — `AI-6.7.1`/`AI-6.7.2`, a certification-gate record of every fielded model version, its lineage, and its enrichment fields, distinct from the AISP's program-wide standards and from the AI/ML Governance Charter's use-case-level `AI/ML Use Case Inventory`)*
 - **Vulnerability and Patch Management Plan (VPMP)** *(shared with Device and Infrastructure and Application; see above — the AI/ML dependency-patch timeframe policy records into that same plan rather than a separate AI-domain one)*
     - *Includes:* AI/ML Dependency Patch Timeframe Policy
 
@@ -525,8 +525,8 @@ Application Security Plan (ASP)
 A proposed table of contents for the AISP (`AI-10.1`), the Artificial Intelligence domain's own governing plan-type deliverable. Like the ASP, the AISP is a very recent addition to the framework and is barely referenced outside its own governing outcome — no activity anywhere in `06-saber-artificial-intelligence.md` said "document this in the AISP" before this outline's construction. Every one of the 18 items below has since had an explicit "document this in the AISP" clause added to its own Description in `06-saber-artificial-intelligence.md`, using the same shape-matching methodology built for the ASP.
 
 **How the 18 items were found:**
-- **9 items `AI-10.1.1`'s own Description already names**, directly or as an unambiguous pair: `AI-1.7.1` (ML-specific threat taxonomy), `AI-1.6.2` (robustness testing scope), `AI-1.4.1` and `AI-1.4.4` (approved-component criteria and its intake process), `AI-8.8.1` (approved-optimization criteria), `AI-4.11.1` (misuse/abuse scenarios), `AI-4.8.2` (training-infrastructure hardening baseline), `AI-8.5.1` (certification risk-scoring model), `AI-9.8.1` (disposal policy). An earlier pass miscounted this list at 10 by treating the disposal-policy phrase as two separate items; `AI-9.8` contributes exactly one combined activity, `AI-9.8.1`, not two.
-- **4 items found by shape, not by citation:** `AI-1.3.1` (Model Architecture/Vendor Selection Criteria Definition), `AI-1.8.3` (AI/OT Boundary Isolation Architecture), `AI-6.3.1` (Third-Party Model API Data Governance), and `AI-1.8.2` (OT-Adjacent AI Risk Assessment Gate, added on the correction below) — each a "standard the program defines once" shape `AI-10.1` doesn't name, matching outcomes it also doesn't mention (`AI-1.3`, `AI-1.8`, `AI-6.3`).
+- **9 items `AI-10.1.1`'s own Description already names**, directly or as an unambiguous pair: `AI-1.7.1` (ML-specific threat taxonomy), `AI-1.6.2` (robustness testing scope), `AI-1.4.1` and `AI-1.4.4` (approved-component criteria and its intake process), `AI-6.8.1` (approved-optimization criteria), `AI-4.11.1` (misuse/abuse scenarios), `AI-4.8.2` (training-infrastructure hardening baseline), `AI-6.5.1` (certification risk-scoring model), `AI-9.8.1` (disposal policy). An earlier pass miscounted this list at 10 by treating the disposal-policy phrase as two separate items; `AI-9.8` contributes exactly one combined activity, `AI-9.8.1`, not two.
+- **4 items found by shape, not by citation:** `AI-1.3.1` (Model Architecture/Vendor Selection Criteria Definition), `AI-1.8.3` (AI/OT Boundary Isolation Architecture), `AI-8.3.1` (Third-Party Model API Data Governance), and `AI-1.8.2` (OT-Adjacent AI Risk Assessment Gate, added on the correction below) — each a "standard the program defines once" shape `AI-10.1` doesn't name, matching outcomes it also doesn't mention (`AI-1.3`, `AI-1.8`, `AI-8.3`).
 - **2 items recovered from activities that already contained the content, just blended with per-instance execution:** `AI-1.1.1` and `AI-1.1.2` (AI Use Case Intake and Onboarding) — the same blended shape as the ASP's `AP-1.2.1`/`AP-1.2.2`, each already specifying a reusable standard (the intake form's required fields, the questionnaire's fixed content) inside an activity whose primary verb is per-instance execution. No new framework content was needed.
 - **3 more items found by shape on a later, independent re-sweep of the whole domain:** `AI-1.2.1` (Privacy Requirement Derivation from Data Classification and Regulatory Scope) and `AI-1.2.2` (Differential Privacy/Anonymization Requirement Definition) — an entire outcome, `AI-1.2: Privacy Requirements Definition`, the first pass missed entirely — and `AI-1.6.1` (Robustness Requirement Derivation from Threat Model and Use Case Criticality), the undocumented sibling of already-included `AI-1.6.2` within the same outcome. All three are the same Documentation-type "standard the program defines once" shape as the items already found; none had a citation anywhere before this round.
 - **The rest of the domain was checked and correctly excluded:** every remaining `Control Type: Documentation` activity across `AI-1` through `AI-9` was read and found to be a register, report, or per-instance validation record rather than a defined standard, including `AI-3.2.2` (Reproducibility Validation) — a per-run comparison against a recorded configuration, not a reusable standard.
@@ -542,15 +542,15 @@ Net effect: the item count stays at 18 (one out, one in), but Section 5 is renam
 ```
 AI/ML Security Plan (AISP)
 ├── 1. Use Case Intake and Privacy Requirements (AI-1.1.1, AI-1.1.2, AI-1.2.1, AI-1.2.2)
-├── 2. Model Selection, Component Vetting, and Third-Party API Governance (AI-1.3.1, AI-1.4.1, AI-1.4.4, AI-6.3.1)
+├── 2. Model Selection, Component Vetting, and Third-Party API Governance (AI-1.3.1, AI-1.4.1, AI-1.4.4, AI-8.3.1)
 ├── 3. Robustness Requirements (AI-1.6.1, AI-1.6.2)
 ├── 4. AI Threat Modeling and Abuse Scenarios (AI-1.7.1, AI-4.11.1)
 ├── 5. OT and Safety-Critical AI Risk Assessment and Architecture (AI-1.8.2, AI-1.8.3)
 ├── 6. Training Infrastructure Configuration (AI-4.8.2)
-├── 7. Deployment Risk and Optimization Governance (AI-8.5.1)
+├── 7. Deployment Risk and Optimization Governance (AI-6.5.1)
 ├── 8. Model Disposal (AI-9.8.1)
 └── Appendix: Reference Catalogs
-    └── Approved Optimization Technique Catalog (AI-8.8.1)
+    └── Approved Optimization Technique Catalog (AI-6.8.1)
 ```
 
 ---
@@ -743,9 +743,9 @@ A proposed table of contents for the AI/ML Governance Charter — architecturall
 
 **A later cross-document audit — comparing this Charter against the AISP section by section, on the user's own observation that the AISP is "more MLSecOps" and this Charter is "more programmatic governance" — found one activity misplaced the other direction: `AI-1.8.1: OT-Adjacent AI Prohibited Use Case Policy` moved IN from the AISP.** Its own Description used to cite the AISP, but its content and audience are governance-shaped: it defines a categorical "never" list the AI/ML Governance Review Board enforces at intake ("for governance board approval... route every use case matching the list to rejection under the AI/ML Governance Review Board's existing decision workflow") — the same shape as a risk-appetite statement's never-carried band, not a technical standard an ML engineer implements. Re-cited at the source and folded into Section 4 as a new clause, the Review Board's standing rejection criteria. This is the mirror image of the AISP's own `AI-1.8.2` fix: that activity's content (a technical risk-assessment gate) stayed in engineering ground; this one didn't. `AI-1.8.3` (the boundary isolation architecture) was checked against the same test and confirmed correctly staying in the AISP — a diagram and an ISSO/OT-security-lead sign-off is engineering work, not a governance charter narrative.
 
-**A second finding from the same audit refined rather than reversed the Model Registry exclusion: the registry (`AI-8.7`) splits field by field rather than activity by activity, and the split runs narrower than "AI-8.7.1 stays out, AI-8.7.2 comes in."** Three fields stay purely technical no matter which activity they sit on — `AI-8.7.1`'s artifact digest, training run and dataset versions, and serving configuration — read by "the drift monitor," "the incident responder," and "the retirement decision," the operational audience the first pass correctly excluded. But `AI-8.7.1` also carries the registry identifier and the approved deployment environments, and on reflection both are identifying/governance-relevant facts, not plumbing: a per-model list with no identifier is unusable, and knowing where a model is deployed (a classified enclave, OT-adjacent, cloud) is exactly the kind of fact system-boundary review turns on. A further round found `AI-8.7.2` (Inventory Record Enrichment) itself was incomplete: it names owner, criticality, and classification, but never vendor, even though vendor-level vetting already exists upstream (`AI-1.4.1`/`AI-1.4.4`'s Approved AI Component Catalog) with nothing linking a registered model back to it. `AI-8.7.2`'s Description was extended with a fourth field, vendor, resolved to the Approved AI Component Catalog entry the model's architecture or checkpoint was vetted against, the same resolve-not-restate pattern its other three fields already use. `GV-4.4.4`'s own Description was extended to draw in this six-field set (identifier, vendor, environments, owner, criticality, classification) as a fifth rollup source into the Posture Report, plus a sixth, cross-referencing each model's organizational risk tier from the Charter's own `GV-4.6.1` (Section 6) rather than a new source — the same "extract, don't duplicate" mechanism `GV-4.4.4` already applies to its other four sources. The registry's three purely technical fields stay excluded throughout; an AO who needs them reads the registry directly.
+**A second finding from the same audit refined rather than reversed the Model Registry exclusion: the registry (`AI-6.7`) splits field by field rather than activity by activity, and the split runs narrower than "AI-6.7.1 stays out, AI-6.7.2 comes in."** Three fields stay purely technical no matter which activity they sit on — `AI-6.7.1`'s artifact digest, training run and dataset versions, and serving configuration — read by "the drift monitor," "the incident responder," and "the retirement decision," the operational audience the first pass correctly excluded. But `AI-6.7.1` also carries the registry identifier and the approved deployment environments, and on reflection both are identifying/governance-relevant facts, not plumbing: a per-model list with no identifier is unusable, and knowing where a model is deployed (a classified enclave, OT-adjacent, cloud) is exactly the kind of fact system-boundary review turns on. A further round found `AI-6.7.2` (Inventory Record Enrichment) itself was incomplete: it names owner, criticality, and classification, but never vendor, even though vendor-level vetting already exists upstream (`AI-1.4.1`/`AI-1.4.4`'s Approved AI Component Catalog) with nothing linking a registered model back to it. `AI-6.7.2`'s Description was extended with a fourth field, vendor, resolved to the Approved AI Component Catalog entry the model's architecture or checkpoint was vetted against, the same resolve-not-restate pattern its other three fields already use. `GV-4.4.4`'s own Description was extended to draw in this six-field set (identifier, vendor, environments, owner, criticality, classification) as a fifth rollup source into the Posture Report, plus a sixth, cross-referencing each model's organizational risk tier from the Charter's own `GV-4.6.1` (Section 6) rather than a new source — the same "extract, don't duplicate" mechanism `GV-4.4.4` already applies to its other four sources. The registry's three purely technical fields stay excluded throughout; an AO who needs them reads the registry directly.
 
-**A third finding closed the mirror-image gap for models: vendor-hosted and supplier-delivered models had no registry entry at all, only a risk tier.** `AI-8.7`'s own `Affected Components` field scopes the self-hosted model registry to "Self-Hosted Model" alone; `GV-4.6.1` tiers "each AI/ML supplier and adopted model" at an organizational risk level but is `Control Type: Process`, `Periodic (Annual)` — a periodic decision, not a standing record with an identity. `GV-4.1` (Use Case Inventory) confirmed the gap from its own side: its Section 1 addendum already states plainly that "a vendor-hosted API call... is a use case with no model registry entry at all." `CM-8` had no holder for this population, the same shape as the SCRM's third-party application gap found in the same audit. Closed by writing `GV-4.6.3: Third-Party Model Registration in Authoritative Inventory` as a third activity under `GV-4.6`, triggered by (not duplicating) the tiering `GV-4.6.1` already performs, linking to rather than restating the risk tier and the data governance terms `AI-6.3.1` fixes. `GV-4.6`'s own outcome-level NIST Control Mapping was extended to carry the new `CM-8` (partial) slice. Rather than an appendix pointer, `GV-4.6.3` folds into the same Section 7 Posture Report rollup `AI-8.7` already feeds, giving the AO one unified per-model view spanning both self-hosted and vendor-hosted models rather than two separate summaries.
+**A third finding closed the mirror-image gap for models: vendor-hosted and supplier-delivered models had no registry entry at all, only a risk tier.** `AI-6.7`'s own `Affected Components` field scopes the self-hosted model registry to "Self-Hosted Model" alone; `GV-4.6.1` tiers "each AI/ML supplier and adopted model" at an organizational risk level but is `Control Type: Process`, `Periodic (Annual)` — a periodic decision, not a standing record with an identity. `GV-4.1` (Use Case Inventory) confirmed the gap from its own side: its Section 1 addendum already states plainly that "a vendor-hosted API call... is a use case with no model registry entry at all." `CM-8` had no holder for this population, the same shape as the SCRM's third-party application gap found in the same audit. Closed by writing `GV-4.6.3: Third-Party Model Registration in Authoritative Inventory` as a third activity under `GV-4.6`, triggered by (not duplicating) the tiering `GV-4.6.1` already performs, linking to rather than restating the risk tier and the data governance terms `AI-8.3.1` fixes. `GV-4.6`'s own outcome-level NIST Control Mapping was extended to carry the new `CM-8` (partial) slice. Rather than an appendix pointer, `GV-4.6.3` folds into the same Section 7 Posture Report rollup `AI-6.7` already feeds, giving the AO one unified per-model view spanning both self-hosted and vendor-hosted models rather than two separate summaries.
 
 **This outline mirrors `AI-ML-GOVERNANCE-CHARTER-TEMPLATE.md`'s thematic structure** the same way the Governance Program Charter and SCRM outlines mirror their own templates. The content groups into **7 thematic sections** — six ordinary sections plus the Posture Report as a distinct closing section — with an appendix for the two excluded registers, the two split-off outputs, and three pointer notes. Section 1 also clarifies, on the same cross-document audit, that a use case inventory entry can correspond to zero, one, or several AI/ML Model Registry entries. See `AI-ML-GOVERNANCE-CHARTER-TEMPLATE.md` for the full reasoning; the tree below reflects it.
 
@@ -757,7 +757,7 @@ AI/ML Governance Charter
 ├── 4. AI/ML Governance Review Board (GV-4.4.1, GV-4.4.2, AI-1.8.1)
 ├── 5. AI/ML Regulatory and Framework Mapping (GV-4.5.1)
 ├── 6. AI/ML Vendor/Model Risk Tiering (GV-4.6.1)
-├── 7. AI/ML Governance Posture Report — closing section (GV-4.4.4, AI-8.7.1, AI-8.7.2, GV-4.6.3)
+├── 7. AI/ML Governance Posture Report — closing section (GV-4.4.4, AI-6.7.1, AI-6.7.2, GV-4.6.3)
 └── Appendix: Reference Data and Live Registers
     ├── Review Board Decision/Condition Tracking Record (GV-4.4.3)
     ├── AI/ML Vendor/Model Risk Escalation and Remediation Register (GV-4.6.2)
@@ -765,7 +765,7 @@ AI/ML Governance Charter
     ├── AI/ML Use Case Inventory, populated register (GV-4.1.1, GV-4.1.3)
     ├── Note: the Control-to-Requirement Traceability Record (GV-4.5.2) lives in the program's OSCAL/SSP tooling, reconciled against the SCTM — not this capability's document
     ├── Note: GV-4.5.1's row-level crosswalk joins the Compliance domain's Regulatory Compliance Mapping register rather than a second one kept here
-    └── Note: neither model registry's purely technical fields stay in this document — the self-hosted registry's digest/training-run/serving-config have no vendor-hosted equivalent; both registries' identifying and governance-facing fields (registry ID, vendor, environment/endpoint, owner, criticality, classification — AI-8.7.1/AI-8.7.2/GV-4.6.3) plus each model's risk tier (read from Section 6) are summarized together, per model, in Section 7
+    └── Note: neither model registry's purely technical fields stay in this document — the self-hosted registry's digest/training-run/serving-config have no vendor-hosted equivalent; both registries' identifying and governance-facing fields (registry ID, vendor, environment/endpoint, owner, criticality, classification — AI-6.7.1/AI-6.7.2/GV-4.6.3) plus each model's risk tier (read from Section 6) are summarized together, per model, in Section 7
 ```
 
 ---
@@ -1098,7 +1098,7 @@ These are the artifacts nearly every other entry in this inventory ultimately fe
 ### Application (AP)
 
 **AP-6: Application Security Planning** (governing capability)
-- **Application Security Plan (ASP)** (AP-6.1) — see cross-cutting table above. Consolidates the standards-type determinations below (Non-Functional Security Requirements Definition, Threat Modeling Methodology Standard, Secure Coding Standard, Approved Component and Paved-Road Template Catalog, License Acceptance Policy, Component Provenance Admissibility Criteria, Runtime Configuration Baseline, Risk Scoring Model Definition, RASP Detection and Blocking Policy, Vulnerability Disclosure Policy) into a single governing, AO-facing document, the same role the AMP plays for Identity and the CMP/VPMP play for Device and Infrastructure. Sensitive Path List (AP-2.18.1) is deliberately not consolidated here despite being AP-2's own standards-shaped-sounding artifact: it's `Control Type: Technical`, a pull-request detection mechanism rather than a policy document, the same reason AI-10 excludes AI-6.9's content filtering.
+- **Application Security Plan (ASP)** (AP-6.1) — see cross-cutting table above. Consolidates the standards-type determinations below (Non-Functional Security Requirements Definition, Threat Modeling Methodology Standard, Secure Coding Standard, Approved Component and Paved-Road Template Catalog, License Acceptance Policy, Component Provenance Admissibility Criteria, Runtime Configuration Baseline, Risk Scoring Model Definition, RASP Detection and Blocking Policy, Vulnerability Disclosure Policy) into a single governing, AO-facing document, the same role the AMP plays for Identity and the CMP/VPMP play for Device and Infrastructure. Sensitive Path List (AP-2.18.1) is deliberately not consolidated here despite being AP-2's own standards-shaped-sounding artifact: it's `Control Type: Technical`, a pull-request detection mechanism rather than a policy document, the same reason AI-10 excludes AI-8.9's content filtering.
 
 **AP-1: Planning, Requirements, and Design**
 - Capability Gap Register
@@ -1137,7 +1137,7 @@ These are the artifacts nearly every other entry in this inventory ultimately fe
 - Live Data Use Approval Record
 - ASD STIG Checklist Mapping
 
-**AP-4: Continuous Certification to Field**
+**AP-4: Certification to Field**
 - Branch Protection Compliance Report
 - Signed Release Manifest
 - Approver and Reviewer Audit Log
@@ -1209,19 +1209,7 @@ These are the artifacts nearly every other entry in this inventory ultimately fe
 - Training Job Audit Log
 - Dependency Update/Patch Policy (in VPMP)
 
-**AI-5: Continuous Training**
-- Registered Feedback Submitter List
-
-**AI-6: Model Serving**
-- Third-Party Model API Data Governance Record
-- Retrieval Corpus Access Control and Source Trust Boundary Definition
-- System Prompt Inventory
-- System Prompt Change Records
-- Content/Harm Policy Category Definitions
-- Model Watermark Release Register
-- Signed Offline Model Package
-
-**AI-7: Validation and Continuous Delivery**
+**AI-5: Validation and Continuous Delivery**
 - Jailbreak Prompt Corpus
 - Prompt Injection Test Suite
 - Poisoning Susceptibility Curve / Detection-Floor Record
@@ -1230,7 +1218,7 @@ These are the artifacts nearly every other entry in this inventory ultimately fe
 - Red Team Finding Tracked Items
 - **Model Card** — intended/out-of-scope uses, evaluation and robustness results, known limitations, data characteristics
 
-**AI-8: Continuous Certification to Field**
+**AI-6: Certification to Field**
 - Consolidated Validation Report
 - Validation Report Sign-Off / Gate Decision Record
 - Model Card Sign-Off Record
@@ -1242,6 +1230,18 @@ These are the artifacts nearly every other entry in this inventory ultimately fe
 - Inventory Record Enrichment (owner/criticality/classification fields)
 - Approved Optimization Technique Catalog
 - Optimization Event Registry Record
+
+**AI-7: Continuous Training**
+- Registered Feedback Submitter List
+
+**AI-8: Model Serving**
+- Third-Party Model API Data Governance Record
+- Retrieval Corpus Access Control and Source Trust Boundary Definition
+- System Prompt Inventory
+- System Prompt Change Records
+- Content/Harm Policy Category Definitions
+- Model Watermark Release Register
+- Signed Offline Model Package
 
 **AI-9: Operations and Continuous Monitoring**
 - Model Health/Performance Dashboard
@@ -1552,7 +1552,7 @@ These are the artifacts nearly every other entry in this inventory ultimately fe
 
 ## Notes
 
-- **Recurring artifacts.** A handful of artifacts recur by name across multiple domains because they are genuinely shared: the SBOM/VEX pair appears in both first-party (Application, AP-2.11) and vendor-supplied (Application, AP-2.12) form; the Model Registry is written by AI-8.7 and read/updated by AI-9.6 through AI-9.8; the Risk Scoring Model pattern appears independently in both Application (AP-4.5) and AI (AI-8.5) since each domain scores its own release candidates.
+- **Recurring artifacts.** A handful of artifacts recur by name across multiple domains because they are genuinely shared: the SBOM/VEX pair appears in both first-party (Application, AP-2.11) and vendor-supplied (Application, AP-2.12) form; the Model Registry is written by AI-6.7 and read/updated by AI-9.6 through AI-9.8; the Risk Scoring Model pattern appears independently in both Application (AP-4.5) and AI (AI-6.5) since each domain scores its own release candidates.
 - **What was excluded.** Continuous telemetry/log streams with no discrete maintained document (control-plane logs, flow logs, DNS query logs, host logs) were excluded as collection outputs rather than artifacts. Purely procedural or enforcement-only activities with no named deliverable (e.g., rate-limiting enforcement, egress allow-listing, encryption-at-rest enforcement) were excluded per the same test.
 - **Scale.** This inventory spans roughly 261 distinct artifacts (excluding the 24 cross-cutting governing plans/packages counted once each), drawn from all twelve domain files across the framework's three pillars.
 - **Added since initial compilation.** One new distinct artifact and two new governing plans were added to the framework itself after the initial inventory pass, each closing a gap found by comparing sibling domains against each other:
