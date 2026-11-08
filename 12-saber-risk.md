@@ -56,7 +56,7 @@ flowchart TB
 
 **Cross-Cutting Discipline:** None
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** One-Time
 
@@ -102,7 +102,7 @@ It is Level 2 rather than Level 1 because an assessor will not withhold an autho
 
 **Cross-Cutting Discipline:** None
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Periodic (Annual)
 
@@ -144,7 +144,7 @@ Where the scales move, the sibling Risk Appetite and Tolerance Definition's band
 
 **Cross-Cutting Discipline:** None
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** One-Time
 
@@ -190,7 +190,7 @@ A ladder whose top rung is not the authorizing official is a ladder that will ev
 
 **Cross-Cutting Discipline:** None
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Periodic (Annual)
 
@@ -246,7 +246,7 @@ The threat picture named as a revision trigger has a specific source for the AI/
 
 **Supplemental Guidance:** This activity carries the outcome's RA-3 (partial) integration claim, since integration across tiers is a schema and intake property before it is a review property. The schema decides what can be asked later: without fields naming the source finding and the control the risk bears on, the register cannot answer whether a given assessment finding was ever dispositioned, which is the first question an assessor asks of it.
 
-The treatment decision field is populated from the standard SP 800-30/SP 800-39 risk-response taxonomy: mitigate and accept are the two dispositions this framework already implements, through the sibling Plan of Action and Milestones (POA&M) and the sibling Risk Acceptance Process respectively; avoid is a live option, for example decommissioning an asset rather than remediating it; and transfer/share, while uncommon in a JSIG or government context, is named as available in principle even where it is rarely exercised.
+The treatment decision field is populated from the standard SP 800-30/SP 800-39 risk-response taxonomy: mitigate and accept are the two dispositions this framework already implements, through the sibling Plan of Action and Milestones (POA&M) and the sibling Risk Acceptance Process respectively; avoid is a live option, for example decommissioning an asset rather than remediating it; and transfer/share, while uncommon in a government context, is named as available in principle even where it is rarely exercised.
 
 Name the routes rather than inviting submissions, since a general mailbox collects what people remember to send; the sources this framework already produces are the Application domain's STIG Risk Tracking and Architecture Risk Tracking, the Artificial Intelligence domain's certification gates and Risk Acceptance and Approval Log, the sibling capability's Vendor Assessment Findings Remediation Tracking and Supply Chain Risk Finding Remediation Tracking, the Compliance domain's Annual Security Review and audit findings, and the sibling Emerging Technology Risk Assessment.
 
@@ -441,7 +441,7 @@ Where the underlying condition has become remediable, close the acceptance and o
 
 **NIST Control Mapping:**
 
-- **CA-2 (partial):** claimed for two of its elements: developing a control assessment plan describing the controls and enhancements under assessment, the assessment procedures to be used to determine effectiveness, and the assessment environment, team, and roles and responsibilities, and ensuring that plan is reviewed and approved by the authorizing official or designated representative before the assessment is conducted. Those two elements are this outcome's authoring and approval activities without residue, and the sibling Security Assessment Report (SAR) holds the control's report-production and results-provision elements on the same element-disjoint basis; the two claims are partial, disjoint, and tracked together. The control's remaining elements, selecting the assessor or assessment team and assessing the controls themselves, are left to the Compliance domain's Control Assessment Scheduling and Annual Security Review, whose own activities name assessor assignment and coordination and annual review execution directly. This division needs stating plainly, because four existing passages reserve CA-2 by name for the Compliance domain and whoever populates that domain will read them: Zero Trust Maturity Assessment and Roadmap, the AI/ML Governance capability's AI/ML Regulatory Mapping, and the Authorization Management capability's System Validation Letter and Body of Evidence (BOE) Compilation each declined CA-2 and pointed at Control Assessment Scheduling and Annual Security Review. Each declination is honored in the sense that mattered to it: none of those four assesses anything, and none of them is a control assessment plan or an assessment report, so none was deciding where the plan and report elements land, the Risk domain's own outcomes not yet being populated when they were written. Two of them in fact point in this direction from the other side. System Validation Letter states that the assessment's own product and its delivery to the AO are the Risk domain's Security Assessment Report (SAR), a different document with a different author, and Body of Evidence (BOE) Compilation states that the package's assessment and risk citations come from the Risk domain's Security Assessment Report (SAR) and Risk Assessment Report (RAR). The Operate pillar's Adversary Emulation and Detection Validation names the position outright when it declines CA-2, recording that the assessment apparatus belongs to the Manage pillar's Security Assessment Plan, Security Assessment Report (SAR), and Control Assessment Scheduling outcomes, the first two of which are this capability's. The split adopted here is therefore by element rather than by domain, and what remains for the Compliance domain is the recurring cycle's cadence, its assessor selection, and its execution, which is what those two outcomes' headings and activities describe. A program should read the two claims as one obligation met in two places and should not treat CA-2 as satisfied until both are built.
+- **CA-2 (partial):** claimed for two of its elements: developing a control assessment plan describing the controls and enhancements under assessment, the assessment procedures to be used to determine effectiveness, and the assessment environment, team, and roles and responsibilities, and ensuring that plan is reviewed and approved by the authorizing official or designated representative before the assessment is conducted. Those two elements are this outcome's authoring and approval activities without residue, and the sibling Security Assessment Report (SAR) holds the control's report-production and results-provision elements on the same element-disjoint basis; the two claims are partial, disjoint, and tracked together. The control's remaining elements, selecting the assessor or assessment team and assessing the controls themselves, are left to the Compliance domain's Control Assessment Scheduling and Annual Security Review, whose own activities name assessor assignment and coordination and annual review execution directly. This division needs stating plainly, because three existing passages reserve CA-2 by name for the Compliance domain and whoever populates that domain will read them: Zero Trust Maturity Assessment and Roadmap, the AI/ML Governance capability's AI/ML Regulatory Mapping, and the Authorization Management capability's Authorization Package Compilation each declined CA-2 and pointed at Control Assessment Scheduling and Annual Security Review. Each declination is honored in the sense that mattered to it: none of those three assesses anything, and none of them is a control assessment plan or an assessment report, so none was deciding where the plan and report elements land, the Risk domain's own outcomes not yet being populated when they were written. One of them in fact points in this direction from the other side: Authorization Package Compilation states that the package's assessment and risk citations come from the Risk domain's Security Assessment Report (SAR) and Risk Assessment Report (RAR), and its Package Accuracy Attestation keeps the assessor's report and the program's own attestation as different documents with different authors. The Operate pillar's Adversary Emulation and Detection Validation names the position outright when it declines CA-2, recording that the assessment apparatus belongs to the Manage pillar's Security Assessment Plan, Security Assessment Report (SAR), and Control Assessment Scheduling outcomes, the first two of which are this capability's. The split adopted here is therefore by element rather than by domain, and what remains for the Compliance domain is the recurring cycle's cadence, its assessor selection, and its execution, which is what those two outcomes' headings and activities describe. A program should read the two claims as one obligation met in two places and should not treat CA-2 as satisfied until both are built.
 - **Declined:** CA-2(1), CA-2(2), and CA-2(3) are left with the Compliance domain's Control Assessment Scheduling and Annual Security Review, all three attaching to who assesses and how rather than to the plan or the report; the base control is therefore cited rather than an enhancement, on the framework's general rule, none of CA-2's three enhancements describing plan authoring or AO approval more precisely than the element itself already does. PL-2 is the Authorization Management capability's System Security Plan (SSP)'s and is not touched here, an assessment plan describing how the controls will be tested rather than how they were implemented.
 
 **Deployment Type:**
@@ -528,7 +528,7 @@ Which controls a given cycle covers is set by the Compliance domain's Control As
 
 **NIST Control Mapping:**
 
-- **CA-2 (partial):** claimed for the elements requiring a control assessment report documenting the results of the assessment to be produced and the results to be provided to organization-defined individuals or roles. The claim is disjoint by element from the sibling Security Assessment Plan's claim on the plan-development and plan-approval elements, and both are disjoint from the assessor-selection and control-assessment elements left to the Compliance domain's Control Assessment Scheduling and Annual Security Review; the full reasoning for that three-way split, including how it reconciles against the four existing passages that reserve CA-2 for the Compliance domain by name, is recorded once under the sibling Security Assessment Plan and is not repeated here. One arrangement is flagged for whoever populates the Compliance domain: the recurring cycle's findings, including those the Annual Security Review's execution activity produces, are reported through this outcome rather than through a second report format, and that capability should record the position from its side. The authorship distinction the Authorization Management capability's System Validation Letter drew is the one to preserve in implementation: an assessor reports what they found and the validation letter records what the program asserts, and a SAR edited into agreement with the program's own position has become the second document while still being labeled the first.
+- **CA-2 (partial):** claimed for the elements requiring a control assessment report documenting the results of the assessment to be produced and the results to be provided to organization-defined individuals or roles. The claim is disjoint by element from the sibling Security Assessment Plan's claim on the plan-development and plan-approval elements, and both are disjoint from the assessor-selection and control-assessment elements left to the Compliance domain's Control Assessment Scheduling and Annual Security Review; the full reasoning for that three-way split, including how it reconciles against the four existing passages that reserve CA-2 for the Compliance domain by name, is recorded once under the sibling Security Assessment Plan and is not repeated here. One arrangement is flagged for whoever populates the Compliance domain: the recurring cycle's findings, including those the Annual Security Review's execution activity produces, are reported through this outcome rather than through a second report format, and that capability should record the position from its side. The authorship distinction Authorization Package Compilation's Package Accuracy Attestation draws is the one to preserve in implementation: an assessor reports what they found and the attestation records what the program asserts, and a SAR edited into agreement with the program's own position has become the second document while still being labeled the first.
 - **Declined:** CA-2(1), CA-2(2), and CA-2(3) go with the assessor-selection element rather than with the report. RA-3 is not claimed here, the risk-focused synthesis of these findings being the sibling Risk Assessment Report (RAR)'s and a control determination not being a statement of program risk. CA-5 and PM-4 are the sibling Plan of Action and Milestones (POA&M)'s: a weakness recorded here becomes an item there rather than carrying a remediation plan inside the report, which is what keeps the assessor's product free of the program's commitments.
 
 **Deployment Type:**
@@ -613,7 +613,7 @@ Delivering to the AO alone is the common shortfall and leaves the people who mus
 
 The report inherits the system's own marking and handling caveats, and in a program operating under a Program Security Officer's direction the distribution runs through the established path rather than a channel invented for this artifact.
 
-Onward routing is fixed: the SAR enters the authorization package through the Authorization Management capability's Body of Evidence (BOE) Compilation, its weaknesses enter the sibling Plan of Action and Milestones (POA&M), and its determinations are synthesized by the sibling Risk Assessment Report (RAR).
+Onward routing is fixed: the SAR enters the authorization package through the Authorization Management capability's Authorization Package Compilation, its weaknesses enter the sibling Plan of Action and Milestones (POA&M), and its determinations are synthesized by the sibling Risk Assessment Report (RAR).
 
 ### RK-1.7: Risk Assessment Report (RAR)
 
@@ -706,7 +706,7 @@ Where the review reveals that a risk is material only because a compensating con
 
 What counts as a significant change is not decided here: the criteria are the Authorization Management capability's Risk-Based Reauthorization Trigger Criteria, written once and read from three places, so a change that triggers a reauthorization question also triggers a risk restatement rather than the two being judged separately.
 
-The report enters the authorization package through Body of Evidence (BOE) Compilation, and where the program operates under ongoing authorization it is the RAR rather than the ATO letter that the AO's periodic status reporting is argued against.
+The report enters the authorization package through Authorization Package Compilation, and where the program operates under ongoing authorization it is the RAR rather than the ATO letter that the AO's periodic status reporting is argued against.
 
 ### RK-1.8: Plan of Action and Milestones (POA&M)
 
@@ -760,7 +760,7 @@ Resource estimation is the field programs leave blank and the one CA-5 names exp
 
 **Cross-Cutting Discipline:** None
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Periodic (Monthly)
 
@@ -998,7 +998,7 @@ It is Level 3 because no assessor withholds an authorization for the absence of 
 
 - **RA-3(3) (full):** the framework's first citation of the enhancement, whose requirement is to determine the current cyber threat environment on an ongoing basis using organization-defined means: the three activities below are that determination, and the means are the sources the sibling Threat Intelligence Program's charter selects, so no part of the enhancement is left sitting with another outcome. It was left available deliberately rather than by oversight, the sibling Risk Register and Tracking and Risk Assessment Report (RAR) having each recorded that RA-3's enhancements address supply chain assessment, all-source intelligence, dynamic threat awareness, and predictive analytics rather than the integration and reporting work they claim; dynamic threat awareness is this outcome.
 - **PM-15 (partial):** claimed for the purpose the control's second element names, maintaining currency with recommended security practices, techniques, and technologies through institutionalized contact with groups and associations, which is what the emerging tradecraft watch performs; it is disjoint by element from the sibling Indicator Sharing and Enrichment's claim on the information-sharing purpose, and the two are tracked together. The control's education purpose is served by the Security Awareness and Training Program, which holds AT-2 and AT-3 and opens no PM-15 claim of its own, so a program should read the two partial claims as the control's operative action met in two places. PM-15 has no enhancements in Rev 5.
-- **Declined:** the RA-3 base is not reopened: its conduct element is held by the AI/ML Governance capability's AI/ML Use Case Inventory (risk tiering) and the Application and Artificial Intelligence domains' two Deployment Risk Threshold Evaluation outcomes, its integrate element by Risk Register and Tracking, and its documentation, review, dissemination, and update elements by Risk Assessment Report (RAR), and determining the threat environment is an input those assessments consume rather than an assessment of a system. RA-3(2) is left unclaimed rather than stretched over this outcome, its subject being the use of all-source intelligence in the analysis of risk, which is performed in the Risk Assessment Report (RAR); a program with genuine all-source access should open the claim there rather than here. RA-3(4) is likewise unclaimed, no predictive analytics capability being defined anywhere in this framework, and per the Control Mapping Methodology's gap identification step it is resolved here as a deliberate out-of-SABER-scope decision rather than an open gap: predictive threat analytics, using historical or aggregated threat data to forecast likely future adversary behavior or emerging risk trends, is a maturity level beyond what a typical JSIG program's PMO ISSE builds and operates as part of an architecture design, requiring a mature, resourced threat-intelligence analytic capability, often with dedicated data science or analytics staff, that goes beyond what this capability is scoped to define. SI-5 is not reopened, the framework holding it as two slices, the Operate pillar's Correlated Threat Detection and Analytics for threat-actor, campaign, and indicator intelligence disseminated into detection content and the Device and Infrastructure domain's Vulnerability and Patch Management for externally issued vulnerability advisories and directives; what this outcome issues is a periodic strategic assessment rather than an alert carrying a compliance clock. SI-5(1) stays unclaimed on the grounds both of those outcomes recorded, one that its intake is analyst-performed and the other that what it broadcasts is machine-readable detection content, and a leadership report is neither.
+- **Declined:** the RA-3 base is not reopened: its conduct element is held by the AI/ML Governance capability's AI/ML Use Case Inventory (risk tiering) and the Application and Artificial Intelligence domains' two Deployment Risk Threshold Evaluation outcomes, its integrate element by Risk Register and Tracking, and its documentation, review, dissemination, and update elements by Risk Assessment Report (RAR), and determining the threat environment is an input those assessments consume rather than an assessment of a system. RA-3(2) is left unclaimed rather than stretched over this outcome, its subject being the use of all-source intelligence in the analysis of risk, which is performed in the Risk Assessment Report (RAR); a program with genuine all-source access should open the claim there rather than here. RA-3(4) is likewise unclaimed, no predictive analytics capability being defined anywhere in this framework, and per the Control Mapping Methodology's gap identification step it is resolved here as a deliberate out-of-SABER-scope decision rather than an open gap: predictive threat analytics, using historical or aggregated threat data to forecast likely future adversary behavior or emerging risk trends, is a maturity level beyond what a typical program's PMO ISSE builds and operates as part of an architecture design, requiring a mature, resourced threat-intelligence analytic capability, often with dedicated data science or analytics staff, that goes beyond what this capability is scoped to define. SI-5 is not reopened, the framework holding it as two slices, the Operate pillar's Correlated Threat Detection and Analytics for threat-actor, campaign, and indicator intelligence disseminated into detection content and the Device and Infrastructure domain's Vulnerability and Patch Management for externally issued vulnerability advisories and directives; what this outcome issues is a periodic strategic assessment rather than an alert carrying a compliance clock. SI-5(1) stays unclaimed on the grounds both of those outcomes recorded, one that its intake is analyst-performed and the other that what it broadcasts is machine-readable detection content, and a leadership report is neither.
 
 **Deployment Type:**
 
@@ -1310,7 +1310,7 @@ Re-rank the existing backlog after a change rather than applying new weights onl
 
 **Cross-Cutting Discipline:** None
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** One-Time
 
@@ -1334,7 +1334,7 @@ Keep the tiers aligned to the ones the Response domain's Business Impact Classif
 
 **Cross-Cutting Discipline:** None
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Periodic (Annual)
 
@@ -1358,7 +1358,7 @@ Effort is High because the work is elicitation across the whole program rather t
 
 **Cross-Cutting Discipline:** None
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Periodic (Event-Driven)
 

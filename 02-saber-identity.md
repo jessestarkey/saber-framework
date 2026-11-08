@@ -209,7 +209,7 @@ A change in status is one of the conditions Re-Proofing Triggers defines, since 
 
 **Cross-Cutting Discipline:** Automate
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Continuous
 
@@ -255,7 +255,7 @@ It does not apply in an Air-Gapped/Isolated deployment, narrower than the outcom
 
 **Cross-Cutting Discipline:** None
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Periodic (Event-Driven)
 
@@ -1071,6 +1071,7 @@ User Identity Protection governs how human identities authenticate, receive base
 - **IA-2(8) (partial):** the phishing-resistant authenticators mandated as the primary mechanism are inherently replay- and verifier-impersonation-resistant for the authentication exchange itself, while the residual password fallback covered by Password Security is not. Session- and token-replay resistance after authentication completes is a distinct concern, governed by SC-23 under Continuous Authentication's Session and Token Lifetime Policy and Token Binding and Proof-of-Possession rather than by this control.
 - **IA-2(12) (partial):** this outcome governs the program's acceptance of internally issued PIV/CAC and derived PIV credentials, while their issuance is owned by Credential Management and acceptance of other-agency PIV is owned by External PKI Trust and Sponsorship under IA-8(1).
 - **IA-5(1) (partial):** only the residual fallback slice of password-based authentication lives here, in the Password Security activity, consistent with the zero-trust phishing-resistant-first posture that minimizes password use.
+- **AC-7 (full), IA-6 (full):** the framework's first citations of both controls, carried by Logon Attempt Limits and Authentication Feedback: AC-7 for limiting consecutive invalid logon attempts and the action taken when the limit is reached, IA-6 for obscuring authentication feedback so an observer learns nothing from the logon screen.
 
 **Deployment Type:**
 
@@ -1226,11 +1227,31 @@ Federation assurance for the sessions Single Sign on (SSO) establishes is the th
 
 **Cost:** One-Time: Low; Recurring: Low
 
-**Time Estimation:** Immediate
+**Time Estimation:** Immediate (less than one sprint)
 
 **Supplemental Guidance:** This activity carries the outcome's AC-8 (full) mapping. The Manage pillar's Governance domain's Rules of Behavior and Acceptable Use Policy declines AC-8 by name, on the reasoning that the banner is a technical notification configured on the system rather than content of the rules document that outcome authors and tracks acknowledgment of; this activity is where that technical notification is actually implemented, independent of and prior to the rules-of-behavior acknowledgment User Acknowledgment Collection and Tracking collects.
 
 It is event-driven because the banner text is revised only when policy or legal review changes the required language rather than on a fixed calendar, and it applies uniformly across every deployment type in the outcome's Deployment Type field, since any access point capable of authenticating a user is also capable of displaying the notification first.
+
+#### ID-2.1.8: Logon Attempt Limits and Authentication Feedback
+
+**Description:** Limit consecutive invalid logon attempts within a defined window and lock the account or delay further attempts when the limit is reached, and obscure authentication feedback so that entered secrets are masked and failure messages do not reveal which factor was wrong.
+
+**Control Type:** Technical
+
+**Cross-Cutting Discipline:** None
+
+**Maturity Model:** Level 1 (Mandatory, required for ATO)
+
+**ConMon Activity:** Continuous
+
+**Level of Effort:** Low
+
+**Cost:** One-Time: Low; Recurring: Low
+
+**Time Estimation:** Short-term (1–3 months)
+
+**Supplemental Guidance:** This activity carries the outcome's AC-7 (full) and IA-6 (full) mappings. Phishing-resistant authenticators make guessed passwords less relevant but not irrelevant: a smart card PIN is still guessable, and the card's own lockout is part of the same control. The lockout threshold is a trade between guessing resistance and an attacker locking out legitimate users deliberately, so it is set per population and documented in the AMP rather than left at a platform default, and OT and legacy devices that cannot lock out are covered by OT/Legacy Authentication Compensating Controls.
 
 ### ID-2.2: Credential Management
 
@@ -1436,6 +1457,7 @@ It is Level 1 where its two siblings are Level 2 because it is conditionally man
 
 - **AC-3(7) (partial):** cited rather than the bare AC-3 base because this outcome implements exactly a role-based access control policy, being the platform-defined and custom non-privileged roles and the group-based baseline that binds them to resources. It is partial because this outcome owns only the non-privileged half of that policy, the privileged roles being owned by the sibling Privileged Access Control outcome (Privileged Access Management), and the two are tracked jointly to satisfy the control.
 - **AC-6 (partial):** Default Permissions embodies the least-privilege baseline for non-privileged identities, while least privilege is also enforced across other outcomes, including Identities and Entitlements Lifecycle's permissions right-sizing.
+- **AC-14 (full):** the framework's first citation of the control, carried by Unauthenticated Action Inventory, which identifies the actions permitted without identification or authentication and documents the justification for each.
 
 **Deployment Type:**
 
@@ -1517,7 +1539,7 @@ It is Level 1 where its two siblings are Level 2 because it is conditionally man
 
 **Cross-Cutting Discipline:** None
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Periodic (Event-Driven)
 
@@ -1528,6 +1550,26 @@ It is Level 1 where its two siblings are Level 2 because it is conditionally man
 **Time Estimation:** Medium-term (3–6 months)
 
 **Supplemental Guidance:** This baseline completes the role and group model by binding roles to resources through groups; it carries the group-membership half of the outcome's AC-3(7) (partial) mapping, and the groups defined here are the same units Entitlement Management (Identities and Entitlements Lifecycle) assembles into assignable access packages rather than a separate scheme.
+
+#### ID-2.4.5: Unauthenticated Action Inventory
+
+**Description:** Identify every action a user can perform on the system without identifying or authenticating, document the justification for each, and remove any that lacks one.
+
+**Control Type:** Documentation
+
+**Cross-Cutting Discipline:** None
+
+**Maturity Model:** Level 1 (Mandatory, required for ATO)
+
+**ConMon Activity:** Periodic (Annual)
+
+**Level of Effort:** Low
+
+**Cost:** One-Time: Low; Recurring: Low
+
+**Time Estimation:** Short-term (1–3 months)
+
+**Supplemental Guidance:** This activity carries the outcome's AC-14 (full) mapping. In most classified programs the honest inventory is close to empty: the logon banner and the logon screen itself, and perhaps an emergency function the mission requires before authentication. Writing that down is the control, and what it catches is the endpoint someone exposed for a health check or a status page without anyone deciding it should be reachable anonymously.
 
 ### ID-2.5: Adaptive, Risk-Based Access Control
 
@@ -1599,6 +1641,9 @@ It is Level 1 where its two siblings are Level 2 because it is conditionally man
 - **AC-12 (partial):** cited at the base-control level because this outcome automatically terminates active sessions on both of the conditions the control anticipates, a risk-driven trigger event (Session/Token Revocation on Risk Change) and an elapsed lifetime or idle timeout (Session and Token Lifetime Policy), and no AC-12 enhancement describes those triggers more specifically than the base does. Continuous Access Evaluation carries that termination through to the resource rather than leaving it at the identity platform, since an access token already issued to an application is honored until it expires unless the application is told otherwise, so it contributes to the same claim rather than opening one of its own. The claim is corrected from full to partial to record a second, disjoint population this outcome's mechanisms do not reach: an AI agent's task-scoped credential from Task-Scoped Credential Issuance (AI Agent Identities) is minted and expires outside the identity platform's session-risk-scoring and SSO machinery entirely, and that population's own duration limit, termination, and re-authorization path is held by that outcome's Agentic Session Timeout and Forced Termination, the two claims tracked jointly before the control is treated as satisfied across the domain.
 - **IA-11 (full):** Step-Up Re-Authentication Triggers, together with the lifetime-driven re-authentication Session and Token Lifetime Policy forces, is the authoritative implementation of requiring a user to re-authenticate under defined circumstances.
 - **SC-23 (partial):** carried by two activities, the short bounded lifetimes and token and refresh-token rotation set by Session and Token Lifetime Policy, which limit how long a captured session artifact stays useful, and Token Binding and Proof-of-Possession, which makes that artifact unusable away from the client it was issued to at all. The control's own subject is protection of session authenticity against adversary-in-the-middle interception and session hijacking, which is precisely the post-authentication token-theft technique the second of those addresses, and all of it remains distinct from the authenticator-exchange replay resistance IA-2(8) covers at User Authentication Controls. The claim stays partial because SC-23 also touches session mechanisms in the application and network and environment domains beyond identity-platform session handling.
+- **IA-10 (full):** the framework's first citation of the control, carried by Step-Up Re-Authentication Triggers, which requires a subject to re-prove at a stronger authenticator under the risk circumstances the session scoring defines, the enhancement-free base control's whole obligation.
+- **AC-11 (full), AC-11(1) (full):** the framework's first citations of the control, carried by Device Lock: locking the device after a defined period of inactivity or on the user's request, retaining the lock until the user re-authenticates, and concealing what was on the display while locked.
+- **AC-10 (full):** the framework's first citation of the control, carried by Concurrent Session Limits, which limits the number of concurrent sessions per account and account type.
 - **Declined:** none of SC-23's enhancements describes this outcome's scope more precisely than the base does, so none is claimed: SC-23(1) covers invalidation of session identifiers at logout, SC-23(3) session-identifier uniqueness and randomness, and SC-23(5) the certificate authorities permitted to verify session establishment.
 
 **Deployment Type:**
@@ -1752,6 +1797,46 @@ It is Level 2 and High effort because binding depends on client, application, an
 
 It is Event-Driven because binding is configured per application as each is onboarded or its client updated, not on a fixed cadence, and it is not tagged Automate, being a standing enforcement property of token issuance rather than a gate that displaces a manual review step.
 
+#### ID-2.6.7: Device Lock
+
+**Description:** Lock each device after the defined period of inactivity and on the user's request, conceal the display's contents while it is locked, and require the user to re-authenticate before the lock is released.
+
+**Control Type:** Technical
+
+**Cross-Cutting Discipline:** None
+
+**Maturity Model:** Level 1 (Mandatory, required for ATO)
+
+**ConMon Activity:** Continuous
+
+**Level of Effort:** Low
+
+**Cost:** One-Time: Low; Recurring: Low
+
+**Time Estimation:** Short-term (1–3 months)
+
+**Supplemental Guidance:** This activity carries the outcome's AC-11 (full) and AC-11(1) (full) mappings. Device lock is not session termination: the session survives the lock and resumes on re-authentication, which is what distinguishes it from the session termination this outcome already governs under AC-12. The inactivity period is set by the authorization framework's requirement rather than by user preference, and enforced through the device configuration baselines so a user cannot lengthen it.
+
+#### ID-2.6.8: Concurrent Session Limits
+
+**Description:** Limit the number of concurrent sessions each account may hold, setting a tighter limit for privileged accounts, and alert when an account exceeds it.
+
+**Control Type:** Technical
+
+**Cross-Cutting Discipline:** None
+
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+
+**ConMon Activity:** Continuous
+
+**Level of Effort:** Low
+
+**Cost:** One-Time: Low; Recurring: Low
+
+**Time Estimation:** Short-term (1–3 months)
+
+**Supplemental Guidance:** This activity carries the outcome's AC-10 (full) mapping. It is Level 2 because AC-10 is drawn into the High baseline only; where the program's baseline is High, the activity is mandatory. A second concurrent session for an account whose owner is already logged in elsewhere is one of the simplest indicators of a shared or stolen credential, which is why the alert matters as much as the limit.
+
 ## ID-3: Non-Person Entity Identity Protection
 
 Non-Person Entity Identity Protection extends the same proofing-to-continuous-trust discipline User Identity Protection applies to humans onto the workloads, service accounts, AI agents, servers, and devices that authenticate without a person present. It establishes native, credential-free identity for cloud workloads and service accounts wherever the platform supports it, falls back to managed and vaulted credentials where it cannot, governs the AI agents that act on the program's behalf as bounded, attributable identities layered on that base credential, authenticates servers and services to each other through mutual TLS, and detects and protects the secrets that non-person authentication still depends on. Where a device or system cannot support any of this (legacy or OT equipment with no native identity capability), this capability closes that gap with network- and gateway-based compensating controls instead.
@@ -1855,7 +1940,7 @@ Where the instance metadata endpoint is the retrieval path, harden it as part of
 
 **Cross-Cutting Discipline:** None
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Continuous
 
@@ -2264,7 +2349,7 @@ It is tagged Automate because duration tracking, termination, and the scope-boun
 
 **Cross-Cutting Discipline:** None
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Periodic (Event-Driven)
 
@@ -2348,7 +2433,7 @@ It is tagged Automate because duration tracking, termination, and the scope-boun
 
 **Cross-Cutting Discipline:** Automate
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Continuous
 
@@ -2724,6 +2809,7 @@ flowchart TB
 
 - **AC-6(2) (full):** the tier model and the logon restrictions that enforce it are precisely the enhancement's requirement that a user holding privileged access use a non-privileged account for nonsecurity functions: an administrator's tier 0 or tier 1 credential cannot authenticate to the tier 2 workstation on which email, browsing, and general productivity happen, so those functions can only be performed with the separate non-privileged account the model requires. It is cited at the enhancement level rather than the AC-6 base because the base's general least-privilege intent is already carried across this domain by the role-scoping and permissions-analysis outcomes.
 - **AC-6(3) (partial):** cited for Privileged Access Workstation Deployment and Hardening, which authorizes network access to privileged commands only from the dedicated administrative workstations rather than from any host an administrator happens to be sitting at. The claim is partial because the enhancement's obligation to document the compelling operational need for each such access in the security plan is satisfied through the AMP and the program's SSP rather than by this outcome's technical enforcement alone.
+- **SC-2 (partial):** separating user functionality from system management functionality, carried by Administrative Tier Model Definition and Privileged Access Workstation Deployment and Hardening, which confine management functions to dedicated workstations and tiers rather than the devices used for ordinary work. It is partial alongside the separate management path the Network and Environment domain's Authorized Cloud Access Point Integration provides for cloud enclaves, the two tracked together.
 - **Declined:** AC-6(5) is not reopened. Privileged Access Control holds it in full for restricting privileged capability to organization-defined roles, deciding which roles may hold elevated capability, where this outcome decides from where and with which credential such a role may be used. No configuration-management control is reopened for the workstation build either: the PAW's hardened image is produced from the Device and Infrastructure domain's Secure Compute Baselines and defended by its Endpoint Security capability's preventive agent mechanisms, which hold the CM-2, CM-6, and CM-7-family claims for the endpoint fleet, and this outcome specifies the restricted administrative profile those existing mechanisms deliver rather than building a parallel one.
 
 **Deployment Type:**
@@ -2871,7 +2957,7 @@ It is not tagged Automate because correlating logons against the tier model runs
 
 **Level of Effort:** High
 
-**Cost:** One-Time: Moderate; Recurring: Moderate to High
+**Cost:** One-Time: Moderate; Recurring: High
 
 **Time Estimation:** Medium-term (3–6 months)
 
@@ -2909,7 +2995,7 @@ It operates on the privileged role model defined by Privileged Access Control, w
 
 **Cross-Cutting Discipline:** None
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Periodic (Event-Driven)
 
@@ -2929,7 +3015,7 @@ It operates on the privileged role model defined by Privileged Access Control, w
 
 **Cross-Cutting Discipline:** Automate
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Continuous
 
@@ -2950,6 +3036,7 @@ It operates on the privileged role model defined by Privileged Access Control, w
 - **IA-5(6) (partial):** vaulting these credentials, injecting them into a session rather than disclosing them, and rotating them on return is protection of authenticators commensurate with what their use reaches, which for an appliance or hypervisor administrative account is the whole system beneath it. It is the person-entity privileged slice of an enhancement whose other slices are held by subject population elsewhere: Secrets and Credentials Protection (Non-Person Entity Identity Protection) for non-person-entity secrets, the Application domain's CI Credential and Secrets Management for the build system's own authenticators, and the Artificial Intelligence domain's Training Credential Secrets Management and Third-Party/Foundation Model API Dependency Governance for training-pipeline and external model API credentials.
 - **AC-2(9) (partial):** the vault's conditions on release are the organization-defined conditions under which a shared or group account may be used at all. It is partial for reasons of population rather than mechanism: two further shared-credential populations in this domain satisfy the same intent through their own compensating designs without being co-claimants, the break-glass accounts Emergency Access provisions being held under split-knowledge, two-person custody with every use alerted on, and the shared operator credentials OT/Legacy Authentication Compensating Controls (User Authentication Controls) permits for legacy and OT equipment being handled under the monitored, gateway-mediated conditions that outcome documents. A program whose AO tailoring includes this enhancement should confirm that those two populations are covered to its satisfaction, since this outcome's claim does not reach them.
 - **IA-2(5) (partial):** requiring the administrator to authenticate individually to the broker with their own phishing-resistant credential before the shared credential is injected is precisely the individual-before-group authentication the enhancement requires. It is partial on the same population basis as AC-2(9), the break-glass and OT/legacy shared-credential populations being covered by their own compensating designs rather than by this claim.
+- **AC-3(2) (partial):** dual authorization for the designated privileged actions Two-Person Integrity for Designated Privileged Actions gates at the broker, a further slice alongside AI Agent Identities, OT and Safety-Critical AI Governance, and Agentic Tool-Call/Action Output Validation, which hold it for agent and safety-critical actions; the slices are disjoint by actor and tracked together.
 - **AU-14 (partial):** the framework's first citation of the control. Privileged Session Recording and Monitoring provides and implements the capability to record and log the content of a privileged session, which is the base control's obligation. It is partial because it reaches the internal privileged-administrator session population this outcome brokers, while the two other recorded session populations in this domain, the OT maintenance sessions Maintenance Session Monitoring and Recording captures and the vendor engagements Vendor Support Access Monitoring and Audit Logging captures, draw on the audit-logging controls the Operate pillar's Host and Endpoint Logging holds rather than citing this control. Clause b, developing and using session auditing in consultation with legal counsel, is satisfied through the AMP and the program's governance content rather than by a technical activity here.
 - **AU-14(3) (partial):** cited alongside the base control per the preference for the more precise enhancement, for the capability an authorized reviewer has to watch a privileged session in progress and end it. It is partial on the same session-population basis as AU-14.
 - **Declined:** AC-6(3) is not claimed here; it is held partial by Privileged Access Workstation Deployment and Hardening (Privileged Access Workstations and Administrative Tiering) for restricting the origin device from which privileged commands may be issued, and the broker mediates a session that has already left an authorized origin rather than deciding which origins are authorized. AC-17(3) is held partial by Private Remote Access (Secure Remote Access, Network and Environment) for routing remote access through a managed access control point, and this broker sits inside the boundary on an internal administrative path rather than on the remote-access path that outcome owns. AC-2(6) is likewise not reopened: what a checkout releases is a credential for a fixed period, not a privilege change applied to a standing account, which is the distinction that keeps Just in Time Access, OT/Legacy Scheduled Maintenance-Window Access, and Permissions Management the three claimants of that enhancement.
@@ -3034,6 +3121,28 @@ It is Level 2 because the mandatory obligation is met by vaulting and checkout, 
 
 No Automate tag applies, for the reason those two activities record: a session recorder captures what happened for a person to read afterward, which is the opposite of a gate deciding in that person's place.
 
+#### ID-4.4.4: Two-Person Integrity for Designated Privileged Actions
+
+**Description:** Designate the privileged actions the program's authorizing authority requires two authorized individuals to perform, such as security configuration changes, deletion or alteration of audit records, and cryptographic key operations, and enforce a second individual's approval or concurrent presence at the broker before each executes.
+
+**Control Type:** Technical
+
+**Cross-Cutting Discipline:** None
+
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+
+**ConMon Activity:** Continuous
+
+**Level of Effort:** Moderate
+
+**Cost:** One-Time: Moderate; Recurring: Low
+
+**Time Estimation:** Short-term (1–3 months)
+
+**Supplemental Guidance:** This activity carries the outcome's AC-3(2) (partial) mapping. It is Level 2 because the requirement is environment-specific rather than universal: special access programs and some top secret environments require two-person integrity for designated actions, and where the authorizing authority does, the activity is mandatory for that program.
+
+The list of designated actions comes from the authority rather than from this framework, and it should be short enough to enforce: two-person control applied to routine administration gets bypassed, while applied to the handful of actions that could hide an intrusion or destroy evidence it holds. The second individual authenticates separately and cannot be the requester under another account, which the broker enforces rather than trusts.
+
 ### ID-4.5: OT/Legacy Scheduled Maintenance-Window Access
 
 **Description:** OT/Legacy Scheduled Maintenance-Window Access is the compensating-control counterpart to Just in Time Access for the OT and legacy systems that cannot support live, automated privilege elevation: they have no PAM integration to activate a role on demand and no way to modify a live account without disrupting the operational process the system runs. Instead of on-demand elevation, bind privileged and maintenance access to pre-scheduled, coordinated maintenance windows: request and approve who may work in each window, enable the maintenance account only for the window's duration and disable it automatically at close, inspect the tools and diagnostic equipment the technician brings before any of it is connected, monitor and record the session, provide an approved path for legitimate overruns, and review after the fact what was done against what was authorized. Schedule these windows in coordination with the device-credential rotation that OT/Legacy Device Identity Controls (Non-Person Entity Identity Protection) already ties to maintenance windows, so human maintenance access and device-credential rotation ride the same planned outages rather than imposing two separate disruptions.
@@ -3042,10 +3151,10 @@ No Automate tag applies, for the reason those two activities record: a session r
 
 - **AC-2(2) (partial):** a distinct claim rather than a restatement of AC-2(6). The maintenance account this outcome governs is a temporary account in the enhancement's own terms, enabled for a window and automatically disabled at its close by Time-Bound Account Enablement and Automatic Disablement, which is the automatic removal or disabling of a temporary account after a defined period the enhancement requires. It is partial because the enhancement's other populations are held elsewhere: break-glass accounts by Emergency Access, and vendor support engagement accounts by Access Process for Third-Party Support, whose Vendor Engagement Automatic Deactivation disables an engagement at the bound its approval fixed; the three are tracked jointly. Just in Time Access is deliberately not a co-claimant, since what it activates and expires is a role held by a standing account rather than a temporary account of its own, which is squarely AC-2(6) and not this enhancement.
 - **AC-2(6) (partial):** cited jointly with Just in Time Access and Permissions Management (Identities and Entitlements Lifecycle) as a three-way partial. This outcome satisfies the same control intent (privilege exists only for a bounded, purposeful window rather than standing) for the OT and legacy systems that cannot support the live, automated elevation Just in Time Access provides, realizing the dynamic privilege change through scheduled, window-bound account enable/disable rather than on-demand PAM activation. The mapping splits three ways because no single outcome covers the control's full population of systems and privilege types.
-- **MA-2 (partial):** cited for the controlled-maintenance discipline this pattern imposes on the OT and legacy population: Maintenance Window Scheduling and Change Coordination schedules and documents maintenance in coordination with change management, Window-Bound Access Request and Approval approves it, Maintenance Session Monitoring and Recording monitors it while it runs, and Post-Maintenance Access Review and Audit reviews the resulting records and verifies that the access control the window depended on, the account's disablement, is functioning after the fact. It is held partial because the enhancement-free base control also governs the off-site dimension, explicit approval to remove equipment from the facility and sanitization of its media beforehand, which falls to the PSO's maintenance program under JSIG on the same division this outcome already applies to MA-5 and MA-3, and because post-maintenance verification here reaches the access controls this outcome owns rather than every potentially impacted control on the device.
+- **MA-2 (partial):** cited for the controlled-maintenance discipline this pattern imposes on the OT and legacy population: Maintenance Window Scheduling and Change Coordination schedules and documents maintenance in coordination with change management, Window-Bound Access Request and Approval approves it, Maintenance Session Monitoring and Recording monitors it while it runs, and Post-Maintenance Access Review and Audit reviews the resulting records and verifies that the access control the window depended on, the account's disablement, is functioning after the fact. It is held partial because the enhancement-free base control also governs the off-site dimension, explicit approval to remove equipment from the facility and sanitization of its media beforehand, which falls to the PSO's maintenance program on the same division this outcome already applies to MA-5 and MA-3, and because post-maintenance verification here reaches the access controls this outcome owns rather than every potentially impacted control on the device.
 - **MA-3(1) (partial):** cited for the half of Maintenance Tool and Diagnostic Equipment Inspection that examines the maintenance tool itself for improper or unauthorized modification. It is partial because the claim reaches the OT and legacy maintenance population governed here, while physical maintenance of the program's facilities and IT hardware remains with the PSO's maintenance program.
 - **MA-3(2) (partial):** cited for the other half of the same activity, checking the media and diagnostic programs a technician carries for malicious code before any of it is connected. It is partial on the same population division as MA-3(1).
-- **MA-5 (partial):** cited for the maintenance-authorization dimension this pattern adds beyond dynamic privilege management: Window-Bound Access Request and Approval establishes who is authorized to perform maintenance in a given window, and Post-Maintenance Access Review and Audit verifies that only authorized personnel acted and only within scope. What holds the mapping to partial is the rest of the maintenance-personnel program, principally the escorting of uncleared personnel, which the PSO owns under JSIG rather than this outcome.
+- **MA-5 (partial):** cited for the maintenance-authorization dimension this pattern adds beyond dynamic privilege management: Window-Bound Access Request and Approval establishes who is authorized to perform maintenance in a given window, and Post-Maintenance Access Review and Audit verifies that only authorized personnel acted and only within scope. What holds the mapping to partial is the rest of the maintenance-personnel program, principally the escorting of uncleared personnel, which the PSO owns rather than this outcome.
 
 **Deployment Type:**
 
@@ -3207,7 +3316,7 @@ The Automate tag is withheld because a session recorder captures what happened f
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's MA-3(1) (partial) and MA-3(2) (partial) mappings, split by what is being examined: the tool itself is inspected for improper or unauthorized modification, which is MA-3(1), and the media and diagnostic programs it carries are checked for malicious code, which is MA-3(2). Both are partial because the claim covers the OT and legacy maintenance population this outcome governs, while physical maintenance of the program's facilities and IT hardware falls to the PSO's maintenance program under JSIG, the same division the Identity domain applies to PS-7. It closes the specific gap the outcome's own guidance previously named as unowned, and it is the entry control that the compensating pattern otherwise lacks: session monitoring under Maintenance Session Monitoring and Recording observes what a technician does once connected, and Window-Bound Access Request and Approval authorizes who may connect, but neither examines what the technician brings, and a device with no anti-malware agent and no removable-media control has nothing else standing between it and an infected diagnostic laptop.
+**Supplemental Guidance:** This activity carries the outcome's MA-3(1) (partial) and MA-3(2) (partial) mappings, split by what is being examined: the tool itself is inspected for improper or unauthorized modification, which is MA-3(1), and the media and diagnostic programs it carries are checked for malicious code, which is MA-3(2). Both are partial because the claim covers the OT and legacy maintenance population this outcome governs, while physical maintenance of the program's facilities and IT hardware falls to the PSO's maintenance program, the same division the Identity domain applies to PS-7. It closes the specific gap the outcome's own guidance previously named as unowned, and it is the entry control that the compensating pattern otherwise lacks: session monitoring under Maintenance Session Monitoring and Recording observes what a technician does once connected, and Window-Bound Access Request and Approval authorizes who may connect, but neither examines what the technician brings, and a device with no anti-malware agent and no removable-media control has nothing else standing between it and an infected diagnostic laptop.
 
 It is Process rather than Technical because the inspection is performed by people at the point of entry, and it is not tagged Automate for the same reason, the malicious-code scan of the technician's media being one step of that human procedure rather than a pipeline gate. It is event-driven because an inspection is performed per arrival rather than on a fixed cadence, and its results are recorded with the window's approval package so Post-Maintenance Access Review and Audit can reconcile what was brought against what was authorized.
 
@@ -3313,7 +3422,7 @@ The scope and session constraints applied here are the emergency-path equivalent
 
 **Cross-Cutting Discipline:** None
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Continuous
 
@@ -3358,7 +3467,7 @@ The Automate tag is withheld because what this activity delivers is a standing a
 - **MA-4 (partial):** the on-point control for this outcome, whose own worked example, a network appliance vendor's TAC engineer connecting during an active support case, is nonlocal maintenance in the control's exact sense: maintenance performed by an external party over a network connection rather than at the equipment. Vendor Support Access Approval and Vendor Support Approval Workflows deliver the control's approval obligation, Vendor Support Access Monitoring and Audit Logging delivers its monitoring obligation and maintains the records it requires, and the case-bound scope and duration those approvals fix are the documented policy under which the session is allowed at all. It is held partial for the one obligation the outcome's activities do not reach, the strong authentication established at session setup, which is the phishing-resistant authenticator policy User Authentication Controls owns applied to the vendor's external identity binding rather than a mechanism stood up here. The control's remaining obligation, terminating the session and its connections once the maintenance is complete, is carried by Vendor Engagement Automatic Deactivation.
 - **MA-4(1) (partial):** cited alongside the base control per the preference for enhancement-level citation, because logging the nonlocal maintenance session and reviewing those records for anomalous behavior is precisely what Vendor Support Access Monitoring and Audit Logging does. It stays partial because the review is performed against the retained audit trail by the Operate pillar's detection capabilities rather than by a mechanism this outcome stands up.
 - **AC-2(2) (partial):** a vendor engagement's access is a temporary account in the enhancement's own terms, and Vendor Engagement Automatic Deactivation performs the automatic disabling at the bound the approval fixed, which is the specific action the enhancement asks for. It is partial because the enhancement's population is wider than the vendor one, and it is tracked jointly with the two outcomes already holding it: Emergency Access for break-glass accounts, whose activated sessions deactivate at their time-box, and OT/Legacy Scheduled Maintenance-Window Access for maintenance accounts, enabled for a scheduled window and disabled automatically at its close.
-- **PS-7 (partial):** this outcome owns only the access-granting, approval-routing, and monitoring slice of external-provider personnel security, establishing and enforcing the access requirements a vendor's support personnel must meet per engagement and monitoring their compliance while access is active. The broader external-personnel security program (background-investigation and contractual personnel-security terms, transfer/termination notification obligations) is owned by the PSO under JSIG and the Manage pillar's governance content rather than any Protect-pillar outcome.
+- **PS-7 (partial):** this outcome owns only the access-granting, approval-routing, and monitoring slice of external-provider personnel security, establishing and enforcing the access requirements a vendor's support personnel must meet per engagement and monitoring their compliance while access is active. The broader external-personnel security program (background-investigation and contractual personnel-security terms, transfer/termination notification obligations) is owned by the PSO and the Manage pillar's governance content rather than any Protect-pillar outcome.
 - **AC-17(1) (partial):** vendor support is characteristically remote, and Vendor Support Access Monitoring and Audit Logging employs automated mechanisms to monitor and control that remote session. It is an independent partial claim disjoint from the general remote-access-session monitoring fabric that Virtual Desktop Monitoring and Alerting (Secure Remote Access, Network Boundary Security) owns: this outcome's claim covers only the narrower, case-bound population of vendor support sessions, and the two claims are not jointly tracked since each covers its own disjoint session population under the same enhancement.
 - **Declined:** AC-6(6) was considered and is deliberately not claimed. The enhancement is an outright prohibition on privileged access by non-organizational users, and this outcome is the mechanism by which such access is granted, not the mechanism by which it is refused. A program that grants vendor support access at all is operating under an AO tailoring of that prohibition, and citing the control here would misrepresent a documented, bounded exception as satisfaction of a prohibition the program does not enforce. What the outcome does contribute in that space is the compensating design the tailoring rests on: per-case authorization, fixed scope and duration, and a recorded session.
 
@@ -3469,6 +3578,7 @@ Account Management Planning consolidates the account-management determinations p
 **NIST Control Mapping:**
 
 - **AC-1 (partial):** this outcome operationalizes the account-management slice of the access-control policy-and-procedures requirement, while the broader AC-family policy is satisfied across other domains and the program's governance outcomes. AC-1 has no control enhancements defined in SP 800-53 Rev 5, so the base-control citation is already the maximum available specificity.
+- **IA-1 (partial):** the procedures half of the identification and authentication policy and procedures requirement, which the AMP holds through the authenticator, assurance-level, and session-lifetime procedures it compiles; the policy tier is held by the Governance domain's Security Policy Framework, and the two are tracked together.
 
 **Deployment Type:**
 

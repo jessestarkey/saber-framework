@@ -106,7 +106,7 @@ The model registry consultation is what the sibling Automated Context/Asset Enri
 
 - **IR-2 (full):** the framework's first citation of the control, whose obligation is training consistent with assigned roles and responsibilities, delivered within a defined period of assuming a role, repeated on a defined cycle, and refreshed when the system changes; all four dimensions are carried by Develop Team Training.
 - **IR-4(11) (full):** the establishment and maintenance of an integrated incident response team, cited at the enhancement rather than as a second claim on the IR-4 base the sibling Incident Response Development outcome holds, because the enhancement's subject is the team itself rather than the handling of any particular incident.
-- **Declined:** AT-3 is deliberately not claimed even though role-based training is nominally its subject: IR-2 is the purpose-built control for this population, and the Manage pillar's Policy and Awareness capability holds the program's general role-based training obligation through its Role-Based Specialized Training activity, which the training built here feeds rather than duplicates. IR-4(6) and IR-4(7) are likewise not claimed: both enhancements govern the insider threat dimension of incident handling, specific capabilities for such incidents and intra-organizational information-sharing about them, and that dimension splits the same way IR-9(4) splits on the domain's Classified Data Spillage Response outcome, with the personnel, HR, and counterintelligence half sitting with the PSO under JSIG rather than with the technical team structure named here; the correlation and detection work that would feed either enhancement is the Detection domain's User/Entity Behavior Analytics (UEBA) / Insider Threat Detection outcome, whose Insider Threat Indicator Correlation and Investigation activity already states the handoff from its own side, handing a substantiated case to this domain's incident response process while routing any personnel action through the PSO's own process.
+- **Declined:** AT-3 is deliberately not claimed even though role-based training is nominally its subject: IR-2 is the purpose-built control for this population, and the Manage pillar's Policy and Awareness capability holds the program's general role-based training obligation through its Role-Based Specialized Training activity, which the training built here feeds rather than duplicates. IR-4(6) and IR-4(7) are likewise not claimed: both enhancements govern the insider threat dimension of incident handling, specific capabilities for such incidents and intra-organizational information-sharing about them, and that dimension splits the same way IR-9(4) splits on the domain's Classified Data Spillage Response outcome, with the personnel, HR, and counterintelligence half sitting with the PSO rather than with the technical team structure named here; the correlation and detection work that would feed either enhancement is the Detection domain's User/Entity Behavior Analytics (UEBA) / Insider Threat Detection outcome, whose Insider Threat Indicator Correlation and Investigation activity already states the handoff from its own side, handing a substantiated case to this domain's incident response process while routing any personnel action through the PSO's own process.
 
 **Deployment Type:**
 
@@ -128,7 +128,7 @@ The model registry consultation is what the sibling Automated Context/Asset Enri
 
 **Cross-Cutting Discipline:** None
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Periodic (Annual)
 
@@ -178,7 +178,7 @@ IR-2(1) is not claimed here, the simulated events it names being delivered throu
 
 **Cross-Cutting Discipline:** None
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Periodic (Annual)
 
@@ -192,7 +192,7 @@ IR-2(1) is not claimed here, the simulated events it names being delivered throu
 
 Routing to the governance board rather than to the response team's own leadership is the substantive difference from the sibling activity: an AI incident routinely raises a disposition question, whether a model is retired, retrained, or fielded with a narrowed use case, that sits with the body holding that authority rather than with the incident commander, whose authority ends at containment and eradication.
 
-External reporting triggers specific to an AI incident are recorded here rather than folded into the sibling capability's Regulatory/AO Incident Reporting Workflow and Timelines activity, since the AO's expectations for an AI failure mode are a determination the AI/ML Governance Review Board carries to the AO under JSIG rather than a reporting deadline discovered independently.
+External reporting triggers specific to an AI incident are recorded here rather than folded into the sibling capability's Regulatory/AO Incident Reporting Workflow and Timelines activity, since the AO's expectations for an AI failure mode are a determination the AI/ML Governance Review Board carries to the AO rather than a reporting deadline discovered independently.
 
 #### RS-1.2.4: Response Capability Resourcing and Management Support
 
@@ -322,7 +322,7 @@ This is deliberately distinct from the later Systemic Lessons Learned Process, w
 
 **NIST Control Mapping:**
 
-- **IR-7(2) (full):** the framework's first citation of the control family, the enhancement obliging a direct cooperative relationship with external providers of system protection capability and the identification of the program's own response team members to those providers, which is precisely what a populated and maintained security contact record is. Whether the enhancement sits in the program's tailored set is an AO determination under JSIG, and the work is worth doing either way, since the contact field costs minutes to set and is the only path by which a provider that sees something the program's own detection stack cannot will ever reach it.
+- **IR-7(2) (partial):** the framework's first citation of the control family, the enhancement obliging a direct cooperative relationship with external providers of system protection capability and the identification of the program's own response team members to those providers, which is precisely what a populated and maintained security contact record is. Whether the enhancement sits in the program's tailored set is an AO determination, and the work is worth doing either way, since the contact field costs minutes to set and is the only path by which a provider that sees something the program's own detection stack cannot will ever reach it. It is partial because the fuller cooperative relationship with the program's designated cyber defense service provider, its service agreement and division of responsibilities, is held by the sibling Cyber Defense Service Provider Alignment, and the two are tracked together.
 - **Declined:** the IR-7 base is deliberately not claimed: an incident response support resource offering advice and assistance to users of the system is a help-desk function serving the program's own population, not the provider-facing contact record this outcome maintains, and it is left available to the domain's Incident Response Plan (IRP) outcome or to a later capability that fields such a resource.
 
 **Deployment Type:**
@@ -345,7 +345,7 @@ This is deliberately distinct from the later Systemic Lessons Learned Process, w
 
 **Cross-Cutting Discipline:** None
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Continuous
 
@@ -367,7 +367,7 @@ An individual's mailbox is the failure mode worth naming outright, because it wo
 
 **Cross-Cutting Discipline:** None
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Periodic (Semi-Annual)
 
@@ -460,7 +460,7 @@ A notification path that depends on the same platform an incident may have degra
 
 **NIST Control Mapping:**
 
-- **IR-6 (partial):** claimed for the control's second clause, the reporting of incident information to designated authorities, and the counterpart to the first-clause claim the sibling Automated Notification Workflows outcome holds; the two are tracked jointly to demonstrate IR-6 in full, and the split is by audience and obligation rather than by mechanism, since the external reports authored here are transmitted over the channels that outcome fields. Under JSIG the AO is the first of the authorities this outcome reports to, and its expectations are set during authorization rather than derived from a published regulation, which makes the enumeration a program-specific determination rather than a checklist any two programs would share.
+- **IR-6 (partial):** claimed for the control's second clause, the reporting of incident information to designated authorities, and the counterpart to the first-clause claim the sibling Automated Notification Workflows outcome holds; the two are tracked jointly to demonstrate IR-6 in full, and the split is by audience and obligation rather than by mechanism, since the external reports authored here are transmitted over the channels that outcome fields. Under any of the authorization frameworks the SABER serves, the AO is the first of the authorities this outcome reports to, and its expectations are set during authorization rather than derived from a published regulation, which makes the enumeration a program-specific determination rather than a checklist any two programs would share.
 - **IR-6(3) (full):** the provision of incident information to the provider of the affected product or service and to the other organizations involved in the supply chain, which is a notification direction nothing else in this domain covers.
 - **IR-4(10) (full):** carried by the Vendor and Supply Chain Incident-Handling Coordination activity below, which coordinates the handling activities themselves, joint investigation scoping, eradication and patch timelines, and the exchange of technical findings, with an implicated vendor or supply chain organization; this is distinct from the IR-6(3) claim above, which is one-way disclosure of incident information rather than joint work on the incident.
 - **IR-4(8) (full):** carried by the Cross-Organization Correlation and Incident Information Sharing activity below, which coordinates incident information sharing with a designated cyber defense service provider, an ISAC, or another external correlation partner to achieve a cross-organization perspective during an active incident, building on the contact relationship this capability's own Security Contact Information outcome establishes under IR-7(2) rather than duplicating it.
@@ -575,6 +575,87 @@ What is coordinated here feeds directly into the eradication phase the Incident 
 It builds on the contact relationship the Incident Preparation capability's Security Contact Information outcome already establishes with the CDSP under IR-7(2): that outcome maintains the channel by which a provider reaches the program, while this one defines the substance and the classification boundary of what travels over it once an incident is underway, confirming whether the activity observed is part of a broader campaign a peer organization is also seeing rather than an isolated event.
 
 What may be shared with an uncleared or non-program correlation partner is a classification determination made with the PSO, the same discipline the sibling External Stakeholder and Authority Notification Procedures activity applies to supply chain disclosure, and the two procedures are natural candidates to author together even though they serve different partners.
+
+### RS-1.7: Cyber Defense Service Provider Alignment
+
+**Description:** Most DoD and intelligence community systems do not defend themselves alone: a designated cyber defense service provider monitors them, receives their incident reports, and directs part of the response, and a program that learns the terms of that relationship during an incident is negotiating them at the worst possible time. Establish the program's subscription to its designated provider with a written agreement dividing responsibilities between the provider and the program's own response team, deliver the telemetry the provider needs to perform its share, and fix the path by which incidents, directives, and findings move between the two. For DoD systems this is the Cybersecurity Service Provider (CSSP) relationship DoDI 8530.01 requires; intelligence community systems align with the equivalent service their element designates.
+
+**NIST Control Mapping:**
+
+- **IR-7 (full):** the framework's first citation of the base control, for the incident response support resource the designated provider is: integral to the program's incident response capability, and offering advice and assistance in handling and reporting incidents that the program's own team does not hold on its own.
+- **IR-7(2) (partial):** the direct cooperative relationship with an external provider of system protection capability, alongside the security contact record the sibling Security Contact Information maintains; the agreement here is the relationship and the contact record is how the provider reaches it, and the two are tracked together.
+- **Declined:** IR-6 and IR-6(3) are held by the sibling Incident Reporting and External Communications, whose reporting workflow carries reports to the provider among its destinations, and IR-4(8)'s correlation across external organizations is held there too. SI-4's monitoring slices stay with the Detection domain and the boundary security stack, whose telemetry this outcome delivers rather than produces.
+
+**Deployment Type:**
+
+- **Cloud, On-Premises, Hybrid, Cyber-Physical System (OT/ICS), Air-Gapped/Isolated:** the provider relationship covers the whole authorization boundary, and an isolated enclave or control-system segment delivers its telemetry by whatever approved path its isolation allows rather than falling outside the agreement.
+
+**Affected Components:**
+
+- **Security Information and Event Management (SIEM) Platform, Network Telemetry/Monitoring Platform:** the sources whose telemetry the provider receives under the agreement.
+- **Intrusion Detection/Prevention System (IDPS):** the sensors the provider may require at the program's boundary, including those in a cloud enclave's boundary security stack.
+
+**Security Impact:** High, since a DoD system without an aligned cyber defense service provider is generally not authorized to operate, and an alignment whose division of responsibilities was never written down leaves each side assuming the other is watching.
+
+#### RS-1.7.1: Provider Service Agreement and Responsibility Division
+
+**Description:** Execute a written service agreement with the program's designated cyber defense service provider that divides monitoring, analysis, incident handling, and reporting responsibilities between the provider and the program's own response team, and record the division in the Incident Response Plan (IRP).
+
+**Control Type:** Documentation
+
+**Cross-Cutting Discipline:** None
+
+**Maturity Model:** Level 1 (Mandatory, required for ATO)
+
+**ConMon Activity:** Periodic (Annual)
+
+**Level of Effort:** Moderate
+
+**Cost:** One-Time: Low; Recurring: Low
+
+**Time Estimation:** Short-term (1–3 months)
+
+**Supplemental Guidance:** This activity carries the outcome's IR-7 (full) and IR-7(2) (partial) mappings. The division is the substance: which events the provider watches for and which the program does, who declares an incident, and whose direction prevails during one, written in terms both teams would recognize at three in the morning. The responsibilities the provider takes on are inherited controls, so the agreement's division also feeds the Governance domain's Inherited Control Validation and the SCTM entries it maintains.
+
+#### RS-1.7.2: Telemetry and Sensor Delivery to the Provider
+
+**Description:** Deliver the logs, alerts, and sensor data the service agreement specifies to the provider continuously and in the format it requires, and alert when a feed stops or falls behind.
+
+**Control Type:** Technical
+
+**Cross-Cutting Discipline:** None
+
+**Maturity Model:** Level 1 (Mandatory, required for ATO)
+
+**ConMon Activity:** Continuous
+
+**Level of Effort:** Moderate
+
+**Cost:** One-Time: Moderate; Recurring: Low
+
+**Time Estimation:** Short-term (1–3 months)
+
+**Supplemental Guidance:** A provider can only defend what it can see, and the feed that silently stopped is the most common reason it cannot, so feed health is monitored as a control rather than assumed. Telemetry crossing from a classified or isolated segment to a provider outside it travels by the approved path for that boundary, a cross domain solution where one is required, rather than by a connection opened for the purpose.
+
+#### RS-1.7.3: Provider Incident Reporting and Directive Handling
+
+**Description:** Report incidents to the provider through the channel and within the timelines the agreement and the program's reporting obligations set, and receive, track, and close the directives, alerts, and findings the provider issues to the program.
+
+**Control Type:** Process
+
+**Cross-Cutting Discipline:** None
+
+**Maturity Model:** Level 1 (Mandatory, required for ATO)
+
+**ConMon Activity:** Periodic (Event-Driven)
+
+**Level of Effort:** Low
+
+**Cost:** One-Time: Low; Recurring: Low
+
+**Time Estimation:** Short-term (1–3 months)
+
+**Supplemental Guidance:** Reporting to the provider is one destination of the sibling Incident Reporting and External Communications workflow rather than a second workflow, and this activity adds the return path: directives from the provider, such as a mandated configuration change or a block on an indicator, arrive with deadlines of their own and are tracked to closure like any other obligation. A directive the program cannot meet is raised with the provider and the AO rather than left open.
 
 ## RS-2: Incident Detection, Analysis, and Investigation
 
@@ -852,7 +933,7 @@ It is not tagged Automate, the integration being generic and the examination its
 
 **Cross-Cutting Discipline:** None
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Continuous
 
@@ -878,7 +959,7 @@ This store is deliberately not the centralized audit log repository the Detectio
 
 **Cross-Cutting Discipline:** None
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Periodic (Annual)
 
@@ -1291,7 +1372,7 @@ Reinstatement needs a defined path and an owner, because an account disabled dur
 
 **Cross-Cutting Discipline:** None
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Periodic (Annual)
 
@@ -1315,7 +1396,7 @@ Where an asset's classification cannot be established, treat it as requiring app
 
 **Cross-Cutting Discipline:** None
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Continuous
 
@@ -1339,7 +1420,7 @@ Record in the IRP what happens when no authority answers inside the window, sinc
 
 **Cross-Cutting Discipline:** None
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Periodic (Annual)
 
@@ -1462,7 +1543,7 @@ Where no fix is available, the compensating control chosen instead is recorded a
 
 - **IR-9 (full):** the framework's first citation of the control, landing here by the reservation Incident Preparation's Incident Reporting and External Communications outcome recorded when it declined the control in favor of this one. The base control's clauses are carried activity by activity: Spillage Identification and Scope Determination carries the identification of the specific information involved and of the other systems subsequently contaminated, Spillage Containment and Access Suspension carries the isolation of the contaminated system or component, Contaminated Media and System Sanitization carries the eradication of the information from it, and Spillage Reporting and Authority Notification carries both the assignment of responsibility for spill response and the alerting of personnel over a communication method not associated with the spill.
 - **IR-9(3) (full):** claimed for the procedures that keep personnel impacted by a spill able to carry out their assigned tasks while the contaminated systems are undergoing corrective action, which is the clean-replacement work the sanitization activity names.
-- **IR-9(4) (partial):** claimed for the controls applied to personnel exposed to information outside their access authorizations: the system-side half, suspending the accounts and access paths that reached the spilled information, is claimed here, while the personnel-security half, the debriefing and adjudication of the exposed individuals, is the PSO's under JSIG and falls outside the SABER's scope entirely rather than to another outcome.
+- **IR-9(4) (partial):** claimed for the controls applied to personnel exposed to information outside their access authorizations: the system-side half, suspending the accounts and access paths that reached the spilled information, is claimed here, while the personnel-security half, the debriefing and adjudication of the exposed individuals, is the PSO's and falls outside the SABER's scope entirely rather than to another outcome.
 - **Declined:** IR-9(1) is not cited because it is withdrawn in SP 800-53 Rev 5 and incorporated into the base control, whose responsibility-assignment clause the reporting activity already carries. IR-9(2) is deliberately not claimed, no training activity existing under this outcome and the response team's own training being held full by Incident Preparation's Develop Team Training under IR-2; a program whose AO tailors IR-9(2) in should extend that curriculum rather than open a claim here. MP-6 and MP-6(1) are not opened as a third slice: both are already divided between the Device and Infrastructure domain's Resource Decommissioning Governance for logical resource teardown and the Data domain's Media Protection Policy and Procedures for physical media, and the control's own trigger set is disposal, release from organizational control, and reuse, none of which is the in-place remediation a spill calls for; where contaminated media is destroyed rather than remediated, the destruction is executed through that Data domain procedure rather than duplicated here.
 
 **Deployment Type:**
@@ -1488,7 +1569,7 @@ Where no fix is available, the compensating control chosen instead is recorded a
 
 **Cross-Cutting Discipline:** None
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Periodic (Event-Driven)
 
@@ -1514,7 +1595,7 @@ Discovery runs against the labeling and classification the Protect pillar's Data
 
 **Cross-Cutting Discipline:** None
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Periodic (Event-Driven)
 
@@ -1540,7 +1621,7 @@ Release of any suspended system or account is authorized by the PSO and the AO r
 
 **Cross-Cutting Discipline:** None
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Periodic (Event-Driven)
 
@@ -1564,7 +1645,7 @@ Every action is verified and recorded, since an unwitnessed sanitization is indi
 
 **Cross-Cutting Discipline:** None
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Periodic (Event-Driven)
 

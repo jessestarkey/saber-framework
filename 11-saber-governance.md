@@ -1,6 +1,6 @@
 # GV: Governance
 
-Governance establishes the policies, organizational structures, and authorization artifacts that determine how the security program is designed and who is accountable for its decisions. It makes the technical choices in Protect and Operate traceable to a named authority rather than to implicit engineering convention. The domain spans five areas of scope. The security governance structure and policy and awareness capabilities define the policy hierarchy, roles and responsibilities, steering committee, and training that set expectations across the program. Third-party and supply chain governance extends that oversight to vendors and the software and hardware supply chain, including the supply chain risk management plan, and AI/ML governance adds a dedicated approval layer for AI/ML use cases, responsible AI principles, and a governance review board. Authorization management carries the program toward an Authorization to Operate, producing the Security Architecture and Design Document, the Security Implementation Plan, the System Security Plan, categorization, traceability matrix, and Body of Evidence that an AO adjudicates. These capabilities fit together as one accountable line from policy through authorization.
+Governance establishes the policies, organizational structures, and authorization artifacts that determine how the security program is designed and who is accountable for its decisions. It makes the technical choices in Protect and Operate traceable to a named authority rather than to implicit engineering convention. The domain spans five areas of scope. The security governance structure and policy and awareness capabilities define the policy hierarchy, roles and responsibilities, steering committee, and training that set expectations across the program. Third-party and supply chain governance extends that oversight to vendors and the software and hardware supply chain, including the supply chain risk management plan, and AI/ML governance adds a dedicated approval layer for AI/ML use cases, responsible AI principles, and a governance review board. Authorization management carries the program toward an Authorization to Operate, producing the Security Architecture and Design Document, the Security Implementation Plan, the System Security Plan, categorization, traceability matrix, and authorization package that an AO adjudicates. These capabilities fit together as one accountable line from policy through authorization.
 
 ## GV-1: Security Governance Structure
 
@@ -8,7 +8,7 @@ Security Governance Structure is where the program's authority is constituted ra
 
 ### GV-1.1: Security Policy Framework
 
-**Description:** A control citation that defers to the program's overarching policy is worth exactly as much as the document behind it. Establish the tiered policy, standard, and procedure structure that governs security documentation for the program, map each policy in that structure to the JSIG-tailored control families it satisfies, and define the taxonomy and scope statements that fix which policy binds which system, enclave, and population. This is the top of the document tree every plan-type deliverable in the Protect and Operate pillars hangs beneath. What is recorded here remains design intent: the policy documents this outcome produces become evidence only through the separately maintained JSIG traceability artifact and the SSP.
+**Description:** A control citation that defers to the program's overarching policy is worth exactly as much as the document behind it. Establish the tiered policy, standard, and procedure structure that governs security documentation for the program, map each policy in that structure to the tailored control families it satisfies, and define the taxonomy and scope statements that fix which policy binds which system, enclave, and population. This is the top of the document tree every plan-type deliverable in the Protect and Operate pillars hangs beneath. What is recorded here remains design intent: the policy documents this outcome produces become evidence only through the separately maintained requirements traceability artifact and the SSP.
 
 **NIST Control Mapping:**
 
@@ -20,8 +20,9 @@ Security Governance Structure is where the program's authority is constituted ra
 - **MP-1 (partial):** paired with the Data domain's Media Protection Policy and Procedures.
 - **IR-1 (partial):** paired with the Response domain's Incident Response Plan (IRP).
 - **CP-1 (partial):** paired with the Recovery domain's Contingency Plan (CP).
-- **AT-1 (partial), AU-1 (partial), CA-1 (partial), IA-1 (partial), PL-1 (partial), SA-1 (partial), SR-1 (partial):** seven further families claimed here for the policy tier alone, with no procedures counterpart yet anywhere in the framework, each residual recorded as a gap in the sense the Control Mapping Methodology's gap identification step describes rather than treated as satisfied. AT-1's awareness and training procedures await the Policy and Awareness capability's Security Awareness and Training Program, which claims AT-2 through AT-4 without opening AT-1; AU-1's audit procedures the Detection domain's still-bare SIEM Platform capability; CA-1's assessment procedures the Compliance domain's Continuous Monitoring Plan (ConMon) and Control Assessment Scheduling; PL-1's planning procedures the Authorization Management capability's System Security Plan (SSP); SA-1's acquisition procedures Third-Party and Supply Chain Governance's Contract Security Requirements; SR-1's supply chain procedures that capability's Supply Chain Risk Management Plan (SCRM); and IA-1's identity procedures the AMP, which claimed AC-1 without opening IA-1.
-- **Declined:** three policy controls are deliberately not claimed. PE-1 and PS-1 are the PSO's under JSIG (the introduction's Scope section), which the Control Mapping Methodology treats as addressed outside the SABER's scope rather than as an unsatisfied residual. PT-1 is left to the Compliance domain's Privacy Program Charter and Policy Development, whose subject is the privacy policy itself rather than the hierarchy it sits in.
+- **AT-1 (partial), AU-1 (partial), CA-1 (partial), IA-1 (partial), PL-1 (partial), SA-1 (partial), SR-1 (partial):** seven further families claimed here for the policy tier alone. Each has its procedures half claimed elsewhere and is tracked jointly with this outcome: AT-1 by the Policy and Awareness capability's Security Awareness and Training Program, AU-1 by the Detection domain's Infrastructure and Identity Logging, CA-1 by the Compliance domain's Continuous Monitoring Plan (ConMon), IA-1 by the Identity domain's Account Management Plan (AMP), PL-1 by the Authorization Management capability's System Security Plan (SSP), SA-1 by Third-Party and Supply Chain Governance's Contract Security Requirements, and SR-1 by that capability's Supply Chain Risk Management Plan (SCRM).
+- **MA-1 (partial):** the policy tier of the system maintenance policy and procedures requirement, the procedures half being held by the Device and Infrastructure domain's Controlled Maintenance and Support; the two are tracked together.
+- **Declined:** three policy controls are deliberately not claimed. PE-1 and PS-1 are the PSO's (the introduction's Scope section), which the Control Mapping Methodology treats as addressed outside the SABER's scope rather than as an unsatisfied residual. PT-1 is left to the Compliance domain's Privacy Program Charter and Policy Development, whose subject is the privacy policy itself rather than the hierarchy it sits in.
 
 **Deployment Type:**
 
@@ -57,7 +58,7 @@ Machine-enforceable policy is out of scope here and belongs to Policy and Awaren
 
 #### GV-1.1.2: Policy-to-Control Mapping
 
-**Description:** Map each policy and standard in the framework to the JSIG-tailored control families and controls it satisfies, and record the mapping so that a change to the tailored control set identifies the policies that must change with it.
+**Description:** Map each policy and standard in the framework to the AO-approved tailored control families and controls it satisfies, and record the mapping so that a change to the tailored control set identifies the policies that must change with it.
 
 **Control Type:** Documentation
 
@@ -101,13 +102,13 @@ This activity is what makes the breadth recorded in the outcome's Deployment Typ
 
 ### GV-1.2: Security Roles and Responsibilities
 
-**Description:** Security work that is everyone's responsibility is reliably no one's. Name the security functions the program requires, including the ISSO, ISSM, ISSE, and AO roles JSIG uses, state what each is accountable for and which decisions each may make on its own, and bind every named function to a specific position through a responsibility matrix that separates who performs the work from who approves it. Review the result on a cadence, since role structures decay through reorganization faster than any other governance artifact.
+**Description:** Security work that is everyone's responsibility is reliably no one's. Name the security functions the program requires, including the ISSO, ISSM, ISSE, SCA, and AO roles the program's authorization framework uses, state what each is accountable for and which decisions each may make on its own, and bind every named function to a specific position through a responsibility matrix that separates who performs the work from who approves it. Review the result on a cadence, since role structures decay through reorganization faster than any other governance artifact.
 
 **NIST Control Mapping:**
 
 - **PM-1 (partial):** claimed for the clause requiring the program plan to include the identification and assignment of roles, responsibilities, management commitment, and coordination among organizational entities, which the sibling Security Policy Framework's own PM-1 claim expressly left here. The designate-an-official clause each policy-and-procedures control carries is discharged through the assignment made here and the letter issued next door, which supports the Security Policy Framework's claims on those controls rather than opening a second set of claims on them.
-- **PM-2 (partial):** claimed for the definitional and assignment half of the appointment obligation: this outcome establishes that a role exists, what it is accountable for, and which position holds it, while the sibling ISSO/ISSM Appointment Letters issues the instrument that actually confers it. Neither satisfies the control alone, so both are partial and tracked together, and PM-2 has no enhancements in SP 800-53 Rev 5. The role titles here are JSIG and DoW vocabulary rather than SP 800-53 vocabulary, and the mapping is to the control's roles and senior-official clauses rather than to any title match.
-- **Declined:** PS-2 is not claimed, position risk designation being the PSO's under JSIG, and what this outcome records is the clearance or qualification a role presumes rather than the designation itself.
+- **PM-2 (partial):** claimed for the definitional and assignment half of the appointment obligation: this outcome establishes that a role exists, what it is accountable for, and which position holds it, while the sibling ISSO/ISSM Appointment Letters issues the instrument that actually confers it. Neither satisfies the control alone, so both are partial and tracked together, and PM-2 has no enhancements in SP 800-53 Rev 5. The role titles here are DoW authorization vocabulary rather than SP 800-53 vocabulary, and the mapping is to the control's roles and senior-official clauses rather than to any title match.
+- **Declined:** PS-2 is not claimed, position risk designation being the PSO's, and what this outcome records is the clearance or qualification a role presumes rather than the designation itself.
 
 **Deployment Type:**
 
@@ -121,7 +122,7 @@ This activity is what makes the breadth recorded in the outcome's Deployment Typ
 
 #### GV-1.2.1: Role Definition for Security Functions
 
-**Description:** Define each security function the program requires, including the ISSO, ISSM, ISSE, and AO roles JSIG names, stating for each its accountabilities, its decision authority, and the clearance or qualification it presumes.
+**Description:** Define each security function the program requires, including the ISSO, ISSM, ISSE, SCA, and AO roles the program's authorization framework names, stating for each its accountabilities, its decision authority, and the clearance or qualification it presumes.
 
 **Control Type:** Documentation
 
@@ -139,7 +140,7 @@ This activity is what makes the breadth recorded in the outcome's Deployment Typ
 
 **Supplemental Guidance:** A definition earns its place by saying what the role decides, not by restating its title: the question a program has to answer is which of the ISSM and the ISSE signs off on a design change, and no control text settles it.
 
-Roles the PSO owns under JSIG, personnel and physical security among them, are named here as interfaces so the boundary is explicit, but they are defined by the PSO rather than in this document.
+Roles the PSO owns, personnel and physical security among them, are named here as interfaces so the boundary is explicit, but they are defined by the PSO rather than in this document.
 
 #### GV-1.2.2: Role Assignment and RACI/Responsibility-Matrix Documentation
 
@@ -179,7 +180,7 @@ A cell in which the same party is both responsible and accountable for a securit
 
 **Cost:** One-Time: Low; Recurring: Low
 
-**Time Estimation:** Immediate
+**Time Estimation:** Immediate (less than one sprint)
 
 **Supplemental Guidance:** The review's most useful finding is rarely a corrected name; it is an unowned activity, a responsibility that fell between two positions during a reorganization and stayed invisible until someone read the matrix against the current organization chart.
 
@@ -187,11 +188,11 @@ A gap that cannot be closed by reassignment, typically because the position no l
 
 ### GV-1.3: ISSO/ISSM Appointment Letters
 
-**Description:** Formal conferral is what turns a defined role into an accountability someone has accepted in writing. Issue signed appointment letters naming the individual, the role, the systems and boundary the appointment covers, the authority conferred, and the effective date, and maintain a register of every letter in force. Reissue and terminate letters on personnel change so that the register and the responsibility matrix never disagree about who currently holds a role. Letters in force are part of the Body of Evidence (BOE) Compilation the Authorization Management capability assembles.
+**Description:** Formal conferral is what turns a defined role into an accountability someone has accepted in writing. Issue signed appointment letters naming the individual, the role, the systems and boundary the appointment covers, the authority conferred, and the effective date, and maintain a register of every letter in force. Reissue and terminate letters on personnel change so that the register and the responsibility matrix never disagree about who currently holds a role. Letters in force are part of the Authorization Package Compilation the Authorization Management capability assembles.
 
 **NIST Control Mapping:**
 
-- **PM-2 (partial):** this outcome holds the second and disjoint slice of the control, and it carries an independent citation rather than being folded into the sibling Security Roles and Responsibilities as a supporting activity because the control's operative verb is appoint, which no amount of role definition discharges. The letter is the instrument that performs it, and the two slices divide cleanly by function: definition and assignment there, conferral and its currency here. PM-2's literal subject is a senior agency information security officer appointed at the organizational level, and where the program operates under such an official appointed above it, that letter is filed in this register rather than reissued; what the program itself confers under JSIG is the ISSM and ISSO appointment, which is the conferral claimed here. PM-2 has no enhancements in SP 800-53 Rev 5, so the base citation is the maximum available specificity, and the designate-an-official clause the policy-and-procedures controls carry is discharged through these letters in support of the Security Policy Framework's claims on those controls, not as a second claim on them.
+- **PM-2 (partial):** this outcome holds the second and disjoint slice of the control, and it carries an independent citation rather than being folded into the sibling Security Roles and Responsibilities as a supporting activity because the control's operative verb is appoint, which no amount of role definition discharges. The letter is the instrument that performs it, and the two slices divide cleanly by function: definition and assignment there, conferral and its currency here. PM-2's literal subject is a senior agency information security officer appointed at the organizational level, and where the program operates under such an official appointed above it, that letter is filed in this register rather than reissued; what the program itself confers is the ISSM and ISSO appointment, which is the conferral claimed here. PM-2 has no enhancements in SP 800-53 Rev 5, so the base citation is the maximum available specificity, and the designate-an-official clause the policy-and-procedures controls carry is discharged through these letters in support of the Security Policy Framework's claims on those controls, not as a second claim on them.
 
 **Deployment Type:**
 
@@ -219,7 +220,7 @@ A gap that cannot be closed by reassignment, typically because the position no l
 
 **Cost:** One-Time: Low; Recurring: Low
 
-**Time Estimation:** Immediate
+**Time Estimation:** Immediate (less than one sprint)
 
 **Supplemental Guidance:** Every letter inherits the template's defects, which makes this worth getting right once: a template that omits the covered boundary produces a file of letters unable to answer which system a given ISSO was appointed over, and that is the question an assessor actually asks.
 
@@ -233,7 +234,7 @@ The appointee's own signature line is not decorative, since a letter the appoint
 
 **Cross-Cutting Discipline:** None
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Periodic (Event-Driven)
 
@@ -263,7 +264,7 @@ Reconcile it against the sibling Role Assignment and RACI/Responsibility-Matrix 
 
 **Cost:** One-Time: Low; Recurring: Low
 
-**Time Estimation:** Immediate
+**Time Estimation:** Immediate (less than one sprint)
 
 **Supplemental Guidance:** Termination matters as much as issuance and is the half programs skip: a lapsed letter left in force means the register asserts an accountability nobody holds.
 
@@ -349,7 +350,7 @@ Its thresholds align to the Risk domain's Tolerance-to-Acceptance-Authority Tier
 
 **Cost:** One-Time: Low; Recurring: Low
 
-**Time Estimation:** Immediate
+**Time Estimation:** Immediate (less than one sprint)
 
 **Supplemental Guidance:** A decision that was made but never written down is indistinguishable at assessment time from a decision that was never made, and this record is what lets an ISSE point at the authority behind an architecture choice years after the meeting.
 
@@ -459,7 +460,7 @@ Naming which processes route through the board is what keeps the coordination re
 
 **Cost:** One-Time: Low; Recurring: Low
 
-**Time Estimation:** Immediate
+**Time Estimation:** Immediate (less than one sprint)
 
 **Supplemental Guidance:** This log is the board's own oversight record rather than a duplicate of either asset-scoped change log; what it shows is that the coordination clause is being exercised in fact, not only chartered on paper, which is the distinction an assessor is checking for when a CCB is named in a change-control narrative but nothing behind the name is producible.
 
@@ -544,7 +545,7 @@ A gap whose closure requires funding the program does not hold goes to the Risk 
 
 **Cost:** One-Time: Low; Recurring: Low
 
-**Time Estimation:** Immediate
+**Time Estimation:** Immediate (less than one sprint)
 
 **Supplemental Guidance:** Reassessment is what separates a roadmap from a one-time briefing slide: the target level itself moves as DoW guidance is revised, and a roadmap measured only against its original target will report success against a standard that no longer applies.
 
@@ -605,7 +606,7 @@ Draft against the tier definitions the sibling capability's Policy Framework Str
 
 **Cross-Cutting Discipline:** None
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Periodic (Annual)
 
@@ -637,7 +638,7 @@ Approval runs to the authority the sibling capability's structure definition ass
 
 **Cost:** One-Time: Low; Recurring: Low
 
-**Time Estimation:** Immediate
+**Time Estimation:** Immediate (less than one sprint)
 
 **Supplemental Guidance:** Two versions of the same requirement in force at once is the failure this prevents, and it is more common than an absent policy because retirement is nobody's deliverable.
 
@@ -653,7 +654,7 @@ Retaining the archived version is what later lets the program show which rule wa
 
 **Cross-Cutting Discipline:** None
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Continuous
 
@@ -711,7 +712,7 @@ Applicability is narrower than the outcome's Deployment Type suggests, since a f
 - **Compute, Storage/Database, Network Infrastructure, Identity Platform, Device/Workstation, Application/API:** every component class is listed for the same reason every deployment type is, that the requirement being deviated from can bear on any surface the program operates.
 - **AI/ML System, OT/ICS Device:** cited with the rest but carrying the densest share of the register in practice, a fielded model or a vendor-supported controller often offering no form of the required control at all.
 
-**Security Impact:** Moderate: the outcome closes no technical exposure of its own, but without it the deviations still happen and simply become invisible, which is the condition it exists to prevent.
+**Security Impact:** Moderate, since the outcome closes no technical exposure of its own, but without it the deviations still happen and simply become invisible, which is the condition it exists to prevent.
 
 #### GV-2.2.1: Exception Request and Risk-Based Approval Workflow
 
@@ -777,7 +778,7 @@ An exception renewed more than once is evidence that the requirement, the archit
 
 **Cost:** One-Time: Low; Recurring: Low
 
-**Time Estimation:** Immediate
+**Time Estimation:** Immediate (less than one sprint)
 
 **Supplemental Guidance:** Cross-Cutting Discipline is None rather than Visualize because what is delivered is a reported determination rather than a view.
 
@@ -800,7 +801,8 @@ It is Level 2 because the register and its expirations satisfy the mandatory obl
 - **AT-2(4) (full):** suspicious communications and anomalous system behavior, the third such content dimension the baseline curriculum carries alongside the base claim.
 - **AT-3 (full):** claimed here by prior reservation: the Response domain's Incident Response Team Structure and Training holds IR-2 for its own population and states that the program's general role-based training obligation sits with this capability, which its team training feeds rather than duplicates, and the same relationship holds for the role-specific instruction every other pillar builds.
 - **AT-4 (full):** the documentation, monitoring, and retention of individual training activity, which has no enhancements in SP 800-53 Rev 5, so the base citation is the maximum available specificity.
-- **Declined:** AT-2(5) and AT-2(6) are unclaimed; where the AO tailors either in, the threat content is added to this curriculum, drawn from the Risk domain's Threat Landscape Monitoring, rather than given an outcome of its own. AT-3(1) and AT-3(2) are not claimed, environmental and physical security training being the PSO's under JSIG (the introduction's Scope section), which the Control Mapping Methodology treats as addressed outside the SABER's scope rather than as an unsatisfied residual. AT-3(3) is not claimed either, hands-on exercises for the population most in need of them running under the Response domain's IR-3(3) claim, and AT-3(5) is left to the Compliance domain's Privacy Program Management, which determines the personnel processing personally identifiable information and the content their instruction requires, delivered through this outcome's curricula. AT-1 is not claimed here: the framework issues family-level policy and procedures controls through the sibling capability's Security Policy Framework hierarchy rather than in the operational capability, and AT-1 is now among the families that outcome claims for the policy tier, its procedures counterpart still absent from the framework and recorded as a gap there rather than here, the same treatment Security Policy Framework already applies to AU-1, CA-1, PL-1, SA-1, SR-1, and IA-1.
+- **AT-1 (partial):** the procedures half of the awareness and training policy and procedures requirement, held through the curricula, cadence, and completion enforcement this outcome documents; the policy tier is held by the sibling Security Policy Framework, and the two are tracked together.
+- **Declined:** AT-2(5) and AT-2(6) are unclaimed; where the AO tailors either in, the threat content is added to this curriculum, drawn from the Risk domain's Threat Landscape Monitoring, rather than given an outcome of its own. AT-3(1) and AT-3(2) are not claimed, environmental and physical security training being the PSO's (the introduction's Scope section), which the Control Mapping Methodology treats as addressed outside the SABER's scope rather than as an unsatisfied residual. AT-3(3) is not claimed either, hands-on exercises for the population most in need of them running under the Response domain's IR-3(3) claim, and AT-3(5) is left to the Compliance domain's Privacy Program Management, which determines the personnel processing personally identifiable information and the content their instruction requires, delivered through this outcome's curricula. AT-1 is not claimed here: the framework issues family-level policy and procedures controls through the sibling capability's Security Policy Framework hierarchy rather than in the operational capability, and AT-1 is now among the families that outcome claims for the policy tier, its procedures counterpart still absent from the framework and recorded as a gap there rather than here, the same treatment Security Policy Framework already applies to AU-1, CA-1, PL-1, SA-1, SR-1, and IA-1.
 
 **Deployment Type:**
 
@@ -920,7 +922,7 @@ The consequence for non-completion has to be stated in policy and then actually 
 
 - **PL-4 (full):** the framework's first citation of the control, whose elements map onto this outcome's activities almost one for one: establishing and providing the rules is Rules of Behavior Drafting and Publication, the documented acknowledgment before access is authorized and the re-acknowledgment on revision are User Acknowledgment Collection and Tracking, and the review and update of the rules runs on the cadence Policy Lifecycle Management's review activity sets for this document alongside the rest of the policy set.
 - **PL-4(1) (full):** the acceptable use half of this outcome is precisely that enhancement's subject: restrictions on social media and external sites, on posting organizational information publicly, and on using organization-provided identifiers and authenticators to create accounts on external applications. A program whose rules stop at system usage and say nothing about external sites should not carry the PL-4(1) claim, and the drafting activity is where that content is either written or knowingly omitted.
-- **Declined:** PS-6 is the closest neighbor, its subject being the access agreements an individual signs, but the PS family is the PSO's under JSIG (the introduction's Scope section), which the Control Mapping Methodology treats as addressed outside the SABER's scope; PL-4 is the planning-family control whose subject is the rules themselves, which is what this outcome authors. PS-8 is declined on the same basis for the sanctions a violation draws, the escalation activity here carrying the security-side referral rather than the personnel action that follows it. AC-8 is not claimed here: the logon banner is a technical notification configured on the system rather than the rules document, and it is claimed instead by the Protect pillar's Identity domain, User Authentication Controls outcome, whose System Use Notification Banner Configuration activity implements it. PL-1 is not reopened, the planning family's policy tier being held by the sibling capability's Security Policy Framework.
+- **Declined:** PS-6 is the closest neighbor, its subject being the access agreements an individual signs, but the PS family is the PSO's (the introduction's Scope section), which the Control Mapping Methodology treats as addressed outside the SABER's scope; PL-4 is the planning-family control whose subject is the rules themselves, which is what this outcome authors. PS-8 is declined on the same basis for the sanctions a violation draws, the escalation activity here carrying the security-side referral rather than the personnel action that follows it. AC-8 is not claimed here: the logon banner is a technical notification configured on the system rather than the rules document, and it is claimed instead by the Protect pillar's Identity domain, User Authentication Controls outcome, whose System Use Notification Banner Configuration activity implements it. PL-1 is not reopened, the planning family's policy tier being held by the sibling capability's Security Policy Framework.
 
 **Deployment Type:**
 
@@ -997,9 +999,9 @@ Populations onboarded outside the enterprise process, vendor engineers and contr
 
 **Cost:** One-Time: Low; Recurring: Low
 
-**Time Estimation:** Immediate
+**Time Estimation:** Immediate (less than one sprint)
 
-**Supplemental Guidance:** The workflow's boundary is the part worth fixing in writing: the security organization withholds or suspends access and refers the matter, while any personnel action or sanction runs through the PSO's own process under JSIG, which is why the outcome declines PS-8.
+**Supplemental Guidance:** The workflow's boundary is the part worth fixing in writing: the security organization withholds or suspends access and refers the matter, while any personnel action or sanction runs through the PSO's own process, which is why the outcome declines PS-8.
 
 A violation indicating deliberate misuse rather than error is handed to the Operate pillar's User/Entity Behavior Analytics (UEBA) / Insider Threat Detection investigation workflow rather than resolved as an access-administration matter.
 
@@ -1053,7 +1055,7 @@ Most of what a program fields, it did not build, and every control in the Protec
 
 Foreign ownership, control, or influence and the vendor's own subordinate suppliers are the two subjects an assessment most often omits and an AO most often asks about, and both belong in the question set from the first version rather than being added after the first finding.
 
-What this activity owns for FOCI is narrower than it sounds: recording a vendor's disclosed FOCI status and the state of any DCSA-issued mitigation instrument (a Special Security Agreement, Board Resolution, Voting Trust, or Proxy Agreement) as a risk-tiering input, not the determination or mitigation itself, which is a facility-clearance process the PSO and DCSA own under JSIG (the introduction's Scope section) rather than a technical risk assessment this outcome performs.
+What this activity owns for FOCI is narrower than it sounds: recording a vendor's disclosed FOCI status and the state of any DCSA-issued mitigation instrument (a Special Security Agreement, Board Resolution, Voting Trust, or Proxy Agreement) as a risk-tiering input, not the determination or mitigation itself, which is a facility-clearance process the PSO and DCSA own (the introduction's Scope section) rather than a technical risk assessment this outcome performs.
 
 #### GV-3.1.2: Vendor Risk Tiering and Periodic Reassessment
 
@@ -1139,7 +1141,8 @@ The record links to, rather than restates, the vendor risk tier Vendor Risk Tier
 - **SR-3(3) (full):** claimed full because sub-tier flow down, ensuring the controls in a prime contractor's contract also appear in its subcontractors' contracts, is precisely the flow-down verification activity below and is unheld elsewhere; the base SR-3 is not reopened here, being held by the sibling Supply Chain Risk Assessment and Dependency Mapping and by three Application domain outcomes.
 - **SR-5 (partial):** claimed for the contract tools element of employing acquisition strategies, contract tools, and procurement methods against supply chain risk, joint with the sibling Hardware and Firmware Provenance Verification, which holds the procurement-methods element for trusted-supplier and authorized-reseller sourcing; the two are disjoint and tracked together.
 - **SR-8 (full):** claimed full and the framework's first citation of the control, whose subject is establishing agreements and procedures with supply chain entities for notification of supply chain compromises and of assessment or audit results; both halves are clause content maintained here and performance monitored below, and SR-8 has no enhancements in Rev 5.
-- **Declined:** SA-9(2) is not claimed anywhere in the framework: the enhancement obliges an external service provider to identify the functions, ports, protocols, and services their service requires, which is a disclosure requirement written into an acquisition rather than a design activity, and the program-side decision about what a provider-managed service is then permitted inside the network is the CM-7 base claim the Network and Environment domain's Platform Service Network Integration holds; a program whose AO has tailored SA-9(2) in satisfies it through the clause library maintained under this capability. SR-5(1) and SR-5(2) are not claimed here either, the first being unheld anywhere in the framework and the second belonging to Dependency Review and Model Selection and Justification for their own artifact classes. PS-7 is deliberately not claimed: the security requirements imposed on external personnel, and the screening and notification obligations that follow them, are the PSO's under JSIG (the introduction's Scope section), which the Control Mapping Methodology treats as addressed outside the SABER's scope rather than as an unsatisfied residual; where a clause in the library carries a personnel requirement, it carries the PSO's language rather than language written here.
+- **PM-17 (full):** the framework's first citation of the control, carried by CUI Protection Requirements for External Systems: establishing and maintaining the process that ensures external parties protect the program's controlled unclassified information on their own systems.
+- **Declined:** SA-9(2) is not claimed anywhere in the framework: the enhancement obliges an external service provider to identify the functions, ports, protocols, and services their service requires, which is a disclosure requirement written into an acquisition rather than a design activity, and the program-side decision about what a provider-managed service is then permitted inside the network is the CM-7 base claim the Network and Environment domain's Platform Service Network Integration holds; a program whose AO has tailored SA-9(2) in satisfies it through the clause library maintained under this capability. SR-5(1) and SR-5(2) are not claimed here either, the first being unheld anywhere in the framework and the second belonging to Dependency Review and Model Selection and Justification for their own artifact classes. PS-7 is deliberately not claimed: the security requirements imposed on external personnel, and the screening and notification obligations that follow them, are the PSO's (the introduction's Scope section), which the Control Mapping Methodology treats as addressed outside the SABER's scope rather than as an unsatisfied residual; where a clause in the library carries a personnel requirement, it carries the PSO's language rather than language written here.
 
 **Deployment Type:**
 
@@ -1223,6 +1226,26 @@ Its annual cadence covers the attestation and assessment-result collection only;
 
 Findings raised here are recorded against the vendor in the sibling Vendor Security Risk Assessment's remediation register rather than in a second register maintained by contracting, so that assessment history and contract performance resolve to one view of the supplier.
 
+#### GV-3.2.4: CUI Protection Requirements for External Systems
+
+**Description:** Require every contractor and external party that processes, stores, or transmits the program's controlled unclassified information on its own systems to protect it to the applicable federal requirements, flow the obligation into contracts and subcontracts, and verify compliance before CUI is shared.
+
+**Control Type:** Documentation
+
+**Cross-Cutting Discipline:** None
+
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+
+**ConMon Activity:** Periodic (Event-Driven)
+
+**Level of Effort:** Moderate
+
+**Cost:** One-Time: Low; Recurring: Low
+
+**Time Estimation:** Short-term (1–3 months)
+
+**Supplemental Guidance:** This activity carries the outcome's PM-17 (full) mapping. For DoD contractors the requirement is set by DFARS clause 252.204-7012 and NIST SP 800-171, and verified through the assessment program the department operates. It is Level 2 because PM-17 is an organization-level control outside the system baselines, but a program sharing CUI with performers, which most IL5 programs do, treats it as mandatory, since the performer's system is where the CUI actually sits.
+
 ### GV-3.3: Supply Chain Risk Assessment and Dependency Mapping
 
 **Description:** Concentration is the exposure a supply chain hides best, because each individual acquisition looks reasonable and only the aggregate shows how much of the mission rests on one supplier, one component, or one country of origin. Run the standing supply chain risk assessment across the software and hardware the program acquires, map the components, services, and vendors the mission depends on so that single-source and concentration exposure is visible before it is load-bearing, and drive what the assessment finds to a tracked disposition. The assessment here is organizational and continuing, distinct from the per-component checks the build pipeline performs on a manifest change.
@@ -1276,7 +1299,7 @@ Assessment results are scored on the program's existing scale from the Risk doma
 
 **Cross-Cutting Discipline:** None
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Periodic (Annual)
 
@@ -1332,7 +1355,7 @@ Recording the treatment path alongside the finding is what makes the difference 
 - **SR-11(2) (partial):** claimed for the inspection a serviced or repaired component receives before it returns to service, the custody and configuration record of the component while it is out for service running through the Device and Infrastructure domain's asset inventory and Configuration Management Plan (CMP) rather than here.
 - **SR-11(3) (full):** claimed full and carried by Periodic Counterfeit Component Rescan, closing the gap this outcome previously recorded: the receipt and indication-triggered inspection above covers custody-change moments, and this activity adds the standing, fixed-frequency rescan of the fielded population the enhancement requires. SR-11(3) is allocated to the High baseline only, so a Low- or Moderate-categorized program carries the activity only where the AO tailors the enhancement in.
 - **SR-12 (partial):** claimed for the physical disposition of a hardware or firmware component retired from service or replaced for a supply-chain reason, carried by Component Disposal and Sanitization Verification, and it is disjoint by subject from the Device and Infrastructure domain's Resource Decommissioning Governance, whose MP-6 (partial) claim wipes and reclaims the data a decommissioned compute, storage, or platform-service resource held rather than the full physical-media-disposal breadth MP-6 also spans, by that outcome's own account; what this outcome claims under SR-12 is the adjacent ground neither claim reaches on its own, dispositioning the physical component itself so it cannot be harvested for counterfeit re-introduction elsewhere in the supply chain or retained for the intelligence value its design and configuration carry. The claim is partial because it covers the disposal decision and its verification rather than every disposal technique and method the control contemplates for every asset class the program holds. It is also the outcome's only physical-disposal claim reaching the OT and legacy device population Resource Decommissioning Governance's own Deployment Type excludes, that population retiring through vendor and physical processes its Secure Decommissioning Procedures and Orphaned Resource Detection activities do not reach. A third slice is held by the Artificial Intelligence domain's Model Decommissioning and Disposal for the artifact class this outcome's own Affected Components excludes, a trained model having no physical article for Component Disposal and Sanitization Verification to inspect.
-- **Declined:** SR-9(1) is not claimed, employing anti-tamper technologies throughout the system development life cycle being developmental program protection engineering that no SABER outcome currently performs, and it is recorded as a gap. PE-3 and the rest of the physical protection family are not claimed either: the security of the receiving area and the custody of equipment inside the facility are the PSO's under JSIG (the introduction's Scope section), which the Control Mapping Methodology treats as addressed outside the SABER's scope, and what is claimed here is the security inspection performed on the article rather than the physical control of the space it is inspected in.
+- **Declined:** SR-9(1) is not claimed, employing anti-tamper technologies throughout the system development life cycle being developmental program protection engineering that no SABER outcome currently performs, and it is recorded as a gap. PE-3 and the rest of the physical protection family are not claimed either: the security of the receiving area and the custody of equipment inside the facility are the PSO's (the introduction's Scope section), which the Control Mapping Methodology treats as addressed outside the SABER's scope, and what is claimed here is the security inspection performed on the article rather than the physical control of the space it is inspected in.
 
 **Deployment Type:**
 
@@ -1426,13 +1449,13 @@ Prioritize the annual rescan against equipment installed in physically less-cont
 
 #### GV-3.4.4: Firmware Provenance and Integrity Verification
 
-**Description:** Obtain firmware only from the manufacturer or an authorized distribution channel, verify its signature or published hash against the producer before installation, record the verified version, source, and verification result for each device so the provenance of what is running is answerable later, and record the sourcing-and-verification requirement itself in the SCRM — the per-device version and result record stays in the device inventory this activity's Supplemental Guidance names, not the plan.
+**Description:** Obtain firmware only from the manufacturer or an authorized distribution channel, verify its signature or published hash against the producer before installation, record the verified version, source, and verification result for each device so the provenance of what is running is answerable later, and record the sourcing-and-verification requirement itself in the SCRM; the per-device version and result record stays in the device inventory this activity's Supplemental Guidance names, not the plan.
 
 **Control Type:** Technical
 
 **Cross-Cutting Discipline:** None
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Periodic (Event-Driven)
 
@@ -1580,7 +1603,7 @@ An AI/ML system is settled as a mission decision well before it becomes an engin
 
 **NIST Control Mapping:**
 
-- **PM-5 (partial):** the framework's first citation of this control, whose subject is an organization-wide inventory of systems rather than of components. What is held here is the AI/ML portion of that inventory together with the defined-frequency update the control requires; the program's full system inventory beyond that slice is a deliberate scope decision rather than an open gap. PM-5 is not allocated to any SP 800-53 Rev 5 baseline, and in a single-system JSIG-accredited program, the SABER's target context, the organization-wide inventory PM-5 asks for has limited independent value beyond the boundary the SSP already defines: there is ordinarily one system to inventory rather than a portfolio, so a dedicated cross-system inventory outcome would mostly restate the SSP's own system-identification content. A program operating multiple distinct authorization boundaries under one PMO would need to extend this scoping, and the AI/ML slice held here remains the one portion of PM-5 the framework carries. The base is cited because PM-5(1)'s subject is an inventory of personally identifiable information, which belongs to the Compliance domain's Privacy Program Management rather than to this outcome.
+- **PM-5 (partial):** the framework's first citation of this control, whose subject is an organization-wide inventory of systems rather than of components. What is held here is the AI/ML portion of that inventory together with the defined-frequency update the control requires; the program's full system inventory beyond that slice is a deliberate scope decision rather than an open gap. PM-5 is not allocated to any SP 800-53 Rev 5 baseline, and in a single-system program, the SABER's target context, the organization-wide inventory PM-5 asks for has limited independent value beyond the boundary the SSP already defines: there is ordinarily one system to inventory rather than a portfolio, so a dedicated cross-system inventory outcome would mostly restate the SSP's own system-identification content. A program operating multiple distinct authorization boundaries under one PMO would need to extend this scoping, and the AI/ML slice held here remains the one portion of PM-5 the framework carries. The base is cited because PM-5(1)'s subject is an inventory of personally identifiable information, which belongs to the Compliance domain's Privacy Program Management rather than to this outcome.
 - **PM-11 (partial):** claimed for the control's second element, the determination of the information protection needs arising from the program's defined mission and business processes, which is precisely what the tier criteria encode when they fix what review depth and control rigor an AI/ML-enabled mission process requires. It is disjoint by element from the sibling AI/ML Governance Review Board, which holds PM-11c; both are partial and tracked together, and PM-11 has no enhancements in SP 800-53 Rev 5, so the base citation is the maximum available specificity.
 - **RA-3 (partial):** claimed as a third slice of a base control the framework divides by granularity, and both prior claimants are named because the distinction only holds if all three are read together: the Application domain's Deployment Risk Threshold Evaluation assesses a candidate release of the program's own software and the Artificial Intelligence domain's identically named outcome assesses a candidate trained model version, both being system-level assessments of a specific deployable unit performed at a promotion gate. What is claimed here is the assessment performed on a use case at the business and mission level, before a model has been selected or a system exists to score, which is the perspective RA-3b names when it requires risk assessment results and risk management decisions taken from the organization and mission and business process perspectives to be integrated with system-level assessments; the two gate outcomes consume the tier this one assigns rather than producing it, and the control's review and update elements are held here at use-case granularity by the reassessment activity. A fourth slice is held by the sibling Program-Level AI Threat Assessment for the organization tier of the same three-tier model, an aggregate, architecture-wide assessment of the AI estate as a whole rather than of any one use case or deployable unit within it; all four are tracked together. The Artificial Intelligence domain's Self-Reported AI Risk and Data Profile Questionnaire declined RA-3 on the reasoning that a pre-development declaration reaches neither of the two existing granularities, and that reasoning is left undisturbed: what that activity collects is an unverified statement from the requesting team, and what is claimed here is the adjudicated determination the governance function makes against documented criteria, which is the difference between an input and an assessment.
 - **Declined:** CM-8 and CM-8(1) are deliberately not reopened: the Artificial Intelligence domain's Model Registration and Inventory Logging holds them for the trained model version written at the certification gate, and the Device and Infrastructure domain's Asset Inventory and Discovery holds them for the compute, storage, and platform-service estate underneath it. A use case is neither of those, and the two registers are linked rather than merged, an entry here pointing at the model versions registered against it, while a registered model version with no use-case entry above it is exactly the finding the discovery activity exists to produce. RA-2 is not claimed: the impact-level categorization of a system and its information types is the Authorization Management capability's Security Categorization, and a governance tier decides how much oversight a use case receives rather than issuing a categorization against the program's information-type definitions, which is the basis the Artificial Intelligence domain's intake questionnaire and the Data domain's Data Discovery, Labeling, and Classification both recorded.
@@ -1606,7 +1629,7 @@ An AI/ML system is settled as a mission decision well before it becomes an engin
 
 **Cross-Cutting Discipline:** None
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Periodic (Event-Driven)
 
@@ -1763,7 +1786,7 @@ Rank by likelihood and impact rather than by finding count, since the category w
 
 Delivery to AI Threat Modeling and Red Teaming is a priority weighting rather than a scope substitute: those outcomes still threat-model and test every model their own gates already require, and what this activity adds is which attack categories deserve the deepest attention in a given cycle, drawn from a program-wide picture neither of those per-model exercises can see from inside one design review.
 
-Linking into the AO's evidence package is what the Authorization Management capability's Body of Evidence (BOE) Compilation performs from its side, this activity supplying the artifact rather than performing the compilation itself.
+Linking into the AO's evidence package is what the Authorization Management capability's Authorization Package Compilation performs from its side, this activity supplying the artifact rather than performing the compilation itself.
 
 ### GV-4.3: Responsible AI Policy and Principles
 
@@ -1853,7 +1876,7 @@ Its cadence is event-driven because the mapping is re-run when the policy is rev
 
 **Cost:** One-Time: Low; Recurring: Low
 
-**Time Estimation:** Immediate
+**Time Estimation:** Immediate (less than one sprint)
 
 **Supplemental Guidance:** This activity carries no independent claim, publication running through Policy Lifecycle Management's Policy Publication and Version Control and instruction through Security Awareness and Training Program's Role-Based Specialized Training, both of which hold the corresponding mappings.
 
@@ -1915,7 +1938,7 @@ It is Level 2 rather than Level 1 because a program too small to sustain a separ
 
 **Cross-Cutting Discipline:** None
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Periodic (Event-Driven)
 
@@ -2075,7 +2098,7 @@ Reconciliation against the Security Controls Traceability Matrix (SCTM) is what 
 
 **Cost:** One-Time: Low; Recurring: Low
 
-**Time Estimation:** Immediate
+**Time Estimation:** Immediate (less than one sprint)
 
 **Supplemental Guidance:** The cadence is quarterly rather than annual because AI policy is currently being written faster than the control catalogs that would otherwise absorb it, and an annual watch on this population will routinely be a year behind.
 
@@ -2185,7 +2208,7 @@ A finding that recurs across several model suppliers is a clause problem rather 
 
 ## GV-5: Authorization Management
 
-Everything an AO ever sees of this program arrives through this capability. It carries a tailored requirement set through design, implementation, categorization, and evidence into an adjudicated decision, then keeps that decision current rather than letting it decay into a date on a letter. Two of its artifacts are the framework's own account of where it sits: the Security Architecture and Design Document (SADD) is the design step RMF leaves unnamed between Select and Implement, and the Security Implementation Plan is what Step 3 becomes once tools, products, and sequencing are settled. Nothing technical is enforced here, which is the point: an outcome built anywhere else in the framework and recorded in none of these artifacts is, from the position the AO decides from, an outcome the program cannot show it built. The diagram below traces that package from security categorization through to the ATO decision and the ongoing authorization loop that follows it.
+Everything an AO ever sees of this program arrives through this capability. It carries a tailored requirement set through design, implementation, categorization, and evidence into an adjudicated decision, then keeps that decision current rather than letting it decay into a date on a letter. Two of its artifacts are the framework's own account of where it sits: the Security Architecture and Design Document (SADD) is the design step RMF leaves unnamed between Select and Implement, and the Security Implementation Plan is what Step 3 becomes once tools, products, and sequencing are settled. Nothing technical is enforced here, which is the point: an outcome built anywhere else in the framework and recorded in none of these artifacts is, from the position the AO decides from, an outcome the program cannot show it built. The diagram below traces that package from the CCSD's information types and the security categorization, through SCA review and AO approval of the tailored baseline, to the ATO decision and the ongoing authorization loop that follows it.
 
 ```mermaid
 %%| label: fig-authorization-flow
@@ -2197,20 +2220,23 @@ flowchart TB
         LC(" ") -.->|"supplementary input or feedback loop"| LD(" ")
     end
 
-    CAT["Security Categorization<br/>GV-5.5"] --> ITCSC["Information Categorization and<br/>Selection Checklist (ITCSC)<br/>GV-5.4"]
-    ITCSC --> SADD["Security Architecture and<br/>Design Document (SADD)<br/>GV-5.1"]
+    CCSD["Categorization and Control<br/>Selection Document (CCSD)<br/>information types, GV-5.4"] --> CAT["Security Categorization<br/>GV-5.5"]
+    CAT --> TAILOR["Control Selection and<br/>Tailoring Draft<br/>GV-5.4.4"]
+    TAILOR --> REVIEW(["SCA review"])
+    REVIEW --> APPROVE(["AO approval of<br/>the tailored baseline"])
+    APPROVE --> SADD["Security Architecture and<br/>Design Document (SADD)<br/>GV-5.1"]
     SADD --> SIP["Security Implementation Plan<br/>GV-5.2"]
     SIP --> SSP["System Security Plan (SSP)<br/>GV-5.3"]
 
-    SCTM["Security Controls Traceability<br/>Matrix (SCTM)<br/>GV-5.10"] --> BOE
-    SSP --> BOE["Body of Evidence (BOE)<br/>Compilation<br/>GV-5.9"]
-    ISA["System Interconnection<br/>Agreements (ISA/MOU/MOA)<br/>GV-5.7"] -.-> BOE
+    SCTM["Security Controls Traceability<br/>Matrix (SCTM)<br/>GV-5.9"] --> PKG
+    SSP --> PKG["Authorization Package<br/>Compilation<br/>GV-5.8"]
+    ISA["System Interconnection<br/>Agreements (ISA/MOU/MOA)<br/>GV-5.6"] -.-> PKG
 
-    BOE --> VAL["System Validation Letter<br/>GV-5.6"]
-    VAL --> ATO["Authorization to Operate<br/>(ATO) Process<br/>GV-5.8"]
+    PKG --> ATO["Authorization to Operate<br/>(ATO) Process<br/>GV-5.7"]
 
-    ATO --> ONGOING["Ongoing Authorization<br/>GV-5.11"]
+    ATO --> ONGOING["Ongoing Authorization<br/>GV-5.10"]
     ONGOING -.-> CAT
+    SIA["Security Impact Analysis<br/>(SIA)<br/>GV-5.11"] -.-> ONGOING
 ```
 
 ### GV-5.1: Security Architecture and Design Document (SADD)
@@ -2302,7 +2328,7 @@ Where the program routes architectural decisions through the sibling capability'
 
 **Supplemental Guidance:** This activity carries the review-and-update and change-propagation clauses of the outcome's PL-8 (full) mapping and supersedes the One-Time issuance the authoring activity produces.
 
-The trigger that fires most often is upstream rather than internal, a retailoring or overlay decision taken by the AO under JSIG invalidating design content without anything inside the program having changed, which is why the review is written against the requirement set and not against the build.
+The trigger that fires most often is upstream rather than internal, a retailoring or overlay decision taken by the AO invalidating design content without anything inside the program having changed, which is why the review is written against the requirement set and not against the build.
 
 The change-propagation clause is discharged by pushing each accepted revision into the sibling Security Implementation Plan's sequencing and into the SSP's control-implementation statements, so a design change that reaches neither is caught during the review rather than found during an assessment.
 
@@ -2402,7 +2428,7 @@ Where a substitution changes what a control's implementation actually is rather 
 
 **NIST Control Mapping:**
 
-- **PL-2 (full):** claimed full, and the reasoning is the clause-by-clause one the SCRM applied to SR-2 rather than that conclusion carried across. The control's development elements are the SSP's own contents and are produced by SSP Development and Authoring; the authorizing official's approval before the plan is implemented and the distribution of copies are taken by SSP Review and Approval; the review at a defined frequency and the update on system, environment, or assessment-finding change are taken by SSP Periodic Review and Revision; and the protection of the plan from unauthorized disclosure and modification is met by holding it under the marking, version control, and access restriction the program applies to its other authorization artifacts. PL-2 carries no active enhancement in SP 800-53 Rev 5, its three former enhancements having been withdrawn and their content incorporated elsewhere, so the base citation is the maximum available specificity and there is no enhancement left to a sibling of the kind that made CP-2's base claim a statement about division rather than about completeness. Two of the control's elements are populated rather than determined here, and both are named so an assessor is not left guessing: the information types come from the sibling Information Categorization and Selection Checklist (ITCSC), and the categorization with its supporting rationale from the sibling Security Categorization, which holds the RA-2 element requiring that result to be documented in this plan. The sibling Security Controls Traceability Matrix (SCTM) opens no PL-2 claim of its own, because the element requiring the controls in place or planned to be described with a rationale for tailoring decisions is held here, and an SCTM is that same statement rendered as a matrix; citing the control against both would count one obligation twice.
+- **PL-2 (full):** claimed full, and the reasoning is the clause-by-clause one the SCRM applied to SR-2 rather than that conclusion carried across. The control's development elements are the SSP's own contents and are produced by SSP Development and Authoring; the authorizing official's approval before the plan is implemented and the distribution of copies are taken by SSP Review and Approval; the review at a defined frequency and the update on system, environment, or assessment-finding change are taken by SSP Periodic Review and Revision; and the protection of the plan from unauthorized disclosure and modification is met by holding it under the marking, version control, and access restriction the program applies to its other authorization artifacts. PL-2 carries no active enhancement in SP 800-53 Rev 5, its three former enhancements having been withdrawn and their content incorporated elsewhere, so the base citation is the maximum available specificity and there is no enhancement left to a sibling of the kind that made CP-2's base claim a statement about division rather than about completeness. Two of the control's elements are populated rather than determined here, and both are named so an assessor is not left guessing: the information types come from the sibling Categorization and Control Selection Document (CCSD), and the categorization with its supporting rationale from the sibling Security Categorization, which holds the RA-2 element requiring that result to be documented in this plan. The sibling Security Controls Traceability Matrix (SCTM) opens no PL-2 claim of its own, because the element requiring the controls in place or planned to be described with a rationale for tailoring decisions is held here, and an SCTM is that same statement rendered as a matrix; citing the control against both would count one obligation twice.
 - **PL-1 (partial):** claimed partial for the planning-family procedures dimension, closing a gap the sibling capability's Security Policy Framework opened by name: that outcome holds PL-1's policy tier and records this outcome as the still-missing procedures counterpart, the same disjoint-by-layer arrangement it records for SC-1 with the Key Management Plan (KMP), IR-1 with the Incident Response Plan (IRP), and SR-1 with the SCRM. PL-1 has no enhancements in Rev 5.
 - **PL-7 (partial):** claimed partial for the concept of operations content the Description's operational-context clause already carries, how the system is used to accomplish the mission, its operational environment, and the individuals holding its key roles, held as a section within this plan rather than as a standalone CONOPS document; the claim is partial because PL-7 also covers the system's relationships with other organizations, which can extend beyond what this outcome documents on its own.
 - **Declined:** PL-4 is not touched, the sibling capability's Rules of Behavior and Acceptable Use Policy holding it full.
@@ -2487,7 +2513,7 @@ Distribution is bounded by the plan's own sensitivity, and the workable arrangem
 
 **Supplemental Guidance:** This activity carries the review and update clauses of the outcome's PL-2 (full) mapping and supersedes the One-Time issuance the authoring activity produces.
 
-The annual cadence is a floor, and the changes that actually drive revision arrive event by event: the security impact analysis performed under the Device and Infrastructure domain's Asset Lifecycle Change Control, which holds CM-4 full, is the most reliable single source of them, and a program that connects the two has an SSP staying current without anyone auditing it for currency.
+The annual cadence is a floor, and the changes that actually drive revision arrive event by event: the sibling Security Impact Analysis (SIA), which flags the SSP update each change requires, is the most reliable single source of them, and a program that connects the two has an SSP staying current without anyone auditing it for currency.
 
 Assessment findings enter by the same route, through the Risk domain's Security Assessment Report (SAR) and Plan of Action and Milestones (POA&M), so a finding closable only by correcting an implementation statement closes here rather than staying open against an outcome that cannot close it.
 
@@ -2517,14 +2543,15 @@ It is Level 3 because an authorization is granted against a document rather than
 
 The failure mode to design out is a program that generates OSCAL from a document it continues to edit by hand, which produces two sources of truth and a rendering that drifts silently from the record, so the direction of authorship has to be settled before the first generation runs.
 
-### GV-5.4: Information Categorization and Selection Checklist (ITCSC)
+### GV-5.4: Categorization and Control Selection Document (CCSD)
 
-**Description:** Nothing downstream of a categorization is any better than the information-type list it was computed from. Enumerate every information type the system processes, stores, and transmits, working from the NIST SP 800-60 catalog and the values CNSSI 1253 establishes for national security systems, and record for each type a provisional confidentiality, integrity, and availability impact value with the rationale behind it. Refresh the checklist when the system takes on a new data source, mission, or user population, since a type that entered without being recorded is a type the system-level determination above it never saw.
+**Description:** Nothing downstream of a categorization is any better than the information-type list it was computed from. Enumerate every information type the system processes, stores, and transmits, working from the NIST SP 800-60 catalog and the values CNSSI 1253 establishes for national security systems, and record for each type a provisional confidentiality, integrity, and availability impact value with the rationale behind it, then draft the control selection and tailoring the document's name promises for SCA review and AO approval. Under JSIG this document is the Information Technology Categorization and Selection Checklist (ITCSC). Refresh the document when the system takes on a new data source, mission, or user population, since a type that entered without being recorded is a type the system-level determination above it never saw.
 
 **NIST Control Mapping:**
 
-- **RA-2 (partial):** claimed partial for the information half of the control's first element, categorizing the information the system processes, stores, and transmits, together with the provisional impact values that categorization produces per type. It is disjoint by lifecycle stage from the sibling Security Categorization, which holds the system half of that element and the whole of the documentation and authorizing-official approval elements; both claims are partial and tracked together, the values recorded here being inputs rather than the system's categorization, and a program that stops at this checklist has a list of types and no baseline. This is the framework's first citation of RA-2, and four outcomes declined it by name and reserved it for this capability: the Application domain's Self-Reported Data Sensitivity, Exposure, and Regulatory Scope Questionnaire, the Artificial Intelligence domain's Self-Reported AI Risk and Data Profile Questionnaire, the Data domain's Data Discovery, Labeling, and Classification, and the sibling capability's AI/ML Use Case Inventory each recorded that an expectation, a declaration, or a governance tier is not a categorization issued against the program's information-type definitions, and this outcome is where those definitions are issued.
-- **Declined:** RA-2(1) is not claimed: its subject is an impact-level prioritization conducted across organizational systems to obtain additional granularity between them, which is a portfolio act performed above any single system's checklist, and forcing it here would put a comparison in the mapping this outcome does not make. CM-12 is not opened either, and the relationship to the Data domain's claim on it is disjoint and worth stating in the direction that keeps the two from merging: that outcome discovers where sensitive information physically resides and on which components, while this one enumerates the types the system is authorized to hold at all, so a discovery result with no corresponding checklist entry is a finding rather than a new row.
+- **RA-2 (partial):** claimed partial for the information half of the control's first element, categorizing the information the system processes, stores, and transmits, together with the provisional impact values that categorization produces per type. It is disjoint by lifecycle stage from the sibling Security Categorization, which holds the system half of that element and the whole of the documentation and authorizing-official approval elements; both claims are partial and tracked together, the values recorded here being inputs rather than the system's categorization, and a program that stops at this document has a list of types and no baseline. This is the framework's first citation of RA-2, and four outcomes declined it by name and reserved it for this capability: the Application domain's Self-Reported Data Sensitivity, Exposure, and Regulatory Scope Questionnaire, the Artificial Intelligence domain's Self-Reported AI Risk and Data Profile Questionnaire, the Data domain's Data Discovery, Labeling, and Classification, and the sibling capability's AI/ML Use Case Inventory each recorded that an expectation, a declaration, or a governance tier is not a categorization issued against the program's information-type definitions, and this outcome is where those definitions are issued.
+- **PL-11 (partial):** claimed for drafting the tailoring of the selected baseline, the overlays applied and each tailoring action with its rationale, which the PMO ISSE prepares in this document. It is partial because the act that makes the draft the program's baseline is the AO's approval after the SCA's review, which no outcome in the framework performs; the approved actions are then recorded in the SSP and per control in the sibling Security Controls Traceability Matrix (SCTM).
+- **Declined:** RA-2(1) is not claimed: its subject is an impact-level prioritization conducted across organizational systems to obtain additional granularity between them, which is a portfolio act performed above any single system's categorization record, and forcing it here would put a comparison in the mapping this outcome does not make. CM-12 is not opened either, and the relationship to the Data domain's claim on it is disjoint and worth stating in the direction that keeps the two from merging: that outcome discovers where sensitive information physically resides and on which components, while this one enumerates the types the system is authorized to hold at all, so a discovery result with no corresponding entry in this document is a finding rather than a new row.
 
 **Deployment Type:**
 
@@ -2532,7 +2559,7 @@ The failure mode to design out is a program that generates OSCAL from a document
 
 **Affected Components:**
 
-- **Compute, Storage/Database, Network Infrastructure, Identity Platform, Device/Workstation, Application/API, AI/ML System, OT/ICS Device:** every component class is listed because the checklist enumerates what the system processes, stores, and transmits wherever inside the boundary that happens, and the entries most often missed are the model estate's training corpora and the control-system estate's process and telemetry data, neither of which resembles a document.
+- **Compute, Storage/Database, Network Infrastructure, Identity Platform, Device/Workstation, Application/API, AI/ML System, OT/ICS Device:** every component class is listed because the document enumerates what the system processes, stores, and transmits wherever inside the boundary that happens, and the entries most often missed are the model estate's training corpora and the control-system estate's process and telemetry data, neither of which resembles a document.
 
 **Security Impact:** High on the baseline-compliance clause of the rating scale, RA-2 being drawn into every categorization tier's baseline, and every control selection the program makes is computed from what this checklist contains.
 
@@ -2588,9 +2615,9 @@ Integrity and availability are the values most often assigned carelessly, since 
 
 The values are provisional by name because the system-level determination is made in the sibling Security Categorization and may depart from the highest value here on a documented basis.
 
-#### GV-5.4.3: ITCSC Periodic Update
+#### GV-5.4.3: CCSD Periodic Update
 
-**Description:** Re-run the checklist whenever the system takes on a new data source, mission, interconnection, or user population, and when a type is retired, so that the inventory and its provisional values describe the system as it now operates.
+**Description:** Update the document whenever the system takes on a new data source, mission, interconnection, or user population, and when a type is retired, so that the inventory and its provisional values describe the system as it now operates.
 
 **Control Type:** Process
 
@@ -2608,19 +2635,45 @@ The values are provisional by name because the system-level determination is mad
 
 **Supplemental Guidance:** The trigger is change rather than a calendar, because an information type arrives with a system change and never with the passage of time, and the changes that introduce one are usually not recognized as categorization events by the people making them: a connection agreed under the sibling System Interconnection Agreements (ISA/MOU/MOA), a new feed into a training corpus, or a mission taking on a new customer each admit a type without any component changing.
 
-Connect the trigger to the security impact analysis the Device and Infrastructure domain's Asset Lifecycle Change Control already performs rather than relying on someone remembering to run it.
+Connect the trigger to the sibling Security Impact Analysis (SIA), which flags a CCSD update whenever a change admits an information type, rather than relying on someone remembering to run it.
 
 An update that moves a provisional value is handed to the sibling Security Categorization for reassessment rather than being applied to the system categorization here.
 
+#### GV-5.4.4: Control Selection and Tailoring Draft
+
+**Description:** Draft the program's control selection from the NIST SP 800-53 Rev 5 baseline the sibling Security Categorization selects, applying each overlay and cloud impact-level requirement that binds the program and recording every tailoring action with its rationale, then route the draft to the SCA for review and to the AO for approval and record the approved set in the CCSD.
+
+**Control Type:** Documentation
+
+**Cross-Cutting Discipline:** None
+
+**Maturity Model:** Level 1 (Mandatory, required for ATO)
+
+**ConMon Activity:** Periodic (Event-Driven)
+
+**Level of Effort:** High
+
+**Cost:** One-Time: Moderate; Recurring: Low
+
+**Time Estimation:** Short-term (1–3 months)
+
+**Supplemental Guidance:** This activity carries the outcome's PL-11 (partial) mapping. The rationale recorded against each tailoring action is what the SCA's review and the AO's approval actually examine, so a control removed or a parameter set without one is a decision the program will be asked to reconstruct later, usually at assessment.
+
+Drafting the tailoring with the SABER in hand lets the PMO ISSE see which outcomes each proposed action would remove before proposing it, but the SADD is built against the approved set rather than the draft: an action the AO declines puts its outcomes back in scope.
+
+Where the program's authorization framework publishes its baselines or overlays against NIST SP 800-53 Revision 4, the draft still cites Rev 5 identifiers, and the reconciliation between the two is recorded in the program's requirements traceability artifact rather than here. The draft is re-run on the same triggers as CCSD Periodic Update, since a new information type that moves the categorization moves the baseline under it.
+
+Where the system answers to more than one authorizing authority, as a system holding both sensitive compartmented information and special access program data does, the draft has to satisfy each authority's overlays at once, and the terms on which each accepts the other's decisions are recorded in the sibling Inherited Control Validation.
+
 ### GV-5.5: Security Categorization
 
-**Description:** The impact levels fixed here are inherited, unexamined, by every control selection the program makes afterward. Determine the system-level confidentiality, integrity, and availability impact levels from the provisional values the ITCSC assigned, applying the aggregation rule the program is bound by and documenting any departure from a straight high-water mark. Record the result and its supporting rationale in the System Security Plan (SSP), obtain the authorizing official's review and concurrence, and reassess when a change to the system's information, mission, or exposure would move a level.
+**Description:** The impact levels fixed here are inherited, unexamined, by every control selection the program makes afterward. Determine the system-level confidentiality, integrity, and availability impact levels from the provisional values the CCSD assigned, applying the aggregation rule the program is bound by and documenting any departure from a straight high-water mark. Record the result and its supporting rationale in the System Security Plan (SSP), obtain the authorizing official's review and concurrence, and reassess when a change to the system's information, mission, or exposure would move a level.
 
 **NIST Control Mapping:**
 
-- **RA-2 (partial):** claimed partial for the system half of the control's first element, the categorization of the system itself, together with the whole of its second and third elements, documenting the categorization result and its supporting rationale in the security plan and verifying that the authorizing official or their designated representative reviews and approves the decision. The information half of the first element belongs to the sibling Information Categorization and Selection Checklist (ITCSC), the two are disjoint by lifecycle stage and tracked together, and the four outcomes that reserved RA-2 by name are recorded in that sibling's guidance rather than repeated here.
+- **RA-2 (partial):** claimed partial for the system half of the control's first element, the categorization of the system itself, together with the whole of its second and third elements, documenting the categorization result and its supporting rationale in the security plan and verifying that the authorizing official or their designated representative reviews and approves the decision. The information half of the first element belongs to the sibling Categorization and Control Selection Document (CCSD), the two are disjoint by lifecycle stage and tracked together, and the four outcomes that reserved RA-2 by name are recorded in that sibling's guidance rather than repeated here.
 - **PL-10 (partial):** claimed partial and the framework's first citation of the control, on the strength of the framework's own Control Mapping Methodology, whose first step states that the categorization this outcome issues determines the applicable control baseline. The claim is partial because the selection is recorded in the SSP rather than in an artifact this outcome maintains, and because for a national security system the baseline is drawn from CNSSI 1253 against the categorization rather than assembled here.
-- **Declined:** RA-2(1) is declined at the sibling ITCSC on reasoning that applies equally here. PL-11 is deliberately not claimed and is not recorded as an unsatisfied residual: tailoring the selected baseline is an RMF Step 2 act performed by the AO and SCA under JSIG, which the introduction's RMF Step 2: Select section places upstream of the SABER entirely, and the Control Mapping Methodology's gap identification step treats a control addressed outside the framework's scope as resolved rather than open, the disposition PE-1 and PS-1 already receive as the PSO's. The split is exactly the methodology's own boundary between its baseline-selection and tailoring steps, so the two controls land on opposite sides of it rather than being divided by judgment. The tailoring actions the AO takes are still recorded, in the SSP and per control in the sibling Security Controls Traceability Matrix (SCTM), so the program holds the record without claiming the act.
+- **Declined:** RA-2(1) is declined at the sibling CCSD on reasoning that applies equally here. PL-11 is claimed at the sibling CCSD rather than here: categorization selects the baseline and tailoring adjusts it, which is exactly the methodology's own boundary between its baseline-selection and tailoring steps, so the two controls land on opposite sides of it rather than being divided by judgment. The approved tailoring actions are recorded in the SSP and per control in the sibling Security Controls Traceability Matrix (SCTM).
 
 **Deployment Type:**
 
@@ -2634,7 +2687,7 @@ An update that moves a provisional value is handed to the sibling Security Categ
 
 #### GV-5.5.1: System-Level CIA Impact Determination
 
-**Description:** Compute the system's confidentiality, integrity, and availability impact levels from the ITCSC's provisional per-type values under the aggregation rule the program is bound by, and write down the reasoning for any level set above or below the highest provisional value.
+**Description:** Compute the system's confidentiality, integrity, and availability impact levels from the CCSD's provisional per-type values under the aggregation rule the program is bound by, and write down the reasoning for any level set above or below the highest provisional value.
 
 **Control Type:** Process
 
@@ -2682,7 +2735,7 @@ The record goes into the SSP rather than into a standalone memorandum, which is 
 
 #### GV-5.5.3: Categorization Periodic Reassessment
 
-**Description:** Reassess the categorization when the ITCSC changes, a new interconnection or mission alters what the system holds or supports, or a threat or consequence assumption behind a level stops holding, and re-route any changed determination for AO concurrence.
+**Description:** Reassess the categorization when the CCSD changes, a new interconnection or mission alters what the system holds or supports, or a threat or consequence assumption behind a level stops holding, and re-route any changed determination for AO concurrence.
 
 **Control Type:** Process
 
@@ -2700,101 +2753,11 @@ The record goes into the SSP rather than into a standalone memorandum, which is 
 
 **Supplemental Guidance:** A categorization that rises is the case programs handle badly, because the new baseline brings controls that were never designed, and the honest response is to treat the increase as a SADD revision feeding a Security Implementation Plan revision rather than as a documentation change.
 
-The annual review is a floor and the real triggers arrive from the sibling ITCSC's change-driven update and from the sibling System Interconnection Agreements (ISA/MOU/MOA), a new connection to a higher-impact system being the classic uncaptured cause.
+The annual review is a floor and the real triggers arrive from the sibling CCSD's change-driven update and from the sibling System Interconnection Agreements (ISA/MOU/MOA), a new connection to a higher-impact system being the classic uncaptured cause.
 
 Where a reassessment moves a level, whether the change is significant enough to require reauthorization is decided by the sibling Ongoing Authorization rather than judged here.
 
-### GV-5.6: System Validation Letter
-
-**Description:** Between a system being built and a system being authorized sits an attestation that what was built is what was designed. Draft the letter in which the program's security authority states, against named evidence, that the system has been implemented in accordance with its approved design and documented control implementations and that its Body of Evidence is complete and accurate. Submit it to the authorizing official or designated authorizing official on the program's established path, track it to a recorded response, and reissue it when a system change invalidates what it attested. Both the letter's necessity and its addressee are set by the program's AO and DAO arrangement rather than by the catalog, and where the AO requires no such letter the outcome is tailored out rather than met by a substitute artifact.
-
-**NIST Control Mapping:** None
-
-- **Declined:** the validation letter is a JSIG-side instrument rather than a control the catalog names, and the three nearest neighbors are each held elsewhere. CA-2 covers selecting an assessor, developing an assessment plan, assessing the controls, producing the assessment report, and providing the results, and it is reserved by name for the Manage pillar, split between the Risk domain's Security Assessment Plan and Security Assessment Report (SAR) and the Compliance domain's Control Assessment Scheduling and Annual Security Review, a reservation the sibling capability's Zero Trust Maturity Assessment and Roadmap and AI/ML Regulatory Mapping have both already honored; an attestation is not an assessment, and nothing is independently tested here. The assessment's own product and its delivery to the AO are the Risk domain's Security Assessment Report (SAR), a different document with a different author: an assessor reports what they found, and this letter records what the program asserts. CA-6 is the sibling Authorization to Operate (ATO) Process's and is not double-claimed here, this letter being an input the AO weighs rather than the authorization act itself, and the plan-approval element of PL-2 is the sibling System Security Plan (SSP)'s. Rather than force a plausible-sounding identifier onto scope it does not match, this outcome is left unmapped, on the reasoning Zero Trust Maturity Assessment and Roadmap and Policy Exception Management both recorded.
-
-**Deployment Type:**
-
-- **Cloud, On-Premises, Hybrid, Cyber-Physical System (OT/ICS), Air-Gapped/Isolated:** all five are listed because the letter attests to the whole authorization boundary, and one that silently attests only to the connected estate is the failure it exists to prevent.
-
-**Affected Components:**
-
-- **Compute, Storage/Database, Network Infrastructure, Identity Platform, Device/Workstation, Application/API, AI/ML System, OT/ICS Device:** every component class is listed for the same reason, the attestation covering what was built across the whole boundary rather than the classes whose evidence happened to be easiest to compile.
-
-**Security Impact:** Moderate, because the letter closes no exposure of its own and every fact it asserts is evidenced by an artifact carrying its own rating, but it is the point at which a named individual becomes accountable for the accuracy of the package, and a program without it distributes that accountability to nobody.
-
-#### GV-5.6.1: Validation Letter Drafting and Evidence Compilation
-
-**Description:** Draft the letter's assertions and tie each one to the specific artifact in the Body of Evidence that supports it, so that no statement in the letter rests on anything but a named, dated, and locatable document.
-
-**Control Type:** Documentation
-
-**Cross-Cutting Discipline:** None
-
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
-
-**ConMon Activity:** Periodic (Event-Driven)
-
-**Level of Effort:** Moderate
-
-**Cost:** One-Time: Low; Recurring: Low
-
-**Time Estimation:** Short-term (1–3 months)
-
-**Supplemental Guidance:** An assertion with no artifact behind it is the defect this activity exists to catch, and catching it while drafting costs a paragraph where catching it during adjudication costs a cycle.
-
-Draft against the sibling Body of Evidence (BOE) Compilation's inventory rather than from memory, because the letter and the package have to agree about what the package contains.
-
-Where a control is implemented but its evidence is not yet produced, say so in the letter with the date it will be, since an attestation later found inaccurate costs the program more than an acknowledged gap ever does.
-
-#### GV-5.6.2: Validation Letter AO/DAO Submission and Tracking
-
-**Description:** Submit the signed letter with its package on the program's established path to the authorizing official or designated authorizing official, and track it to a recorded response, logging every request for clarification and the answer returned.
-
-**Control Type:** Process
-
-**Cross-Cutting Discipline:** None
-
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
-
-**ConMon Activity:** Periodic (Event-Driven)
-
-**Level of Effort:** Low
-
-**Cost:** One-Time: Low; Recurring: Low
-
-**Time Estimation:** Short-term (1–3 months)
-
-**Supplemental Guidance:** Submission and adjudication tracking run alongside the sibling Authorization to Operate (ATO) Process's own tracking rather than in a second register, and the two are best kept as one thread against one package, since an AO who asked a question does not care which outcome owns the answer.
-
-Record who signed as well as what was signed: the letter's value is that a named authority put their signature to it, and one submitted under an unclear signature authority will be returned.
-
-Where the program's arrangement routes through a designated authorizing official, record the delegation instrument alongside the submission so the chain is legible without a separate inquiry.
-
-#### GV-5.6.3: Validation Letter Renewal on System Change
-
-**Description:** Reissue the letter when a system change, a categorization change, or a new interconnection invalidates an assertion it made, rather than letting a signed attestation stand against a system it no longer describes.
-
-**Control Type:** Process
-
-**Cross-Cutting Discipline:** None
-
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
-
-**ConMon Activity:** Periodic (Event-Driven)
-
-**Level of Effort:** Low
-
-**Cost:** One-Time: Low; Recurring: Low
-
-**Time Estimation:** Short-term (1–3 months)
-
-**Supplemental Guidance:** The trigger set is the one the sibling Ongoing Authorization defines for reauthorization, and running both from a single determination keeps a program from reissuing a letter for a change that did not warrant it or, far more commonly, from not reissuing one for a change that did.
-
-A stale attestation is worse than an absent one, since the AO is entitled to rely on it and will.
-
-Where the change is significant enough to require reauthorization, the reissued letter accompanies the new package rather than standing on its own.
-
-### GV-5.7: System Interconnection Agreements (ISA/MOU/MOA)
+### GV-5.6: System Interconnection Agreements (ISA/MOU/MOA)
 
 **Description:** A system's risk stops being entirely its own the moment it exchanges information with another. Identify every external system the program exchanges information with, document each connection's interface characteristics, the security and privacy requirements and controls on either side, the responsibilities each party holds, and the impact level of what crosses. Put every exchange under a signed instrument, whether an interconnection security agreement, a memorandum of understanding, or a memorandum of agreement, and review and renew them on a fixed cadence so that no exchange keeps running under terms neither party has looked at since it was stood up.
 
@@ -2823,7 +2786,7 @@ Where the change is significant enough to require reauthorization, the reissued 
 
 **Security Impact:** High on the baseline-compliance clause of the rating scale, CA-3 being drawn into every categorization tier's baseline, and an undocumented exchange is an uncontrolled path into and out of the boundary that no internal control compensates for.
 
-#### GV-5.7.1: Interconnecting System Identification and Boundary Documentation
+#### GV-5.6.1: Interconnecting System Identification and Boundary Documentation
 
 **Description:** Identify every external system the program exchanges information with, document each connection's interface characteristics, the information types and impact level crossing it, the controls each side relies on and the responsibilities each party holds, and record the downstream systems that information can reach through those connections.
 
@@ -2849,7 +2812,7 @@ Reconcile the list against what the network actually carries, using the Network 
 
 Transitive exchange is where documentation most often stops early: knowing which system the program hands data to is not the same as knowing where that system forwards it, and the second question is the one the enhancement asks.
 
-#### GV-5.7.2: ISA/MOU/MOA Development and Signatory Approval
+#### GV-5.6.2: ISA/MOU/MOA Development and Signatory Approval
 
 **Description:** Develop the agreement instrument appropriate to each exchange, carry the documented interface, requirements, controls, responsibilities, and impact level into its terms, and obtain signature from the authority on each side empowered to bind their organization.
 
@@ -2875,7 +2838,7 @@ Name the terms that will be needed under pressure rather than only the ones need
 
 Signature authority is the clause most often got wrong, since a technical lead on either side can agree to an interface but cannot bind the organization whose risk it changes.
 
-#### GV-5.7.3: Interconnection Agreement Periodic Review and Renewal
+#### GV-5.6.3: Interconnection Agreement Periodic Review and Renewal
 
 **Description:** Revalidate every agreement on the program's review cycle and on any change to either system's categorization, controls, or authorization status, and renew, revise, or terminate the exchange rather than letting an expired agreement carry live traffic.
 
@@ -2901,15 +2864,15 @@ Renewal is also the natural moment to re-run the transitive question, since a pa
 
 A partner whose authorization has lapsed is a decision for the sibling Ongoing Authorization and, where the residual is carried rather than resolved, for the Risk domain's Risk Acceptance Process, not one to be taken inside the review.
 
-### GV-5.8: Authorization to Operate (ATO) Process
+### GV-5.7: Authorization to Operate (ATO) Process
 
-**Description:** This is the outcome the rest of the framework is ultimately read against. Assemble the authorization package from the artifacts this capability and the Risk and Compliance domains produce, submit it on the program's established path, and drive it through the authorizing official's risk determination to a recorded decision. Track every condition the AO attaches and every plan of action item the decision rests on through to verified closure, so that what the program is permitted to do and on what terms stays legible without being reconstructed from correspondence.
+**Description:** This is the outcome the rest of the framework is ultimately read against. Submit the authorization package the sibling Authorization Package Compilation assembles from the artifacts this capability and the Risk and Compliance domains produce, and drive it through the authorizing official's risk determination to a recorded decision. Track every condition the AO attaches and every plan of action item the decision rests on through to verified closure, so that what the program is permitted to do and on what terms stays legible without being reconstructed from correspondence.
 
 **NIST Control Mapping:**
 
 - **CA-6 (partial):** claimed partial for its first four elements: assigning a senior official as the authorizing official for the system and for the common controls available for inheritance, the AO's acceptance of inherited common controls and authorization of the system to operate before it commences operations, and the common control authorizing official's authorization of those controls for inheritance. The remaining element, updating the authorizations at an organization-defined frequency, belongs to the sibling Ongoing Authorization; the two claims are partial, disjoint by lifecycle stage, and tracked together. This is the claim three outcomes reserved here by name: the Application and Artificial Intelligence domains' Deployment Risk Threshold Evaluation outcomes each declined CA-6 on the grounds that a per-release or per-model promotion operates inside an authorization the AO has already granted, and the sibling capability's AI/ML Governance Review Board declined it on the grounds that permission to begin engineering work is not an authorization to operate.
 - **PM-10 (partial):** claimed partial for managing the security and privacy state of the system through an authorization process and integrating that process into the organization-wide risk management program, which the assembly and adjudication activities perform and which the Risk domain's registers and acceptance tiers receive. Its remaining element, designating individuals to fulfill roles and responsibilities in the risk management process, is the sibling capability's Security Roles and Responsibilities and ISSO/ISSM Appointment Letters, and PM-10 has no enhancements in SP 800-53 Rev 5.
-- **Declined:** CA-6(1) and CA-6(2) are not claimed: both describe a joint authorization taken by multiple authorizing officials within or across organizations, an arrangement the framework does not assume any program holds, which is the basis on which the SCRM left IR-8(1)'s breach population to a tailoring decision. CA-5 and PM-4 are not claimed by the condition and closure activity, both being the plan of action and milestones and reserved by name for the Risk domain's Plan of Action and Milestones (POA&M), the reservation four sibling remediation trackers in the Third-Party and AI/ML Governance capabilities have already honored and which the Application domain's STIG Risk Tracking records from the other side while holding CA-5 partial for the application-layer register; what this outcome tracks is whether the items the authorization was conditioned on have closed, read from that POA&M rather than from a second one. CA-2 is the Compliance domain's.
+- **Declined:** CA-6(1) is not claimed: it describes a joint authorization taken by multiple authorizing officials within one organization, an arrangement the framework does not assume any program holds, which is the basis on which the SCRM left IR-8(1)'s breach population to a tailoring decision. CA-6(2)'s joint authorization across organizations is claimed by the sibling Inherited Control Validation for the systems that answer to more than one authority. CA-5 and PM-4 are not claimed by the condition and closure activity, both being the plan of action and milestones and reserved by name for the Risk domain's Plan of Action and Milestones (POA&M), the reservation four sibling remediation trackers in the Third-Party and AI/ML Governance capabilities have already honored and which the Application domain's STIG Risk Tracking records from the other side while holding CA-5 partial for the application-layer register; what this outcome tracks is whether the items the authorization was conditioned on have closed, read from that POA&M rather than from a second one. CA-2 is the Compliance domain's.
 
 **Deployment Type:**
 
@@ -2921,15 +2884,15 @@ A partner whose authorization has lapsed is a decision for the sibling Ongoing A
 
 **Security Impact:** High on the baseline-compliance clause of the rating scale, CA-6 being drawn into every categorization tier's baseline, and this is the outcome without which no other outcome in the framework is permitted to operate.
 
-#### GV-5.8.1: ATO Package Assembly and Submission
+#### GV-5.7.1: ATO Package Submission
 
-**Description:** Assemble the authorization package from the SSP, the categorization, the Body of Evidence, the assessment and risk reports, the plan of action and milestones, and the interconnection agreements, confirm it is complete against the AO's stated package requirements, and submit it on the program's established path.
+**Description:** Submit the versioned package the sibling Authorization Package Compilation assembled on the program's established path, confirming first that it matches the AO's stated package requirements and that no artifact in it has been superseded since it was packaged.
 
 **Control Type:** Process
 
 **Cross-Cutting Discipline:** None
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Periodic (Event-Driven)
 
@@ -2943,9 +2906,9 @@ A partner whose authorization has lapsed is a decision for the sibling Ongoing A
 
 Assemble against the AO's own stated package requirements rather than a generic list, since the fastest way to lose a cycle is to submit a package complete by the program's definition and short by the reviewer's.
 
-The mechanical work of collecting and packaging belongs to the sibling Body of Evidence (BOE) Compilation and is not repeated here; what this activity adds is the confirmation that the package as submitted is the one the AO asked for and that its artifacts agree with one another, a categorization stated one way in the SSP and another in the letter being the inconsistency reviewers find first.
+The mechanical work of collecting and packaging belongs to the sibling Authorization Package Compilation and is not repeated here; what this activity adds is the confirmation that the package as submitted is the one the AO asked for and that its artifacts agree with one another, a categorization stated one way in the SSP and another in the letter being the inconsistency reviewers find first.
 
-#### GV-5.8.2: AO Risk Determination and Adjudication Tracking
+#### GV-5.7.2: AO Risk Determination and Adjudication Tracking
 
 **Description:** Track the package through the authorizing official's review to a recorded determination, logging every request for information, every clarification returned, and the terms of the decision including its type, its duration, and any inherited common controls accepted.
 
@@ -2971,7 +2934,7 @@ Record the decision's terms and not only its outcome: an authorization carrying 
 
 Where the determination rests on a residual the AO elects to carry, the acceptance is recorded through the Risk domain's Risk Acceptance Process under its authority tiers rather than as a note in this log.
 
-#### GV-5.8.3: ATO Condition/POA&M Closure Tracking
+#### GV-5.7.3: ATO Condition/POA&M Closure Tracking
 
 **Description:** Track each condition the authorization imposed and each plan of action item it rests on to verified closure against the Risk domain's Plan of Action and Milestones (POA&M), escalating any item whose slip would reach the authorization's terms.
 
@@ -2995,13 +2958,35 @@ What it adds over the POA&M is the authorization view: most items on a program's
 
 A condition approaching its date without closure is escalated before it lapses and not after, because a lapsed condition is a change in authorization status the sibling Ongoing Authorization has to act on.
 
-### GV-5.9: Body of Evidence (BOE) Compilation
+#### GV-5.7.4: Interim Authorization to Test
 
-**Description:** An AO adjudicates a package rather than a program, and an artifact that existed but was not included did not exist that day. Inventory the artifacts the authorization package must contain, collect each from the outcome that owns it, and check the set for completeness, currency, and internal consistency before it is packaged. Version the result as a single reviewable submission so that what was sent, when, and against which revision of each artifact stays recoverable afterward. The relationship to the Compliance domain's Compliance Evidence Collection and Retention is one of draw rather than duplication: that outcome operates the program's continuing evidence repository and its retention rules, and this one draws a dated, versioned subset from it for a specific submission, so a program that stands up a second repository here has built a copy that will eventually disagree with the original.
+**Description:** Where testing in the operational environment or with live data must begin before the authorization decision, request an interim authorization to test from the AO that states the test's scope, duration, connections, data, and the conditions on which it ends, and hold the test within those terms.
+
+**Control Type:** Process
+
+**Cross-Cutting Discipline:** None
+
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+
+**ConMon Activity:** Periodic (Event-Driven)
+
+**Level of Effort:** Low
+
+**Cost:** One-Time: Low; Recurring: Low
+
+**Time Estimation:** Short-term (1–3 months)
+
+**Supplemental Guidance:** This activity contributes to the outcome's CA-6 (partial) mapping for a bounded case of its authorization element: the AO authorizes a test rather than operation, on narrower terms and for a fixed period. DoD RMF calls this an interim authorization to test (IATT), and other frameworks provide equivalent bounded test authorizations under their own names.
+
+It is Level 2 because many programs never need one, testing entirely in an isolated environment with synthetic data. An interim authorization ends with the authorization decision or at its expiry, whichever comes first, and it does not carry forward into operation: a test that quietly becomes production has operated without an authorization.
+
+### GV-5.8: Authorization Package Compilation
+
+**Description:** An AO adjudicates a package rather than a program, and an artifact that existed but was not included did not exist that day; under JSIG the assembled package is the Body of Evidence (BOE). Inventory the artifacts the authorization package must contain, collect each from the outcome that owns it, check the set for completeness, currency, and internal consistency, and have a named security authority attest to its accuracy before it is packaged. Version the result as a single reviewable submission so that what was sent, when, and against which revision of each artifact stays recoverable afterward. The relationship to the Compliance domain's Compliance Evidence Collection and Retention is one of draw rather than duplication: that outcome operates the program's continuing evidence repository and its retention rules, and this one draws a dated, versioned subset from it for a specific submission, so a program that stands up a second repository here has built a copy that will eventually disagree with the original.
 
 **NIST Control Mapping:** None
 
-- **Declined:** this outcome collects and packages rather than assesses or authors, and no SP 800-53 Rev 5 control takes that verb as its subject. Every artifact in the package carries its own citation from the outcome that produced it: PL-2 from the sibling System Security Plan (SSP), RA-2 from the sibling Information Categorization and Selection Checklist (ITCSC) and Security Categorization, CA-3 from the sibling System Interconnection Agreements (ISA/MOU/MOA), PL-8 from the sibling Security Architecture and Design Document (SADD), and the assessment, risk, and remediation citations from the Risk domain's Security Assessment Report (SAR), Risk Assessment Report (RAR), and Plan of Action and Milestones (POA&M). Claiming a control here would be claiming those contents a second time. CA-2 is reserved for the Compliance domain's Control Assessment Scheduling and Annual Security Review and is unreachable by a compilation activity in any case, since nothing is assessed here. SA-5's subject is administrator and user documentation obtained from a developer rather than an authorization package. Rather than force a plausible-sounding identifier onto scope it does not match, this outcome is left unmapped, on the reasoning Zero Trust Maturity Assessment and Roadmap recorded.
+- **Declined:** this outcome collects and packages rather than assesses or authors, and no SP 800-53 Rev 5 control takes that verb as its subject. Every artifact in the package carries its own citation from the outcome that produced it: PL-2 from the sibling System Security Plan (SSP), RA-2 from the sibling Categorization and Control Selection Document (CCSD) and Security Categorization, CA-3 from the sibling System Interconnection Agreements (ISA/MOU/MOA), PL-8 from the sibling Security Architecture and Design Document (SADD), and the assessment, risk, and remediation citations from the Risk domain's Security Assessment Report (SAR), Risk Assessment Report (RAR), and Plan of Action and Milestones (POA&M). Claiming a control here would be claiming those contents a second time. CA-2 is reserved for the Compliance domain's Control Assessment Scheduling and Annual Security Review and is unreachable by a compilation activity in any case, since nothing is assessed here. SA-5's subject is administrator and user documentation obtained from a developer rather than an authorization package. The accuracy attestation the package carries does not open CA-6 either, which is the sibling Authorization to Operate (ATO) Process's: the attestation is an input the AO weighs rather than the authorization act itself. Rather than force a plausible-sounding identifier onto scope it does not match, this outcome is left unmapped, on the reasoning Zero Trust Maturity Assessment and Roadmap recorded.
 
 **Deployment Type:**
 
@@ -3013,7 +2998,7 @@ A condition approaching its date without closure is escalated before it lapses a
 
 **Security Impact:** Moderate, because no exposure is closed here and every fact in the package is evidenced elsewhere, but an incomplete or internally inconsistent package is the most common reason an authorization decision is delayed, and the compensating position is only ever as good as the artifact owners' own discipline.
 
-#### GV-5.9.1: BOE Artifact Inventory and Collection
+#### GV-5.8.1: Authorization Package Artifact Inventory and Collection
 
 **Description:** Maintain the list of artifacts the package must contain, naming the outcome and the position accountable for each, and collect the current approved revision of every one ahead of a submission.
 
@@ -3037,7 +3022,7 @@ The list is derived from the AO's package requirements rather than invented, and
 
 Collection pulls from the Compliance domain's Compliance Evidence Collection and Retention wherever the artifact already lives there rather than asking its author for it a second time.
 
-#### GV-5.9.2: BOE Completeness/Quality Review
+#### GV-5.8.2: Authorization Package Completeness/Quality Review
 
 **Description:** Review the assembled set for missing artifacts, superseded revisions, unsigned approvals, and statements that contradict each other across documents, returning each defect to the outcome that owns the artifact rather than correcting it inside the package.
 
@@ -3061,7 +3046,7 @@ Cross-document consistency is where the real findings are and where a checklist 
 
 Run the review far enough ahead of submission that a returned defect can actually be fixed, since a review whose findings land in the submission week produces a decision to submit anyway.
 
-#### GV-5.9.3: BOE Version Control and Submission Packaging
+#### GV-5.8.3: Authorization Package Version Control and Submission Packaging
 
 **Description:** Package the reviewed set as a single versioned submission recording the revision of every artifact it contains and the date it was assembled, and retain it so that any past submission can be reproduced exactly as the AO received it.
 
@@ -3085,13 +3070,37 @@ The retained submission is a snapshot rather than a second copy of the live docu
 
 Package sensitivity is the aggregate of its contents rather than the maximum of them, which usually places the assembled submission above every individual artifact inside it, and that is a marking decision worth taking deliberately rather than inheriting.
 
-### GV-5.10: Security Controls Traceability Matrix (SCTM)
+#### GV-5.8.4: Package Accuracy Attestation
 
-**Description:** A control set the program can only discuss in prose cannot be checked control by control by anybody. Build the matrix carrying every control in the tailored set to the implementation that satisfies it, the component or outcome providing it, its inheritance status, and the evidence behind it, so that a reviewer can traverse the set row by row. Validate it against the System Security Plan (SSP) so the two never disagree, and update it whenever the tailored set or an implementation changes. It is not the separately maintained JSIG traceability artifact the introduction's Scope section keeps outside the SABER: this is the program's own matrix, and the implementation narratives, assessment results, and control status constituting the evidentiary record stay in that artifact.
+**Description:** Have the program's designated security authority sign a statement that the system was implemented in accordance with its approved design and that the assembled package is complete and accurate, tying each assertion to a named artifact in the package and disclosing any control whose evidence is not yet produced along with the date it will be.
+
+**Control Type:** Documentation
+
+**Cross-Cutting Discipline:** None
+
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+
+**ConMon Activity:** Periodic (Event-Driven)
+
+**Level of Effort:** Low
+
+**Cost:** One-Time: Low; Recurring: Low
+
+**Time Estimation:** Short-term (1–3 months)
+
+**Supplemental Guidance:** The attestation's value is accountability: it is the point at which a named individual answers for the package's accuracy. It is not an assessment, and the distinction is worth preserving in implementation: the Risk domain's Security Assessment Report (SAR) is where an assessor reports what they found, while this statement records what the program asserts, and the two have different authors for that reason.
+
+Under JSIG this attestation takes the form of the System Validation Letter, submitted with the package to the AO or the AO's designated representative as a separately signed document wherever the AO requires one, which makes this activity mandatory for that program. DoD RMF and ICD 503 programs carry the same accountability through the package submission itself and the system owner's approval of the SSP, and record it in whatever form their authorization framework prescribes.
+
+Disclosing an evidence gap with a date costs less than an attestation later found inaccurate, since the AO is entitled to rely on what was signed. The statement is reissued on the sibling Ongoing Authorization's trigger criteria rather than on a set of its own, and a change significant enough to require reauthorization brings a new package and a new attestation with it.
+
+### GV-5.9: Security Controls Traceability Matrix (SCTM)
+
+**Description:** A control set the program can only discuss in prose cannot be checked control by control by anybody. Build the matrix carrying every control in the tailored set to the implementation that satisfies it, the component or outcome providing it, its inheritance status, and the evidence behind it, so that a reviewer can traverse the set row by row. Validate it against the System Security Plan (SSP) so the two never disagree, and update it whenever the tailored set or an implementation changes. It is not the separately maintained requirements traceability artifact the introduction's Scope section keeps outside the SABER: this is the program's own matrix, and the implementation narratives, assessment results, and control status constituting the evidentiary record stay in that artifact.
 
 **NIST Control Mapping:** None
 
-- **Declined:** PL-2 is deliberately not claimed here, and the reasoning is stated rather than assumed because the temptation is real. The control's element requiring the plan to describe the controls in place or planned for meeting the security and privacy requirements, with a rationale for any tailoring decisions, is the SCTM's substance, and it is held inside the sibling System Security Plan (SSP)'s full claim. An SCTM and an SSP's control-implementation section are one obligation rendered twice, as narrative and as a matrix, and citing PL-2 against both would count a single control against two artifacts and leave an AO unable to tell which of them satisfies it. What this outcome contributes beyond that rendering is the reconciliation the introduction's Design Intent vs. Compliance Evidence section names, checking the framework's own design-level mapping against the SSP's implementation record so the two stay in agreement, and no Rev 5 control takes that reconciliation as its subject. CA-2 belongs to the Compliance domain's Control Assessment Scheduling and Annual Security Review and is not reachable here, a traceability matrix recording what is implemented rather than testing whether it works. PL-11 is not claimed either: the matrix records the AO's tailoring actions and their rationale without performing them, that act sitting upstream of the framework for the reason the sibling Security Categorization sets out. Rather than force a plausible-sounding identifier onto scope it does not match, this outcome is left unmapped, on the reasoning Zero Trust Maturity Assessment and Roadmap recorded.
+- **Declined:** PL-2 is deliberately not claimed here, and the reasoning is stated rather than assumed because the temptation is real. The control's element requiring the plan to describe the controls in place or planned for meeting the security and privacy requirements, with a rationale for any tailoring decisions, is the SCTM's substance, and it is held inside the sibling System Security Plan (SSP)'s full claim. An SCTM and an SSP's control-implementation section are one obligation rendered twice, as narrative and as a matrix, and citing PL-2 against both would count a single control against two artifacts and leave an AO unable to tell which of them satisfies it. What this outcome contributes beyond that rendering is the reconciliation the introduction's Design Intent vs. Compliance Evidence section names, checking the framework's own design-level mapping against the SSP's implementation record so the two stay in agreement, and no Rev 5 control takes that reconciliation as its subject. CA-2 belongs to the Compliance domain's Control Assessment Scheduling and Annual Security Review and is not reachable here, a traceability matrix recording what is implemented rather than testing whether it works. PL-11 is not claimed either: the matrix records the approved tailoring actions and their rationale without performing them, the drafting of those actions being claimed at the sibling CCSD. Rather than force a plausible-sounding identifier onto scope it does not match, this outcome is left unmapped, on the reasoning Zero Trust Maturity Assessment and Roadmap recorded.
 
 **Deployment Type:**
 
@@ -3103,7 +3112,7 @@ Package sensitivity is the aggregate of its contents rather than the maximum of 
 
 **Security Impact:** Moderate, because it makes the program's control coverage checkable without implementing or verifying anything itself, and the compensating position is the SSP, which carries the same information in a form that is complete but far slower to traverse.
 
-#### GV-5.10.1: SCTM Development
+#### GV-5.9.1: SCTM Development
 
 **Description:** Build a row for every control and enhancement in the tailored set, recording the implementation that satisfies it, the outcome or component providing it, whether it is system-specific, inherited, or hybrid, and the evidence artifact supporting it.
 
@@ -3127,7 +3136,7 @@ Seed the matrix from the framework's own outcome-level NIST Control Mapping rath
 
 A control in the tailored set with no row is the gap the Control Mapping Methodology's gap identification step describes, surfacing here at per-control granularity rather than at the outcome granularity the SADD works in.
 
-#### GV-5.10.2: SCTM Review and Validation against SSP
+#### GV-5.9.2: SCTM Review and Validation against SSP
 
 **Description:** Compare every row against the corresponding implementation statement in the SSP, and reconcile any control where the matrix and the plan describe the implementation, its provider, or its inheritance status differently.
 
@@ -3151,7 +3160,7 @@ That is the rule the sibling capability's Control-to-Requirement Traceability Ma
 
 Semi-annual is a floor rather than the working cadence, most reconciliation happening on change through the sibling update activity, and the scheduled pass exists to catch the changes that reached one document and not the other.
 
-#### GV-5.10.3: SCTM Periodic Update
+#### GV-5.9.3: SCTM Periodic Update
 
 **Description:** Update the matrix when the AO retailors the control set, an overlay is applied, the categorization moves the baseline, or an implementation is replaced, and carry the same change into the SSP so the two move together.
 
@@ -3173,7 +3182,7 @@ Semi-annual is a floor rather than the working cadence, most reconciliation happ
 
 A control removed by retailoring keeps its row with its disposition recorded rather than being deleted, because an assessor comparing this year's matrix against last year's will ask what became of it.
 
-#### GV-5.10.4: SCTM Automation via Machine-Readable Format (OSCAL) for Tool-Based Control Traceability
+#### GV-5.9.4: SCTM Automation via Machine-Readable Format (OSCAL) for Tool-Based Control Traceability
 
 **Description:** Maintain the matrix as OSCAL rather than as a spreadsheet, generating it from the same machine-readable source the SSP is authored in so that a control's implementation is stated once and rendered into both artifacts.
 
@@ -3199,14 +3208,14 @@ It pairs with the sibling SSP Machine-Readable Authoring/Maintenance and is not 
 
 It is Level 3 for the reason that activity records, an authorization being granted against content rather than format, and the return is largest for a program carrying a large tailored set or several systems sharing common controls, where the manual alternative is a spreadsheet nobody can diff.
 
-### GV-5.11: Ongoing Authorization
+### GV-5.10: Ongoing Authorization
 
 **Description:** An authorization granted on a Tuesday describes a system that changes on Wednesday. Feed the program's continuous monitoring output into a maintained view of authorization posture, agree in advance which changes and findings are significant enough to require the authorizing official to act rather than merely be informed, and report status to the AO on a committed cadence. Update the authorization on that basis, so the decision reflects the system as it now runs rather than the package submitted once.
 
 **NIST Control Mapping:**
 
 - **CA-6 (partial):** claimed partial for the element requiring authorizations to be updated at an organization-defined frequency, which is the whole of what ongoing authorization is in the control's terms. The other four elements are the sibling Authorization to Operate (ATO) Process's; the two claims are partial, disjoint by lifecycle stage, and tracked together.
-- **Declined:** CA-6(1) and CA-6(2) are declined at the sibling ATO Process on grounds that apply equally here. CA-7 was examined at length and is deliberately not claimed, and this is the hardest judgment in the capability, so the three considerations that decide it are recorded in full. First, the control's strategy, metrics, and monitoring-frequency elements are reserved by name for the Compliance domain's Continuous Monitoring Plan (ConMon), a reservation the sibling capability's Security Governance and Steering Committee and the Recovery domain's Backup Health and Operations Monitoring have each already recorded. Second, its ongoing-assessment and ongoing-monitoring elements are already held as disjoint subject-matter slices tracked jointly: AMP Compliance Verification for the identity and account-management surface, Unified Vulnerability Dashboard for the application portfolio's vulnerability posture, Model Drift Detection and Alerting for the fielded model estate, and Backup Health and Operations Monitoring for the backup and recovery measures, with STIG Risk Tracking, Architecture Risk Tracking, and Compliance Evidence Collection Automation holding CA-7(3), CA-7(4), and CA-7(6). Third, this outcome performs no monitoring of its own and consumes what those produce, which is why its first activity's heading names that consumption rather than asserting it. What it does with the result, deciding whether the authorization still holds and updating it when it does not, is CA-6's subject and not CA-7's, and opening a sixth CA-7 slice at the authorization altitude would put an assessment in the mapping this outcome does not run while adding nothing the CA-6 claim does not already carry. A program whose ConMon is not yet built should read that as a dependency rather than as licence to claim the control here. PM-31 is likewise the Compliance domain's ConMon, whose reporting clause is discharged against that plan's own cadence, and CA-5 and PM-4 remain the Risk domain's Plan of Action and Milestones (POA&M)'s.
+- **Declined:** CA-6(1) is declined at the sibling ATO Process on grounds that apply equally here, and CA-6(2) is held by the sibling Inherited Control Validation. CA-7 was examined at length and is deliberately not claimed, and this is the hardest judgment in the capability, so the three considerations that decide it are recorded in full. First, the control's strategy, metrics, and monitoring-frequency elements are reserved by name for the Compliance domain's Continuous Monitoring Plan (ConMon), a reservation the sibling capability's Security Governance and Steering Committee and the Recovery domain's Backup Health and Operations Monitoring have each already recorded. Second, its ongoing-assessment and ongoing-monitoring elements are already held as disjoint subject-matter slices tracked jointly: AMP Compliance Verification for the identity and account-management surface, Unified Vulnerability Dashboard for the application portfolio's vulnerability posture, Model Drift Detection and Alerting for the fielded model estate, and Backup Health and Operations Monitoring for the backup and recovery measures, with STIG Risk Tracking, Architecture Risk Tracking, and Compliance Evidence Collection Automation holding CA-7(3), CA-7(4), and CA-7(6). Third, this outcome performs no monitoring of its own and consumes what those produce, which is why its first activity's heading names that consumption rather than asserting it. What it does with the result, deciding whether the authorization still holds and updating it when it does not, is CA-6's subject and not CA-7's, and opening a sixth CA-7 slice at the authorization altitude would put an assessment in the mapping this outcome does not run while adding nothing the CA-6 claim does not already carry. A program whose ConMon is not yet built should read that as a dependency rather than as licence to claim the control here. PM-31 is likewise the Compliance domain's ConMon, whose reporting clause is discharged against that plan's own cadence, and CA-5 and PM-4 remain the Risk domain's Plan of Action and Milestones (POA&M)'s.
 
 **Deployment Type:**
 
@@ -3218,7 +3227,7 @@ It is Level 3 for the reason that activity records, an authorization being grant
 
 **Security Impact:** High on the baseline-compliance clause of the rating scale, CA-6 being drawn into every categorization tier's baseline, and the uncompensated condition this outcome exists to prevent is a system operating for years under a decision taken against a package that stopped describing it.
 
-#### GV-5.11.1: Continuous Monitoring Data Feed into Authorization Posture
+#### GV-5.10.1: Continuous Monitoring Data Feed into Authorization Posture
 
 **Description:** Take the control status, assessment results, drift findings, and remediation state the Compliance domain's continuous monitoring program produces, and maintain them as a current view of whether each authorization condition and each control the decision rested on still holds.
 
@@ -3242,7 +3251,7 @@ The translation is the work: a failed benchmark check is a compliance finding, a
 
 Build the view from the sources the program already has rather than waiting for all of them, since a posture view covering four control families honestly is worth more than one covering every family by assumption.
 
-#### GV-5.11.2: Risk-Based Reauthorization Trigger Criteria
+#### GV-5.10.2: Risk-Based Reauthorization Trigger Criteria
 
 **Description:** Agree with the authorizing official in advance which system changes, categorization changes, findings, and elapsed intervals require reauthorization, which require notification only, and which require nothing, and publish the criteria where the people making changes will encounter them.
 
@@ -3262,11 +3271,11 @@ Build the view from the sources the program already has rather than waiting for 
 
 **Supplemental Guidance:** Criteria agreed with the AO in advance are what make ongoing authorization a process rather than a run of individual negotiations, and the ones that pay are written against changes an engineer would recognize: a new interconnection, a categorization increase, a change of hosting environment, a control implementation replaced by a materially different one, or an authorization condition that lapsed.
 
-Publish them where the change arrives, in the Device and Infrastructure domain's Asset Lifecycle Change Control path and its Configuration Management Plan (CMP), because criteria held only inside the security organization get applied only when the security organization happens to hear about a change.
+Publish them where the change arrives, in the Device and Infrastructure domain's Asset Lifecycle Change Control path and its Configuration Management Plan (CMP), because criteria held only inside the security organization get applied only when the security organization happens to hear about a change. The sibling Security Impact Analysis (SIA) is where they are applied, every analyzed change being tested against them before it is implemented.
 
-The same criteria drive the sibling System Validation Letter's renewal and the sibling Security Categorization's reassessment, so they are written once and referenced rather than restated in three places.
+The same criteria drive the reissue of Authorization Package Compilation's Package Accuracy Attestation and the sibling Security Categorization's reassessment, so they are written once and referenced rather than restated in three places.
 
-#### GV-5.11.3: Periodic Authorization Status Reporting
+#### GV-5.10.3: Periodic Authorization Status Reporting
 
 **Description:** Report authorization posture to the authorizing official on the committed cadence, covering the standing of each condition, the changes assessed against the trigger criteria since the last report, and any control whose status has moved in a way that bears on the decision.
 
@@ -3289,4 +3298,213 @@ The same criteria drive the sibling System Validation Letter's renewal and the s
 Report against the trigger criteria rather than as a general posture summary, which keeps the report short and makes an absence of escalations meaningful: an AO who receives a dashboard learns the program's state, and an AO who receives an exception report learns whether their own decision still holds.
 
 It draws its content from the sibling posture view and from the Compliance domain's reporting rather than computing figures of its own, on the reasoning the sibling capability's Security Program Metrics/Posture Dashboard for Leadership Reporting records for aggregation, and Cross-Cutting Discipline is None rather than Visualize because what is delivered is a reported determination rather than a view.
+
+### GV-5.11: Security Impact Analysis (SIA)
+
+**Description:** A change can be safe for the asset it touches and still move the authorization: a new interconnection, a replaced control implementation, or a newly admitted information type can each leave every configuration baseline intact while invalidating what the AO approved. Bring every proposed change, from every change process in the framework, through one security impact analysis that determines its security and privacy impact on the authorized system, records that determination as a per-change SIA record, decides whether the change is significant enough to require the AO's action before it is implemented, and verifies afterward that the controls it touched still work. The asset-level analyses performed inside individual change processes, the Device and Infrastructure domain's Change Risk Assessment and the Artificial Intelligence domain's System Prompt Governance among them, remain where they are as inputs, and this outcome is where their results are judged against the authorization.
+
+**NIST Control Mapping:**
+
+- **CM-4 (partial):** claimed as the system-level slice of the control, alongside the asset-level slices the Device and Infrastructure domain's Asset Lifecycle Change Control and the Artificial Intelligence domain's System Prompt Governance hold, all three tracked together. Those two analyze a change's impact on the asset class it touches; this outcome analyzes its impact on the authorized system as a whole, its boundary, interconnections, information types, categorization, and the control implementations the sibling Security Controls Traceability Matrix (SCTM) records, which is the dimension neither asset-scoped slice reaches and the one the reauthorization decision turns on. It also reaches the change classes that have no asset-level analysis of their own, network configuration, identity platform, and OT/ICS maintenance changes among them, and the base control's privacy dimension, which routes a change touching personally identifiable information to the Compliance domain's Privacy Impact Assessments (PIA).
+- **CM-4(2) (full):** carried by Post-Change Control Verification, which verifies after implementation that the controls the analysis identified as affected are implemented correctly, operating as intended, and producing the desired outcome, the enhancement's own requirement. Asset Lifecycle Change Control declines it because its post-change step checks conformance to a configuration baseline rather than control function, and no other outcome claims it.
+- **Declined:** CM-4(1) stays with Asset Lifecycle Change Control's Pre-Implementation Change Testing and Validation, the separate test environment being an asset-level mechanism this outcome draws on rather than operates. CM-3 and its enhancements stay with the change processes that review and approve changes and with the Configuration Control Board that oversees them, since this outcome informs an approval rather than granting it. CA-6 is held by the sibling Authorization to Operate (ATO) Process and Ongoing Authorization: a significance determination tells the AO that a decision is needed, and the decision itself remains the AO's.
+
+**Deployment Type:**
+
+- **Cloud, On-Premises, Hybrid, Air-Gapped/Isolated:** a change anywhere inside the boundary can reach a control the authorization rests on, and an isolated enclave's changes are analyzed against the same criteria with the SIA record held locally.
+- **Cyber-Physical System (OT/ICS):** included deliberately, since OT and legacy maintenance changes are the one change class no asset-level analysis in the framework reaches, and a control-system change is the most likely to carry a safety consequence the configuration baseline cannot express.
+
+**Affected Components:**
+
+- **Compute, Storage/Database, Network Infrastructure, Identity Platform, Device/Workstation, Application/API, AI/ML System, OT/ICS Device:** every component class is listed because a change to any of them can move a control, an interconnection, or an information type the authorization rests on, and the classes most often missed are the network and identity configurations no asset-level change analysis covers.
+
+**Security Impact:** High on the baseline-compliance clause of the rating scale, CM-4 being drawn into every categorization tier's baseline, and the uncompensated condition this outcome exists to prevent is a system drifting out of its authorization one individually approved change at a time.
+
+#### GV-5.11.1: SIA Intake and Change Classification
+
+**Description:** Route every proposed change from each change process in the framework, including asset, network, identity, application release, model and prompt, and OT/ICS maintenance changes, into a single SIA intake, and classify each by the components, interconnections, and controls it touches before any of them is approved.
+
+**Control Type:** Process
+
+**Cross-Cutting Discipline:** None
+
+**Maturity Model:** Level 1 (Mandatory, required for ATO)
+
+**ConMon Activity:** Periodic (Event-Driven)
+
+**Level of Effort:** Moderate
+
+**Cost:** One-Time: Low; Recurring: Low
+
+**Time Estimation:** Short-term (1–3 months)
+
+**Supplemental Guidance:** This activity carries the intake half of the outcome's CM-4 (partial) mapping. It does not replace the analyses change processes already perform: the Device and Infrastructure domain's Change Risk Assessment, System Prompt Governance's security review, Certification to Field's Deployment Risk Threshold Evaluation, and Model Optimization Governance's material-change classification each analyze impact on what they govern and hand their result here, while network configuration, identity platform, and OT/ICS maintenance changes, which have no such analysis of their own, are analyzed here directly.
+
+Routine changes the Configuration Control Board has classified in advance as standard, such as a patch applied within an approved baseline, can be recorded against that standing classification rather than analyzed one by one, which keeps the intake from becoming the bottleneck that teaches engineers to route around it. A change class missing from the intake is the failure to design against, since a change that never reaches the analysis is approved with no one having asked what it does to the authorization.
+
+#### GV-5.11.2: Security and Privacy Impact Determination and SIA Record
+
+**Description:** Determine each change's security and privacy impact on the boundary, interconnections, information types, categorization, and control implementations the authorization rests on, and record the determination, its rationale, and the analyst in a per-change SIA record the SCA and AO can request.
+
+**Control Type:** Process
+
+**Cross-Cutting Discipline:** None
+
+**Maturity Model:** Level 1 (Mandatory, required for ATO)
+
+**ConMon Activity:** Periodic (Event-Driven)
+
+**Level of Effort:** Moderate
+
+**Cost:** One-Time: Low; Recurring: Low
+
+**Time Estimation:** Short-term (1–3 months)
+
+**Supplemental Guidance:** This activity carries the analytical core of the outcome's CM-4 (partial) mapping, and the question it asks differs from the asset-level one: not what the change does to the resource, but whether it changes anything the authorization was granted against. A change touching personally identifiable information is routed to the Compliance domain's Privacy Impact Assessments (PIA) through that outcome's trigger criteria rather than assessed for privacy here.
+
+The SIA record is the artifact assessors and AOs ask for by name under DoD RMF and JSIG alike, so it is kept per change, retained with the change record, and written so that someone who was not in the room can see what was considered and why the conclusion followed.
+
+#### GV-5.11.3: Significance Determination and Authorization Routing
+
+**Description:** Decide each analyzed change's significance against the sibling Ongoing Authorization's reauthorization trigger criteria, route every significant change to the SCA and AO before it is implemented, and flag the SSP, SCTM, CCSD, and authorization package updates each change requires.
+
+**Control Type:** Process
+
+**Cross-Cutting Discipline:** None
+
+**Maturity Model:** Level 1 (Mandatory, required for ATO)
+
+**ConMon Activity:** Periodic (Event-Driven)
+
+**Level of Effort:** Low
+
+**Cost:** One-Time: Low; Recurring: Low
+
+**Time Estimation:** Short-term (1–3 months)
+
+**Supplemental Guidance:** This activity applies the criteria Ongoing Authorization's Risk-Based Reauthorization Trigger Criteria publishes rather than defining its own, and it decides that the AO needs to act without acting for them, which is why the outcome declines CA-6. Changes judged not significant are recorded and reach the AO in the sibling Periodic Authorization Status Reporting, so the absence of an escalation is itself visible.
+
+An emergency change implemented through the Device and Infrastructure domain's Emergency Change Process is analyzed retrospectively on the same terms, and one found significant after the fact is reported to the AO as such rather than quietly absorbed. The documentation updates flagged here are made by the outcomes that own those artifacts, which is how the SSP, the SCTM, and the CCSD stay current without being audited for currency.
+
+#### GV-5.11.4: Post-Change Control Verification
+
+**Description:** After a change is implemented, verify that the controls its SIA record identified as affected are implemented correctly, operating as intended, and still meeting their security and privacy requirements, and record the result against that SIA record.
+
+**Control Type:** Process
+
+**Cross-Cutting Discipline:** None
+
+**Maturity Model:** Level 1 (Mandatory, required for ATO)
+
+**ConMon Activity:** Periodic (Event-Driven)
+
+**Level of Effort:** Moderate
+
+**Cost:** One-Time: Low; Recurring: Low
+
+**Time Estimation:** Short-term (1–3 months)
+
+**Supplemental Guidance:** This activity carries the outcome's CM-4(2) (full) mapping. It is distinct from the Device and Infrastructure domain's Post-Change Configuration Validation, which confirms that an asset still matches its secure baseline: a firewall rule change can leave the device perfectly on baseline while opening a path the boundary protection control was meant to close, and only checking the control itself finds that.
+
+Where the affected control is already covered by the Compliance domain's Automated Technical Control Compliance Monitoring, the verification can draw on that result rather than repeating it, and the verification scope is set by the SIA record rather than by the whole control set, which keeps it proportionate to the change.
+
+### GV-5.12: Inherited Control Validation
+
+**Description:** A control inherited from a provider is only as authorized as the provider's own authorization, and an SCTM row marked inherited is an assertion until someone has checked what stands behind it. Before the program inherits any control from a cloud service provider, an enterprise common control provider, or a cyber defense service provider, verify that the provider's offering holds a current authorization at the impact level the program requires, bring the provider's customer responsibility matrix into the SCTM so every affected control is recorded as inherited, shared, or program-owned, and keep watching that authorization for as long as the inheritance stands. Where the system answers to more than one authorizing authority, as a system holding both sensitive compartmented information and special access program data does, record how each authority accepts the other's decisions so the inheritance and the authorization rest on terms both have agreed.
+
+**NIST Control Mapping:**
+
+- **SA-9 (partial):** requiring external service providers to meet the program's security requirements, defining oversight and the division of responsibilities, and monitoring the providers' control compliance, applied to the providers whose controls the program's own authorization leans on. It is a further slice alongside those held for identity, external runtime service, model API, and contractual relationships elsewhere in the framework, all tracked together.
+- **CA-6(2) (partial):** a joint authorization involving authorizing officials from more than one organization, claimed for the systems that answer to more than one authority, as a system holding sensitive compartmented information and special access program data does. It is partial because the authorization acts remain the authorities' own; this outcome records the reciprocity and joint-authorization terms they agree.
+- **Declined:** CA-2(3) is held in full by the Compliance domain's Control Assessment Scheduling, which decides whether an external organization's assessment results substitute for the program's own; this outcome verifies a provider's authorization and responsibility split rather than adopting its assessment results. The AO's acceptance of inherited common controls is an element of CA-6 held by the sibling Authorization to Operate (ATO) Process, and this outcome supplies what that acceptance rests on.
+
+**Deployment Type:**
+
+- **Cloud, On-Premises, Hybrid, Cyber-Physical System (OT/ICS), Air-Gapped/Isolated:** inheritance from a cloud provider applies to the cloud and hybrid estate, but enterprise common controls and the cyber defense provider's services reach every environment, an isolated enclave and a control-system segment included.
+
+**Affected Components:**
+
+- **Compute, Storage/Database, Network Infrastructure, Identity Platform, Device/Workstation, Application/API, AI/ML System, OT/ICS Device:** every component class is listed because an inherited control can sit beneath any of them, and the inheritance most often left unverified is the cloud provider's physical and infrastructure layer beneath the program's compute and storage.
+
+**Security Impact:** High, since an inheritance nobody verified is a control nobody implements: the program assumes the provider covers it, the provider's responsibility matrix says otherwise, and the gap surfaces at assessment.
+
+#### GV-5.12.1: Provider Authorization Verification
+
+**Description:** Before inheriting any control, verify that the provider's offering holds a current authorization at the impact level the program requires, covering the specific services the program uses rather than the provider as a whole, and record the authorization, its level, and its expiry.
+
+**Control Type:** Documentation
+
+**Cross-Cutting Discipline:** None
+
+**Maturity Model:** Level 1 (Mandatory, required for ATO)
+
+**ConMon Activity:** Periodic (Event-Driven)
+
+**Level of Effort:** Low
+
+**Cost:** One-Time: Low; Recurring: Low
+
+**Time Estimation:** Short-term (1–3 months)
+
+**Supplemental Guidance:** This activity contributes to the outcome's SA-9 (partial) mapping. Authorizations attach to service offerings and impact levels rather than to providers, so a provider authorized at IL5 for its compute service may have no authorization for the analytics service an engineer added later, and the verification is done per service. For DoD cloud services this is the DoD provisional authorization at the required impact level; other frameworks name their own equivalents.
+
+#### GV-5.12.2: Customer Responsibility Matrix Integration into the SCTM
+
+**Description:** Bring each provider's customer responsibility matrix into the SCTM, recording every affected control as inherited, shared, or program-owned, and assign each shared and program-owned responsibility to the outcome that implements it.
+
+**Control Type:** Documentation
+
+**Cross-Cutting Discipline:** None
+
+**Maturity Model:** Level 1 (Mandatory, required for ATO)
+
+**ConMon Activity:** Periodic (Event-Driven)
+
+**Level of Effort:** Moderate
+
+**Cost:** One-Time: Moderate; Recurring: Low
+
+**Time Estimation:** Short-term (1–3 months)
+
+**Supplemental Guidance:** This activity contributes to the outcome's SA-9 (partial) mapping. Shared controls are where inheritance fails, since the provider implements part and the program the rest, and each side tends to read the matrix as placing the hard part on the other. Assigning every shared responsibility to a named SABER outcome turns the matrix from a reference document into work the program has actually planned.
+
+#### GV-5.12.3: Provider Authorization Status Monitoring
+
+**Description:** Monitor each provider's authorization status, responsibility matrix revisions, and significant changes for as long as the program inherits from it, and route any change that affects an inherited control to the Security Impact Analysis (SIA).
+
+**Control Type:** Process
+
+**Cross-Cutting Discipline:** None
+
+**Maturity Model:** Level 1 (Mandatory, required for ATO)
+
+**ConMon Activity:** Periodic (Quarterly)
+
+**Level of Effort:** Low
+
+**Cost:** One-Time: Low; Recurring: Low
+
+**Time Estimation:** Short-term (1–3 months)
+
+**Supplemental Guidance:** This activity contributes to the outcome's SA-9 (partial) mapping for the monitoring element. A provider's authorization can lapse, be reduced in scope, or carry new conditions without anything changing inside the program, and the program's own authorization silently inherits whatever happened, which is why the change goes through the same significance determination an internal change would.
+
+#### GV-5.12.4: Reciprocity and Joint Authorization Terms
+
+**Description:** Where the program accepts another authority's authorization or the system answers to more than one authority, record the terms on which each authority accepts the other's decisions, which overlays and conditions each imposes, and how a change approved by one reaches the other.
+
+**Control Type:** Documentation
+
+**Cross-Cutting Discipline:** None
+
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+
+**ConMon Activity:** Periodic (Event-Driven)
+
+**Level of Effort:** Moderate
+
+**Cost:** One-Time: Low; Recurring: Low
+
+**Time Estimation:** Short-term (1–3 months)
+
+**Supplemental Guidance:** This activity carries the outcome's CA-6(2) (partial) mapping. It is Level 2 because most programs answer to one authority, but for a system holding both sensitive compartmented information and special access program data it is mandatory, since each authority can otherwise approve a change the other never saw. Recording the terms once, before the first change tests them, is what keeps reciprocity from being renegotiated with every package.
 

@@ -2,7 +2,7 @@
 
 [![SABER Quarto Export](https://github.com/jessestarkey/saber-framework/actions/workflows/build-quarto.yml/badge.svg)](https://github.com/jessestarkey/saber-framework/actions/workflows/build-quarto.yml)
 
-Source for the **Security Architecture & Baseline Engineering Reference (SABER) Framework**, a security architecture and design framework for DoW programs operating under the Joint Special Access Program Implementation Guide (JSIG). It translates JSIG's tailored requirements into an implementable security architecture, organized around the POMAV model (Protect, Operate, Manage, Automate, Visualize).
+Source for the **Security Architecture & Baseline Engineering Reference (SABER) Framework**, a security architecture and design framework for DoW programs operating in IL5, IL6, and higher classification environments, whether authorized under DoD RMF (DoDI 8510.01), the Joint Special Access Program Implementation Guide (JSIG), or ICD 503. It translates a program's AO-approved, NIST SP 800-53 Rev 5 requirements into an implementable security architecture, organized around the POMAV model (Protect, Operate, Manage, Automate, Visualize).
 
 This is a documentation-only repository. There is no application code; the only build step is the Quarto workflow described below, which renders the markdown source into a PDF and DOCX book.
 

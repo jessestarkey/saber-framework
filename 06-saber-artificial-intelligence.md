@@ -163,7 +163,7 @@ This activity is Level 1, where the Application domain's equivalent questionnair
 
 **Supplemental Guidance:** This activity carries the risk-management-integration dimension of the outcome's SA-3 (partial) mapping, being the first point at which the program's risk management process engages a specific ML use case rather than the ML program in general. Two authorities are deliberately left outside it.
 
-CA-6 is not claimed, on the reasoning the Application domain's Intake Review and Onboarding Approval records: admitting a use case into the lifecycle is not an authorization to operate, which remains the AO's under the RMF and JSIG process the introduction's Relationship to RMF section describes. Neither is this activity the governance review board's approval decision, which belongs to the Manage pillar's AI/ML Governance Review Board and its Use-Case Review/Approval Workflow, adjudicated against a tier assigned by the criteria AI/ML Use Case Inventory (risk tiering) defines.
+CA-6 is not claimed, on the reasoning the Application domain's Intake Review and Onboarding Approval records: admitting a use case into the lifecycle is not an authorization to operate, which remains the AO's under the authorization process the introduction's Relationship to RMF section describes. Neither is this activity the governance review board's approval decision, which belongs to the Manage pillar's AI/ML Governance Review Board and its Use-Case Review/Approval Workflow, adjudicated against a tier assigned by the criteria AI/ML Use Case Inventory (risk tiering) defines.
 
 What is built here is the submission, the routing, and the hold: every use case reaching that board through one path, in a form it can tier, and nothing proceeding to data engineering while the decision is outstanding. Review turnaround is the design constraint that decides whether the path is used, since a board that answers in weeks is one teams route around by prototyping first and submitting afterward, which is the exact failure this outcome exists to prevent.
 
@@ -223,7 +223,7 @@ Carrying the answers forward is what lets Privacy Requirement Derivation from Da
 
 **Cross-Cutting Discipline:** None
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Periodic (Event-Driven)
 
@@ -269,7 +269,7 @@ The technique named here is applied by the Data Engineering capability, so a par
 
 **Cross-Cutting Discipline:** None
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Periodic (Event-Driven)
 
@@ -511,7 +511,7 @@ Requests and their dispositions are tracked in the same record the sibling ISSE 
 
 **Cross-Cutting Discipline:** None
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Periodic (Event-Driven)
 
@@ -533,7 +533,7 @@ Naming the approved distribution path matters as much as naming the publisher, b
 
 **Cross-Cutting Discipline:** Automate
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Continuous
 
@@ -596,7 +596,7 @@ Serialization format is a related exposure the hash does not address, since a ch
 
 **Cross-Cutting Discipline:** None
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Periodic (Event-Driven)
 
@@ -664,7 +664,7 @@ What a completed model must contain carries more weight than which taxonomy is n
 
 **Cross-Cutting Discipline:** None
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Periodic (Event-Driven)
 
@@ -686,7 +686,7 @@ Where an ML system is a component of a larger application, this model is reviewe
 
 **Cross-Cutting Discipline:** None
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Periodic (Event-Driven)
 
@@ -774,7 +774,7 @@ Linking the assessment to the model registry entry is what the Artificial Intell
 
 **Cross-Cutting Discipline:** None
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Periodic (Event-Driven)
 
@@ -796,7 +796,7 @@ Reviewing the diagram against the fielded system rather than the design intent i
 
 **Cross-Cutting Discipline:** None
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Continuous
 
@@ -849,7 +849,7 @@ Data Engineering is where the decisions the preceding capability recorded stop b
 
 **Cross-Cutting Discipline:** Automate
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Continuous
 
@@ -1009,7 +1009,7 @@ Class distribution deviation is the cheapest of the three signals and the one mo
 
 **Cross-Cutting Discipline:** Automate
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Continuous
 
@@ -1031,7 +1031,7 @@ Free text, imagery, and audio are where detection degrades: pattern matching fin
 
 **Cross-Cutting Discipline:** None
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Periodic (Quarterly)
 
@@ -1076,7 +1076,7 @@ Broad exploratory access for the data science team is the failure this addresses
 
 **Cross-Cutting Discipline:** Automate
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Continuous
 
@@ -1311,7 +1311,7 @@ It is tagged Automate because the digest and signature are produced as a step of
 
 **Cross-Cutting Discipline:** Automate
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Continuous
 
@@ -1639,7 +1639,7 @@ Detection thresholds are set against what a run actually needs to fetch, which i
 
 **Cross-Cutting Discipline:** Automate
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Continuous
 
@@ -1659,7 +1659,7 @@ Detection thresholds are set against what a run actually needs to fetch, which i
 
 **Cross-Cutting Discipline:** None
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Periodic (Quarterly)
 
@@ -1704,7 +1704,7 @@ The accepted-finding baseline is versioned with the ruleset so that an accepted 
 
 **Cross-Cutting Discipline:** Automate
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Continuous
 
@@ -1856,7 +1856,7 @@ Scanning inside archives and sharded checkpoints matters for the same reason, si
 
 **Cross-Cutting Discipline:** Automate
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Continuous
 
@@ -1901,7 +1901,7 @@ Refusal is the default rather than a warning an engineer can acknowledge, and a 
 
 **Cross-Cutting Discipline:** Automate
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Continuous
 
@@ -2055,7 +2055,7 @@ Platform upgrades are the trigger to re-run rather than program releases, since 
 
 **Cross-Cutting Discipline:** None
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Periodic (Event-Driven)
 
@@ -2327,7 +2327,7 @@ Revocation deserves a decided answer before the first signature is issued, becau
 
 **Cross-Cutting Discipline:** Automate
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Continuous
 
@@ -2372,7 +2372,7 @@ Binding the signature to the run record is what makes verification useful to the
 
 **Cross-Cutting Discipline:** Automate
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Continuous
 
@@ -2508,7 +2508,7 @@ The review is a targeted look at the sequences the outcome names rather than a r
 
 **Cross-Cutting Discipline:** Automate
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Continuous
 
@@ -2575,7 +2575,7 @@ Escalation into the program's incident response process is the part worth decidi
 
 **Cross-Cutting Discipline:** Automate
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Continuous
 
@@ -2664,7 +2664,7 @@ Scoping the credential to the run rather than to the pipeline is what makes the 
 
 **Cross-Cutting Discipline:** None
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Continuous
 
@@ -3081,8 +3081,8 @@ A recovered record is a disclosure event and not only a test result: it is handl
 
 **NIST Control Mapping:**
 
-- **SA-11(5) (partial):** claimed as a second subject slice, split from the Application domain's Penetration Testing, which holds the enhancement for the commissioned human-led testing of the fielded application, and the two are tracked together; the split follows the same subject-based pattern the framework already applies to SA-11(1), SA-11(2), SA-11(6), and SA-11(8) across the Application and ML domains, with the trained model and its serving scaffolding as the target here rather than an application and the interfaces it exposes.
-- **Declined:** CA-8(2) was considered at length and is deliberately not claimed, and the reasoning is recorded because the case for claiming it is genuine rather than nominal. AI red teaming as NIST's AI Risk Management Framework and current test and evaluation practice describe it is a distinct discipline from the enterprise adversary emulation Penetration Testing had in view when it declined the enhancement: it is a human-led probe of a model's behavior across jailbreak, injection, evasion, and misuse vectors in combination, it measures no SOC and produces no dwell-time figure, so the subject that outcome reserved to the Operate pillar is not the subject here, and the enhancement's own control language, simulating adversary attempts to compromise systems under rules of engagement, is met on its face. Three considerations decide against it anyway. The enhancement's discussion scopes it to a comprehensive assessment of an organization's security and privacy posture and its ability to implement effective cyber defenses, naming social engineering and physical vectors alongside technical ones, which is an assessment of the defending organization rather than of a component's behavior, and nothing in this outcome reaches it. Penetration Testing's reservation named a holding pillar rather than an unmet mechanism, which is a materially different kind of reservation from the one On-Device Extraction Resistance closed under SC-39(1), where the declining outcome had named the specific mechanism that would close it; a claim reserved for another pillar's subject is not the ML domain's to reallocate. And that reservation has since been taken up: the Operate pillar's Adversary Emulation and Detection Validation holds CA-8(2) full, claimed there by prior reservation from Penetration Testing, so a claim here would contest an allocated slice rather than open an uncontested one, which is precisely the collision the Control Mapping Methodology's disjoint-slice discipline exists to prevent. The consequence is recorded rather than left implicit: that outcome scopes itself to whether the program's detections fire against the tradecraft its threat model names, so where the tailored baseline includes CA-8(2), the enhancement's model-behavior dimension, a human-led probe of a fielded model's jailbreak, injection, evasion, and misuse surface in combination, is covered by no claimant and is carried as a live gap under the Control Mapping Methodology's gap identification step rather than absorbed into either outcome's claim. The CA-8 base is unavailable in any case, Penetration Testing holding it full, and CA-8(1) is not joined because the independence this outcome's scoping activity establishes is asserted under SA-11(5)'s depth-and-coverage framing rather than under an assessment-family independence requirement. CA-2(2) was also examined, its specialized-assessment list naming malicious user testing, and it is not opened here because the CA-2 family is already allocated across the Manage pillar, its elements split between the Risk domain's Security Assessment Plan and Security Assessment Report (SAR) and the Compliance domain's Control Assessment Scheduling and Annual Security Review, the last of which holds CA-2(2) full and records this outcome's declination from its own side; which specialized assessments the program folds into a control assessment, and how often, is that capability's determination rather than a Protect-pillar testing outcome's.
+- **SA-11(5) (partial):** claimed as a second subject slice, split from the Application domain's Penetration Testing, which holds the enhancement for the commissioned human-led testing of the fielded application, and the two are tracked together; the split follows the same subject-based pattern the framework already applies to SA-11(1), SA-11(2), SA-11(6), and SA-11(8) across the Application and Artificial Intelligence domains, with the trained model and its serving scaffolding as the target here rather than an application and the interfaces it exposes.
+- **Declined:** CA-8(2) was considered at length and is deliberately not claimed, and the reasoning is recorded because the case for claiming it is genuine rather than nominal. AI red teaming as NIST's AI Risk Management Framework and current test and evaluation practice describe it is a distinct discipline from the enterprise adversary emulation Penetration Testing had in view when it declined the enhancement: it is a human-led probe of a model's behavior across jailbreak, injection, evasion, and misuse vectors in combination, it measures no SOC and produces no dwell-time figure, so the subject that outcome reserved to the Operate pillar is not the subject here, and the enhancement's own control language, simulating adversary attempts to compromise systems under rules of engagement, is met on its face. Three considerations decide against it anyway. The enhancement's discussion scopes it to a comprehensive assessment of an organization's security and privacy posture and its ability to implement effective cyber defenses, naming social engineering and physical vectors alongside technical ones, which is an assessment of the defending organization rather than of a component's behavior, and nothing in this outcome reaches it. Penetration Testing's reservation named a holding pillar rather than an unmet mechanism, which is a materially different kind of reservation from the one On-Device Extraction Resistance closed under SC-39(1), where the declining outcome had named the specific mechanism that would close it; a claim reserved for another pillar's subject is not the Artificial Intelligence domain's to reallocate. And that reservation has since been taken up: the Operate pillar's Adversary Emulation and Detection Validation holds CA-8(2) full, claimed there by prior reservation from Penetration Testing, so a claim here would contest an allocated slice rather than open an uncontested one, which is precisely the collision the Control Mapping Methodology's disjoint-slice discipline exists to prevent. The consequence is recorded rather than left implicit: that outcome scopes itself to whether the program's detections fire against the tradecraft its threat model names, so where the tailored baseline includes CA-8(2), the enhancement's model-behavior dimension, a human-led probe of a fielded model's jailbreak, injection, evasion, and misuse surface in combination, is covered by no claimant and is carried as a live gap under the Control Mapping Methodology's gap identification step rather than absorbed into either outcome's claim. The CA-8 base is unavailable in any case, Penetration Testing holding it full, and CA-8(1) is not joined because the independence this outcome's scoping activity establishes is asserted under SA-11(5)'s depth-and-coverage framing rather than under an assessment-family independence requirement. CA-2(2) was also examined, its specialized-assessment list naming malicious user testing, and it is not opened here because the CA-2 family is already allocated across the Manage pillar, its elements split between the Risk domain's Security Assessment Plan and Security Assessment Report (SAR) and the Compliance domain's Control Assessment Scheduling and Annual Security Review, the last of which holds CA-2(2) full and records this outcome's declination from its own side; which specialized assessments the program folds into a control assessment, and how often, is that capability's determination rather than a Protect-pillar testing outcome's.
 
 **Deployment Type:**
 
@@ -3241,7 +3241,7 @@ Certification to Field converts the evidence the preceding capabilities produced
 
 **Cross-Cutting Discipline:** None
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Periodic (Event-Driven)
 
@@ -3263,7 +3263,7 @@ The completeness half is mechanically checkable against that manifest and the ac
 
 **Cross-Cutting Discipline:** None
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Periodic (Event-Driven)
 
@@ -3349,7 +3349,7 @@ Where the card is accepted with a caveat the caveat becomes a condition on the r
 **NIST Control Mapping:**
 
 - **SA-11(5) (partial):** claimed as a third slice of the enhancement, joined with the Application domain's Penetration Testing, which holds it for the commissioned human-led testing of the fielded application, and with Validation and Continuous Delivery's Red Teaming, which holds it for the exercise against the model and for the corrective action the exercise itself drives; all three are tracked together. The split from Red Teaming is the one worth being precise about, because both outcomes touch remediation: that outcome works alongside the red team, converts findings into tracked items, and validates a fix by having the team re-execute the original path and a variant of it, which is the same shape as Penetration Testing's Findings Remediation Tracking and Validation and Retest/Closure Verification activities in the Application domain. This outcome performs none of that: it arrives one capability later, at the point of fielding, and audits whether the disposition state those activities produced is a state the certification decision can rest on, which is a review of the record rather than a continuation of the engagement. A finding whose closure evidence is a written description rather than a failed reproduction is rejected here for the reason Retest/Closure Verification recorded from its own side, that a closure record naming no attempt and no result is an assertion.
-- **Declined:** CA-8 and CA-8(2) are not reopened, Penetration Testing holding the base full and Red Teaming having recorded at length why the red-team enhancement is not the ML domain's to claim, and nothing about signing off on findings changes that reasoning. RA-7 is not claimed for the acceptances this outcome produces: they are recorded through Risk Acceptance and Approval Log, which holds that slice for every gate in this capability rather than letting each gate keep its own register.
+- **Declined:** CA-8 and CA-8(2) are not reopened, Penetration Testing holding the base full and Red Teaming having recorded at length why the red-team enhancement is not the Artificial Intelligence domain's to claim, and nothing about signing off on findings changes that reasoning. RA-7 is not claimed for the acceptances this outcome produces: they are recorded through Risk Acceptance and Approval Log, which holds that slice for every gate in this capability rather than letting each gate keep its own register.
 
 **Deployment Type:**
 
@@ -3573,7 +3573,7 @@ The score, its inputs, and the threshold in force are written with the model ver
 
 **Cross-Cutting Discipline:** Automate
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Continuous
 
@@ -3843,7 +3843,7 @@ Components the program did not author are the ones to enumerate deliberately, si
 
 **Cross-Cutting Discipline:** Automate
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Continuous
 
@@ -4028,7 +4028,7 @@ Retraining makes that second half harder to sustain than it is for a one-time bu
 
 **Cross-Cutting Discipline:** Automate
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Continuous
 
@@ -4264,7 +4264,7 @@ A reinstatement path has to exist and be written down, because the alternative i
 
 **Cross-Cutting Discipline:** None
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Periodic (Event-Driven)
 
@@ -4400,7 +4400,7 @@ Documents already in the index deserve rescreening on change, since the ordinary
 
 **Cross-Cutting Discipline:** None
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Continuous
 
@@ -4532,7 +4532,7 @@ The output-token or generation-length ceiling belongs here rather than with the 
 
 **Cross-Cutting Discipline:** Automate
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Continuous
 
@@ -4554,7 +4554,7 @@ Defining the safe default is the substantive part rather than the check itself: 
 
 **Cross-Cutting Discipline:** Automate
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Continuous
 
@@ -4602,7 +4602,7 @@ Marking-based detection is the case that behaves differently from ordinary DLP, 
 
 **Cross-Cutting Discipline:** Automate
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Continuous
 
@@ -4694,7 +4694,7 @@ Network egress policy and mounted filesystem scope are what have to be defined p
 
 **Cross-Cutting Discipline:** Automate
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Continuous
 
@@ -4716,7 +4716,7 @@ Redaction has to happen before the request leaves the boundary rather than befor
 
 **Cross-Cutting Discipline:** Automate
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Continuous
 
@@ -4802,7 +4802,7 @@ Its cadence is quarterly with an event-driven trigger on any of those three chan
 
 - **CM-3 (partial):** claimed as a fourth disjoint asset-class slice of the review, approve, disapprove, document, and test clauses the framework already divides by asset scope: the Device and Infrastructure domain's Asset Lifecycle Change Control holds the slice for compute, storage, and platform-service assets, the Network and Environment domain's Network Resource Configuration Governance holds the slice for network resources, and the Manage pillar's Configuration Control Board holds the coordination-and-oversight clause across all three; what this outcome adds is the same review-and-approval discipline applied to the system prompt as its own asset class, a configuration artifact none of the other three reaches, and the Configuration Control Board's coordination clause extends to this outcome's changes on the same basis it already extends to the other two. The claim is deliberately distinct from the Validation and Continuous Delivery capability's Jailbreak Testing and Prompt Injection Testing: those measure a candidate model's own resistance to instructions that defeat its alignment as a condition of certification, exercised against a maintained technique corpus, while this outcome governs the prompt as a configuration artifact and invokes those same suites, scoped to the specific change, as its own pre-deployment gate rather than re-implementing an attack corpus. It is likewise distinct from Content Filtering and Input Validation, which act on the request and response crossing the serving boundary at runtime; a prompt an adversary never has to bypass because it never constrained the model to begin with is a gap neither of those outcomes can see, which is why the defense this outcome contributes to is multiple layers rather than one.
 - **CM-2(2) (partial):** claimed as a disjoint slice of the automated-currency-and-availability enhancement, split by artifact class from Secure Configurations' Infrastructure-as-Code (IaC) Templates, which holds it for infrastructure definitions, and from Experiment Tracking and Reproducibility and Reproducibility Controls, which hold it for training-run configurations; a system prompt is neither infrastructure nor a training-time value, and nothing else in the framework maintains its currency in a version-controlled repository.
-- **CM-4 (partial):** claimed as a fourth disjoint slice of the same asset-scope split CM-3 follows, alongside the Device and Infrastructure domain's Asset Lifecycle Change Control, which is revised to partial rather than full now that this outcome opens a disjoint asset class the security-impact-analysis obligation also has to reach; a prompt change's impact is what capability it grants, what boundary it removes, and what it can be talked into disclosing, which is a different analysis from the blast-radius and control-implication questions Change Risk Assessment asks about a provisioned asset, even though both are performed under the same base control.
+- **CM-4 (partial):** claimed as a fourth disjoint slice of the same asset-scope split CM-3 follows, alongside the Device and Infrastructure domain's Asset Lifecycle Change Control, which is revised to partial rather than full now that this outcome opens a disjoint asset class the security-impact-analysis obligation also has to reach; a prompt change's impact is what capability it grants, what boundary it removes, and what it can be talked into disclosing, which is a different analysis from the blast-radius and control-implication questions Change Risk Assessment asks about a provisioned asset, even though both are performed under the same base control. The Authorization Management capability's Security Impact Analysis (SIA) holds the system-level slice above both, and a prompt change's security review is one of its inputs.
 
 **Deployment Type:**
 
@@ -4981,7 +4981,7 @@ It is event-driven because a mark is applied at each release rather than on a ca
 
 ### AI-8.12: On-Device Extraction Resistance
 
-**Description:** Fielding a model onto hardware an adversary can physically hold removes every assumption the rest of this capability rests on, since the host operating system, the filesystem, and the memory the model executes in are all under the holder's control. Deploy on-device inference inside a trusted execution environment or secure enclave so that the weights are decrypted and executed in hardware-isolated memory the host cannot read, and validate that a holder of the device cannot recover them from storage, from memory, or through the debug and side-channel paths the hardware exposes. On a device in an adversary's hands, software isolation is a request rather than a control, and physical protection of the device itself is the PSO's under JSIG rather than this outcome's, which assumes that protection has already failed.
+**Description:** Fielding a model onto hardware an adversary can physically hold removes every assumption the rest of this capability rests on, since the host operating system, the filesystem, and the memory the model executes in are all under the holder's control. Deploy on-device inference inside a trusted execution environment or secure enclave so that the weights are decrypted and executed in hardware-isolated memory the host cannot read, and validate that a holder of the device cannot recover them from storage, from memory, or through the debug and side-channel paths the hardware exposes. On a device in an adversary's hands, software isolation is a request rather than a control, and physical protection of the device itself is the PSO's rather than this outcome's, which assumes that protection has already failed.
 
 **NIST Control Mapping:**
 
@@ -5080,7 +5080,7 @@ The realistic finding is partial rather than binary, since a determined holder w
 
 **Cross-Cutting Discipline:** Automate
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Periodic (Event-Driven)
 
@@ -5102,7 +5102,7 @@ The manifest is the control for the reason Artifact Bundle Integrity Verificatio
 
 **Cross-Cutting Discipline:** Automate
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Continuous
 
@@ -5148,7 +5148,7 @@ Verifying at every load rather than once at import is what closes the interval i
 
 **Cross-Cutting Discipline:** Automate
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Continuous
 
@@ -5172,7 +5172,7 @@ A rollback path that accepts any earlier version is also a downgrade path, and a
 
 **Cross-Cutting Discipline:** Automate
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Continuous
 
@@ -5398,7 +5398,7 @@ Checking between cycles and not only at cycle start is the point of the cadence,
 
 **Cross-Cutting Discipline:** Automate
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Continuous
 
@@ -5575,7 +5575,7 @@ The failure classes divide cleanly by response: a refusal canary that now answer
 
 **Cross-Cutting Discipline:** Automate
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Continuous
 

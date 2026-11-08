@@ -80,11 +80,13 @@ The integration half is what makes the activity worth doing, since a label held 
 
 ### DA-1.2: Attribute-Based Data and Application Access Enforcement (ABAC)
 
-**Description:** Role membership alone cannot express a rule such as permitting cleared personnel on managed devices to read a specific program's controlled data, which is the class of rule classification labels exist to support. Stand up the attribute and policy schema, the decision point that evaluates it, and the enforcement points that consult that decision point on the program's data and application access paths, so an access request resolves against subject, resource, and environmental attributes instead of a static entitlement. Then test real classification-to-attribute cases against the deployed policy before it governs live access.
+**Description:** Role membership alone cannot express a rule such as permitting cleared personnel on managed devices to read a specific program's controlled data, which is the class of rule classification labels exist to support. Stand up the attribute and policy schema, the decision point that evaluates it, and the enforcement points that consult that decision point on the program's data and application access paths, so an access request resolves against subject, resource, and environmental attributes instead of a static entitlement. Then test real classification-to-attribute cases against the deployed policy before it governs live access, and in a classified environment extend the same decision point to clearance, compartment, and need-to-know attributes and to the flows between compartments.
 
 **NIST Control Mapping:**
 
 - **AC-3(13) (partial):** the second half of the joint the Identity domain's Adaptive, Risk-Based Access Control opened, whose guidance expressly reserves attribute-based enforcement at the data and application layers for this outcome while holding the identity-layer, access-time slice itself; the two are tracked together and neither is independently sufficient.
+- **AC-3(3) (partial):** the framework's first citation of the enhancement, for the non-discretionary classification and compartment rule Compartment Separation and Flow Enforcement applies, which no user or data owner can override. It is partial because it reaches the data and application access paths this outcome's enforcement points sit on rather than every object on the system.
+- **AC-4(1) (partial):** using the security attributes associated with information, its source, and its destination to enforce flow control between compartments and programs inside a single classification level, disjoint from the cross-domain flow enhancements Cross Domain Solution (CDS) Transfer Procedures claims for movement between classification levels.
 - **AC-16(7) (partial):** the consistent interpretation of those attributes across a distributed decision point and its enforcement points, the failure mode the enhancement exists to address being two enforcement points reading the same clearance attribute differently.
 - **AC-16(10) (partial):** the capability to define and change the types and values of attributes available for association, which is what the schema activity produces.
 - **AC-24 (partial), AC-24(1) (partial):** the framework's first citations of that control, claimed for the mechanism that applies an access control decision to each request before enforcement and for the transmission of the resulting authorization information to the components that enforce it: the decision-then-enforce split is the architecture this outcome is, and no other framework outcome describes it.
@@ -111,7 +113,7 @@ The integration half is what makes the activity worth doing, since a label held 
 
 **Cross-Cutting Discipline:** None
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Periodic (Annual)
 
@@ -135,7 +137,7 @@ The schema is versioned and its change process stated here because a policy set 
 
 **Cross-Cutting Discipline:** None
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Continuous
 
@@ -157,7 +159,7 @@ Decision logging is configured at deployment rather than added later, since an A
 
 **Cross-Cutting Discipline:** Automate
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Continuous
 
@@ -197,6 +199,50 @@ Deny cases are the ones worth writing first: a policy set is typically validated
 
 Testing runs against the deployed decision point rather than a local evaluator, because the discrepancy that matters is between the policy as written and the attributes the engine can actually resolve at request time.
 
+#### DA-1.2.5: Clearance, Compartment, and Need-to-Know Attribute Integration
+
+**Description:** Integrate each user's clearance level, compartment and program accesses, and need-to-know determinations from their authoritative records as subject attributes the policy decision point evaluates, and withdraw an attribute as soon as the record withdraws the access it represents.
+
+**Control Type:** Technical
+
+**Cross-Cutting Discipline:** None
+
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+
+**ConMon Activity:** Continuous
+
+**Level of Effort:** Moderate
+
+**Cost:** One-Time: Moderate; Recurring: Low
+
+**Time Estimation:** Short-term (1–3 months)
+
+**Supplemental Guidance:** This activity contributes to the outcome's AC-3(13) (partial) mapping. The authoritative records are the clearance and access records the PSO maintains, the Special Security Officer for sensitive compartmented information and the program's security officer for a special access program, and the SABER consumes them rather than managing them, personnel security being outside its scope.
+
+Withdrawal latency is the measure that matters: a read-in revoked in the access record but still present as an attribute for a day is a day of access the program can no longer justify, so the integration is event-driven from the source rather than synchronized on a schedule.
+
+#### DA-1.2.6: Compartment Separation and Flow Enforcement
+
+**Description:** Enforce classification and compartment policy as a non-discretionary rule no user or data owner can override, and block, or route for review, any flow that would move information into a compartment, program, or classification its labels do not permit.
+
+**Control Type:** Technical
+
+**Cross-Cutting Discipline:** Automate
+
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+
+**ConMon Activity:** Continuous
+
+**Level of Effort:** High
+
+**Cost:** One-Time: Moderate; Recurring: Moderate
+
+**Time Estimation:** Medium-term (3–6 months)
+
+**Supplemental Guidance:** This activity carries the outcome's AC-3(3) (partial) and AC-4(1) (partial) mappings, and it is tagged Automate because the rule is enforced by the decision and enforcement points on every request rather than by a reviewer. Movement between classification levels is not handled here: it goes through the Network and Environment domain's Cross Domain Solution (CDS) Transfer Procedures, and this activity's job inside one classification level is to keep compartments and programs apart.
+
+Aggregation is the case a per-object rule misses, a set of individually releasable items that together reveal compartmented information, and where the program's classification guidance identifies such combinations they are written into the policy rather than left to the judgment of whoever assembles the set.
+
 ### DA-1.3: Data Provenance and Lineage Verification
 
 **Description:** A record's trustworthiness is a property of where it came from and what happened to it in transit, and neither is recoverable after the fact unless it was captured at ingest. Establish origin tracking for every external and internal feed the program ingests, capture provenance and transformation metadata as an append-only record the pipelines producing it cannot rewrite, and verify that record at the points where data is consumed rather than only where it arrives. This is the chain of custody other domains inherit rather than reconstruct, the Artificial Intelligence domain's Scoping, Requirements, and Design capability among them, since a substituted or poisoned training set is an origin problem before it is a model problem.
@@ -231,7 +277,7 @@ Testing runs against the deployed decision point rather than a local evaluator, 
 
 **Cross-Cutting Discipline:** Automate
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Continuous
 
@@ -255,7 +301,7 @@ The Artificial Intelligence domain's Training Data Source Validation and Trust B
 
 **Cross-Cutting Discipline:** Automate
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Continuous
 
@@ -608,6 +654,7 @@ Expiration is worth configuring even where revocation exists, since a rights set
 - **SI-19(3) (partial):** the framework's first claimant of that enhancement, for the release act itself, the decision and documented basis on which a de-identified dataset is disclosed outside the program's control; nothing elsewhere in the framework claims this enhancement, since ML's outcomes govern data that is trained on or inferred against rather than handed to a recipient outside the program.
 - **SI-19(4) (partial):** claimed on the identical split as the base, for the removal, masking, or replacement of direct identifiers in a dataset bound for release rather than in a training corpus or an inference request.
 - **SI-19(8) (partial):** the motivated-intruder re-identification test performed against the released dataset, disjoint from the Artificial Intelligence domain's Privacy-Attack Testing, which holds the enhancement for the identical mechanism run against a trained model's weights; the split is by subject, a released dataset versus a model's memorized parameters, and the two claims are tracked together as the enhancement's complete coverage rather than read as competing, since between them every artifact this framework's programs disclose outside their own control, whether a dataset or a model, is tested against the same standard.
+- **AC-22 (full):** the framework's first citation of the control, carried by Publicly Accessible Content Review: designating who may post information publicly, training them, reviewing content before it is posted, and reviewing posted content for nonpublic information.
 - **Declined:** SI-19(6) is deliberately not claimed here even though differential privacy is among the available techniques in this outcome's description: where a program applies masking or generalization instead, no perturbation mechanism exists for the enhancement to attach to, and where a program does produce a released dataset through a differentially-private synthesis or query mechanism, that is a candidate for a future slice of the enhancement rather than one this outcome claims by default. AC-3(9) is not reopened either: Data Rights Management holds it for a released file where the receiving environment continues to enforce a rights decision after disclosure, whereas a de-identified dataset released under this outcome carries no persistent technical control, its protection consisting entirely of the transformation applied before release, which makes the two complementary release mechanisms for different classes of data rather than competing claims.
 
 **Deployment Type:**
@@ -679,9 +726,29 @@ A successful re-identification is a release-blocking finding rather than an advi
 
 Results are read independently of Privacy-Attack Testing's membership-inference and inversion findings, since a released dataset and a trained model fail differently and a weakness in one is not evidence about the other, though a program releasing both a dataset and a model derived from the same corpus benefits from running both suites before either is disclosed.
 
+#### DA-1.7.3: Publicly Accessible Content Review
+
+**Description:** Designate the individuals authorized to post information to publicly accessible systems, review proposed content for nonpublic information before it is posted, and review posted content periodically, removing anything nonpublic that is found.
+
+**Control Type:** Process
+
+**Cross-Cutting Discipline:** None
+
+**Maturity Model:** Level 1 (Mandatory, required for ATO)
+
+**ConMon Activity:** Periodic (Event-Driven)
+
+**Level of Effort:** Low
+
+**Cost:** One-Time: Low; Recurring: Low
+
+**Time Estimation:** Short-term (1–3 months)
+
+**Supplemental Guidance:** This activity carries the outcome's AC-22 (full) mapping. Many classified programs publish nothing and tailor this activity out, which is the right disposition when it is true, but a program with any public presence, a recruiting page or a released dataset, needs the review, and the release review this outcome already performs for datasets is the natural place for it.
+
 ### DA-1.8: Media Protection Policy and Procedures
 
-**Description:** Physical media is the one data path that leaves the program without traversing a network, and it is governed by procedure and marking rather than by anything a policy engine evaluates. Establish the marking and labeling conventions that make a piece of media's classification legible on sight, the handling, storage, and transport controls that govern removable media moving in and out of controlled areas, and the sanitization and destruction procedures applied when media is reused, transferred, or retired. These procedures attach to the physical article rather than to the data services the rest of this capability addresses, and what is defined here is the system-side procedure the ISSE is accountable for rather than the physical security and personnel controls the PSO owns around media under JSIG.
+**Description:** Physical media is the one data path that leaves the program without traversing a network, and it is governed by procedure and marking rather than by anything a policy engine evaluates. Establish the marking and labeling conventions that make a piece of media's classification legible on sight, the handling, storage, and transport controls that govern removable media moving in and out of controlled areas, and the sanitization and destruction procedures applied when media is reused, transferred, or retired. These procedures attach to the physical article rather than to the data services the rest of this capability addresses, and what is defined here is the system-side procedure the ISSE is accountable for rather than the physical security and personnel controls the PSO owns around media.
 
 **NIST Control Mapping:**
 
@@ -694,9 +761,9 @@ Results are read independently of Privacy-Attack Testing's membership-inference 
 - **MP-8 (partial):** the downgrading process this outcome's downgrading activity establishes, sanitizing or reclassifying media from a higher classification or sensitivity level for reuse or release at a lower one, a distinct action from the disposal and reuse-generally sanitization MP-6 addresses.
 - **MP-8(1) (partial):** documenting that process, its methods, and the tools used, carried by the same activity.
 - **MP-8(2) (partial):** the periodic testing of downgrading equipment and procedures, tracked jointly with the MP-6(2) equipment-testing claim above rather than as an independent second claim, on the reasoning that the same physical sanitization equipment ordinarily serves both destruction and downgrading.
-- **MP-8(4) (partial):** the classified-information downgrading case, the actual driver of this activity on a multi-enclave JSIG/SAP program.
+- **MP-8(3) (partial):** the controlled unclassified information downgrading case, which an IL5 environment, holding CUI rather than classified information, meets whenever media leaves it for release or reuse at a lower designation.
+- **MP-8(4) (partial):** the classified-information downgrading case, the usual driver of this activity on a multi-enclave classified program.
 - **SI-12(3) (partial):** the disposal techniques applied to information itself, which both the Application domain's Registry Hygiene Report and the Artificial Intelligence domain's Model Registry Hygiene Report declined and identified as the Data domain's media and data disposal subject.
-- **Declined:** MP-8(3)'s controlled unclassified information case is declined, since this framework's programs are scoped to classified JSIG requirements first, and a program whose media never carries classified content downgrades CUI, where that occurs at all, under the same base MP-8 procedure without the enhancement-specific claim adding a mechanism this outline defines independently.
 
 **Deployment Type:**
 
@@ -801,13 +868,13 @@ Equipment used for degaussing or destruction is tested on a defined cadence unde
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's MP-8, MP-8(1), MP-8(2), and MP-8(4) mappings. Downgrading is a distinct action from the disposal or reuse-generally sanitization Media Sanitization and Destruction Procedures governs: that activity ends media's usable life inside its current classification, while this one moves media to a lower classification or sensitivity level and returns it to service there, which is the ordinary shape of a transfer between a SAP-unique enclave and a collateral SECRET environment or between a classified enclave and an unclassified or CUI-designated one on a multi-enclave program.
+**Supplemental Guidance:** This activity carries the outcome's MP-8, MP-8(1), MP-8(2), MP-8(3), and MP-8(4) mappings. Downgrading is a distinct action from the disposal or reuse-generally sanitization Media Sanitization and Destruction Procedures governs: that activity ends media's usable life inside its current classification, while this one moves media to a lower classification or sensitivity level and returns it to service there, which is the ordinary shape of a transfer between a SAP-unique enclave and a collateral SECRET environment or between a classified enclave and an unclassified or CUI-designated one on a multi-enclave program.
 
 MP-8(1) is carried by the same documentation requirement as the base claim, since the process, methods, and tools are recorded as one artifact rather than two.
 
 MP-8(2) is claimed jointly with the equipment testing Media Sanitization and Destruction Procedures already performs under MP-6(2) rather than as an independent second claim, on the reasoning that a program's degaussing and wipe equipment is ordinarily the same equipment whether the action taken is destruction or downgrading; where a program fields dedicated downgrading-only equipment, the test cadence is extended to cover it explicitly rather than assumed to be covered.
 
-MP-8(4) is claimed partial for the classified-information case, which is the actual driver of this activity on a multi-enclave JSIG/SAP program; MP-8(3)'s controlled unclassified information case is declined for the reasoning the outcome-level guidance records.
+MP-8(4) is claimed partial for the classified-information case, the usual driver on a multi-enclave classified program, and MP-8(3) for the controlled unclassified information case an IL5 environment meets when media leaves it for release or reuse at a lower designation; the same procedure serves both, which is why neither is claimed in full.
 
 The approval and verification discipline mirrors MP-6(1)'s rather than reinventing one, because a downgrading action that fails is functionally a disclosure of the higher classification's content into the lower environment, the same failure mode sanitization guards against, only crossing a boundary rather than ending at a bin.
 
@@ -884,7 +951,7 @@ Provenance and audit records are scheduled deliberately long and inference and t
 
 **Cross-Cutting Discipline:** None
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Periodic (Annual)
 
@@ -1399,7 +1466,7 @@ Encryption is only ever as trustworthy as the module that performs it, the key i
 
 ### DA-3.1: FIPS 140 / Approved Cryptographic Module Baseline
 
-**Description:** Left to their own defaults, platforms negotiate whatever their oldest client still understands, and a library nobody constrained will happily sign with an algorithm deprecated a decade ago. Select the validated cryptographic modules the program is permitted to use, publish the approved algorithms, key lengths, and protocols for each cryptographic use the program has (data at rest, data in transit, and key management), and find and retire the usages that fall outside them. This baseline is the single source every other outcome that encrypts, signs, or authenticates draws its algorithm choices from rather than deciding for itself.
+**Description:** Left to their own defaults, platforms negotiate whatever their oldest client still understands, and a library nobody constrained will happily sign with an algorithm deprecated a decade ago. Select the validated cryptographic modules the program is permitted to use, publish the approved algorithms, key lengths, and protocols for each cryptographic use the program has (data at rest, data in transit, and key management), including the NSA-approved cryptography classified data requires, and find and retire the usages that fall outside them. This baseline is the single source every other outcome that encrypts, signs, or authenticates draws its algorithm choices from rather than deciding for itself.
 
 **NIST Control Mapping:**
 
@@ -1489,6 +1556,28 @@ It is not tagged Automate because what is produced is the baseline and its confi
 Its highest-yield findings are rarely the services someone configured deliberately: they are the vendor appliance, the embedded library, and the internal test endpoint that were never in anyone's scope, which is why the scan runs against the estate rather than against a maintained list of in-scope systems.
 
 Findings it cannot remediate become the exception population the baseline's exception path governs, and that population is also the starting inventory the sibling Post-Quantum Cryptography Readiness works from.
+
+#### DA-3.1.4: NSA-Approved Cryptography for Classified Data
+
+**Description:** Identify every cryptographic use that protects classified information and require NSA-approved cryptography for each, whether a Type 1 product or a Commercial Solutions for Classified (CSfC) layered solution built to an NSA-published capability package, in place of validated commercial modules alone.
+
+**Control Type:** Technical
+
+**Cross-Cutting Discipline:** None
+
+**Maturity Model:** Level 1 (Mandatory, required for ATO)
+
+**ConMon Activity:** Periodic (Event-Driven)
+
+**Level of Effort:** Moderate
+
+**Cost:** One-Time: High; Recurring: Moderate
+
+**Time Estimation:** Medium-term (3–6 months)
+
+**Supplemental Guidance:** This activity contributes to the outcome's SC-13 (full) mapping: the control requires the type of cryptography each use demands, and for classified information national policy, CNSSP 15 among it, makes that NSA-approved cryptography, which FIPS 140 validation alone does not satisfy. The sibling activities still govern controlled unclassified information, an IL5 enclave's data among it, where validated commercial modules are the requirement.
+
+A CSfC solution is approved only as built to its capability package, so a deviation in layering, component selection, or key management is a change requiring approval rather than an implementation choice. Keying material for Type 1 products comes through NSA's key management infrastructure under the Key Management Plan (KMP) rather than from the program's own key infrastructure.
 
 ### DA-3.2: Post-Quantum Cryptography Readiness
 
@@ -1685,7 +1774,7 @@ Where that required protection level implies a dedicated hardware module, the ti
 
 **Cross-Cutting Discipline:** None
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Periodic (Event-Driven)
 
@@ -1707,7 +1796,7 @@ Backup and disaster recovery for the module deserve a decision at the same time,
 
 **Cross-Cutting Discipline:** None
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Periodic (Event-Driven)
 
@@ -1848,7 +1937,7 @@ Granularity is the decision to make deliberately, since one key per data class i
 
 **Cross-Cutting Discipline:** None
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Periodic (Annual)
 
@@ -2258,7 +2347,7 @@ Standing human access to a production vault is the assignment to eliminate first
 
 **Cross-Cutting Discipline:** None
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Periodic (Event-Driven)
 

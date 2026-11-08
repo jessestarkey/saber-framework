@@ -245,7 +245,7 @@ Marking the answers unverified on the record is what keeps a convenient early gu
 
 **Supplemental Guidance:** This activity carries the risk-management-integration dimension of the outcome's SA-3 (partial) mapping, being the first point at which the program's risk management process engages a specific project rather than the development process in general.
 
-Review turnaround is the design constraint that decides whether the front door is used: a decision returned in days is a step teams take, and one that takes weeks is an obstacle teams route around by starting work and asking afterward, which is the exact failure this outcome exists to prevent. Approval here admits a project into the lifecycle and is not an authorization decision, which remains the AO's under the RMF and JSIG process the introduction's Relationship to RMF section describes.
+Review turnaround is the design constraint that decides whether the front door is used: a decision returned in days is a step teams take, and one that takes weeks is an obstacle teams route around by starting work and asking afterward, which is the exact failure this outcome exists to prevent. Approval here admits a project into the lifecycle and is not an authorization decision, which remains the AO's under the authorization process the introduction's Relationship to RMF section describes.
 
 #### AP-1.2.4: Routing and Handoff to Downstream Security Work
 
@@ -479,7 +479,7 @@ What triage varies is how that requirement is met, sizing the review checkpoint,
 
 **Cross-Cutting Discipline:** None
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Periodic (Event-Driven)
 
@@ -547,7 +547,7 @@ Applicability is narrower than the outcome's Deployment Type suggests: an air-ga
 
 **Cross-Cutting Discipline:** None
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Periodic (Event-Driven)
 
@@ -677,6 +677,7 @@ Applicability is narrower than the outcome's Deployment Type suggests: an assist
 
 - **SA-15 (partial):** claimed for the documented development process the control's first element requires, specifically the standards a developer must follow and the tool options and tool configurations the build is required to use, of which the compiler and linker settings this outcome fixes are a literal instance. It is a fifth subject slice of a base control the framework already divides by what is being standardized: Application Threat Modeling holds the modeling methodology and the standard a completed model must meet, Policy-as-Code Evaluation holds the policy-authoring process, the Artificial Intelligence domain's AI Threat Modeling holds the ML threat taxonomy and its own completeness standard, that domain's Experiment Tracking and Reproducibility holds the experimentation standard, and this outcome holds how source is written and how it is compiled; a sixth slice is held by that same domain's Approved AI Component Catalog for the tool-options dimension applied to the AI-specific publisher, dataset, and library population this outcome's own catalog activity does not reach, a seventh by that domain's Model Optimization Governance for the set of optimization techniques the program permits applying to an already-certified model, and all seven are partial and tracked together.
 - **SI-16 (partial):** claimed for the production side of memory protection and disjoint from the enforcement side the Device and Infrastructure domain's Host Hardening and Integrity Protection holds through Exploit Protection: that activity turns the operating system's mitigations on across the fleet, while a binary compiled without position-independent code, relocation read-only, stack protectors, or control-flow instrumentation cannot be protected by a setting the host switches on, so the two are halves of one property and are tracked together; the base is cited because SI-16 has no enhancements in SP 800-53 Rev 5.
+- **SI-11 (full):** the framework's first citation of the control, carried by Error Handling and Message Disclosure: generating error messages that give users only the information they need, while revealing the detail operators need only to authorized personnel.
 - **Declined:** SA-4(3) was examined and is deliberately not claimed: its subject is what an acquisition contract requires of a developer, which is the Manage pillar's Contract Security Requirements clause library rather than the standard the program writes for its own engineers, and a program flowing this standard down to a performer does so through that outcome. SA-8 is not reopened either, the security-engineering-principles claim being held by Security Requirements Definition, and SA-15(5) is not claimed, attack surface reduction addressing thresholds on the interfaces a system exposes rather than the language constructs a developer may use.
 
 **Deployment Type:**
@@ -757,6 +758,26 @@ The catalog decays faster than the standard does, which is why the cadence is qu
 
 Where the program builds in a memory-safe language the applicable settings are narrower but not empty, since the runtime, its native extensions, and any linked system library still pass through a compiler the program controls. A target that cannot accept a setting is recorded as a deviation with its reason under the same waiver discipline Hardening Exception and Waiver Tracking applies to the container benchmark rather than silently dropped from the check. It is tagged Automate because the verification and the resulting build failure follow without a human inspecting each artifact.
 
+#### AP-2.2.4: Error Handling and Message Disclosure
+
+**Description:** Add error handling rules to the secure coding standard that return generic messages to users, log the diagnostic detail operators need where only authorized personnel can read it, and verify the rules in code review and testing.
+
+**Control Type:** Technical
+
+**Cross-Cutting Discipline:** None
+
+**Maturity Model:** Level 1 (Mandatory, required for ATO)
+
+**ConMon Activity:** Continuous
+
+**Level of Effort:** Low
+
+**Cost:** One-Time: Low; Recurring: Low
+
+**Time Estimation:** Short-term (1–3 months)
+
+**Supplemental Guidance:** This activity carries the outcome's SI-11 (full) mapping. Stack traces, query fragments, internal hostnames, and the difference between an unknown user and a wrong password are the disclosures to design out, since each tells an attacker something about the system that the legitimate user never needed. The detail is not discarded: it goes to the application's logs under the Detection domain's Application/API Logging, where it serves the people investigating the error.
+
 ### AP-2.3: SAST
 
 **Description:** SAST is the authoritative static analysis of the program's source, run inside the pipeline where its results are reproducible and its verdict can stop a build. Integrate the scanner into the CI workflow so that every commit and merge request is analyzed, tune the ruleset against the program's languages and frameworks until the output is credible enough to act on, and set the severity thresholds at which a build fails rather than warns. The retained results this outcome produces are the documented static code analysis the program's developer testing obligations rest on.
@@ -786,7 +807,7 @@ Where the program builds in a memory-safe language the applicable settings are n
 
 **Cross-Cutting Discipline:** Automate
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Continuous
 
@@ -872,7 +893,7 @@ It is tagged Automate because the gate blocks the build without a human deciding
 
 **Cross-Cutting Discipline:** Automate
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Continuous
 
@@ -938,7 +959,7 @@ Its value is that it prevents the exposure rather than detecting it, sparing the
 
 **Cross-Cutting Discipline:** Automate
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Continuous
 
@@ -1360,7 +1381,7 @@ It is Level 2 because a program whose application serves no externally hosted cl
 
 **Cross-Cutting Discipline:** None
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** One-Time
 
@@ -1382,7 +1403,7 @@ The record a review produces should state what was attempted and found sound as 
 
 **Cross-Cutting Discipline:** None
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Periodic (Annual)
 
@@ -1428,7 +1449,7 @@ Applicability is narrower than the outcome's Deployment Type suggests, since sub
 
 **Cross-Cutting Discipline:** None
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Continuous
 
@@ -1472,7 +1493,7 @@ Re-review closure is what distinguishes this from ordinary defect tracking, beca
 
 **Cross-Cutting Discipline:** Automate
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Continuous
 
@@ -1716,7 +1737,7 @@ Keyless, transparency-log-based signing of the Sigstore kind is the arrangement 
 
 **Cross-Cutting Discipline:** Automate
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Continuous
 
@@ -1826,7 +1847,7 @@ Alerting the consuming teams rather than only the platform team is what makes th
 
 **Cross-Cutting Discipline:** Automate
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Continuous
 
@@ -1889,7 +1910,7 @@ It is not tagged Automate because rule tuning and deviation adjudication are jud
 
 **Cross-Cutting Discipline:** Automate
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Continuous
 
@@ -2016,7 +2037,7 @@ It is Level 2 because the mandatory obligation is met by the default-deny valida
 
 **Cross-Cutting Discipline:** Automate
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Continuous
 
@@ -2124,7 +2145,7 @@ Testing a rule against inputs it should reject as well as inputs it should permi
 
 **Cross-Cutting Discipline:** Automate
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Continuous
 
@@ -2145,7 +2166,7 @@ An exception is scoped to a named artifact or workload and carries an expiration
 **NIST Control Mapping:**
 
 - **SA-11(2) (partial):** the enhancement is split across the framework by dimension, with Application Threat Modeling owning the threat modeling practice for conventional application software and the vulnerability analysis dimension held by the outcomes that execute what a model implies, API Security Testing through its Business Logic and Abuse Case Testing activity and the Artificial Intelligence domain's Training Pipeline Misuse/Abuse Case Testing. This outcome takes a narrower slice of the threat modeling dimension, claimed for keeping the model current as the system evolves, which is what makes the modeling obligation continuous rather than satisfied once at design review; three outcomes hold that dimension and are tracked together, this outcome and Application Threat Modeling alongside the Artificial Intelligence domain's AI Threat Modeling, and all five holders of the enhancement are tracked together before it can be treated as satisfied.
-- **Declined:** CM-4 is deliberately not claimed even though the diffing resembles a change impact analysis, because the framework scopes that control to Asset Lifecycle Change Control's full claim over pre-change security impact analysis for provisioned assets, and this outcome analyzes an application design rather than a change to a deployed resource.
+- **Declined:** CM-4 is deliberately not claimed even though the diffing resembles a change impact analysis, because the framework scopes that control to the pre-change security impact analysis Asset Lifecycle Change Control performs for provisioned assets and the Authorization Management capability's Security Impact Analysis (SIA) performs for the authorized system, and this outcome analyzes an application design rather than a change to a deployed resource or system.
 
 **Deployment Type:**
 
@@ -2233,7 +2254,7 @@ It is tagged Automate for the automatic evaluation and item creation; the re-rev
 
 **Cross-Cutting Discipline:** Automate
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Continuous
 
@@ -2521,7 +2542,7 @@ Federation with the identity platform is preferred over vault-issued tokens wher
 
 **Cross-Cutting Discipline:** None
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Continuous
 
@@ -2570,7 +2591,7 @@ Testing and Continuous Delivery begins where the build ends, with a finished art
 
 **Cross-Cutting Discipline:** Automate
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Continuous
 
@@ -2592,7 +2613,7 @@ Masking has to be irreversible in practice as well as in intent: a format-preser
 
 **Cross-Cutting Discipline:** None
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Periodic (Event-Driven)
 
@@ -2768,7 +2789,7 @@ Requirements that do not apply are dispositioned here with a written rationale r
 
 **Cross-Cutting Discipline:** Automate
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Continuous
 
@@ -2901,7 +2922,7 @@ Rate limiting is tested for engagement and for behavior on engagement, since a l
 
 **Cross-Cutting Discipline:** None
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Periodic (Event-Driven)
 
@@ -2915,7 +2936,7 @@ Rate limiting is tested for engagement and for behavior on engagement, since a l
 
 The recurring cases generalize across applications and are worth naming for that reason: a step skipped by requesting the one after it directly, a state transition performed twice concurrently so a balance, quota, or approval is consumed once and counted twice, an approval replayed after the condition it approved has changed, and a client-supplied value the server recomputes nowhere.
 
-Its relationship to Penetration Testing is coverage rather than duplication, since an annual engagement samples this class opportunistically inside a fixed budget while these cases are designed once from the program's own models and re-run whenever the workflow changes, which is why the cadence is event-driven rather than annual. It is not tagged Automate for the reason the framework excludes human-led analysis generally, the design of each case being the work even where a harness replays it, and it is Level 1 because the enhancement's testing obligation rests on it and no sibling activity discharges it.
+Its relationship to Penetration Testing is coverage rather than duplication, since an annual engagement samples this class opportunistically inside a fixed budget while these cases are designed once from the program's own models and re-run whenever the workflow changes, which is why the cadence is event-driven rather than annual. It is not tagged Automate for the reason the framework excludes human-led analysis generally, the design of each case being the work even where a harness replays it, and it is Level 2 because the enhancement it carries lies outside the Moderate reference baseline, though a program whose baseline includes that enhancement treats the activity as mandatory, since no sibling activity discharges the testing obligation.
 
 ### AP-3.5: Penetration Testing
 
@@ -2926,7 +2947,7 @@ Its relationship to Penetration Testing is coverage rather than duplication, sin
 - **CA-8 (full):** maps onto this outcome part for part: Penetration Test Scoping and Scheduling establishes the frequency and the systems tested, and the tracking and retest activities carry the corrective action the control's results are only useful through. The control is unclaimed elsewhere in the framework, so this outcome opens it cleanly rather than taking a slice. Findings enter the program's plan of action through the Manage pillar's Plan of Action and Milestones (POA&M) outcome rather than a register kept here, and a finding that cannot be remediated is dispositioned through the Exception and Risk Acceptance Workflow (Vulnerability and Patch Management).
 - **CA-8(1) (partial):** the requirement that the testing agent be independent of the organizations that built and operate the system, which the scoping activity establishes; the contractual mechanics of engaging an external assessor run through the Manage pillar's third-party and supply chain governance rather than being negotiated here.
 - **SA-11(5) (partial):** the developer penetration testing dimension, this outcome covering the testing the program commissions against the system it fields while the equivalent obligation on a performer for the software it delivers is flowed down contractually through the Manage pillar. It is one of three subject slices of the enhancement, the Artificial Intelligence domain's Red Teaming holding the exercise against the model and its serving scaffolding and its Red-Team Findings Sign-Off holding the disposition of what that exercise produced, and all three are tracked together.
-- **Declined:** CA-8(2) is deliberately not claimed, since a red team exercise is an adversary-emulation campaign measuring detection and response, which is the Operate pillar's subject rather than a scheduled assessment of an application, and CA-8(3) covers facility testing the PSO owns under JSIG.
+- **Declined:** CA-8(2) is deliberately not claimed, since a red team exercise is an adversary-emulation campaign measuring detection and response, which is the Operate pillar's subject rather than a scheduled assessment of an application, and CA-8(3) covers facility testing the PSO owns.
 
 **Deployment Type:**
 
@@ -2949,7 +2970,7 @@ Its relationship to Penetration Testing is coverage rather than duplication, sin
 
 **Cross-Cutting Discipline:** None
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Periodic (Annual)
 
@@ -2971,7 +2992,7 @@ The annual cadence is a floor rather than the plan, since a release that changes
 
 **Cross-Cutting Discipline:** None
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Periodic (Event-Driven)
 
@@ -3104,7 +3125,7 @@ Certification to Field is where the program decides whether a particular candida
 
 **Cross-Cutting Discipline:** Automate
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Continuous
 
@@ -3192,7 +3213,7 @@ The report is the evidence artifact an assessor asks for when the control questi
 
 **Cross-Cutting Discipline:** Automate
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Continuous
 
@@ -3348,7 +3369,7 @@ It is derived from the standards the program has already adopted, the hosting pl
 
 **Cross-Cutting Discipline:** Automate
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Continuous
 
@@ -3483,7 +3504,7 @@ Acceptances expire and are re-decided rather than inherited by the next release,
 
 **Cross-Cutting Discipline:** Automate
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Continuous
 
@@ -3777,7 +3798,7 @@ Escalation goes to the ISSM as well as the PMO ISSE because a milestone slip on 
 
 **Cross-Cutting Discipline:** Automate
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Continuous
 
@@ -3909,7 +3930,7 @@ Reporting what was removed matters as much as reporting what remains, because a 
 
 **Cross-Cutting Discipline:** Automate
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Continuous
 
@@ -3977,7 +3998,7 @@ The disposition that must never be available is closing a drift finding by updat
 
 **Cross-Cutting Discipline:** Automate
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Continuous
 
@@ -4047,7 +4068,7 @@ Access is scoped rather than open, because a complete, current, ranked list of w
 
 - **SA-11(6) (partial):** the completion of the forward reference API Security Testing makes: that outcome reviews the exposed interfaces a schema declares before deployment and defers the undeclared ones here. It is one of three slices of the enhancement, alongside that outcome and the Artificial Intelligence domain's Training Pipeline API/Interface Testing, which holds the training platform's control-plane interfaces, and all three are tracked together before the enhancement can be treated as satisfied.
 - **CM-7(1) (partial):** the identify-and-decide dimension alone, the review that finds an unnecessary interface and the determination of what becomes of it, on a surface disjoint from the two the enhancement's other independent claimants cover: the Device and Infrastructure domain's Unapproved Service Usage Monitoring and Alerting enumerates running services on agentable hosts against the permitted-service policy, and the Network and Environment domain's Insecure Services and Protocols observes protocols on the wire, while an undeclared HTTP route inside an authorized application, served by an authorized process over an approved protocol, is invisible to both and is exactly what this outcome identifies. The determination reached here is carried out somewhere else, and the enhancement's fourth claimant is where: the Network and Environment domain's Web Application Firewall holds CM-7(1) (partial) for the enforcement dimension through its API Gateway Runtime Policy Enforcement activity, which refuses traffic to any route this inventory does not list. Those two claims are one obligation on one surface split by function rather than a further surface split, so an assessor reads them as a pair, and the enhancement's four claimants are carried as a single group.
-- **Declined:** AC-3 and AC-6 are deliberately not claimed for the authentication and authorization method an inventory record carries, since the record names the mechanism the Identity domain establishes rather than establishing any of it, the same position API Security Testing takes, and the SC-5 family is not reopened for rate limiting, this outcome enumerating interfaces rather than bounding what may be sent to them. CM-8(4) is not claimed for the ownership field, the accountability enhancement being held full by Resource Tagging and Ownership Strategy, which the API record reconciles to rather than duplicating. AC-4 and its enhancements are not claimed either: the Network domain's data-flow claims govern flows between security domains, whereas this outcome's subject is which interfaces exist, who owns them, and whether they were ever declared.
+- **Declined:** AC-3 and AC-6 are deliberately not claimed for the authentication and authorization method an inventory record carries, since the record names the mechanism the Identity domain establishes rather than establishing any of it, the same position API Security Testing takes, and the SC-5 family is not reopened for rate limiting, this outcome enumerating interfaces rather than bounding what may be sent to them. CM-8(4) is not claimed for the ownership field, the accountability enhancement being held full by Resource Tagging and Ownership Strategy, which the API record reconciles to rather than duplicating. AC-4 and its enhancements are not claimed either: the Network and Environment domain's data-flow claims govern flows between security domains, whereas this outcome's subject is which interfaces exist, who owns them, and whether they were ever declared.
 
 **Deployment Type:**
 
@@ -4135,7 +4156,7 @@ An API whose authentication method is recorded as unknown is not an API with no 
 
 **Cross-Cutting Discipline:** Automate
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Continuous
 
@@ -4329,7 +4350,7 @@ Credit costs the program nothing and is most of what a researcher is working for
 
 **NIST Control Mapping:**
 
-- **CA-7(6) (partial):** ensuring the accuracy, currency, and availability of monitoring results through automated mechanisms, scoped to the evidence the Application domain's capabilities produce; the Manage pillar's Compliance Evidence Collection and Retention outcome aggregates this and the other pillars' feeds into the program-level repository and owns retention, and the two are tracked jointly. The control tagging performed here records which control an artifact was produced in support of, in the same design-intent sense the NIST Control Mapping field carries throughout the outline (the introduction's Design Intent vs. Compliance Evidence section); it does not make the artifact compliance evidence on its own, and the implementation statements, assessment results, and control status that constitute the evidentiary record remain in the separately maintained JSIG traceability artifact and the SSP this pipeline feeds.
+- **CA-7(6) (partial):** ensuring the accuracy, currency, and availability of monitoring results through automated mechanisms, scoped to the evidence the Application domain's capabilities produce; the Manage pillar's Compliance Evidence Collection and Retention outcome aggregates this and the other pillars' feeds into the program-level repository and owns retention, and the two are tracked jointly. The control tagging performed here records which control an artifact was produced in support of, in the same design-intent sense the NIST Control Mapping field carries throughout the outline (the introduction's Design Intent vs. Compliance Evidence section); it does not make the artifact compliance evidence on its own, and the implementation statements, assessment results, and control status that constitute the evidentiary record remain in the separately maintained requirements traceability artifact and the SSP this pipeline feeds.
 - **Declined:** CA-5 and PM-4 are not claimed, the plan of action being the Manage pillar's process with the application-layer STIG slice held by STIG Risk Tracking, and CA-7(1) is not claimed because collecting an artifact automatically is not an independent assessment of it. SI-12 is not claimed here either: the retention half of the evidence lifecycle belongs to the Manage pillar's repository, and the SI-12 slice this capability does hold is the registry housekeeping under Registry Hygiene Report.
 
 **Deployment Type:**
@@ -4353,7 +4374,7 @@ Credit costs the program nothing and is most of what a researcher is working for
 
 **Cross-Cutting Discipline:** Automate
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Continuous
 
@@ -4424,7 +4445,7 @@ The flow is one-way: a correction belongs in the system that produced the artifa
 **Deployment Type:**
 
 - **Cloud, On-Premises, Hybrid:** the rescan runs against the program's fielded application inventory wherever it operates.
-- **Air-Gapped/Isolated:** retained on the same terms as Dependency Review and Container Scanning — the scanner runs inside the enclave against a mirrored advisory feed, which makes the mirror's refresh cadence the operational constraint rather than applicability.
+- **Air-Gapped/Isolated:** retained on the same terms as Dependency Review and Container Scanning: the scanner runs inside the enclave against a mirrored advisory feed, which makes the mirror's refresh cadence the operational constraint rather than applicability.
 - **Cyber-Physical System (OT/ICS):** included on the same basis Dependency Review records: the mechanism re-scans a dependency manifest and the transitive graph behind it, which is the same object regardless of what the resulting software controls, so where the program fields control-system software through this pipeline its dependencies are monitored on the same terms as any other.
 
 **Affected Components:**

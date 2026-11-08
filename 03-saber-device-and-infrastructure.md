@@ -16,6 +16,7 @@ Before any baseline, monitoring, or protective control can be applied to an asse
 - **CM-8(1) (partial):** claimed alongside the base rather than left to it, and carried by Asset Inventory Record, whose record is updated as assets are provisioned, changed, and retired rather than reconstructed after the fact on a discovery cycle. It is a subject-split slice of an enhancement the framework already applies to narrower inventories, the Application domain's Application Registration and Inventory Logging and the Artificial Intelligence domain's Model Registration and Inventory Logging each holding CM-8(1) (partial) for the application and trained-model artifact classes; the slice claimed here is the compute, storage, and platform-service estate none of those artifact inventories covers and all of them sit on top of, so the enhancement is marked partial on the same asset-class basis as the base.
 - **CM-8(2) (partial):** carried by Asset Discovery, whose continuous scanning and agent reporting are the automated mechanism that keeps the inventory current, complete, and accurate. It splits by subject the same way CM-8(1) does, the Application domain's Deployment Inventory Report and the Artificial Intelligence domain's Model Registry Hygiene Report each holding CM-8(2) (partial) for the application and trained-model artifact classes. Neither this enhancement nor CM-8(1) is extended to the passive sibling outcome: its reconciliation runs on observed traffic rather than on an installation or removal event, and its currency is bounded by what a device happens to transmit rather than by an automated mechanism it controls.
 - **CM-8(3) (partial):** cited for the active, automated discovery of unmanaged or unauthorized components, and likewise partial because active scanning cannot reach OT network segments, where the same detection function is carried passively by that sibling outcome; the two are tracked jointly on CM-8(3) as well. This share is split internally between two activities working on different surfaces: Asset Discovery finds the asset that exists inside an account the program governs but was never recorded, while Unsanctioned Cloud Account and Landing-Zone Bypass Detection finds the account, subscription, or project that was never brought under governance in the first place and whose entire contents are therefore outside the reach of any discovery scoped to enrolled accounts. Both are needed, because a discovery mechanism can only enumerate what it has been pointed at, and the second failure mode is the one a cloud estate produces on its own as teams provision outside the sanctioned path.
+- **CM-10 (full):** the framework's first citation of the control, carried by Software License and Usage Restriction Tracking: using software in accordance with its license terms, tracking licensed quantities, and controlling peer-to-peer file sharing.
 
 **Deployment Type:**
 
@@ -129,6 +130,26 @@ Findings are dispositioned by bringing the account under landing-zone governance
 It is Level 2 because the underlying inventory and discovery obligations are mandatory while the consolidated visualization strengthens rather than establishes ATO posture.
 
 Because it queries records those activities already produce and stands up no collection of its own, its effort, cost, and calendar time sit a tier below Asset Inventory Record's, matching the reporting-layer estimates the configuration-compliance dashboards in Configuration Policy Orchestration carry.
+
+#### DI-1.1.5: Software License and Usage Restriction Tracking
+
+**Description:** Track the software in the asset inventory against its license terms and licensed quantities, prohibit or control peer-to-peer file sharing technology, and remove or license any usage the tracking finds outside its terms.
+
+**Control Type:** Process
+
+**Cross-Cutting Discipline:** None
+
+**Maturity Model:** Level 1 (Mandatory, required for ATO)
+
+**ConMon Activity:** Periodic (Quarterly)
+
+**Level of Effort:** Moderate
+
+**Cost:** One-Time: Low; Recurring: Moderate
+
+**Time Estimation:** Short-term (1–3 months)
+
+**Supplemental Guidance:** This activity carries the outcome's CM-10 (full) mapping. It draws its software list from the asset inventory this outcome maintains rather than from a separate license register, since a license tracker that disagrees with the inventory is tracking a different estate. Open source software has license terms too, and the obligation they impose, attribution and source disclosure among them, is tracked here alongside commercial entitlements.
 
 ### DI-1.2: OT/Legacy Passive Protocol-Aware Discovery
 
@@ -289,7 +310,7 @@ Recurring cost is Moderate because protocol-aware OT monitoring platforms typica
 
 **Cross-Cutting Discipline:** None
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Periodic (Event-Driven)
 
@@ -315,7 +336,7 @@ Record the two dates separately where the vendor publishes them separately, sinc
 
 **Cross-Cutting Discipline:** Automate
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Continuous
 
@@ -370,7 +391,7 @@ In cloud environments this is typically native tag policy applied as policy-as-c
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity is where the outcome's AC-6(1) (partial) mapping lands, authorizing the security organization's access to the security-relevant inventory, discovery, and tagging information while relying on the Identity pillar's access-management and RBAC machinery to enforce the grants rather than defining its own. Least-privilege scoping keeps read and audit access sufficient for monitoring the inventory without conferring administrative control over the tooling, and access is reviewed and re-granted as security-organization roles change.
+**Supplemental Guidance:** This activity is where the outcome's AC-6(1) (partial) mapping lands, authorizing the security organization's access to the security-relevant inventory, discovery, and tagging information while relying on the Identity domain's access-management and RBAC machinery to enforce the grants rather than defining its own. Least-privilege scoping keeps read and audit access sufficient for monitoring the inventory without conferring administrative control over the tooling, and access is reviewed and re-granted as security-organization roles change.
 
 #### DI-1.4.2: Operational Security Integration
 
@@ -424,7 +445,7 @@ Asset Lifecycle governs an asset from the moment it is provisioned through every
 
 **Cross-Cutting Discipline:** Automate
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Continuous
 
@@ -466,9 +487,9 @@ The secure defaults it enforces are the design decision documented in the CMP; t
 
 - **CM-3 (partial):** cited at the base because Change Approval Workflow and Emergency Change Process together constitute the review, approve, disapprove, document, and expedite-with-retrospective-review clauses of the change-control process for the program's compute, storage, and platform-service assets, with Post-Change Configuration Validation supplying the documented evidence that closes a change record; no other outcome in the framework contributes to that same set of clauses for this asset scope. The clause this outcome does not reach is the coordination and oversight of configuration change control activities through a configuration change control element that convenes at a defined frequency, which the Manage pillar's Configuration Control Board holds, coordinating across this outcome's asset scope, Network Resource Configuration Governance's disjoint network-resource scope, and the Artificial Intelligence domain's System Prompt Governance's disjoint prompt scope alike.
 - **CM-3(2) (full):** carried by Pre-Implementation Change Testing and Validation, which exercises and documents an approved change in a representative non-production environment before the implementation is finalized, matching the enhancement's own test-validate-document-before-finalizing sequence. Post-Change Configuration Validation is deliberately not the carrier: confirming after the fact that a change applied as intended and left the asset on its secure baseline is conformance checking against an already-implemented change, which contributes to the CM-3 base's documentation dimension rather than satisfying an enhancement whose whole point is that the testing precedes the change reaching production.
-- **CM-4 (partial):** a distinct base control rather than a CM-3 enhancement, cited at the base for Change Risk Assessment, which analyzes a proposed change's security impact prior to implementation for the program's compute, storage, and platform-service assets. It is revised from full to partial now that the Artificial Intelligence domain's System Prompt Governance opens a disjoint slice for the same base control over the system prompt as its own asset class, a change whose impact is what capability it grants or what boundary it removes rather than a blast-radius question about a provisioned resource.
+- **CM-4 (partial):** a distinct base control rather than a CM-3 enhancement, cited at the base for Change Risk Assessment, which analyzes a proposed change's security impact prior to implementation for the program's compute, storage, and platform-service assets. It is revised from full to partial now that the Artificial Intelligence domain's System Prompt Governance opens a disjoint slice for the same base control over the system prompt as its own asset class, a change whose impact is what capability it grants or what boundary it removes rather than a blast-radius question about a provisioned resource. The Authorization Management capability's Security Impact Analysis (SIA) holds a third, system-level slice, judging a change's impact on the authorization as a whole, and this outcome's analysis is one of its inputs.
 - **CM-4(1) (partial):** cited alongside CM-4 for Pre-Implementation Change Testing and Validation, since analyzing a change in a separate test environment before implementation is that enhancement's literal subject. It is partial because the analytical determination of a change's security impact remains Change Risk Assessment's under the CM-4 base, with the test environment supplying the empirical half rather than replacing the analysis.
-- **Declined:** CM-4(2), verification of the controls a change touched, is not claimed. The post-implementation confirmation this capability performs runs against the asset's secure baseline through Post-Change Configuration Validation rather than as a per-control verification of the security functions the change affected.
+- **Declined:** CM-4(2), verification of the controls a change touched, is not claimed here: the Authorization Management capability's Security Impact Analysis (SIA) holds it through its Post-Change Control Verification, while the post-implementation confirmation this capability performs runs against the asset's secure baseline through Post-Change Configuration Validation rather than as a per-control verification of the security functions the change affected.
 
 **Deployment Type:**
 
@@ -520,7 +541,7 @@ The secure defaults it enforces are the design decision documented in the CMP; t
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** The outcome's CM-4 (partial) mapping is the impact analysis performed before a change is implemented, scoped to the program's compute, storage, and platform-service assets and disjoint from the Artificial Intelligence domain's System Prompt Governance, which performs the same analysis over the system prompt as its own asset class; this activity's output is the risk input Change Approval Workflow weighs when approving or disapproving a change. It is not tagged Automate because the impact analysis is an analytical determination rather than a tool-driven scan or gate, even where dependency-mapping tooling assists it.
+**Supplemental Guidance:** The outcome's CM-4 (partial) mapping is the impact analysis performed before a change is implemented, scoped to the program's compute, storage, and platform-service assets and disjoint from the Artificial Intelligence domain's System Prompt Governance, which performs the same analysis over the system prompt as its own asset class; this activity's output is the risk input Change Approval Workflow weighs when approving or disapproving a change, and the asset-level input the Authorization Management capability's Security Impact Analysis (SIA) judges against the authorization as a whole. It is not tagged Automate because the impact analysis is an analytical determination rather than a tool-driven scan or gate, even where dependency-mapping tooling assists it.
 
 Its analysis is a prediction of what a change will do; Pre-Implementation Change Testing and Validation is where that prediction is checked against an actual execution of the change, which is why the CM-4(1) test-environment enhancement sits there rather than here.
 
@@ -604,8 +625,8 @@ The retrospective review it requires reuses the same Change Approval Workflow an
 
 **NIST Control Mapping:**
 
-- **MP-6 (partial):** cited at the base for the sanitization action itself, wiping and reclaiming a decommissioned resource so no residual data survives. It is partial because this outcome sanitizes the program's compute, storage, and platform-service resources on retirement rather than the full physical-media-disposal breadth MP-6 also spans, and because the access-reclamation dimension of decommissioning (revoking the retired resource's identities, keys, and network access so no access path survives) relies on the Identity pillar's deprovisioning controls rather than being independently controlled here.
-- **MP-6(1) (partial):** covers the governed procedure that reviews, approves, tracks, documents, and verifies each sanitization action, carried by Secure Decommissioning Procedures alongside the sanitization itself. It is partial for the same two reasons MP-6 is: the media scope stops short of full physical-media disposal, and access reclamation depends on the Identity pillar's deprovisioning controls.
+- **MP-6 (partial):** cited at the base for the sanitization action itself, wiping and reclaiming a decommissioned resource so no residual data survives. It is partial because this outcome sanitizes the program's compute, storage, and platform-service resources on retirement rather than the full physical-media-disposal breadth MP-6 also spans, and because the access-reclamation dimension of decommissioning (revoking the retired resource's identities, keys, and network access so no access path survives) relies on the Identity domain's deprovisioning controls rather than being independently controlled here.
+- **MP-6(1) (partial):** covers the governed procedure that reviews, approves, tracks, documents, and verifies each sanitization action, carried by Secure Decommissioning Procedures alongside the sanitization itself. It is partial for the same two reasons MP-6 is: the media scope stops short of full physical-media disposal, and access reclamation depends on the Identity domain's deprovisioning controls.
 - **CM-8 (partial):** cited at the base for Orphaned Resource Detection as an independent claim, distinct from the CM-8/CM-8(3) joint tracking the Asset Management discovery outcomes carry: those outcomes detect components that are unrecorded or unauthorized, present in the environment but absent from the inventory, whereas an orphaned resource is fully recorded and was authorized and has simply outlived a valid owner, purpose, or justification. Keeping the inventory accurate here means detecting and clearing these stale records rather than surfacing newly found ones, the same base control claimed independently by an unrelated, clearly-scoped outcome in the manner CM-6 is claimed independently by Secure Resource Provisioning and by Identity Platform Threat Detection and Hardening.
 - **SA-22 (partial):** cited at the base and carried by End-of-Life and End-of-Support Refresh Planning. It has no enhancements in SP 800-53 Rev 5 and is unclaimed anywhere else in the framework, so leaving it out would leave the program with no owner for the obligation to replace components once vendor support ends and to document the risk mitigation justifying any that cannot be. It is placed here rather than in the vulnerability-management content because reaching end of support is a lifecycle event on a specific asset rather than a finding on a scan, and the disposition it drives (refresh, upgrade, or preemptive retirement) is this outcome's existing subject. It is partial because this outcome supplies the forecast, the disposition decision, and the continued-use justification record, while the replacement itself is executed through Secure Resource Provisioning and Secure Decommissioning Procedures, and the risk-mitigation controls that let an unsupported component keep running safely are supplied by Unpatchable/Legacy Asset Compensating Controls (Configuration Policy Orchestration), which the justification record points to rather than reproduces.
 - **Declined:** CM-8(3) is not claimed here. This outcome is not a third voice in the joint claim the Asset Management discovery outcomes hold on it, and it takes no share of the CM-8(4) accountability-tag obligation Resource Tagging and Ownership Strategy owns in full.
@@ -642,7 +663,7 @@ The retrospective review it requires reuses the same Change Approval Workflow an
 
 **Supplemental Guidance:** The outcome's MP-6 (partial) and MP-6(1) (partial) mappings land here: the sanitization action and the review/approve/track/document/verify governance around it.
 
-This activity is scoped to the logical teardown of compute, storage, and platform-service resources; the reclamation of the retired resource's identities, keys, and network access is executed through the Identity pillar's deprovisioning controls, which is why the MP-6 mappings are partial rather than full.
+This activity is scoped to the logical teardown of compute, storage, and platform-service resources; the reclamation of the retired resource's identities, keys, and network access is executed through the Identity domain's deprovisioning controls, which is why the MP-6 mappings are partial rather than full.
 
 It is not tagged Automate because the deliverable is the governed procedure itself rather than a tool-driven enforcement mechanism, even where crypto-erase or automated deprovisioning tooling carries out the sanitization the procedure requires, and it is event-driven because sanitization and reclamation are exercised per retirement rather than on a fixed cadence.
 
@@ -704,6 +725,89 @@ Recurring cost is Moderate because the refresh work the forecast triggers is a s
 
 It applies to the OT and legacy asset class as well as to the IT estate, which is why Cyber-Physical System (OT/ICS) appears in the outcome's Deployment Type even though its sibling activities exclude it.
 
+### DI-2.4: Controlled Maintenance and Support
+
+**Description:** Maintenance is the one time someone is expected to open a system up, replace its parts, and run diagnostic tools against it, which is why it needs the same discipline as any other change to the estate. Document the program's maintenance procedures for IT assets, schedule, approve, and record every maintenance action, account for and sanitize anything that leaves the facility, and hold support agreements and spare parts sufficient to restore a failed component within the time the mission tolerates. OT and legacy maintenance runs through the Identity domain's OT/Legacy Scheduled Maintenance-Window Access and remote vendor support through Access Process for Third-Party Support; this outcome covers the IT estate neither of them reaches.
+
+**NIST Control Mapping:**
+
+- **MA-1 (partial):** the procedures half of the system maintenance policy and procedures requirement, the policy tier being held by the Governance domain's Security Policy Framework; the two are tracked together.
+- **MA-2 (partial):** controlled maintenance for the IT estate: scheduling, documenting, and reviewing maintenance records, approving and monitoring maintenance activities, approving removal of components from the facility and sanitizing their media first, and checking the affected controls afterward. It is partial alongside the OT and legacy slice OT/Legacy Scheduled Maintenance-Window Access holds, the two disjoint by asset class and tracked together.
+- **MA-6 (full):** the framework's first citation of the control, obtaining maintenance support and spare parts for defined components within a defined time period of failure, which no other outcome claims.
+- **Declined:** MA-4's nonlocal maintenance is held by Access Process for Third-Party Support, and MA-5's maintenance personnel by OT/Legacy Scheduled Maintenance-Window Access, while the escort of uncleared maintenance personnel is the PSO's. MA-3's maintenance tools are left to the OT slice, which already inspects maintenance and diagnostic equipment.
+
+**Deployment Type:**
+
+- **On-Premises, Hybrid, Air-Gapped/Isolated:** the program maintains the hardware it owns wherever it runs, and an isolated enclave is where the spare parts and cleared maintainers have to be on hand rather than shipped in.
+- **Cloud:** included for the maintenance the program performs on its own cloud-hosted components; the provider's hardware maintenance is an inherited control verified through the Governance domain's Inherited Control Validation.
+- **Cyber-Physical System (OT/ICS):** excluded, OT and legacy maintenance running through OT/Legacy Scheduled Maintenance-Window Access.
+
+**Affected Components:**
+
+- **Compute, Storage/Database, Network Infrastructure, Device/Workstation:** the IT asset classes whose maintenance, component removal, and repair this outcome governs.
+
+**Security Impact:** High on the baseline-compliance clause of the rating scale, MA-2 being drawn into every categorization tier's baseline, and uncontrolled maintenance is how media leaves a facility unsanitized and how a failed component stays failed past the point the mission can absorb.
+
+#### DI-2.4.1: Maintenance Procedures Documentation
+
+**Description:** Document the program's procedures for maintaining IT assets, covering scheduling, approval, on-site and off-site repair, component removal and sanitization, and post-maintenance checks, and record them in the CMP.
+
+**Control Type:** Documentation
+
+**Cross-Cutting Discipline:** None
+
+**Maturity Model:** Level 1 (Mandatory, required for ATO)
+
+**ConMon Activity:** Periodic (Annual)
+
+**Level of Effort:** Low
+
+**Cost:** One-Time: Low; Recurring: Low
+
+**Time Estimation:** Short-term (1–3 months)
+
+**Supplemental Guidance:** This activity carries the outcome's MA-1 (partial) mapping for the procedures half. The procedures sit in the Configuration Management Plan (CMP) because maintenance is a change to the estate and runs through the same records, rather than in a separate maintenance document nobody reconciles with the change log.
+
+#### DI-2.4.2: Controlled Maintenance Scheduling, Approval, and Records
+
+**Description:** Schedule, approve, and record every maintenance action on IT assets, approve any removal of a component from the facility and sanitize its media first, and confirm afterward that the controls the maintenance touched still function.
+
+**Control Type:** Process
+
+**Cross-Cutting Discipline:** None
+
+**Maturity Model:** Level 1 (Mandatory, required for ATO)
+
+**ConMon Activity:** Periodic (Event-Driven)
+
+**Level of Effort:** Moderate
+
+**Cost:** One-Time: Low; Recurring: Moderate
+
+**Time Estimation:** Short-term (1–3 months)
+
+**Supplemental Guidance:** This activity carries the outcome's MA-2 (partial) mapping. Sanitization of removed media follows the Data domain's Media Protection Policy and Procedures, and in classified environments failed storage media typically never leaves at all, the program destroying it locally rather than returning it under warranty. Maintenance that changes a configuration is a change like any other and is flagged by the Governance domain's Security Impact Analysis (SIA), whose Post-Change Control Verification performs the check this activity requires.
+
+#### DI-2.4.3: Support Agreements and Spare Parts
+
+**Description:** Identify the components whose failure the mission cannot absorb, and hold support agreements and spare parts that restore each within a defined time of failure derived from the program's recovery objectives.
+
+**Control Type:** Process
+
+**Cross-Cutting Discipline:** None
+
+**Maturity Model:** Level 1 (Mandatory, required for ATO)
+
+**ConMon Activity:** Periodic (Annual)
+
+**Level of Effort:** Moderate
+
+**Cost:** One-Time: Moderate; Recurring: Moderate
+
+**Time Estimation:** Short-term (1–3 months)
+
+**Supplemental Guidance:** This activity carries the outcome's MA-6 (full) mapping. The restoration times come from the Recovery domain's Recovery Objective Definition (RTO/RPO) rather than from whatever the vendor's standard support tier happens to offer, and a component whose support agreement cannot meet its recovery objective needs a spare on hand. Classified and isolated environments usually need more spares on site, because cleared maintainers and approved replacement parts cannot be shipped in on a commercial schedule.
+
 ## DI-3: Baseline Configuration Standards
 
 Baseline Configuration Standards defines what a secure configuration actually looks like for every class of asset the program operates, translating architecture and configuration frameworks into concrete, deployable baselines (golden images, IaC templates, and cloud landing zones) that Asset Lifecycle's Secure Resource Provisioning applies at creation and that Configuration Policy Orchestration continuously monitors for drift thereafter. It spans compute, storage, platform-service and application, and OT and legacy device baselines, adapting the same secure-by-design discipline to each asset class's constraints, so that a container golden image and an OT vendor hardening guide both express the same underlying intent even though they look nothing alike. Where Secure Resource Provisioning answers how a resource gets its secure defaults, this capability answers what those defaults are.
@@ -716,6 +820,7 @@ Baseline Configuration Standards defines what a secure configuration actually lo
 
 - **CM-2 (partial):** cited at the base because this outcome owns only the baseline-configuration framework and methodology (the reference architecture, configuration-hardening frameworks, landing zones, and IaC mechanism from which baselines are built), and establishing what a baseline configuration is derived from is the base control's own intent. It is partial because the concrete, per-asset-class baselines CM-2 also requires are produced by Secure Compute Baselines and the other sibling outcomes in this capability, each of which claims CM-2 (partial) independently for its own asset class (compute, storage, platform services and applications, OT and legacy devices); these are independent claims scoped to clearly different work, not a single jointly-tracked obligation, in the same manner CM-6 is claimed independently by Secure Resource Provisioning and by Identity Platform Threat Detection and Hardening.
 - **CM-2(2) (partial):** carried by Infrastructure-as-Code (IaC) Templates. The enhancement's subject is maintaining the baseline configuration's currency, completeness, accuracy, and ready availability through automated mechanisms, and a version-controlled IaC repository is precisely that mechanism, since the baseline is the committed definition rather than a document updated after the fact, the commit history is the record of what changed and when, and any engineer or assessor can retrieve the authoritative current definition on demand. It is partial because that automated-maintenance guarantee reaches only what the templates actually express: a setting changed outside them is caught by the CM-6(1) drift monitoring in Configuration Policy Orchestration rather than by this enhancement. The claim is a third subject-split slice of CM-2(2), alongside the Artificial Intelligence domain's Experiment Tracking and Reproducibility and Reproducibility Controls, which hold it for the exploratory-run and training-run configurations respectively; the slice claimed here is the infrastructure definition those runs and every other workload execute on. It is also why the four IT-asset-class baseline siblings in this capability open no CM-2(2) claim of their own: their baselines are expressed as, or deployed through, the version-controlled definitions this outcome's IaC mechanism maintains, so they inherit the automated-maintenance dimension from here rather than re-establishing it per asset class.
+- **SC-24 (full):** the framework's first citation of the control, carried by Fail-Secure State Definition, which defines the known state each component class fails to and preserves the state information recovery needs.
 
 **Deployment Type:**
 
@@ -820,6 +925,26 @@ These are the IaC modules Secure-By-Default Provisioning consumes to bake secure
 This activity carries the outcome's CM-2(2) (partial) mapping: holding the baseline in a version-controlled repository is what makes its currency, accuracy, and ready availability automatic rather than a matter of whether anyone remembered to update a document, and the same property is what the four IT-asset-class baseline siblings in this capability inherit instead of claiming the enhancement separately.
 
 Realizing that claim means treating the repository as the authoritative baseline rather than one representation of it, so an out-of-band change is an exception to be reconciled back into the templates rather than a new de facto baseline.
+
+#### DI-3.1.5: Fail-Secure State Definition
+
+**Description:** Define for each component class the known secure state it fails to on the failures the program identifies, configure components to reach that state and preserve the state information needed for recovery, and verify the behavior before relying on it.
+
+**Control Type:** Technical
+
+**Cross-Cutting Discipline:** None
+
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+
+**ConMon Activity:** Periodic (Event-Driven)
+
+**Level of Effort:** Moderate
+
+**Cost:** One-Time: Moderate; Recurring: Low
+
+**Time Estimation:** Short-term (1–3 months)
+
+**Supplemental Guidance:** This activity carries the outcome's SC-24 (full) mapping. It is Level 2 because SC-24 is drawn into the High baseline only; where the program's baseline is High, the activity is mandatory. Failing secure and failing safe can conflict, a security gateway that fails closed can stop a control system that has to keep running, and where they do the OT case is resolved with the Recovery domain's Manual/Fail-Safe Operational Fallback Readiness rather than by defaulting to the security answer.
 
 ### DI-3.2: Secure Compute Baselines
 
@@ -1261,9 +1386,9 @@ Configuration Policy Orchestration is where the static baselines Baseline Config
 
 **NIST Control Mapping:**
 
-- **AC-19 (partial):** the framework's first citation of the control, held nowhere else across the Protect, Operate, or Manage pillars, since this is the only outcome whose subject is the managed mobile-device fleet and leaving it unclaimed would leave a mobile-device control family with no owner at all. It is carried at the base by Unified Endpoint Management together with Compliance Remediation, because establishing the configuration requirements and connection conditions for mobile devices and then authorizing, or refusing, a device's connection on that basis is what enrollment plus conditional-access enforcement does. It is partial because the control's mobile-device scope is a subset of the laptop, desktop, and mobile fleet this outcome manages as a whole, and because the access consequence of a failed check is enforced through the Identity pillar's conditional-access machinery rather than redefined here.
+- **AC-19 (partial):** the framework's first citation of the control, held nowhere else across the Protect, Operate, or Manage pillars, since this is the only outcome whose subject is the managed mobile-device fleet and leaving it unclaimed would leave a mobile-device control family with no owner at all. It is carried at the base by Unified Endpoint Management together with Compliance Remediation, because establishing the configuration requirements and connection conditions for mobile devices and then authorizing, or refusing, a device's connection on that basis is what enrollment plus conditional-access enforcement does. It is partial because the control's mobile-device scope is a subset of the laptop, desktop, and mobile fleet this outcome manages as a whole, and because the access consequence of a failed check is enforced through the Identity domain's conditional-access machinery rather than redefined here.
 - **AC-19(5) (partial):** likewise a first citation held nowhere else in the framework, carried by Compliance Policy Definitions and Configuration Compliance Scanning, whose disk-encryption criterion and its continuous evaluation are the enhancement's full-device encryption requirement expressed as a compliance state, with the jailbreak and root-status criterion alongside it guarding the platform integrity that encryption rests on. It is partial on the same two grounds as the base control.
-- **AC-20 (partial):** a first citation in the framework, carried by Personally-Owned Device (BYOD) Posture Determination, which establishes the terms on which any system outside the program's control may be used to access program systems, resolving for most JSIG-governed programs to a documented prohibition rather than a set of permitted conditions. It is partial because the control's scope also covers organization-external systems the program does not own in any form, including partner and contractor infrastructure, whose authorization runs through the Identity domain's external-access content rather than through a device-posture determination. It is claimed here rather than in the Identity domain because the subject is which physical devices may be present on program systems, which is this outcome's fleet question, while enforcement of the resulting decision is carried out by the Identity pillar's conditional-access machinery and the Network and Environment domain's network-admission controls rather than redefined here.
+- **AC-20 (partial):** a first citation in the framework, carried by Personally-Owned Device (BYOD) Posture Determination, which establishes the terms on which any system outside the program's control may be used to access program systems, resolving for most programs at the classification levels the SABER serves to a documented prohibition rather than a set of permitted conditions. It is partial because the control's scope also covers organization-external systems the program does not own in any form, including partner and contractor infrastructure, whose authorization runs through the Identity domain's external-access content rather than through a device-posture determination. It is claimed here rather than in the Identity domain because the subject is which physical devices may be present on program systems, which is this outcome's fleet question, while enforcement of the resulting decision is carried out by the Identity domain's conditional-access machinery and the Network and Environment domain's network-admission controls rather than redefined here.
 - **AC-20(3) (partial):** also a first citation, cited on the same activity but only for the narrower case where the AO permits non-organizationally-owned devices under restricted conditions. It is partial for AC-20's reason and because the enhancement is exercised at all only if the determination lands on a conditional allowance.
 - **CM-6(1) (partial):** cited rather than the CM-6 base control because the UEM platform automatically applies, manages, and verifies configuration settings on managed end-user devices, the automated triad the enhancement names, which the base does not capture as precisely. It is marked partial because this is the Device/Workstation share of a program-wide CM-6(1) obligation: an independent claim scoped to managed end-user devices via UEM, deliberately not tracked jointly with the server, cloud, and platform-service configuration-drift outcomes later in this capability, which carry their own asset classes' ongoing configuration monitoring, and distinct as well from Secure Resource Provisioning's CM-6(1) (partial) claim, which covers only the provisioning-time application dimension for compute, storage, and platform-service resources (a different asset class and a narrower dimension).
 - **CM-6(2) (partial):** cited at the enhancement level for the Compliance Remediation activity's automated response to non-compliant devices, since responding to a device's drifted or unauthorized configuration is precisely CM-6(2)'s scope, more so than the CM-6 base.
@@ -1307,7 +1432,7 @@ Documenting the prohibition is what AC-20 actually asks for, since the control's
 
 Where the AO does permit a narrow exception, typically for an unclassified administrative or collaboration system rather than for anything holding program data, the exception is written with the same specificity as the prohibition it departs from: which systems, which data, which device conditions, and what happens when a device stops meeting them, which is the restricted-use posture AC-20(3) describes.
 
-Enforcement of either answer is not performed here; a prohibition is realized through the Identity pillar's conditional-access requirement that a device be enrolled and compliant and through the Network and Environment domain's network-admission controls, and this activity supplies the determination those mechanisms are configured to carry out. It is a Documentation activity for that reason, and it is event-driven because the posture is revisited when the program's system inventory, classification footprint, or AO guidance changes rather than on a fixed cadence.
+Enforcement of either answer is not performed here; a prohibition is realized through the Identity domain's conditional-access requirement that a device be enrolled and compliant and through the Network and Environment domain's network-admission controls, and this activity supplies the determination those mechanisms are configured to carry out. It is a Documentation activity for that reason, and it is event-driven because the posture is revisited when the program's system inventory, classification footprint, or AO guidance changes rather than on a fixed cadence.
 
 #### DI-4.1.2: Unified Endpoint Management
 
@@ -1403,7 +1528,7 @@ It carries the verification half of the outcome's AC-19(5) (partial) mapping as 
 
 It also carries the enforcement half of the outcome's AC-19 (partial) mapping alongside Unified Endpoint Management: quarantining or blocking a device that cannot be brought back into compliance is the condition on a mobile device's connection that the control requires be applied rather than merely stated.
 
-It is tagged Automate because remediation and conditional-access enforcement are driven by the UEM platform rather than manual intervention, acting on the non-compliant devices Configuration Compliance Scanning flags; the conditional-access blocking it invokes is enforced through the Identity pillar's machinery rather than redefined here. The remediation thresholds and the actions taken at each are the policy decision documented in the CMP.
+It is tagged Automate because remediation and conditional-access enforcement are driven by the UEM platform rather than manual intervention, acting on the non-compliant devices Configuration Compliance Scanning flags; the conditional-access blocking it invokes is enforced through the Identity domain's machinery rather than redefined here. The remediation thresholds and the actions taken at each are the policy decision documented in the CMP.
 
 ### DI-4.2: Policy Service Restrictions
 
@@ -1562,7 +1687,7 @@ It is tagged Automate because the alerting and routing are driven by the detecti
 
 **Cross-Cutting Discipline:** Automate
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Continuous
 
@@ -1627,7 +1752,7 @@ Level of Effort is Low, matching the storage and platform-service compliance das
 
 **Cross-Cutting Discipline:** Automate
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Continuous
 
@@ -1688,7 +1813,7 @@ Level of Effort is Low, matching the storage and platform-service compliance das
 
 **Cross-Cutting Discipline:** Automate
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Continuous
 
@@ -2142,6 +2267,8 @@ Endpoint Security is the active defense layer that runs on the device itself: wh
 - **CM-7(5) (partial):** Application Control's deny-by-default, permit-by-exception software allowlist is exactly the authorized-software, allow-by-exception method this enhancement names, partial for the same agentable-fleet scope. Together with CM-7(2) it is the concrete fulfillment of the runtime program-execution-prevention and software-allowlisting forward reference that Secure Compute Baselines (Baseline Configuration Standards) defers to this outcome, program execution and software allowlisting being compute-host concerns that Secure Platform Services and Application Baselines' own guidance never claims to defer here.
 - **MP-7 (partial):** Device Control's restriction on the use of removable and portable storage media is this control's media-use concern, cited at the base because MP-7 has no SP 800-53 Rev 5 enhancement that more precisely describes endpoint device control, and partial for the logical, EPP-enforced slice rather than program-wide media handling.
 - **SC-41 (partial):** Device Control's logical disabling and restriction of peripheral device classes and I/O ports (USB, Bluetooth, and other portable I/O) is this control's port-and-I/O-device-access concern, likewise cited at the base for want of a more precise Rev 5 enhancement and partial because it covers the EPP-enforced slice rather than physical port removal.
+- **CM-11 (full):** the framework's first citation of the control, carried by Application Control, whose allowlisting is the enforcement method that keeps users from installing software outside the approved set; the policy users are held to is stated in the Governance domain's Rules of Behavior and Acceptable Use Policy, and monitoring compliance is the allowlist's own block-and-alert record.
+- **SC-15 (full):** the framework's first citation of the control, carried by Collaborative Computing Device Control: prohibiting remote activation of cameras, microphones, and similar devices and indicating to users when they are in use.
 - **Declined:** the CM-7 base and CM-7(1) are not claimed here. The baseline-definition and periodic-review dimensions of least functionality remain with Secure Compute Baselines, Secure Platform Services and Application Baselines, and Unapproved Service Usage Monitoring and Alerting, this outcome holding only the runtime enforcement mechanisms.
 
 **Deployment Type:**
@@ -2226,6 +2353,26 @@ With Attack Surface Reduction's CM-7(2) rule-based prevention, it is the other h
 It is marked partial because the allowlist is enforced on the agentable endpoint and compute fleet, with the non-agentable OT and legacy asset class excluded, and the allowlist contents and exception process are documented in the CMP.
 
 Level of Effort is Extensive and Time Estimation Long-term because an accurate allowlist is an organization-wide process change rather than a configuration task: every business unit's software has to be discovered and adjudicated, the policy runs in audit mode long enough to find what a deny-by-default posture would have broken before it can be enforced, and an exception path has to be staffed for the life of the control, so the calendar cost is dominated by that adjudication rather than by deploying the mechanism.
+
+#### DI-5.1.4: Collaborative Computing Device Control
+
+**Description:** Prohibit remote activation of cameras, microphones, and other collaborative computing devices, provide users an explicit indication when one is in use, and disable or physically remove them on endpoints used in spaces where they are not permitted.
+
+**Control Type:** Technical
+
+**Cross-Cutting Discipline:** None
+
+**Maturity Model:** Level 1 (Mandatory, required for ATO)
+
+**ConMon Activity:** Continuous
+
+**Level of Effort:** Low
+
+**Cost:** One-Time: Low; Recurring: Low
+
+**Time Estimation:** Short-term (1–3 months)
+
+**Supplemental Guidance:** This activity carries the outcome's SC-15 (full) mapping. In classified spaces the requirement is usually stricter than indication: endpoints are procured without cameras and microphones or have them disabled in firmware, since an indicator light protects nobody from a device that should not be there. What may enter a secure space physically is the PSO's decision, and this activity configures the endpoints to match it.
 
 ### DI-5.2: Malicious Code Protection
 
@@ -2372,6 +2519,7 @@ It likewise claims no RA-5, the vulnerability scanning of container images being
 - **SC-7(12) (partial):** Host Firewalls enforces the default-deny inbound ruleset on endpoints, servers, and mobile devices, cited deliberately at this enhancement because Rev 5 wrote SC-7(12) specifically for host-based boundary mechanisms on servers, workstations, and mobile devices. It does not collide with the Network and Environment domain's own SC-7 base and perimeter-focused enhancements, which remain that domain's territory, and it is partial for the host-enforced slice.
 - **SI-7 (partial):** Tamper Protection protects the integrity of the EPP/EDR agent itself against being disabled, uninstalled, or modified, cited at the base because none of SI-7's Rev 5 enhancements describe runtime self-protection of the security agent more precisely than the base's integrity intent. It stays distinct from the SI-7(1), SI-7(9), and SI-7(10) claims Endpoint Detection holds for the host's file, directory, registry, and boot surfaces, and it is one of two base slices alongside the Application domain's External Runtime Service and Client-Side Code Governance, which holds the integrity verification of externally hosted client-side code, the two being tracked together.
 - **SI-16 (partial):** Exploit Protection enforces the memory-corruption exploit mitigations (data execution prevention, address space layout randomization, and control-flow guard) on the agentable fleet, cited at the base because SI-16 has no enhancements in SP 800-53 Rev 5. It is the enforcement half of the control and is tracked together with the production half, the Application domain's Secure Coding Standards and Build Hardening, whose compiler and linker settings determine whether a binary the program builds can benefit from these mitigations at all.
+- **SC-3 (full):** the framework's first citation of the control, carried by Security Function Isolation, which isolates the security functions on a host from its non-security functions.
 
 **Deployment Type:**
 
@@ -2437,7 +2585,7 @@ SI-7 is cited at the base and marked partial because none of its SP 800-53 Rev 5
 
 **Cross-Cutting Discipline:** None
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Continuous
 
@@ -2450,6 +2598,26 @@ SI-7 is cited at the base and marked partial because none of its SP 800-53 Rev 5
 **Supplemental Guidance:** Host-based boundary enforcement is this activity's role, carrying the SC-7(12) mapping, cited deliberately at the enhancement level rather than the SC-7 base because Rev 5 wrote SC-7(12) specifically for host-based boundary mechanisms on servers, workstations, and mobile devices, which is exactly what an endpoint host firewall is.
 
 This is why Host Firewalls cites SC-7 where the sibling Malicious Code Protection outcome's Network Protection and Web Protection activities deliberately declined it: those two perform host-level reputation blocking as malicious-code protection, whereas this activity enforces a host boundary, and the host-based enhancement does not collide with the Network and Environment domain's own SC-7 base and perimeter-focused enhancements, which remain that domain's territory. It is marked partial for the host-enforced slice on the agentable fleet, is not tagged Automate because it is ongoing on-device boundary enforcement rather than a pipeline gate, and the permitted ports and services its default-deny ruleset allows are governed by the service restriction policy Policy Service Restrictions (Configuration Policy Orchestration) maintains and documented in the CMP.
+
+#### DI-5.3.4: Security Function Isolation
+
+**Description:** Isolate each host's security functions from its non-security functions using hardware-backed or hypervisor-enforced protections, so that compromised application code cannot alter the code and data that enforce security on the same host.
+
+**Control Type:** Technical
+
+**Cross-Cutting Discipline:** None
+
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+
+**ConMon Activity:** Continuous
+
+**Level of Effort:** Moderate
+
+**Cost:** One-Time: Moderate; Recurring: Low
+
+**Time Estimation:** Short-term (1–3 months)
+
+**Supplemental Guidance:** This activity carries the outcome's SC-3 (full) mapping. It is Level 2 because SC-3 is drawn into the High baseline only; where the program's baseline is High, the activity is mandatory. Virtualization-based protection of credentials and kernel integrity is the usual mechanism on modern endpoints and servers, and it is the platform feature that makes the sibling Tamper Protection more than a setting an administrator-level attacker can turn off.
 
 ### DI-5.4: Endpoint Detection
 
@@ -2990,7 +3158,7 @@ The same step is where the plan's handling is fixed, since an approved CMP descr
 
 ## DI-7: Vulnerability and Patch Management Planning
 
-Where Configuration Management Planning gathers the domain's configuration-management determinations, this capability does the same for its flaw-remediation ones: the remediation service levels, prioritization criteria, directive-compliance channel, and risk-acceptance workflow that Configuration Policy Orchestration and Endpoint Security each set while designing their own engineering work. The Vulnerability and Patch Management Plan (VPMP) is where those determinations become one referenceable, AO-facing artifact instead of policy embedded in the activities that produced it — joined there by the Application domain's Fielded Dependency Vulnerability Monitoring and the Artificial Intelligence domain's AI Dependency Vulnerability Scanning, each routing its own dependency-patch timeframe policy into this same plan rather than maintaining one of its own, for the populations neither this capability's own scope nor Application's build-time gates otherwise reach. No separate compliance-verification outcome is needed here either, since Patch Compliance Tracking and Reporting already measures live remediation status against what the plan documents.
+Where Configuration Management Planning gathers the domain's configuration-management determinations, this capability does the same for its flaw-remediation ones: the remediation service levels, prioritization criteria, directive-compliance channel, and risk-acceptance workflow that Configuration Policy Orchestration and Endpoint Security each set while designing their own engineering work. The Vulnerability and Patch Management Plan (VPMP) is where those determinations become one referenceable, AO-facing artifact instead of policy embedded in the activities that produced it, joined there by the Application domain's Fielded Dependency Vulnerability Monitoring and the Artificial Intelligence domain's AI Dependency Vulnerability Scanning, each routing its own dependency-patch timeframe policy into this same plan rather than maintaining one of its own, for the populations neither this capability's own scope nor Application's build-time gates otherwise reach. No separate compliance-verification outcome is needed here either, since Patch Compliance Tracking and Reporting already measures live remediation status against what the plan documents.
 
 ### DI-7.1: Vulnerability and Patch Management Plan (VPMP)
 

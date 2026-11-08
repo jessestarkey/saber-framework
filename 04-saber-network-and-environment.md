@@ -105,7 +105,7 @@ It is event-driven because approvals are exercised per change request, and it do
 
 **Cross-Cutting Discipline:** Automate
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Continuous
 
@@ -389,7 +389,7 @@ It is Documentation rather than Technical because the allocation scheme is a rec
 
 **Cross-Cutting Discipline:** None
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Continuous
 
@@ -1209,7 +1209,7 @@ It is Process rather than Technical because the judgment is the system owner's c
 
 **Cross-Cutting Discipline:** None
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Continuous
 
@@ -1229,7 +1229,7 @@ It is Process rather than Technical because the judgment is the system owner's c
 
 **Cross-Cutting Discipline:** None
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Periodic (Event-Driven)
 
@@ -1257,7 +1257,7 @@ It is event-driven because the allow-list is revised as authorized public source
 **Deployment Type:**
 
 - **Cloud, Hybrid:** the hub-and-spoke topology, its peerings and user-defined routes, and the cloud-native firewall standing at the hub are provider-network constructs the three cloud-topology activities build wherever the program runs workloads in a provider network.
-- **On-Premises:** carried by On-Premises Perimeter Firewall Deployment, because a JSIG-governed program frequently runs its mission enclave on infrastructure it owns, and reading the earlier cloud-only footprint literally left that program with no boundary firewall at all rather than with a differently-implemented one. The three cloud-topology activities are narrower than the resulting union, hub-and-spoke networks and provider-managed firewall services having no on-premises equivalent, while the policy, URL filtering, and TLS inspection activities apply to whichever enforcement point the environment provides.
+- **On-Premises:** carried by On-Premises Perimeter Firewall Deployment, because a classified program frequently runs its mission enclave on infrastructure it owns, and reading the earlier cloud-only footprint literally left that program with no boundary firewall at all rather than with a differently-implemented one. The three cloud-topology activities are narrower than the resulting union, hub-and-spoke networks and provider-managed firewall services having no on-premises equivalent, while the policy, URL filtering, and TLS inspection activities apply to whichever enforcement point the environment provides.
 - **Air-Gapped/Isolated:** covers both the disconnected and sovereign cloud regions that expose these same cloud mechanisms and the genuinely disconnected enclave, whose interior perimeters are held by the appliance activity.
 - **Cyber-Physical System (OT/ICS):** excluded. An OT boundary is governed by the conduits IT/OT Zone and Conduit Segmentation authorizes and the command-layer inspection Industrial Protocol Filtering (DPI) performs rather than by a general-purpose perimeter firewall.
 
@@ -1466,7 +1466,7 @@ SC-8 is not claimed here because the activity terminates and inspects TLS rather
 
 **Cross-Cutting Discipline:** Automate
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Continuous
 
@@ -1762,6 +1762,7 @@ It is tagged Automate because the admission decision is evaluated by the gateway
 - **AC-17(9) (full):** claimed for Remote Session Disconnect Capability and maps onto that activity outright: the enhancement asks for the capability to disconnect or disable remote access within a defined time period and asks for nothing further, so building the capability and fixing the period is the whole of it, and the enhancement is unused elsewhere in the file.
 - **SC-7(7) (full):** claimed for Split Tunneling Prevention on the same reading, the enhancement obliging a system to prevent split tunneling for remote devices unless the split tunnel is securely provisioned using defined safeguards, which is exactly a prohibition plus the enumerated exception conditions that activity establishes; it is likewise unused elsewhere in the file, and it does not reopen the SC-7 base held independently at three disjoint scopes in this domain, being an enhancement whose subject is the remote device's own connectivity rather than a boundary the program operates.
 - **CM-7 (partial):** claimed at the base for JIT Network Port Access, whose time-bound opening and automatic closing of a specific host port is a least-functionality dimension distinct from the standing permitted-service policy the Device and Infrastructure domain's Policy Service Restrictions governs and from the boundary-registration scope the Ports, Protocols, and Services Matrix (PPSM) outcome holds under CM-7(3); it is one of this domain's two claims on the CM-7 base, the other being Platform Service Network Integration's Service Communication Configuration for the communication a provider-managed service is permitted once it sits inside the program's network, a scope that has nothing to do with opening a host's own port for a session, and it reopens neither the enhancement-level program-execution and allowlisting claims Execution and Device Control holds nor the CM-7(1) claims held elsewhere.
+- **SC-10 (full):** the framework's first citation of the control, carried by Idle Network Connection Termination, terminating the network connection associated with a communications session at its end or after a defined period of inactivity.
 - **Declined:** AC-17(4) is deliberately not claimed here, privileged remote actions being governed by the Identity domain's Privileged Access Management rather than by this network-path outcome.
 
 **Deployment Type:**
@@ -1934,7 +1935,7 @@ It is the standing client configuration itself rather than a pipeline-integrated
 
 **Cross-Cutting Discipline:** None
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Periodic (Annual)
 
@@ -1948,6 +1949,26 @@ It is the standing client configuration itself rather than a pipeline-integrated
 
 It is not tagged Automate because the disconnect is a deliberate human decision rather than an automated response, which is what distinguishes it from the session-termination enhancements the framework holds elsewhere.
 
+#### NE-2.7.9: Idle Network Connection Termination
+
+**Description:** Terminate the network connection behind a remote or management session when the session ends or after a defined period of inactivity, at the gateway or broker that terminates the connection rather than relying on the client to close it.
+
+**Control Type:** Technical
+
+**Cross-Cutting Discipline:** None
+
+**Maturity Model:** Level 1 (Mandatory, required for ATO)
+
+**ConMon Activity:** Continuous
+
+**Level of Effort:** Low
+
+**Cost:** One-Time: Low; Recurring: Low
+
+**Time Estimation:** Short-term (1–3 months)
+
+**Supplemental Guidance:** This activity carries the outcome's SC-10 (full) mapping. It is distinct from the sibling Remote Session Disconnect Capability, which lets an operator cut a session on demand, and from the Identity domain's session termination, which ends the logical session; an abandoned VPN or management tunnel whose application session has ended is the case this closes.
+
 ### NE-2.8: Telemetry, Tracking, and Command (TT&C) Link Security
 
 **Description:** Telemetry, Tracking, and Command (TT&C) Link Security protects the RF space data link between the ground segment and a fielded spacecraft, the one channel in a space vehicle program that reaches directly into a physical platform without ever crossing the terrestrial network boundaries the rest of this domain defends. Authenticate and encrypt the command uplink and the telemetry downlink under the CCSDS Space Data Link Security Protocol so the spacecraft executes only commands originating from an authenticated ground segment and ground trusts the telemetry it receives as genuinely sourced from its own vehicle, and monitor the link's own signal-quality indicators for the degradation pattern a jamming, spoofing, or interference event produces. This is the boundary capability's command-and-control channel onto a cyber-physical platform beyond the reach of every other mechanism it builds, distinct from the ground segment's own IT access paths, which the sibling Secure Remote Access outcome already governs.
@@ -1957,6 +1978,7 @@ It is not tagged Automate because the disconnect is a deliberate human decision 
 - **IA-3(1) (partial):** claimed for Command Uplink Authentication and Encryption and Telemetry Downlink Authentication and Integrity Protection together, cited at the enhancement level because the CCSDS Space Data Link Security Protocol authenticates the ground segment to the spacecraft and the spacecraft to ground using a cryptographically based mechanism before either accepts a command or telemetry frame from the other, exactly the enhancement's bidirectional, cryptographically based device authentication, more specific than the base control's general identify-and-authenticate intent. IA-3(1) already has one claimant in this framework, the Identity domain's OT/Legacy Device Identity Controls, whose Gateway-Based Credential Proxying and Constrained-Device Certificate Lifecycle Management activities hold it for terrestrial OT and legacy devices reachable on the program's own network that authenticate through a proxied gateway credential or a constrained certificate; this is a second, disjoint slice split by channel, the cryptographic authentication of command and telemetry frames carried over the RF space data link to a spacecraft that never joins the program's terrestrial network at all. It is likewise disjoint from the IA-3 base claim the Network and Environment domain's Network Access Control (NAC/802.1X) holds for 802.1X and fallback admission of a device onto the program's wired network, an admission decision this outcome has no equivalent of, since there is no port or segment for a spacecraft to join.
 - **SC-8 (partial), SC-8(1) (partial):** claimed for the confidentiality and integrity of the uplink and downlink those same two activities protect, a third disjoint slice of a pair already split twice in this framework: the Data domain's TLS Encryption Enforcement holds it for the sessions applications and clients open against data services, and that domain's Secure File Transfer and Management Protocols holds it for the file-transfer and interactive-management protocol surface, and all three slices are tracked together, none independently sufficient. This slice is disjoint by channel from both: the RF space data link is neither a TLS session over an IP network nor an SSH- or FTP-family protocol, and its confidentiality and integrity are protected by the SDLS authenticated-encryption transform rather than by either mechanism the other two claims cite.
 - **SC-5(3) (partial):** claimed for Link-Anomaly and Jamming-Indicator Monitoring and Alerting, a second slice of an enhancement the Network and Environment domain's DDoS Protection already holds one of: that outcome's DDoS Protection Monitoring and Alerts watches the mitigation service and the program's own network telemetry for volumetric and internally-sourced flood indicators, while this activity watches the ground receiver's own signal-quality telemetry, carrier lock status, bit error rate, signal-to-noise ratio, and frame-acceptance and frame-reject counts, for the degradation pattern a jamming, spoofing, or interference event produces, a disjoint channel and a disjoint indicator set from anything a network-layer DDoS mitigation service observes. What is claimed is only the cybersecurity detection-and-alert layer sitting on top of the physical engineering: RF-layer anti-jam engineering, frequency-hopping and spread-spectrum waveform design, antenna directionality, and link budget engineering that would defeat or resist jamming at the physical layer is deliberately out of scope, a physical and RF systems engineering discipline belonging to the Program Protection Plan rather than to a PMO ISSE's architecture-design scope, and no SABER outcome performs it, the same boundary the Manage pillar's Hardware and Firmware Provenance Verification draws when it declines SR-9(1) anti-tamper engineering as developmental program protection engineering.
+- **SC-40 (partial):** the framework's first citation of the control, for protecting the RF space data link against signal parameter attacks: Command Uplink Authentication and Encryption and Telemetry Downlink Authentication and Integrity Protection defeat imitative and spoofed signals, and Link-Anomaly and Jamming-Indicator Monitoring and Alerting detects interference. It is partial because waveform-level protections such as spread spectrum and frequency hopping are properties of the radio design rather than of anything this outcome configures.
 - **Declined:** the IA-3 base is not separately claimed alongside the enhancement, because the whole of this outcome's device-authentication scope, both directions, is the cryptographically based mechanism the enhancement names, and no residual scope is left for the base to carry. SC-8(2) is not claimed, the program having no requirement to preserve confidentiality across a link outage rather than simply re-establishing protection when the link returns, and SC-8(3) and SC-8(4) address protecting message externals and concealing communication patterns, neither of which this outcome, or any other in the framework, implements. SC-5(2), the capacity-and-bandwidth absorption mechanism, and SC-5(1), the restriction on a program's own hosts launching a denial-of-service attack outward, are both declined: what threatens link availability is RF interference arriving at the space segment or the ground receiver, not a volumetric flood the program's own infrastructure could absorb or a compromised host of the program's own emitting one, so neither enhancement's mechanism describes this population. The SC-5 base is likewise not claimed, since nothing in this outcome protects against or limits the effects of a denial-of-service condition by a mechanism the base's general intent would capture and the enhancement does not; what this outcome claims is confined to detecting and alerting on the indicator, which SC-5(3) already names precisely. AC-17 is deliberately not reopened: the Network and Environment domain's Secure Remote Access already governs the human-operator access path by which mission controllers and administrators reach ground segment IT systems, and that path, not the RF link to the spacecraft, is where AC-17's remote-access-mediation concept applies; a ground station or mission control access-hardening activity was considered for this outcome and dropped, because operator access to ground segment IT infrastructure has nothing locally distinct to define once Secure Remote Access's private broker, session monitoring, and disconnect capability are named, so that dependency is recorded in prose rather than carried as a placeholder activity of its own. SC-12, SC-13, and SC-28(3) are deliberately not claimed: the requirements-determination, algorithm-baseline, and hardware-root-of-trust obligations behind the SDLS keys the uplink and downlink activities operate under belong to the Data domain's Cryptographic Management capability, whose Key Management Policies and Infrastructure, Approved Cryptographic Algorithm/Protocol Baseline Enforcement, and HSM and Hardware Root-of-Trust Management already hold them, and this outcome consumes that infrastructure for its onboard and ground-side key material rather than re-deriving it, the same allocation every other domain in this framework makes to that capability.
 
 **Deployment Type:**
@@ -2090,7 +2112,7 @@ It is Documentation rather than Technical because it produces the recorded bound
 
 **Cross-Cutting Discipline:** None
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Periodic (Event-Driven)
 
@@ -2112,7 +2134,7 @@ It is the standing diode hardware itself rather than a pipeline-integrated scan 
 
 **Cross-Cutting Discipline:** None
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Periodic (Event-Driven)
 
@@ -2170,7 +2192,7 @@ It is tagged Automate because tool-driven, continuous health and integrity monit
 
 ### NE-2.10: Cross Domain Solution (CDS) Transfer Procedures
 
-**Description:** Cross Domain Solution (CDS) Transfer Procedures mediate the movement of data between security domains of differing classification or sensitivity level through accredited cross domain products and a human-governed workflow, so that no data crosses a domain boundary without authorization, inspection, and an audit record. Select the product from the accredited baseline the national cross domain authority maintains, route each transfer through a request-and-approval gate, release the high-volume flows a human queue cannot absorb against explicit type and content rules instead, inspect and filter the content against the domain's transfer policy before it is released, log the filtering actions and their results for review, and reaccredit the CDS itself on a recurring cycle. This is the multi-level, differing-classification counterpart to the single-direction Unidirectional Gateways mechanism: where a diode enforces direction by physics at the IT/OT boundary, a CDS enforces domain-crossing policy on data whose sensitivity, not just its direction, is the boundary.
+**Description:** Cross Domain Solution (CDS) Transfer Procedures mediate the movement of data between security domains of differing classification or sensitivity level through accredited cross domain products and a human-governed workflow, so that no data crosses a domain boundary without authorization, inspection, and an audit record. Select the product from the accredited baseline the national cross domain authority maintains, route each transfer through a request-and-approval gate, release the high-volume flows a human queue cannot absorb against explicit type and content rules instead, inspect and filter the content against the domain's transfer policy before it is released, log the filtering actions and their results for review, and reaccredit the CDS itself on a recurring cycle. This is the multi-level, differing-classification counterpart to the single-direction Unidirectional Gateways mechanism: where a diode enforces direction by physics at the IT/OT boundary, a CDS enforces domain-crossing policy on data whose sensitivity, not just its direction, is the boundary. Transfers that cannot use the accredited product run instead through a governed manual procedure performed by appointed transfer agents.
 
 **NIST Control Mapping:**
 
@@ -2182,7 +2204,7 @@ It is tagged Automate because tool-driven, continuous health and integrity monit
 - **AC-4(17) (partial):** carried by that activity for the identification and authentication of the source and destination points, since a cross-domain filter decision is meaningful only when it is bound to which domain the content came from and which it is bound for, the requester and destination domain CDS Transfer Request and Approval Workflow validates being what that binding is drawn from.
 - **AC-4(26) (partial):** claimed for Transfer Audit Logging and Review, which records and audits the content-filtering actions and their results for information transferred between security domains, exactly the enhancement's obligation.
 - **AC-4(31) (partial):** carried by the inspection activity for the terminal disposition, the enhancement's requirement that content which fails inspection not be transferred to the receiving domain, which is what the block, strip, and quarantine outcomes of a failed filter accomplish. These AC-4-family enhancement claims, together with the SC-46 base and SC-7(22) above, are each previously unused and deliberately do not reopen the AC-4 base already held independently by Network Micro Segmentation (IT workload flows) and IT/OT Zone and Conduit Segmentation (OT conduit flows), nor the sibling Unidirectional Gateways' AC-4(21) physical-separation claim: a CDS enforces policy on data of differing sensitivity, distinct from the diode's direction-by-physics guarantee.
-- **Declined:** AC-4(14) was considered for Policy-Based Automated Transfer Release and is not claimed, its subject being the fully enumerated format specifications a security policy filter is constrained to, which the accredited product's own filter definitions fix rather than this outcome. CDS Accreditation and Periodic Reassessment carries no independent citation because accreditation and reaccreditation are the authorization and assessment of the SC-46 mechanism the other activities operate, and the framework records ATO and authorization evidence in the separately-maintained JSIG traceability artifact rather than as a design-intent control mapping here. CDS Product Selection and Baseline List Compliance carries none for the same reason, and is recorded as an activity nonetheless because the constraint it states is the one that most often surprises a program: a cross domain solution is not procured on the open market and then accredited, it is selected from the baseline list the national cross domain authority maintains, it must satisfy that authority's current design requirements, and it is assessed in a laboratory against them before the program's own accreditation begins, which sets the schedule for every activity in this outcome. SA-4 is not claimed for it, the acquisition-requirements obligation being held by the Manage pillar's supply chain governance and by the Application domain's requirements definition, and CA-2(1) is not claimed for the laboratory assessment, an independent assessment performed by an external authority being assessment evidence for the traceability artifact rather than a design-intent control this outcome implements.
+- **Declined:** AC-4(14) was considered for Policy-Based Automated Transfer Release and is not claimed, its subject being the fully enumerated format specifications a security policy filter is constrained to, which the accredited product's own filter definitions fix rather than this outcome. CDS Accreditation and Periodic Reassessment carries no independent citation because accreditation and reaccreditation are the authorization and assessment of the SC-46 mechanism the other activities operate, and the framework records ATO and authorization evidence in the separately-maintained requirements traceability artifact rather than as a design-intent control mapping here. CDS Product Selection and Baseline List Compliance carries none for the same reason, and is recorded as an activity nonetheless because the constraint it states is the one that most often surprises a program: a cross domain solution is not procured on the open market and then accredited, it is selected from the baseline list the national cross domain authority maintains, it must satisfy that authority's current design requirements, and it is assessed in a laboratory against them before the program's own accreditation begins, which sets the schedule for every activity in this outcome. SA-4 is not claimed for it, the acquisition-requirements obligation being held by the Manage pillar's supply chain governance and by the Application domain's requirements definition, and CA-2(1) is not claimed for the laboratory assessment, an independent assessment performed by an external authority being assessment evidence for the traceability artifact rather than a design-intent control this outcome implements.
 
 **Deployment Type:**
 
@@ -2216,7 +2238,7 @@ It is tagged Automate because tool-driven, continuous health and integrity monit
 
 **Time Estimation:** Long-term (6+ months)
 
-**Supplemental Guidance:** This activity carries no independent control citation, the selection and laboratory assessment of an accredited product being authorization and assessment evidence the separately-maintained JSIG traceability artifact records rather than a design-intent control mapping, the same reason the sibling CDS Accreditation and Periodic Reassessment carries none. It is written down anyway because the sequence it fixes drives this outcome's schedule and is frequently discovered late: a program cannot design a cross domain path around a product of its choosing, since the acceptable products are enumerated on a baseline list held by an external authority, that authority's design requirements govern the filters, the separation, and the self-protection the solution must exhibit, and a laboratory assessment against them precedes the program's own accreditation. Engaging early is the whole of the activity's value, because a requirement identified after the architecture is fixed commonly cannot be met by any listed product without rework.
+**Supplemental Guidance:** This activity carries no independent control citation, the selection and laboratory assessment of an accredited product being authorization and assessment evidence the separately-maintained requirements traceability artifact records rather than a design-intent control mapping, the same reason the sibling CDS Accreditation and Periodic Reassessment carries none. It is written down anyway because the sequence it fixes drives this outcome's schedule and is frequently discovered late: a program cannot design a cross domain path around a product of its choosing, since the acceptable products are enumerated on a baseline list held by an external authority, that authority's design requirements govern the filters, the separation, and the self-protection the solution must exhibit, and a laboratory assessment against them precedes the program's own accreditation. Engaging early is the whole of the activity's value, because a requirement identified after the architecture is fixed commonly cannot be met by any listed product without rework.
 
 It is Process rather than Documentation because the work is engagement and qualification with an external authority, and its Long-term estimate matches the sibling accreditation activity for the same reason: the calendar belongs to the assessing authority rather than to the program.
 
@@ -2228,7 +2250,7 @@ It is Process rather than Documentation because the work is engagement and quali
 
 **Cross-Cutting Discipline:** None
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Continuous
 
@@ -2272,7 +2294,7 @@ It is tagged Automate because the release decision is made by the guard against 
 
 **Cross-Cutting Discipline:** None
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Continuous
 
@@ -2294,7 +2316,7 @@ It is not tagged Automate because the filters supplement rather than replace the
 
 **Cross-Cutting Discipline:** None
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Continuous
 
@@ -2314,7 +2336,7 @@ It is not tagged Automate because the filters supplement rather than replace the
 
 **Cross-Cutting Discipline:** None
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Periodic (Annual)
 
@@ -2324,9 +2346,31 @@ It is not tagged Automate because the filters supplement rather than replace the
 
 **Time Estimation:** Long-term (6+ months)
 
-**Supplemental Guidance:** This activity carries no independent control citation because accreditation and reaccreditation are the authorization and assessment of the SC-46 mechanism the sibling activities operate, and the framework records authorization and ATO evidence in the separately-maintained JSIG traceability artifact rather than as a design-intent control mapping here. The connection-approval requirements it accredits against are where the outcome's SC-7(22) (partial) subnet separation between the CDS's high-side and low-side interfaces is confirmed, but confirming an architectural property is assessment rather than implementation, so the claim stays at the outcome level rather than moving here.
+**Supplemental Guidance:** This activity carries no independent control citation because accreditation and reaccreditation are the authorization and assessment of the SC-46 mechanism the sibling activities operate, and the framework records authorization and ATO evidence in the separately-maintained requirements traceability artifact rather than as a design-intent control mapping here. The connection-approval requirements it accredits against are where the outcome's SC-7(22) (partial) subnet separation between the CDS's high-side and low-side interfaces is confirmed, but confirming an architectural property is assessment rather than implementation, so the claim stays at the outcome level rather than moving here.
 
 It is Process rather than Technical because it is the recurring assessment and authorization workflow governing the CDS, and Periodic (Annual) reflects the recurring reassessment cadence within the CDS's authorization period.
+
+#### NE-2.10.7: Manual Cross-Domain Media Transfer
+
+**Description:** Govern every transfer between classification levels that does not pass through the accredited cross domain product by an approved manual procedure performed by appointed, trained transfer agents, requiring a second agent's review of every transfer to a lower classification, scanning and verifying content on a dedicated transfer system, and logging each transfer with its media, content, agents, and approval.
+
+**Control Type:** Process
+
+**Cross-Cutting Discipline:** None
+
+**Maturity Model:** Level 1 (Mandatory, required for ATO)
+
+**ConMon Activity:** Periodic (Event-Driven)
+
+**Level of Effort:** Moderate
+
+**Cost:** One-Time: Low; Recurring: Moderate
+
+**Time Estimation:** Short-term (1–3 months)
+
+**Supplemental Guidance:** This activity carries no independent citation: the handling, transport, and downgrading of the media involved are governed by the Data domain's Media Protection Policy and Procedures, which holds the MP-5 and MP-8 claims, and the AC-4 enhancements this outcome claims describe the automated mechanism rather than a person carrying media. DoD and intelligence community programs commonly call the appointed agents data transfer agents and the procedure assured file transfer.
+
+The manual path is slower and depends on individual diligence in a way the accredited product does not, so recurring flows that run through it are candidates to move onto the product, and the transfer log is the evidence of which flows those are. A manual transfer to a lower classification that skips the second agent's review is the spillage this activity exists to prevent, and a failure here is handled through the Response domain's spillage response rather than as a procedural note.
 
 ### NE-2.11: Industrial Protocol Filtering (DPI)
 
@@ -2359,7 +2403,7 @@ It is Process rather than Technical because it is the recurring assessment and a
 
 **Cross-Cutting Discipline:** None
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Periodic (Event-Driven)
 
@@ -2471,7 +2515,7 @@ It is not tagged Automate because the tuning judgment belongs to engineers who u
 
 **Cross-Cutting Discipline:** None
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Periodic (Event-Driven)
 
@@ -2491,7 +2535,7 @@ It is not tagged Automate because the tuning judgment belongs to engineers who u
 
 **Cross-Cutting Discipline:** None
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Periodic (Event-Driven)
 
@@ -2513,7 +2557,7 @@ It is event-driven because the baseline is reissued as registrations change rath
 
 **Cross-Cutting Discipline:** Automate
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Continuous
 
@@ -2535,7 +2579,7 @@ It is tagged Automate because tool-driven comparison of live enforcement against
 
 **Cross-Cutting Discipline:** None
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Periodic (Annual)
 
@@ -2548,6 +2592,111 @@ It is tagged Automate because tool-driven comparison of live enforcement against
 **Supplemental Guidance:** This activity carries the oversight dimension of the outcome's CM-7(3) (partial) mapping, keeping the registration current rather than letting the matrix accumulate entries that no longer reflect the mission. It is not a third CM-7(1) claim: the periodic review of services running on live assets is owned by Configuration Policy Orchestration's Unapproved Service Usage Monitoring and Alerting, and the wire-side discovery of nonsecure protocols by Network Management and Segmentation's Insecure Services and Protocols, while this review covers the boundary-crossing register instead.
 
 It is not tagged Automate because recertification turns on a stakeholder confirming the entry is still mission-required, a judgment the automated validation activity cannot supply, and Periodic (Annual) reflects the baseline recertification cadence, which the AO may shorten for higher-risk boundaries.
+
+### NE-2.13: Authorized Cloud Access Point Integration
+
+**Description:** A cloud enclave at IL5 or IL6 may be reached from the networks around it only through the access point its authorization framework designates for its impact level, and an enclave that also accepts traffic by any other path has a boundary its AO never approved. Route every flow between the enclave and external networks through that designated access point, stand up the mission owner's own boundary security stack between the access point and the workloads, keep administration of the enclave on a separate management path, and register the enclave with the access point's operator before it accepts any traffic. For DoD cloud-hosted systems the reference architecture is the Secure Cloud Computing Architecture (SCCA), reached at IL5 through a boundary cloud access point; IL6 and intelligence community enclaves reach their own classified networks, SIPRNet and JWICS among them, through the gateways those networks designate.
+
+**NIST Control Mapping:**
+
+- **SC-7(4) (partial):** implementing a managed interface for each external telecommunications service, here the designated access point as the enclave's only external interface, together with the traffic flow policy and its documented exceptions. It is a further slice alongside the claim Private Connectivity holds, the two disjoint by interface and tracked together.
+- **SC-7(8) (partial):** routing the enclave's traffic to external networks through authenticated proxy servers at the managed interface, which the mission owner's boundary security stack provides at the access point's inner edge, alongside the slice Network Firewall holds for the program's own perimeter.
+- **AC-17(3) (partial):** routing remote administrative access to the enclave through a managed access control point dedicated to management traffic, the cloud-enclave counterpart of the slice Secure Remote Access holds for the program's other remote access paths.
+- **SC-2 (partial):** separating user functionality from system management functionality, carried by Segregated Management Path, which keeps administration of the enclave off the mission traffic path; the Identity domain's Privileged Access Workstations and Administrative Tiering holds the device and tier slice, and the two are tracked together.
+- **Declined:** SC-7(5) and SC-7(21) stay with the segmentation outcomes, which govern separation inside the enclave rather than its external interface. The cloud provider's own boundary protections and the access point operator's controls are inherited rather than implemented here, and verifying that inheritance is the Authorization Management capability's Inherited Control Validation.
+
+**Deployment Type:**
+
+- **Cloud, Hybrid:** the designated access point is the external boundary of a cloud-hosted enclave and of the cloud portion of a hybrid one.
+- **On-Premises, Air-Gapped/Isolated, Cyber-Physical System (OT/ICS):** excluded. An on-premises enclave's external boundary is Network Firewall's, an isolated enclave has no external interface to route, and control-system boundaries run through the zone and conduit model.
+
+**Affected Components:**
+
+- **Network Firewall, Load Balancer/Reverse Proxy/API Gateway, Web Application Firewall, Intrusion Detection/Prevention System (IDPS):** the components of the mission owner's boundary security stack standing between the access point and the workloads.
+- **Private Connectivity/Dedicated Circuit:** the circuit or virtual connection between the enclave and the designated access point, which is the only path external traffic may take.
+- **Remote Access/VPN Gateway:** the separate management path through which the enclave is administered.
+
+**Security Impact:** High, since the designated access point is the boundary the AO authorized, and a second path around it leaves every boundary control in the package describing an enclave that no longer exists.
+
+#### NE-2.13.1: Designated Access Point Routing Enforcement
+
+**Description:** Configure the enclave's routing so every flow to and from external networks traverses the designated access point, and detect and remove any route, public address, or provider-native internet path that would let traffic bypass it.
+
+**Control Type:** Technical
+
+**Cross-Cutting Discipline:** None
+
+**Maturity Model:** Level 1 (Mandatory, required for ATO)
+
+**ConMon Activity:** Continuous
+
+**Level of Effort:** Moderate
+
+**Cost:** One-Time: Moderate; Recurring: Low
+
+**Time Estimation:** Short-term (1–3 months)
+
+**Supplemental Guidance:** This activity carries the outcome's SC-7(4) (partial) mapping. Cloud platforms make a direct internet path the easy default, a public address on a single resource or a provider-native gateway attached for convenience, so the bypass to design against is usually a configuration rather than an attack; checking for it belongs in the Device and Infrastructure domain's configuration baselines and in the Security Impact Analysis (SIA) of any change that touches routing.
+
+#### NE-2.13.2: Mission-Owner Boundary Security Stack
+
+**Description:** Deploy the mission owner's boundary security stack between the access point and the workloads, covering traffic inspection, application-layer filtering, proxying of outbound traffic, and intrusion detection, and feed its telemetry to the program's monitoring and to its designated cyber defense service provider.
+
+**Control Type:** Technical
+
+**Cross-Cutting Discipline:** None
+
+**Maturity Model:** Level 1 (Mandatory, required for ATO)
+
+**ConMon Activity:** Continuous
+
+**Level of Effort:** High
+
+**Cost:** One-Time: High; Recurring: Moderate
+
+**Time Estimation:** Medium-term (3–6 months)
+
+**Supplemental Guidance:** This activity carries the outcome's SC-7(8) (partial) mapping. The functions this stack performs are already defined elsewhere in this capability, Network Firewall, Web Application Firewall, and the intrusion detection the Network Visibility capability operates, so this activity places and configures those functions at the access point's inner edge rather than defining them again. Its telemetry has two consumers, the program's own detection and the provider the Response domain's Cyber Defense Service Provider Alignment establishes, and neither should have to ask for it.
+
+#### NE-2.13.3: Segregated Management Path
+
+**Description:** Administer the enclave only through a dedicated management path that is logically separate from the mission traffic path and reached through a managed access control point, and refuse administrative access arriving by any other route.
+
+**Control Type:** Technical
+
+**Cross-Cutting Discipline:** None
+
+**Maturity Model:** Level 1 (Mandatory, required for ATO)
+
+**ConMon Activity:** Continuous
+
+**Level of Effort:** Moderate
+
+**Cost:** One-Time: Moderate; Recurring: Low
+
+**Time Estimation:** Short-term (1–3 months)
+
+**Supplemental Guidance:** This activity carries the outcome's AC-17(3) (partial) mapping. Keeping management traffic off the mission path means a compromise of an internet-facing workload does not hand an attacker the console that administers the whole enclave, which is the reason the DoD reference architecture separates the two. The privileged sessions themselves are still brokered and recorded by the Identity domain's Privileged Credential Vaulting and Session Brokering.
+
+#### NE-2.13.4: Access Point Registration and Connection Approval
+
+**Description:** Register the enclave with the designated access point's operator, obtain the connection approval its authorization framework requires before the enclave accepts traffic, and keep the registration current as the enclave's addressing, services, and impact level change.
+
+**Control Type:** Process
+
+**Cross-Cutting Discipline:** None
+
+**Maturity Model:** Level 1 (Mandatory, required for ATO)
+
+**ConMon Activity:** Periodic (Event-Driven)
+
+**Level of Effort:** Low
+
+**Cost:** One-Time: Low; Recurring: Low
+
+**Time Estimation:** Short-term (1–3 months)
+
+**Supplemental Guidance:** Connection approval is usually a precondition the access point operator enforces rather than a formality, and the lead time is long enough that it belongs on the program's schedule before the enclave is built. A change to what the enclave exposes, a new service or port reaching the access point, is an update to the registration and to the Ports, Protocols, and Services Matrix (PPSM) at the same time, and both are flagged by the Security Impact Analysis (SIA) of the change that introduced it.
 
 ## NE-3: Network Visibility
 
@@ -2647,7 +2796,7 @@ It is Level 2 because the mandatory verify obligation those inputs discharge is 
 
 **Cross-Cutting Discipline:** None
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Continuous
 
@@ -2669,7 +2818,7 @@ It is the standing inspection engine itself rather than a pipeline-integrated sc
 
 **Cross-Cutting Discipline:** None
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Continuous
 
@@ -2689,7 +2838,7 @@ It is the standing inspection engine itself rather than a pipeline-integrated sc
 
 **Cross-Cutting Discipline:** None
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Periodic (Event-Driven)
 
@@ -2711,7 +2860,7 @@ It is event-driven because the enabled set is revised as exposure and vendor rul
 
 **Cross-Cutting Discipline:** Automate
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Continuous
 
@@ -2888,7 +3037,7 @@ It is event-driven because the standard is revised as resolver capability and tr
 
 **Cross-Cutting Discipline:** None
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Periodic (Event-Driven)
 
@@ -2910,7 +3059,7 @@ It is event-driven because zones and network links are created as internal names
 
 **Cross-Cutting Discipline:** None
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Periodic (Event-Driven)
 
@@ -2997,7 +3146,7 @@ It is tagged Automate, unlike the sibling Trusted DNS Service's Managed DNS Fire
 
 **Cross-Cutting Discipline:** Automate
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Continuous
 
@@ -3308,7 +3457,7 @@ It is Process rather than Technical because the work is ownership assignment and
 
 **Cross-Cutting Discipline:** Automate
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Continuous
 
@@ -3330,7 +3479,7 @@ It is tagged Automate because the platform derives the profile from observed tra
 
 **Cross-Cutting Discipline:** None
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Periodic (Event-Driven)
 
@@ -3340,7 +3489,7 @@ It is tagged Automate because the platform derives the profile from observed tra
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the third part of the outcome's SI-4(13) (partial) mapping literally, the enhancement's obligation to use the traffic and event profiles in tuning the monitoring devices. It sits at Level 1 rather than the Level 2 the framework gives its other tuning activities, IDPS's Signature Fine-Tuning and Industrial Protocol Filtering's DPI Rule Tuning and False-Positive Management, because those refine a detection that already functions on vendor content, whereas a profile that has not been tuned into the platform produces no detection at all; it is what makes the baseline operative. Sensitivity is set with the control engineers who know which deviations carry process meaning, since an anomaly console that cries wolf is one operators learn to dismiss, and that dismissal is indistinguishable from having no detection.
+**Supplemental Guidance:** This activity carries the third part of the outcome's SI-4(13) (partial) mapping literally, the enhancement's obligation to use the traffic and event profiles in tuning the monitoring devices. It sits at Level 2 with the framework's other tuning activities, IDPS's Signature Fine-Tuning and Industrial Protocol Filtering's DPI Rule Tuning and False-Positive Management, because the control it carries lies outside the Moderate reference baseline, but it differs from them in a way worth weighing at tailoring: those refine a detection that already functions on vendor content, whereas a profile that has not been tuned into the platform produces no detection at all, so a program that relies on this detection treats the tuning as mandatory. Sensitivity is set with the control engineers who know which deviations carry process meaning, since an anomaly console that cries wolf is one operators learn to dismiss, and that dismissal is indistinguishable from having no detection.
 
 It is not tagged Automate because the judgment of what deviation matters on a given process cannot be made by the platform, and it is event-driven because tuning follows a profile revision rather than a fixed cadence.
 
@@ -3417,7 +3566,7 @@ It is tagged Automate for the comparison and alert generation that replaces manu
 
 **Cross-Cutting Discipline:** Automate
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Continuous
 

@@ -267,7 +267,7 @@ Results feed the sibling Platform-Native Threat Detection outcome's coverage rev
 - **SI-4(16) (partial):** claimed for Security Telemetry Centralization and Unified XDR Platform Deployment, which together correlate the information the program's monitoring tools produce across the endpoint, network, identity, cloud, data-service, and OT surfaces; this is the second slice of the enhancement, the first being the Artificial Intelligence domain's Production Abuse Monitoring, whose guidance records that the residual across a program's whole monitoring estate belongs to the Operate pillar and is not absorbed into its ML-serving-scoped claim. The claim remains partial because the platform mechanics that carry it, the data-source connections, correlation rule configuration, retention, and audit-log integrity, are the sibling SIEM Platform capability's, and because that capability holds the SI-4(12) alerting residual the same ML outcome reserved.
 - **SI-4(24) (partial):** claimed for Indicator of Compromise (IOC) Feed Management as the program-wide indicator lifecycle, disjoint by scope from the Device and Infrastructure domain's Endpoint Detection, whose Custom File Indicators and Custom Network Indicators activities hold the enhancement for the custom indicators deployed to the EDR platform specifically; this claim covers the discovery, collection, aging, and distribution of indicators to every detection platform the program operates, and it is the mechanism through which the vendor feed the Network and Environment domain's DNS Advanced Protection consumes is actually managed.
 - **SI-5 (partial):** claimed for Threat Intelligence Enrichment and Indicator of Compromise (IOC) Feed Management, the receipt of threat-actor, campaign, and indicator intelligence and its internal dissemination into detection content; the Device and Infrastructure domain's Vulnerability and Patch Management holds the other slice for vulnerability advisories and security directives, and its guidance states that the internal generation and dissemination of alerts and advisories are the Operate pillar's, which this claim takes up at the detection-engineering layer.
-- **Declined:** SI-5(1) is not claimed, since what is broadcast here is machine-readable detection content to detection platforms rather than advisory information to personnel. PM-16 is deliberately not claimed: the strategic threat awareness program is the Manage pillar's Threat Intelligence capability, whose own heading annotates it as the strategic and program layer complementing these two operational activities and whose Indicator Hand-Off to Operate Pillar's IOC Feed Management activity names the activity here that receives its curated output. AU-6(3) is not claimed either, program-wide audit-record repository correlation being reserved for the SIEM Platform capability by both the Device and Infrastructure domain's Extended Detection and Response (XDR) activity and the ML domain's Production Abuse Monitoring, and IR-4(4) is left with that same XDR activity, which holds it for cross-source correlation feeding endpoint response triggering rather than for the detection analytics this outcome performs.
+- **Declined:** SI-5(1) is not claimed, since what is broadcast here is machine-readable detection content to detection platforms rather than advisory information to personnel. PM-16 is deliberately not claimed: the strategic threat awareness program is the Manage pillar's Threat Intelligence capability, whose own heading annotates it as the strategic and program layer complementing these two operational activities and whose Indicator Hand-Off to Operate Pillar's IOC Feed Management activity names the activity here that receives its curated output. AU-6(3) is not claimed either, program-wide audit-record repository correlation being reserved for the SIEM Platform capability by both the Device and Infrastructure domain's Extended Detection and Response (XDR) activity and the Artificial Intelligence domain's Production Abuse Monitoring, and IR-4(4) is left with that same XDR activity, which holds it for cross-source correlation feeding endpoint response triggering rather than for the detection analytics this outcome performs.
 
 **Deployment Type:**
 
@@ -289,7 +289,7 @@ Results feed the sibling Platform-Native Threat Detection outcome's coverage rev
 
 **Cross-Cutting Discipline:** None
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Continuous
 
@@ -608,13 +608,13 @@ The handoff runs to the Operate pillar's Response domain, which owns the inciden
 
 ### DE-1.6: User/Entity Behavior Analytics (UEBA) / Insider Threat Detection
 
-**Description:** The hardest activity to detect is an authorized account doing authorized things at an unusual scale, hour, or scope, because no signature describes it and every individual action is permitted. Establish the program's insider threat capability and the behavioral analytics that serve it: profile what normal looks like for each person and each non-person account against its own history and its peer group, alert and score when behavior departs from that profile, and correlate those behavioral signals with the other indicators the insider threat function receives into an investigation the program can act on. This is the enterprise behavioral layer across the whole account population and workforce, not a view of any single data class or system, and because monitoring individuals is a policy decision before it is a tooling decision, settle the monitored population, the retention of the behavioral record, and who may view an individual's score with the PSO and program counsel before the platform is configured.
+**Description:** The hardest activity to detect is an authorized account doing authorized things at an unusual scale, hour, or scope, because no signature describes it and every individual action is permitted. Build the technical detection layer of the insider threat program the PSO owns, and the behavioral analytics that serve it: profile what normal looks like for each person and each non-person account against its own history and its peer group, alert and score when behavior departs from that profile, and correlate those behavioral signals with the other indicators the insider threat function receives into an investigation the program can act on. This is the enterprise behavioral layer across the whole account population and workforce, not a view of any single data class or system, and because monitoring individuals is a policy decision before it is a tooling decision, settle the monitored population, the retention of the behavioral record, and who may view an individual's score with the PSO and program counsel before the platform is configured.
 
 **NIST Control Mapping:**
 
-- **PM-12 (full):** claimed here by prior reservation: the Data domain's Data Loss Prevention (DLP) and Monitoring outcome states explicitly that it does not claim PM-12 because the program's insider threat program and its enterprise behavioral layer are this outcome, which its own Insider Risk Behavioral Analytics activity complements with a data-centric exfiltration-risk view rather than replacing. PM-12 has no enhancements in SP 800-53 Rev 5, so the base citation is the most specific mapping available, and no other outcome in the framework claims any slice of it, which is why it is claimed full rather than partial; the personnel security, counterintelligence, and legal membership of the cross-discipline team the control requires is furnished by the PSO under JSIG and program counsel rather than designed here, which the Control Mapping Methodology's gap identification step treats as addressed outside the SABER's scope rather than as an unsatisfied residual needing a second claimant.
+- **PM-12 (partial):** claimed here by prior reservation: the Data domain's Data Loss Prevention (DLP) and Monitoring outcome states explicitly that it does not claim PM-12 because the program's insider threat program and its enterprise behavioral layer are this outcome, which its own Insider Risk Behavioral Analytics activity complements with a data-centric exfiltration-risk view rather than replacing. PM-12 has no enhancements in SP 800-53 Rev 5, so the base citation is the most specific mapping available. It is partial because the insider threat program itself, its governance and the personnel security, counterintelligence, and legal membership of the cross-discipline team the control requires, belongs to the PSO and program counsel, which the introduction's Scope section places outside the SABER; what this outcome contributes is the technical detection and behavioral analytics layer that program depends on, and no other outcome in the framework claims a slice of the control.
 - **AC-2(12) (partial):** claimed as the third and broadest slice of the enhancement, covering the general account population across both person and non-person accounts, and it is the slice both existing claimants deferred to the Operate pillar by name: the Identity domain's Emergency Access holds the break-glass population, whose guidance records that organization-wide account-usage monitoring across all account classes belongs to the Operate pillar's detection capabilities, and the Data domain's DLP outcome holds the classified-data-access behavior slice. The three are disjoint by monitored population and behavior rather than by technique, and none of them monitors what this outcome does, which is every account against its own and its peers' behavioral history.
-- **Declined:** SI-4(12) is deliberately not claimed for the alerting activity, the enhancement's residual across a program's whole monitoring estate having been reserved for the SIEM Platform capability by the ML domain's Production Abuse Monitoring, and this outcome's alerting riding that platform rather than establishing a second one.
+- **Declined:** SI-4(12) is deliberately not claimed for the alerting activity, the enhancement's residual across a program's whole monitoring estate having been reserved for the SIEM Platform capability by the Artificial Intelligence domain's Production Abuse Monitoring, and this outcome's alerting riding that platform rather than establishing a second one.
 
 **Deployment Type:**
 
@@ -647,7 +647,7 @@ The handoff runs to the Operate pillar's Response domain, which owns the inciden
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the monitoring half of the outcome's AC-2(12) (partial) mapping and part of its PM-12 (full) mapping, and it is tagged Automate for the profiling engine, which derives a per-principal baseline at a volume no manual characterization of the account population could reach.
+**Supplemental Guidance:** This activity carries the monitoring half of the outcome's AC-2(12) (partial) mapping and part of its PM-12 (partial) mapping, and it is tagged Automate for the profiling engine, which derives a per-principal baseline at a volume no manual characterization of the account population could reach.
 
 Including non-person accounts is the part programs most often skip and the part that pays: a service account's behavior is far more regular than a person's, so a deviation from it is both rarer and more meaningful, and service accounts are what an intruder reaches for once a person's credential has been burned.
 
@@ -685,7 +685,7 @@ Thresholds are set knowing that a low one produces an investigation queue over t
 
 **Cross-Cutting Discipline:** None
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Continuous
 
@@ -695,7 +695,7 @@ Thresholds are set knowing that a low one produces an investigation queue over t
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the core of the outcome's PM-12 (full) mapping, the control's operative requirement being a cross-discipline insider threat incident handling team rather than an analytic tool, and it is Level 1 while its analytic siblings are Level 2 for exactly that reason.
+**Supplemental Guidance:** This activity carries the core of the outcome's PM-12 (partial) mapping, the control's operative requirement being a cross-discipline insider threat incident handling team rather than an analytic tool, and the part of that team's work the program's technical staff perform being the correlation and case handoff described here, and it shares Level 2 with its analytic siblings because PM-12 is an organization-level control outside the system baselines, though a program whose insider threat program depends on the technical team's participation treats it as mandatory.
 
 It consumes the Data domain's Insider Risk Behavioral Analytics output as one indicator class alongside its own behavioral scores, which is the complementary relationship that outcome's guidance describes from the other side.
 
@@ -731,7 +731,7 @@ What may be collected about an individual, who may see it, and what standard sub
 
 **Cross-Cutting Discipline:** None
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Continuous
 
@@ -801,10 +801,10 @@ Escalation hands the confirmed anomaly to the Operate pillar's Response domain, 
 
 **NIST Control Mapping:**
 
-- **AU-2 (partial), AU-2(3) (partial):** claimed as the framework's first citations of that control, scoped to the identity audit record class and carried by the same first activity: Identity Audit Record Coverage Confirmation and Review determines which authentication, directory-change, entitlement-grant, consent, and privileged-operation event types the identity platform is capable of logging and confirms each is actually present, which is AU-2's event-type-selection obligation, and it reviews that determination on a defined cadence, which is AU-2(3)'s periodic-review obligation. Both are distinct from the same activity's AU-6 (partial) share, which covers reviewing and analyzing what those event types record for indications of misuse rather than deciding which types belong in the record set to begin with, and from AU-12, which the sibling Comprehensive Logging capability's Infrastructure and Identity Logging outcome holds for generating the records whose coverage is confirmed here. The claim is deliberately narrow, and the two adjacent obligations are left with the siblings that own them.
+- **AU-2 (partial):** claimed as the framework's first citation of that control, scoped to the identity audit record class and carried by the same first activity: Identity Audit Record Coverage Confirmation and Review determines which authentication, directory-change, entitlement-grant, consent, and privileged-operation event types the identity platform is capable of logging and confirms each is actually present, which is AU-2's event-type-selection obligation, and it reviews that determination on a defined cadence, which is the base control's own review-and-update clause in Rev 5, the obligation Rev 4 carried separately as AU-2(3). Both are distinct from the same activity's AU-6 (partial) share, which covers reviewing and analyzing what those event types record for indications of misuse rather than deciding which types belong in the record set to begin with, and from AU-12, which the sibling Comprehensive Logging capability's Infrastructure and Identity Logging outcome holds for generating the records whose coverage is confirmed here. The claim is deliberately narrow, and the two adjacent obligations are left with the siblings that own them.
 - **AU-6 (partial):** claimed at the base as the framework's first citation of the control, scoped to the identity audit record class: Identity Audit Record Coverage Confirmation and Review and Authentication Activities Monitoring perform the review and analysis of identity audit records for indications of inappropriate or unusual activity and report the findings, which is the base control's whole obligation applied to one record class.
 - **SI-4(5) (partial):** claimed for Risky Sign-In Pattern Detection and Compromised Account Identification, alerting on system-generated indications of compromise, and it is the fourth slice of the enhancement on the split the Network and Environment domain's OT/Legacy Passive Monitoring outcome states explicitly, by the class of system generating the indication: the first is endpoint telemetry, the second the OT and legacy estate, the third the data services, and this one the identity platform. It is disjoint from the Identity domain's Identity Platform Threat Detection and Hardening, which holds SI-4(2) for deploying the identity threat protection tooling and its real-time analysis of the platform; that outcome defends the platform as an asset, and this one operates the detections it emits alongside the program's own authentication telemetry.
-- **Declined:** AU-12 is not claimed even though this outcome's first activity is named for logging, because the generation of identity audit records is the sibling Comprehensive Logging capability's, whose Infrastructure and Identity Logging outcome carries Authentication Events Capture, Identity Change Tracking, and Identity Log Retention Extension for exactly that purpose; what is defined here is the analysis layer that consumes what those activities produce, and the framework's other AU-12 claimants, in the ML domain, likewise scope their claims narrowly and record that the program's audit record generation capability generally is the Operate pillar's. AU-6(1), AU-6(3), AU-11, and AU-9 are similarly left to the sibling SIEM Platform capability, which owns the automated review integration, cross-repository correlation, retention, and audit-log integrity mechanics, and to which the Device and Infrastructure domain's Extended Detection and Response (XDR) activity and the ML domain's Production Abuse Monitoring have both already reserved AU-6(3) by name. AC-2(12) is deliberately not claimed here, the account-population behavioral slice being held by the sibling User/Entity Behavior Analytics (UEBA) / Insider Threat Detection outcome; the distinction is that this outcome detects the compromise of a credential and that one detects the atypical behavior of an account, and a program needs both because a legitimate user behaving unusually and an intruder behaving normally are different findings.
+- **Declined:** AU-12 is not claimed even though this outcome's first activity is named for logging, because the generation of identity audit records is the sibling Comprehensive Logging capability's, whose Infrastructure and Identity Logging outcome carries Authentication Events Capture, Identity Change Tracking, and Identity Log Retention Extension for exactly that purpose; what is defined here is the analysis layer that consumes what those activities produce, and the framework's other AU-12 claimants, in the Artificial Intelligence domain, likewise scope their claims narrowly and record that the program's audit record generation capability generally is the Operate pillar's. AU-6(1), AU-6(3), AU-11, and AU-9 are similarly left to the sibling SIEM Platform capability, which owns the automated review integration, cross-repository correlation, retention, and audit-log integrity mechanics, and to which the Device and Infrastructure domain's Extended Detection and Response (XDR) activity and the Artificial Intelligence domain's Production Abuse Monitoring have both already reserved AU-6(3) by name. AC-2(12) is deliberately not claimed here, the account-population behavioral slice being held by the sibling User/Entity Behavior Analytics (UEBA) / Insider Threat Detection outcome; the distinction is that this outcome detects the compromise of a credential and that one detects the atypical behavior of an account, and a program needs both because a legitimate user behaving unusually and an intruder behaving normally are different findings.
 
 **Deployment Type:**
 
@@ -840,7 +840,7 @@ Escalation hands the confirmed anomaly to the Operate pillar's Response domain, 
 
 **Supplemental Guidance:** This activity carries part of the outcome's AU-6 (partial) mapping and is the review-and-analysis half of it rather than a generation claim: the sibling Comprehensive Logging capability's Infrastructure and Identity Logging outcome generates, forwards, and retains these records, and this activity establishes that the event classes detection requires are among them and that they are being read.
 
-It also carries the whole of the outcome's AU-2 (partial) and AU-2(3) (partial) mapping, the confirmation of which event types the identity platform is capable of logging being AU-2's obligation and the defined-cadence review of that determination being AU-2(3)'s, both distinct from the AU-6 share this activity also carries.
+It also carries the whole of the outcome's AU-2 (partial) mapping, the confirmation of which event types the identity platform is capable of logging and the defined-cadence review of that determination both being AU-2's obligations, both distinct from the AU-6 share this activity also carries.
 
 The event set is what makes the record useful rather than merely voluminous, and the classes most often missing are the ones that matter most, a consent grant to an external application and a directory permission added outside the entitlement process being invisible in a log that records only successful sign-ins. Where a required event class is absent, the remedy is raised against that logging outcome rather than solved by a second collection path built here.
 
@@ -982,6 +982,89 @@ It carries no independent control citation, presenting the state of controls the
 
 The trend is what makes the score worth computing, since an absolute posture number invites argument about its weighting while a number moving in the wrong direction invites the question that matters.
 
+### DE-1.9: User Activity Monitoring
+
+**Description:** Classified systems are monitored at the level of what each user actually does on them, because an insider is authorized for everything they touch until the moment they move it somewhere it does not belong. Deploy user activity monitoring on every endpoint of the program's classified systems, capturing the keystroke, screen, file, and removable-media activity the monitoring policy defines from the moment the system starts, define the triggers that bring captured activity to review and who may review it, and refer what review substantiates to the insider threat program the PSO owns. For national security systems this is the user activity monitoring CNSSD 504 requires, and it is distinct from the sibling User/Entity Behavior Analytics (UEBA) / Insider Threat Detection, which scores behavior across the account population rather than capturing what a user did.
+
+**NIST Control Mapping:**
+
+- **AU-14 (partial):** providing and implementing the capability to record and review the content of user sessions, for the general user population on classified endpoints, alongside the privileged-session slice Privileged Credential Vaulting and Session Brokering holds and the maintenance and vendor session slices beside it; the slices are disjoint by session population and tracked together.
+- **AU-14(1) (full):** initiating session audits automatically at system start-up, which user activity monitoring does by design so that no session begins unobserved; no other outcome claims the enhancement.
+- **PM-12 (partial):** a second technical contribution to the insider threat program the PSO owns, alongside User/Entity Behavior Analytics (UEBA) / Insider Threat Detection; the program itself, its governance, and its cross-discipline team remain outside the SABER for the reason that outcome records.
+- **Declined:** AC-2(12) is held by User/Entity Behavior Analytics (UEBA) / Insider Threat Detection for atypical account usage, and this outcome captures activity rather than scoring it. AC-8's notice and consent banner is held in full by the Identity domain, and the monitoring notice users receive is that banner's content rather than a second claim.
+
+**Deployment Type:**
+
+- **Cloud, On-Premises, Hybrid, Air-Gapped/Isolated:** user activity monitoring follows the classified endpoint wherever it runs, and an isolated enclave holds its captured activity locally for review.
+- **Cyber-Physical System (OT/ICS):** excluded. Controllers expose no user session to capture, and operator workstations that do are endpoints covered under the other values.
+
+**Affected Components:**
+
+- **Managed Device (Laptop/Desktop), Virtual Desktop Infrastructure (VDI), Privileged Access Workstation (PAW):** the classified endpoints the monitoring agent runs on and whose sessions it captures.
+- **Security Information and Event Management (SIEM) Platform:** where captured activity is correlated with the program's other telemetry, unless policy requires it to be held in a separate repository with narrower access.
+
+**Security Impact:** High, since user activity monitoring is required on classified national security systems, and without it the insider who moves information off the system does so with no record anyone can review.
+
+#### DE-1.9.1: User Activity Monitoring Deployment on Classified Endpoints
+
+**Description:** Deploy the user activity monitoring agent on every classified endpoint so that capture begins at system start-up, protect the agent and its captured data from tampering by the users it monitors, and alert when an endpoint stops reporting.
+
+**Control Type:** Technical
+
+**Cross-Cutting Discipline:** None
+
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+
+**ConMon Activity:** Continuous
+
+**Level of Effort:** High
+
+**Cost:** One-Time: Moderate; Recurring: Moderate
+
+**Time Estimation:** Medium-term (3–6 months)
+
+**Supplemental Guidance:** This activity carries the outcome's AU-14 (partial) and AU-14(1) (full) mappings. An endpoint that silently stops reporting is the coverage gap to design against, since a user who can disable the agent has disabled the control, so loss of reporting is itself an alert routed like any other.
+
+#### DE-1.9.2: Monitoring Policy, Trigger, and Reviewer Definition
+
+**Description:** Define with the PSO and program counsel what activity is captured, the triggers that bring captured activity to review, who may review it, and how long it is retained, and document the result as the program's user activity monitoring policy.
+
+**Control Type:** Documentation
+
+**Cross-Cutting Discipline:** None
+
+**Maturity Model:** Level 1 (Mandatory, required for ATO)
+
+**ConMon Activity:** Periodic (Annual)
+
+**Level of Effort:** Moderate
+
+**Cost:** One-Time: Low; Recurring: Low
+
+**Time Estimation:** Short-term (1–3 months)
+
+**Supplemental Guidance:** Monitoring individuals is a policy decision before it is a tooling decision, which is why the PSO and counsel set it rather than the engineers deploying the agent. Triggers are what keep the volume reviewable: keyword and classification-marking matches, removable media use, printing, and activity outside a user's normal pattern bring a session to review, while the rest is retained and searched only when an investigation needs it. Restricting who may review captured activity matters as much as capturing it, since the reviewers themselves see the most sensitive record the program holds.
+
+#### DE-1.9.3: Review, Triage, and Insider Threat Program Referral
+
+**Description:** Review the activity each trigger surfaces against the monitoring policy, dispose of benign matches with a recorded reason, and refer substantiated concerns to the insider threat program the PSO owns rather than investigating them within the security operations team.
+
+**Control Type:** Process
+
+**Cross-Cutting Discipline:** None
+
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+
+**ConMon Activity:** Periodic (Event-Driven)
+
+**Level of Effort:** Moderate
+
+**Cost:** One-Time: Low; Recurring: Moderate
+
+**Time Estimation:** Short-term (1–3 months)
+
+**Supplemental Guidance:** This activity carries the outcome's PM-12 (partial) contribution. Referral rather than investigation is the boundary: the security operations team establishes what happened on the system, and what it means about a person is the insider threat program's question, answered by people with the personnel security and legal authority to answer it. A referral that is also a security incident, an actual spillage or exfiltration, runs through the Response domain at the same time rather than waiting on the referral's outcome.
+
 ## DE-2: Comprehensive Logging
 
 No detection is better than the record it reads, and that record either existed at the moment the event occurred or it did not. Comprehensive Logging is where those records come into being: it sets what each class of source in the program's estate emits, verifies that every instance of that class is actually emitting it, and translates the sources speaking nothing the enterprise understands into a schema that it does. The capability is organized by source class rather than by event type, spanning the infrastructure control plane and identity estate; the data services and, above them, the container and orchestration platform that schedules the workloads reaching those services; the application and API tier; the hosts and endpoints it runs on and the edge-attack-surface it runs behind; the network fabric between all of it; and the OT and legacy equipment that predates all of it; what it generates is what the sibling Intelligent Detection Systems capability's analytics run against and what the sibling SIEM Platform capability centralizes, protects, and retains.
@@ -994,6 +1077,7 @@ No detection is better than the record it reads, and that record either existed 
 
 - **AU-12 (partial):** the first of eight subject-scoped slices this capability takes on the base control, one per source class, covering the infrastructure control plane and the identity estate. The framework's practice of splitting AU-12 by disjoint event class is already established by four claimants that each recorded the same reservation: the Application domain's Approver and Reviewer Audit Log holds the code review and approval events, the Artificial Intelligence domain's Training Job Audit Logging holds training job execution events and its Risk Acceptance and Approval Log holds risk-acceptance decision events, and the Data domain's Secure File Transfer and Management Protocols holds file-transfer events, all four stating that the program's audit record generation capability generally belongs to the Operate pillar. This slice covers an event class none of those four touches, and it is the claim the sibling Intelligent Detection Systems capability's Identity Threat Detection outcome declined AU-12 in favor of and named this outcome for by reference to its Authentication Events Capture, Identity Change Tracking, and Identity Log Retention Extension activities. Splitting one base control across twelve claimants is consistent with how the framework already handles heavily-reused bases, the SI-4 base being held at a comparable number of disjoint monitoring scopes on the same reasoning, and the whole set is tracked jointly to demonstrate AU-12 satisfied in full.
 - **AC-2(4) (partial):** claimed for Identity Change Tracking and otherwise unclaimed in the framework, the enhancement naming exactly the account creation, modification, enabling, disabling, and removal actions that activity records; it is partial because the review and alerting over those records is Identity Threat Detection's, and the two are tracked together.
+- **AU-1 (partial):** the procedures half of the audit and accountability policy and procedures requirement, carried by Audit and Accountability Procedures for the whole Comprehensive Logging capability; the policy tier is held by the Governance domain's Security Policy Framework, and the two are tracked together.
 - **Declined:** AU-6 is not reopened, the sibling Intelligent Detection Systems capability's Identity Threat Detection outcome holding it for the review and analysis of identity audit records, and AU-11, AU-9, and AU-12(1) are left to the sibling SIEM Platform capability, which owns retention, audit-log integrity, and the compilation of a time-correlated system-wide audit trail across all eight source classes rather than any one of them.
 
 **Deployment Type:**
@@ -1128,6 +1212,26 @@ Where the platform cannot emit a required change class at all, that limitation i
 The default is the problem this activity exists for: several major identity platforms retain sign-in and audit records for thirty days at the licensing tier programs buy without thinking about it, a window shorter than the dwell time an investigation has to reach back through.
 
 Cost is recurring rather than one-time because extension is normally purchased as a licensing tier or paid for as an export destination rather than configured for free.
+
+#### DE-2.1.6: Audit and Accountability Procedures
+
+**Description:** Document the procedures that implement the program's audit and accountability policy across every logging outcome, covering event selection, collection, retention, protection, review, and the response to logging failures, and review them annually.
+
+**Control Type:** Documentation
+
+**Cross-Cutting Discipline:** None
+
+**Maturity Model:** Level 1 (Mandatory, required for ATO)
+
+**ConMon Activity:** Periodic (Annual)
+
+**Level of Effort:** Low
+
+**Cost:** One-Time: Low; Recurring: Low
+
+**Time Estimation:** Short-term (1–3 months)
+
+**Supplemental Guidance:** This activity carries the outcome's AU-1 (partial) mapping for the procedures half. It sits on this outcome as the capability's first but covers all of Comprehensive Logging, so the per-source decisions the sibling logging outcomes make are recorded in one procedure set rather than eight.
 
 ### DE-2.2: Data Service Logging
 
@@ -1490,7 +1594,7 @@ What this check can establish is that the setting is present and pointed somewhe
 
 - **AU-12 (partial):** the fourth of this capability's eight source-class slices, scoped to application, API, serverless, workflow, and agentic tool-call and action execution events on the basis the sibling Infrastructure and Identity Logging outcome sets out.
 - **AU-3 (partial):** claimed for Structured Application Logging and the framework's first citation of the control, which two Identity domain activities anticipated: Maintenance Session Monitoring and Recording and Vendor Support Access Monitoring and Audit Logging both record that they draw on audit-logging controls including AU-3 owned by the Network and Operate content rather than defining their own, and this is that claimant. The claim is partial because record content for the provider-emitted source classes elsewhere in this capability is a property of what those services emit rather than a program design decision, verified through the coverage-enforcement activities rather than taken as a second slice.
-- **Declined:** the AU-3 base is cited rather than an enhancement because AU-3(1) describes additional detail beyond the required element set rather than the establishment of it, AU-3(2) describes centralized configuration of audit content on system components rather than an application record format, and AU-3(3) addresses limiting personally identifiable information.
+- **Declined:** the AU-3 base is cited rather than an enhancement because AU-3(1) describes additional detail beyond the required element set rather than the establishment of it, AU-3(2) was withdrawn in SP 800-53 Rev 5 and is not available to cite, and AU-3(3) addresses limiting personally identifiable information.
 
 **Deployment Type:**
 
@@ -2543,7 +2647,7 @@ Every connection the sibling SIEM Capabilities outcome's Data Source Connections
 
 **Cross-Cutting Discipline:** None
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Continuous
 
@@ -2565,7 +2669,7 @@ Domain-joined members inherit correctly once the root is right, so the whole of 
 
 **Cross-Cutting Discipline:** None
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Continuous
 
@@ -2633,7 +2737,7 @@ Granularity matters wherever ordering within a second decides which of two event
 
 **Cross-Cutting Discipline:** None
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Continuous
 
