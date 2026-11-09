@@ -1228,7 +1228,7 @@ Findings raised here are recorded against the vendor in the sibling Vendor Secur
 
 #### GV-3.2.4: CUI Protection Requirements for External Systems
 
-**Description:** Require every contractor and external party that processes, stores, or transmits the program's controlled unclassified information on its own systems to protect it to the applicable federal requirements, flow the obligation into contracts and subcontracts, and verify compliance before CUI is shared.
+**Description:** Require every contractor and external party that processes, stores, or transmits the program's controlled unclassified information on its own systems to protect it to the applicable federal requirements, flow the obligation into contracts and subcontracts, verify compliance before CUI is shared, and document the requirement and its verification method in the SCRM.
 
 **Control Type:** Documentation
 

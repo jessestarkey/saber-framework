@@ -1799,7 +1799,7 @@ It is Event-Driven because binding is configured per application as each is onbo
 
 #### ID-2.6.7: Device Lock
 
-**Description:** Lock each device after the defined period of inactivity and on the user's request, conceal the display's contents while it is locked, and require the user to re-authenticate before the lock is released.
+**Description:** Lock each device after the period of inactivity the AMP defines and on the user's request, conceal the display's contents while it is locked, and require the user to re-authenticate before the lock is released.
 
 **Control Type:** Technical
 
@@ -1819,7 +1819,7 @@ It is Event-Driven because binding is configured per application as each is onbo
 
 #### ID-2.6.8: Concurrent Session Limits
 
-**Description:** Limit the number of concurrent sessions each account may hold, setting a tighter limit for privileged accounts, and alert when an account exceeds it.
+**Description:** Limit the number of concurrent sessions each account may hold to the limits the AMP sets, with a tighter limit for privileged accounts, and alert when an account exceeds it.
 
 **Control Type:** Technical
 
@@ -3123,7 +3123,7 @@ No Automate tag applies, for the reason those two activities record: a session r
 
 #### ID-4.4.4: Two-Person Integrity for Designated Privileged Actions
 
-**Description:** Designate the privileged actions the program's authorizing authority requires two authorized individuals to perform, such as security configuration changes, deletion or alteration of audit records, and cryptographic key operations, and enforce a second individual's approval or concurrent presence at the broker before each executes.
+**Description:** Designate in the AMP the privileged actions the program's authorizing authority requires two authorized individuals to perform, such as security configuration changes, deletion or alteration of audit records, and cryptographic key operations, and enforce a second individual's approval or concurrent presence at the broker before each executes.
 
 **Control Type:** Technical
 
