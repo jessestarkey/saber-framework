@@ -234,7 +234,7 @@ The appointee's own signature line is not decorative, since a letter the appoint
 
 **Cross-Cutting Discipline:** None
 
-**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+**Maturity Model:** Level 1 (Mandatory, required for ATO)
 
 **ConMon Activity:** Periodic (Event-Driven)
 
@@ -606,7 +606,7 @@ Draft against the tier definitions the sibling capability's Policy Framework Str
 
 **Cross-Cutting Discipline:** None
 
-**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+**Maturity Model:** Level 1 (Mandatory, required for ATO)
 
 **ConMon Activity:** Periodic (Annual)
 
@@ -654,7 +654,7 @@ Retaining the archived version is what later lets the program show which rule wa
 
 **Cross-Cutting Discipline:** None
 
-**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+**Maturity Model:** Level 1 (Mandatory, required for ATO)
 
 **ConMon Activity:** Continuous
 
@@ -1136,13 +1136,13 @@ The record links to, rather than restates, the vendor risk tier Vendor Risk Tier
 **NIST Control Mapping:**
 
 - **SA-1 (partial):** claimed here by prior reservation: Security Governance Structure's Security Policy Framework holds the acquisition family's policy tier and names this outcome as the counterpart holding the family-specific procedures, the same disjoint-by-layer pairing that outcome records for AC-1 with the Account Management Plan (AMP) and CP-1 with the Contingency Plan (CP). SA-1 has no enhancements in SP 800-53 Rev 5, so the base citation is the maximum available specificity.
-- **SA-4 (partial):** claimed as a third slice of a base control the framework divides by function: the Application domain's Security Requirements Definition produces the security functional, strength-of-mechanism, and assurance requirements for software the program specifies, the Artificial Intelligence domain's Model Selection and Justification produces the eligibility criteria a candidate model must satisfy, and this outcome holds the contractual instrument that carries either into an acquisition and adds the elements neither produces, namely the documentation requirements, the allocation of responsibility for security, privacy, and supply chain risk management, and the acceptance criteria. Both of those outcomes named this capability from their own side as owning the flow-down, and all three are partial and tracked together. The base is cited rather than any enhancement because SA-4's enhancements each name a specific deliverable an acquisition may demand back from a developer, and which of them a given acquisition includes is a tailoring decision recorded in the clause library rather than a separate outcome; a program whose AO has tailored in SA-4(1), SA-4(2), or SA-4(8) satisfies them through clauses maintained under this outcome and should cite them here at that point.
-- **SA-9 (partial):** claimed for the requirement that external system service providers comply with the program's security requirements and for the definition of provider oversight and user roles, which is clause content, together with the compliance-monitoring element applied to the general provider population; the Protect pillar holds the same monitoring element for three narrower populations, the Artificial Intelligence domain's Third-Party/Foundation Model API Dependency Governance for a foundation-model API vendor, the Application domain's External Runtime Service and Client-Side Code Governance for the conventional external services an application calls in its request path, and the Identity domain's AI Agent Identities for the external tool-providing servers an AI agent's tool-calling loop reaches, the four are disjoint by population, and all are tracked together.
+- **SA-4 (partial):** claimed as a third slice of a base control the framework divides by function: the Application domain's Security Requirements Definition produces the security functional, strength-of-mechanism, and assurance requirements for software the program specifies, the Artificial Intelligence domain's Model Selection and Justification produces the eligibility criteria a candidate model must satisfy, and this outcome holds the contractual instrument that carries either into an acquisition and adds the elements neither produces, namely the documentation requirements, the allocation of responsibility for security, privacy, and supply chain risk management, and the acceptance criteria. Both of those outcomes named this capability from their own side as owning the flow-down, and all three are partial and tracked together. The base is cited rather than any enhancement because SA-4's enhancements each name a specific deliverable an acquisition may demand back from a developer, and which of them a given acquisition includes is a tailoring decision recorded in the clause library rather than a separate outcome; SA-4(1) and SA-4(2), which the Moderate and High baselines include, and SA-4(8), which an AO may add, are satisfied through clauses maintained under this outcome and should be cited here once the clause library carries them.
+- **SA-9 (partial):** claimed for the requirement that external system service providers comply with the program's security requirements and for the definition of provider oversight and user roles, which is clause content, together with the compliance-monitoring element applied to the general provider population; the Protect pillar holds the same monitoring element for three narrower populations, the Artificial Intelligence domain's Third-Party/Foundation Model API Dependency Governance for a foundation-model API vendor, the Application domain's External Runtime Service and Client-Side Code Governance for the conventional external services an application calls in its request path, and the Identity domain's AI Agent Identities for the external tool-providing servers an AI agent's tool-calling loop reaches, while the sibling Inherited Control Validation holds it for the providers whose controls the authorization inherits; the five are disjoint by population, and all are tracked together.
 - **SR-3(3) (full):** claimed full because sub-tier flow down, ensuring the controls in a prime contractor's contract also appear in its subcontractors' contracts, is precisely the flow-down verification activity below and is unheld elsewhere; the base SR-3 is not reopened here, being held by the sibling Supply Chain Risk Assessment and Dependency Mapping and by three Application domain outcomes.
 - **SR-5 (partial):** claimed for the contract tools element of employing acquisition strategies, contract tools, and procurement methods against supply chain risk, joint with the sibling Hardware and Firmware Provenance Verification, which holds the procurement-methods element for trusted-supplier and authorized-reseller sourcing; the two are disjoint and tracked together.
 - **SR-8 (full):** claimed full and the framework's first citation of the control, whose subject is establishing agreements and procedures with supply chain entities for notification of supply chain compromises and of assessment or audit results; both halves are clause content maintained here and performance monitored below, and SR-8 has no enhancements in Rev 5.
 - **PM-17 (full):** the framework's first citation of the control, carried by CUI Protection Requirements for External Systems: establishing and maintaining the process that ensures external parties protect the program's controlled unclassified information on their own systems.
-- **Declined:** SA-9(2) is not claimed anywhere in the framework: the enhancement obliges an external service provider to identify the functions, ports, protocols, and services their service requires, which is a disclosure requirement written into an acquisition rather than a design activity, and the program-side decision about what a provider-managed service is then permitted inside the network is the CM-7 base claim the Network and Environment domain's Platform Service Network Integration holds; a program whose AO has tailored SA-9(2) in satisfies it through the clause library maintained under this capability. SR-5(1) and SR-5(2) are not claimed here either, the first being unheld anywhere in the framework and the second belonging to Dependency Review and Model Selection and Justification for their own artifact classes. PS-7 is deliberately not claimed: the security requirements imposed on external personnel, and the screening and notification obligations that follow them, are the PSO's (the introduction's Scope section), which the Control Mapping Methodology treats as addressed outside the SABER's scope rather than as an unsatisfied residual; where a clause in the library carries a personnel requirement, it carries the PSO's language rather than language written here.
+- **Declined:** SA-9(2) is not claimed anywhere in the framework: the enhancement obliges an external service provider to identify the functions, ports, protocols, and services their service requires, which is a disclosure requirement written into an acquisition rather than a design activity, and the program-side decision about what a provider-managed service is then permitted inside the network is the CM-7 base claim the Network and Environment domain's Platform Service Network Integration holds; SA-9(2) is in the Moderate and High baselines, so most programs satisfy it through the clause library maintained under this capability and cite it here once that clause is in the library. SR-5(1) and SR-5(2) are not claimed here either, the first being unheld anywhere in the framework and the second belonging to Dependency Review and Model Selection and Justification for their own artifact classes. PS-7 is not claimed here, the Identity domain's Access Process for Third-Party Support holding only its access-granting slice: the security requirements imposed on external personnel, and the screening and notification obligations that follow them, are the PSO's (the introduction's Scope section), which the Control Mapping Methodology treats as addressed outside the SABER's scope rather than as an unsatisfied residual; where a clause in the library carries a personnel requirement, it carries the PSO's language rather than language written here.
 
 **Deployment Type:**
 
@@ -1299,7 +1299,7 @@ Assessment results are scored on the program's existing scale from the Risk doma
 
 **Cross-Cutting Discipline:** None
 
-**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+**Maturity Model:** Level 1 (Mandatory, required for ATO)
 
 **ConMon Activity:** Periodic (Annual)
 
@@ -1353,7 +1353,7 @@ Recording the treatment path alongside the finding is what makes the difference 
 - **SR-11 (full):** claimed full and the framework's first citation of the control: the anti-counterfeit policy and procedures its first element requires are produced across the sourcing and receipt activities below, and the reporting of a detected counterfeit to its source and to the roles the program names is part of the receipt activity's disposition path.
 - **SR-11(1) (full):** claimed full for training the receiving and engineering personnel who perform detection, with the instruction itself delivered as a curriculum under Policy and Awareness's Role-Based Specialized Training rather than as a parallel training program, which is the arrangement that activity states and the same pattern the Compliance domain's Privacy Program Management uses for AT-3(5).
 - **SR-11(2) (partial):** claimed for the inspection a serviced or repaired component receives before it returns to service, the custody and configuration record of the component while it is out for service running through the Device and Infrastructure domain's asset inventory and Configuration Management Plan (CMP) rather than here.
-- **SR-11(3) (full):** claimed full and carried by Periodic Counterfeit Component Rescan, closing the gap this outcome previously recorded: the receipt and indication-triggered inspection above covers custody-change moments, and this activity adds the standing, fixed-frequency rescan of the fielded population the enhancement requires. SR-11(3) is allocated to the High baseline only, so a Low- or Moderate-categorized program carries the activity only where the AO tailors the enhancement in.
+- **SR-11(3) (full):** claimed full and carried by Periodic Counterfeit Component Rescan, covering what the receipt and indication-triggered inspection above covers custody-change moments, and this activity adds the standing, fixed-frequency rescan of the fielded population the enhancement requires. SR-11(3) is not allocated to any SP 800-53B baseline, so a program carries the activity where its AO or a supply chain overlay requires it.
 - **SR-12 (partial):** claimed for the physical disposition of a hardware or firmware component retired from service or replaced for a supply-chain reason, carried by Component Disposal and Sanitization Verification, and it is disjoint by subject from the Device and Infrastructure domain's Resource Decommissioning Governance, whose MP-6 (partial) claim wipes and reclaims the data a decommissioned compute, storage, or platform-service resource held rather than the full physical-media-disposal breadth MP-6 also spans, by that outcome's own account; what this outcome claims under SR-12 is the adjacent ground neither claim reaches on its own, dispositioning the physical component itself so it cannot be harvested for counterfeit re-introduction elsewhere in the supply chain or retained for the intelligence value its design and configuration carry. The claim is partial because it covers the disposal decision and its verification rather than every disposal technique and method the control contemplates for every asset class the program holds. It is also the outcome's only physical-disposal claim reaching the OT and legacy device population Resource Decommissioning Governance's own Deployment Type excludes, that population retiring through vendor and physical processes its Secure Decommissioning Procedures and Orphaned Resource Detection activities do not reach. A third slice is held by the Artificial Intelligence domain's Model Decommissioning and Disposal for the artifact class this outcome's own Affected Components excludes, a trained model having no physical article for Component Disposal and Sanitization Verification to inspect.
 - **Declined:** SR-9(1) is not claimed, employing anti-tamper technologies throughout the system development life cycle being developmental program protection engineering that no SABER outcome currently performs, and it is recorded as a gap. PE-3 and the rest of the physical protection family are not claimed either: the security of the receiving area and the custody of equipment inside the facility are the PSO's (the introduction's Scope section), which the Control Mapping Methodology treats as addressed outside the SABER's scope, and what is claimed here is the security inspection performed on the article rather than the physical control of the space it is inspected in.
 
@@ -1443,7 +1443,7 @@ A detected counterfeit is quarantined rather than returned to the seller as a fi
 
 Counterfeit and Tamper Detection at Receipt inspects a component only at the moments it changes custody, receipt or return from service, and this activity adds the standing scan of the fielded population the enhancement requires regardless of whether any such moment has occurred.
 
-SR-11(3) is allocated to the High baseline only, which is why Maturity Model is recorded as Level 2 rather than Level 1; a Low- or Moderate-categorized program carries this activity only where the AO tailors the enhancement in.
+SR-11(3) is not allocated to any SP 800-53B baseline, which is why Maturity Model is recorded as Level 2; a program carries this activity where its AO or a supply chain overlay requires it.
 
 Prioritize the annual rescan against equipment installed in physically less-controlled or higher-risk locations first, since a rescan program that reaches the whole fielded estate only once every several years satisfies the letter of a fixed frequency while defeating the enhancement's intent.
 
@@ -1629,7 +1629,7 @@ An AI/ML system is settled as a mission decision well before it becomes an engin
 
 **Cross-Cutting Discipline:** None
 
-**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+**Maturity Model:** Level 1 (Mandatory, required for ATO)
 
 **ConMon Activity:** Periodic (Event-Driven)
 
@@ -1938,7 +1938,7 @@ It is Level 2 rather than Level 1 because a program too small to sustain a separ
 
 **Cross-Cutting Discipline:** None
 
-**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+**Maturity Model:** Level 1 (Mandatory, required for ATO)
 
 **ConMon Activity:** Periodic (Event-Driven)
 
@@ -2441,7 +2441,7 @@ Where a substitution changes what a control's implementation actually is rather 
 
 - **Compute, Storage/Database, Network Infrastructure, Identity Platform, Device/Workstation, Application/API, AI/ML System, OT/ICS Device:** every component class is listed because the plan defines the system's components and writes an implementation statement for every control in the tailored set, which reaches whatever the boundary contains rather than a chosen subset of it.
 
-**Security Impact:** High, because it is the single record of what the program claims to have implemented, and the authorization decision is taken against it.
+**Security Impact:** High, because it is the one record of which controls are in place and how; without it, assessment, change analysis, and incident response all work from memory.
 
 #### GV-5.3.1: SSP Development and Authoring
 
@@ -2882,7 +2882,7 @@ A partner whose authorization has lapsed is a decision for the sibling Ongoing A
 
 - **Compute, Storage/Database, Network Infrastructure, Identity Platform, Device/Workstation, Application/API, AI/ML System, OT/ICS Device:** every component class is listed for the same reason, the decision covering whatever the boundary contains rather than the classes the package happened to describe well.
 
-**Security Impact:** High, because no other outcome in the framework is permitted to operate without the decision this outcome produces.
+**Security Impact:** High, because it is where the residual risk is weighed and accepted; a system that runs without that decision runs risks no one with the authority to accept them has accepted.
 
 #### GV-5.7.1: ATO Package Submission
 
@@ -2892,7 +2892,7 @@ A partner whose authorization has lapsed is a decision for the sibling Ongoing A
 
 **Cross-Cutting Discipline:** None
 
-**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+**Maturity Model:** Level 1 (Mandatory, required for ATO)
 
 **ConMon Activity:** Periodic (Event-Driven)
 
@@ -2906,7 +2906,7 @@ A partner whose authorization has lapsed is a decision for the sibling Ongoing A
 
 Assemble against the AO's own stated package requirements rather than a generic list, since the fastest way to lose a cycle is to submit a package complete by the program's definition and short by the reviewer's.
 
-The mechanical work of collecting and packaging belongs to the sibling Authorization Package Compilation and is not repeated here; what this activity adds is the confirmation that the package as submitted is the one the AO asked for and that its artifacts agree with one another, a categorization stated one way in the SSP and another in the letter being the inconsistency reviewers find first.
+The mechanical work of collecting and packaging belongs to the sibling Authorization Package Compilation and is not repeated here; what this activity adds is the confirmation that the package as submitted is the one the AO asked for and that its artifacts agree with one another, a categorization stated one way in the SSP and another in the CCSD being the inconsistency reviewers find first.
 
 #### GV-5.7.2: AO Risk Determination and Adjudication Tracking
 

@@ -217,7 +217,7 @@ Testing runs against the deployed decision point rather than a local evaluator, 
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity contributes to the outcome's AC-3(13) (partial) mapping. The authoritative records are the clearance and access records the PSO maintains, the Special Security Officer for sensitive compartmented information and the program's security officer for a special access program, and the SABER consumes them rather than managing them, personnel security being outside its scope.
+**Supplemental Guidance:** This activity contributes to the outcome's AC-3(13) (partial) mapping. The authoritative records are the clearance and access records the PSO maintains, the Special Security Officer for sensitive compartmented information and the program's security officer for a special access program, and the SABER consumes them rather than managing them, personnel security being outside its scope. It is Level 2 because AC-3(13) sits outside the system baselines, but it is mandatory wherever the program holds sensitive compartmented information or special access program data, since compartment separation is the requirement those authorities impose.
 
 Withdrawal latency is the measure that matters: a read-in revoked in the access record but still present as an attribute for a day is a day of access the program can no longer justify, so the integration is event-driven from the source rather than synchronized on a schedule.
 
@@ -239,7 +239,7 @@ Withdrawal latency is the measure that matters: a read-in revoked in the access 
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the outcome's AC-3(3) (partial) and AC-4(1) (partial) mappings, and it is tagged Automate because the rule is enforced by the decision and enforcement points on every request rather than by a reviewer. Movement between classification levels is not handled here: it goes through the Network and Environment domain's Cross Domain Solution (CDS) Transfer Procedures, and this activity's job inside one classification level is to keep compartments and programs apart.
+**Supplemental Guidance:** This activity carries the outcome's AC-3(3) (partial) and AC-4(1) (partial) mappings, and it is tagged Automate because the rule is enforced by the decision and enforcement points on every request rather than by a reviewer. Movement between classification levels is not handled here: it goes through the Network and Environment domain's Cross Domain Solution (CDS) Transfer Procedures, and this activity's job inside one classification level is to keep compartments and programs apart. It is Level 2 because AC-3(3) and AC-4(1) sit outside the system baselines, but it is mandatory wherever the program holds sensitive compartmented information or special access program data, since compartment separation is the requirement those authorities impose.
 
 Aggregation is the case a per-object rule misses, a set of individually releasable items that together reveal compartmented information, and where the program's classification guidance identifies such combinations they are written into the policy rather than left to the judgment of whoever assembles the set.
 

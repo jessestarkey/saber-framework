@@ -1569,7 +1569,7 @@ Where no fix is available, the compensating control chosen instead is recorded a
 
 **Cross-Cutting Discipline:** None
 
-**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+**Maturity Model:** Level 1 (Mandatory, required for ATO)
 
 **ConMon Activity:** Periodic (Event-Driven)
 
@@ -1595,7 +1595,7 @@ Discovery runs against the labeling and classification the Protect pillar's Data
 
 **Cross-Cutting Discipline:** None
 
-**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+**Maturity Model:** Level 1 (Mandatory, required for ATO)
 
 **ConMon Activity:** Periodic (Event-Driven)
 
@@ -1621,7 +1621,7 @@ Release of any suspended system or account is authorized by the PSO and the AO r
 
 **Cross-Cutting Discipline:** None
 
-**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+**Maturity Model:** Level 1 (Mandatory, required for ATO)
 
 **ConMon Activity:** Periodic (Event-Driven)
 
@@ -1645,7 +1645,7 @@ Every action is verified and recorded, since an unwitnessed sanitization is indi
 
 **Cross-Cutting Discipline:** None
 
-**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+**Maturity Model:** Level 1 (Mandatory, required for ATO)
 
 **ConMon Activity:** Periodic (Event-Driven)
 

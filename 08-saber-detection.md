@@ -612,7 +612,7 @@ The handoff runs to the Operate pillar's Response domain, which owns the inciden
 
 **NIST Control Mapping:**
 
-- **PM-12 (partial):** claimed here by prior reservation: the Data domain's Data Loss Prevention (DLP) and Monitoring outcome states explicitly that it does not claim PM-12 because the program's insider threat program and its enterprise behavioral layer are this outcome, which its own Insider Risk Behavioral Analytics activity complements with a data-centric exfiltration-risk view rather than replacing. PM-12 has no enhancements in SP 800-53 Rev 5, so the base citation is the most specific mapping available. It is partial because the insider threat program itself, its governance and the personnel security, counterintelligence, and legal membership of the cross-discipline team the control requires, belongs to the PSO and program counsel, which the introduction's Scope section places outside the SABER; what this outcome contributes is the technical detection and behavioral analytics layer that program depends on, and no other outcome in the framework claims a slice of the control.
+- **PM-12 (partial):** claimed here by prior reservation: the Data domain's Data Loss Prevention (DLP) and Monitoring outcome states explicitly that it does not claim PM-12 because the program's insider threat program and its enterprise behavioral layer are this outcome, which its own Insider Risk Behavioral Analytics activity complements with a data-centric exfiltration-risk view rather than replacing. PM-12 has no enhancements in SP 800-53 Rev 5, so the base citation is the most specific mapping available. It is partial because the insider threat program itself, its governance and the personnel security, counterintelligence, and legal membership of the cross-discipline team the control requires, belongs to the PSO and program counsel, which the introduction's Scope section places outside the SABER; what this outcome contributes is the technical detection and behavioral analytics layer that program depends on, and User Activity Monitoring contributes the second technical slice; the two are tracked together.
 - **AC-2(12) (partial):** claimed as the third and broadest slice of the enhancement, covering the general account population across both person and non-person accounts, and it is the slice both existing claimants deferred to the Operate pillar by name: the Identity domain's Emergency Access holds the break-glass population, whose guidance records that organization-wide account-usage monitoring across all account classes belongs to the Operate pillar's detection capabilities, and the Data domain's DLP outcome holds the classified-data-access behavior slice. The three are disjoint by monitored population and behavior rather than by technique, and none of them monitors what this outcome does, which is every account against its own and its peers' behavioral history.
 - **Declined:** SI-4(12) is deliberately not claimed for the alerting activity, the enhancement's residual across a program's whole monitoring estate having been reserved for the SIEM Platform capability by the Artificial Intelligence domain's Production Abuse Monitoring, and this outcome's alerting riding that platform rather than establishing a second one.
 
@@ -988,7 +988,7 @@ The trend is what makes the score worth computing, since an absolute posture num
 
 **NIST Control Mapping:**
 
-- **AU-14 (partial):** providing and implementing the capability to record and review the content of user sessions, for the general user population on classified endpoints, alongside the privileged-session slice Privileged Credential Vaulting and Session Brokering holds and the maintenance and vendor session slices beside it; the slices are disjoint by session population and tracked together.
+- **AU-14 (partial):** providing and implementing the capability to record and review the content of user sessions, for the general user population on classified endpoints, alongside the privileged-session slice Privileged Credential Vaulting and Session Brokering holds; the two are disjoint by session population and tracked together.
 - **AU-14(1) (full):** initiating session audits automatically at system start-up, which user activity monitoring does by design so that no session begins unobserved; no other outcome claims the enhancement.
 - **PM-12 (partial):** a second technical contribution to the insider threat program the PSO owns, alongside User/Entity Behavior Analytics (UEBA) / Insider Threat Detection; the program itself, its governance, and its cross-discipline team remain outside the SABER for the reason that outcome records.
 - **Declined:** AC-2(12) is held by User/Entity Behavior Analytics (UEBA) / Insider Threat Detection for atypical account usage, and this outcome captures activity rather than scoring it. AC-8's notice and consent banner is held in full by the Identity domain, and the monitoring notice users receive is that banner's content rather than a second claim.
@@ -1013,7 +1013,7 @@ The trend is what makes the score worth computing, since an absolute posture num
 
 **Cross-Cutting Discipline:** None
 
-**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+**Maturity Model:** Level 1 (Mandatory, required for ATO)
 
 **ConMon Activity:** Continuous
 
@@ -1053,7 +1053,7 @@ The trend is what makes the score worth computing, since an absolute posture num
 
 **Cross-Cutting Discipline:** None
 
-**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+**Maturity Model:** Level 1 (Mandatory, required for ATO)
 
 **ConMon Activity:** Periodic (Event-Driven)
 

@@ -4,7 +4,7 @@
 
 ### Purpose
 
-The Security Architecture & Baseline Engineering Reference (SABER) is a security architecture and design framework for DoW programs operating in Impact Level 5 (IL5), Impact Level 6 (IL6), and higher classification environments, whichever authorization framework governs them: DoD RMF under DoDI 8510.01, with the DoD Cloud Computing Security Requirements Guide for cloud-hosted systems at IL5 and IL6; the Joint Special Access Program Implementation Guide (JSIG) for special access programs; or ICD 503 for intelligence community systems. It addresses a recurring gap in the security engineering lifecycle: the distance between what a program is required to do, as established by its authorization framework, and how that requirement becomes a buildable security architecture. That framework tells a program which outcomes it must achieve and which evidence it must produce to demonstrate an acceptable security posture. However, it does not tell a Program Management Office Information System Security Engineer (PMO ISSE) how to architect a zero trust identity platform, how to structure an AI training pipeline so that it resists data poisoning, or how to phase a supply chain risk management capability into an issue tracker. That translation, from tailored requirement to implementable architecture, is the PMO ISSE's work, and the SABER is the instrument for it.
+The Security Architecture & Baseline Engineering Reference (SABER) is a security architecture and design framework for DoW programs operating in Impact Level 5 (IL5), Impact Level 6 (IL6), and higher classification environments. It addresses a recurring gap in the security engineering lifecycle: the distance between what a program is required to do, as established by its authorization framework, and how that requirement becomes a buildable security architecture. That framework tells a program which outcomes it must achieve and which evidence it must produce to demonstrate an acceptable security posture. However, it does not tell a Program Management Office Information System Security Engineer (PMO ISSE) how to architect a zero trust identity platform, how to structure an AI training pipeline so that it resists data poisoning, or how to phase a supply chain risk management capability into an issue tracker. That translation, from tailored requirement to implementable architecture, is the PMO ISSE's work, and the SABER is the instrument for it.
 
 Categorizing this document as a framework carries weight. A guide is advisory. It offers suggestions a team may or may not adopt, and its looseness means two programs following the same guide can produce meaningfully different architectures. A framework implies structure and standards: a fixed hierarchy, a consistent vocabulary, and a set of conventions that hold across every pillar and domain. Two PMO ISSEs applying the SABER to two different programs will produce architectures of recognizably the same shape, even when the underlying technology stacks differ. That property matters most in DoW programs, where security architecture decisions are inherited, audited, transferred between contractors, and re-assessed across a program's lifetime. A guide's informality does not survive that kind of scrutiny; a framework's structure does. The SABER performs the interpretive work of turning a control-centric requirement set into an architecture once, centrally, so that each program inheriting the same underlying requirements does not repeat it.
 
@@ -16,7 +16,7 @@ Two boundaries define what the SABER is not. First, it is **not** the requiremen
 
 Second, the SABER is not the Security Implementation Plan. For the same reason it is scoped by content rather than audience, it names no specific tools, vendors, or products: a control is described by what it does, such as "secrets vault access policy configuration," not by the commercial product that happens to implement it. Tool and product selection, environment-specific tailoring, sequencing, and rollout planning all happen downstream, in the Security Implementation Plan, once the PMO ISSE has produced the program's tailored architecture and defined what needs to be built, so the SABER does not need rewriting when a program changes cloud providers, swaps a SIEM vendor, or migrates its secrets management platform. That separation lets the SABER's architecture stay stable while a program's specific technology choices evolve.
 
-Personnel and physical security fall outside the SABER's scope. This includes facility access, SCIF construction and accreditation, TEMPEST and emanations review, environmental controls, background investigation and clearance management, and the insider threat program. Those control families belong to the program's personnel and physical security authority, the Program Security Officer (PSO) under JSIG, the Special Security Officer (SSO) for sensitive compartmented information, or the equivalent under the program's authorization framework, referred to throughout the SABER as the PSO. That role is distinct from the Information System Security Manager (ISSM) and ISSE information system security scope the SABER covers. The exclusion is a boundary rather than a gap. It keeps the SABER focused on the technical and process controls a PMO ISSE is positioned to design, and it avoids duplicating a security discipline that already has its own owner, its own lifecycle, and its own evidentiary requirements.
+Personnel and physical security fall outside the SABER's scope. This includes facility access, SCIF construction and accreditation, TEMPEST and emanations review, environmental controls, background investigation and clearance management, and the insider threat program. Those control families belong to the program's personnel and physical security authority, the Program Security Officer (PSO) under JSIG, the Special Security Officer (SSO) for sensitive compartmented information, or the equivalent under the program's authorization framework, referred to throughout the SABER as the PSO. That role is distinct from the Information System Security Manager (ISSM) and ISSE information system security scope the SABER covers. The SABER does build the technical layer those programs rely on, such as user activity monitoring and behavior analytics in the Detection domain and the identity integration of physical access control; the programs themselves stay with the PSO. The exclusion is a boundary rather than a gap. It keeps the SABER focused on the technical and process controls a PMO ISSE is positioned to design, and it avoids duplicating a security discipline that already has its own owner, its own lifecycle, and its own evidentiary requirements.
 
 The SABER maps to NIST SP 800-53 Revision 5 explicitly, and every control citation in it uses Rev 5 identifiers. Some of the authorization frameworks it serves were written against Revision 4, JSIG among them, so a program's baseline or overlay may name a control that Rev 5 withdrew, renumbered, or relocated into another family. The SABER does not carry Rev 4 identifiers alongside its own; reconciling a Rev 4-based requirement with the Rev 5 control the SABER cites is recorded in the program's separately maintained requirements traceability artifact.
 
@@ -30,12 +30,19 @@ The SADD becomes the Security Implementation Plan once the PMO ISSE and performe
 
 ## Relationship to RMF
 
-The SABER occupies a narrow position in the security engineering lifecycle, between the point where a program's requirements are selected and the point where they are implemented. The NIST Risk Management Framework (RMF) provides the recognizable scaffold for that position:
+The SABER occupies a narrow position in the security engineering lifecycle, between the point where a program's requirements are selected and the point where they are implemented. The NIST Risk Management Framework (RMF) provides the recognizable scaffold for that position, shown in the RMF relationship diagram below:
 
 ```mermaid
 %%| label: fig-rmf-relationship
 %%| caption: Figure 1-1: RMF Relationship
 flowchart TB
+    subgraph LEGEND["Legend"]
+        direction TB
+        LA["step RMF names"]
+        LC["step RMF does not name"]
+    end
+    style LC stroke-dasharray: 5 5
+
     A["RMF Step 2: Select<br/>the CCSD, drafted by the PMO ISSE,<br/>reviewed by the SCA, approved by the AO"] --> B["RMF Step 2.5: Design<br/>the SADD, produced by the PMO ISSE using the SABER"]
     B --> C["RMF Step 3: Implement<br/>the Security Implementation Plan, finalized by the PMO ISSE and performer engineers"]
 
@@ -228,7 +235,7 @@ flowchart TB
     RESTORE --> LESSONS["Systemic Lessons Learned Process<br/>RS-3.7"]
     LESSONS -.-> DET
 
-    PREP["Incident Preparation<br/>IRP, team, notification (RS-1)"] -.-> CREATE
+    PREP["Incident Preparation<br/>IRP, team, notification (RS-1, RS-4)"] -.-> CREATE
     CP["Contingency Planning<br/>CP (RC-4)"] -.-> RESTORE
 ```
 
@@ -288,7 +295,7 @@ flowchart TB
 
 ### Overview and Rationale
 
-Every leaf outcome in the outline records the NIST SP 800-53 controls it addresses, and each activity's guidance names which of those citations it carries, so the mapping reaches the activity level without being repeated there. The few outcomes whose scope no control describes, a design document or an authorization package among them, are left unmapped and say why. This section defines how that mapping is performed. The methodology complements the separately maintained requirements traceability artifact but does not replace it, and that artifact remains the system of record for compliance evidence. A PMO ISSE tailoring an implementation needs to know which controls a given design decision is meant to satisfy in order to make sound architecture choices. Deferring that knowledge entirely to a separate traceability artifact maintained on a different cadence would leave the SABER's own leaf outcomes without architectural direction, which is why the mapping methodology belongs in the framework.
+Every leaf outcome in the outline records the NIST SP 800-53 controls it addresses, and most activities' guidance names which of those citations they carry, so the mapping reaches the activity level without being repeated there. The few outcomes whose scope no control describes, a design document or an authorization package among them, are left unmapped and say why. This section defines how that mapping is performed. The methodology complements the separately maintained requirements traceability artifact but does not replace it, and that artifact remains the system of record for compliance evidence. A PMO ISSE tailoring an implementation needs to know which controls a given design decision is meant to satisfy in order to make sound architecture choices. Deferring that knowledge entirely to a separate traceability artifact maintained on a different cadence would leave the SABER's own leaf outcomes without architectural direction, which is why the mapping methodology belongs in the framework.
 
 ### The Mapping Process
 
@@ -302,7 +309,7 @@ The mapping proceeds through a defined sequence:
 
 ### Worked Example
 
-Consider a control such as **AC-2(1)** (automated system account management). Under the Control Mapping Methodology, the PMO ISSE first confirms that **AC-2(1)** is present in the program's tailored baseline (Steps 1 and 2), then identifies which outline leaf outcomes implement automated account management. These are plausibly the identity pillar's account lifecycle and identity data quality outcomes, which cover authoritative source synchronization and deprovisioning-on-termination automation. If that leaf outcome's scope fully covers the control's requirement, it is annotated **AC-2(1) (full)**. If it covers only the deprovisioning half of the control's intent while a separate outcome handles provisioning, both outcomes are annotated **(partial)** and tracked jointly.
+Consider a control such as **AC-2(1)** (automated system account management). Under the Control Mapping Methodology, the PMO ISSE first confirms that **AC-2(1)** is present in the program's tailored baseline (Steps 1 and 2), then identifies which outline leaf outcomes implement automated account management. In the SABER these are the Identity domain's Account Lifecycle and Identity Data Quality, which automates synchronization with the authoritative source and deprovisioning, and Identity Proofing and Enrollment, which automates provisioning at enrollment. Because each covers part of the control, both are annotated **AC-2(1) (partial)** and tracked jointly; an outcome that covered the whole requirement alone would be annotated **(full)**.
 
 ### Design Intent vs. Compliance Evidence
 
@@ -455,7 +462,7 @@ The rating judges the consequence of the outcome's absence only; whether its con
 - **Level 2**: Recommended, strengthens ATO posture
 - **Level 3**: Optimal, best practice beyond minimum ATO requirements
 
-Maturity levels are assigned against the NIST SP 800-53B Moderate baseline as a reference, since the SABER cannot know any one program's categorization in advance. An activity is Level 1 only if at least one control it carries is in that baseline; that is a necessary condition rather than a sufficient one, since a broad baseline control such as SI-4 or IR-4 is met by many activities together, and an activity that is one optional way of contributing to it can still sit at Level 2. An activity carrying no control citation of its own, such as the review of a plan, is levelled by judgment.
+Maturity levels are assigned against the NIST SP 800-53B Moderate baseline as a reference, since the SABER cannot know any one program's categorization in advance. An activity is Level 1 only if at least one control it carries is in that baseline; that is a necessary condition rather than a sufficient one, since a broad baseline control such as SI-4 or IR-4 is met by many activities together, and an activity that is one optional way of contributing to it can still sit at Level 2. An activity carrying no control citation of its own, such as the review of a plan, is levelled by judgment. So is an activity whose controls sit outside the system baselines by design: the program management (PM) family and the privacy controls, which NIST allocates organization-wide or to a separate privacy baseline, and controls national policy mandates for classified systems, such as AU-14 under CNSSD 504 and IR-9 for spillage.
 
 A program categorized higher or lower than Moderate, or tailored under CNSSI 1253 and its overlays, should re-derive Maturity against its own baseline as part of tailoring: an activity carrying a control the program's baseline adds becomes Level 1, and one whose controls are tailored out drops accordingly. Several activities say so in their guidance where the difference is common, for controls drawn into the High baseline only.
 

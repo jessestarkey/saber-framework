@@ -56,7 +56,7 @@ flowchart TB
 
 **Cross-Cutting Discipline:** None
 
-**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+**Maturity Model:** Level 1 (Mandatory, required for ATO)
 
 **ConMon Activity:** One-Time
 
@@ -102,7 +102,7 @@ It is Level 2 rather than Level 1 because an assessor will not withhold an autho
 
 **Cross-Cutting Discipline:** None
 
-**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+**Maturity Model:** Level 1 (Mandatory, required for ATO)
 
 **ConMon Activity:** Periodic (Annual)
 
@@ -144,7 +144,7 @@ Where the scales move, the sibling Risk Appetite and Tolerance Definition's band
 
 **Cross-Cutting Discipline:** None
 
-**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+**Maturity Model:** Level 1 (Mandatory, required for ATO)
 
 **ConMon Activity:** One-Time
 
@@ -190,7 +190,7 @@ A ladder whose top rung is not the authorizing official is a ladder that will ev
 
 **Cross-Cutting Discipline:** None
 
-**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+**Maturity Model:** Level 1 (Mandatory, required for ATO)
 
 **ConMon Activity:** Periodic (Annual)
 
@@ -760,7 +760,7 @@ Resource estimation is the field programs leave blank and the one CA-5 names exp
 
 **Cross-Cutting Discipline:** None
 
-**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+**Maturity Model:** Level 1 (Mandatory, required for ATO)
 
 **ConMon Activity:** Periodic (Monthly)
 
@@ -806,10 +806,9 @@ Closure evidence is filed through the Compliance domain's Compliance Evidence Co
 
 **Description:** A technology reaches a program as a decision already made unless somebody was looking at it a year earlier. Watch the technologies plausibly heading for this program's estate, assess what risk each would introduce and which of them the tailored control set could not cover, and do it before an adoption decision forces the question. Enter what the assessment finds into the risk register as owned entries, so that a technology's exposures are visible alongside everything else the program is carrying rather than argued about at the point of purchase.
 
-**NIST Control Mapping:**
+**NIST Control Mapping:** None
 
-- **None:** no SP 800-53 Rev 5 control takes the assessment of a technology the program has not adopted as its subject, and rather than force a plausible-sounding identifier onto scope it does not match, this outcome is left unmapped, on the reasoning Zero Trust Maturity Assessment and Roadmap, Policy Exception Management, and AI/ML Regulatory Mapping each recorded. Its contribution to the control mapping is indirect and demonstrable: an exposure identified here becomes a register entry treated under outcomes that do carry citations, and the two clearest cases in this framework, the Data domain's Post-Quantum Cryptography Readiness and the Artificial Intelligence domain's entire model estate, are both technologies that arrived this way and are now controlled work.
-- **Declined:** RA-3's subject is the system and the information it processes, stores, or transmits, and its elements are already fully allocated within this framework: the conduct element to three gate-level claimants, the integrate element to the sibling Risk Register and Tracking, and the documentation, review, dissemination, and update elements to the sibling Risk Assessment Report (RAR). A candidate technology sitting outside the authorization boundary is not a system in RA-3's sense, and claiming the control here would put an assessment in the mapping that this outcome performs on nothing the authorization covers. PM-15's subject is contact with groups and associations in the security and privacy communities for education, currency, and information sharing, which is the domain's Threat Intelligence capability's Indicator Sharing and Enrichment and Threat Landscape Monitoring rather than technology scanning, and PM-16's threat awareness program is reserved by name for that same capability, a reservation the Operate pillar's Correlated Threat Detection and Analytics recorded. SA-2 and SA-3 are held by the Application domain's Capability Gap Identification and Planning, whose subject is resourcing and lifecycle placement for a capability the program has already decided to build. SI-5's subject is security alerts, advisories, and directives concerning vulnerabilities, held by the Device and Infrastructure domain's Vulnerability and Patch Management and by the Operate pillar, and a technology trend is not an advisory in that sense, the same distinction AI/ML Regulatory Mapping drew when it declined SI-5 for framework revisions.
+- **Declined:** no SP 800-53 Rev 5 control takes the assessment of a technology the program has not adopted as its subject, and rather than force a plausible-sounding identifier onto scope it does not match, this outcome is left unmapped, on the reasoning Zero Trust Maturity Assessment and Roadmap, Policy Exception Management, and AI/ML Regulatory Mapping each recorded. Its contribution to the control mapping is indirect and demonstrable: an exposure identified here becomes a register entry treated under outcomes that do carry citations, and the two clearest cases in this framework, the Data domain's Post-Quantum Cryptography Readiness and the Artificial Intelligence domain's entire model estate, are both technologies that arrived this way and are now controlled work. RA-3's subject is the system and the information it processes, stores, or transmits, and its elements are already fully allocated within this framework: the conduct element to three gate-level claimants, the integrate element to the sibling Risk Register and Tracking, and the documentation, review, dissemination, and update elements to the sibling Risk Assessment Report (RAR). A candidate technology sitting outside the authorization boundary is not a system in RA-3's sense, and claiming the control here would put an assessment in the mapping that this outcome performs on nothing the authorization covers. PM-15's subject is contact with groups and associations in the security and privacy communities for education, currency, and information sharing, which is the domain's Threat Intelligence capability's Indicator Sharing and Enrichment and Threat Landscape Monitoring rather than technology scanning, and PM-16's threat awareness program is reserved by name for that same capability, a reservation the Operate pillar's Correlated Threat Detection and Analytics recorded. SA-2 and SA-3 are held by the Application domain's Capability Gap Identification and Planning, whose subject is resourcing and lifecycle placement for a capability the program has already decided to build. SI-5's subject is security alerts, advisories, and directives concerning vulnerabilities, held by the Device and Infrastructure domain's Vulnerability and Patch Management and by the Operate pillar, and a technology trend is not an advisory in that sense, the same distinction AI/ML Regulatory Mapping drew when it declined SI-5 for framework revisions.
 
 **Deployment Type:**
 
@@ -1310,7 +1309,7 @@ Re-rank the existing backlog after a change rather than applying new weights onl
 
 **Cross-Cutting Discipline:** None
 
-**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+**Maturity Model:** Level 1 (Mandatory, required for ATO)
 
 **ConMon Activity:** One-Time
 
@@ -1334,7 +1333,7 @@ Keep the tiers aligned to the ones the Response domain's Business Impact Classif
 
 **Cross-Cutting Discipline:** None
 
-**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+**Maturity Model:** Level 1 (Mandatory, required for ATO)
 
 **ConMon Activity:** Periodic (Annual)
 
@@ -1358,7 +1357,7 @@ Effort is High because the work is elicitation across the whole program rather t
 
 **Cross-Cutting Discipline:** None
 
-**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+**Maturity Model:** Level 1 (Mandatory, required for ATO)
 
 **ConMon Activity:** Periodic (Event-Driven)
 

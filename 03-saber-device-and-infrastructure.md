@@ -733,18 +733,23 @@ It applies to the OT and legacy asset class as well as to the IT estate, which i
 
 - **MA-1 (partial):** the procedures half of the system maintenance policy and procedures requirement, the policy tier being held by the Governance domain's Security Policy Framework; the two are tracked together.
 - **MA-2 (partial):** controlled maintenance for the IT estate: scheduling, documenting, and reviewing maintenance records, approving and monitoring maintenance activities, approving removal of components from the facility and sanitizing their media first, and checking the affected controls afterward. It is partial alongside the OT and legacy slice OT/Legacy Scheduled Maintenance-Window Access holds, the two disjoint by asset class and tracked together.
+- **MA-3 (full):** approving, controlling, and monitoring the maintenance tools used anywhere in the program and periodically reviewing the approved list, carried by Maintenance Tool Approval and Control; the OT slice's inspection of the tools it admits is the MA-3(1) and MA-3(2) work below, not a second claim on the base.
+- **MA-3(1) (partial):** inspecting the maintenance tools brought into IT facilities for improper or unauthorized modification, alongside the OT and legacy slice OT/Legacy Scheduled Maintenance-Window Access holds; the two are disjoint by asset class and tracked together.
+- **MA-3(2) (partial):** checking media containing diagnostic and test programs for malicious code before use on IT assets, on the same division as MA-3(1).
+- **MA-3(3) (full):** preventing the removal of maintenance equipment containing program information without sanitization, destruction, or an approved exemption, for equipment used on any asset class, since a facility exit check does not depend on what the equipment was connected to.
 - **MA-6 (full):** the framework's first citation of the control, obtaining maintenance support and spare parts for defined components within a defined time period of failure, which no other outcome claims.
-- **Declined:** MA-4's nonlocal maintenance is held by Access Process for Third-Party Support, and MA-5's maintenance personnel by OT/Legacy Scheduled Maintenance-Window Access, while the escort of uncleared maintenance personnel is the PSO's. MA-3's maintenance tools are left to the OT slice, which already inspects maintenance and diagnostic equipment.
+- **Declined:** MA-4's nonlocal maintenance is held by Access Process for Third-Party Support, and MA-5's maintenance personnel by OT/Legacy Scheduled Maintenance-Window Access, while the escort of uncleared maintenance personnel is the PSO's.
 
 **Deployment Type:**
 
 - **On-Premises, Hybrid, Air-Gapped/Isolated:** the program maintains the hardware it owns wherever it runs, and an isolated enclave is where the spare parts and cleared maintainers have to be on hand rather than shipped in.
 - **Cloud:** included for the maintenance the program performs on its own cloud-hosted components; the provider's hardware maintenance is an inherited control verified through the Governance domain's Inherited Control Validation.
-- **Cyber-Physical System (OT/ICS):** excluded, OT and legacy maintenance running through OT/Legacy Scheduled Maintenance-Window Access.
+- **Cyber-Physical System (OT/ICS):** included for Maintenance Tool Approval and Control only, since the tool list and the exit check apply to equipment used on OT assets too; the rest of OT and legacy maintenance runs through OT/Legacy Scheduled Maintenance-Window Access.
 
 **Affected Components:**
 
 - **Compute, Storage/Database, Network Infrastructure, Device/Workstation:** the IT asset classes whose maintenance, component removal, and repair this outcome governs.
+- **OT/ICS Device:** for Maintenance Tool Approval and Control only, which governs the tools used on OT devices as well as IT assets.
 
 **Security Impact:** Moderate, because sanitization of removed components is also governed by the Data domain's media procedures and Resource Decommissioning Governance, which leaves mainly the availability cost of unrecorded maintenance and missing spares.
 
@@ -807,6 +812,26 @@ It applies to the OT and legacy asset class as well as to the IT estate, which i
 **Time Estimation:** Short-term (1–3 months)
 
 **Supplemental Guidance:** This activity carries the outcome's MA-6 (full) mapping. The restoration times come from the Recovery domain's Recovery Objective Definition (RTO/RPO) rather than from whatever the vendor's standard support tier happens to offer, and a component whose support agreement cannot meet its recovery objective needs a spare on hand. Classified and isolated environments usually need more spares on site, because cleared maintainers and approved replacement parts cannot be shipped in on a commercial schedule.
+
+#### DI-2.4.4: Maintenance Tool Approval and Control
+
+**Description:** Maintain the list of approved maintenance and diagnostic tools, inspect tools and test media brought into IT facilities before use, and prevent any maintenance equipment holding program information from leaving the facility unless it has been sanitized or destroyed or an exemption has been approved.
+
+**Control Type:** Process
+
+**Cross-Cutting Discipline:** None
+
+**Maturity Model:** Level 1 (Mandatory, required for ATO)
+
+**ConMon Activity:** Periodic (Event-Driven)
+
+**Level of Effort:** Low
+
+**Cost:** One-Time: Low; Recurring: Low
+
+**Time Estimation:** Short-term (1–3 months)
+
+**Supplemental Guidance:** This activity carries the outcome's MA-3 (full), MA-3(1) (partial), MA-3(2) (partial), and MA-3(3) (full) mappings. A diagnostic laptop is the most likely thing to cross a classified boundary in both directions, which is why the exit check matters as much as the entry inspection. The OT and legacy population's entry inspection stays with the Identity domain's Maintenance Tool and Diagnostic Equipment Inspection; the approved list and the exit check here cover OT tools as well.
 
 ## DI-3: Baseline Configuration Standards
 

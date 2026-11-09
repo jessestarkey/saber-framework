@@ -1254,7 +1254,7 @@ A determination nobody can find during the outage was not really made, and the t
 - **AI/ML System:** the trained models and dataset snapshots the Artificial Intelligence domain holds are a recovery population with a restoration priority of their own.
 - **OT/ICS Device:** the manual fallback procedures and the plant operations authority that runs them exist in the plan for this class alone.
 
-**Security Impact:** Moderate, since the backup, replication, and failover mechanisms it consolidates are built and rated in this domain's other outcomes, and what is lost without it is an agreed restoration order and contact path during the disruption, the same reasoning that rates its Respond-domain counterpart Moderate.
+**Security Impact:** Moderate, since the backup, replication, and failover mechanisms it consolidates are built and rated in this domain's other outcomes, and what is lost without it is an agreed restoration order and contact path during the disruption, the same reasoning that rates the Response domain's Incident Response Plan (IRP) Moderate.
 
 #### RC-4.1.1: CP Development and Authoring
 

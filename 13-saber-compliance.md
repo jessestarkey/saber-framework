@@ -99,7 +99,7 @@ The trigger that produces the most missed obligations is contractual rather than
 **NIST Control Mapping:**
 
 - **CA-7(6) (partial):** claimed for ensuring the accuracy, currency, and availability of the program's technical control monitoring results through automated mechanisms, which is the whole of what this outcome contributes: it performs no evaluation of its own and adds the scheduling, consolidation, and staleness signal no individual scanner produces. The claim is a second slice, disjoint by population from the Application domain's Compliance Evidence Collection Automation, which holds the enhancement for the evidence artifacts that domain's own capabilities emit, and the two are tracked jointly.
-- **Declined:** CM-6, CM-6(1), and CM-6(2) are deliberately not reopened. The catalog's configuration-settings obligations are already held at more than a dozen disjoint scopes across the Protect pillar, among them the Device and Infrastructure domain's Device Compliance for the UEM-managed device fleet, its Compute Configuration Monitoring, Storage Configuration Monitoring, and Platform Services and Application Configuration Monitoring for the server, storage, and platform-service classes, its OT Baseline Configuration Drift Detection for the non-agentable class, and the Application domain's Application Security Development (ASD) STIG Compliance for the application build; each of those establishes the settings and runs the check, and this outcome consumes the machine-readable result rather than running a second checklist against the same target. CA-7 at the base is likewise not claimed. Its ongoing-assessment and ongoing-monitoring elements are already held as disjoint subject-matter slices by the Identity domain's AMP Compliance Verification, the Application domain's Unified Vulnerability Dashboard, the Artificial Intelligence domain's Model Drift Detection and Alerting, and the Recovery domain's Backup Health and Operations Monitoring, and its strategy, metrics, and monitoring-frequency elements are reserved by name for the sibling Continuous Monitoring Program capability's Continuous Monitoring Plan (ConMon). The Authorization Management capability's Ongoing Authorization declined the base for exactly the reason that applies here, that an outcome consuming what others produce should not carry an assessment in its mapping, and that reservation is why the scheduling activity below orders evaluations against the cadence the ConMon fixes rather than fixing a cadence of its own. Three further enhancements were examined and declined. CA-7(1) attaches to who performs the monitoring and goes with the assessor-selection element reserved for Control Assessment Scheduling and Annual Security Review, alongside CA-2 and its three enhancements. CA-7(3) is the Application domain's STIG Risk Tracking's for the application-layer finding population and the ConMon's for the continuous monitoring process as a whole, and what is produced here is a change in state rather than a trend analysis over successive results. CA-7(5) was the closest call: its subject is validating that policies are established and implemented controls are operating consistently, which is a determination reached about results rather than the collection and currency of them, and reaching determinations is the sibling capability's function, so a program that later builds a consistency analysis on top of this view should record the enhancement there rather than here. CA-5 and PM-4 remain the Risk domain's Plan of Action and Milestones (POA&M)'s, with the application-layer slice at STIG Risk Tracking, which is why the remediation tracking activity below binds findings to existing POA&M items instead of holding milestones of its own.
+- **Declined:** CM-6, CM-6(1), and CM-6(2) are deliberately not reopened. The catalog's configuration-settings obligations are already held at more than a dozen disjoint scopes across the Protect pillar, among them the Device and Infrastructure domain's Device Compliance for the UEM-managed device fleet, its Compute Configuration Monitoring, Storage Configuration Monitoring, and Platform Services and Application Configuration Monitoring for the server, storage, and platform-service classes, its OT Baseline Configuration Drift Detection for the non-agentable class, and the Application domain's Application Security and Development (ASD) STIG Compliance for the application build; each of those establishes the settings and runs the check, and this outcome consumes the machine-readable result rather than running a second checklist against the same target. CA-7 at the base is likewise not claimed. Its ongoing-assessment and ongoing-monitoring elements are already held as disjoint subject-matter slices by the Identity domain's AMP Compliance Verification, the Application domain's Unified Vulnerability Dashboard, the Artificial Intelligence domain's Model Drift Detection and Alerting, and the Recovery domain's Backup Health and Operations Monitoring, and its strategy, metrics, and monitoring-frequency elements are reserved by name for the sibling Continuous Monitoring Program capability's Continuous Monitoring Plan (ConMon). The Authorization Management capability's Ongoing Authorization declined the base for exactly the reason that applies here, that an outcome consuming what others produce should not carry an assessment in its mapping, and that reservation is why the scheduling activity below orders evaluations against the cadence the ConMon fixes rather than fixing a cadence of its own. Three further enhancements were examined and declined. CA-7(1) attaches to who performs the monitoring and goes with the assessor-selection element reserved for Control Assessment Scheduling and Annual Security Review, alongside CA-2 and its three enhancements. CA-7(3) is the Application domain's STIG Risk Tracking's for the application-layer finding population and the ConMon's for the continuous monitoring process as a whole, and what is produced here is a change in state rather than a trend analysis over successive results. CA-7(5) was the closest call: its subject is validating that policies are established and implemented controls are operating consistently, which is a determination reached about results rather than the collection and currency of them, and reaching determinations is the sibling capability's function, so a program that later builds a consistency analysis on top of this view should record the enhancement there rather than here. CA-5 and PM-4 remain the Risk domain's Plan of Action and Milestones (POA&M)'s, with the application-layer slice at STIG Risk Tracking, which is why the remediation tracking activity below binds findings to existing POA&M items instead of holding milestones of its own.
 
 **Deployment Type:**
 
@@ -112,7 +112,7 @@ The trigger that produces the most missed obligations is contractual rather than
 - **Network Infrastructure:** cited at the bare category because a device baseline reaches the routing, firewall, wireless, DNS, and remote-access estate broadly enough that naming a subset would exclude surfaces the same evaluation covers.
 - **Directory/Platform Core Infrastructure:** the identity surface is cited here rather than at the bare category, since a benchmark evaluates the directory and identity provider infrastructure itself while the lifecycle, authentication, and privileged-access functions built on it are examined by process rather than by checklist.
 - **Managed Device (Laptop/Desktop), Mobile Device:** the UEM-managed device fleet Device Compliance evaluates, whose results are pulled into the same status view as every other surface.
-- **First-Party/Custom Application Code, Self-Hosted Third-Party Application (COTS):** the application build the Application domain's Application Security Development (ASD) STIG Compliance checks, together with the self-hosted COTS products evaluated against their own product benchmarks.
+- **First-Party/Custom Application Code, Self-Hosted Third-Party Application (COTS):** the application build the Application domain's Application Security and Development (ASD) STIG Compliance checks, together with the self-hosted COTS products evaluated against their own product benchmarks.
 - **Industrial Controller/SCADA, Legacy IT (Unpatchable, Non-Industrial):** the two classes OT Baseline Configuration Drift Detection produces a result for.
 - **AI/ML System:** omitted, a model artifact having no STIG or benchmark to be evaluated against, the infrastructure serving it being covered as Compute and the model estate's own posture monitoring being Model Drift Detection and Alerting's.
 
@@ -846,7 +846,7 @@ Privacy Compliance is the layer at which the program settles what it is permitte
 
 **Cross-Cutting Discipline:** None
 
-**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+**Maturity Model:** Level 1 (Mandatory, required for ATO)
 
 **ConMon Activity:** One-Time
 
@@ -870,7 +870,7 @@ The document sits outside the family hierarchy Security Policy Framework issues,
 
 **Cross-Cutting Discipline:** None
 
-**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+**Maturity Model:** Level 1 (Mandatory, required for ATO)
 
 **ConMon Activity:** Periodic (Event-Driven)
 
@@ -918,7 +918,7 @@ This activity does not reopen the sibling Privacy Impact Assessments (PIA) outco
 
 **Cross-Cutting Discipline:** None
 
-**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+**Maturity Model:** Level 1 (Mandatory, required for ATO)
 
 **ConMon Activity:** Periodic (Annual)
 
@@ -967,7 +967,7 @@ A gap the review cannot close by reassignment, most often an unfunded steward po
 
 **Cross-Cutting Discipline:** None
 
-**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+**Maturity Model:** Level 1 (Mandatory, required for ATO)
 
 **ConMon Activity:** Periodic (Event-Driven)
 
@@ -991,7 +991,7 @@ A use case arriving from the ML path routes to Privacy Requirements Definition i
 
 **Cross-Cutting Discipline:** None
 
-**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+**Maturity Model:** Level 1 (Mandatory, required for ATO)
 
 **ConMon Activity:** Periodic (Event-Driven)
 
@@ -1015,7 +1015,7 @@ A risk the assessment identifies and the program elects not to mitigate is accep
 
 **Cross-Cutting Discipline:** None
 
-**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+**Maturity Model:** Level 1 (Mandatory, required for ATO)
 
 **ConMon Activity:** Periodic (Event-Driven)
 
