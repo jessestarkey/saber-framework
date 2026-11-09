@@ -10,11 +10,11 @@
 >
 > **What this document is, and is not:**
 > - **Not NIST's Risk Management Framework (RMF) itself.** This document states the program's own risk methodology, appetite, threat intelligence function, and prioritization model — the machinery a program builds to execute Categorize/Select/Implement/Assess/Authorize/Monitor well. It is not a restatement of the RMF's own steps.
-> - **Not the Risk Register, the Security Assessment Plan, the SAR, the RAR, or the POA&M.** These five are RMF/JSIG-named package artifacts an assessor expects to see by that specific name — merging any of them into this charter would break assessor expectations. This document states the methodology and criteria those artifacts are built and scored against; it does not replace any of them.
+> - **Not the Risk Register, the Security Assessment Plan, the SAR, the RAR, or the POA&M.** These five are RMF-named package artifacts an assessor expects to see by that specific name — merging any of them into this charter would break assessor expectations. This document states the methodology and criteria those artifacts are built and scored against; it does not replace any of them.
 > - **Not the BIA's per-process execution results.** The methodology and criticality tiers are this document's content; the actual per-system determinations, produced by applying that methodology to the program's real estate, live in the shared asset register the Recovery and Response domains also read from — see the appendix pointer.
 > - **Not the Security Implementation Plan.** This document states the determination itself — the scoring model, the tolerance bands, the ranking function's inputs — not the specific GRC platform or risk-register tool that implements it.
 > - **Not the SSP.** The SSP's Risk domain outcome narratives point here for specifics rather than restating them.
-> - **Not the SCTM.** No control-by-control classification (System-Specific/Hybrid/Inherited) belongs here — that's the SCTM's own field (`GV-5.10.1`).
+> - **Not the SCTM.** No control-by-control classification (System-Specific/Hybrid/Inherited) belongs here — that's the SCTM's own field (`GV-5.9.1`).
 >
 > **This document's own NIST Control Mapping:** none as a whole — see each section below for its own independent citation: Section 1 (`PM-9` partial), Section 2 (`PM-28`/`PM-9` partial), Section 3 (`PM-16` partial), Section 4 (`RA-3(3)` full, `PM-15` partial), Section 5 (`PM-4` partial), Section 6 (`PM-11` partial).
 

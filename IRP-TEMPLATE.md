@@ -2,14 +2,14 @@
 
 > **How to use this template.** This is a fill-in scaffold for producing a program's Incident Response Plan per the SABER framework (`saber-framework` repo, `RS-4.1`) — the Response domain's governing plan-type deliverable. Replace every `[bracketed]` placeholder and delete guidance callouts once a section is populated.
 >
-> **Why this template isn't organized like the SABER outline.** 17 activities route into the IRP — the right unit for tracing NIST control coverage, the wrong unit for a document a person reads. This template groups them into **7 thematic sections** by subject instead of by which SABER capability produced them. Sixteen of the seventeen come from the Response domain itself; the seventeenth, the anomaly-to-incident promotion criteria, comes from the Detection domain, which has no governing plan of its own and hands confirmed findings to Response "under the IRP." Unlike the other plan templates, this one's appendix doesn't hold reference data a system consults — it points to **3 platform- and asset-specific runbooks**, real procedure documents versioned alongside the IRP rather than restated inside it. Every section and appendix entry still names the SABER activity IDs it traces to.
+> **Why this template isn't organized like the SABER outline.** 18 activities route into the IRP — the right unit for tracing NIST control coverage, the wrong unit for a document a person reads. This template groups them into **8 thematic sections** by subject instead of by which SABER capability produced them. Seventeen of the eighteen come from the Response domain itself; the eighteenth, the anomaly-to-incident promotion criteria, comes from the Detection domain, which has no governing plan of its own and hands confirmed findings to Response "under the IRP." Unlike the other plan templates, this one's appendix doesn't hold reference data a system consults — it points to **3 platform- and asset-specific runbooks**, real procedure documents versioned alongside the IRP rather than restated inside it. Every section and appendix entry still names the SABER activity IDs it traces to.
 >
 > **What this document is, and is not:**
 > - **Not the runbooks it governs.** The Cloud Platform-Native, AI/ML, and Pre-Approved Manual Containment runbooks in the appendix below are separate documents this plan sits above as "the platform-independent policy layer the domain's platform-specific runbooks execute under" — write the policy determinations here, keep the step-by-step provider console actions, model-specific containment steps, and manual isolation procedures in their own runbook documents, and version each against the IRP version it executes under.
 > - **Not the Contingency Plan (CP).** The two divide by subject, not by phase: this plan governs the program's response to an adversary — team structure, classification, containment, reporting; the CP (Recovery domain) governs restoration of the mission afterward — essential functions, RTOs/RPOs, backup and alternate-site arrangements. An incident response exercise rehearses the handoff between the two rather than merging them.
 > - **Not the Security Implementation Plan.** This plan states the determination itself — who has authority to isolate a system, what the severity tiers are, which containment actions require an operations approval — not the specific SOAR, ticketing, or EDR product that enforces it. Tool and product selection belongs in the Security Implementation Plan.
 > - **Not the SSP.** The SSP's Response domain outcome narratives point here for specifics rather than restating them. This document is where those specifics actually live; keep them precise and in one place.
-> - **Not the SCTM.** No control-by-control classification (System-Specific/Hybrid/Inherited) belongs here — that's the SCTM's own field (`GV-5.10.1`).
+> - **Not the SCTM.** No control-by-control classification (System-Specific/Hybrid/Inherited) belongs here — that's the SCTM's own field (`GV-5.9.1`).
 >
 > **This document's own NIST Control Mapping:** `IR-1 (partial)`, `IR-8 (full)` (`RS-4.1`) — claimed full rather than partial on IR-8, the exception among the framework's plan-type outcomes: the AMP, KMP, DMP, VPMP, ASP, and AISP each operationalize one slice of a policy control written far more broadly than the plan itself, while IR-8's own subject is the incident response plan. The IRP is one of only three plan-type documents in the framework grounded this way, alongside the CMP (`CM-9`, full) and the CP (`CP-2`, heavily cited) — each of the three stays a separate document for that reason, not a folding choice SABER made on its own.
 
@@ -96,6 +96,14 @@
 *Traces to `RS-2.5.4`, `RS-3.7.1`.*
 
 `[This section states which metrics the program tracks and what each one measures: mean time to detect, mean time to respond, open incidents by severity and by age, and adherence to the acknowledgment and reporting commitments each severity tier carries. It also defines the review that follows an incident: which severity tiers trigger one, how soon it convenes, who attends, and the blameless format it runs in, and requires every review to produce findings against the detection capability, the procedure, and the architecture rather than against the responders.]`
+
+---
+
+## 8. Cyber Defense Service Provider Coordination
+
+*Traces to `RS-1.7.1`.*
+
+`[Name the program's designated cyber defense service provider and the written service agreement in force with it. State how monitoring, analysis, incident handling, and reporting are divided between the provider and the program's own response team, so that neither assumes the other holds a function nobody holds. State the reporting path for incidents in each direction and how a directive issued by the provider is received, acted on, and closed, under Provider Incident Reporting and Directive Handling (`RS-1.7.3`).]`
 
 ---
 

@@ -6,10 +6,10 @@
 >
 > **What this document is, and is not:**
 > - **Not the home for OT-adjacent AI's prohibited-use-case policy.** That categorical "never" list — autonomous safety decisions, autonomous mission-critical control, unsupervised OT process changes — is a governance boundary the AI/ML Governance Review Board enforces at intake, not an engineering standard. It lives in the AI/ML Governance Charter's Review Board section instead; this plan carries only the risk-assessment gate and the boundary architecture that apply once a use case has already passed that gate.
-> - **Not a compliance-verification report.** Unlike the Identity domain's AMP, this plan has no dedicated verification outcome of its own: Continuous Certification to Field's Model Card, Consolidated Validation Report, and Risk Acceptance and Approval Log already check each candidate model against what this plan documents, before it is certified. Don't duplicate that checking function here — this document states the standard, those outcomes verify conformance to it.
+> - **Not a compliance-verification report.** Unlike the Identity domain's AMP, this plan has no dedicated verification outcome of its own: Certification to Field's Model Card, Consolidated Validation Report, and Risk Acceptance and Approval Log already check each candidate model against what this plan documents, before it is certified. Don't duplicate that checking function here — this document states the standard, those outcomes verify conformance to it.
 > - **Not the Security Implementation Plan.** This plan states the determination itself — which model architectures/vendors are eligible, what the robustness acceptance thresholds are, what the disposal policy requires per asset class — not the specific scanning tool, gate product, or pipeline that enforces it. Tool and product selection belongs in the Security Implementation Plan.
 > - **Not the SSP.** The SSP's Artificial Intelligence domain outcome narratives point here for standard specifics rather than restating them. This document is where those specifics actually live; keep them precise and in one place.
-> - **Not the SCTM.** No control-by-control classification (System-Specific/Hybrid/Inherited) belongs here — that's the SCTM's own field (`GV-5.10.1`).
+> - **Not the SCTM.** No control-by-control classification (System-Specific/Hybrid/Inherited) belongs here — that's the SCTM's own field (`GV-5.9.1`).
 >
 > **This document's own NIST Control Mapping:** `SA-15 (partial)` (`AI-10.1`) — claimed for the control's periodic-review clause, reviewing the program's complete documented secure-development process, standards, and tools as one package on a fixed cadence, a review only possible once the individual determinations behind it are consolidated here. The contributing outcomes each hold their own disjoint SA-15 (partial) slice for their own individual determination alone; this plan's claim is disjoint by clause from all of them, disjoint by population from the Application domain's own equivalent claim under the ASP, and carried by AISP Periodic Review and Revision (`AI-10.1.3`). CM-9, PL-2, and SA-3 are explicitly declined — held instead by the Device and Infrastructure domain's CMP, the SSP, and the sibling AI Use Case Intake and Onboarding outcome, respectively.
 
@@ -53,7 +53,7 @@
 
 ## 2. Model Selection, Component Vetting, and Third-Party API Governance
 
-*Traces to `AI-1.3.1`, `AI-1.4.1`, `AI-1.4.4`, `AI-6.3.1`.*
+*Traces to `AI-1.3.1`, `AI-1.4.1`, `AI-1.4.4`, `AI-8.3.1`.*
 
 `[This section states the security criteria a model architecture, vendor, or pretrained checkpoint must meet before it is shortlisted as a candidate — disclosed training data composition, licensing terms, the vendor's update and support commitments, and the evidence the producer must be able to provide on request. It gives the vetting criteria for each component category the catalog covers: provenance, CVE history, and MITRE ATLAS results for a model publisher; provenance, classification, and trust determination for a dataset; CVE status, hash verification, and maintenance activity for a library — and names the access-controlled catalog location that the model registry, SBOM documentation, and intake workflow all link back to. It describes the process by which a team requests a new publisher, dataset, or library be added to the catalog — the fields the request must include, the review steps and SLA the request goes through, and the catalog/SBOM update that follows approval. It also states, for each vendor-hosted model API in use, which data classifications, personal information categories, and mission content are permitted to be transmitted to it, and the contractual residency, retention, deletion, and training-use terms the vendor is held to.]`
 
@@ -93,7 +93,7 @@
 
 ## 7. Deployment Risk and Optimization Governance
 
-*Traces to `AI-8.5.1`; the approved optimization technique catalog (`AI-8.8.1`) is in the Appendix.*
+*Traces to `AI-6.5.1`; the approved optimization technique catalog (`AI-6.8.1`) is in the Appendix.*
 
 `[This section defines how the results of the domain's robustness, jailbreak, prompt-injection, data-poisoning, out-of-distribution, and privacy-attack test suites are normalized and weighted, together with any open red-team findings and the limitations disclosed in the model's model card, into a single risk score for a candidate model version, including the score's accept/block thresholds.]`
 
@@ -111,7 +111,7 @@
 
 > The item below is a reusable, program-wide determination the same way the eight sections above are — but it's a structured catalog a pipeline consults, not policy a person reads, so it doesn't belong in the plan's narrative body. Maintain it as living data and reference it from here rather than transcribing it into prose.
 
-**Approved Optimization Technique Catalog** *(`AI-8.8.1`)* — `[each optimization technique the program permits — quantization, pruning, distillation among them — with its use cases, known trade-offs, quality-impact risks, and security implications, the requirement for ISSO and governance board approval before an unlisted technique may be applied, and the at-least-annual catalog review]`
+**Approved Optimization Technique Catalog** *(`AI-6.8.1`)* — `[each optimization technique the program permits — quantization, pruning, distillation among them — with its use cases, known trade-offs, quality-impact risks, and security implications, the requirement for ISSO and governance board approval before an unlisted technique may be applied, and the at-least-annual catalog review]`
 
 ---
 
@@ -138,4 +138,4 @@
 - A change to the approved-component or approved-optimization criteria
 - A change to the robustness testing scope
 - A change to a governing requirement
-- A material finding from Continuous Certification to Field's Model Card, Consolidated Validation Report, or Risk Acceptance and Approval Log that indicates this plan no longer matches actual model posture
+- A material finding from Certification to Field's Model Card, Consolidated Validation Report, or Risk Acceptance and Approval Log that indicates this plan no longer matches actual model posture

@@ -10,12 +10,12 @@
 >
 > **What this document is, and is not:**
 > - **Not the Continuous Monitoring Plan (ConMon).** `CO-2.1` is independently grounded via `CA-1` on the same `-1`-family pattern as the AMP (`AC-1`) and the CMP (`CM-1`) — a real, separate governing plan, not part of this compendium.
-> - **Not the Privacy Impact Assessment (PIA).** `CO-4.2` is named explicitly in the framework's own rule-1 list of RMF/JSIG artifacts that stay separate no matter what.
+> - **Not the Privacy Impact Assessment (PIA).** `CO-4.2` is named explicitly in the framework's own rule-1 list of RMF artifacts that stay separate no matter what.
 > - **Not the Privacy Program Charter and Policy.** See above — elevated to its own standalone plan; this compendium never restates its content.
-> - **Not the Security Assessment Plan, SAR, or RAR.** These are RMF/JSIG-named package artifacts the Risk domain owns. This plan's Sections 2 and 3 state the scheduling and scope *methodology* those artifacts are built against; they don't restate the artifacts themselves.
+> - **Not the Security Assessment Plan, SAR, or RAR.** These are RMF-named package artifacts the Risk domain owns. This plan's Sections 2 and 3 state the scheduling and scope *methodology* those artifacts are built against; they don't restate the artifacts themselves.
 > - **Not the Security Implementation Plan.** This plan states the determination itself — the assessor-independence criteria, the audit charter's scope — not the specific GRC platform or audit-management tool that implements it.
 > - **Not the SSP.** The SSP's Compliance domain outcome narratives point here for specifics rather than restating them.
-> - **Not the SCTM.** No control-by-control classification (System-Specific/Hybrid/Inherited) belongs here — that's the SCTM's own field (`GV-5.10.1`).
+> - **Not the SCTM.** No control-by-control classification (System-Specific/Hybrid/Inherited) belongs here — that's the SCTM's own field (`GV-5.9.1`).
 >
 > **This document's own NIST Control Mapping:** none as a whole — see each section below for its own independent citation: Section 1 (none — explicitly declined in source), Section 2 (`CA-2` partial, `CA-2(1)` full, `CA-2(3)` full, `CA-7(1)` full), Section 3 (`CA-2` partial, `CA-2(2)` full, `CA-7(5)` full), Section 4 (`PM-14` full), Section 5 (none — explicitly declined in source).
 

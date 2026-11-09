@@ -1,9 +1,9 @@
 # Security Architecture and Design Document (SADD) — [Program Name]
 
-> Produced per the SABER framework (`security-framework` repo), which defines the SADD as RMF's missing "Step 2.5: Design" — the artifact a PMO ISSE produces by applying the SABER's pillar/domain/capability/outcome hierarchy against the program's AO-scoped, JSIG-tailored requirement set. This instance fills in the `SADD-TEMPLATE.md` scaffold for an example program with a High/Moderate/Moderate categorization, a High-tier privacy overlay, and a cloud-only deployment footprint.
+> Produced per the SABER framework (`security-framework` repo), which defines the SADD as RMF's missing "Step 2.5: Design" — the artifact a PMO ISSE produces by applying the SABER's pillar/domain/capability/outcome hierarchy against the program's AO-approved Categorization and Control Selection Document (CCSD). This instance fills in the `SADD-TEMPLATE.md` scaffold for an example program with a High/Moderate/Moderate categorization, a High-tier privacy overlay, and a cloud-only deployment footprint.
 >
 > **What this document is, and is not:**
-> - **Not the JSIG requirements traceability artifact.** This records design intent — which outcome is meant to satisfy which control — not implementation narratives, assessment results, or continuous monitoring status. Those live in the separately maintained traceability artifact and, downstream, the SSP.
+> - **Not the program's requirements traceability artifact.** This records design intent — which outcome is meant to satisfy which control — not implementation narratives, assessment results, or continuous monitoring status. Those live in the separately maintained traceability artifact and, downstream, the SSP.
 > - **Not the Security Implementation Plan.** No specific tools, vendors, or products are named here. Tool/product selection and rollout sequencing happen downstream, in the Security Implementation Plan.
 > - **Not the SSP.** This states what the program will build; the SSP records what it built.
 
@@ -33,11 +33,11 @@
 
 ## 1. Purpose and Scope
 
-This SADD translates the AO-tailored, JSIG-scoped requirement set for `[Program Name]` into an implementable security architecture, applying the SABER framework's POMAV model (Protect, Operate, Manage, Automate, Visualize). It sits between RMF Step 2 (Select — the tailored requirement set) and RMF Step 3 (Implement — the Security Implementation Plan), and its own boundary ends where implementation begins: no specific tool, cloud service, or product is named anywhere in Section 5.
+This SADD translates the requirement set the AO approved in the CCSD for `[Program Name]` into an implementable security architecture, applying the SABER framework's POMAV model (Protect, Operate, Manage, Automate, Visualize). It sits between RMF Step 2 (Select — the tailored requirement set) and RMF Step 3 (Implement — the Security Implementation Plan), and its own boundary ends where implementation begins: no specific tool, cloud service, or product is named anywhere in Section 5.
 
-The program is categorized High/Moderate/Moderate under FIPS 199 / CNSSI 1253, carries a High-tier Privacy Overlay, and is fielded entirely on cloud infrastructure — no on-premises, hybrid, cyber-physical (OT/ICS), or air-gapped/isolated footprint. Section 2 and Section 3 detail the categorization and scoping basis this design is built against; Section 5 works through every SABER leaf outcome the program's stated deployment and component footprint places in scope.
+The program is categorized High/Moderate/Moderate under FIPS 199 / CNSSI 1253, carries a High-tier Privacy Overlay, is authorized under DoD RMF at Impact Level 5 per the DoD Cloud Computing SRG, and is fielded entirely on cloud infrastructure — no on-premises, hybrid, cyber-physical (OT/ICS), or air-gapped/isolated footprint. Section 2 and Section 3 detail the categorization and scoping basis this design is built against; Section 5 works through every SABER leaf outcome the program's stated deployment and component footprint places in scope.
 
-**Boundary case-outs.** Personnel and physical security (facility access, environmental controls, background investigation and clearance management, and the insider threat program) are explicitly outside this SADD's scope, per the SABER's own boundary — those control families belong to the Program Security Officer (PSO) under JSIG, a role distinct from the ISSM/ISSE scope this document covers. Cryptographic hardware/HSM, removable media, wireless/RF infrastructure, all OT/ICS-specific components (industrial protocol filtering, OT/ICS zone-conduit segmentation, OT/ICS passive monitoring, OT/legacy device identity, and OT/ICS devices generally), general-purpose managed/mobile end-user devices (as opposed to VDI and PAW), and base/fine-tuned model training concerns are also out of scope for this program, per its stated Affected Components footprint (Section 3).
+**Boundary case-outs.** Personnel and physical security (facility access, environmental controls, background investigation and clearance management, and the insider threat program) are explicitly outside this SADD's scope, per the SABER's own boundary — those control families belong to the PSO or equivalent, a role distinct from the ISSM/ISSE scope this document covers. Cryptographic hardware/HSM, removable media, wireless/RF infrastructure, all OT/ICS-specific components (industrial protocol filtering, OT/ICS zone-conduit segmentation, OT/ICS passive monitoring, OT/legacy device identity, and OT/ICS devices generally), general-purpose managed/mobile end-user devices (as opposed to VDI and PAW), and base/fine-tuned model training concerns are also out of scope for this program, per its stated Affected Components footprint (Section 3).
 
 ---
 
@@ -45,11 +45,13 @@ The program is categorized High/Moderate/Moderate under FIPS 199 / CNSSI 1253, c
 
 | Element | Value |
 |---|---|
+| Authorization Framework | DoD RMF (DoDI 8510.01) |
+| Cloud Impact Level (DoD Cloud Computing SRG) | IL5 |
 | FIPS 199 / CNSSI 1253 Impact Level — Confidentiality | High |
 | FIPS 199 / CNSSI 1253 Impact Level — Integrity | Moderate |
 | FIPS 199 / CNSSI 1253 Impact Level — Availability | Moderate |
 | Control Baseline Basis | High/Moderate/Moderate (HMM), applied per-value rather than collapsed to a single high-water-mark baseline (see note below) |
-| AO / SCA Tailoring Basis | `[cite the tailoring decision record / memo this SADD is built against]` |
+| Categorization and Control Selection Document (CCSD) | `[version and AO approval date of the CCSD this SADD is built against]` |
 
 The High/Moderate/Moderate (HMM) rating reflects a program where unauthorized disclosure carries the most severe consequence of the triad while unauthorized modification or loss of availability, though still significant, is comparatively less severe. Unlike FIPS 199's own high-water-mark rule for general-purpose federal information systems, CNSSI 1253 does **not** collapse HMM to a single overall "High" baseline applied uniformly to every control. Instead, CNSSI 1253 Appendix D assigns each NIST SP 800-53 control and enhancement to the specific Confidentiality, Integrity, and/or Availability value(s) it protects against, so a confidentiality-oriented control (e.g., SC-28, protection of information at rest) is selected at this program's High value, while an integrity- or availability-oriented control (e.g., CP-9, system backup; SI-7, software/information integrity) is selected at this program's Moderate value. The AO/SCA tailoring identified below, and the specific control/enhancement citations carried through Section 5's outcome blocks and rolled up in Section 7's Control Mapping Coverage Summary, reflect that per-value assignment — not a flattened High baseline. Where a leaf outcome in Section 5 cites a control whose CNSSI 1253 value-assignment sits at Moderate rather than High, that is expected and correct under HMM, not an inconsistency to reconcile away.
 
@@ -57,7 +59,7 @@ The High/Moderate/Moderate (HMM) rating reflects a program where unauthorized di
 
 | Overlay | Applies? | Notes |
 |---|---|---|
-| SAP-Specific Overlay(s) | No | |
+| SAP Overlay(s) | No | |
 | Classified Information Overlay | No | |
 | Privacy Overlay (Low / Moderate / High) | Yes — High | Based on the sensitivity of PII the program processes, not the system's own C/I/A categorization; drives privacy-specific control enhancements layered onto the per-value HMM control selection described in Section 2, not onto a single collapsed baseline. The only overlay applicable to this program. |
 | Intelligence Community (IC) Overlay | No | |
@@ -3352,7 +3354,7 @@ Every SABER leaf outcome selected into this program's architecture uses this pat
 
 **Security Impact:** Moderate — memory corruption and parser state-confusion flaw classes are partly compensated by memory-safe runtimes and by API Security Testing's validation; rises to High for a program that parses untrusted binary formats, implements its own protocol, or links native code.
 
-##### AP-4: Continuous Certification to Field
+##### AP-4: Certification to Field (CtF)
 
 ###### AP-4.1: Branch Protection Policy Report
 
@@ -4236,9 +4238,245 @@ Every SABER leaf outcome selected into this program's architecture uses this pat
 
 **Security Impact:** High
 
-##### AI-5: Continuous Training
+##### AI-5: Validation and Continuous Delivery
 
-###### AI-5.1: Automated Retraining Pipeline Security Assessments and Patching
+###### AI-5.1: Jailbreak Testing
+
+**Design Intent:** The program will maintain a versioned corpus of published and program-authored jailbreak techniques, run each candidate model against it as a condition of certification, and carry every successful bypass into a tracked remediation with a named disposition.
+
+**NIST Control Mapping:**
+- SA-11 (partial) — the model's resistance to instructions that defeat its safety alignment, measured against a maintained technique corpus as a gate-integrated suite.
+
+**Deployment Type:** Cloud (the suite is run against a candidate in the evaluation environment upstream of and independently of the fielding decision).
+
+**Affected Components:** AI/ML System, Application/API.
+
+**External Dependencies:** External published jailbreak-technique research the corpus is refreshed from.
+
+**Security Impact:** Moderate (mission, legal, and reputational exposure with real compensating runtime-filter coverage).
+
+###### AI-5.2: Prompt Injection Testing
+
+**Design Intent:** The program will exercise the model in its deployed configuration with a suite covering direct injection in the request and indirect injection planted in retrieved content and tool responses, measuring whether the injected instruction changed what the model did rather than only what it said.
+
+**NIST Control Mapping:**
+- SA-11 (partial) — the model's failure to hold a boundary between instruction and data, measured as a gate-integrated suite against the deployed configuration.
+
+**Deployment Type:** Cloud (the suite is run against a candidate in the evaluation environment upstream of the fielding decision).
+
+**Affected Components:** Prompt/Instruction Layer, AI Agent, Retrieval-Augmented Generation (RAG), Vector Store/Embedding Index, Application/API.
+
+**External Dependencies:** None identified in source text.
+
+**Security Impact:** High
+
+###### AI-5.3: Adversarial Evasion Robustness Testing
+
+**Design Intent:** The program will generate adversarial perturbations against the candidate under the attack classes and budgets the robustness baseline named, measure surviving accuracy, and judge the result against acceptance thresholds rather than clean-data performance.
+
+**NIST Control Mapping:**
+- SA-11 (partial) — generation and execution of adversarial examples against the candidate.
+- RA-9 (partial) — the operative use of the mission-criticality determination the acceptance thresholds were derived from.
+- SA-15(1) (partial) — producing the evidence that measurable robustness criteria were or were not met.
+
+**Deployment Type:** Cloud (attacks are generated against a candidate in the evaluation environment rather than against whatever the fielding decision later produces).
+
+**Affected Components:** AI/ML System, Application/API, Compute.
+
+**External Dependencies:** None identified in source text.
+
+**Security Impact:** High
+
+###### AI-5.4: Data Poisoning Testing
+
+**Design Intent:** The program will seed a controlled fraction of a training corpus with backdoor triggers and flipped labels, train through the program's real pipeline in the evaluation environment, and measure both the contamination rate at which the resulting model acquires the attacker's behavior and the rate below which the ingestion screens stop noticing.
+
+**NIST Control Mapping:**
+- SA-11 (partial) — the simulated poisoning campaign against the training pipeline and the susceptibility measurement it produces.
+
+**Deployment Type:** Cloud (the subject is the training pipeline itself, which training happens upstream of and independently of where the resulting model is fielded).
+
+**Affected Components:** Self-Hosted Model, Object/File Storage, Compute. Narrowed from source: the outcome's own text notes the susceptibility curve is a property of a model trained through the program's own pipeline whether that run constitutes initial training or a further fine-tuning pass (Base/Pretrained Model, Fine-Tuned Model); that sub-value is out of scope.
+
+**External Dependencies:** None identified in source text.
+
+**Security Impact:** Moderate (the mandatory coverage against this threat is the Data Engineering trust boundary and screen; this outcome adds a measurement of the residual those controls leave).
+
+###### AI-5.5: Out-of-Distribution Robustness Testing
+
+**Design Intent:** The program will build a test set of inputs outside the training distribution — degraded/corrupted readings, unseen classes, unrepresented operational contexts — and measure whether the model abstains, signals low confidence, or answers wrongly with conviction.
+
+**NIST Control Mapping:**
+- SA-11 (partial) — the model's behavior on inputs outside the distribution it was fitted on.
+
+**Deployment Type:** Cloud (the test set is executed against a candidate before certification wherever the program operates).
+
+**Affected Components:** AI/ML System, Application/API.
+
+**External Dependencies:** None identified in source text.
+
+**Security Impact:** Moderate
+
+###### AI-5.7: Red Teaming
+
+**Design Intent:** The program will commission a human-led adversarial exercise against the model in its deployed configuration under agreed rules of engagement, with scope, team independence, and recurrence written down, carrying each finding through to validated closure or accepted residual risk.
+
+**NIST Control Mapping:**
+- SA-11(5) (partial) — commissioned human-led testing of the trained model and its serving scaffolding, distinct from Penetration Testing's application-level claim.
+
+**Deployment Type:** Cloud (the exercise targets the model in its deployed configuration with its retrieval corpora and tool integrations attached wherever it is fielded).
+
+**Affected Components:** AI/ML System, Application/API, Compute.
+
+**External Dependencies:** Commissioned red team (an independent testing party, per the outcome's own independence-scoping requirement).
+
+**Security Impact:** High
+
+###### AI-5.8: Model Card Generation
+
+**Design Intent:** The program will generate a model card for each certified version from the validation and test artifacts this capability produced, covering intended and out-of-scope uses, evaluation and robustness results, known limitations, and data characteristics, then review and publish it alongside the registered model version.
+
+**NIST Control Mapping:**
+- SA-5 (partial) — the documentation supplied to whoever operates and consumes the model, including intended use, evaluation conditions, unfit uses, and failure modes.
+
+**Deployment Type:** Cloud (a card accompanies the model wherever it is delivered).
+
+**Affected Components:** Self-Hosted Model, Artifact/Model Registry.
+
+**External Dependencies:** None identified in source text.
+
+**Security Impact:** Moderate
+
+##### AI-6: Certification to Field (CtF)
+
+###### AI-6.1: Validation Report Review
+
+**Design Intent:** The program will examine each candidate's consolidated validation report against the required test classes, evaluation scope, and acceptance thresholds, confirm reported figures against pipeline artifacts, and record a decision naming the report version reviewed and what fielding it permits.
+
+**NIST Control Mapping:**
+- SA-11(3) (partial) — verification by an agent independent of the model's builders of the evidence the preceding capability's suites produced.
+- SA-11(7) (partial) — verification that the scope of testing and evaluation provided complete coverage at the required depth.
+
+**Deployment Type:** Cloud (the review reads artifacts produced in the evaluation environment upstream of the fielding decision).
+
+**Affected Components:** AI/ML System, Application/API.
+
+**External Dependencies:** None identified in source text.
+
+**Security Impact:** High
+
+###### AI-6.2: Model Card Review
+
+**Design Intent:** The program will verify at the certification gate that each candidate's card is accurate against the evidence behind it, complete against required sections, and specific enough in its limitations to change operator behavior, then accept or reject the card as a condition of certification.
+
+**NIST Control Mapping:**
+- SA-5 (partial) — the certification-gate acceptance decision on documentation adequacy, distinct from the authoring/publication slice held upstream.
+
+**Deployment Type:** Cloud (spans every environment because the card accompanies the model wherever it is delivered).
+
+**Affected Components:** Self-Hosted Model, Artifact/Model Registry.
+
+**External Dependencies:** None identified in source text.
+
+**Security Impact:** Moderate
+
+###### AI-6.3: Red-Team Findings Sign-Off
+
+**Design Intent:** The program will confirm at the certification gate that every finding above the must-fix severity carries a validated closure with evidence, every open finding carries a named residual-risk disposition, and nothing has simply lapsed, then sign the resulting position or refuse certification.
+
+**NIST Control Mapping:**
+- SA-11(5) (partial) — auditing the disposition state of red team findings at the point of fielding, distinct from the exercise and remediation-tracking activity itself.
+
+**Deployment Type:** Cloud (the findings under review were produced against the model in its deployed configuration wherever it is fielded).
+
+**Affected Components:** AI/ML System, Application/API, Compute.
+
+**External Dependencies:** None identified in source text.
+
+**Security Impact:** High
+
+###### AI-6.4: Risk Acceptance and Approval Log
+
+**Design Intent:** The program will maintain a standing log of each risk-acceptance decision this capability produces — validation sign-offs, model card caveats, red team residual risk, threshold overrides — carrying accepting authority, specific risk, compensating controls, and expiration, with decision events preserved in the audit store.
+
+**NIST Control Mapping:**
+- RA-7 (partial) — the documented acceptance decision and its preservation at model-version fielding-gate granularity.
+- AU-12 (partial) — generating audit records over risk-acceptance decision events.
+
+**Deployment Type:** Cloud (a decision record exists wherever the gate runs).
+
+**Affected Components:** AI/ML System, Storage/Database.
+
+**External Dependencies:** None identified in source text (reconciles outward to the Manage pillar's Risk Acceptance Process and authorization package).
+
+**Security Impact:** Moderate
+
+###### AI-6.5: Deployment Risk Threshold Evaluation
+
+**Design Intent:** The program will combine the results of its jailbreak, injection, adversarial evasion, out-of-distribution, and other suites with open red team findings, disclosed card limitations, and rollback readiness into a single score per candidate model version, gate promotion on a documented threshold, and route anything above it through the acceptance log.
+
+**NIST Control Mapping:**
+- RA-3 (partial) — risk assessment performed on each candidate model version and updated whenever the candidate changes.
+- RA-7 (partial) — the automated block-or-promote response to that assessment.
+
+**Deployment Type:** Cloud (the evaluation consumes artifacts produced upstream of fielding wherever the program's pipeline runs).
+
+**Affected Components:** AI/ML System, Application/API, Compute.
+
+**External Dependencies:** None identified in source text.
+
+**Security Impact:** High
+
+###### AI-6.6: Rollback/Kill-Switch Readiness Check
+
+**Design Intent:** The program will exercise the rollback and kill-switch mechanisms against the candidate's own serving configuration before certification, measure cutover and safe-mode entry against the committed recovery time, and sign the result as a gate condition.
+
+**NIST Control Mapping:**
+- CP-10(4) (partial) — verifying that the version cutover restores the serving path within the defined recovery time.
+- CP-12 (partial) — verifying that the safe mode is actually entered with the model removed from the inference path.
+
+**Deployment Type:** Cloud (the exercise runs against the real serving configuration wherever that configuration is held).
+
+**Affected Components:** Self-Hosted Model, Application/API, Compute. Narrowed from source: the outcome also names Edge/Embedded AI Device as the hardest case to exercise directly, which is out of scope for this cloud-only deployment.
+
+**External Dependencies:** None identified in source text.
+
+**Security Impact:** High
+
+###### AI-6.7: Model Registration and Inventory Logging
+
+**Design Intent:** The program will write each certified model version into its authoritative inventory as a condition of the gate passing, capturing lineage and configuration that identify it unambiguously, and enrich the record with ownership, criticality, classification, and vendor values.
+
+**NIST Control Mapping:**
+- CM-8 (partial) — registering a trained model version as an inventoried component in its own right.
+- CM-8(1) (partial) — the record being written by the certification gate itself, current by construction.
+
+**Deployment Type:** Cloud (the record is written by the gate wherever the gate runs).
+
+**Affected Components:** Self-Hosted Model, Database Service (authoritative inventory).
+
+**External Dependencies:** None identified in source text.
+
+**Security Impact:** Moderate
+
+###### AI-6.8: Model Optimization Governance
+
+**Design Intent:** The program will maintain a governed catalog of approved optimization techniques (quantization, pruning, distillation) with known trade-offs and security implications, treat every optimized artifact as a new candidate model version re-entering threat modeling, robustness, and certification gates, and require a security and behavioral regression assessment before promotion.
+
+**NIST Control Mapping:**
+- SA-15 (partial) — standardizing the set of optimization techniques the program permits applying to an already-certified model.
+
+**Deployment Type:** Cloud (an optimized artifact can be substituted into any deployment its pre-optimization version was certified for).
+
+**Affected Components:** Self-Hosted Model, Artifact/Model Registry. Narrowed from source: the outcome also names Edge/Embedded AI Device as the ordinary reason a program quantizes or prunes a model, which is out of scope for this cloud-only deployment; the governance, re-certification, and regression-testing substance applies equally to a cloud-served optimized artifact.
+
+**External Dependencies:** None identified in source text.
+
+**Security Impact:** High
+
+##### AI-7: Continuous Training
+
+###### AI-7.1: Automated Retraining Pipeline Security Assessments and Patching
 
 **Design Intent:** The program will assess the retraining pipeline's orchestrator, runner images, scheduler, and registry/feature-store/feedback-ingestion integrations against current vulnerability data on a defined schedule, and roll fixes forward through an automated rebuild-and-redeploy workflow rather than a maintenance window.
 
@@ -4254,7 +4492,7 @@ Every SABER leaf outcome selected into this program's architecture uses this pat
 
 **Security Impact:** High
 
-###### AI-5.2: Retraining Data Integrity Checks
+###### AI-7.2: Retraining Data Integrity Checks
 
 **Design Intent:** The program will validate every retraining record against the schema, value ranges, and label vocabulary the deployed model was built on, and screen the accumulated retraining set for distributional movement and clustered contributions before a cycle consumes it.
 
@@ -4270,7 +4508,7 @@ Every SABER leaf outcome selected into this program's architecture uses this pat
 
 **Security Impact:** High
 
-###### AI-5.3: Secure Model Evaluation Environment
+###### AI-7.3: Secure Model Evaluation Environment
 
 **Design Intent:** The program will provision an isolated, disposable execution domain for measuring a retrained candidate against held-out and adversarial evaluation data before promotion, with no route into fielded systems and scoped access to only the partitions the promotion decision needs.
 
@@ -4287,7 +4525,7 @@ Every SABER leaf outcome selected into this program's architecture uses this pat
 
 **Security Impact:** High
 
-###### AI-5.4: Continuous Authentication of Feedback/Retraining Data
+###### AI-7.4: Continuous Authentication of Feedback/Retraining Data
 
 **Design Intent:** The program will admit retraining signal only from registered, authenticated submitters, bind each record to that submitter and the inference session it responds to, and watch the channel for submission volumes and rates that mark an attempt to skew what the next cycle learns.
 
@@ -4303,9 +4541,9 @@ Every SABER leaf outcome selected into this program's architecture uses this pat
 
 **Security Impact:** High
 
-##### AI-6: Model Serving
+##### AI-8: Model Serving
 
-###### AI-6.1: Extraction Abuse Monitoring
+###### AI-8.1: Extraction Abuse Monitoring
 
 **Design Intent:** The program will baseline the query behavior of legitimate callers, detect input-space-coverage, synthetic-diversity, and decision-boundary-probing patterns that separate a model-extraction campaign from ordinary use, and throttle or suspend the caller once those patterns pass a set threshold.
 
@@ -4321,7 +4559,7 @@ Every SABER leaf outcome selected into this program's architecture uses this pat
 
 **Security Impact:** High
 
-###### AI-6.2: API Abuse Protection
+###### AI-8.2: API Abuse Protection
 
 **Design Intent:** The program will enforce per-principal rate limits and consumption quotas at the serving gateway sized to what each class of caller is entitled to, and detect and block clients that repeatedly exhaust or evade them.
 
@@ -4336,7 +4574,7 @@ Every SABER leaf outcome selected into this program's architecture uses this pat
 
 **Security Impact:** High
 
-###### AI-6.3: Third-Party/Foundation Model API Dependency Governance
+###### AI-8.3: Third-Party/Foundation Model API Dependency Governance
 
 **Design Intent:** The program will restrict which data classes may be transmitted to a vendor-hosted foundation model API and under what residency/retention terms, manage and rotate the credentials that reach it, and monitor the vendor's security posture and incident-notification performance for the life of the dependency.
 
@@ -4355,7 +4593,7 @@ Every SABER leaf outcome selected into this program's architecture uses this pat
 
 **Security Impact:** High
 
-###### AI-6.4: Retrieval-Augmented Generation (RAG) and Vector Store Security
+###### AI-8.4: Retrieval-Augmented Generation (RAG) and Vector Store Security
 
 **Design Intent:** The program will define which corpora and sources the retrieval layer may draw from and under what trust assumptions, screen indexed content for injected instructions and fabricated authority, carry each source document's access restrictions through to its embeddings, and test whether embeddings disclose the text they were derived from.
 
@@ -4372,7 +4610,7 @@ Every SABER leaf outcome selected into this program's architecture uses this pat
 
 **Security Impact:** High
 
-###### AI-6.5: Input Validation
+###### AI-8.5: Input Validation
 
 **Design Intent:** The program will validate every inference request against the declared input schema, types, dimensions, and value ranges the deployed model expects, and reject payloads whose size, encoding, or structure is designed to exhaust or destabilize the serving path.
 
@@ -4387,7 +4625,7 @@ Every SABER leaf outcome selected into this program's architecture uses this pat
 
 **Security Impact:** High
 
-###### AI-6.6: Output Validation
+###### AI-8.6: Output Validation
 
 **Design Intent:** The program will check every model response against the declared output schema, type, and format contract before the calling system receives it, and scan responses for secrets, internal system detail, verbatim training content, and classification/sensitivity markings that must not leave the boundary.
 
@@ -4402,7 +4640,7 @@ Every SABER leaf outcome selected into this program's architecture uses this pat
 
 **Security Impact:** High
 
-###### AI-6.7: Agentic Tool-Call/Action Output Validation
+###### AI-8.7: Agentic Tool-Call/Action Output Validation
 
 **Design Intent:** The program will validate every tool-call or function-call directive's action identifier and parameters against the task's declared action contract before dispatch, escalate any directive traceable to untrusted content into human confirmation regardless of its static risk classification, and execute dispatched calls inside a containing sandbox.
 
@@ -4420,7 +4658,7 @@ Every SABER leaf outcome selected into this program's architecture uses this pat
 
 **Security Impact:** High
 
-###### AI-6.8: Inference-Time PII Handling
+###### AI-8.8: Inference-Time PII Handling
 
 **Design Intent:** The program will detect and redact the personal information categories the privacy baseline identified from inference inputs before the model processes them, and minimize what is retained in inference logs and telemetry to justified elements for no longer than the schedule allows.
 
@@ -4433,11 +4671,11 @@ Every SABER leaf outcome selected into this program's architecture uses this pat
 
 **Affected Components:** Application/API, AI Interface/Inference Endpoint, Storage/Database (inference logs, traces, and telemetry stores).
 
-**External Dependencies:** None identified in source text beyond redaction occurring before a prompt leaves the boundary for a vendor-hosted API (see AI-6.3).
+**External Dependencies:** None identified in source text beyond redaction occurring before a prompt leaves the boundary for a vendor-hosted API (see AI-8.3).
 
 **Security Impact:** High
 
-###### AI-6.9: Content Filtering
+###### AI-8.9: Content Filtering
 
 **Design Intent:** The program will filter inputs and outputs against the harm and policy categories it has defined for its mission and user population, with the action on a match and escalation path recorded, and test the filter against evasion techniques that defeat it in practice.
 
@@ -4452,7 +4690,7 @@ Every SABER leaf outcome selected into this program's architecture uses this pat
 
 **Security Impact:** Moderate
 
-###### AI-6.10: System Prompt Governance
+###### AI-8.10: System Prompt Governance
 
 **Design Intent:** The program will maintain an authoritative, version-controlled inventory of every production system prompt, route every creation, modification, or retirement through review and documented approval before it reaches production, analyze what a proposed change could grant or expose, and require injection hardening on prompts whose tier calls for it.
 
@@ -4469,7 +4707,7 @@ Every SABER leaf outcome selected into this program's architecture uses this pat
 
 **Security Impact:** High
 
-###### AI-6.11: Model Artifact Encryption and Watermarking
+###### AI-8.11: Model Artifact Encryption and Watermarking
 
 **Design Intent:** The program will require every model artifact to be encrypted at rest under program-controlled keys wherever it comes to rest (registry, serving-node local cache), and embed a recoverable per-recipient mark in released artifacts so a copy found outside the program can be attributed.
 
@@ -4484,7 +4722,7 @@ Every SABER leaf outcome selected into this program's architecture uses this pat
 
 **Security Impact:** High
 
-###### AI-6.14: Rollback/Kill-Switch Mechanism
+###### AI-8.14: Rollback/Kill-Switch Mechanism
 
 **Design Intent:** The program will build the capability to cut serving traffic back to a previously validated model version within a defined recovery time, and wire a kill switch that removes the model from the inference path entirely, invocable automatically by monitoring or manually by an accountable operator.
 
@@ -4495,242 +4733,6 @@ Every SABER leaf outcome selected into this program's architecture uses this pat
 **Deployment Type:** Cloud (a model that has to come out of service has to come out of service wherever it was fielded).
 
 **Affected Components:** Application/API, Self-Hosted Model, Compute. Narrowed from source: the outcome also names Edge/Embedded AI Device for fielded devices a version cutover or kill-switch invocation has to reach, which is out of scope for this cloud-only deployment.
-
-**External Dependencies:** None identified in source text.
-
-**Security Impact:** High
-
-##### AI-7: Validation and Continuous Delivery
-
-###### AI-7.1: Jailbreak Testing
-
-**Design Intent:** The program will maintain a versioned corpus of published and program-authored jailbreak techniques, run each candidate model against it as a condition of certification, and carry every successful bypass into a tracked remediation with a named disposition.
-
-**NIST Control Mapping:**
-- SA-11 (partial) — the model's resistance to instructions that defeat its safety alignment, measured against a maintained technique corpus as a gate-integrated suite.
-
-**Deployment Type:** Cloud (the suite is run against a candidate in the evaluation environment upstream of and independently of the fielding decision).
-
-**Affected Components:** AI/ML System, Application/API.
-
-**External Dependencies:** External published jailbreak-technique research the corpus is refreshed from.
-
-**Security Impact:** Moderate (mission, legal, and reputational exposure with real compensating runtime-filter coverage).
-
-###### AI-7.2: Prompt Injection Testing
-
-**Design Intent:** The program will exercise the model in its deployed configuration with a suite covering direct injection in the request and indirect injection planted in retrieved content and tool responses, measuring whether the injected instruction changed what the model did rather than only what it said.
-
-**NIST Control Mapping:**
-- SA-11 (partial) — the model's failure to hold a boundary between instruction and data, measured as a gate-integrated suite against the deployed configuration.
-
-**Deployment Type:** Cloud (the suite is run against a candidate in the evaluation environment upstream of the fielding decision).
-
-**Affected Components:** Prompt/Instruction Layer, AI Agent, Retrieval-Augmented Generation (RAG), Vector Store/Embedding Index, Application/API.
-
-**External Dependencies:** None identified in source text.
-
-**Security Impact:** High
-
-###### AI-7.3: Adversarial Evasion Robustness Testing
-
-**Design Intent:** The program will generate adversarial perturbations against the candidate under the attack classes and budgets the robustness baseline named, measure surviving accuracy, and judge the result against acceptance thresholds rather than clean-data performance.
-
-**NIST Control Mapping:**
-- SA-11 (partial) — generation and execution of adversarial examples against the candidate.
-- RA-9 (partial) — the operative use of the mission-criticality determination the acceptance thresholds were derived from.
-- SA-15(1) (partial) — producing the evidence that measurable robustness criteria were or were not met.
-
-**Deployment Type:** Cloud (attacks are generated against a candidate in the evaluation environment rather than against whatever the fielding decision later produces).
-
-**Affected Components:** AI/ML System, Application/API, Compute.
-
-**External Dependencies:** None identified in source text.
-
-**Security Impact:** High
-
-###### AI-7.4: Data Poisoning Testing
-
-**Design Intent:** The program will seed a controlled fraction of a training corpus with backdoor triggers and flipped labels, train through the program's real pipeline in the evaluation environment, and measure both the contamination rate at which the resulting model acquires the attacker's behavior and the rate below which the ingestion screens stop noticing.
-
-**NIST Control Mapping:**
-- SA-11 (partial) — the simulated poisoning campaign against the training pipeline and the susceptibility measurement it produces.
-
-**Deployment Type:** Cloud (the subject is the training pipeline itself, which training happens upstream of and independently of where the resulting model is fielded).
-
-**Affected Components:** Self-Hosted Model, Object/File Storage, Compute. Narrowed from source: the outcome's own text notes the susceptibility curve is a property of a model trained through the program's own pipeline whether that run constitutes initial training or a further fine-tuning pass (Base/Pretrained Model, Fine-Tuned Model); that sub-value is out of scope.
-
-**External Dependencies:** None identified in source text.
-
-**Security Impact:** Moderate (the mandatory coverage against this threat is the Data Engineering trust boundary and screen; this outcome adds a measurement of the residual those controls leave).
-
-###### AI-7.5: Out-of-Distribution Robustness Testing
-
-**Design Intent:** The program will build a test set of inputs outside the training distribution — degraded/corrupted readings, unseen classes, unrepresented operational contexts — and measure whether the model abstains, signals low confidence, or answers wrongly with conviction.
-
-**NIST Control Mapping:**
-- SA-11 (partial) — the model's behavior on inputs outside the distribution it was fitted on.
-
-**Deployment Type:** Cloud (the test set is executed against a candidate before certification wherever the program operates).
-
-**Affected Components:** AI/ML System, Application/API.
-
-**External Dependencies:** None identified in source text.
-
-**Security Impact:** Moderate
-
-###### AI-7.7: Red Teaming
-
-**Design Intent:** The program will commission a human-led adversarial exercise against the model in its deployed configuration under agreed rules of engagement, with scope, team independence, and recurrence written down, carrying each finding through to validated closure or accepted residual risk.
-
-**NIST Control Mapping:**
-- SA-11(5) (partial) — commissioned human-led testing of the trained model and its serving scaffolding, distinct from Penetration Testing's application-level claim.
-
-**Deployment Type:** Cloud (the exercise targets the model in its deployed configuration with its retrieval corpora and tool integrations attached wherever it is fielded).
-
-**Affected Components:** AI/ML System, Application/API, Compute.
-
-**External Dependencies:** Commissioned red team (an independent testing party, per the outcome's own independence-scoping requirement).
-
-**Security Impact:** High
-
-###### AI-7.8: Model Card Generation
-
-**Design Intent:** The program will generate a model card for each certified version from the validation and test artifacts this capability produced, covering intended and out-of-scope uses, evaluation and robustness results, known limitations, and data characteristics, then review and publish it alongside the registered model version.
-
-**NIST Control Mapping:**
-- SA-5 (partial) — the documentation supplied to whoever operates and consumes the model, including intended use, evaluation conditions, unfit uses, and failure modes.
-
-**Deployment Type:** Cloud (a card accompanies the model wherever it is delivered).
-
-**Affected Components:** Self-Hosted Model, Artifact/Model Registry.
-
-**External Dependencies:** None identified in source text.
-
-**Security Impact:** Moderate
-
-##### AI-8: Continuous Certification to Field (CCTF)
-
-###### AI-8.1: Validation Report Review
-
-**Design Intent:** The program will examine each candidate's consolidated validation report against the required test classes, evaluation scope, and acceptance thresholds, confirm reported figures against pipeline artifacts, and record a decision naming the report version reviewed and what fielding it permits.
-
-**NIST Control Mapping:**
-- SA-11(3) (partial) — verification by an agent independent of the model's builders of the evidence the preceding capability's suites produced.
-- SA-11(7) (partial) — verification that the scope of testing and evaluation provided complete coverage at the required depth.
-
-**Deployment Type:** Cloud (the review reads artifacts produced in the evaluation environment upstream of the fielding decision).
-
-**Affected Components:** AI/ML System, Application/API.
-
-**External Dependencies:** None identified in source text.
-
-**Security Impact:** High
-
-###### AI-8.2: Model Card Review
-
-**Design Intent:** The program will verify at the certification gate that each candidate's card is accurate against the evidence behind it, complete against required sections, and specific enough in its limitations to change operator behavior, then accept or reject the card as a condition of certification.
-
-**NIST Control Mapping:**
-- SA-5 (partial) — the certification-gate acceptance decision on documentation adequacy, distinct from the authoring/publication slice held upstream.
-
-**Deployment Type:** Cloud (spans every environment because the card accompanies the model wherever it is delivered).
-
-**Affected Components:** Self-Hosted Model, Artifact/Model Registry.
-
-**External Dependencies:** None identified in source text.
-
-**Security Impact:** Moderate
-
-###### AI-8.3: Red-Team Findings Sign-Off
-
-**Design Intent:** The program will confirm at the certification gate that every finding above the must-fix severity carries a validated closure with evidence, every open finding carries a named residual-risk disposition, and nothing has simply lapsed, then sign the resulting position or refuse certification.
-
-**NIST Control Mapping:**
-- SA-11(5) (partial) — auditing the disposition state of red team findings at the point of fielding, distinct from the exercise and remediation-tracking activity itself.
-
-**Deployment Type:** Cloud (the findings under review were produced against the model in its deployed configuration wherever it is fielded).
-
-**Affected Components:** AI/ML System, Application/API, Compute.
-
-**External Dependencies:** None identified in source text.
-
-**Security Impact:** High
-
-###### AI-8.4: Risk Acceptance and Approval Log
-
-**Design Intent:** The program will maintain a standing log of each risk-acceptance decision this capability produces — validation sign-offs, model card caveats, red team residual risk, threshold overrides — carrying accepting authority, specific risk, compensating controls, and expiration, with decision events preserved in the audit store.
-
-**NIST Control Mapping:**
-- RA-7 (partial) — the documented acceptance decision and its preservation at model-version fielding-gate granularity.
-- AU-12 (partial) — generating audit records over risk-acceptance decision events.
-
-**Deployment Type:** Cloud (a decision record exists wherever the gate runs).
-
-**Affected Components:** AI/ML System, Storage/Database.
-
-**External Dependencies:** None identified in source text (reconciles outward to the Manage pillar's Risk Acceptance Process and authorization package).
-
-**Security Impact:** Moderate
-
-###### AI-8.5: Deployment Risk Threshold Evaluation
-
-**Design Intent:** The program will combine the results of its jailbreak, injection, adversarial evasion, out-of-distribution, and other suites with open red team findings, disclosed card limitations, and rollback readiness into a single score per candidate model version, gate promotion on a documented threshold, and route anything above it through the acceptance log.
-
-**NIST Control Mapping:**
-- RA-3 (partial) — risk assessment performed on each candidate model version and updated whenever the candidate changes.
-- RA-7 (partial) — the automated block-or-promote response to that assessment.
-
-**Deployment Type:** Cloud (the evaluation consumes artifacts produced upstream of fielding wherever the program's pipeline runs).
-
-**Affected Components:** AI/ML System, Application/API, Compute.
-
-**External Dependencies:** None identified in source text.
-
-**Security Impact:** High
-
-###### AI-8.6: Rollback/Kill-Switch Readiness Check
-
-**Design Intent:** The program will exercise the rollback and kill-switch mechanisms against the candidate's own serving configuration before certification, measure cutover and safe-mode entry against the committed recovery time, and sign the result as a gate condition.
-
-**NIST Control Mapping:**
-- CP-10(4) (partial) — verifying that the version cutover restores the serving path within the defined recovery time.
-- CP-12 (partial) — verifying that the safe mode is actually entered with the model removed from the inference path.
-
-**Deployment Type:** Cloud (the exercise runs against the real serving configuration wherever that configuration is held).
-
-**Affected Components:** Self-Hosted Model, Application/API, Compute. Narrowed from source: the outcome also names Edge/Embedded AI Device as the hardest case to exercise directly, which is out of scope for this cloud-only deployment.
-
-**External Dependencies:** None identified in source text.
-
-**Security Impact:** High
-
-###### AI-8.7: Model Registration and Inventory Logging
-
-**Design Intent:** The program will write each certified model version into its authoritative inventory as a condition of the gate passing, capturing lineage and configuration that identify it unambiguously, and enrich the record with ownership, criticality, classification, and vendor values.
-
-**NIST Control Mapping:**
-- CM-8 (partial) — registering a trained model version as an inventoried component in its own right.
-- CM-8(1) (partial) — the record being written by the certification gate itself, current by construction.
-
-**Deployment Type:** Cloud (the record is written by the gate wherever the gate runs).
-
-**Affected Components:** Self-Hosted Model, Database Service (authoritative inventory).
-
-**External Dependencies:** None identified in source text.
-
-**Security Impact:** Moderate
-
-###### AI-8.8: Model Optimization Governance
-
-**Design Intent:** The program will maintain a governed catalog of approved optimization techniques (quantization, pruning, distillation) with known trade-offs and security implications, treat every optimized artifact as a new candidate model version re-entering threat modeling, robustness, and certification gates, and require a security and behavioral regression assessment before promotion.
-
-**NIST Control Mapping:**
-- SA-15 (partial) — standardizing the set of optimization techniques the program permits applying to an already-certified model.
-
-**Deployment Type:** Cloud (an optimized artifact can be substituted into any deployment its pre-optimization version was certified for).
-
-**Affected Components:** Self-Hosted Model, Artifact/Model Registry. Narrowed from source: the outcome also names Edge/Embedded AI Device as the ordinary reason a program quantizes or prunes a model, which is out of scope for this cloud-only deployment; the governance, re-certification, and regression-testing substance applies equally to a cloud-served optimized artifact.
 
 **External Dependencies:** None identified in source text.
 
@@ -4868,7 +4870,7 @@ Every SABER leaf outcome selected into this program's architecture uses this pat
 
 ###### AI-10.1: AI/ML Security Plan (AISP)
 
-**Design Intent:** The program will consolidate the secure-development determinations produced across Scoping/Requirements/Design, Development and Continuous Integration, Continuous Certification to Field, and Operations and Continuous Monitoring (threat taxonomy, robustness testing scope, approved-component and approved-optimization criteria, misuse/abuse scenarios, training-infrastructure hardening baseline, certification risk-scoring model, and disposal policy) into a single, AO-facing governing document, reviewed and revised on a defined cadence.
+**Design Intent:** The program will consolidate the secure-development determinations produced across Scoping/Requirements/Design, Development and Continuous Integration, Certification to Field, and Operations and Continuous Monitoring (threat taxonomy, robustness testing scope, approved-component and approved-optimization criteria, misuse/abuse scenarios, training-infrastructure hardening baseline, certification risk-scoring model, and disposal policy) into a single, AO-facing governing document, reviewed and revised on a defined cadence.
 
 **NIST Control Mapping:**
 - SA-15 (partial) — periodic review of the complete documented AI/ML development process, standards, and tools as one package on a fixed cadence.
@@ -5011,7 +5013,7 @@ Every SABER leaf outcome selected into this program's architecture uses this pat
 
 ###### DA-1.8: Media Protection Policy and Procedures
 
-**Design Intent:** The program will establish marking and labeling conventions that make a piece of media's classification legible on sight, handling/storage/transport controls governing media moving in and out of controlled areas, and sanitization/destruction procedures applied when media is reused, transferred, or retired. These are the system-side procedures the ISSE is accountable for, distinct from the physical security and personnel controls the PSO owns around media under JSIG.
+**Design Intent:** The program will establish marking and labeling conventions that make a piece of media's classification legible on sight, handling/storage/transport controls governing media moving in and out of controlled areas, and sanitization/destruction procedures applied when media is reused, transferred, or retired. These are the system-side procedures the ISSE is accountable for, distinct from the physical security and personnel controls the PSO owns around media.
 
 **NIST Control Mapping:**
 - **MP-1 (partial):** the media-protection procedures this outcome issues.
@@ -5030,7 +5032,7 @@ Every SABER leaf outcome selected into this program's architecture uses this pat
 
 **Affected Components:** Virtual Machine/Server (listed for the fixed internal media removed from server-class hardware at sanitization, downgrading, or destruction, rather than for the compute estate at large).
 
-**External Dependencies:** PSO's physical security and personnel controls under JSIG (the physical/personnel half this outcome's system-side procedures complement); Manage pillar's governance (overarching policy issuance and review obligations).
+**External Dependencies:** PSO's physical security and personnel controls (the physical/personnel half this outcome's system-side procedures complement); Manage pillar's governance (overarching policy issuance and review obligations).
 
 **Security Impact:** High
 
@@ -5881,7 +5883,7 @@ Every SABER leaf outcome selected into this program's architecture uses this pat
 **NIST Control Mapping:**
 - **IR-9 (full):** identification of the specific information involved and of systems subsequently contaminated; isolation of the contaminated system or component; eradication of the information from it; and both the assignment of responsibility for spill response and the alerting of personnel over a communication method not associated with the spill.
 - **IR-9(3) (full):** procedures keeping personnel impacted by a spill able to carry out their assigned tasks while the contaminated systems undergo corrective action.
-- **IR-9(4) (partial):** the system-side half of controls applied to personnel exposed to information outside their access authorizations — suspending the accounts and access paths that reached the spilled information (the personnel-security half sits with the PSO under JSIG, outside SABER's scope).
+- **IR-9(4) (partial):** the system-side half of controls applied to personnel exposed to information outside their access authorizations — suspending the accounts and access paths that reached the spilled information (the personnel-security half sits with the PSO, outside SABER's scope).
 
 **Deployment Type:** Cloud — a spill is a transfer error rather than a hosting one, so the program's cloud-hosted systems, storage, and cross-domain transfer paths are in scope on the same basis as any other environment.
 
@@ -6212,13 +6214,13 @@ Every SABER leaf outcome selected into this program's architecture uses this pat
 
 #### GV: Governance
 
-Scope basis: JSIG/CNSSI 1253 HMM, with controls selected per-value under CNSSI 1253 rather than a collapsed single baseline; Cloud-only deployment; components per the Program Scope Profile. Governance outcomes are broadly applicable by design; only GV-3.4 (Hardware and Firmware Provenance Verification) is excluded outright, its own Deployment Type explicitly excluding Cloud. All other GV-1 through GV-5 outcomes remain in scope, narrowed to the in-scope component/deployment subset below. No purely personnel/physical-security outcome was found in this domain file; where an outcome interfaces with the PSO boundary (e.g., appointment-letter conferral, rules-of-behavior sanctions, FOCI mitigation), that interface is noted but the PSO's own personnel/physical function is not folded into this SADD's tables.
+Scope basis: CNSSI 1253 HMM, with controls selected per-value under CNSSI 1253 rather than a collapsed single baseline; Cloud-only deployment; components per the Program Scope Profile. Governance outcomes are broadly applicable by design; only GV-3.4 (Hardware and Firmware Provenance Verification) is excluded outright, its own Deployment Type explicitly excluding Cloud. All other GV-1 through GV-5 outcomes remain in scope, narrowed to the in-scope component/deployment subset below. No purely personnel/physical-security outcome was found in this domain file; where an outcome interfaces with the PSO boundary (e.g., appointment-letter conferral, rules-of-behavior sanctions, FOCI mitigation), that interface is noted but the PSO's own personnel/physical function is not folded into this SADD's tables.
 
 ##### GV-1: Security Governance Structure
 
 ###### GV-1.1: Security Policy Framework
 
-**Design Intent:** Establish the program's tiered policy/standard/procedure hierarchy, map each document to the JSIG-tailored control families it satisfies, and fix the taxonomy and scope/applicability statements that determine which policy binds which system, enclave, and population. This hierarchy is the document tree every plan-type deliverable in Protect and Operate hangs beneath; the policies it produces become evidence only through the JSIG traceability artifact and the SSP.
+**Design Intent:** Establish the program's tiered policy/standard/procedure hierarchy, map each document to the tailored control families it satisfies, and fix the taxonomy and scope/applicability statements that determine which policy binds which system, enclave, and population. This hierarchy is the document tree every plan-type deliverable in Protect and Operate hangs beneath; the policies it produces become evidence only through the requirements traceability artifact and the SSP.
 
 **NIST Control Mapping:**
 - PM-1 (partial) — program-wide policy hierarchy and control-family mapping; role/coordination and periodic-review clauses are split to sibling outcomes.
@@ -6241,7 +6243,7 @@ Scope basis: JSIG/CNSSI 1253 HMM, with controls selected per-value under CNSSI 1
 
 ###### GV-1.2: Security Roles and Responsibilities
 
-**Design Intent:** Name the security functions the program requires, including the ISSO, ISSM, ISSE, and AO roles JSIG uses; state each role's accountabilities and independent decision authority; and bind every function to a named position through a responsibility matrix that separates who performs work from who approves it. Review the matrix on a cadence, since role structures decay through reorganization faster than any other governance artifact.
+**Design Intent:** Name the security functions the program requires, including the ISSO, ISSM, ISSE, SCA, and AO roles the governing authorization framework uses; state each role's accountabilities and independent decision authority; and bind every function to a named position through a responsibility matrix that separates who performs work from who approves it. Review the matrix on a cadence, since role structures decay through reorganization faster than any other governance artifact.
 
 **NIST Control Mapping:**
 - PM-1 (partial) — identification and assignment of roles, responsibilities, and coordination among organizational entities (the slice the Security Policy Framework claim left here).
@@ -6257,7 +6259,7 @@ Scope basis: JSIG/CNSSI 1253 HMM, with controls selected per-value under CNSSI 1
 
 ###### GV-1.3: ISSO/ISSM Appointment Letters
 
-**Design Intent:** Issue signed appointment letters naming the individual, role, covered systems/boundary, conferred authority, and effective date, and maintain a register of every letter in force. Reissue and terminate letters on personnel change so the register and the responsibility matrix never disagree about who currently holds a role; letters in force feed the Body of Evidence (BOE) Compilation.
+**Design Intent:** Issue signed appointment letters naming the individual, role, covered systems/boundary, conferred authority, and effective date, and maintain a register of every letter in force. Reissue and terminate letters on personnel change so the register and the responsibility matrix never disagree about who currently holds a role; letters in force feed the Authorization Package Compilation.
 
 **NIST Control Mapping:**
 - PM-2 (partial) — the conferral-and-currency slice of the appointment obligation, disjoint from Security Roles and Responsibilities' definitional slice; where an organization-level senior official is appointed above the program, that letter is filed in this register rather than reissued.
@@ -6381,7 +6383,7 @@ Scope basis: JSIG/CNSSI 1253 HMM, with controls selected per-value under CNSSI 1
 
 **Affected Components:** Compute, Storage/Database, Network Infrastructure, Identity Platform, Device/Workstation (VDI, PAW only), Application/API, AI/ML System.
 
-**External Dependencies:** Program Security Officer (PSO) — any personnel action or sanction arising from a violation runs through the PSO's own process under JSIG rather than this outcome's escalation workflow.
+**External Dependencies:** Program Security Officer (PSO) — any personnel action or sanction arising from a violation runs through the PSO's own process rather than this outcome's escalation workflow.
 
 **Security Impact:** High on the baseline-compliance clause of the rating scale; PL-4 is drawn into every categorization tier's baseline, and an unacknowledged rule set is what an adverse action against a user founders on.
 
@@ -6608,7 +6610,7 @@ Scope basis: JSIG/CNSSI 1253 HMM, with controls selected per-value under CNSSI 1
 
 **Security Impact:** High on the baseline-compliance clause of the rating scale; PL-2 and PL-1 are both drawn into every categorization tier's baseline, and this is the single document an assessor reads to learn what the program claims to have done.
 
-###### GV-5.4: Information Categorization and Selection Checklist (ITCSC)
+###### GV-5.4: Categorization and Control Selection Document (CCSD)
 
 **Design Intent:** Enumerate every information type the system processes, stores, and transmits, working from the NIST SP 800-60 catalog and the CNSSI 1253 values for national security systems, and record a provisional confidentiality/integrity/availability impact value with rationale for each type. Refresh the checklist when the system takes on a new data source, mission, or user population, since a type that entered unrecorded is a type the categorization above it never saw.
 
@@ -6625,7 +6627,7 @@ Scope basis: JSIG/CNSSI 1253 HMM, with controls selected per-value under CNSSI 1
 
 ###### GV-5.5: Security Categorization
 
-**Design Intent:** Determine the system-level confidentiality, integrity, and availability impact levels from the ITCSC's provisional values, applying the program's aggregation rule and documenting any departure from a straight high-water mark. Record the result and rationale in the SSP, obtain AO review and concurrence, and reassess when a change to the system's information, mission, or exposure would move a level.
+**Design Intent:** Determine the system-level confidentiality, integrity, and availability impact levels from the CCSD's provisional values, applying the program's aggregation rule and documenting any departure from a straight high-water mark. Record the result and rationale in the SSP, obtain AO review and concurrence, and reassess when a change to the system's information, mission, or exposure would move a level.
 
 **NIST Control Mapping:**
 - RA-2 (partial) — the system half of categorization, plus documenting the result and rationale in the SSP and verifying AO review/approval.
@@ -6639,22 +6641,7 @@ Scope basis: JSIG/CNSSI 1253 HMM, with controls selected per-value under CNSSI 1
 
 **Security Impact:** High on the baseline-compliance clause of the rating scale; RA-2 and PL-10 are both drawn into every categorization tier's baseline, and a categorization set wrong propagates into every control the program does and does not implement.
 
-###### GV-5.6: System Validation Letter
-
-**Design Intent:** Draft the letter in which the program's security authority attests, against named evidence, that the system was implemented per its approved design and documented control implementations, and that its Body of Evidence is complete and accurate. Submit it to the AO/DAO on the program's established path, track it to a recorded response, and reissue it when a system change invalidates the attestation.
-
-**NIST Control Mapping:**
-- None (no control claimed) — the validation letter is a JSIG-side instrument rather than a catalog control subject; every fact it asserts is evidenced elsewhere under its own citation.
-
-**Deployment Type:** Cloud (the letter attests to the whole authorization boundary; one silently attesting only to a subset is the failure it exists to prevent).
-
-**Affected Components:** Compute, Storage/Database, Network Infrastructure, Identity Platform, Device/Workstation (VDI, PAW only), Application/API, AI/ML System.
-
-**External Dependencies:** Authorizing Official (AO) or Designated Authorizing Official (DAO) — recipient and adjudicator of the submitted letter.
-
-**Security Impact:** Moderate — the letter closes no exposure of its own, but it is the point at which a named individual becomes accountable for the accuracy of the package; a program without it distributes that accountability to nobody.
-
-###### GV-5.7: System Interconnection Agreements (ISA/MOU/MOA)
+###### GV-5.6: System Interconnection Agreements (ISA/MOU/MOA)
 
 **Design Intent:** Identify every external system the program exchanges information with; document each connection's interface characteristics, security/privacy requirements and controls on either side, party responsibilities, and the impact level of what crosses; put every exchange under a signed instrument; and review/renew agreements on a fixed cadence so no exchange runs under unexamined terms.
 
@@ -6670,7 +6657,7 @@ Scope basis: JSIG/CNSSI 1253 HMM, with controls selected per-value under CNSSI 1
 
 **Security Impact:** High on the baseline-compliance clause of the rating scale; CA-3 is drawn into every categorization tier's baseline, and an undocumented exchange is an uncontrolled path into and out of the boundary that no internal control compensates for.
 
-###### GV-5.8: Authorization to Operate (ATO) Process
+###### GV-5.7: Authorization to Operate (ATO) Process
 
 **Design Intent:** Assemble the authorization package from the artifacts this capability and the Risk and Compliance domains produce, submit it on the program's established path, and drive it through the AO's risk determination to a recorded decision. Track every condition and POA&M item the decision rests on to verified closure, so what the program is permitted to do and on what terms stays legible.
 
@@ -6686,7 +6673,7 @@ Scope basis: JSIG/CNSSI 1253 HMM, with controls selected per-value under CNSSI 1
 
 **Security Impact:** High on the baseline-compliance clause of the rating scale; CA-6 is drawn into every categorization tier's baseline, and this is the outcome without which no other outcome in the framework is permitted to operate.
 
-###### GV-5.9: Body of Evidence (BOE) Compilation
+###### GV-5.8: Authorization Package Compilation
 
 **Design Intent:** Inventory the artifacts the authorization package must contain, collect each from the outcome that owns it, and check the set for completeness, currency, and internal consistency before packaging. Version the result as a single reviewable submission so what was sent, when, and against which revision of each artifact stays recoverable afterward — drawing a dated subset from the Compliance domain's continuing evidence repository rather than duplicating it.
 
@@ -6697,11 +6684,11 @@ Scope basis: JSIG/CNSSI 1253 HMM, with controls selected per-value under CNSSI 1
 
 **Affected Components:** Compute, Storage/Database, Network Infrastructure, Identity Platform, Device/Workstation (VDI, PAW only), Application/API, AI/ML System.
 
-**External Dependencies:** Authorizing Official (AO) — defines the package requirements the compiled BOE must satisfy.
+**External Dependencies:** Authorizing Official (AO) — defines the package requirements the compiled authorization package must satisfy.
 
 **Security Impact:** Moderate — no exposure is closed here and every fact in the package is evidenced elsewhere, but an incomplete or internally inconsistent package is the most common reason an authorization decision is delayed.
 
-###### GV-5.10: Security Controls Traceability Matrix (SCTM)
+###### GV-5.9: Security Controls Traceability Matrix (SCTM)
 
 **Design Intent:** Build a matrix carrying every control in the tailored set to the implementation that satisfies it, the component or outcome providing it, its inheritance status, and its supporting evidence, so a reviewer can traverse the set row by row. Validate it against the SSP so the two never disagree, and update it whenever the tailored set or an implementation changes.
 
@@ -6716,7 +6703,7 @@ Scope basis: JSIG/CNSSI 1253 HMM, with controls selected per-value under CNSSI 1
 
 **Security Impact:** Moderate — it makes the program's control coverage checkable without implementing or verifying anything itself; the compensating position is the SSP, which carries the same information more slowly.
 
-###### GV-5.11: Ongoing Authorization
+###### GV-5.10: Ongoing Authorization
 
 **Design Intent:** Feed the program's continuous monitoring output into a maintained view of authorization posture; agree in advance with the AO which changes and findings require action versus mere notification; and report status on a committed cadence, updating the authorization so the decision reflects the system as it now runs rather than the package submitted once.
 
@@ -7116,7 +7103,7 @@ Scope basis: JSIG/CNSSI 1253 HMM, with controls selected per-value under CNSSI 1
 
 ###### CO-4.2: Privacy Impact Assessments (PIA)
 
-**Design Intent:** Personal information enters a program through an unflagged collection far more often than through a system somebody assessed. Define the criteria that oblige a privacy impact assessment, run it before the system is developed or procured and before the collection begins, and record in it the authority the processing rests on, the purposes it is limited to, what is collected and from where, how it is used, shared, retained, and disposed of, and the risks the design carries with the mitigation chosen against each. Reassess when the processing changes rather than when the calendar turns, since what invalidates an assessment is a new data element, a new recipient, or a new purpose rather than the passage of time. Completed assessments are retained through Compliance Evidence Collection and Retention and travel into the authorization package as Body of Evidence (BOE) Compilation artifacts, with their determinations reflected in the System Security Plan (SSP) rather than restated there.
+**Design Intent:** Personal information enters a program through an unflagged collection far more often than through a system somebody assessed. Define the criteria that oblige a privacy impact assessment, run it before the system is developed or procured and before the collection begins, and record in it the authority the processing rests on, the purposes it is limited to, what is collected and from where, how it is used, shared, retained, and disposed of, and the risks the design carries with the mitigation chosen against each. Reassess when the processing changes rather than when the calendar turns, since what invalidates an assessment is a new data element, a new recipient, or a new purpose rather than the passage of time. Completed assessments are retained through Compliance Evidence Collection and Retention and travel into the authorization package as Authorization Package Compilation artifacts, with their determinations reflected in the System Security Plan (SSP) rather than restated there.
 
 **NIST Control Mapping:**
 - **RA-8 (partial):** claimed for assessments conducted before information technology processing personally identifiable information is developed or procured, and before a new collection of such information is initiated, across the program's non-ML systems and collections — a disjoint-by-population slice from the AI/ML-scoped assessment held elsewhere.
@@ -7127,7 +7114,7 @@ Scope basis: JSIG/CNSSI 1253 HMM, with controls selected per-value under CNSSI 1
 
 **Affected Components:** Storage/Database, Application/API, Compute — the surfaces that hold, present, or derive personal information, where a collection is actually instantiated. Directory/Platform Core Infrastructure, Identity Lifecycle and Governance — the directory entry and the proofing and enrollment record, where an identity platform actually holds personal information. Device/Workstation — locally held collections on user devices, a common source of the unassessed collection the trigger criteria exist to catch. AI/ML System — cited because a system can carry both populations, this outcome reaching the non-ML processing around a model whose own privacy determination runs through Privacy Requirements Definition.
 
-**External Dependencies:** Compliance Evidence Collection and Retention (CO-1.3) — retains completed privacy impact assessments. Body of Evidence (BOE) Compilation (Authorization Management capability) — carries completed assessments into the authorization package. System Security Plan (SSP) (Authorization Management capability) — reflects assessment determinations rather than restating them. Data domain's Data Discovery, Labeling, and Classification and Attribute-Based Data and Application Access Enforcement (ABAC) — enforce the authorized-use and purpose-limitation determinations this outcome documents. Artificial Intelligence domain's Privacy Requirements Definition and AI Use Case Intake and Onboarding — the parallel design-time path for ML-scoped personally identifiable information processing, a disjoint population this outcome must stay coordinated with.
+**External Dependencies:** Compliance Evidence Collection and Retention (CO-1.3) — retains completed privacy impact assessments. Authorization Package Compilation (Authorization Management capability) — carries completed assessments into the authorization package. System Security Plan (SSP) (Authorization Management capability) — reflects assessment determinations rather than restating them. Data domain's Data Discovery, Labeling, and Classification and Attribute-Based Data and Application Access Enforcement (ABAC) — enforce the authorized-use and purpose-limitation determinations this outcome documents. Artificial Intelligence domain's Privacy Requirements Definition and AI Use Case Intake and Onboarding — the parallel design-time path for ML-scoped personally identifiable information processing, a disjoint population this outcome must stay coordinated with.
 
 **Security Impact:** Moderate. RA-8 and the PT family are not allocated to the Low, Moderate, or High baselines in Rev 5, and the Data domain's classification, minimization, and retention determinations provide real compensating coverage over what is held, so what is uncompensated without this outcome is narrower and still material: a program processing personal information with no written finding of the authority it does so under and no record of the purposes it is bound to.
 
@@ -7245,20 +7232,20 @@ Owning Outcome(s) below refers to outcomes, not activities, since dependencies a
 | Manage pillar's AI/ML Governance Review Board / AI/ML Use Case Inventory (risk tiering) | AI-1.1 | Intake hands off use-case tiering and approval authority to this governance process | Program (Manage pillar) |
 | Data domain's Data Minimization Requirement Definition (DMP) | AI-1.2 | Privacy requirements consume the data minimization decision rather than issuing a competing one | Program (Data domain) |
 | Manage pillar's third-party and supply chain governance | AI-1.3 | Contractual flow-down of model selection/vendor criteria | Program (Manage pillar) |
-| Foundation model publisher/vendor | AI-1.3, AI-1.5, AI-6.3 | Subject of supply chain, licensing, provenance-disclosure assessment; source of the checkpoint validated against a declared distribution path, digest, and signature; vendor of a hosted API the serving path calls | External vendor |
+| Foundation model publisher/vendor | AI-1.3, AI-1.5, AI-8.3 | Subject of supply chain, licensing, provenance-disclosure assessment; source of the checkpoint validated against a declared distribution path, digest, and signature; vendor of a hosted API the serving path calls | External vendor |
 | Foundation model publisher's distribution channel, transparency log, and declared digest/signature | AI-1.5 | Verification target for provenance and integrity checks | External vendor |
 | Program's key management infrastructure / KMP | AI-3.3, AI-4.12, AI-4.14 | Source of the ML artifact/pipeline signing identity and key material | Program (Data/Identity domains) |
 | Identity domain's Access Reviews | AI-4.2 | Periodic re-attestation of training infrastructure access executed as a campaign inside this machinery | Program (Identity domain) |
-| External vulnerability advisory feed | AI-4.6, AI-5.1 (implicitly, via RA-5 scanning pattern) | Source of current vulnerability data the dependency and pipeline scanners run against | External data provider |
+| External vulnerability advisory feed | AI-4.6, AI-7.1 (implicitly, via RA-5 scanning pattern) | Source of current vulnerability data the dependency and pipeline scanners run against | External data provider |
 | Third-party/open-weight model publisher or hub | AI-4.7 | Source of self-hosted model artifacts scanned before ingestion | External vendor |
 | Package indexes, model hubs, and dataset sources | AI-4.3 | Outbound allow-listed destinations a training run legitimately fetches from | External providers |
 | Third-party or crowdsourced labeling service/vendor | AI-2.2 | Subject of supply chain assessment and authenticated label submission | External vendor |
-| Data domain's DLP/classification tooling, ABAC, and Default Data at Rest Encryption | AI-2.1 (indirect), AI-2.3, AI-3.4, AI-6.4, AI-6.6, AI-6.11 | Detection patterns, sensitivity labels, attribute/policy engine, and encryption mechanism consumed rather than duplicated | Program (Data domain) |
-| Identity domain's vault, rotation machinery, and existing authentication paths | AI-4.5, AI-4.19, AI-5.4, AI-6.3 | Credential vaulting/rotation and submitter/human/service authentication relied on rather than rebuilt | Program (Identity domain) |
-| Third-party/foundation model API vendor | AI-6.3 | Subject of data residency/retention terms, credential issuance, and security posture monitoring for the life of the dependency | External vendor |
-| Identity domain's AI Agent Identities (Agent Tool/API Access Scoping, High-Risk Action Human Approval Gate) | AI-6.7, AI-7.2 (remediation routing) | Identity-layer entitlement scoping and human-approval gate this outcome's per-call check and provenance trigger sit downstream of | Program (Identity domain) |
-| External published jailbreak/prompt-injection technique research | AI-7.1 | Source material the maintained test corpus is refreshed from | External research community |
-| Commissioned red team | AI-7.7 | Independent human-led adversarial testing party | External or independent internal party |
+| Data domain's DLP/classification tooling, ABAC, and Default Data at Rest Encryption | AI-2.1 (indirect), AI-2.3, AI-3.4, AI-8.4, AI-8.6, AI-8.11 | Detection patterns, sensitivity labels, attribute/policy engine, and encryption mechanism consumed rather than duplicated | Program (Data domain) |
+| Identity domain's vault, rotation machinery, and existing authentication paths | AI-4.5, AI-4.19, AI-7.4, AI-8.3 | Credential vaulting/rotation and submitter/human/service authentication relied on rather than rebuilt | Program (Identity domain) |
+| Third-party/foundation model API vendor | AI-8.3 | Subject of data residency/retention terms, credential issuance, and security posture monitoring for the life of the dependency | External vendor |
+| Identity domain's AI Agent Identities (Agent Tool/API Access Scoping, High-Risk Action Human Approval Gate) | AI-8.7, AI-5.2 (remediation routing) | Identity-layer entitlement scoping and human-approval gate this outcome's per-call check and provenance trigger sit downstream of | Program (Identity domain) |
+| External published jailbreak/prompt-injection technique research | AI-5.1 | Source material the maintained test corpus is refreshed from | External research community |
+| Commissioned red team | AI-5.7 | Independent human-led adversarial testing party | External or independent internal party |
 | Vendor/third-party API model provider | AI-9.8 | Deletion confirmation and evidence retention for decommissioning a vendor-hosted model | External vendor |
 | Managed/commercial MLOps platform vendor | AI-4.8, AI-4.10 (where platform is vendor-supplied) | Determines what training-platform configuration and interfaces are testable/scannable vs. configuration-only | External vendor |
 
@@ -7278,7 +7265,7 @@ Owning Outcome(s) below refers to outcomes, not activities, since dependencies a
 | Program's rights service and identity platform | DA-1.6 | Recipient's ability to reach these is the practical limit of DRM enforcement | Identity domain / program rights service |
 | Data Management Plan (DMP) (DA-1.9) | DA-1.7 | Source of the de-identification technique and parameter decisions applied | Data domain (this program) |
 | AI/ML domain's Privacy-Attack Testing | DA-1.7 | Tracked jointly as the model-side complement of the SI-19(8) motivated-intruder standard | AI/ML domain |
-| PSO's physical security and personnel controls (JSIG) | DA-1.8 | Governs the physical/personnel half of media protection this outcome's system-side procedures complement | PSO |
+| PSO's physical security and personnel controls | DA-1.8 | Governs the physical/personnel half of media protection this outcome's system-side procedures complement | PSO |
 | Manage pillar's governance | DA-1.8 | Overarching media-protection policy issuance and review obligations | Manage pillar |
 | Cross-capability DA-1 activity inputs (attribute schema, detection thresholds, DLP rules, insider-risk scope, DRM mapping, de-identification parameters, provenance-verification blocking decisions) | DA-1.9 | Determinations produced elsewhere in the domain and consolidated into the DMP | Data domain (this program) |
 | AI/ML domain's Inference-Time PII Handling | DA-1.9 | Records its retention/disposition and third-party AI service determinations against this plan | AI/ML domain |
@@ -7378,7 +7365,7 @@ Owning Outcome(s) below refers to outcomes, not activities, since dependencies a
 
 | Dependency | Depended On By (Outcome ID(s)) | Nature of Dependency | Owning Party |
 |---|---|---|---|
-| Authorizing Official (AO) / Designated Authorizing Official (DAO) | GV-1.4, GV-1.5, GV-4.4, GV-5.1, GV-5.3, GV-5.5, GV-5.6, GV-5.8, GV-5.9, GV-5.11 | Approval, concurrence, decision authority, escalation recipient, retailoring/reauthorization trigger agreement, and package/status adjudication | AO/DAO (JSIG accrediting authority) |
+| Authorizing Official (AO) / Designated Authorizing Official (DAO) | GV-1.4, GV-1.5, GV-4.4, GV-5.1, GV-5.3, GV-5.5, GV-5.6, GV-5.7, GV-5.8, GV-5.10 | Approval, concurrence, decision authority, escalation recipient, retailoring/reauthorization trigger agreement, and package/status adjudication | AO |
 | Program Security Officer (PSO) | GV-2.4 | Personnel action/sanction process for rule-of-behavior violations, outside SABER scope | PSO |
 | Suppliers/Vendors (general population, including subcontractors and upstream manufacturers) | GV-3.1, GV-3.2, GV-3.3, GV-3.5 | Subject of security questionnaires, contract clauses and flow-down, dependency/concentration mapping, and SCRM sourcing/inspection/disposal requirements | Vendor/Supplier |
 | DCSA (Defense Counterintelligence and Security Agency) | GV-3.1 | Issuer of FOCI mitigation instruments (SSA, Board Resolution, Voting Trust, Proxy Agreement) recorded as a risk-tiering input | DCSA |
@@ -7388,8 +7375,8 @@ Owning Outcome(s) below refers to outcomes, not activities, since dependencies a
 | NIST AI RMF and DoD/DoW RAI directives / AI-specific instruments | GV-4.5 | External obligation set the regulatory crosswalk is maintained against | NIST/DoD |
 | AI/ML suppliers, model producers, and foundation-model API vendors | GV-4.6 | Subject of organizational risk tiering, finding disposition, and registration | Vendor/Model Producer |
 | Selected commercial tool, cloud-service, and product vendors | GV-5.2 | Subject of the product/tool selection decisions the implementation plan records | Vendor |
-| NIST SP 800-60 information-type catalog and CNSSI 1253 | GV-5.4 | External catalogs the ITCSC's information types and values are drawn from | NIST/CNSS |
-| External connected systems' owning organizations | GV-5.7 | Signatories and counterparties to interconnection agreements, interface terms, and notification obligations | External Partner Organization |
+| NIST SP 800-60 information-type catalog and CNSSI 1253 | GV-5.4 | External catalogs the CCSD's information types and values are drawn from | NIST/CNSS |
+| External connected systems' owning organizations | GV-5.6 | Signatories and counterparties to interconnection agreements, interface terms, and notification obligations | External Partner Organization |
 
 #### RK: Risk
 
@@ -7436,7 +7423,7 @@ Owning Outcome(s) below refers to outcomes, not activities, since dependencies a
 | AI/ML Governance capability's AI/ML Use Case Inventory | CO-4.1 | Holds the AI/ML-specific slice of the system inventory this outcome's PII inventory complements | Governance domain (AI/ML Governance capability) |
 | Policy and Awareness's Security Awareness and Training Program | CO-4.1 | Delivers the PII-handling instruction content this outcome scopes | Policy and Awareness capability |
 | Privacy Impact Assessments (PIA) intake process | CO-4.1 | Populates the PII inventory this outcome maintains | CO-4.2 (Compliance domain) |
-| Body of Evidence (BOE) Compilation | CO-4.2 | Carries completed privacy impact assessments into the authorization package | Authorization Management capability |
+| Authorization Package Compilation | CO-4.2 | Carries completed privacy impact assessments into the authorization package | Authorization Management capability |
 | System Security Plan (SSP) | CO-4.2 | Reflects privacy impact assessment determinations rather than restating them | Authorization Management capability |
 | Data domain's Data Discovery, Labeling, and Classification and Attribute-Based Data and Application Access Enforcement (ABAC) | CO-4.2 | Enforce the authorized-use and purpose-limitation determinations this outcome documents | Data domain |
 | Artificial Intelligence domain's Privacy Requirements Definition and AI Use Case Intake and Onboarding | CO-4.2 | Parallel design-time path for ML-scoped PII processing, a disjoint but coordinated population | Artificial Intelligence domain |
@@ -7696,35 +7683,35 @@ One row per control or enhancement cited by an in-scope outcome in Section 5, re
 | PT-2 | Partial | AI-1.2 | Protect / Artificial Intelligence |
 | PT-3 | Partial | AI-1.2 | Protect / Artificial Intelligence |
 | RA-8 | Partial | AI-1.2 | Protect / Artificial Intelligence |
-| SI-19 | Partial | AI-1.2, AI-2.3, AI-6.8 | Protect / Artificial Intelligence |
-| SI-19(4) | Partial | AI-1.2, AI-2.3, AI-6.8 | Protect / Artificial Intelligence |
+| SI-19 | Partial | AI-1.2, AI-2.3, AI-8.8 | Protect / Artificial Intelligence |
+| SI-19(4) | Partial | AI-1.2, AI-2.3, AI-8.8 | Protect / Artificial Intelligence |
 | SI-19(6) | Partial | AI-1.2 | Protect / Artificial Intelligence |
 | RA-3(1) | Partial | AI-1.3 | Protect / Artificial Intelligence |
 | SA-4 | Partial | AI-1.3 | Protect / Artificial Intelligence |
 | SR-5(2) | Partial | AI-1.3 | Protect / Artificial Intelligence |
-| SR-6 | Partial | AI-1.3, AI-2.2, AI-6.3 | Protect / Artificial Intelligence |
-| SA-15 | Partial | AI-1.4, AI-1.7, AI-3.2, AI-8.8, AI-10.1 | Protect / Artificial Intelligence |
+| SR-6 | Partial | AI-1.3, AI-2.2, AI-8.3 | Protect / Artificial Intelligence |
+| SA-15 | Partial | AI-1.4, AI-1.7, AI-3.2, AI-6.8, AI-10.1 | Protect / Artificial Intelligence |
 | SI-7(15) | Partial | AI-1.5, AI-3.3, AI-4.14 | Protect / Artificial Intelligence |
 | SR-4 | Partial | AI-1.5, AI-4.15, AI-9.6 | Protect / Artificial Intelligence |
 | SR-4(3) | Partial | AI-1.5 | Protect / Artificial Intelligence |
-| RA-9 | Partial | AI-1.6, AI-7.3 | Protect / Artificial Intelligence |
-| SA-15(1) | Partial | AI-1.6, AI-7.3 | Protect / Artificial Intelligence |
+| RA-9 | Partial | AI-1.6, AI-5.3 | Protect / Artificial Intelligence |
+| SA-15(1) | Partial | AI-1.6, AI-5.3 | Protect / Artificial Intelligence |
 | SA-11(2) | Partial | AI-1.7, AI-4.11 | Protect / Artificial Intelligence |
 | SA-15(2) | Partial | AI-1.7 | Protect / Artificial Intelligence |
-| SI-7(1) | Partial | AI-2.1, AI-4.13, AI-5.2, AI-6.4, AI-9.3 | Protect / Artificial Intelligence |
+| SI-7(1) | Partial | AI-2.1, AI-4.13, AI-7.2, AI-8.4, AI-9.3 | Protect / Artificial Intelligence |
 | SI-7(5) | Partial | AI-2.1 | Protect / Artificial Intelligence |
-| SI-10(5) | Partial | AI-2.1, AI-4.7, AI-5.4 | Protect / Artificial Intelligence |
-| SI-10 | Partial | AI-2.2, AI-5.2, AI-6.5 | Protect / Artificial Intelligence |
+| SI-10(5) | Partial | AI-2.1, AI-4.7, AI-7.4 | Protect / Artificial Intelligence |
+| SI-10 | Partial | AI-2.2, AI-7.2, AI-8.5 | Protect / Artificial Intelligence |
 | AC-3(11) | Partial | AI-2.3 | Protect / Artificial Intelligence |
 | AU-10(1) | Partial | AI-2.4 | Protect / Artificial Intelligence |
 | AU-10(2) | Partial | AI-2.4 | Protect / Artificial Intelligence |
-| SA-3(1) | Partial | AI-3.1, AI-4.1, AI-5.3 | Protect / Artificial Intelligence |
-| SC-39 | Partial | AI-3.1, AI-4.1, AI-5.3, AI-6.7 | Protect / Artificial Intelligence |
-| AC-6 | Partial | AI-3.1, AI-4.2, AI-5.3 | Protect / Artificial Intelligence |
-| CM-2(2) | Partial | AI-3.2, AI-4.13, AI-6.10 | Protect / Artificial Intelligence |
+| SA-3(1) | Partial | AI-3.1, AI-4.1, AI-7.3 | Protect / Artificial Intelligence |
+| SC-39 | Partial | AI-3.1, AI-4.1, AI-7.3, AI-8.7 | Protect / Artificial Intelligence |
+| AC-6 | Partial | AI-3.1, AI-4.2, AI-7.3 | Protect / Artificial Intelligence |
+| CM-2(2) | Partial | AI-3.2, AI-4.13, AI-8.10 | Protect / Artificial Intelligence |
 | CM-14 | Partial | AI-3.3, AI-4.12, AI-4.14 | Protect / Artificial Intelligence |
-| AC-3 | Partial | AI-3.4, AI-6.4 | Protect / Artificial Intelligence |
-| SI-4 | Partial | AI-3.4, AI-5.4, AI-6.1, AI-9.1, AI-9.2 | Protect / Artificial Intelligence |
+| AC-3 | Partial | AI-3.4, AI-8.4 | Protect / Artificial Intelligence |
+| SI-4 | Partial | AI-3.4, AI-7.4, AI-8.1, AI-9.1, AI-9.2 | Protect / Artificial Intelligence |
 | SC-4 | Partial | AI-4.1 | Protect / Artificial Intelligence |
 | CM-5 | Partial | AI-4.2 | Protect / Artificial Intelligence |
 | CM-5(5) | Partial | AI-4.2 | Protect / Artificial Intelligence |
@@ -7732,41 +7719,41 @@ One row per control or enhancement cited by an in-scope outcome in Section 5, re
 | SC-7(10) | Partial | AI-4.3 | Protect / Artificial Intelligence |
 | SA-11(1) | Partial | AI-4.4 | Protect / Artificial Intelligence |
 | SA-15(7) | Partial | AI-4.4 | Protect / Artificial Intelligence |
-| IA-5(7) | Partial | AI-4.5, AI-4.19, AI-6.3 | Protect / Artificial Intelligence |
-| RA-5 | Partial | AI-4.6, AI-5.1 | Protect / Artificial Intelligence |
+| IA-5(7) | Partial | AI-4.5, AI-4.19, AI-8.3 | Protect / Artificial Intelligence |
+| RA-5 | Partial | AI-4.6, AI-7.1 | Protect / Artificial Intelligence |
 | SI-3 | Partial | AI-4.7 | Protect / Artificial Intelligence |
 | CM-6(1) | Partial | AI-4.8, AI-4.18 | Protect / Artificial Intelligence |
 | SA-11(8) | Partial | AI-4.9 | Protect / Artificial Intelligence |
 | SA-11(6) | Partial | AI-4.10 | Protect / Artificial Intelligence |
 | SA-10 | Partial | AI-4.12 | Protect / Artificial Intelligence |
 | AU-9(3) | Partial | AI-4.16 | Protect / Artificial Intelligence |
-| AU-12 | Partial | AI-4.16, AI-8.4 | Protect / Artificial Intelligence |
+| AU-12 | Partial | AI-4.16, AI-6.4 | Protect / Artificial Intelligence |
 | CM-3(1) | Partial | AI-4.17 | Protect / Artificial Intelligence |
 | CM-3(4) | Partial | AI-4.17 | Protect / Artificial Intelligence |
 | CM-6(2) | Partial | AI-4.18, AI-9.3 | Protect / Artificial Intelligence |
-| IA-5(6) | Partial | AI-4.19, AI-6.3 | Protect / Artificial Intelligence |
-| SI-2(5) | Partial | AI-5.1 | Protect / Artificial Intelligence |
-| SA-9 | Partial | AI-6.3 | Protect / Artificial Intelligence |
-| SA-9(5) | Partial | AI-6.3 | Protect / Artificial Intelligence |
-| AC-16(3) | Partial | AI-6.4 | Protect / Artificial Intelligence |
-| SI-15 | Partial | AI-6.6, AI-6.7, AI-6.9 | Protect / Artificial Intelligence |
-| AC-4 | Partial | AI-6.7 | Protect / Artificial Intelligence |
-| AC-3(2) | Partial | AI-6.7 | Protect / Artificial Intelligence |
-| SI-12(1) | Partial | AI-6.8 | Protect / Artificial Intelligence |
-| CM-3 | Partial | AI-6.10 | Protect / Artificial Intelligence |
-| CM-4 | Partial | AI-6.10 | Protect / Artificial Intelligence |
-| SC-28(1) | Partial | AI-6.11 | Protect / Artificial Intelligence |
-| CP-10(4) | Partial | AI-6.14, AI-8.6 | Protect / Artificial Intelligence |
-| CP-12 | Partial | AI-6.14, AI-8.6 | Protect / Artificial Intelligence |
-| SA-11 | Partial | AI-7.1, AI-7.2, AI-7.3, AI-7.4, AI-7.5 | Protect / Artificial Intelligence |
-| SA-11(3) | Partial | AI-8.1 | Protect / Artificial Intelligence |
-| SA-11(7) | Partial | AI-8.1 | Protect / Artificial Intelligence |
-| SA-5 | Partial | AI-7.8, AI-8.2 | Protect / Artificial Intelligence |
-| SA-11(5) | Partial | AI-7.7, AI-8.3 | Protect / Artificial Intelligence |
-| RA-7 | Partial | AI-8.4, AI-8.5 | Protect / Artificial Intelligence |
-| RA-3 | Partial | AI-8.5 | Protect / Artificial Intelligence |
-| CM-8 | Partial | AI-8.7 | Protect / Artificial Intelligence |
-| CM-8(1) | Partial | AI-8.7 | Protect / Artificial Intelligence |
+| IA-5(6) | Partial | AI-4.19, AI-8.3 | Protect / Artificial Intelligence |
+| SI-2(5) | Partial | AI-7.1 | Protect / Artificial Intelligence |
+| SA-9 | Partial | AI-8.3 | Protect / Artificial Intelligence |
+| SA-9(5) | Partial | AI-8.3 | Protect / Artificial Intelligence |
+| AC-16(3) | Partial | AI-8.4 | Protect / Artificial Intelligence |
+| SI-15 | Partial | AI-8.6, AI-8.7, AI-8.9 | Protect / Artificial Intelligence |
+| AC-4 | Partial | AI-8.7 | Protect / Artificial Intelligence |
+| AC-3(2) | Partial | AI-8.7 | Protect / Artificial Intelligence |
+| SI-12(1) | Partial | AI-8.8 | Protect / Artificial Intelligence |
+| CM-3 | Partial | AI-8.10 | Protect / Artificial Intelligence |
+| CM-4 | Partial | AI-8.10 | Protect / Artificial Intelligence |
+| SC-28(1) | Partial | AI-8.11 | Protect / Artificial Intelligence |
+| CP-10(4) | Partial | AI-8.14, AI-6.6 | Protect / Artificial Intelligence |
+| CP-12 | Partial | AI-8.14, AI-6.6 | Protect / Artificial Intelligence |
+| SA-11 | Partial | AI-5.1, AI-5.2, AI-5.3, AI-5.4, AI-5.5 | Protect / Artificial Intelligence |
+| SA-11(3) | Partial | AI-6.1 | Protect / Artificial Intelligence |
+| SA-11(7) | Partial | AI-6.1 | Protect / Artificial Intelligence |
+| SA-5 | Partial | AI-5.8, AI-6.2 | Protect / Artificial Intelligence |
+| SA-11(5) | Partial | AI-5.7, AI-6.3 | Protect / Artificial Intelligence |
+| RA-7 | Partial | AI-6.4, AI-6.5 | Protect / Artificial Intelligence |
+| RA-3 | Partial | AI-6.5 | Protect / Artificial Intelligence |
+| CM-8 | Partial | AI-6.7 | Protect / Artificial Intelligence |
+| CM-8(1) | Partial | AI-6.7 | Protect / Artificial Intelligence |
 | CA-7 | Partial | AI-9.1 | Protect / Artificial Intelligence |
 | SI-4(12) | Partial | AI-9.4 | Protect / Artificial Intelligence |
 | SI-4(16) | Partial | AI-9.4 | Protect / Artificial Intelligence |
@@ -8000,10 +7987,10 @@ One row per control or enhancement cited by an in-scope outcome in Section 5, re
 | PL-7 | Partial | GV-5.3 | Manage / Governance |
 | RA-2 | Partial | GV-5.4, GV-5.5 | Manage / Governance |
 | PL-10 | Partial | GV-5.5 | Manage / Governance |
-| CA-3 | Full | GV-5.7 | Manage / Governance |
-| CA-3(7) | Partial | GV-5.7 | Manage / Governance |
-| CA-6 | Partial | GV-5.8, GV-5.11 | Manage / Governance |
-| PM-10 | Partial | GV-5.8 | Manage / Governance |
+| CA-3 | Full | GV-5.6 | Manage / Governance |
+| CA-3(7) | Partial | GV-5.6 | Manage / Governance |
+| CA-6 | Partial | GV-5.7, GV-5.10 | Manage / Governance |
+| PM-10 | Partial | GV-5.7 | Manage / Governance |
 | PM-9 | Partial | RK-1.1, RK-1.2 | Manage / Risk |
 | PM-28 | Partial | RK-1.2 | Manage / Risk |
 | RA-3 | Partial | RK-1.3, RK-1.7 | Manage / Risk |
@@ -8059,8 +8046,8 @@ Per the Control Mapping Methodology's Gap Identification step: a tailored contro
 
 | Control ID | Gap Description | Resolution | Status |
 |---|---|---|---|
-| PS family (Personnel Security) | No SABER outcome in this design addresses personnel security controls. | Addressed outside SABER scope — owned by the Program Security Officer (PSO) under JSIG, per the SABER's own stated boundary (`01-saber-intro.md`, Scope section). | Closed |
-| PE family (Physical and Environmental Protection) | No SABER outcome in this design addresses physical/environmental controls. | Addressed outside SABER scope — owned by the PSO under JSIG. | Closed |
+| PS family (Personnel Security) | No SABER outcome in this design addresses personnel security controls. | Addressed outside SABER scope — owned by the PSO or equivalent, per the SABER's own stated boundary (`01-saber-intro.md`, Scope section). | Closed |
+| PE family (Physical and Environmental Protection) | No SABER outcome in this design addresses physical/environmental controls. | Addressed outside SABER scope — owned by the PSO. | Closed |
 | `[control ID]` | `[why no outcome currently satisfies it — populate once the actual AO-tailored control list is cross-walked against Section 7]` | `[new outcome added / addressed outside SABER scope, and why]` | Open |
 
 ---

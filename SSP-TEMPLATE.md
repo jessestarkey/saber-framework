@@ -8,7 +8,7 @@
 > - **Not the SADD.** The SADD states design intent; this states realized fact. Don't restate Design Intent here — reference the SADD outcome ID and write what was actually built against it.
 > - **Not the Security Implementation Plan.** That plan is still prospective (tool chosen, not yet necessarily deployed everywhere); this plan is the record of what's actually in place. Reference the SIP's implementation record by outcome ID rather than re-deriving tool choices here.
 > - **Not the SCTM, and not organized like one.** The Security Controls Traceability Matrix is the control-by-control checklist an assessor traverses row by row; this document is deliberately *not* a second rendering of that same list. Section 5's reusable unit is the SADD **outcome**, not the control — a narrative per outcome, listing its related controls without re-arguing them, telling the story of what the system does, doesn't do, or plans to do. `PL-2`'s "every control is implemented or planned" element is still satisfied, but through the outcome→control chain the SCTM makes traceable, not by this document separately enumerating controls one at a time. Citing `PL-2` against both would still count one obligation twice — the SCTM's row-by-row claim and this document's narrative claim stay reconciled (the SCTM's own review activity does this), not duplicated.
-> - **Not the JSIG requirements traceability artifact.** That's a separately maintained evidentiary record outside the SABER's own scope; this plan feeds it, it isn't it.
+> - **Not the program's requirements traceability artifact.** That's a separately maintained evidentiary record outside the SABER's own scope; this plan feeds it, it isn't it.
 >
 > **This document's own NIST Control Mapping** (the SABER's `GV-5.3` outcome, which this template as a whole exists to satisfy): `PL-2 (full)`, split clause by clause across three activities of authorship — *developing* the plan's content (Sections 1-6, the bulk of this template) and *protecting* it (Section 7's marking and storage restrictions) both happen at authoring time; *approving and distributing* it happens at Section 8; *reviewing and updating* it on an ongoing basis happens at Section 9 — review is Section 9's clause alone, not Section 8's; Section 8's own stakeholder circulation is a different, non-`PL-2` sense of "review." The "every control implemented or planned" element of that same `PL-2` claim is discharged outcome by outcome in Section 5/6, each outcome narrative covering whatever controls its own NIST Control Mapping already cites, with the SCTM as the artifact that proves the chain from outcome to control is complete. `PL-1 (partial)`, the planning-family *procedures* dimension — the *policy* tier is held elsewhere, by the Governance domain's Security Policy Framework, the same disjoint-by-layer split that outcome records for `SC-1`/KMP, `IR-1`/IRP, and `SR-1`/SCRM; this document is the still-missing procedures counterpart. `PL-7 (partial)`, the CONOPS content in Section 2's Operational Context and Security Role Holders fields (how the system is used to accomplish the mission, its operational environment, and the individuals holding its key roles), partial because `PL-7` also covers relationships with other organizations that can extend past what fits here. **Declined:** `PL-4` is not touched — the Governance domain's Rules of Behavior and Acceptable Use Policy holds it in full.
 >
@@ -30,7 +30,7 @@
 | Source SIP Version | `[the Security Implementation Plan this plan's statements are written from]` |
 | Classification / Handling | `[marking]` |
 
-**This approval is a separate act from the authorization (ATO) decision.** Approving this SSP accepts the plan as the description the system will be assessed against; the ATO Process (`GV-5.8`) separately accepts the risk of operating the system so described. A program that collapses the two discovers the cost when an assessment begins against a plan the AO never actually agreed was the right one — don't let SSP approval stand in for authorization, and don't let authorization stand in for SSP approval.
+**This approval is a separate act from the authorization (ATO) decision.** Approving this SSP accepts the plan as the description the system will be assessed against; the ATO Process (`GV-5.7`) separately accepts the risk of operating the system so described. A program that collapses the two discovers the cost when an assessment begins against a plan the AO never actually agreed was the right one — don't let SSP approval stand in for authorization, and don't let authorization stand in for SSP approval.
 
 ### Version History
 
@@ -68,13 +68,13 @@
 
 ## 3. Information Types and Categorization
 
-> Carry these in from their owning outcomes — don't re-derive them here. The information types come from the Information Categorization and Selection Checklist (ITCSC, `GV-5.4`); the categorization and its rationale come from Security Categorization (`GV-5.5`), which also holds the requirement that this result be documented in this plan. An update that moves a provisional ITCSC value is handled by Security Categorization's own reassessment, not by editing the table below directly.
+> Carry these in from their owning outcomes — don't re-derive them here. The information types come from the Categorization and Control Selection Document (CCSD, `GV-5.4`), which the PMO ISSE drafts for SCA review and AO approval; the categorization and its rationale come from Security Categorization (`GV-5.5`), which also holds the requirement that this result be documented in this plan. An update that moves a provisional CCSD value is handled by Security Categorization's own reassessment, not by editing the table below directly.
 
 | Information Type | Confidentiality | Integrity | Availability | Source |
 |---|---|---|---|---|
-| `[information type]` | `[Low/Moderate/High]` | `[Low/Moderate/High]` | `[Low/Moderate/High]` | ITCSC |
+| `[information type]` | `[Low/Moderate/High]` | `[Low/Moderate/High]` | `[Low/Moderate/High]` | CCSD |
 
-**System-Level Impact, computed from the ITCSC's per-type values above** (per Security Categorization, `GV-5.5.1`):
+**System-Level Impact, computed from the CCSD's per-type values above** (per Security Categorization, `GV-5.5.1`):
 
 | Confidentiality | Integrity | Availability | Resulting Baseline |
 |---|---|---|---|
@@ -88,7 +88,7 @@
 
 ## 4. Baseline and Overlays in Force
 
-`[Carry this in from the SADD's Section 2 — the resulting NIST SP 800-53 baseline (Low/Moderate/High) and every applicable overlay (SAP-specific, classified information, privacy, intelligence community, cloud computing, cross domain solution, or otherwise) that was checked there. Don't re-tailor here; this section states what's already in force.]`
+`[Carry this in from the SADD's Section 2, which itself carries the AO-approved CCSD — the authorization framework, the cloud impact level where the system is cloud-hosted, the resulting NIST SP 800-53 Rev 5 baseline (Low/Moderate/High), and every applicable overlay (SAP-specific, classified information, privacy, intelligence community, cloud computing, cross domain solution, or otherwise) that was checked there. Don't re-tailor here; this section states what's already in force. For controls inherited from a cloud or common control provider, name each provider and its authorization, and point to the SCTM's inherited, shared, and program-owned designations that Inherited Control Validation (`GV-5.12`) maintains rather than restating the provider's own narratives.]`
 
 ---
 
@@ -176,6 +176,8 @@
 
 **Approved By:** `[the authorizing official or their designated representative — see the Document Control note above distinguishing this from the ATO decision]`
 
+**Package Accuracy Attestation:** `[where the program's authorization framework requires a signed statement that the system was implemented as designed and the package is complete (Package Accuracy Attestation, GV-5.8.4; the System Validation Letter under JSIG), name the signer and where it is filed; under DoD RMF and ICD 503, note that the system owner's approval of this plan carries that accountability]`
+
 **Reviewed By (prior to approval):** `[ISSM and stakeholders circulated for review]`
 
 **Approval Date:** `[date]`
@@ -189,7 +191,7 @@
 **Review Cadence:** Annual, as a floor — this is not the document's actual revision trigger.
 
 **Revision Triggers (event-driven, not calendar-driven):** `GV-5.3.3` names four — changes to the system, changes to its environment of operation, problems identified during plan implementation, and problems identified during control assessments. In practice, two feeder mechanisms carry nearly all four:
-- **System and environment changes:** a security impact analysis performed under Asset Lifecycle Change Control (`DI` domain, which holds `CM-4` in full) is the most reliable single source. Connect the two so this plan stays current without anyone having to separately audit it for currency.
+- **System and environment changes:** the Security Impact Analysis (`GV-5.11`) is the most reliable single source: its significance determination (`GV-5.11.3`) flags each SSP update a change requires. Connect the two so this plan stays current without anyone having to separately audit it for currency.
 - **Problems identified during plan implementation or control assessments:** enters through the Security Assessment Report (SAR) and the Plan of Action and Milestones (POA&M). A finding closable only by correcting an outcome's status narrative closes here, not against an outcome elsewhere that can't close it — this covers both implementation-time problems the program finds itself and assessment-time problems an assessor finds.
 
 ---

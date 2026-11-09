@@ -1,9 +1,9 @@
 # Security Architecture and Design Document (SADD) — Template
 
-> **How to use this template.** This is a fill-in scaffold for producing a program's Security Architecture and Design Document per the SABER framework (`saber-framework` repo), which defines the SADD as RMF's missing "Step 2.5: Design" — the artifact a PMO ISSE produces by applying the SABER's pillar/domain/capability/outcome hierarchy against the program's AO-scoped, JSIG-tailored requirement set. Replace every `[bracketed]` placeholder, delete guidance callouts (blockquotes like this one) once a section is populated, and delete any domain/capability the program's categorization and tailoring genuinely places out of scope — don't leave a domain section empty without saying so explicitly (see Section 5).
+> **How to use this template.** This is a fill-in scaffold for producing a program's Security Architecture and Design Document per the SABER framework (`saber-framework` repo), which defines the SADD as RMF's missing "Step 2.5: Design" — the artifact a PMO ISSE produces by applying the SABER's pillar/domain/capability/outcome hierarchy against the program's AO-approved Categorization and Control Selection Document (CCSD). Replace every `[bracketed]` placeholder, delete guidance callouts (blockquotes like this one) once a section is populated, and delete any domain/capability the program's categorization and tailoring genuinely places out of scope — don't leave a domain section empty without saying so explicitly (see Section 5).
 >
 > **What this document is, and is not** (carry these boundaries into the populated version, don't just read them here):
-> - **Not the JSIG requirements traceability artifact.** This records design intent — which outcome is meant to satisfy which control — not implementation narratives, assessment results, or continuous monitoring status. Those live in the separately maintained traceability artifact and, downstream, the SSP.
+> - **Not the program's requirements traceability artifact.** This records design intent — which outcome is meant to satisfy which control — not implementation narratives, assessment results, or continuous monitoring status. Those live in the separately maintained traceability artifact and, downstream, the SSP.
 > - **Not the Security Implementation Plan.** Name no specific tools, vendors, or products here. A control is described by what it does ("secrets vault access policy configuration"), not by the commercial product that happens to implement it. Each activity does carry the SABER framework's own qualitative Level of Effort, Cost, and Time Estimation tiers (Section 4) as a tool-agnostic baseline — the SIP's job is to refine that baseline into tool-specific figures, an actual budget, and a calendar rollout plan once a tool is selected, not to invent estimates from nothing.
 > - **Not the SSP.** This states what the program will build; the SSP records what it built. Per-control implementation statements belong there, not here.
 
@@ -33,9 +33,9 @@
 
 ## 1. Purpose and Scope
 
-`[One or two paragraphs stating: this SADD translates the AO-tailored, JSIG-scoped requirement set for [program name] into an implementable security architecture, applying the SABER framework's POMAV model (Protect, Operate, Manage, Automate, Visualize). It sits between RMF Step 2 (Select — the tailored requirement set) and RMF Step 3 (Implement — the Security Implementation Plan), and its own boundary ends where implementation begins.]`
+`[One or two paragraphs stating: this SADD translates the requirement set the AO approved in the CCSD for [program name] into an implementable security architecture, applying the SABER framework's POMAV model (Protect, Operate, Manage, Automate, Visualize). It sits between RMF Step 2 (Select — the tailored requirement set) and RMF Step 3 (Implement — the Security Implementation Plan), and its own boundary ends where implementation begins.]`
 
-**Boundary case-outs (if any):** `[Note anything explicitly outside this program's scope — e.g., personnel/physical security, which the SABER itself excludes as the Program Security Officer's domain under JSIG, not the PMO ISSE's.]`
+**Boundary case-outs (if any):** `[Note anything explicitly outside this program's scope — e.g., personnel/physical security, which the SABER itself excludes as the domain of the PSO or equivalent (the SSO for SCI), not the PMO ISSE's.]`
 
 ---
 
@@ -43,24 +43,26 @@
 
 | Element | Value |
 |---|---|
+| Authorization Framework | `[DoD RMF (DoDI 8510.01) / JSIG / ICD 503]` |
+| Cloud Impact Level (DoD Cloud Computing SRG) | `[IL5 / IL6 / not cloud-hosted]` |
 | FIPS 199 / CNSSI 1253 Impact Level — Confidentiality | `[Low / Moderate / High]` |
 | FIPS 199 / CNSSI 1253 Impact Level — Integrity | `[Low / Moderate / High]` |
 | FIPS 199 / CNSSI 1253 Impact Level — Availability | `[Low / Moderate / High]` |
-| Resulting NIST SP 800-53 Baseline | `[Low / Moderate / High]` |
-| AO / SCA Tailoring Basis | `[cite the tailoring decision record / memo this SADD is built against]` |
+| Resulting NIST SP 800-53 Rev 5 Baseline | `[Low / Moderate / High]` |
+| Categorization and Control Selection Document (CCSD) | `[version and AO approval date of the CCSD this SADD is built against]` |
 
-`[State how the baseline was determined and by whom, and reference the categorization record. This is the input the Control Mapping Methodology's Baseline Selection step consumes — this SADD does not re-derive it.]`
+`[State how the baseline was determined: the PMO ISSE drafts the CCSD, the SCA reviews it, and the AO approves it. Reference the approved CCSD version. This is the input the Control Mapping Methodology's Baseline Selection step consumes — this SADD does not re-derive it.]`
 
 **Applicable overlays.** CNSSI 1253 tailoring can stack several overlay types independently of one another — check every one that applies rather than assuming SAP-specific is the only one relevant, which is the same breadth the SABER's own Control Mapping Methodology (Tailoring step, `01-saber-intro.md`) tailors against:
 
 | Overlay | Applies? | Notes |
 |---|---|---|
-| SAP-Specific Overlay(s) | `[Yes/No]` | `[name the specific overlay(s) under JSIG]` |
+| SAP Overlay(s) | `[Yes/No]` | `[name the specific SAP overlay(s), where the program is a SAP under JSIG]` |
 | Classified Information Overlay | `[Yes/No]` | |
 | Privacy Overlay (Low / Moderate / High) | `[Yes/No — if yes, which tier]` | `[based on PII sensitivity, not the system's own C/I/A categorization]` |
 | Intelligence Community (IC) Overlay | `[Yes/No]` | |
 | Space Platform Overlay | `[Yes/No]` | |
-| Cloud Computing Overlay | `[Yes/No]` | |
+| Cloud Computing Overlay | `[Yes/No]` | `[for a cloud-hosted DoD system, also record the SRG impact-level requirements above]` |
 | Cross Domain Solution (CDS) Overlay | `[Yes/No]` | `[if the program includes a CDS per Network and Environment's Cross Domain Solution Transfer Procedures]` |
 | `[other overlay applicable to this program]` | `[Yes/No]` | |
 
@@ -312,7 +314,7 @@
 
 ## 9. Gap Register
 
-> Per the Control Mapping Methodology's Gap Identification step: a tailored control with no corresponding outcome anywhere in this design is a framework gap. Resolve each one of two ways — a new outcome is added to close it, or the control is noted as addressed outside this SADD's scope entirely (the clearest instance being personnel and physical controls, owned by the Program Security Officer under JSIG rather than any SABER pillar).
+> Per the Control Mapping Methodology's Gap Identification step: a tailored control with no corresponding outcome anywhere in this design is a framework gap. Resolve each one of two ways — a new outcome is added to close it, or the control is noted as addressed outside this SADD's scope entirely (the clearest instance being personnel and physical controls, owned by the PSO or equivalent rather than any SABER pillar).
 
 | Control ID | Gap Description | Resolution | Status |
 |---|---|---|---|

@@ -7,11 +7,11 @@
 > 22 activities across two capabilities (`GV-1: Security Governance Structure`, `GV-2: Policy and Awareness`) route into this compendium. This template groups them into **7 thematic sections** by subject. Five of the seven sections' source outcomes also produce a log, register, or dashboard that belongs in an **appendix** rather than the narrative body — the same reference-data split the AMP, CMP, and IRP templates use — except Section 2's Appointment Letter Register, which stays in the narrative body: it's a state-of-position record ("who currently holds a role"), not an event log.
 >
 > **What this document is, and is not:**
-> - **Not a control-grounded plan.** Unlike the AMP/CMP/VPMP/KMP/DMP/ASP/AISP/IRP/CP, no single control names this document. Each section's content is independently required by its own control citation (see below); the compendium itself is optional document-management convenience, not an RMF or JSIG naming requirement.
+> - **Not a control-grounded plan.** Unlike the AMP/CMP/VPMP/KMP/DMP/ASP/AISP/IRP/CP, no single control names this document. Each section's content is independently required by its own control citation (see below); the compendium itself is optional document-management convenience, not an RMF naming requirement.
 > - **Not the AI/ML Governance Charter.** That is a separate proposed compendium for a different audience — AI/ML governance-specific determinations (risk tiering, the Responsible AI policy, the AI/ML Governance Review Board's own charter) — built the same way as this one but kept as its own document rather than folded in here.
 > - **Not the Supply Chain Risk Management Plan (SCRM).** SCRM is a real, independently-named plan in its own right, not a compendium ingredient.
 > - **Not the SSP.** The SSP's Governance domain outcome narratives point here for specifics rather than restating them.
-> - **Not the SCTM.** No control-by-control classification (System-Specific/Hybrid/Inherited) belongs here — that's the SCTM's own field (`GV-5.10.1`).
+> - **Not the SCTM.** No control-by-control classification (System-Specific/Hybrid/Inherited) belongs here — that's the SCTM's own field (`GV-5.9.1`).
 >
 > **This document's own NIST Control Mapping:** none as a whole — see each section below for its own independent citation: Section 1 (`PM-1` partial), Section 2 (`PM-1`/`PM-2` partial), Section 3 (`PM-29`/`PM-6` partial), Section 4 (`CM-3` partial), Section 5 (none — explicitly left unmapped in source), Section 6 (none — explicitly left unmapped in source), Section 7 (`PL-4` full, `PL-4(1)` full).
 

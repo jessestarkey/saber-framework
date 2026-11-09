@@ -2,13 +2,13 @@
 
 > **How to use this template.** This is a fill-in scaffold for producing a program's Key Management Plan per the SABER framework (`saber-framework` repo, `DA-3.13`) — the Data domain's second governing plan-type deliverable, covering the cryptographic machinery (algorithms, keys, certificates, vaults) that protects the data the DMP governs. Replace every `[bracketed]` placeholder and delete guidance callouts once a section is populated.
 >
-> **Why this template isn't organized like the SABER outline.** 11 activities route into the KMP — the right unit for tracing NIST control coverage, the wrong unit for a document a person reads. This template groups them into **5 thematic sections** by subject instead of by which SABER capability produced them. Unlike the other plan templates, **there's no appendix here** — every one of the 11 items is a genuine decision or procedure, not a catalog or rule set a system merely consults. Every section still names the SABER activity IDs it traces to.
+> **Why this template isn't organized like the SABER outline.** 12 activities route into the KMP — the right unit for tracing NIST control coverage, the wrong unit for a document a person reads. This template groups them into **5 thematic sections** by subject instead of by which SABER capability produced them. Unlike the other plan templates, **there's no appendix here** — every one of the 12 items is a genuine decision or procedure, not a catalog or rule set a system merely consults. Every section still names the SABER activity IDs it traces to.
 >
 > **What this document is, and is not:**
 > - **Not the DMP.** The two are a disjoint-by-subject pair: the DMP governs what data exists and what handling each class requires; this plan governs the algorithms, keys, certificates, and vaults that implement that protection. A classification-to-encryption-*requirement* mapping belongs in the DMP; the algorithm baseline, key ownership infrastructure, and certificate lifecycle that requirement draws on belong here.
 > - **Not the Security Implementation Plan.** This plan states the determination itself — which algorithms are approved, what the key rotation cadence is, which vault tier is selected — not the specific HSM, vault product, or CA platform that implements it. Tool and product selection belongs in the Security Implementation Plan.
 > - **Not the SSP.** The SSP's Data domain outcome narratives point here for specifics rather than restating them. This document is where those specifics actually live; keep them precise and in one place.
-> - **Not the SCTM.** No control-by-control classification (System-Specific/Hybrid/Inherited) belongs here — that's the SCTM's own field (`GV-5.10.1`).
+> - **Not the SCTM.** No control-by-control classification (System-Specific/Hybrid/Inherited) belongs here — that's the SCTM's own field (`GV-5.9.1`).
 >
 > **This document's own NIST Control Mapping:** `SC-1 (partial)` (`DA-3.13`) — this plan operationalizes the cryptographic and key management slice of the system and communications protection policy-and-procedures requirement, the same disjoint-by-layer split the AMP records for `AC-1`. `SC-1` has no control enhancements defined in SP 800-53 Rev 5, so the base-control citation is already the maximum available specificity.
 
@@ -52,9 +52,9 @@
 
 ## 2. Key Ownership and Vault Infrastructure
 
-*Traces to `DA-2.5.1`, `DA-3.3.2`.*
+*Traces to `DA-2.5.1`, `DA-3.1.4`, `DA-3.3.2`.*
 
-`[This section states which workloads and data classes require customer-managed keys and which may use platform-managed keys instead, and the availability, rotation, recovery, and separation-of-duties requirements that attach to each choice. It also names the key management and secrets vault service tier selected, confirms it meets the program's required FIPS 140 validation level, hardware protection, availability, and transaction throughput, and gives the rationale for the tier chosen.]`
+`[This section states which workloads and data classes require customer-managed keys and which may use platform-managed keys instead, and the availability, rotation, recovery, and separation-of-duties requirements that attach to each choice. It also names the key management and secrets vault service tier selected, confirms it meets the program's required FIPS 140-3 validation level, hardware protection, availability, and transaction throughput, and gives the rationale for the tier chosen. Where the program protects classified information with NSA-approved cryptography, it states which uses rely on Type 1 products or a Commercial Solutions for Classified (CSfC) layered solution, and that keying material for Type 1 products comes through NSA's key management infrastructure rather than the program's own.]`
 
 ---
 
