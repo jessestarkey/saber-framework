@@ -1462,7 +1462,7 @@ A tier with no classification assigned to it is worth removing, since an unused 
 
 ## DA-3: Cryptographic Management
 
-Encryption is only ever as trustworthy as the module that performs it, the key it runs on, and the certificate or vaulted secret that delivers that key to the workload needing it. This capability builds and operates that supporting infrastructure: the FIPS 140-validated modules and approved algorithm baseline every cryptographic use in the program draws from, the readiness work that will carry those algorithms through the post-quantum transition, the key management platform and hardware roots of trust that generate and hold key material, the lifecycle automation and duty separations governing how that material is used, the certificate issuance and revocation the program's PKI runs on, and the secrets vault those credentials live in. Where the sibling Data Encryption capability decides what must be encrypted and who must hold the key, this capability supplies the machinery those answers depend on, with the Key Management Plan (KMP) consolidating the determinations made across it into one governing artifact.
+Encryption is only ever as trustworthy as the module that performs it, the key it runs on, and the certificate or vaulted secret that delivers that key to the workload needing it. This capability builds and operates that supporting infrastructure: the FIPS 140-3-validated modules and approved algorithm baseline every cryptographic use in the program draws from, the readiness work that will carry those algorithms through the post-quantum transition, the key management platform and hardware roots of trust that generate and hold key material, the lifecycle automation and duty separations governing how that material is used, the certificate issuance and revocation the program's PKI runs on, and the secrets vault those credentials live in. Where the sibling Data Encryption capability decides what must be encrypted and who must hold the key, this capability supplies the machinery those answers depend on, with the Key Management Plan (KMP) consolidating the determinations made across it into one governing artifact.
 
 ### DA-3.1: FIPS 140 / Approved Cryptographic Module Baseline
 
@@ -1489,7 +1489,7 @@ Encryption is only ever as trustworthy as the module that performs it, the key i
 
 #### DA-3.1.1: FIPS 140-Validated Module Selection and Inventory
 
-**Description:** Identify every cryptographic module the program relies on, select those carrying a current FIPS 140 validation at the level the program's categorization requires, and maintain an inventory recording each module's certificate number, validated version, and the systems depending on it.
+**Description:** Identify every cryptographic module the program relies on, select those carrying a current FIPS 140-3 validation at the level the program's categorization requires, and maintain an inventory recording each module's certificate number, validated version, and the systems depending on it.
 
 **Control Type:** Documentation
 
@@ -1575,7 +1575,7 @@ Findings it cannot remediate become the exception population the baseline's exce
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity contributes to the outcome's SC-13 (full) mapping: the control requires the type of cryptography each use demands, and for classified information national policy, CNSSP 15 among it, makes that NSA-approved cryptography, which FIPS 140 validation alone does not satisfy. The sibling activities still govern controlled unclassified information, an IL5 enclave's data among it, where validated commercial modules are the requirement.
+**Supplemental Guidance:** This activity contributes to the outcome's SC-13 (full) mapping: the control requires the type of cryptography each use demands, and for classified information national policy, CNSSP 15 among it, makes that NSA-approved cryptography, which FIPS 140-3 validation alone does not satisfy. The sibling activities still govern controlled unclassified information, an IL5 enclave's data among it, where validated commercial modules are the requirement.
 
 A CSfC solution is approved only as built to its capability package, so a deviation in layering, component selection, or key management is a change requiring approval rather than an implementation choice. Keying material for Type 1 products comes through NSA's key management infrastructure under the Key Management Plan (KMP) rather than from the program's own key infrastructure.
 
@@ -1720,7 +1720,7 @@ Programs spanning multiple environments should settle early whether a single ser
 
 #### DA-3.3.2: Vault Service Tier Selection
 
-**Description:** Select the key management and secrets vault service tier that meets the program's required FIPS 140 validation level, hardware protection, availability, and transaction throughput, and record the selection and its rationale in the KMP.
+**Description:** Select the key management and secrets vault service tier that meets the program's required FIPS 140-3 validation level, hardware protection, availability, and transaction throughput, and record the selection and its rationale in the KMP.
 
 **Control Type:** Documentation
 

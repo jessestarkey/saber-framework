@@ -192,7 +192,7 @@ Operate's three domains form an ordered operational sequence:
 - **Response** executes coordinated actions to contain, investigate, and neutralize threats before they affect mission capability, taking Detection's findings and turning them into concrete containment, eradication, and coordination actions.
 - **Recovery** returns affected systems and capabilities to a known good state after a security incident, minimizing mission disruption and ensuring continuity of operations. It closes the loop, restoring the system to the defended baseline Protect originally established.
 
-This Detection/Response/Recovery sequence is the SABER's most direct point of alignment with the NIST Cybersecurity Framework, whose own Detect, Respond, and Recover core functions it mirrors, three of the five CSF defines. The diagram below traces that sequence as a live incident actually moves through it, standing readiness capabilities shown as dashed inputs rather than steps in the flow, and closes with the lessons-learned loop back into Detection that keeps the sequence from being read as a one-time, linear process:
+This Detection/Response/Recovery sequence is the SABER's most direct point of alignment with the NIST Cybersecurity Framework, whose own Detect, Respond, and Recover core functions it mirrors, three of the six CSF 2.0 defines. The diagram below traces that sequence as a live incident actually moves through it, standing readiness capabilities shown as dashed inputs rather than steps in the flow, and closes with the lessons-learned loop back into Detection that keeps the sequence from being read as a one-time, linear process:
 
 ```mermaid
 %%| label: fig-incident-lifecycle
@@ -492,25 +492,57 @@ A program categorized higher or lower than Moderate, or tailored under CNSSI 125
 
 ## References
 
-This framework is grounded in, and aligned with, the following external standards, frameworks, and reference documents:
+This framework is grounded in, and aligned with, the following external standards, frameworks, and reference documents, grouped by the part of the SABER they inform.
 
+**Authorization and categorization**
+
+- **NIST SP 800-37 Rev 2**: Risk Management Framework for Information Systems and Organizations, the RMF itself, whose Select and Implement steps frame the introduction's Relationship to RMF section and the Design step the SABER supplies between them.
 - **DoDI 8510.01**: Risk Management Framework for DoD Systems, the authorization framework for DoD systems outside the special access and intelligence communities, including those hosted at IL5 and IL6.
 - **DoD Cloud Computing SRG**: the DoD Cloud Computing Security Requirements Guide, defining the cloud impact levels, IL5 and IL6 among them, and the additional requirements a cloud-hosted DoD system carries at each.
 - **JSIG**: the Joint Special Access Program (SAP) Implementation Guide, the authorization framework for special access programs. It is written against NIST SP 800-53 Revision 4, while the SABER cites Revision 5 (the Scope section).
 - **ICD 503**: Intelligence Community Directive 503, the authorization framework for intelligence community information systems.
-- **NIST SP 800-53 Rev 5**: Security and Privacy Controls for Information Systems and Organizations, Revision 5, the control catalog underlying the Control Mapping Methodology.
-- **NIST SP 800-53A**: Assessing Security and Privacy Controls in Information Systems and Organizations, NIST's control assessment methodology, informing the Manage pillar's Risk domain's Security Assessment Plan and Security Assessment Report (SAR) and the Compliance domain's Control Assessment Scheduling and Annual Security Review (examine, interview, and test assessment methods).
 - **FIPS 199**: Standards for Security Categorization of Federal Information and Information Systems, defining the Low, Moderate, and High impact levels reused by the Security Impact metadata field and this document's **security categorization** outcome.
+- **NIST SP 800-60**: Guide for Mapping Types of Information and Information Systems to Security Categories, the information type catalog the Governance domain's Categorization and Control Selection Document (CCSD) draws its provisional impact levels from.
 - **CNSSI 1253**: Committee on National Security Systems Instruction 1253, the national security systems categorization and control-baseline standard, complementing FIPS 199.
-- **NIST CSF**: the NIST Cybersecurity Framework (Identify, Protect, Detect, Respond, Recover core functions). POMAV's Operate pillar, whose Detection, Response, and Recovery domains mirror CSF's own Detect, Respond, and Recover functions, covers three of the five, and the SABER/POMAV relationship is itself modeled on CSF's framework and core-functions relationship.
+- **NIST SP 800-171**: Protecting Controlled Unclassified Information in Nonfederal Systems and Organizations, the requirement set the Governance domain's contract security requirements flow down to suppliers handling CUI.
+
+**Controls and assessment**
+
+- **NIST SP 800-53 Rev 5**: Security and Privacy Controls for Information Systems and Organizations, Revision 5, the control catalog underlying the Control Mapping Methodology.
+- **NIST SP 800-53B**: Control Baselines for Information Systems and Organizations, the Low, Moderate, and High baselines the Maturity Model field is calibrated against.
+- **NIST SP 800-53A**: Assessing Security and Privacy Controls in Information Systems and Organizations, NIST's control assessment methodology, informing the Manage pillar's Risk domain's Security Assessment Plan and Security Assessment Report (SAR) and the Compliance domain's Control Assessment Scheduling and Annual Security Review (examine, interview, and test assessment methods).
+- **NIST CSF 2.0**: the NIST Cybersecurity Framework 2.0 (Govern, Identify, Protect, Detect, Respond, Recover core functions). POMAV's Operate pillar, whose Detection, Response, and Recovery domains mirror CSF's own Detect, Respond, and Recover functions, covers three of the six, the Manage pillar's Governance domain corresponds to the Govern function CSF 2.0 added, and the SABER/POMAV relationship is itself modeled on CSF's framework and core-functions relationship.
 - **OSCAL**: the Open Security Controls Assessment Language, NIST's machine-readable format for ATO artifacts, underlying the framework's doc-as-code and GRC engineering automation.
+
+**Risk and monitoring**
+
+- **NIST SP 800-30**: Guide for Conducting Risk Assessments, NIST's risk assessment methodology, informing the Manage pillar's Risk domain's risk assessment methodology, likelihood/impact scoring, and threat-source characterization.
+- **NIST SP 800-39**: Managing Information Security Risk, NIST's guidance for organization-wide risk management, informing the Manage pillar's Risk domain's risk framing, its risk appetite and risk tolerance distinction, and its three-tiered (organization, mission, system) risk management approach.
+- **NIST SP 800-137**: Information Security Continuous Monitoring (ISCM) for Federal Information Systems and Organizations, NIST's continuous monitoring guidance, informing the Manage pillar's Compliance domain's Continuous Monitoring Program capability's ISCM strategy, metrics, and monitoring and assessment frequencies.
+- **DoDI 8530.01**: Cybersecurity Activities Support to DoD Information Network Operations, the source of the cyber defense service provider alignment the Response domain carries.
+- **CNSSD 504**: Directive on Protecting National Security Systems from Insider Threat, the basis for the Detection domain's User Activity Monitoring.
+- **MITRE ATT&CK**: the adversary tactics and techniques knowledge base the Detection domain measures detection coverage against.
+
+**Architecture, engineering, and supply chain**
+
 - **DoW Zero Trust Strategy and Reference Architecture**: the DoW-wide zero trust adoption strategy that the Protect pillar ("Zero Trust Protections") is aligned with.
+- **NIST SP 800-63**: Digital Identity Guidelines, the identity proofing, authenticator, and federation assurance levels the Identity domain's proofing and authentication outcomes are written to.
+- **DISA STIGs and SRGs**: the Security Technical Implementation Guides and Security Requirements Guides that are the configuration hardening basis for the baselines, checklists, and drift monitoring across the Protect pillar, and the source of the Application Security and Development STIG the Application domain assesses against.
 - **DoW Enterprise DevSecOps Reference Design**: DoW's reference architecture for secure software delivery pipelines, informing the application and artificial intelligence domains' development/CI, testing/CD, and CtF capabilities.
 - **NIST SP 800-218**: Secure Software Development Framework (SSDF), NIST's set of secure software development practices, informing the application domain's planning, development, build, and delivery capabilities.
 - **SLSA**: Supply-chain Levels for Software Artifacts (OpenSSF), the supply chain integrity specification whose Build track levels and provenance format the application domain's build provenance and attestation outcome is written to, at v1.0.
 - **OWASP ASVS and SAMM**: the Application Security Verification Standard, the requirements catalog the application domain's non-functional security requirements are derived from at a program-selected verification level, and the Software Assurance Maturity Model, a software assurance maturity reference available to the application security capability assessment and gap analysis that domain's planning capability performs.
-- **Microsoft Cloud Security Benchmark (MCSB) v2**: cloud security control benchmark guidance that this framework's baseline configuration and hardening controls are based on.
-- **NIST SP 800-30**: Guide for Conducting Risk Assessments, NIST's risk assessment methodology, informing the Manage pillar's Risk domain's risk assessment methodology, likelihood/impact scoring, and threat-source characterization.
-- **NIST SP 800-39**: Managing Information Security Risk, NIST's guidance for organization-wide risk management, informing the Manage pillar's Risk domain's risk framing, its risk appetite and risk tolerance distinction, and its three-tiered (organization, mission, system) risk management approach.
-- **NIST SP 800-137**: Information Security Continuous Monitoring (ISCM) for Federal Information Systems and Organizations, NIST's continuous monitoring guidance, informing the Manage pillar's Compliance domain's Continuous Monitoring Program capability's ISCM strategy, metrics, and monitoring and assessment frequencies.
-- **MLSecOps Whitepaper**: **OpenSSF_MLSecOps_Whitepaper.pdf** (OpenSSF), reference material informing the Artificial Intelligence domain's AI/ML security controls.
+- **NIST SP 800-161 Rev 1**: Cybersecurity Supply Chain Risk Management Practices for Systems and Organizations, informing the Governance domain's Supply Chain Risk Management capability and its supply chain risk management plan (SCRM).
+
+**Cryptography**
+
+- **FIPS 140-3**: Security Requirements for Cryptographic Modules, the module validation standard the Data domain's approved cryptographic module baseline selects against.
+- **CNSSP 15**: the national policy on the use of public standards for protecting national security systems, which sets the NSA-approved algorithms and key sizes classified data requires beyond FIPS 140-3 validation.
+
+**Domain-specific**
+
+- **IEC 62443**: the industrial automation and control system security series, whose zone-and-conduit model the OT/legacy segmentation, filtering, and device outcomes across the Protect and Operate pillars are written to.
+- **CCSDS SDLS**: the Consultative Committee for Space Data Systems Space Data Link Security protocol, protecting the confidentiality and integrity of the uplink and downlink the Network and Environment domain's space link outcomes cover.
+- **NIST AI RMF**: the NIST Artificial Intelligence Risk Management Framework (AI 100-1), informing the Governance domain's Responsible AI Policy and Principles and its AI/ML regulatory mapping.
+- **MITRE ATLAS**: the adversarial threat landscape for AI systems, the attack technique taxonomy the Artificial Intelligence domain's threat modeling and component vetting and the Governance domain's program-level AI threat assessment draw from.
+- **MLSecOps Whitepaper**: **OpenSSF_MLSecOps_Whitepaper.pdf** (OpenSSF), reference material informing the Artificial Intelligence domain's AI/ML security controls, whose stage order the domain's capabilities follow.
