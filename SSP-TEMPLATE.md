@@ -191,7 +191,7 @@
 **Review Cadence:** Annual, as a floor — this is not the document's actual revision trigger.
 
 **Revision Triggers (event-driven, not calendar-driven):** `GV-5.3.3` names four — changes to the system, changes to its environment of operation, problems identified during plan implementation, and problems identified during control assessments. In practice, two feeder mechanisms carry nearly all four:
-- **System and environment changes:** the Security Impact Analysis (`GV-5.11`) is the most reliable single source: its significance determination (`GV-5.11.3`) flags each SSP update a change requires. Connect the two so this plan stays current without anyone having to separately audit it for currency.
+- **System and environment changes:** the Security Impact Analysis (`GV-5.11`) is the most reliable single source: its significance determination (`GV-5.11.3`) flags each SSP update a change requires, on the per-change record in `SIA-RECORD-TEMPLATE.md`. Connect the two so this plan stays current without anyone having to separately audit it for currency.
 - **Problems identified during plan implementation or control assessments:** enters through the Security Assessment Report (SAR) and the Plan of Action and Milestones (POA&M). A finding closable only by correcting an outcome's status narrative closes here, not against an outcome elsewhere that can't close it — this covers both implementation-time problems the program finds itself and assessment-time problems an assessor finds.
 
 ---

@@ -49,7 +49,7 @@
 | FIPS 199 / CNSSI 1253 Impact Level — Integrity | `[Low / Moderate / High]` |
 | FIPS 199 / CNSSI 1253 Impact Level — Availability | `[Low / Moderate / High]` |
 | Resulting NIST SP 800-53 Rev 5 Baseline | `[Low / Moderate / High]` |
-| Categorization and Control Selection Document (CCSD) | `[version and AO approval date of the CCSD this SADD is built against]` |
+| Categorization and Control Selection Document (CCSD) | `[version and AO approval date of the CCSD (`CCSD-TEMPLATE.md`) this SADD is built against]` |
 
 `[State how the baseline was determined: the PMO ISSE drafts the CCSD, the SCA reviews it, and the AO approves it. Reference the approved CCSD version. This is the input the Control Mapping Methodology's Baseline Selection step consumes — this SADD does not re-derive it.]`
 
