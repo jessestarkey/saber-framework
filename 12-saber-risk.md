@@ -46,7 +46,7 @@ flowchart TB
 
 - **Compute, Storage/Database, Network Infrastructure, Identity Platform, Device/Workstation, Application/API, AI/ML System, OT/ICS Device:** every component class is listed on the same comparability reasoning, a finding raised against any of them being scored on this one scale rather than on a class-specific one.
 
-**Security Impact:** High on the foundational clause of the rating scale rather than the baseline-compliance clause, PM controls not being baseline-allocated in Rev 5: every scored decision the framework takes, every threshold, every prioritization, and every acceptance is expressed in units this outcome defines, and a program without it makes each of those decisions on a scale invented in the moment.
+**Security Impact:** High, because every score, threshold, prioritization, and acceptance in the framework is expressed in the units this outcome defines.
 
 #### RK-1.1.1: Risk Assessment Methodology Definition
 
@@ -134,7 +134,7 @@ Where the scales move, the sibling Risk Appetite and Tolerance Definition's band
 
 - **Compute, Storage/Database, Network Infrastructure, Identity Platform, Device/Workstation, Application/API, AI/ML System, OT/ICS Device:** every component class is listed on the same reasoning, a band derived from mission and data criticality applying to whatever component carries the holding rather than to a subset of the estate.
 
-**Security Impact:** High. RA-7 is drawn into the Low, Moderate, and High baselines and is claimed in eight places across this framework, every one of which is discharged against thresholds this outcome sets, so a program without them has eight control claims resting on a number nobody wrote down.
+**Security Impact:** Moderate, since thresholds that were never written down leave each acceptance decided case by case, while the methodology still scores the risk and the acceptance process still sends it to a named authority.
 
 #### RK-1.2.1: Risk Appetite/Tolerance Statement Development
 
@@ -452,7 +452,7 @@ Where the underlying condition has become remediable, close the acceptance and o
 
 - **Compute, Storage/Database, Network Infrastructure, Identity Platform, Device/Workstation, Application/API, AI/ML System, OT/ICS Device:** every component class is listed on the same reasoning, the plan placing controls in scope wherever in the boundary they are implemented.
 
-**Security Impact:** High on the baseline-compliance clause: CA-2 is drawn into the Low, Moderate, and High baselines, and an assessment conducted without an AO-approved plan is one whose scope and adequacy the AO has no basis to accept.
+**Security Impact:** Moderate, because an unscoped assessment weakens the AO's basis for accepting its coverage, but the assessment still runs and the SAR still records what was examined and found.
 
 #### RK-1.5.1: Security Assessment Plan Development and Authoring
 
@@ -539,7 +539,7 @@ Which controls a given cycle covers is set by the Compliance domain's Control As
 
 - **Compute, Storage/Database, Network Infrastructure, Identity Platform, Device/Workstation, Application/API, AI/ML System, OT/ICS Device:** every component class is listed on the same reasoning, a determination being recorded for each scoped control wherever in the estate it is implemented.
 
-**Security Impact:** High on the baseline-compliance clause, CA-2 being drawn into every baseline, and because the SAR is the single artifact in the package that is not the program's own account of itself.
+**Security Impact:** High, because it is the only independent account in the package of whether the controls work, and the authorization decision rests on it.
 
 #### RK-1.6.1: SAR Development and Authoring
 
@@ -632,7 +632,7 @@ Onward routing is fixed: the SAR enters the authorization package through the Au
 
 - **Compute, Storage/Database, Network Infrastructure, Identity Platform, Device/Workstation, Application/API, AI/ML System, OT/ICS Device:** every component class is listed on the same reasoning, a synthesis that silently drops one class understating the residual the AO adjudicates.
 
-**Security Impact:** High on the baseline-compliance clause: RA-3 is drawn into every baseline, and the RAR is the artifact on which the authorization's central question, whether the residual risk is acceptable, is actually argued.
+**Security Impact:** High, because it is where the authorization's central question, whether the residual risk is acceptable, is actually argued.
 
 #### RK-1.7.1: RAR Development and Authoring
 
@@ -726,7 +726,7 @@ The report enters the authorization package through Authorization Package Compil
 
 - **Compute, Storage/Database, Network Infrastructure, Identity Platform, Device/Workstation, Application/API, AI/ML System, OT/ICS Device:** every component class is listed on the same reasoning, an item being opened against whichever component the weakness was found on.
 
-**Security Impact:** High on the baseline-compliance clause: CA-5 is drawn into every baseline, the plan of action is the artifact an AO conditions an authorization on, and a program without a working one is one whose assessment findings have no recorded answer.
+**Security Impact:** High, because the AO conditions the authorization on it, and without it assessment findings have no owner and no date to close against.
 
 #### RK-1.8.1: POA&M Item Creation and Tracking
 
@@ -914,7 +914,7 @@ Every risk figure the program produces rests on some picture of who would attack
 
 - **Compute, Storage/Database, Network Infrastructure, Identity Platform, Device/Workstation, Application/API, AI/ML System, OT/ICS Device:** every component class is listed because the requirements the charter states are written against the whole estate rather than against whichever part of it the selected feeds happen to cover well.
 
-**Security Impact:** Moderate. The PM family is not baseline-allocated in SP 800-53 Rev 5, and what this outcome produces is direction for work performed elsewhere rather than a mechanism that prevents, detects, or contains anything itself.
+**Security Impact:** Moderate, because what this outcome produces is direction for work performed elsewhere rather than a mechanism that prevents, detects, or contains anything itself.
 
 #### RK-2.1.1: Threat Intelligence Program Charter and Source/Feed Strategy
 
@@ -1008,7 +1008,7 @@ It is Level 3 because no assessor withholds an authorization for the absence of 
 
 - **Compute, Storage/Database, Network Infrastructure, Identity Platform, Device/Workstation, Application/API, AI/ML System, OT/ICS Device:** every component class is listed because a technique is mapped against whatever the program actually built, and a watch scoped to a subset of the estate reports coverage it has not tested.
 
-**Security Impact:** Moderate. RA-3(3) is not drawn into the Low, Moderate, or High baselines and PM-15 sits in a family that is not baseline-allocated, and what this outcome produces is the input other outcomes score, detect, and remediate against.
+**Security Impact:** Moderate, because what this outcome produces is the input other outcomes score, detect, and remediate against.
 
 #### RK-2.2.1: Strategic Threat Actor/Campaign Tracking
 
@@ -1205,7 +1205,7 @@ Prioritization is where the program's risk work either becomes a schedule or sta
 
 - **Compute, Storage/Database, Network Infrastructure, Identity Platform, Device/Workstation, Application/API, AI/ML System, OT/ICS Device:** every component class is listed because the findings raised against each compete for one pool of engineers and one set of maintenance windows, and a class left out of the model is a class sequenced by whoever raised its findings.
 
-**Security Impact:** Moderate, because PM-4 is not baseline-allocated in Rev 5 and the outcome changes the order in which exposures are closed rather than whether they are closed, though a program without it closes the cheap ones first by default.
+**Security Impact:** Moderate, because the outcome changes the order in which exposures are closed rather than whether they are closed, though a program without it closes the cheap ones first by default.
 
 #### RK-3.1.1: Enterprise Remediation Ranking Model
 
@@ -1300,7 +1300,7 @@ Re-rank the existing backlog after a change rather than applying new weights onl
 
 - **Compute, Storage/Database, Network Infrastructure, Identity Platform, Device/Workstation, Application/API, AI/ML System, OT/ICS Device:** every component class is listed because a mission process runs across whatever supports it, and the dependency chain this analysis traces is the reason a component class omitted here surfaces later as the unrated thing an essential function could not run without.
 
-**Security Impact:** Moderate, because PM-11 is not baseline-allocated in Rev 5 and this outcome supplies the mission-consequence input that the recovery objectives, the incident prioritization, and the sibling ranking model each act on under their own ratings rather than enforcing anything itself.
+**Security Impact:** Moderate, because this outcome supplies the mission-consequence input that the recovery objectives, the incident prioritization, and the sibling ranking model each act on under their own ratings rather than enforcing anything itself.
 
 #### RK-3.2.1: BIA Methodology Definition and Criticality Tiering
 

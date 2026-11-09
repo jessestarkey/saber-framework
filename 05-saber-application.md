@@ -290,7 +290,7 @@ The branch on the posture recorded at Intake Request Submission and Initial Proj
 - **Human Authentication:** reached by the authentication, authorization, and session management behavior Non-Functional Security Requirements Definition specifies, written to consume the program's identity platform rather than to have each application build its own.
 - **Database Service, Object/File Storage:** reached by the cryptographic behavior the same activity specifies, since a data-at-rest requirement naming algorithm, key length, key source, and data classes in scope lands on the stores the application persists to.
 
-**Security Impact:** High
+**Security Impact:** Moderate, since the scanning, testing, and certification gates downstream still catch much of what an unstated requirement would let through, though later and at higher cost.
 
 #### AP-1.3.1: Control-to-Requirement Traceability Mapping
 
@@ -403,7 +403,7 @@ Validation is what catches the requirements a control-derived set will never con
 - **First-Party/Custom Application Code:** the artifact whose design the outcome's other seven activities reason about, from methodology and tooling through the design-review gate to backlog conversion.
 - **Self-Hosted Third-Party Application (COTS):** reached only by COTS/Third-Party Integration Boundary Threat Modeling, carried at the outcome level on the union rule rather than because the outcome as a whole reaches vendor products.
 
-**Security Impact:** High
+**Security Impact:** Moderate, since adversarial code review and penetration testing still reach design-level weaknesses, though only after the architecture has committed to them.
 
 #### AP-1.4.1: Threat Modeling Methodology Standardization
 
@@ -690,7 +690,7 @@ Applicability is narrower than the outcome's Deployment Type suggests: an assist
 - **First-Party/Custom Application Code:** the source the coding standard governs and the native binaries the hardening flags are verified against are the program's own.
 - **Third-Party Dependency (Embedded Library/Package):** the vetted library set the paved-road template catalog maintains, and the vendored subprojects a hardening setting is routinely dropped by, are third-party components the outcome reaches directly.
 
-**Security Impact:** High
+**Security Impact:** Moderate, because SAST, DAST, and the other pipeline gates still catch most flaws a missing standard would let developers write.
 
 #### AP-2.2.1: Secure Coding Standard Definition
 
@@ -797,7 +797,7 @@ Where the program builds in a memory-safe language the applicable settings are n
 
 - **First-Party/Custom Application Code:** the program's own source is the sole object of the analysis, the tuning, and the threshold the build is failed against.
 
-**Security Impact:** High
+**Security Impact:** Moderate, since DAST, API security testing, adversarial code review, and penetration testing still reach many of the same flaw classes from other angles.
 
 #### AP-2.3.1: SAST Tool Integration Into CI Pipeline
 
@@ -883,7 +883,7 @@ It is tagged Automate because the gate blocks the build without a human deciding
 - **CI/CD Pipeline:** the merge-request scan and the build failure that follows a detection run inside the pipeline, which is where the check becomes enforceable.
 - **Managed Device (Laptop/Desktop):** listed because Pre-Commit Hook Enforcement runs on the developer's own machine rather than on program infrastructure, which is also what bounds how much assurance that activity can carry.
 
-**Security Impact:** High
+**Security Impact:** Moderate, because CI Credential and Secrets Management keeps most credentials out of source to begin with, and the runtime secrets audit and leaked credential monitoring catch exposures that reach the field.
 
 #### AP-2.4.1: Secret Scanning Tool Integration Into CI Pipeline
 
@@ -992,7 +992,7 @@ The bypass path is the design decision that determines whether this stays a boun
 - **Container, Third-Party Dependency (Embedded Library/Package):** the image itself and the operating system packages and application libraries carried in every layer it inherits are jointly what the scan analyzes, most of the vulnerable surface arriving from the base image the program did not write.
 - **CI/CD Pipeline, Artifact/Model Registry:** the build the scanner is integrated into and the trusted registry the gate refuses a failing image at, the registry being what downstream deployment draws from.
 
-**Security Impact:** High
+**Security Impact:** Moderate, since the Device and Infrastructure domain's runtime vulnerability scanning and workload protection still find known-vulnerable packages once an image is running, though only after it is fielded.
 
 #### AP-2.5.1: Container Image Vulnerability Scanning Integration
 
@@ -1058,7 +1058,7 @@ Where a vulnerability has no available fix, the acceptance is dispositioned thro
 - **Artifact/Model Registry:** the push of a flagged artifact to the trusted registry is refused there, which is what keeps it from being deployed by mistake.
 - **Object/File Storage:** the isolated quarantine location a flagged artifact or package is moved into and preserved in for the incident process.
 
-**Security Impact:** High
+**Security Impact:** Moderate, because the on-host and runtime anti-malware engines the Device and Infrastructure domain owns still inspect the artifact when it executes.
 
 #### AP-2.6.1: Artifact/Dependency Malware Scanning Integration
 
@@ -1216,7 +1216,7 @@ It is Level 2 because the mandatory obligations are the controlled ingress path 
 
 - **Third-Party Dependency (Embedded Library/Package):** the declared and transitive components a manifest change introduces are the only population this outcome judges, its decision being whether such a component is admitted at all.
 
-**Security Impact:** High
+**Security Impact:** Moderate, since the Trusted Internal Package Repository already controls where components come from and Fielded Dependency Vulnerability Monitoring catches vulnerable versions after merge.
 
 #### AP-2.8.1: Automated Dependency Review Integration
 
@@ -1306,7 +1306,7 @@ The criteria govern what a component's declared origin must satisfy and not what
 - **Third-Party Runtime Service Dependency:** the commercial APIs, identity providers, payment, geolocation, and analytics endpoints the fielded application calls at request time are what the inventory records and the residency terms bind.
 - **Client-Side/Browser-Executed Code:** the externally hosted scripts the application causes a browser to run on its behalf are what the digest pin and the declared source policy govern.
 
-**Security Impact:** High
+**Security Impact:** Moderate, since boundary egress controls and data loss prevention still bound what an application can send to an ungoverned third party.
 
 #### AP-2.9.1: External Runtime Service Dependency Inventory and Governance
 
@@ -1371,7 +1371,7 @@ It is Level 2 because a program whose application serves no externally hosted cl
 
 - **First-Party/Custom Application Code:** the change sets a reviewer reads adversarially, and the authorization, cryptographic, and trust-boundary logic inside them, are the program's own source.
 
-**Security Impact:** High
+**Security Impact:** Moderate, since penetration testing still reaches authorization logic and trust boundary handling in the fielded system, though not change by change.
 
 #### AP-2.10.1: Adversarial/Red-Team Code Review Process Definition
 
@@ -1483,7 +1483,7 @@ Re-review closure is what distinguishes this from ordinary defect tracking, beca
 - **CI/CD Pipeline:** the build is where the bill of materials is emitted from, capturing the component set the build actually resolved rather than the one a manifest declared.
 - **Database Service:** the retrievable store the generated records are keyed to their artifact digests in, re-correlated from, and distributed to consumers and assessors out of.
 
-**Security Impact:** High
+**Security Impact:** Moderate, because the record informs vulnerability response without itself blocking anything, and the scanning gates enforce against the same components whether or not it exists.
 
 #### AP-2.11.1: Automated SBOM Generation in Build Pipeline
 
@@ -1837,7 +1837,7 @@ Alerting the consuming teams rather than only the platform team is what makes th
 - **Infrastructure-as-Code (IaC):** the templates and their rendered plans this outcome evaluates while the infrastructure is still a text file.
 - **Compute, Storage/Database, Network Infrastructure:** the resource classes those templates provision, whose declared settings the scan measures against the program's approved baselines before a misconfiguration becomes a running resource with data in it.
 
-**Security Impact:** High
+**Security Impact:** Moderate, since the Device and Infrastructure domain's runtime configuration compliance scanning still catches a misconfiguration once it is provisioned.
 
 #### AP-2.15.1: IaC Scanning Tool Integration Into CI Pipeline
 
@@ -1900,7 +1900,7 @@ It is not tagged Automate because rule tuning and deviation adjudication are jud
 - **Container:** the images and their declared runtime configuration that are measured against the adopted benchmark before the image is allowed to ship.
 - **CI/CD Pipeline:** the build the benchmark checks are integrated into, which is where a failing image is stopped.
 
-**Security Impact:** High
+**Security Impact:** Moderate, since the Device and Infrastructure domain's orchestration baseline and the Runtime Security Baseline check at certification still hold the workload to the same benchmark.
 
 #### AP-2.16.1: CIS/Benchmark Hardening Check Integration
 
@@ -1963,7 +1963,7 @@ The record's scope is configuration-benchmark deviations and nothing else, and s
 - **Container:** the workloads those policies ship with, which are refused admission when no policy is attached at all.
 - **Infrastructure-as-Code (IaC):** the version-controlled policy definitions the drift comparison reads, which is what makes a widened flow a reviewable diff rather than a runtime discovery.
 
-**Security Impact:** High
+**Security Impact:** Low, because Network Micro Segmentation enforces the approved communication baseline at runtime regardless of what a workload's declared policy says.
 
 #### AP-2.17.1: Default-Deny Network Policy Validation
 
@@ -2027,7 +2027,7 @@ It is Level 2 because the mandatory obligation is met by the default-deny valida
 - **Infrastructure-as-Code (IaC):** the infrastructure code and security configuration held in the same repositories, carried on the list for the same reason.
 - **Third-Party Dependency (Embedded Library/Package):** the dependency manifests, whose edits change what the build pulls in and are therefore routed for security review alongside the rest.
 
-**Security Impact:** High
+**Security Impact:** Low, because branch protection already requires review of every change and signed pipeline definitions already stop unauthorized pipeline modification.
 
 #### AP-2.18.1: Sensitive File/Path Change Detection Rules
 
@@ -2244,7 +2244,7 @@ It is tagged Automate for the automatic evaluation and item creation; the re-rev
 - **Container:** the disposable runner instances provisioned from a known image for each job and destroyed with their storage when the job ends.
 - **CI/CD Pipeline:** the build system whose scheduling is configured so that no job executes on a runner a previous job has used and no two concurrent jobs can reach each other.
 
-**Security Impact:** High
+**Security Impact:** Moderate, since least-privilege CI access, short-lived CI credentials, and build provenance verification still limit what a persistent foothold on a shared builder can reach or ship.
 
 #### AP-2.21.1: Ephemeral, Containerized Build Runner Provisioning
 
@@ -2378,7 +2378,7 @@ Administrative access to the CI platform is privileged access in the fullest sen
 
 - **CI/CD Pipeline:** the pipeline definitions themselves, which express every gate in this capability as steps and are therefore the shortest route to disabling all of them at once.
 
-**Security Impact:** High
+**Security Impact:** Moderate, since branch protection and sensitive file change detection still route pipeline definition changes through review before they merge.
 
 #### AP-2.23.1: Pipeline-as-Code Signing and Verification
 
@@ -2444,7 +2444,7 @@ Alerts route into the Operate pillar's incident handling rather than to the pipe
 - **CI/CD Pipeline:** the build platform that emits the signed statement of source revision, builder, pipeline definition, and inputs, and the deployment gate that refuses an artifact whose attestation does not match what was expected.
 - **Artifact/Model Registry:** the store the attestation travels with the artifact in, so the provenance can be verified at admission rather than reconstructed.
 
-**Security Impact:** High
+**Security Impact:** Moderate, since image signing and artifact bundle integrity verification still prove an artifact came from the program's build, leaving provenance to prove how it was built.
 
 #### AP-2.24.1: Build Provenance Attestation Generation
 
@@ -2510,7 +2510,7 @@ Expectations are expressed as policy against the specific source repository and 
 - **Cloud Workload/Native Platform Identity:** the workload-bound identity each pipeline run federates as, which is what replaces the stored token.
 - **CI/CD Pipeline:** the build system whose definitions, platform variables, and repository are the places a credential must no longer be written into.
 
-**Security Impact:** High
+**Security Impact:** Moderate, because secret scanning catches credentials written into configuration, and least-privilege scoping bounds what any CI credential can reach.
 
 #### AP-2.25.1: Short-Lived/Ephemeral CI Credential Issuance
 
@@ -2647,7 +2647,7 @@ Approval is conditioned on the receiving environment rather than on the request,
 
 - **First-Party/Custom Application Code:** the deployed application the scanner crawls and attacks over HTTP, and where every confirmed finding is corrected.
 
-**Security Impact:** High
+**Security Impact:** Moderate, since SAST, API security testing, and penetration testing still cover much of the same attack surface from the source and from a human adversary.
 
 #### AP-3.2.1: DAST Tool Integration Into CD Pipeline
 
@@ -2757,7 +2757,7 @@ Triage is not a maturity step the program grows into: dynamic scanners report re
 
 - **First-Party/Custom Application Code:** the application whose controls, settings, and design elements each STIG requirement is mapped to and scored against.
 
-**Security Impact:** High
+**Security Impact:** Moderate, since most of the checklist's technical requirements are also enforced by the scanning, hardening, and runtime baseline gates elsewhere in this domain.
 
 #### AP-3.3.1: ASD STIG Checklist Mapping to Application Controls
 
@@ -2846,7 +2846,7 @@ An accepted deviation is recorded with its justification, approving authority, c
 
 - **API/Interface Contract:** the published schema every test case is generated from and the deployed API surface each case is driven against, including the divergences between the two the testing exists to surface.
 
-**Security Impact:** High
+**Security Impact:** Moderate, since DAST, the WAF's API schema validation, and penetration testing still exercise much of the API surface.
 
 #### AP-3.4.1: API Schema/Contract Security Testing
 
@@ -2960,7 +2960,7 @@ Its relationship to Penetration Testing is coverage rather than duplication, sin
 - **Compute:** the hosts a tester reaches once the application yields, the pivot and escalation paths being exactly the chained weaknesses a scanner is not built to reason about.
 - **Identity Platform:** the authentication and authorization machinery the credential-theft techniques the rules of engagement permit or forbid are exercised against.
 
-**Security Impact:** High
+**Security Impact:** Moderate, since the automated scanning and testing gates cover most individual flaw classes, leaving human testing to reach chained and assumption-level weaknesses.
 
 #### AP-3.5.1: Penetration Test Scoping and Scheduling
 
@@ -3203,7 +3203,7 @@ The report is the evidence artifact an assessor asks for when the control questi
 - **Artifact/Model Registry:** where the bundle's members and the manifest and attestations travelling with them are held between those two points.
 - **Container:** the images that make up the largest share of a bundle's members and whose digests the manifest pins.
 
-**Security Impact:** High
+**Security Impact:** Moderate, since image signing already verifies the container images, leaving this outcome to extend that check to manifests, configuration, and the rest of the bundle.
 
 #### AP-4.2.1: Build-to-Deploy Artifact Hash/Signature Verification
 
@@ -3403,7 +3403,7 @@ Rules are expressed through the engine Policy-as-Code Evaluation deploys rather 
 - **Application/API:** the candidate release the score is bound to and whose promotion the gate either allows or stops.
 - **Compute:** the environment the promotion would deliver that release into, which is what a blocked or accepted decision governs access to.
 
-**Security Impact:** High
+**Security Impact:** High, because it is the one gate with authority to stop a release whose individually passing results add up to more risk than the program agreed to field, and the only place an exception is routed to a named acceptance authority rather than around the pipeline.
 
 #### AP-4.5.1: Risk Scoring Model Definition
 
@@ -3494,7 +3494,7 @@ Acceptances expire and are re-decided rather than inherited by the next release,
 - **Container:** the images a designated prior release is restored from, which the rollback conditions on their signature, attestation, and certification record still being present.
 - **Database Service:** the schema migrations that decide how far back the rollback path actually reaches, since a migration that cannot be reversed bounds the set of releases the environment can be returned to.
 
-**Security Impact:** High
+**Security Impact:** Moderate, because the certification gates still decide what ships, and this outcome limits the impact and duration of a release that later proves unsafe.
 
 #### AP-4.6.1: Verified Rollback Path to a Previously Certified Release
 
@@ -3722,7 +3722,7 @@ Escalation needs a defined trigger written down in advance, since a risk that on
 
 - **First-Party/Custom Application Code:** the fielded application each open STIG finding is scored against and whose correction closes the register entry.
 
-**Security Impact:** High
+**Security Impact:** Moderate, since the tracking record does not itself remediate anything, and the POA&M process still carries each open finding to a milestone.
 
 #### AP-5.2.1: STIG Finding Register and Ongoing ConMon POA&M Linkage
 
@@ -3788,7 +3788,7 @@ Escalation goes to the ISSM as well as the PMO ISSE because a milestone slip on 
 - **Artifact/Model Registry:** the trusted registry every running image is expected to resolve to and the approved-source list the check is made against.
 - **Container:** the deployed workload whose image source is resolved, and where an image arriving from anywhere else is what the report raises.
 
-**Security Impact:** High
+**Security Impact:** Moderate, since signature verification at deploy already refuses an image the program's own build did not sign, leaving this report to catch whatever gets past that check.
 
 #### AP-5.3.1: Trusted Registry Source Validation
 
@@ -4080,7 +4080,7 @@ Access is scoped rather than open, because a complete, current, ranked list of w
 - **API/Interface Contract:** the declared schema the discovered routes are reconciled against, and the enriched inventory record that survives the reconciliation.
 - **Load Balancer/Reverse Proxy/API Gateway:** the telemetry source discovery observes, and the enforcement point the finished inventory is handed to.
 
-**Security Impact:** High
+**Security Impact:** Moderate, since the WAF, external attack surface management, and penetration testing still reach many undeclared endpoints that answer requests.
 
 #### AP-5.7.1: Shadow/Undocumented API Discovery
 
@@ -4146,7 +4146,7 @@ An API whose authentication method is recorded as unknown is not an API with no 
 - **Compute:** the hosts and orchestration platforms holding the secret objects and scheduled job definitions the enumeration reaches.
 - **Application and Service Account Identity:** the non-person credentials the inventory is reconciled against vault issuance records for, and the population an orphaned or idle finding retires from.
 
-**Security Impact:** High
+**Security Impact:** Moderate, because the vault, CI credential management, and secret scanning already keep most credentials controlled, leaving this audit to find what escaped them at runtime.
 
 #### AP-5.8.1: Runtime Secrets Inventory and Usage Audit
 

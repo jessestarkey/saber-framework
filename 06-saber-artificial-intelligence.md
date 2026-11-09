@@ -213,7 +213,7 @@ Carrying the answers forward is what lets Privacy Requirement Derivation from Da
 - **Base/Pretrained Model, Fine-Tuned Model:** both are tagged because the privacy requirements this outcome sets govern training data identically whether the program is training a model from scratch or fine-tuning one it already fields.
 - **Object/File Storage:** the stores holding the training and evaluation corpora the de-identification, masking, and differential privacy requirements are written against.
 
-**Security Impact:** High
+**Security Impact:** Moderate, since the outcome sets requirements that Training Data Privacy Controls and Inference-Time PII Handling enforce, and Privacy-Attack Testing measures what reaches the weights whether or not the requirements were written down.
 
 #### AI-1.2.1: Privacy Requirement Derivation from Data Classification and Regulatory Scope
 
@@ -632,7 +632,7 @@ The criteria are handed to the Validation and Continuous Delivery capability as 
 - **Application/API:** the query and inference interfaces whose reachability determines the extraction and inference surface a completed model has to account for.
 - **Storage/Database:** the training corpus stores whose write paths are the poisoning surface, which the model has to identify along with who can influence them.
 
-**Security Impact:** High
+**Security Impact:** Moderate, because the outcome is an analysis that directs remediation without blocking anything itself, and the validation capability's attack-class suites test the same threat classes whether or not a threat model named them.
 
 #### AI-1.7.1: AI-Specific Threat Taxonomy Adoption
 
@@ -999,7 +999,7 @@ Class distribution deviation is the cheapest of the three signals and the one mo
 - **Object/File Storage:** the raw, pre-transformation repositories and the transformed corpora derived from them.
 - **Identity Lifecycle and Governance:** the named population permitted to work with unredacted records is designated and re-attested here, even though the entitlements themselves are issued and revoked through the Identity domain's lifecycle outcomes.
 
-**Security Impact:** High
+**Security Impact:** Moderate, since the Data domain's access controls already protect the raw stores, and Privacy-Attack Testing and Output Validation stand between a model that memorized records and the field.
 
 #### AI-2.3.1: PII Detection and Redaction/Anonymization in Training Data
 
@@ -1140,7 +1140,7 @@ Experimentation is the exploratory stage that precedes the pipeline, where candi
 - **Self-Hosted Model:** the program-run models research is conducted against inside the bounded workspace, which is what the environment's edge is drawn around.
 - **Base/Pretrained Model, Fine-Tuned Model:** both cited because a workspace provisioned here hosts research against a model in either training state without the environment's isolation and scoping controls distinguishing between them.
 
-**Security Impact:** High
+**Security Impact:** Moderate, since the Network domain's segmentation and the Identity domain's access controls still bound a workspace, and nothing produced inside one reaches the field without passing the signing and certification gates downstream.
 
 #### AI-3.1.1: Isolated/Sandboxed Experimentation Compute Provisioning
 
@@ -1279,7 +1279,7 @@ It is Level 3 because the recording obligation is met by the sibling activity wh
 - **Artifact/Model Registry:** the experimentation artifact store holding each checkpoint alongside its digest, signature, and bound run record, and the promotion boundary at which that binding is verified.
 - **Base/Pretrained Model, Fine-Tuned Model:** both cited because the checkpoint being signed is the program's own output regardless of whether that experimentation started from scratch or continued a fine-tuning line, distinguishing it from Model Provenance and Integrity Verification's externally obtained artifacts.
 
-**Security Impact:** High
+**Security Impact:** Moderate, because an altered checkpoint must still pass Model Artifact Malware/Unsafe-Deserialization Scanning on entry and Training Artifact Signing and the certification gates on its way out, so what this outcome adds is earlier attribution rather than the only integrity check.
 
 #### AI-3.3.1: Reference Model Hashing/Signing at Experiment Checkpoint
 
@@ -1419,7 +1419,7 @@ Development and Continuous Integration is where an approach that survived experi
 - **Self-Hosted Model:** the program-operated models the runner produces, whose protection depends on the environment that trained them carrying no state forward from the last tenant.
 - **Base/Pretrained Model, Fine-Tuned Model:** the runner is provisioned identically whether the job it executes trains a model from scratch or fine-tunes an existing one.
 
-**Security Impact:** High
+**Security Impact:** Moderate, since Least-Privilege Training Infrastructure Access and Training Cluster Network Segmentation and Egress Control already bound what a persistent runner can reach, leaving cross-job residue as the remaining gap.
 
 #### AI-4.1.1: Ephemeral, Containerized Training Runner Provisioning
 
@@ -1629,7 +1629,7 @@ Detection thresholds are set against what a run actually needs to fetch, which i
 - **Self-Hosted Model:** the program-operated models produced by the code under analysis.
 - **Base/Pretrained Model, Fine-Tuned Model:** the scanned training and data-loader code shapes a model regardless of whether the pipeline it drives trains from scratch or fine-tunes an existing checkpoint.
 
-**Security Impact:** High
+**Security Impact:** Moderate, because a defect it misses still runs inside a segmented cluster under scoped credentials, the same reasoning that applies to static analysis of application code.
 
 #### AI-4.4.1: SAST Tool Integration Into Training Pipeline
 
@@ -1694,7 +1694,7 @@ The accepted-finding baseline is versioned with the ruleset so that an accepted 
 - **Self-Hosted Model:** the program-operated models whose training corpus a committed credential would expose.
 - **Base/Pretrained Model, Fine-Tuned Model:** the training repositories scanned here feed a pipeline that trains from scratch or fine-tunes indistinguishably from a secret-scanning standpoint.
 
-**Security Impact:** High
+**Security Impact:** Moderate, since Training Credential Secrets Management issues short-lived, workload-bound credentials in place of durable ones, so a committed secret is the exception this outcome catches rather than the only barrier.
 
 #### AI-4.5.1: Secret Scanning Tool Integration Into Training Pipeline
 
@@ -1757,7 +1757,7 @@ The accepted-finding baseline is versioned with the ruleset so that an accepted 
 - **Self-Hosted Model:** the program-operated models built by a pipeline running on the scanned stack.
 - **Base/Pretrained Model, Fine-Tuned Model:** the pinned framework and library versions scanned here are the same regardless of whether the environment is training a model from scratch or fine-tuning an existing one.
 
-**Security Impact:** High
+**Security Impact:** Moderate, because a vulnerable framework version still runs inside an ephemeral, segmented runner with no route into fielded systems, the same reasoning that applies to dependency scanning of application code.
 
 #### AI-4.6.1: AI Framework/Library Dependency Scanning Integration
 
@@ -1891,7 +1891,7 @@ Refusal is the default rather than a warning an engineer can acknowledge, and a 
 - **Self-Hosted Model:** the program-operated models trained on whatever the templates provision, and exposed by a misconfiguration that reaches every environment the template is applied to.
 - **Base/Pretrained Model, Fine-Tuned Model:** the infrastructure templates scanned here provision the same clusters and stores regardless of whether the runs they host train from scratch or fine-tune.
 
-**Security Impact:** High
+**Security Impact:** Moderate, since a misconfiguration that gets past the scan is still visible to Privileged Config Change Alerting and to the infrastructure baseline checks other domains own.
 
 #### AI-4.8.1: IaC Scanning Tool Integration for Training Infrastructure
 
@@ -2023,7 +2023,7 @@ A crash reproducible from a file an approved dataset source could plausibly deli
 - **Self-Hosted Model:** the program-operated models an unauthorized registration or mount operation would let a caller alter or read.
 - **Base/Pretrained Model, Fine-Tuned Model:** the control-plane operations tested here, job submission and dataset mount among them, are exercised identically whether the job being submitted trains a model from scratch or fine-tunes an existing one.
 
-**Security Impact:** High
+**Security Impact:** Moderate, because the outcome checks authorization that Least-Privilege Training Infrastructure Access enforces, rather than holding the enforcement itself.
 
 #### AI-4.10.1: Pipeline API/Interface Security Test Integration
 
@@ -2362,7 +2362,7 @@ Binding the signature to the run record is what makes verification useful to the
 - **Object/File Storage:** the store holding the manifests keyed to the artifact digests they describe and indexed for the reverse component query.
 - **Base/Pretrained Model, Fine-Tuned Model:** the manifest emitted here records the base checkpoint and hyperparameters a run consumed regardless of whether that run trained from scratch or fine-tuned.
 
-**Security Impact:** High
+**Security Impact:** Moderate, because the outcome blocks nothing on its own and its value comes during impact analysis, the same reasoning that applies to application SBOM Generation and Enrichment.
 
 #### AI-4.15.1: Automated AI-BOM Generation
 
@@ -2498,7 +2498,7 @@ The review is a targeted look at the sequences the outcome names rather than a r
 - **Object/File Storage, Artifact/Model Registry:** the artifact store and registry policies deciding what a run may read and publish, changed through that same control plane.
 - **Self-Hosted Model:** the program-operated models an adversary reaches indirectly, by arranging for the pipeline to produce them differently rather than by attacking a model at all.
 
-**Security Impact:** High
+**Security Impact:** Moderate, since Least-Privilege Training Infrastructure Access is the preventive control on the platform's control plane, and this outcome detects the changes that get past it.
 
 #### AI-4.17.1: Privileged Training-Config Change Detection Rules
 
@@ -3095,7 +3095,7 @@ A recovered record is a disclosure event and not only a test result: it is handl
 - **Application/API:** the serving scaffolding, retrieval corpora, and tool integrations named in scope for each exercise, which are as much of the target as the weights are.
 - **Compute:** the hosting the deployed configuration runs on, which the rules of engagement have to bound as much as the model's interfaces.
 
-**Security Impact:** High
+**Security Impact:** Moderate, since each attack class it combines is already measured on its own by the capability's automated suites, and what this outcome adds is the combined attack that no suite builds.
 
 #### AI-5.7.1: Red Team Exercise Scoping and Scheduling
 
@@ -3231,7 +3231,7 @@ Certification to Field converts the evidence the preceding capabilities produced
 - **AI/ML System:** the candidate model version and the consolidated validation evidence produced about it, which is what the report describes and what the recorded decision is bound to.
 - **Application/API:** the fielded application the certified model is permitted to serve behind, whose permitted uses a certify-with-conditions decision bounds.
 
-**Security Impact:** High because this outcome closes an acknowledged framework gap with no other claimant anywhere in the outline, and because the certification decisions the rest of this capability makes all rest on evidence whose completeness nothing else checks.
+**Security Impact:** High, because it is the evidence-completeness check every certification decision in this capability rests on, and a model certified on an incomplete record is fielded on claims no one verified.
 
 #### AI-6.1.1: Validation Report Completeness/Accuracy Review
 
@@ -3362,7 +3362,7 @@ Where the card is accepted with a caveat the caveat becomes a condition on the r
 - **Application/API:** the deployed configuration the exercise was run against, including the interfaces a closure by compensating control is enforced at.
 - **Compute:** the serving infrastructure the exercise reached, which is where a finding closed at the serving layer rather than by a change to the model has to be measured.
 
-**Security Impact:** High because red team findings are, by construction, the ones no automated suite in the preceding capability generated, so an unremediated finding fielded without a decision has no compensating coverage anywhere in the framework.
+**Security Impact:** Moderate, since Deployment Risk Threshold Evaluation already folds open red team findings into the score that gates promotion, so a finding that was never signed off still counts against the candidate.
 
 #### AI-6.3.1: Red-Team Finding Remediation Verification
 
@@ -3811,7 +3811,7 @@ Continuous Training governs what happens to a model after it has been fielded, w
 - **Fine-Tuned Model:** added because this outcome assesses and patches the infrastructure of a pipeline that exists solely to retrain an already-fielded model, so the candidate it produces each cycle is by definition further trained beyond its base or foundation pretraining rather than a base checkpoint.
 - **Storage/Database:** the registry and feature-store integrations that sit in the pipeline's execution path and carry known flaws of their own between cycles.
 
-**Security Impact:** High
+**Security Impact:** Moderate, because a stale component still sits inside the segmented, least-privilege retraining infrastructure, and Retraining Pipeline Integrity Verification catches any alteration it enables.
 
 #### AI-7.1.1: Scheduled Retraining Pipeline Vulnerability Assessment
 
@@ -3949,7 +3949,7 @@ Distributional movement is ambiguous by nature, since genuine drift produces the
 - **Fine-Tuned Model:** added because every candidate this environment evaluates is the product of a retraining cycle acting on an already-fielded model, never a base checkpoint or an initial from-scratch build.
 - **Identity Lifecycle and Governance:** the entitlements scoping the evaluation environment's identity and withholding the evaluation partitions from training identities are issued, revoked, and re-attested through the Identity domain's lifecycle outcomes rather than through a mechanism built here.
 
-**Security Impact:** High
+**Security Impact:** Moderate, since Model Artifact Malware/Unsafe-Deserialization Scanning and Training Artifact Signing have already screened the candidate before it runs, and the Data domain's access controls protect the held-out partition on their own.
 
 #### AI-7.3.1: Isolated Evaluation Environment Provisioning
 
@@ -4018,7 +4018,7 @@ Retraining makes that second half harder to sustain than it is for a one-time bu
 - **Storage/Database:** the retraining stores each admitted record is written to, carrying its bound submitter identity and originating inference session.
 - **Identity Platform:** the registration and authentication of submitters resolves against the Identity domain's existing paths rather than a credential store built here.
 
-**Security Impact:** High
+**Security Impact:** Moderate, since Retraining Data Integrity Checks screens every record's contents and the accumulated set for coordinated campaigns, whoever submitted it.
 
 #### AI-7.4.1: Feedback Submitter Identity/Provenance Authentication
 
@@ -4184,7 +4184,7 @@ A cumulative per-principal query budget over the model's service life is the che
 - **Compute:** the serving capacity the ceiling exists to protect, which an unbounded generative request consumes at orders of magnitude the surrounding API estate never sees.
 - **Application and Service Account Identity:** the authenticated principals the quota is counted against, since a limit keyed to anything other than the caller's identity either throttles a whole shared-gateway population or exempts all of it.
 
-**Security Impact:** High
+**Security Impact:** Moderate, because the exposure is availability rather than confidentiality or integrity, and Input Validation and the network layer's own denial-of-service protections provide partial coverage.
 
 #### AI-8.2.1: API Rate Limiting and Quota Enforcement
 
@@ -4457,7 +4457,7 @@ It is tagged Automate for the tool-driven reconstruction runs and Level 3 becaus
 - **Application/API, AI Interface/Inference Endpoint:** the serving boundary where the request is checked against the deployed model version's declared contract and rejected rather than coerced.
 - **Compute:** the serving capacity the payload bounds protect, an oversized context, a deeply nested or compressed body, or an uncapped generation length being consumed there before any validation downstream would see it.
 
-**Security Impact:** High
+**Security Impact:** Moderate, since the semantic threats to a model are handled by Content Filtering, Prompt Injection Testing, and Output Validation, and what this outcome rejects is structural malformation and resource-exhaustion payloads that API Abuse Protection also bounds.
 
 #### AI-8.5.1: Input Schema/Type Validation
 
@@ -4684,7 +4684,7 @@ Network egress policy and mounted filesystem scope are what have to be defined p
 - **Application/API, AI Interface/Inference Endpoint:** the request path where detection and redaction run before the prompt reaches the model or leaves the boundary for a vendor-hosted API.
 - **Storage/Database:** the inference logs, traces, and telemetry stores the minimization decision governs and the DMP's retention and disposition schedule is enforced against.
 
-**Security Impact:** High
+**Security Impact:** Moderate, since inference logs inherit the audit store's access controls and retention schedule, and Output Validation screens what leaves the boundary, so the gap this outcome closes is minimization rather than an uncompensated disclosure path.
 
 #### AI-8.8.1: Input-Side PII Detection and Redaction
 

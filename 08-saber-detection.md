@@ -27,7 +27,7 @@ Intelligent Detection Systems is the analytic layer the Detection domain's openi
 - **Database Service, Object/File Storage:** the managed data services whose provider-operated detection is enabled and tuned alongside the compute surface.
 - **Directory/Platform Core Infrastructure:** the platform control plane whose activity the native detection engines reason over.
 
-**Security Impact:** High
+**Security Impact:** Moderate, since correlated threat detection and the SIEM still reason over the same telemetry when native detection services are switched off, though with less provider-maintained content.
 
 #### DE-1.1.1: Platform-Native Detection Service Enablement and Tuning
 
@@ -627,7 +627,7 @@ The handoff runs to the Operate pillar's Response domain, which owns the inciden
 - **Device/Workstation:** the workstation activity contributing the timing, source, and volume signals a profile is built from.
 - **Application/API, Database Service, Object/File Storage:** the application and data surfaces whose access records show a principal reaching further, faster, or later than its own history and its peer group would predict.
 
-**Security Impact:** High
+**Security Impact:** Moderate, because an authorized account misused at unusual scale is harder to catch without it, while user activity monitoring, DLP, and identity threat detection give partial coverage of the same insider.
 
 #### DE-1.6.1: Behavioral Baseline Profiling
 
@@ -721,7 +721,7 @@ What may be collected about an individual, who may see it, and what standard sub
 - **Intrusion Detection/Prevention System (IDPS):** the tap and SPAN-fed sensor fleet this outcome deploys, maintains rule sets for, and operates in detection-only mode.
 - **OT/ICS Device:** the process-network equipment whose normalized telemetry the OT detection content is authored against, read rather than touched.
 
-**Security Impact:** High
+**Security Impact:** Moderate, since internal traffic goes unwatched without sensors, but host and endpoint detection, network flow and firewall logging, and correlated analytics give partial coverage of lateral movement.
 
 #### DE-1.7.1: Network Intrusion Detection System (NIDS) Deployment
 
@@ -1003,7 +1003,7 @@ The trend is what makes the score worth computing, since an absolute posture num
 - **Managed Device (Laptop/Desktop), Virtual Desktop Infrastructure (VDI), Privileged Access Workstation (PAW):** the classified endpoints the monitoring agent runs on and whose sessions it captures.
 - **Security Information and Event Management (SIEM) Platform:** where captured activity is correlated with the program's other telemetry, unless policy requires it to be held in a separate repository with narrower access.
 
-**Security Impact:** High, since user activity monitoring is required on classified national security systems, and without it the insider who moves information off the system does so with no record anyone can review.
+**Security Impact:** High, since an insider is authorized for everything they touch on a classified system, and without it the insider who moves information off the system does so with no record anyone can review.
 
 #### DE-1.9.1: User Activity Monitoring Deployment on Classified Endpoints
 
@@ -1464,7 +1464,7 @@ What this check can establish is that the setting is present and pointed somewhe
 - **Artifact/Model Registry:** cited on the strength of Container Image Tracking alone, the registry being a distinct surface from the CI/CD pipeline that produces the images and from the clusters that run them, and the coverage-enforcement and automation activities extend to it while the two runtime activities do not.
 - **CI/CD Pipeline, Infrastructure-as-Code (IaC):** the expression and delivery path Container and Orchestration Logging Automation uses so a newly created cluster or registry inherits its audit configuration at provisioning rather than acquiring it afterward.
 
-**Security Impact:** High
+**Security Impact:** Moderate, because cluster API and runtime activity goes unrecorded without it, while host logging beneath the nodes and control-plane logging around the cluster partially reconstruct that activity.
 
 #### DE-2.3.1: Kubernetes Control Plane Logging
 
@@ -1608,7 +1608,7 @@ What this check can establish is that the setting is present and pointed somewhe
 - **Load Balancer/Reverse Proxy/API Gateway:** cited on the strength of API Gateway Operations Monitoring alone, the gateway being an edge listener the program configures rather than application code it writes.
 - **AI/ML System:** cited on the strength of Agentic AI Tool-Call and Action Logging alone, the AI Agent sub-value being the tool-calling loop instrumented for its own record class rather than the application code that hosts it.
 
-**Security Impact:** High
+**Security Impact:** Moderate, since the application's own record of principal, authorization decision, and transaction is lost, but identity, data-service, edge, and host records still reconstruct much of a request.
 
 #### DE-2.4.1: Web Application Activities Logging
 
@@ -1919,7 +1919,7 @@ Agent health and tamper events are worth forwarding above the detections themsel
 - **Network Infrastructure:** cited at the parent level rather than its Web Application Firewall sub-value, since Layer 7 Attack Attempt Capturing's scope extends beyond the WAF to protocol abuse, bot signatures, and request smuggling the edge tier observes by mechanisms other than the WAF's own rule matching, so no single sub-value describes the full edge-tier record set.
 - **Application/API:** the API tier whose quota rejections, enumeration patterns, and repeated authorization failures API Abuse Tracking records.
 
-**Security Impact:** High
+**Security Impact:** Moderate, because rejected attack traffic and edge-observed abuse go unrecorded without it, while application, network, and API records still capture what reached the services behind the edge.
 
 #### DE-2.6.1: Web Application Attack Monitoring
 
@@ -2013,7 +2013,7 @@ Repeated authorization failures attributable to one caller are the highest-value
 - **Load Balancer/Reverse Proxy/API Gateway:** cited on the strength of Network Event Correlation alone, that activity stitching proxy records into the connection account alongside the flow, firewall, and resolver sources its siblings generate.
 - **Network Telemetry/Monitoring Platform:** the platform these records are carried on and the conversation-level analytics Network Traffic Flow Analytics publishes from, consumed here rather than established here.
 
-**Security Impact:** High
+**Security Impact:** Moderate, since movement across the fabric goes unrecorded without it, but host and endpoint logging and network intrusion detection still give partial coverage of lateral movement and command-and-control traffic.
 
 #### DE-2.7.1: Network Flow Logs Capturing
 
@@ -2154,7 +2154,7 @@ It stops deliberately at describing what is normal, the decision about what is m
 - **OT/ICS Passive Network Monitoring:** the taps and sensors the Device and Infrastructure domain's OT/Legacy Passive Protocol-Aware Discovery placed, which collection reuses rather than introducing new devices onto a segment whose fully enumerated asset inventory is itself a control.
 - **Virtual Machine/Server:** the terminal server or scheduled-export host the translation activity depends on as an intermediary; that intermediary is the only general-purpose compute this outcome touches, and the other two activities do not reach it.
 
-**Security Impact:** High
+**Security Impact:** Moderate, because the gap is limited to the OT and legacy estate, where passive network anomaly detection and the surrounding IT-side records give partial coverage.
 
 #### DE-2.8.1: OT/Legacy Protocol Telemetry Collection
 
@@ -2425,7 +2425,7 @@ Where the assistant is a model the program hosts rather than a feature the platf
 - **Backup/Archive Repository:** the cold and archive tiers the long-term periods are enforced on and the restore-and-read path AU-11(1) is demonstrated through.
 - **Analytics/Warehouse Service:** the downstream destinations External Forwarding delivers to, such as the program's data lake, whose own retention has to be confirmed before the forward counts against any obligation.
 
-**Security Impact:** High
+**Security Impact:** Moderate, since records deleted before an investigation needs them cannot be recovered, but platform default retention and external forwarding still keep a partial window of history.
 
 #### DE-3.2.1: Tiered Storage Routing
 

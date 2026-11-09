@@ -27,7 +27,7 @@ Network Management and Segmentation establishes how the network is centrally gov
 - **Routing/Switching Fabric:** the routers and switches whose routing baseline is defined, centrally applied, and checked for drift by this outcome's activities.
 - **Network Firewall:** the firewalls whose approved ruleset is documented, enforced from the central control point, and measured against that baseline by the same activities.
 
-**Security Impact:** High
+**Security Impact:** Moderate, since each firewall and router still enforces its own rules without central management, and what this outcome adds is consistency, drift detection, and change governance across them.
 
 #### NE-1.1.1: Centralized Policy Enforcement
 
@@ -229,7 +229,7 @@ It is event-driven because the disposition is revisited as segments are added an
 - **OT/ICS Device:** the industrial and legacy equipment where cleartext protocols concentrate, and where a flow that cannot be retired is constrained instead by Compensating Controls Implementation.
 - **Application/API:** the application-layer services whose transport falls back to a deprecated SSL or TLS version and must be moved onto the secure equivalent.
 
-**Security Impact:** High
+**Security Impact:** Moderate, since segmentation limits who can sit on the path of a cleartext protocol, and encryption of data in transit owned elsewhere covers the most sensitive flows.
 
 #### NE-1.3.1: Insecure Protocol Discovery
 
@@ -424,7 +424,7 @@ It is the standing isolated network itself rather than a pipeline-integrated sca
 - **Segmentation Policy:** the approved-flow baseline, the allow and deny ruleset derived from it, and the security grouping model the rules are written against.
 - **Application/API:** the application-to-application communication Communication Requirements Mapping records and the application-tier grouping Workload/Application-Based Security Grouping builds the ruleset around.
 
-**Security Impact:** High
+**Security Impact:** Moderate, since Network Macro Segmentation already forces lateral movement between workload classes across an enforced boundary, leaving this outcome to close movement inside a segment.
 
 #### NE-1.5.1: Communication Requirements Mapping
 
@@ -731,7 +731,7 @@ It is tagged Automate because tool-driven segmentation testing exercises the zon
 - **Network Access Control (NAC):** cited rather than the bare Network Infrastructure parent because the outcome's entire network-infrastructure scope, port authentication, posture-gated admission, the OT/legacy fallback path, and admission-triggered quarantine, is exactly the edge admission-control function that sub-value names, with none of the outcome's activities touching routing, switching, firewall, or any other Network Infrastructure sub-value.
 - **Device/Workstation, OT/ICS Device:** kept at the parent level because the admitted device population spans multiple sub-values under each (managed endpoints and mobile devices behind a wired port for Device/Workstation, industrial controllers and unpatchable legacy IT for OT/ICS Device) rather than concentrating in one.
 
-**Security Impact:** High
+**Security Impact:** Moderate, because physical access controls on the facility and authentication at every host and service still stand between an unadmitted device and anything it could reach.
 
 #### NE-1.7.1: 802.1X Port-Based Authentication Deployment
 
@@ -939,7 +939,7 @@ Network Boundary Security is the layered perimeter standing between the segments
 - **Routing/Switching Fabric:** the circuit termination and the routers whose external adjacencies, prefix filters, and route origin authorizations Routing Protocol and Control Plane Protection governs.
 - **Serverless/Platform Service, Storage/Database:** the provider-managed services the three private-endpoint activities project into the program's address space, which is why the bare Compute parent is not cited, no virtual machine, container, orchestration control plane, or cryptographic hardware scope being touched here. The two network-side values apply only to the circuit and routing activities and these two service-side values only to the private-endpoint activities, so no single activity spans the whole list.
 
-**Security Impact:** High
+**Security Impact:** Moderate, since a managed service left on a public path is still guarded by its own native firewall and by identity-based authentication, though its exposure is materially wider.
 
 #### NE-2.1.1: Private Network Endpoint Deployment
 
@@ -1067,7 +1067,7 @@ It is the standing control-plane configuration itself rather than a pipeline-int
 - **Managed Service Network Integration, Serverless/Platform Service, Storage/Database:** the provider-managed compute and data services injected or delegated into the program's virtual network and whose permitted functions, ports, protocols, and destinations are then configured.
 - **Load Balancer/Reverse Proxy/API Gateway:** the request-path edge Load Balancer and Edge Listener Configuration governs, a value carried by that one activity alone. The Application/API parent is not cited beside it: no activity here touches application code, a declared interface contract, or the pipeline that ships either, the listener's own exposed surface rather than the application behind it being what this outcome decides.
 
-**Security Impact:** High
+**Security Impact:** Moderate, since a managed service outside the virtual network still sits behind Private Connectivity and its native firewall, and loses only the program's shared routing and inspection.
 
 #### NE-2.2.1: Service Virtual Network Deployments
 
@@ -1179,7 +1179,7 @@ It is Process rather than Technical because the judgment is the system owner's c
 - **Database Service, Object/File Storage, Secrets Vault, Message Queue/Event Stream:** the storage account, database, key vault, and messaging-service firewalls the outcome is written about, each a service class whose own resource firewall is configured here.
 - **Serverless/Platform Service:** the managed platform and serverless offerings that expose the same resource-level control. The bare Compute parent is not cited, since a virtual machine's or container host's own edge is Device and Infrastructure's Host Firewalls under its SC-7(12) claim rather than a service-native firewall, and the Application/API parent is not cited either, no activity here reaching application code or a declared interface contract.
 
-**Security Impact:** High
+**Security Impact:** Moderate, since Private Connectivity and identity-based authentication already constrain who can reach a service, leaving the native firewall as a further boundary at the resource itself.
 
 #### NE-2.3.1: Service Native Firewall Capability Enablement
 
@@ -1456,7 +1456,7 @@ SC-8 is not claimed here because the activity terminates and inspects TLS rather
 - **DDoS Protection:** the network- and application-layer mitigation services, the attack and utilization monitoring built on them, and the egress rate, storm-control, and source-address filtering this outcome configures.
 - **Application/API:** the HTTP and HTTPS endpoints Application Layer DDoS Protection defends against the request floods that stay below the volumetric threshold.
 
-**Security Impact:** High
+**Security Impact:** Moderate, because its absence threatens availability rather than confidentiality or integrity, and at IL5 and above the designated access point in front of the enclave absorbs much of the volumetric threat.
 
 #### NE-2.5.1: Network Layer DDoS Protection
 
@@ -1573,7 +1573,7 @@ It is the standing rate and storm enforcement itself rather than a pipeline-inte
 - **First-Party/Custom Application Code, Self-Hosted Third-Party Application (COTS):** the program-written and vendor-supplied web applications the policies front, including the enclave's own ticketing, wiki, and console services On-Premises Reverse-Proxy WAF Deployment protects.
 - **API/Interface Contract:** the declared schema API Protection Policy and Schema Validation holds requests to and the runtime interface record API Gateway Runtime Policy Enforcement admits against, a value applying to those two activities alone. These three sit below the Application/API parent, which the outcome reaches only part of: nothing here touches an embedded third-party dependency, client-side code, a third-party runtime service, infrastructure-as-code, or the CI/CD pipeline, so those sub-values are excluded.
 
-**Security Impact:** High
+**Security Impact:** Moderate, since the secure coding, SAST, DAST, and API testing outcomes remove most exploitable flaws before release, leaving the WAF to filter what slips past them.
 
 #### NE-2.6.1: WAF Service Selection
 
@@ -2080,7 +2080,7 @@ It is tagged Automate because continuous, tool-driven comparison of live signal-
 - **OT/ICS Device:** cited at the parent level for the control and legacy estate whose telemetry leaves through the gateway.
 - **Virtual Machine/Server:** the transmit-side and receive-side proxy tier that reassembles the protocols crossing the diode and, in One-Way Enclave Telemetry and Audit Export, buffers, sequences, and replays the exported records. Compute is cited at that sub-value rather than at the parent because no container, orchestration control plane, serverless service, cryptographic hardware, or account boundary is in scope here.
 
-**Security Impact:** High
+**Security Impact:** Moderate, since a stateful firewall rule still enforces direction on the same boundary, and the diode adds a physical guarantee against that rule being misconfigured or bypassed.
 
 #### NE-2.9.1: Gateway Placement and Boundary Identification
 
@@ -2393,7 +2393,7 @@ The manual path is slower and depends on individual diligence in a way the accre
 - **Industrial Controller/SCADA:** the controllers, supervisory systems, and their communicating peers whose sanctioned function codes are enumerated and whose unsanctioned writes, program downloads, and device-mode changes are dropped at the conduit.
 - **Industrial Protocol Filtering (OT DPI):** the inline inspection engine itself, its protocol parsers, the allow-list rules it enforces, and the tuning that keeps those rules accurate against observed process behavior.
 
-**Security Impact:** High
+**Security Impact:** Moderate, since conduit allow-listing already confines which sources may reach each OT asset, leaving this outcome to judge the specific command a permitted source sends.
 
 #### NE-2.11.1: Protocol-Aware DPI Deployment
 
@@ -2505,7 +2505,7 @@ It is not tagged Automate because the tuning judgment belongs to engineers who u
 - **Compute:** the hosts and platform services exposing a registered port or protocol across a boundary, likewise spanning the category rather than one sub-value.
 - **OT/ICS Device:** the control and legacy estate whose boundary-crossing industrial protocols are registered entries, the registration covering the conduit crossing rather than the services running on the device itself.
 
-**Security Impact:** High
+**Security Impact:** Moderate, because the firewalls and gateways enforce the boundary whether or not the matrix exists, and what the register adds is the justification and validation that keep that enforcement honest.
 
 #### NE-2.12.1: PPSM Registration and CAL (category assurance list) Alignment
 
@@ -2720,7 +2720,7 @@ Network Visibility supplies the telemetry and detection layer that watches what 
 
 - **Network Telemetry/Monitoring Platform:** the central platform that collects and analyzes flow logs, device logs, and traffic metadata, together with the posture dashboard rendered from what it and the domain's enforcement outcomes report.
 
-**Security Impact:** High
+**Security Impact:** Moderate, since the Detection domain's central log collection still receives network telemetry, and this outcome's added value is network-specific analysis and a unified posture view.
 
 #### NE-3.1.1: Centralized Network Telemetry and Analytics Platform
 
@@ -2786,7 +2786,7 @@ It is Level 2 because the mandatory verify obligation those inputs discharge is 
 - **Intrusion Detection/Prevention System (IDPS):** the detection engine, its signature content, its alert or drop disposition, and the on-premises sensors.
 - **Network Firewall:** the hub firewall whose licensed advanced threat protection tier Cloud-Native Firewall Advanced Threat Protection Deployment activates, a value applying to that one activity rather than to the sensor, selection, mode, and tuning activities beside it. Neither the Compute nor the Application/API parent is cited: signature matching on network flows inspects the traffic reaching a host or an application without configuring either, host malicious-code protection being the Device and Infrastructure domain's and the application-layer request surface the sibling capability's Web Application Firewall.
 
-**Security Impact:** High
+**Security Impact:** Moderate, because the network firewall, WAF, and host-based endpoint protection each still stop or detect much of what a signature match would catch.
 
 #### NE-3.2.1: Cloud-Native Firewall Advanced Threat Protection Deployment
 
@@ -2918,7 +2918,7 @@ It is not tagged Automate because deciding whether a match reflects legitimate a
 - **DNS Infrastructure:** the managed resolvers, the authoritative zones the program signs and delegates, and the DNS firewall rule set those resolvers answer under.
 - **Compute, Device/Workstation, Application/API:** the servers, end-user devices, and application services whose resolution is pointed at the approved resolver and held to the validation posture and bypass prohibition the deployment standard sets.
 
-**Security Impact:** High
+**Security Impact:** Moderate, since TLS certificate validation still exposes most redirection a hostile resolver would attempt, though resolution integrity underlies a great deal of other traffic.
 
 #### NE-3.3.1: Managed DNS Service Selection
 
@@ -3027,7 +3027,7 @@ It is event-driven because the standard is revised as resolver capability and tr
 - **DNS Infrastructure:** the private zones, their network links, and the redundant local resolvers an enclave's restricted resolution is built from.
 - **Compute, Storage/Database, Application/API:** the internal hosts, private-endpoint-fronted data services, and application services whose names these zones answer for, so a client reaches a private address rather than a public one.
 
-**Security Impact:** High
+**Security Impact:** Moderate, since disabling each service's public network path under Private Connectivity keeps a misresolved name from reaching a public endpoint at all.
 
 #### NE-3.4.1: Managed Private DNS for Private Resolution
 
@@ -3114,7 +3114,7 @@ It is event-driven because the resolver configuration is revised as the enclave'
 - **DNS Infrastructure:** the resolvers the threat-protection feed is attached to, the query telemetry read for abuse, and the authoritative and private zones reconciled against the resources their records point at.
 - **Compute, Device/Workstation, Application/API:** the servers, end-user devices, and application services whose queries are held to the feed's refusal decision and whose behavior a tunneling, beaconing, or exfiltration detection is attributed to.
 
-**Security Impact:** High
+**Security Impact:** Low, because egress firewall policy, URL filtering, and IDPS already constrain and inspect the outbound traffic a malicious domain or DNS tunnel depends on.
 
 #### NE-3.5.1: Managed DNS Threat Protection
 
@@ -3202,7 +3202,7 @@ It is tagged Automate because reconciling a zone's records against live resource
 - **Self-Hosted Third-Party Application (COTS):** the mail transfer agent and mailbox store, a complete self-hosted software product the program deploys and operates as-is. No dedicated messaging-service sub-value exists elsewhere in the Affected Components taxonomy, so this is the closest true fit rather than a forced generic Network Infrastructure citation.
 - **Virtual Desktop Infrastructure (VDI):** the client tier the distributed team reaches the service through in the scenario this outcome is written for, the consuming endpoint rather than the mail platform itself, the same distinction Trusted DNS Service draws when it cites the endpoints that consume resolution separately from the resolver.
 
-**Security Impact:** Moderate rather than the High its sibling DNS outcomes carry, because host-based Malicious Code Protection still catches attachment-borne malware on execution, the Data domain's DLP still watches the egress path, and Identity's authentication controls still bound the blast radius of a phished credential. The gap this outcome closes is real once a program takes on running its own mail service, but it is not the sole layer standing between a phishing email and compromise.
+**Security Impact:** Moderate, because host-based Malicious Code Protection still catches attachment-borne malware on execution, the Data domain's DLP still watches the egress path, and Identity's authentication controls still bound the blast radius of a phished credential. The gap this outcome closes is real once a program takes on running its own mail service, but it is not the sole layer standing between a phishing email and compromise.
 
 #### NE-3.6.1: Email Platform Selection and Deployment
 
@@ -3447,7 +3447,7 @@ It is Process rather than Technical because the work is ownership assignment and
 - **OT/ICS Passive Network Monitoring:** the taps and sensor platform the profiling, tuning, and alerting all run on, reused from OT/Legacy Passive Protocol-Aware Discovery rather than newly placed.
 - **Device/Workstation:** the control-room and security operations consoles the anomaly alerts are delivered to for human disposition.
 
-**Security Impact:** High
+**Security Impact:** Moderate, since conduit allow-listing and industrial protocol filtering already prevent most unauthorized OT traffic, leaving this outcome to detect what those preventive layers miss.
 
 #### NE-3.8.1: Passive Network Baseline Profiling
 

@@ -170,7 +170,7 @@ Because it queries records those activities already produce and stands up no col
 - **OT/ICS Device:** the industrial control and legacy devices Industrial Protocol-Aware Asset Fingerprinting identifies from their communication patterns and Passive Discovery-to-Inventory Reconciliation lands in the shared inventory record.
 - **OT/ICS Passive Network Monitoring:** the taps and sensors Passive Sensor/Tap Deployment fields, and whose segment and conduit coverage Discovery Coverage Validation Across OT Segments/Conduits proves complete, are exactly this monitoring infrastructure.
 
-**Security Impact:** High
+**Security Impact:** Moderate, since OT segmentation and monitoring of the conduits partly contain an OT asset the inventory does not know about.
 
 #### DI-1.2.1: Passive Sensor/Tap Deployment
 
@@ -371,7 +371,7 @@ In cloud environments this is typically native tag policy applied as policy-as-c
 - **Identity Lifecycle and Governance:** Security Organization Permissions grants, scopes, and re-reviews the security organization's read and audit rights across the asset-management tooling, which is an access grant governed on the identity plane rather than configured per tool.
 - **Application/API:** the inventory, discovery, and tagging systems the security organization is granted into, and the interfaces through which Operational Security Integration feeds their data to SOC monitoring, vulnerability management, and incident response.
 
-**Security Impact:** Moderate
+**Security Impact:** Low, since security operations still see endpoints and workloads through EDR and centralized logging without direct access to the asset tooling.
 
 #### DI-1.4.1: Security Organization Permissions
 
@@ -435,7 +435,7 @@ Asset Lifecycle governs an asset from the moment it is provisioned through every
 - **Compute, Storage/Database, Network Infrastructure:** the resource classes Secure-By-Default Provisioning creates with secure configuration settings already applied and that Provisioning Approval Workflows reviews before deployment.
 - **Infrastructure-as-Code (IaC):** the provisioning templates and modules are where the secure defaults are actually encoded, so the code that creates a resource is as much in scope as the resource itself.
 
-**Security Impact:** High
+**Security Impact:** Moderate, since a resource deployed without secure defaults is still measured against its baseline and flagged by configuration drift monitoring.
 
 #### DI-2.1.1: Secure-By-Default Provisioning
 
@@ -501,7 +501,7 @@ The secure defaults it enforces are the design decision documented in the CMP; t
 - **Compute, Storage/Database:** the provisioned resource classes whose every post-provisioning modification is routed through this outcome's approval, risk assessment, testing, and validation steps.
 - **Application/API:** platform-service and application configuration changes follow the same change path and are validated against the same secure baseline once implemented.
 
-**Security Impact:** High
+**Security Impact:** Moderate, since post-change drift monitoring against the secure baselines catches an unauthorized or unsafe change after the fact.
 
 #### DI-2.2.1: Change Approval Workflow
 
@@ -641,7 +641,7 @@ The retrospective review it requires reuses the same Change Approval Workflow an
 - **Compute, Storage/Database, Network Infrastructure, Application/API:** the provisioned resource classes Secure Decommissioning Procedures sanitizes, deallocates, and strips of access on retirement, and that Orphaned Resource Detection scans the inventory for once they have outlived an owner, purpose, or justification.
 - **OT/ICS Device:** reached by End-of-Life and End-of-Support Refresh Planning alone, which forecasts vendor end-of-support dates across OT and legacy equipment as well as the IT estate; the sanitization and orphan-detection activities do not extend to that asset class.
 
-**Security Impact:** High
+**Security Impact:** Moderate, since the Data domain's media sanitization procedures and the Identity domain's deprovisioning partly cover the residual data and access a retired resource could otherwise keep.
 
 #### DI-2.3.1: Secure Decommissioning Procedures
 
@@ -746,7 +746,7 @@ It applies to the OT and legacy asset class as well as to the IT estate, which i
 
 - **Compute, Storage/Database, Network Infrastructure, Device/Workstation:** the IT asset classes whose maintenance, component removal, and repair this outcome governs.
 
-**Security Impact:** High on the baseline-compliance clause of the rating scale, MA-2 being drawn into every categorization tier's baseline, and uncontrolled maintenance is how media leaves a facility unsanitized and how a failed component stays failed past the point the mission can absorb.
+**Security Impact:** Moderate, because sanitization of removed components is also governed by the Data domain's media procedures and Resource Decommissioning Governance, which leaves mainly the availability cost of unrecorded maintenance and missing spares.
 
 #### DI-2.4.1: Maintenance Procedures Documentation
 
@@ -1237,7 +1237,7 @@ Transparent data encryption and any other encryption of the stored data belongs 
 - **Self-Hosted Third-Party Application (COTS):** the same activity governs a self-hosted third-party or COTS product on identical terms, since it presents the same hosting-platform configuration surface even though it offers no program-owned code path at all.
 - **Serverless/Platform Service:** Cloud Platform Services Secure Baselines defines the secure defaults for the managed platform, serverless, integration, and messaging services this sub-value names.
 
-**Security Impact:** High
+**Security Impact:** Moderate, since a weakly configured platform service is still caught by Platform Services and Application Configuration Monitoring and sits behind the landing-zone and identity controls.
 
 #### DI-3.4.1: Cloud Platform Services Secure Baselines
 
@@ -1304,7 +1304,7 @@ Unlike the cloud-only Cloud Platform Services Secure Baselines, this activity ap
 - **OT/ICS Zone-Conduit Segmentation (IEC 62443):** Compensating Control Baseline Definition requires network-layer isolation around the devices that can hold no configuration of their own. The mechanism itself, network-based device identity verification and gateway-based credential proxying, is owned by OT/Legacy Device Identity Controls (Non-Person Entity Identity Protection, Identity domain); this outcome states what the compensating-control baseline requires rather than re-implementing it.
 - **OT/ICS Passive Network Monitoring:** the same compensating-control baseline requires passive protocol-aware monitoring of those devices, a mechanism owned by OT/Legacy Passive Protocol-Aware Discovery (Asset Management, Device and Infrastructure domain) and formalized here into a documented standard rather than re-defined.
 
-**Security Impact:** High
+**Security Impact:** Moderate, since segmentation and the compensating controls placed around OT and legacy equipment partly offset a device left at vendor defaults.
 
 #### DI-3.5.1: OT/ICS Vendor Hardening Guide Adoption
 
@@ -1404,7 +1404,7 @@ Configuration Policy Orchestration is where the static baselines Baseline Config
 - **Managed Device (Laptop/Desktop):** the laptops and desktops enrolled under the UEM platform and continuously evaluated against the compliance policy this outcome defines.
 - **Mobile Device:** the managed mobile fleet, which is the sole subject of the outcome's AC-19 and AC-19(5) claims and of the full-device encryption and jailbreak and root-status criteria that carry them.
 
-**Security Impact:** High
+**Security Impact:** Moderate, since end-user devices are still built from hardened images and watched by EDR when continuous posture checks are missing.
 
 #### DI-4.1.1: Personally-Owned Device (BYOD) Posture Determination
 
@@ -1550,7 +1550,7 @@ It is tagged Automate because remediation and conditional-access enforcement are
 - **Device/Workstation:** end-user devices bound by the same permitted-service standard and its host-based enforcement mechanisms.
 - **Application/API:** the application and platform-service listeners the policy reaches through the platform service controls Policy Scope and Enforcement designates.
 
-**Security Impact:** High
+**Security Impact:** Moderate, because least functionality is already removed at image build time and host firewalls default-deny inbound traffic to whatever service remains.
 
 #### DI-4.2.1: Service Restriction Policy Framework
 
@@ -1614,7 +1614,7 @@ It is not tagged Automate because defining the permitted-service policy is a def
 - **Device/Workstation:** end-user devices scanned on the same terms for services and installed software outside the permitted set.
 - **Application/API:** the application and platform-service listeners surfaced by the same enumeration and dispositioned through Alert and Response Workflows.
 
-**Security Impact:** High
+**Security Impact:** Low, since it is the detective layer over a permitted-service policy already enforced at build time, by host firewalls, and by configuration drift monitoring.
 
 #### DI-4.3.1: Unapproved Service Detection
 
@@ -1677,7 +1677,7 @@ It is tagged Automate because the alerting and routing are driven by the detecti
 - **Virtual Machine/Server, Container, Container Orchestration Control Plane, Virtual Desktop Infrastructure (VDI):** the compute form factors whose golden images and hardened configurations Secure Compute Baselines (Baseline Configuration Standards) establishes and Compute Baseline Drift Detection and Alerting scans against, spanning the compute infrastructure rather than the physical laptops, desktops, and mobile devices Device Compliance watches through UEM.
 - **Application/API:** the workloads those compute assets host, whose runtime configuration is observed as part of the same asset-level drift scan and reported alongside it on the compute-configuration dashboard.
 
-**Security Impact:** High
+**Security Impact:** Moderate, since drifted compute assets are still rebuilt from hardened golden images and watched for compromise by EDR and file integrity monitoring.
 
 #### DI-4.4.1: Compute Baseline Drift Detection and Alerting
 
@@ -1742,7 +1742,7 @@ Level of Effort is Low, matching the storage and platform-service compliance das
 
 - **Database Service, Object/File Storage:** the managed database instances, object stores, and file shares Storage Baseline Drift Detection and Alerting evaluates. The scope is each service's own configuration surface, meaning public-access exposure, network isolation, and audit logging, the same surface Secure Storage Baselines defines, rather than encryption of the stored data, which remains the Data domain's Default Data at Rest Encryption concern.
 
-**Security Impact:** High
+**Security Impact:** Moderate, since the secure storage baselines and encryption at rest still protect a repository whose drift goes unnoticed.
 
 #### DI-4.5.1: Storage Baseline Drift Detection and Alerting
 
@@ -1803,7 +1803,7 @@ Level of Effort is Low, matching the storage and platform-service compliance das
 - **Serverless/Platform Service:** the managed platform services and PaaS and serverless offerings whose secure default configurations Secure Platform Services and Application Baselines (Baseline Configuration Standards) establishes and Platform/Application Baseline Drift Detection and Alerting measures against.
 - **First-Party/Custom Application Code, Self-Hosted Third-Party Application (COTS):** the application-hosting configuration of the program's own and self-hosted third-party applications, scoped to the hosting-runtime and infrastructure-configuration surface rather than the application code itself, which the Application domain owns.
 
-**Security Impact:** High
+**Security Impact:** Moderate, since the platform-service baselines and the identity and network boundary still constrain a service whose drift goes unnoticed.
 
 #### DI-4.6.1: Platform/Application Baseline Drift Detection and Alerting
 
@@ -1868,7 +1868,7 @@ Its Low Level of Effort matches the compute and storage compliance dashboards in
 - **OT/ICS Device:** the non-agentable OT and legacy devices whose captured configuration state is compared against the vendor hardening, compensating-control, and firmware and patch-level baselines Secure OT/Legacy Device Baselines (Baseline Configuration Standards) establishes.
 - **OT/ICS Passive Network Monitoring:** the passive protocol-aware collection OT/Legacy Passive Protocol-Aware Discovery (Asset Management) already stood up, which Passive Configuration State Capture reuses rather than deploying new agents or scanners on the devices.
 
-**Security Impact:** High
+**Security Impact:** Low, since passive observation only alerts, and segmentation, window-bound maintenance access, and passive network monitoring already contain an OT device whose configuration has drifted.
 
 #### DI-4.7.1: Passive Configuration State Capture
 
@@ -2394,7 +2394,7 @@ Level of Effort is Extensive and Time Estimation Long-term because an accurate a
 - **Device/Workstation, Virtual Machine/Server:** the agentable fleet where the behavioral anti-malware engine, controlled folder access, and the host's network and web protections run.
 - **Container:** the containers, container hosts, and cloud compute workloads Container/Workload Runtime Protection (CWPP) reaches with sensors precisely because a conventional endpoint agent cannot be installed on them.
 
-**Security Impact:** High
+**Security Impact:** Moderate, since deny-by-default application control and EDR detection and response provide substantial coverage against malicious code the anti-malware layer misses.
 
 #### DI-5.2.1: Behavioral Anti-Malware
 
@@ -2531,7 +2531,7 @@ It likewise claims no RA-5, the vulnerability scanning of container images being
 
 - **Device/Workstation, Virtual Machine/Server:** the agentable endpoint and compute fleet on which all three activities operate, the exploit mitigations and the agent's tamper protection running in the host's own runtime and the default-deny inbound firewall ruleset at its network edge.
 
-**Security Impact:** High
+**Security Impact:** Moderate, because it is a defense-in-depth layer behind application control, anti-malware, and EDR against an adversary already executing on the host.
 
 #### DI-5.3.1: Exploit Protection
 
@@ -2922,7 +2922,7 @@ These are kept distinct from the outcome's SI-7(1), carried by Endpoint File Int
 
 - **Device/Workstation, Virtual Machine/Server:** the agentable endpoint and compute fleet the correlation, automated investigation, device and file remediation, network isolation, and live-response session all act on.
 
-**Security Impact:** High
+**Security Impact:** Moderate, since a detected compromise can still be contained through network-level isolation and the Response domain's incident handling when on-device response actions are missing.
 
 #### DI-5.5.1: Extended Detection and Response (XDR)
 

@@ -445,9 +445,9 @@ Each top-level value is divided into finer sub-values, listed above, and an outc
 
 - **Low**: the outcome strengthens defense-in-depth or closes a narrow gap where other controls provide meaningful compensating coverage
 - **Moderate**: the outcome closes a real gap that materially increases risk if missing, with only partial compensating coverage elsewhere
-- **High**: the outcome addresses a foundational or high-consequence control whose absence creates a largely uncompensated path to compromise, or that is required for baseline compliance
+- **High**: the outcome addresses a foundational or high-consequence control whose absence creates a largely uncompensated path to compromise
 
-Where the reason for a rating is worth stating, it follows the value on the same line, as in "Moderate, since the outcome closes no technical exposure of its own," rather than in a separate field. A bare value means no more needs saying.
+The rating judges the consequence of the outcome's absence only; whether its controls appear in a given baseline is a tailoring question the CCSD answers, not an input to Security Impact. Where the reason for a rating is worth stating, it follows the value on the same line, as in "Moderate, since the outcome closes no technical exposure of its own," rather than in a separate field. A bare value means no more needs saying.
 
 **Maturity Model** (activity) classifies an activity into one of three tiers. The scale stays deliberately narrow rather than expanding to make large numbers of mandatory activities feel more incrementally achievable (that achievability problem is real, but sequencing and phasing mandatory work is the Security Implementation Plan's job, not an additional maturity sub-tier's), rather than intermediate tiers that would blur the near-binary question a maturity tier answers, whether an activity is required for ATO:
 

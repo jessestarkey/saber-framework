@@ -32,7 +32,7 @@ Security Governance Structure is where the program's authority is constituted ra
 
 - **Compute, Storage/Database, Network Infrastructure, Identity Platform, Device/Workstation, Application/API, AI/ML System, OT/ICS Device:** every component class is listed on the same reasoning, a hierarchy written around the enterprise IT estate leaving the model estate and the control-system estate governed by nothing.
 
-**Security Impact:** High on the baseline-compliance clause of the rating scale, every policy-and-procedures control cited here being drawn into every categorization tier's baseline.
+**Security Impact:** Moderate, since the policy tree governs how controls are documented and bound rather than enforcing any of them, and each plan-type deliverable still states its own requirements without it.
 
 #### GV-1.1.1: Policy Framework Structure Definition
 
@@ -118,7 +118,7 @@ This activity is what makes the breadth recorded in the outcome's Deployment Typ
 
 - **Compute, Storage/Database, Network Infrastructure, Identity Platform, Device/Workstation, Application/API, AI/ML System, OT/ICS Device:** every component class is listed on the same reasoning, the model estate joining the control-system estate as the surface whose responsible position most often sits outside the security organization.
 
-**Security Impact:** High because an unassigned control has no implementer, and PM-2 applies at every categorization tier.
+**Security Impact:** Moderate, because an unassigned control has no implementer, but the appointment letters and the SSP's named role holders still fix accountability for the core security functions.
 
 #### GV-1.2.1: Role Definition for Security Functions
 
@@ -574,7 +574,7 @@ Policy and Awareness puts the governance structure into circulation and keeps it
 - **Compute, Storage/Database, Network Infrastructure, Identity Platform, Device/Workstation, Application/API, AI/ML System:** the policy set issued and kept current here governs every estate the program fields, and these are the same surfaces the machine-enforceable subset is expressed against once a statement has a checkable value.
 - **OT/ICS Device:** cited because control-system operators are a bound population that has to be able to reach a current copy through their own enclave's distribution path, not because an encoded rule is evaluated on the device itself.
 
-**Security Impact:** High on the baseline-compliance clause of the rating scale, PM-1 being drawn into every categorization tier's baseline, and because a policy tier nobody has revised undermines every family-level claim resting on it.
+**Security Impact:** Moderate, since a stale policy undermines the claims resting on it without opening a path to compromise, and the technical controls it describes keep running whether or not the document is current.
 
 #### GV-2.1.1: Policy Drafting/Authoring Workflow
 
@@ -814,7 +814,7 @@ It is Level 2 because the register and its expirations satisfy the mandatory obl
 - **Compute, Storage/Database, Network Infrastructure, Identity Platform, Device/Workstation, Application/API:** the baseline curriculum reaches every user of every surface, and the privileged administrator and developer curricula are written against these estates specifically.
 - **AI/ML System, OT/ICS Device:** cited on the strength of Role-Based Specialized Training alone, model developers and control-system operators being the populations a narrower list would drop and the ones whose reporting line most often sits outside the security organization.
 
-**Security Impact:** High on the baseline-compliance clause of the rating scale, AT-2, AT-3, and AT-4 each being drawn into every categorization tier's baseline.
+**Security Impact:** Moderate, because users are the only sensor for social engineering and insider indicators, but phishing-resistant authentication, mail filtering, and behavioral detection give partial coverage when a user does not recognize what they see.
 
 #### GV-2.3.1: Baseline Security Awareness Training
 
@@ -933,7 +933,7 @@ The consequence for non-completion has to be stated in policy and then actually 
 
 - **Compute, Storage/Database, Network Infrastructure, Identity Platform, Device/Workstation, Application/API, AI/ML System, OT/ICS Device:** every component class is listed because the rules bind the person rather than the surface, and there is no estate whose users the document exempts from acknowledging them.
 
-**Security Impact:** High on the baseline-compliance clause of the rating scale: PL-4 is drawn into every categorization tier's baseline, and an unacknowledged rule set is what an adverse action against a user founders on.
+**Security Impact:** Moderate, since an unacknowledged rule set weakens accountability and adverse action against a user, while technical access enforcement still limits what that user can do.
 
 #### GV-2.4.1: Rules of Behavior Drafting and Publication
 
@@ -1031,7 +1031,7 @@ Most of what a program fields, it did not build, and every control in the Protec
 - **Compute, Storage/Database, Network Infrastructure, Identity Platform, Device/Workstation, Application/API, AI/ML System, OT/ICS Device:** every component class is listed because a supplier stands behind every class the program fields, and the questionnaire, tier criteria, and findings register apply to a vendor without regard to which of them its product lands in.
 - **Self-Hosted Third-Party Application (COTS):** cited specifically for the registration activity's own CM-8 (partial) slice, the population that activity names by name.
 
-**Security Impact:** Moderate rather than High, because the assessment informs and constrains a supplier decision without preventing anything itself, and the program's compensating position is that anything a vendor delivers still passes the technical acceptance gates the Protect pillar operates. SR-6 is allocated to the Moderate and High baselines rather than to Low, so a Low-categorized program carries this outcome only where the AO tailors the control in.
+**Security Impact:** Moderate rather than High, because the assessment informs and constrains a supplier decision without preventing anything itself, and the program's compensating position is that anything a vendor delivers still passes the technical acceptance gates the Protect pillar operates.
 
 #### GV-3.1.1: Vendor Security Questionnaire/Assessment Process
 
@@ -1152,7 +1152,7 @@ The record links to, rather than restates, the vendor risk tier Vendor Risk Tier
 
 - **Compute, Storage/Database, Network Infrastructure, Identity Platform, Device/Workstation, Application/API, AI/ML System, OT/ICS Device:** every component class is listed because the clause library, the flow-down check, and the compliance monitoring attach to the agreement rather than to the asset class the agreement delivers, and there is no class the program fields that no contract reaches.
 
-**Security Impact:** High on the baseline-compliance clause of the rating scale, SA-4 being drawn into every categorization tier's baseline, and because a control the program cannot enforce against a supplier by any other means is enforceable only through this outcome or not at all.
+**Security Impact:** Moderate, because the contract is the only way to hold a supplier to an obligation, but what a supplier delivers still has to pass the technical acceptance and provenance gates the Protect pillar operates.
 
 #### GV-3.2.1: Standard Security Clause Library
 
@@ -1369,7 +1369,7 @@ Recording the treatment path alongside the finding is what makes the difference 
 - **Network Infrastructure, Device/Workstation, OT/ICS Device:** kept at the parent level, each spanning a device population that arrives through a purchase order and is received, rescanned, firmware-verified, and dispositioned as a physical article across most of its sub-values.
 - **Application/API, AI/ML System:** excluded as artifact classes with no physical article to inspect.
 
-**Security Impact:** High, because SR-11 and its first two enhancements are drawn into every categorization tier's baseline, and a counterfeit or tampered component defeats controls that sit above it without any of them registering a failure. SR-9 and SR-10 are High-baseline allocations, so a Low or Moderate program carries the tamper-inspection content of this outcome only where the AO tailors those controls in, while the counterfeit content under SR-11 applies regardless.
+**Security Impact:** High, because a counterfeit or tampered component sits beneath every control layered above it, and none of those controls registers a failure.
 
 #### GV-3.4.1: Trusted Supplier and Authorized Reseller Sourcing Requirements
 
@@ -1519,7 +1519,7 @@ Event-driven cadence follows from the trigger: disposal is performed per retirem
 
 - **Compute, Storage/Database, Network Infrastructure, Identity Platform, Device/Workstation, Application/API, AI/ML System, OT/ICS Device:** every component class is listed because the plan is the capability's governing document rather than a control applied to an asset, and each determination it consolidates reaches whichever classes its originating outcome reached.
 
-**Security Impact:** High on the baseline-compliance clause of the rating scale, SR-2 and SR-2(1) both being drawn into every categorization tier's baseline, and because every determination this capability made is reachable, by an assessor or by the person who has to apply it, only through this document.
+**Security Impact:** Moderate, since the plan consolidates determinations made and enforced by the sibling assessment, contract, and provenance outcomes rather than enforcing anything itself.
 
 #### GV-3.5.1: SCRM Development and Authoring
 
@@ -1619,7 +1619,7 @@ An AI/ML system is settled as a mission decision well before it becomes an engin
 - **Self-Hosted Third-Party Application (COTS):** rests on AI/ML System/Use-Case Discovery and Inventory Intake Process alone, that activity being the one that hunts for a model a vendor switched on inside a product the program bought for another reason, while the tiering and reassessment activities beside it act on use cases already submitted.
 - **Edge/Embedded AI Device:** cited rather than the bare OT/ICS Device category, an AI use case on the control-system estate being a model fielded on embedded hardware rather than the controller as an asset class.
 
-**Security Impact:** Moderate, because the inventory and its tiers direct where the Artificial Intelligence domain's controls are applied and at what depth without enforcing anything themselves, and the compensating position is that a use case arriving through the engineering path still meets that domain's AI Use Case Intake and Onboarding; the PM family is also not allocated to the Low, Moderate, or High baselines in SP 800-53 Rev 5, being deployed organization-wide independently of any one system's categorization, so neither PM-5 nor PM-11 carries the baseline-compliance argument the framework's High ratings usually rest on, and RA-3, which is allocated to every baseline, is contributed to here rather than satisfied.
+**Security Impact:** Moderate, because the inventory and its tiers direct where the Artificial Intelligence domain's controls are applied and at what depth without enforcing anything themselves, and the compensating position is that a use case arriving through the engineering path still meets that domain's AI Use Case Intake and Onboarding.
 
 #### GV-4.1.1: AI/ML System/Use-Case Discovery and Inventory Intake Process
 
@@ -2258,7 +2258,7 @@ flowchart TB
 
 - **Compute, Storage/Database, Network Infrastructure, Identity Platform, Device/Workstation, Application/API, AI/ML System, OT/ICS Device:** every component class is listed for the same reason the deployment field lists every environment, the design allocating controls across the whole boundary rather than a subset of it, and a SADD written against the enterprise IT estate alone leaves the model estate designed by nobody.
 
-**Security Impact:** High, because PL-8 is drawn into the Moderate and High baselines, and the condition a program without a SADD ends up in is the one the introduction describes, controls implemented reactively and component by component with no one having reasoned about how they interact.
+**Security Impact:** High, because the Security Implementation Plan and the SSP both derive from it, and without it controls are implemented reactively, component by component, with no one having reasoned about how they interact.
 
 #### GV-5.1.1: SADD Development and Authoring
 
@@ -2441,7 +2441,7 @@ Where a substitution changes what a control's implementation actually is rather 
 
 - **Compute, Storage/Database, Network Infrastructure, Identity Platform, Device/Workstation, Application/API, AI/ML System, OT/ICS Device:** every component class is listed because the plan defines the system's components and writes an implementation statement for every control in the tailored set, which reaches whatever the boundary contains rather than a chosen subset of it.
 
-**Security Impact:** High on the baseline-compliance clause of the rating scale, PL-2 and PL-1 both being drawn into every categorization tier's baseline, and this is the single document an assessor reads to learn what the program claims to have done.
+**Security Impact:** High, because it is the single record of what the program claims to have implemented, and the authorization decision is taken against it.
 
 #### GV-5.3.1: SSP Development and Authoring
 
@@ -2561,7 +2561,7 @@ The failure mode to design out is a program that generates OSCAL from a document
 
 - **Compute, Storage/Database, Network Infrastructure, Identity Platform, Device/Workstation, Application/API, AI/ML System, OT/ICS Device:** every component class is listed because the document enumerates what the system processes, stores, and transmits wherever inside the boundary that happens, and the entries most often missed are the model estate's training corpora and the control-system estate's process and telemetry data, neither of which resembles a document.
 
-**Security Impact:** High on the baseline-compliance clause of the rating scale, RA-2 being drawn into every categorization tier's baseline, and every control selection the program makes is computed from what this checklist contains.
+**Security Impact:** High, because every categorization and control selection the program makes is computed from the information types this document enumerates.
 
 #### GV-5.4.1: Information Type Identification and Inventory
 
@@ -2683,7 +2683,7 @@ Where the system answers to more than one authorizing authority, as a system hol
 
 - **Compute, Storage/Database, Network Infrastructure, Identity Platform, Device/Workstation, Application/API, AI/ML System, OT/ICS Device:** every component class is listed for the same reason, an impact level attaching to the system rather than to any one class inside it, and the baseline it selects reaching all of them at once.
 
-**Security Impact:** High on the baseline-compliance clause of the rating scale, RA-2 and PL-10 both being drawn into every categorization tier's baseline, and a categorization set wrong is a defect propagating into every control the program does and does not implement.
+**Security Impact:** High, because the impact levels fixed here pass unexamined into every control selection, so a categorization set wrong spreads into every control the program does or does not implement.
 
 #### GV-5.5.1: System-Level CIA Impact Determination
 
@@ -2784,7 +2784,7 @@ Where a reassessment moves a level, whether the change is significant enough to 
 - **API/Interface Contract:** the declared interface an agreement's terms are written against.
 - **Industrial Controller/SCADA:** the IT/OT boundary the outcome's Deployment Type already defends. Everything on this list is cited at the sub-value level rather than at its parent, since an agreement attaches to a specific path, interface, store, and trust relationship rather than to the estate behind any of them, which is also why Compute is dropped outright rather than narrowed: an agreement documents the interface and the responsibilities on either side of it, and no activity under this outcome reaches the workloads behind either. Device/Workstation and AI/ML System are excluded on the same principle, an interconnection terminating on a system's interfaces and the stores behind them rather than on a user's device, and a model shared with an external party travels as data across one of the listed interfaces rather than constituting an interconnection of its own.
 
-**Security Impact:** High on the baseline-compliance clause of the rating scale, CA-3 being drawn into every categorization tier's baseline, and an undocumented exchange is an uncontrolled path into and out of the boundary that no internal control compensates for.
+**Security Impact:** Moderate, because an undocumented exchange leaves responsibilities and terms across the boundary unsettled, while the Network and Environment domain's boundary protection and cross-domain controls still technically enforce what crosses.
 
 #### GV-5.6.1: Interconnecting System Identification and Boundary Documentation
 
@@ -2882,7 +2882,7 @@ A partner whose authorization has lapsed is a decision for the sibling Ongoing A
 
 - **Compute, Storage/Database, Network Infrastructure, Identity Platform, Device/Workstation, Application/API, AI/ML System, OT/ICS Device:** every component class is listed for the same reason, the decision covering whatever the boundary contains rather than the classes the package happened to describe well.
 
-**Security Impact:** High on the baseline-compliance clause of the rating scale, CA-6 being drawn into every categorization tier's baseline, and this is the outcome without which no other outcome in the framework is permitted to operate.
+**Security Impact:** High, because no other outcome in the framework is permitted to operate without the decision this outcome produces.
 
 #### GV-5.7.1: ATO Package Submission
 
@@ -3225,7 +3225,7 @@ It is Level 3 for the reason that activity records, an authorization being grant
 
 - **Compute, Storage/Database, Network Infrastructure, Identity Platform, Device/Workstation, Application/API, AI/ML System, OT/ICS Device:** every component class is listed for the same reason, a change or finding on any of them being capable of reaching a control the decision rested on.
 
-**Security Impact:** High on the baseline-compliance clause of the rating scale, CA-6 being drawn into every categorization tier's baseline, and the uncompensated condition this outcome exists to prevent is a system operating for years under a decision taken against a package that stopped describing it.
+**Security Impact:** Moderate, because a decision that has drifted from the running system is a real exposure, but continuous monitoring and Security Impact Analysis still bring significant changes and findings to the authorizing official's attention.
 
 #### GV-5.10.1: Continuous Monitoring Data Feed into Authorization Posture
 
@@ -3318,7 +3318,7 @@ It draws its content from the sibling posture view and from the Compliance domai
 
 - **Compute, Storage/Database, Network Infrastructure, Identity Platform, Device/Workstation, Application/API, AI/ML System, OT/ICS Device:** every component class is listed because a change to any of them can move a control, an interconnection, or an information type the authorization rests on, and the classes most often missed are the network and identity configurations no asset-level change analysis covers.
 
-**Security Impact:** High on the baseline-compliance clause of the rating scale, CM-4 being drawn into every categorization tier's baseline, and the uncompensated condition this outcome exists to prevent is a system drifting out of its authorization one individually approved change at a time.
+**Security Impact:** High, because it is the single gate that keeps individually approved changes from moving the system out of what the AO authorized.
 
 #### GV-5.11.1: SIA Intake and Change Classification
 

@@ -267,7 +267,7 @@ Aggregation is the case a per-object rule misses, a set of individually releasab
 - **AI/ML System:** a consumption point where the custody record is read before the data behind it is trusted for training or analysis.
 - **Industrial Controller/SCADA:** the sensor and telemetry sources whose declared origin the ingestion register records.
 
-**Security Impact:** High
+**Security Impact:** Moderate, since a substituted or poisoned feed is a real integrity gap, but source authentication, transport encryption, and pipeline integrity controls elsewhere give partial coverage of the same path.
 
 #### DA-1.3.1: Data Source/Origin Tracking
 
@@ -360,7 +360,7 @@ Whether an unverifiable record blocks or flags is a decision taken per consumpti
 - **Database Service, Object/File Storage:** the managed data platforms whose native threat detection this outcome enables and tunes against the program's own access patterns.
 - **Virtual Machine/Server:** listed for the self-managed data services the deployment activity reaches with agent- or log-based detection rather than for the compute estate at large.
 
-**Security Impact:** High
+**Security Impact:** Moderate, since data-plane audit logging and the enterprise correlation surface still see anomalous query and access patterns when the platform-native detector is absent, though later and with less context.
 
 #### DA-1.4.1: Threat Detection Tool Deployment for Data Services
 
@@ -456,7 +456,7 @@ Escalation hands the confirmed finding to the Operate pillar's incident response
 - **Network Infrastructure:** the mail, web, and managed file transfer paths where inspection and blocking are executed inline on a transfer.
 - **Application/API, Object/File Storage, Database Service:** the upload destinations and data holdings whose labels the policy is evaluated against and whose access behavior the insider risk scoring reads.
 
-**Security Impact:** High
+**Security Impact:** Moderate, because exfiltration through mail, uploads, and removable media becomes materially harder to stop without it, while user activity monitoring, behavior analytics, media controls, and boundary enforcement still give partial coverage of those paths.
 
 #### DA-1.5.1: DLP Policy/Rule Definition
 
@@ -574,7 +574,7 @@ The encryption compliance figures are drawn from the Data Encryption capability'
 - **Object/File Storage:** the stores the in-scope files are held in and released from.
 - **Human Authentication:** a rights decision resolves against the recipient's authenticated identity, and the recipient's ability to reach the program's rights service and identity platform is the practical limit of the control.
 
-**Security Impact:** Moderate rather than High because DRM protects the file that has already been released legitimately, a narrower case than the exfiltration paths DLP covers, and because a program whose data never leaves its enclave gains defense-in-depth from it rather than an uncompensated control.
+**Security Impact:** Low, because it protects only the file that has already been released legitimately, a narrow case that DLP, access enforcement, and encryption at rest already cover up to the point of release.
 
 #### DA-1.6.1: DRM Policy Classification Mapping
 
@@ -666,7 +666,7 @@ Expiration is worth configuring even where revocation exists, since a rights set
 
 - **Database Service, Object/File Storage:** the structured and file-based holdings a release candidate is drawn from and the de-identified copy is produced into.
 
-**Security Impact:** High
+**Security Impact:** Moderate, since its absence exposes only datasets deliberately released outside the program, a narrow path that the release approval and handling rules in the DMP partly constrain.
 
 #### DA-1.7.1: De-Identification Technique Application for Release Datasets
 
@@ -1031,7 +1031,7 @@ Every other control in this domain decides who may reach a record; encryption de
 - **Application/API:** an encrypted column cannot be indexed, joined, or range-queried the way a plaintext one can, so the applications reading those fields are constrained by the policy as much as the database is.
 - **Managed Device (Laptop/Desktop):** documents carry their label-derived protection on the workstations where authors create and relabel them, not only in the platform stores they are filed into.
 
-**Security Impact:** Moderate
+**Security Impact:** Low, because default encryption at rest and attribute-based access enforcement already protect the same records, which leaves per-item encryption as a finer-grained layer of defense in depth.
 
 #### DA-2.1.1: Classification-Label-to-Encryption-Policy Mapping
 
@@ -1223,7 +1223,7 @@ A service that accepts TLS but permits a downgrade is in scope here as much as o
 - **Network Infrastructure:** network devices administered over the same protocol surface, which ship with the same plaintext management listeners the migration and hardening work reaches.
 - **Application/API:** the transfer services and scheduled jobs that initiate the movement and emit the per-transfer records forwarded to the central log store.
 
-**Security Impact:** High
+**Security Impact:** Moderate, since a cleartext transfer or administrative session is a real exposure, but the TLS enforcement policy, network-layer encryption, and privileged access controls partially cover those sessions.
 
 #### DA-2.3.1: SFTP/FTPS/HTTPS Enforcement
 
@@ -1857,7 +1857,7 @@ The module's log is exported rather than read in place because an HSM's internal
 - **Compute:** the workloads encrypting under the keys this outcome provisions, rotates, and escrows.
 - **Application/API:** the applications that must resolve a key by identifier rather than by pinned version for rotation to be safe.
 
-**Security Impact:** High
+**Security Impact:** Moderate, because lapsed rotation and unrecoverable keys materially raise risk, while the key management infrastructure, the HSM boundary, and the manual procedures recorded in the KMP give partial coverage.
 
 #### DA-3.5.1: Automated Key Rotation
 
@@ -1973,7 +1973,7 @@ The Operate pillar's Backup Encryption Key Lifecycle Management draws its arrang
 - **Secrets Vault:** the key management service whose permissions carry the separation and whose operations and administrative actions are logged.
 - **Cryptographic Hardware/HSM:** the modules whose own audit records are folded into the same monitoring, so administrative action taken at the hardware layer is visible alongside action taken through the service.
 
-**Security Impact:** High
+**Security Impact:** Moderate, since one identity holding every key role weakens every other key control, but HSM access logging and audit log integrity protection still leave an independent record of what that identity did.
 
 #### DA-3.6.1: Separation of Duties Enforcement
 
@@ -2104,7 +2104,7 @@ An offline or hardware-protected root with online issuing authorities beneath it
 - **Virtual Machine/Server:** the hosts carrying the renewal agent and the certificate stores it writes to.
 - **Load Balancer/Reverse Proxy/API Gateway:** the terminating tier where the renewed certificate most often fails to be rebound, and where a reload cannot always be taken without dropping connections.
 
-**Security Impact:** Moderate
+**Security Impact:** Low, because its absence causes availability outages rather than a path to compromise, and certificate expiry monitoring and alerting already catch the renewal a missing automation would miss.
 
 #### DA-3.8.1: Automated Renewal Configuration
 
@@ -2175,7 +2175,7 @@ Services that cannot reload without dropping connections are the ones to identif
 - **Network Infrastructure:** the endpoints scanned for what they actually present rather than for what the issuing service believes they hold.
 - **PKI/Certificate Authority:** the authorities that perform a revocation and the CRL and OCSP responders that publish its status within the defined interval.
 
-**Security Impact:** High
+**Security Impact:** Moderate, since a compromised certificate stays trusted without a working revocation path, but short validity periods and the issuance controls in the certificate infrastructure limit how long that trust lasts.
 
 #### DA-3.9.1: Certificate Monitoring and Alerting
 
@@ -2337,7 +2337,7 @@ Standing human access to a production vault is the assignment to eliminate first
 - **Application/API:** the vault's own service and management endpoints, and the workloads and pipelines whose sources the firewall has to admit by exception rather than by default.
 - **Identity Platform:** the platform services the vault is integrated with, whose trusted-services exemptions in the vault firewall deserve individual scrutiny rather than a broad allowance.
 
-**Security Impact:** High
+**Security Impact:** Moderate, since an exposed vault endpoint invites continuous authentication attempts, but the vault access policy and the program's external boundary still stand between that endpoint and the secrets it holds.
 
 #### DA-3.11.1: Secrets Vault Private Endpoint and Firewall
 
@@ -2405,7 +2405,7 @@ Sequencing matters more than difficulty here: the setting itself is a single tog
 - **Application/API:** the vault's own service endpoints and the provider threat-detection signals raised against them.
 - **Identity Platform:** the authentication records that make an anomalous enumeration or retrieval run attributable to an identity rather than to an address.
 
-**Security Impact:** High
+**Security Impact:** Moderate, because losing the vault would be severe, but key escrow and recovery procedures and the vault access policy give partial coverage against both deletion and compromise.
 
 #### DA-3.12.1: Secrets Vault Deletion Protection
 

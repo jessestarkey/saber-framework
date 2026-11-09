@@ -26,7 +26,7 @@ Everything the rest of this domain does at speed rests on decisions made slowly 
 - **Object/File Storage:** the exposed storage container the cloud runbook set covers, the surfaces cited here being trimmed to the ones the runbooks actually name.
 - **Artifact/Model Registry, Application and Service Account Identity, AI Agent Identity, AI/ML System:** cited on the strength of AI/ML Incident Runbook Development alone, that activity being the one that consults the model registry, acts on the fielded model and its serving stack, and calls for revocation of a model's service identity or an agent's delegated credential.
 
-**Security Impact:** High
+**Security Impact:** Moderate, since the containment, kill-switch, and rollback mechanisms these procedures invoke are built and rated elsewhere, and their absence slows a responder on an unfamiliar platform rather than leaving the incident uncontained.
 
 #### RS-1.1.1: Cloud Platform-Native Incident Response Runbook Development
 
@@ -118,7 +118,7 @@ The model registry consultation is what the sibling Automated Context/Asset Enri
 - **Compute, Storage/Database, Identity Platform, Network Infrastructure, Device/Workstation, Application/API, AI/ML System:** cited at the parent-category level because the team is structured and trained to respond across the whole of each.
 - **Industrial Controller/SCADA:** cited rather than the bare OT/ICS Device category, the control-system training this outcome adds being written against process equipment, the HMIs, and the engineering workstations and historians beside them rather than against the unpatchable legacy IT estate.
 
-**Security Impact:** High
+**Security Impact:** Moderate, because the IRP records the roles and authorities and the program's operations staff would still act, so what is lost is the speed and decisiveness of a response that settled who leads before the incident began.
 
 #### RS-1.2.1: Organize Team Structure
 
@@ -240,7 +240,7 @@ Management's endorsement is captured as a standing commitment revisited on the o
 - **Compute, Identity Platform, Network Infrastructure, Device/Workstation, Application/API:** the estate a seeded scenario is staged against and the surfaces a rehearsed triage, containment, or restoration step reaches.
 - **Industrial Controller/SCADA:** cited rather than the bare OT/ICS Device category, the control-system scenario being rehearsed against process equipment in the simulator or discussion form that activity reserves for it.
 
-**Security Impact:** High
+**Security Impact:** Moderate, since exercises expose defects in a response capability built elsewhere without adding any capability themselves, and their absence leaves those defects to be found during a real incident.
 
 #### RS-1.3.1: Tabletop Exercise Planning and Facilitation
 
@@ -335,7 +335,7 @@ This is deliberately distinct from the later Systemic Lessons Learned Process, w
 - **Cloud Account/Subscription/Tenant Boundary:** the per-account, per-subscription, and per-tenant fields the configuration activity sets, one of the two surfaces a contact record actually sits on.
 - **Serverless/Platform Service:** the provider-operated threat protection platform holding its own contact record. The relationships the review activity maintains with a managed or government cyber defense service provider and with vendor support for the on-premises and isolated estate are records rather than technical surfaces, which is why that activity widens the outcome's Deployment Type without adding a component of its own.
 
-**Security Impact:** Moderate
+**Security Impact:** Low, since this path carries only the warnings an outside provider happens to send, and the program's own detection and its cyber defense service provider provide meaningful coverage of the same activity.
 
 #### RS-1.4.1: Cloud-Native Threat Protection Platform Security Contact Configuration
 
@@ -404,7 +404,7 @@ Its scope is wider than its sibling's and reaches every external protection prov
 - **Security Information and Event Management (SIEM) Platform, Message Queue/Event Stream:** cited on the strength of Monitoring Platform and Event Streaming Integration alone, those being the sources bound to the notification service.
 - **Third-Party Runtime Service Dependency:** the commercial paging provider the channel configuration activity reaches where an enclave has a route to one. No identity sub-value is cited: the roles and rotations a channel binds to are the team structure the sibling Organize Team Structure activity defines rather than an identity-platform surface this outcome configures.
 
-**Security Impact:** High
+**Security Impact:** Moderate, because the detection platform still raises and queues the alert and people can relay it by hand, so what is lost is the time between a detection and the first responder reading it.
 
 #### RS-1.5.1: Incident Notification Channel Configuration
 
@@ -476,7 +476,7 @@ A notification path that depends on the same platform an incident may have degra
 - **Self-Hosted Third-Party Application (COTS), Third-Party Dependency (Embedded Library/Package), Third-Party Runtime Service Dependency:** the vendor and supply chain surfaces the disclosure and coordination activities reach, respectively the vendor-supplied product the program operates, the dependency embedded in its own build, and the external service a fielded application calls.
 - **Industrial Controller/SCADA:** the control-system vendor relationship the sibling Security Contact Information outcome defers here under IR-6(3). The two reporting and notification activities are platform-independent workflows and add no component of their own, which is why no general compute, storage, or identity category is cited.
 
-**Security Impact:** High
+**Security Impact:** Moderate, since a missed reporting deadline or an uncoordinated disclosure has real consequences for the program but leaves no path into the system that the containment and eradication outcomes do not still close.
 
 #### RS-1.6.1: Regulatory/AO Incident Reporting Workflow and Timelines
 
@@ -595,7 +595,7 @@ What may be shared with an uncleared or non-program correlation partner is a cla
 - **Security Information and Event Management (SIEM) Platform, Network Telemetry/Monitoring Platform:** the sources whose telemetry the provider receives under the agreement.
 - **Intrusion Detection/Prevention System (IDPS):** the sensors the provider may require at the program's boundary, including those in a cloud enclave's boundary security stack.
 
-**Security Impact:** High, since a DoD system without an aligned cyber defense service provider is generally not authorized to operate, and an alignment whose division of responsibilities was never written down leaves each side assuming the other is watching.
+**Security Impact:** High, since the designated provider supplies external monitoring, threat intelligence, and directed response that the program's own team is not built to duplicate, and a system with no provider, or an alignment whose division of responsibilities was never written down, is defended on the assumption of coverage it does not have.
 
 #### RS-1.7.1: Provider Service Agreement and Responsibility Division
 
@@ -681,7 +681,7 @@ A response becomes tractable at the moment an incident stops being a scatter of 
 
 - **Security Information and Event Management (SIEM) Platform, Self-Hosted Third-Party Application (COTS):** the two platforms the record itself lives on, the detection platform that raises it and the IT service management system it is reconciled against. The enrichment activity attaches the owner, criticality, classification, and prior incident history of whatever asset the record names, but it reads those fields from the inventories the Protect pillar maintains rather than reaching the assets themselves, so the estate an incident occurred on is cited by the outcomes that act on it rather than here.
 
-**Security Impact:** High
+**Security Impact:** Moderate, because an analyst can still raise and enrich the record by hand, which makes the record later and thinner but does not leave the incident untracked.
 
 #### RS-2.1.1: Automated Incident Ticket Creation from Correlated Detection Alerts
 
@@ -778,7 +778,7 @@ It is deliberately not tagged Automate, the framework excluding generic integrat
 - **Compute, Identity Platform, Network Infrastructure, Device/Workstation, Application/API:** the components Investigative Log Query and Collection raises the logging level on under AU-12(3).
 - **Industrial Controller/SCADA:** cited for that same activity's control-system reach, which extends only as far as the vendor's engineering path supports and does not include the unpatchable legacy estate, whose log translation is the Detection domain's.
 
-**Security Impact:** High
+**Security Impact:** Moderate, since the Detection domain collects and retains the logs, and what is lost without this outcome is an established scope, which leaves eradication working from a guess about how far the adversary reached.
 
 #### RS-2.2.1: Alert-to-Incident Correlation and Deduplication
 
@@ -873,7 +873,7 @@ It is deliberately not tagged Visualize despite the timeline and graph views: th
 - **Backup/Archive Repository:** the retention-locked repository each capture is written to.
 - **Industrial Controller/SCADA:** the controller memory, engineering workstation projects, and historian records a control-system incident leaves behind, that sub-value resting on the collection activity's OT path alone.
 
-**Security Impact:** High
+**Security Impact:** Moderate, because its absence costs the program the ability to show how an incident happened at an inquiry or proceeding, without leaving the adversary any foothold that containment and eradication do not still remove.
 
 #### RS-2.3.1: Evidence Collection Automation
 
@@ -1064,7 +1064,7 @@ Decide explicitly what an asset missing from the inventory scores, because defau
 - **Security Information and Event Management (SIEM) Platform, Self-Hosted Third-Party Application (COTS):** the platforms the severity model is applied, routed, and measured on, the detection platform and the IT service management system holding the incident record. The channels a scored record pages over are the preceding capability's components rather than this outcome's, on the same reasoning that keeps IR-6(1) there.
 - **AI/ML System:** cited on the strength of AI Incident Type Taxonomy and Severity Mapping alone, that activity being the one whose classification terms exist only for a fielded model and reach across its serving interface, prompt layer, agentic behavior, and training state.
 
-**Security Impact:** High
+**Security Impact:** Low, since analyst triage informed by the asset criticality ratings still orders the queue, and what this outcome adds is consistency and measurement over a decision that is made either way.
 
 #### RS-2.5.1: Severity Scoring Model Definition
 
@@ -1682,7 +1682,7 @@ Name the accountable roles by position rather than by person, since a spill disc
 - **Security Information and Event Management (SIEM) Platform:** added on the strength of Post-Incident Heightened Monitoring alone, the raised level and the incident-specific indicators being configured on the detection platform rather than on the recovered systems themselves.
 - **Industrial Controller/SCADA:** cited rather than the bare OT/ICS Device category, the joint validation before handback applying to the process segment's controllers, HMIs, and historians.
 
-**Security Impact:** High
+**Security Impact:** Moderate, because eradication and the Detection domain's ongoing monitoring partially compensate, though restoring from a compromised source without this gate can put the intrusion back into production.
 
 #### RS-3.6.1: Pre-Restoration Clean-State Verification
 

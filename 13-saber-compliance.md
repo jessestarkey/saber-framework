@@ -340,7 +340,7 @@ flowchart TB
 - **Compute, Storage/Database, Network Infrastructure, Identity Platform, Device/Workstation, Application/API:** every component class is listed because the cadence this plan fixes governs monitoring across the whole boundary rather than a chosen subset of it.
 - **AI/ML System, OT/ICS Device:** named explicitly for the same reason, the model estate and the control-system estate otherwise being the two that a plan written around conventional IT leaves to set their own frequencies.
 
-**Security Impact:** High on the baseline-compliance clause of the rating scale, CA-7 being drawn into every categorization tier's baseline; a program without this plan has no defensible answer to how often it checks itself, which is the question every other monitoring outcome's cadence is derived from.
+**Security Impact:** Moderate, because the monitoring tools keep running and alerting without it, and what is lost is the agreed cadence and reporting line that would show the authorizing official whether that monitoring is enough.
 
 #### CO-2.1.1: ConMon Development and Authoring
 
@@ -430,7 +430,7 @@ Revise downward as readily as upward: a control family with four consecutive cle
 - **Compute, Storage/Database, Network Infrastructure, Identity Platform, Device/Workstation, Application/API:** every component class is listed because the tailored control set the calendar schedules spans the whole boundary rather than a subset of it.
 - **AI/ML System, OT/ICS Device:** named explicitly because controls implemented on the model estate and the control-system estate are the ones a conventionally scoped assessment calendar is most likely to leave unscheduled.
 
-**Security Impact:** High on the baseline-compliance clause, CA-2 being drawn into the Low, Moderate, and High baselines; a control the program never got around to assessing is indistinguishable in the authorization package from one assessed and found satisfied.
+**Security Impact:** Moderate, since the controls themselves keep operating and continuous monitoring partially compensates, though a slipped or unscheduled assessment cycle leaves controls with no recent determination when an authorization decision depends on them.
 
 #### CO-2.2.1: Control Assessment Calendar/Cadence Definition
 
@@ -523,7 +523,7 @@ It surfaces through the sibling Compliance Evidence Collection and Retention's C
 - **Compute, Storage/Database, Network Infrastructure, Identity Platform, Device/Workstation, Application/API:** every component class is listed because the annual determination is reached about the whole boundary rather than about the parts that happened to get looked at.
 - **AI/ML System, OT/ICS Device:** named explicitly because the model estate and the control-system estate are the surfaces a whole-boundary cycle is most likely to omit silently, and the omission is invisible in the resulting determination.
 
-**Security Impact:** High on the baseline-compliance clause, CA-2 being drawn into every categorization tier's baseline; the annual determination is the evidence on which an authorization's continued validity is argued.
+**Security Impact:** Moderate, because automated compliance monitoring and scheduled assessments partially compensate, though without this review drift across the whole boundary goes unexamined until it has already broken a control.
 
 #### CO-2.3.1: Annual Review Scope and Methodology Definition
 
@@ -618,7 +618,7 @@ Audit Management is how the program handles being examined, whether it arranged 
 - **Compute, Storage/Database, Network Infrastructure, Identity Platform, Device/Workstation, Application/API:** the plans, procedures, and governance activities the audit examines govern the whole of the program's estate, so no component class sits outside the population the audit scope has to reach.
 - **AI/ML System, OT/ICS Device:** named explicitly rather than left to a general clause, since these are the surfaces whose procedures are most often improvised locally and least often examined.
 
-**Security Impact:** Moderate, because the PM family is not baseline-allocated in SP 800-53 Rev 5 and every process this outcome examines is built, rated, and separately assessed elsewhere, so what goes uncompensated without it is the drift between the documented program and the operating one, which the annual control assessment surfaces only where that drift has already broken a control.
+**Security Impact:** Moderate, because every process this outcome examines is built, rated, and separately assessed elsewhere, so what goes uncompensated without it is the drift between the documented program and the operating one, which the annual control assessment catches only where that drift has already broken a control.
 
 #### CO-3.1.1: Internal Audit Charter and Scope Definition
 
@@ -836,7 +836,7 @@ Privacy Compliance is the layer at which the program settles what it is permitte
 - **AI/ML System:** the model estate sits on the same inventory and under the same policy, even though the technical privacy controls over training data and inference are built and separately rated by the Artificial Intelligence domain.
 - **OT/ICS Device:** the imagery, badge, and operator records a control system accumulates are the holdings nobody thinks of as records, which is exactly why they go missing from a privacy inventory that is not deliberately scoped to include them.
 
-**Security Impact:** Moderate. The PM and PT families are not allocated to the Low, Moderate, or High baselines in SP 800-53 Rev 5, and the technical protections over personal information are built and separately rated by the Data and Artificial Intelligence domains, so what goes uncompensated without this outcome is accountability and visibility rather than enforcement, a program with no named privacy owner and no list of what processes personal information.
+**Security Impact:** Moderate, since the technical protections over personal information are built and rated separately by the Data and Artificial Intelligence domains, so what goes uncompensated is accountability and visibility rather than enforcement: a program with no named privacy owner and no list of what processes personal information.
 
 #### CO-4.1.1: Privacy Program Charter and Policy Development
 
@@ -957,7 +957,7 @@ A gap the review cannot close by reassignment, most often an unfunded steward po
 - **AI/ML System:** cited because a system can carry both populations, an assessment reaching the non-ML processing around a model whose own privacy determination runs through Privacy Requirements Definition.
 - **Industrial Controller/SCADA:** the control-system surface is cited at this sub-value and is retained at all on the basis Privacy Requirements Definition recorded for the same environment, a control system's imagery, badge, and operator records carrying identifiable information as readily as an enterprise dataset.
 
-**Security Impact:** Moderate. RA-8 and the PT family are not allocated to the Low, Moderate, or High baselines in Rev 5, and the Data domain's classification, minimization, and retention determinations provide real compensating coverage over what is held, so what is uncompensated without this outcome is narrower and still material, a program processing personal information with no written finding of the authority it does so under and no record of the purposes it is bound to.
+**Security Impact:** Moderate, because the Data domain's classification, minimization, and retention determinations partially compensate over what is held, which leaves the narrower but material gap of processing personal information with no written finding of its authority and no record of the purposes it is bound to.
 
 #### CO-4.2.1: PIA Trigger Criteria and Intake Process
 

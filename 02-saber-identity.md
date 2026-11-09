@@ -29,7 +29,7 @@ Identity Platform and Management establishes the authoritative foundation every 
 
 - **Identity Lifecycle and Governance:** the proofing, verification, and binding record this outcome produces is itself the lifecycle and governance data the sub-value names.
 
-**Security Impact:** High. This rating assumes a Moderate/High baseline; a Low-impact baseline may tailor IA-12(2)/IA-12(3) out per program-specific AO tailoring under the Control Mapping Methodology.
+**Security Impact:** High, because every credential, entitlement, and access decision downstream inherits whatever trust is established at enrollment.
 
 #### ID-1.1.1: Identity Assurance Level Determination
 
@@ -631,7 +631,7 @@ It is tagged Automate because the broker enumerates application usage and evalua
 - **Storage/Database:** the same CIEM analysis right-sizes permissions over storage and database resources.
 - **Identity Lifecycle and Governance:** the entitlement catalog and workflow state Entitlement Management and Entitlement Lifecycle Workflows maintain.
 
-**Security Impact:** High
+**Security Impact:** Moderate, since entitlement creep it leaves unchecked is still bounded by the role model in Non-Privileged Access Control and caught periodically by Access Reviews.
 
 #### ID-1.7.1: Entitlement Management
 
@@ -718,7 +718,7 @@ In an Air-Gapped/Isolated deployment only the on-premises effective-permissions 
 
 - **Identity Lifecycle and Governance:** the account and identity records this outcome synchronizes, deprovisions, and remediates are exactly the lifecycle and governance data this sub-value names.
 
-**Security Impact:** High
+**Security Impact:** Moderate, since a departed subject's lingering account is also cut off by credential revocation in Credential Management and surfaced by Access Reviews.
 
 #### ID-1.8.1: Authoritative Source Synchronization
 
@@ -838,7 +838,7 @@ In an Air-Gapped/Isolated deployment only the on-premises effective-permissions 
 
 - **Identity Lifecycle and Governance:** the standing entitlement state this outcome audits and recertifies is the lifecycle and governance data Identities and Entitlements Lifecycle and Account Lifecycle and Identity Data Quality maintain.
 
-**Security Impact:** High
+**Security Impact:** Moderate, because it is the periodic recertification layer over entitlements that Identities and Entitlements Lifecycle already governs day to day.
 
 #### ID-1.9.1: Access Review Scope and Objectives
 
@@ -973,7 +973,7 @@ In an Air-Gapped/Isolated deployment only the on-premises effective-permissions 
 - **Identity Lifecycle and Governance:** physical access is provisioned, deprovisioned, and reconciled through the same account lifecycle records as logical access.
 - **OT/ICS Device:** the badge readers and PACS controllers this outcome integrates are themselves the embedded physical-access devices this sub-value names.
 
-**Security Impact:** Moderate
+**Security Impact:** Low, since physical and logical access each remain independently governed without it, and convergence adds correlation and a single lifecycle on top of both.
 
 #### ID-1.10.1: PACS-to-Identity Platform Integration
 
@@ -1590,7 +1590,7 @@ It is Level 1 where its two siblings are Level 2 because it is conditionally man
 - **Human Authentication:** the allow, deny, or step-up decision is rendered against a human identity at the moment it requests access, and the step-up branch sends that identity back to re-prove itself.
 - **Application/API:** the engine's decision is enforced in front of the applications and APIs the identity is attempting to reach.
 
-**Security Impact:** High
+**Security Impact:** Moderate, since phishing-resistant authentication and the static role model still gate every access when the adaptive policy layer is missing.
 
 #### ID-2.5.1: Adaptive, Risk-Based Access Tool Deployment
 
@@ -1657,7 +1657,7 @@ It is Level 1 where its two siblings are Level 2 because it is conditionally man
 - **Human Authentication:** the sessions this outcome scores, steps up, and revokes are the ones a human subject's authentication produced, and a step-up trigger sends that subject back through the authenticator policy to re-prove.
 - **Application/API:** Continuous Access Evaluation propagates revocation to the onboarded applications already holding an issued token, and Token Binding and Proof-of-Possession is enforced per application and client.
 
-**Security Impact:** High
+**Security Impact:** Moderate, because initial phishing-resistant authentication and bounded session lifetimes still limit what a hijacked session can reach.
 
 #### ID-2.6.1: Session Risk Scoring
 
@@ -1862,7 +1862,7 @@ Non-Person Entity Identity Protection extends the same proofing-to-continuous-tr
 - **Cloud Workload/Native Platform Identity:** the managed identities and compute IAM roles Cloud Workload Identity Selection adopts as the program's primary non-person identity model are exactly this component.
 - **Application/API:** the application code Cloud Workload Identity Code Authentication Integration rewires to obtain tokens from the platform mechanism, and from which Native/Local Credential Elimination strips the embedded credentials that rewiring renders unnecessary.
 
-**Security Impact:** High
+**Security Impact:** Moderate, since workloads without native identity fall back to governed service accounts whose secrets are vaulted and rotated.
 
 #### ID-3.1.1: Cloud Workload Identity Selection
 
@@ -1974,7 +1974,7 @@ Where the instance metadata endpoint is the retrieval path, harden it as part of
 - **Application and Service Account Identity:** the accounts themselves, provisioned by Service Account Creation, trimmed by Service Account Least Privilege, credentialed by Certificate-Based Credentials or Client Secret Fallback, and re-attested by Non-Person Entity Account Recertification.
 - **Application/API:** the application code Service Account Code Authentication Integration wires to read its credential from the certificate store or the secrets vault at runtime rather than from configuration or source.
 
-**Security Impact:** High
+**Security Impact:** Moderate, since vaulting and rotation in Secrets and Credentials Protection and recertification in Access Reviews partly contain an ungoverned service account.
 
 #### ID-3.2.1: Service Account Creation
 
@@ -2129,7 +2129,7 @@ It is not tagged Automate: enumerating the population and its last-used and owne
 - **Application/API:** the tools, APIs, and data sources an agent invokes, whose reachable set Agent Tool/API Access Scoping continuously right-sizes.
 - **Third-Party Runtime Service Dependency:** the external tool-providing servers an agent connects to, admitted by External Tool-Provider Registration and Approval and watched for catalog change by Tool-Provider Catalog Drift Detection.
 
-**Security Impact:** High
+**Security Impact:** Moderate, since an agent without these controls still acts only through the least-privilege base identity it holds from Cloud Workload Identities or Application and Service Account Identities.
 
 #### ID-3.3.1: Agent Identity Registration
 
@@ -2423,7 +2423,7 @@ It is tagged Automate because duration tracking, termination, and the scope-boun
 - **Artifact/Model Registry:** the container images Secrets Exposure Monitoring inspects for credentials baked in at build time.
 - **Application/API:** the source code, repositories, and application configuration Agentless Scanning inspects for embedded secrets.
 
-**Security Impact:** High
+**Security Impact:** Moderate, because it is the detective backstop to the vaulting, rotation, and native identity that keep secrets out of code in the first place.
 
 #### ID-3.5.1: Agentless Scanning
 
@@ -2485,7 +2485,7 @@ It is tagged Automate because duration tracking, termination, and the scope-boun
 - **Application and Service Account Identity:** the service-account client secrets, API keys, connection strings, and machine certificates NPE Credential Vault Integration brings under the vault and Automated Secret Rotation refreshes.
 - **Application/API:** the application code and developer workflow that read secrets from the vault rather than from configuration or source, established by Developer Workflow for Secrets.
 
-**Security Impact:** High
+**Security Impact:** Moderate, since native workload identity removes most secrets outright and Secrets and Credentials Detection catches the ones that leak.
 
 #### ID-3.6.1: NPE Credential Vault Integration
 
@@ -2591,7 +2591,7 @@ Control Type is Process because what this activity delivers is a documented work
 - **Network Infrastructure:** the switch ports, zones, and conduits Network-Based Device Identity Verification anchors device identity to, and the gateways and protocol-translation proxies Gateway-Based Credential Proxying places in front of unauthenticable devices.
 - **OT/Legacy Device Identity:** the device identity this outcome establishes by network signal, proxied credential, or lightweight certificate, and rotates on maintenance windows thereafter.
 
-**Security Impact:** High
+**Security Impact:** Moderate, since OT and legacy devices sit behind segmentation and window-bound maintenance access that partly contain a device still carrying vendor-default credentials.
 
 #### ID-3.7.1: Default Credential Remediation
 
@@ -2941,7 +2941,7 @@ It is not tagged Automate because correlating logons against the tier model runs
 
 - **Privileged Access Management:** the PAM or privileged identity management tooling this outcome deploys, and the eligibility, activation, and expiration configuration held in it, are the privileged access management capability itself.
 
-**Security Impact:** High
+**Security Impact:** Moderate, since standing privilege that is still scoped by Privileged Access Control and confined to tiered workstations narrows, but does not close, the exposure just-in-time elevation removes.
 
 #### ID-4.3.1: Privileged Access Management Tool Deployment
 
@@ -3168,7 +3168,7 @@ The list of designated actions comes from the authority rather than from this fr
 - **OT/Legacy Device Identity:** the maintenance accounts held on those devices, enabled and disabled around each window and scheduled alongside the device-credential rotation that Credential Rotation via Maintenance Windows (OT/Legacy Device Identity Controls, Non-Person Entity Identity Protection) ties to the same outages.
 - **Privileged Access Management:** the request, approval, enablement, session-monitoring, and post-window review workflow this outcome runs is the OT and legacy counterpart to the program's live privileged access path.
 
-**Security Impact:** High
+**Security Impact:** Moderate, since OT segmentation and vaulted, brokered privileged sessions partly contain maintenance access that is not bound to a window.
 
 #### ID-4.5.1: Maintenance Window Scheduling and Change Coordination
 
@@ -3342,7 +3342,7 @@ It is Process rather than Technical because the inspection is performed by peopl
 - **Privileged Access Management:** the break-glass account population, the sealed out-of-band custody its credentials are held under, and the scope- and time-boxing applied to each activation.
 - **Virtual Machine/Server:** emergency accounts are often provisioned as local host accounts on critical compute precisely because the centralized identity platform may be the component that is unavailable.
 
-**Security Impact:** High
+**Security Impact:** Moderate, because its absence chiefly costs a recovery path during a platform outage, which contingency and recovery planning partly cover.
 
 #### ID-4.6.1: Emergency Access Account Creation
 
@@ -3481,7 +3481,7 @@ The Automate tag is withheld because what this activity delivers is a standing a
 
 - **Privileged Access Management:** the per-case approval decision, the routing workflow that fixes scope and duration, the session monitoring and audit trail, and the automatic deactivation at the approved bound together constitute the external-support path of the program's privileged access management, distinct from the internal vault and just-in-time paths its siblings own.
 
-**Security Impact:** High
+**Security Impact:** Moderate, since vendor engineers without a dedicated process still have to reach systems through the vaulted, brokered, and recorded privileged access paths.
 
 #### ID-4.7.1: Vendor Support Access Approval
 

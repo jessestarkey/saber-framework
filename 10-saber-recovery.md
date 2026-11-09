@@ -24,7 +24,7 @@ A backup nobody scheduled, nobody verified, and nobody noticed had stopped runni
 - **Compute, Storage/Database, Identity Platform, Network Infrastructure, Device/Workstation, Application/API, OT/ICS Device:** every component class is cited at the parent level on the same basis the deployment scope is, the coverage determination being made across the whole estate before any workstream takes a share of it.
 - **AI/ML System:** the trained models, checkpoints, and dataset snapshots the Artificial Intelligence domain holds are a data class with its own recovery consequence, and the Model Registry Hygiene Report that governs how long registry content is retained is not a backup of it.
 
-**Security Impact:** High
+**Security Impact:** Moderate, since the backup jobs and policy objects still run without it, and what is lost is the assurance that coverage follows mission consequence rather than what the tooling makes easy.
 
 #### RC-1.1.1: Backup Scope/Coverage Requirements Definition
 
@@ -179,7 +179,7 @@ Scope also means what is deliberately excluded, since capturing scratch volumes,
 - **Network Infrastructure:** cited at the bare category because appliance configuration export reaches routing, firewall, load balancer, VPN, and DNS device classes alike.
 - **Application and Service Account Identity, First-Party/Custom Application Code:** Custom Backups' surfaces rather than the whole outcome's, since a service exporting through its own native capability needs neither a purpose-written job nor a vaulted job credential of the program's own.
 
-**Security Impact:** High
+**Security Impact:** Moderate, because its gap is limited to the services no backup platform enrolls, and losing one of them is a serious but bounded loss rather than the loss of the program's ability to recover.
 
 #### RC-1.3.1: Native Backups
 
@@ -246,7 +246,7 @@ The output is validated for size and structure at write time, since a zero-byte 
 - **Managed Device (Laptop/Desktop):** listed alongside Industrial Controller/SCADA because the engineering workstation the exports are taken from is a general-purpose managed machine as well as part of the control-system estate.
 - **Backup/Archive Repository, OT/ICS Zone-Conduit Segmentation (IEC 62443):** belong to the capture and archival activities, which move a captured version across the segment boundary into the enterprise archive, and not to OT Backup Restoration Coordination with Plant Operations, whose scope is the controller and the physical process it drives.
 
-**Security Impact:** High
+**Security Impact:** Moderate, since its gap is limited to the control-system population, where the manual fallback and the vendor's own restoration media partially compensate for lost controller logic and configuration.
 
 #### RC-1.4.1: Engineering Workstation/PLC Configuration Backup
 
@@ -340,7 +340,7 @@ This activity is the reason the outcome's control-system deployment carries an o
 - **Cloud Account/Subscription/Tenant Boundary:** listed because the binding rules read subscription and placement as well as tags.
 - **Infrastructure-as-Code (IaC):** listed because the policy objects and their binding rules are versioned as code alongside the job definitions the sibling outcome deploys.
 
-**Security Impact:** High
+**Security Impact:** Moderate, because resources can still be enrolled by hand and coverage monitoring reports any resource left unprotected, so what is lost is protection attaching automatically when a resource is created.
 
 #### RC-1.5.1: Automated Backup Policy Assignment/Binding to In-Scope Resources
 
@@ -406,7 +406,7 @@ The standard states what each tier guarantees rather than what a platform happen
 - **Backup/Archive Repository:** Backup Integrity/Restorability Verification and Backup/DR Posture Dashboard act on the stored copies and the telemetry drawn from them rather than on each protected resource class.
 - **First-Party/Custom Application Code:** listed for the success and failure signal the unsupported workstream's purpose-written jobs emit into the health monitoring rather than for any application this outcome configures.
 
-**Security Impact:** High
+**Security Impact:** Moderate, since periodic recovery testing would eventually expose a failing or silent job, but without this outcome the program may be holding unusable copies for a long time before that test happens.
 
 #### RC-1.6.1: Backup Health Monitoring
 
@@ -520,7 +520,7 @@ Access is scoped rather than open, on the reasoning the Application domain's Das
 - **Compute, Storage/Database, Identity Platform, Application/API:** cited at the parent-category level, the reconciliation running against the whole of each rather than against the narrower resource classes any single workstream reaches.
 - **AI/ML System, OT/ICS Device:** the model-artifact and control-system classes are held to the same standard as the rest, their evidence arriving from the engineering path rather than from a backup console.
 
-**Security Impact:** High
+**Security Impact:** Low, because policy enforcement already reports resources that qualify for a tier and hold no policy, which leaves this outcome checking the narrower gap of weakened retention and drift from the standard.
 
 #### RC-1.7.1: Backup Policy/Retention Compliance Monitoring
 
@@ -591,7 +591,7 @@ An adversary who reaches the backup platform does not have to defeat the recover
 - **Privileged Access Management:** the destructive roles are elevated into and approved through the program's privileged access machinery rather than held as standing membership on the platform itself.
 - **Virtual Machine/Server, Self-Hosted Third-Party Application (COTS):** a self-operated backup product is a program-managed server and a COTS application in its own right, which is where the installation-time local administrative account Access Control Configuration hunts for lives.
 
-**Security Impact:** High
+**Security Impact:** High, because the backup console can restore or export a complete copy of the program's most sensitive data, a path that immutability does not close and encryption only partly does, which makes its separation as consequential as the secrets vault's access policy.
 
 #### RC-2.1.1: Access Control Configuration
 
@@ -809,7 +809,7 @@ A copy is not a recovery, and the distance between the two is measured in hours 
 - **Compute, Storage/Database, Identity Platform, Network Infrastructure, Application/API:** the surfaces the tiered systems and data occupy, each of which carries a published recovery time and recovery point figure the backup, replication, and failover designs are measured against.
 - **AI/ML System, OT/ICS Device:** named explicitly because they are the two populations most often left without an objective, the trained models a program would otherwise have to retrain and the control systems whose tolerable downtime is a safety question rather than a service-level one.
 
-**Security Impact:** High
+**Security Impact:** Moderate, because backups and failover still exist without published objectives, and what is lost is a defensible measure of whether they are fast and current enough for the mission.
 
 #### RC-3.1.1: RTO/RPO Determination per System/Data Criticality Tier
 
@@ -883,7 +883,7 @@ The measurements come from Backup Recovery Testing and Disaster Recovery Capabil
 - **AI/ML System:** the model artifacts and serving stack are restored and timed on the same terms as any other tier, a retrainable model being the population whose restoration is least often rehearsed.
 - **OT/ICS Device:** included on the narrower terms the Deployment Type records, its restorations proved against spare hardware or inside an agreed window rather than against a device carrying live process load.
 
-**Security Impact:** High
+**Security Impact:** Moderate, since integrity verification already confirms the copies are readable, and what is left unproven without this outcome is whether an engineer can restore them within the tier's recovery time.
 
 #### RC-3.2.1: Recovery Testing Strategy
 
@@ -957,7 +957,7 @@ Results are handed to RTO/RPO Validation against Actual Recovery Test Results as
 - **Directory/Platform Core Infrastructure:** narrower than the identity platform as a whole, what is stood up secondary being the directory and platform core rather than every identity service built on it.
 - **Industrial Controller/SCADA:** reached in simulator or discussion form by the two exercise activities rather than by a live failover.
 
-**Security Impact:** High
+**Security Impact:** Moderate, because restoration from the protected, geographically redundant backups is still possible, only slower, when no secondary instance is maintained and exercised.
 
 #### RC-3.3.1: Full-Scale Disaster Recovery/Failover Exercise
 
@@ -1072,7 +1072,7 @@ Findings route by what they change rather than all into the CP: a missed objecti
 - **Managed Device (Laptop/Desktop):** Alternate Processing/Work Site Designation and Agreement's surface, the workstation images, licenses, and access staged so the work site can be operated from rather than arranged at, and is not touched by the telecommunications activity.
 - **Industrial Controller/SCADA:** the alternate control room or backup engineering workstation a control-system program would operate the process from.
 
-**Security Impact:** High
+**Security Impact:** Moderate, since its absence extends an outage whenever the primary site is lost, while restoration from offsite copies still provides partial compensating coverage.
 
 #### RC-3.4.1: Alternate Processing/Work Site Designation and Agreement
 
@@ -1150,7 +1150,7 @@ In an air-gapped enclave the obligation applies to the transport between the pri
 - **Managed Device (Laptop/Desktop):** the workstation the work is normally performed at, and the surface the hand-captured inputs and substitute approvals stand in for when it or what it reaches is unavailable.
 - **Industrial Controller/SCADA:** the process equipment an operator falls back to running by hand, and the population whose degraded mode is defined jointly with the operations authority.
 
-**Security Impact:** High
+**Security Impact:** Moderate, because failover and restoration cover most disruptions, which leaves this outcome the gap where they are themselves unavailable or are the fault.
 
 #### RC-3.5.1: Manual Operational Procedure Documentation
 
@@ -1254,7 +1254,7 @@ A determination nobody can find during the outage was not really made, and the t
 - **AI/ML System:** the trained models and dataset snapshots the Artificial Intelligence domain holds are a recovery population with a restoration priority of their own.
 - **OT/ICS Device:** the manual fallback procedures and the plant operations authority that runs them exist in the plan for this class alone.
 
-**Security Impact:** High rather than the Moderate its Respond-domain counterpart carries, on the baseline-compliance clause of the rating scale: CP-2 is drawn into every categorization tier's baseline, and no determination this domain made is assessable, or reachable during the disruption it was made for, without the document that records it.
+**Security Impact:** Moderate, since the backup, replication, and failover mechanisms it consolidates are built and rated in this domain's other outcomes, and what is lost without it is an agreed restoration order and contact path during the disruption, the same reasoning that rates its Respond-domain counterpart Moderate.
 
 #### RC-4.1.1: CP Development and Authoring
 
