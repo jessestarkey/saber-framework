@@ -1,14 +1,14 @@
 # ID: Identity
 
-Identity establishes and verifies the digital identities of the people, workloads, and devices that operate across the program's environment, and it treats that verification as a security perimeter rather than a routine administrative function. Attackers frequently pursue identity as the shortest path to compromise, so the domain invests in proofing, credentialing, and continuous validation rather than a single authentication event. Its scope runs across five areas: the identity platform and its management, protection for human users, protection for non-person entities such as workloads and service accounts, privileged access management, and the account management planning that ties the other four together. Person-entity controls span phishing-resistant authenticators, single sign-on, and adaptive, risk-based, and continuous authentication, while non-person controls address cloud workload identities, service accounts, and the detection and protection of secrets. Privileged access management adds just-in-time elevation, emergency access, and governed third-party support paths for the accounts that carry the most risk. The domain also reaches into physical and logical access convergence and OT and legacy device identity, so that identity assurance holds consistently across cyber-physical as well as conventional systems. Account management planning closes the domain by consolidating the proofing, credentialing, lifecycle, elevation, and access-review determinations the other four areas produce into the Account Management Plan (AMP), the single authoritative document each of them defers to.
+Identity establishes and verifies the digital identities of the people, workloads, and devices that operate across the program's environment, and it treats that verification as a security perimeter rather than a routine administrative task. Since attackers often pursue identity as the shortest path to compromise, the domain invests in proofing, credentialing, and continuous validation rather than a single authentication event. Its scope runs across five areas, namely the identity platform and its management, protection for human users, protection for non-person entities such as workloads and service accounts, privileged access management, and the account management planning that ties the other four together. For human users, the controls span phishing-resistant authenticators, single sign-on, and adaptive, risk-based, and continuous authentication. For non-person entities, they address cloud workload identities, service accounts, and the detection and protection of secrets. Privileged access management then adds just-in-time elevation, emergency access, and governed third-party support paths for the accounts that carry the most risk. The domain also reaches into physical and logical access convergence and OT and legacy device identity, so identity assurance holds across cyber-physical systems as well as conventional ones. Lastly, account management planning consolidates the determinations the other four areas produce into the Account Management Plan (AMP), the single authoritative document each of them defers to.
 
 ## ID-1: Identity Platform and Management
 
-Identity Platform and Management establishes the authoritative foundation every other identity control depends on: proofing and enrolling identities against an authoritative source, extending that trust to externally issued PKI credentials and partner identity providers, and consolidating both onto a centralized platform that it then actively defends, hardening the platform's configuration and the directory and certificate infrastructure beneath it and governing which third-party applications may reach the identities it holds. From there it treats identity as a continuous obligation rather than a one-time provisioning event: synchronizing and deprovisioning against the authoritative source, remediating orphaned and duplicate accounts, managing and right-sizing entitlements through governed workflows, recertifying that access through periodic reviews, and converging physical and logical access. The determinations these outcomes produce feed into the domain's Account Management Plan (AMP), governed separately as its own capability alongside the determinations the other Identity capabilities contribute.
+Identity Platform and Management establishes the authoritative foundation every other identity control depends on. It proofs and enrolls identities against an authoritative source, extends that trust to externally issued PKI credentials and partner identity providers, and consolidates both onto a centralized platform. It then actively defends that platform by hardening its configuration and the directory and certificate infrastructure beneath it, and by governing which third-party applications may reach the identities it holds. From there, the capability treats identity as a continuous obligation rather than a one-time provisioning event. This includes synchronizing and deprovisioning against the authoritative source, remediating orphaned and duplicate accounts, right-sizing entitlements through governed workflows, recertifying access through periodic reviews, and converging physical and logical access. The determinations these outcomes produce feed into the domain's Account Management Plan (AMP), which is governed separately as its own capability.
 
 ### ID-1.1: Identity Proofing and Enrollment
 
-**Description:** Identity Proofing and Enrollment establishes trustworthy identity at the moment a person or entity first enters the program, before any credential is issued or access is granted. It calibrates the required rigor of proofing to the sensitivity of what the identity will reach, verifies the subject through a sponsor or nomination and corroborating evidence, and binds the vetted identity to the program's authoritative source of record. Because trust decays as circumstances change, it also defines the conditions that force re-proofing so that assurance established at enrollment does not silently expire.
+**Description:** Identity Proofing and Enrollment establishes trustworthy identity at the moment a person or entity first enters the program, before any credential is issued or access is granted. It calibrates the rigor of proofing to the sensitivity of what the identity will reach, verifies the subject through a sponsor or nomination and corroborating evidence, and binds the vetted identity to the program's authoritative source of record. Since trust decays as circumstances change, it also defines the conditions that force re-proofing, so assurance established at enrollment does not silently expire.
 
 **NIST Control Mapping:**
 
@@ -33,7 +33,7 @@ Identity Platform and Management establishes the authoritative foundation every 
 
 #### ID-1.1.1: Identity Assurance Level Determination
 
-**Description:** Determine the Identity Assurance Level (IAL1, IAL2, or IAL3) required for each identity population from the consequences of an identity-proofing failure for that population, per the digital identity risk assessment NIST SP 800-63 prescribes, and document the determination criteria in the AMP.
+**Description:** Determine the Identity Assurance Level (IAL1, IAL2, or IAL3) each identity population requires from the consequences of an identity-proofing failure for that population, following the digital identity risk assessment NIST SP 800-63 prescribes, and document the determination criteria in the AMP.
 
 **Control Type:** Process
 
@@ -91,7 +91,7 @@ Identity Platform and Management establishes the authoritative foundation every 
 
 #### ID-1.1.4: Contractor and Foreign National Identifier Marking
 
-**Description:** Mark each individual's identifier with the status characteristics the program must be able to distinguish, contractor, foreign national, and non-organizational user among them, at the moment the identity is bound to the authoritative source, and document the status taxonomy and its marking convention in the AMP.
+**Description:** Mark each individual's identifier with the status characteristics the program must be able to distinguish, such as contractor, foreign national, and non-organizational user, at the moment the identity is bound to the authoritative source, and document the status taxonomy and its marking convention in the AMP.
 
 **Control Type:** Technical
 
@@ -115,7 +115,7 @@ A change in status is one of the conditions Re-Proofing Triggers defines, since 
 
 #### ID-1.1.5: Provisioning-on-Enrollment Automation
 
-**Description:** Automatically create and enable a subject's baseline account and access the moment enrollment (assurance determination, verification, and binding) completes, without waiting on manual account setup.
+**Description:** Automatically create and enable a subject's baseline account and access the moment enrollment completes its assurance determination, verification, and binding steps, without waiting on manual account setup.
 
 **Control Type:** Technical
 
@@ -135,7 +135,7 @@ A change in status is one of the conditions Re-Proofing Triggers defines, since 
 
 #### ID-1.1.6: Re-Proofing Triggers
 
-**Description:** Define the events and time-based conditions (such as role change, elevation of access sensitivity, or credential lifecycle milestones) that trigger re-proofing of an identity, and document them in the AMP.
+**Description:** Define the events and time-based conditions that trigger re-proofing of an identity, such as a role change, an elevation of access sensitivity, or a credential lifecycle milestone, and document them in the AMP.
 
 **Control Type:** Process
 
@@ -155,7 +155,7 @@ A change in status is one of the conditions Re-Proofing Triggers defines, since 
 
 ### ID-1.2: External PKI Trust and Sponsorship
 
-**Description:** External PKI Trust and Sponsorship extends the program's identity perimeter to people and credentials issued outside its own boundary, most commonly PIV/CAC and partner-agency certificates minted by a PKI the program does not operate, and assertions minted by a mission partner's own identity provider. It establishes which external certificate authorities and partner identity providers are trusted and how their credentials and assertions are validated and revocation-checked, then governs the process by which an external subject is admitted under a local sponsor, bound to a local identity record, mapped to constrained access, and reviewed and revoked as the relationship changes. The outcome exists so that trust in an externally issued credential is a deliberate, bounded decision rather than an implicit consequence of interoperability.
+**Description:** External PKI Trust and Sponsorship extends the program's identity perimeter to people and credentials issued outside its own boundary, most commonly PIV/CAC and partner-agency certificates from a PKI the program does not operate and assertions from a mission partner's own identity provider. It decides which external certificate authorities and partner identity providers are trusted and how their credentials and assertions are validated and revocation-checked. It then admits each external subject under a local sponsor, binds it to a local identity record, maps it to constrained access, and reviews and revokes that access as the relationship changes. Ultimately, trust in an externally issued credential becomes a deliberate, bounded decision rather than an implicit consequence of interoperability.
 
 **NIST Control Mapping:**
 
@@ -183,7 +183,7 @@ A change in status is one of the conditions Re-Proofing Triggers defines, since 
 
 #### ID-1.2.1: External PKI Trust Chain Management
 
-**Description:** Establish and maintain the set of trusted external certificate authorities and cross-certification paths (such as the Federal PKI bridge or partner-agency roots) against which externally issued credentials are validated.
+**Description:** Establish and maintain the set of trusted external certificate authorities and cross-certification paths, such as the Federal PKI bridge or partner-agency roots, against which externally issued credentials are validated.
 
 **Control Type:** Technical
 
@@ -227,7 +227,7 @@ In an Air-Gapped/Isolated deployment the live-OCSP path is unavailable, so this 
 
 #### ID-1.2.3: Partner Identity Provider Federation Trust Management
 
-**Description:** Establish each mission-partner federation trust by exchanging and pinning the partner identity provider's metadata, scheduling signing-certificate rollover ahead of expiry, transforming the claims the partner asserts into the program's own attribute namespace, and filtering out any claim a partner is not authorized to assert about its own subjects.
+**Description:** Establish each mission-partner federation trust by exchanging and pinning the partner identity provider's metadata, scheduling its signing-certificate rollover ahead of expiry, transforming the partner's asserted claims into the program's own attribute namespace, and filtering out any claim the partner is not authorized to assert about its own subjects.
 
 **Control Type:** Technical
 
@@ -309,7 +309,7 @@ It does not apply in an Air-Gapped/Isolated deployment, narrower than the outcom
 
 ### ID-1.3: Centralized Identity Platform
 
-**Description:** Centralized Identity Platform selects and adopts the platform that becomes the domain's single consolidated identity system of record, replacing fragmented, directory-by-directory identity stores. It then defines how identities, tenants, and administrative boundaries are organized and segmented within that platform, so that scale, delegated administration, and blast-radius containment are designed in from the outset rather than retrofitted. Every downstream authentication, entitlement, and lifecycle control in this capability builds on the platform and structure this outcome establishes.
+**Description:** Centralized Identity Platform selects and adopts the platform that becomes the domain's single consolidated identity system of record, replacing fragmented, directory-by-directory identity stores. It then defines how identities, tenants, and administrative boundaries are organized and segmented within that platform. As a result, scale, delegated administration, and blast-radius containment are designed in from the outset rather than retrofitted. Every downstream authentication, entitlement, and lifecycle control in this capability builds on the platform and structure this outcome establishes.
 
 **NIST Control Mapping:**
 
@@ -367,7 +367,7 @@ It does not apply in an Air-Gapped/Isolated deployment, narrower than the outcom
 
 ### ID-1.4: Identity Platform Threat Detection and Hardening
 
-**Description:** Identity Platform Threat Detection and Hardening defends the centralized identity platform itself once it has been stood up, treating the platform as a high-value asset that is now the single point every downstream identity control depends on. It deploys identity threat detection and protection tooling to watch the platform for compromise, and it hardens the platform's own configuration against a recognized secure-configuration baseline. Because a compromise of the identity platform undermines every authentication, entitlement, and lifecycle control built on it, this outcome is where the platform stops being merely provisioned and becomes actively defended.
+**Description:** Identity Platform Threat Detection and Hardening defends the centralized identity platform itself once it is stood up, treating it as a high-value asset and the single point every downstream identity control depends on. It deploys identity threat detection and protection tooling to watch the platform for compromise, and it hardens the platform's own configuration against a recognized secure-configuration baseline. Since a compromised identity platform undermines every authentication, entitlement, and lifecycle control built on it, this outcome is where the platform stops being merely provisioned and becomes actively defended.
 
 **NIST Control Mapping:**
 
@@ -408,7 +408,7 @@ It does not apply in an Air-Gapped/Isolated deployment, narrower than the outcom
 
 #### ID-1.4.2: Identity Platform Protection Tool Hardening
 
-**Description:** Harden the identity platform's own configuration (authentication and token policies, administrative role assignments, legacy-protocol disablement, and tenant security defaults) against a recognized secure-configuration baseline.
+**Description:** Harden the identity platform's own configuration against a recognized secure-configuration baseline, covering its authentication and token policies, administrative role assignments, legacy-protocol disablement, and tenant security defaults.
 
 **Control Type:** Technical
 
@@ -428,7 +428,7 @@ It does not apply in an Air-Gapped/Isolated deployment, narrower than the outcom
 
 ### ID-1.5: Directory and Tier 0 Infrastructure Hardening
 
-**Description:** Directory and Tier 0 Infrastructure Hardening secures the infrastructure the identity platform runs on and inherits its trust from: the directory and its domain controllers, the certificate authority that mints the program's credentials, and the synchronization servers that bridge an on-premises directory to a cloud identity provider. Harden each against the program's recognized configuration baseline, constrain the delegation and trust relationships that let one directory principal act as another, and rotate the key material and service credentials whose compromise would otherwise survive remediation. Administrative Tier Model Definition (Privileged Access Workstations and Administrative Tiering) places all of this at tier 0, where compromise is recoverable only by rebuilding trust, and this outcome is where that designation becomes a hardening obligation rather than a label.
+**Description:** Directory and Tier 0 Infrastructure Hardening secures the infrastructure the identity platform runs on and inherits its trust from. That infrastructure includes the directory and its domain controllers, the certificate authority that mints the program's credentials, and the synchronization servers that bridge an on-premises directory to a cloud identity provider. Harden each against the program's recognized configuration baseline, constrain the delegation and trust relationships that let one directory principal act as another, and rotate the key material and service credentials whose compromise would otherwise survive remediation. Administrative Tier Model Definition (Privileged Access Workstations and Administrative Tiering) places all of this at tier 0, where compromise is recoverable only by rebuilding trust, and this outcome turns that designation into a hardening obligation rather than a label.
 
 **NIST Control Mapping:**
 
@@ -453,7 +453,7 @@ It does not apply in an Air-Gapped/Isolated deployment, narrower than the outcom
 
 #### ID-1.5.1: Directory Service Configuration Hardening
 
-**Description:** Harden the directory and its domain controllers against the program's recognized configuration baseline by requiring LDAP signing and channel binding, refusing legacy authentication protocols and cipher suites, removing or constraining Kerberos delegation on every account that does not demonstrably require it, restoring and protecting the permissions AdminSDHolder propagates, and enabling SID filtering on every trust the directory holds.
+**Description:** Harden the directory and its domain controllers against the program's recognized configuration baseline by requiring LDAP signing and channel binding, refusing legacy authentication protocols and cipher suites, removing or constraining Kerberos delegation on every account that does not demonstrably require it, restoring and protecting the permissions AdminSDHolder propagates, and enabling SID filtering on every directory trust.
 
 **Control Type:** Technical
 
@@ -477,7 +477,7 @@ It is not tagged Automate: the settings are established and applied as a hardeni
 
 #### ID-1.5.2: Certificate Authority Infrastructure Hardening
 
-**Description:** Constrain the certificate authority that issues the program's credentials by keeping its root offline, protecting issuing-CA key material in a hardware security module, restricting who may enroll and who may act as an enrollment agent, and reviewing every certificate template for the enrollment permissions and subject-name settings that would let a requester obtain a certificate naming an identity other than its own.
+**Description:** Constrain the certificate authority that issues the program's credentials by keeping its root offline, protecting issuing-CA key material in a hardware security module, restricting who may enroll or act as an enrollment agent, and reviewing every certificate template for enrollment permissions and subject-name settings that would let a requester obtain a certificate naming an identity other than its own.
 
 **Control Type:** Technical
 
@@ -501,7 +501,7 @@ Protecting the issuing key in a hardware security module draws on the key-protec
 
 #### ID-1.5.3: Hybrid Identity Synchronization Infrastructure Hardening
 
-**Description:** Treat the servers that synchronize an on-premises directory to a cloud identity provider, together with the connector and agent accounts they run under, as tier 0 assets by restricting administrative access to them at the same tier the directory itself holds, removing the standing directory permissions the connector does not require, and monitoring them for the credential-extraction attempts their two-sided access invites.
+**Description:** Treat the servers that synchronize an on-premises directory to a cloud identity provider, along with the connector and agent accounts they run under, as tier 0 assets by restricting administrative access to them at the directory's own tier, removing the standing directory permissions the connector does not require, and monitoring them for the credential-extraction attempts their two-sided access invites.
 
 **Control Type:** Technical
 
@@ -523,7 +523,7 @@ It applies only in a Hybrid deployment, narrower than the outcome's Deployment T
 
 #### ID-1.5.4: Tier 0 and Local Administrator Credential Rotation
 
-**Description:** Rotate the tier 0 credentials whose compromise would otherwise survive remediation, rotating the directory's krbtgt key twice with at least one full replication interval between rotations, refreshing directory, connector, and certificate-authority service-account credentials on a defined cadence, and randomizing every host's local administrator password to a unique value retrieved from a protected store, and document the rotation cadences in the AMP.
+**Description:** Rotate the tier 0 credentials whose compromise would otherwise survive remediation by rotating the directory's krbtgt key twice with at least one full replication interval between rotations, refreshing directory, connector, and certificate-authority service-account credentials on a defined cadence, and randomizing each host's local administrator password to a unique value retrieved from a protected store, and document the rotation cadences in the AMP.
 
 **Control Type:** Technical
 
@@ -545,7 +545,7 @@ It is tagged Automate because tool-enforced generation and rotation is what make
 
 ### ID-1.6: Third-Party Application and SaaS Access Governance
 
-**Description:** Third-Party Application and SaaS Access Governance decides which applications outside the program's boundary may reach organizational identities and the data behind them, and finds the ones already reaching them without having asked. Require administrative consent before a third-party OAuth or SaaS application obtains delegated access and block the unverified and over-permissioned at that gate, then deploy a cloud access security broker to discover which sanctioned and unsanctioned SaaS tenants organizational identities actually sign in to and move data through. The identity platform's federation reach is what makes a third-party application an identity-layer exposure rather than an application-layer one, which is why both the gate and the discovery sit in this domain.
+**Description:** Third-Party Application and SaaS Access Governance decides which applications outside the program's boundary may reach organizational identities and the data behind them, and finds the ones already reaching them without having asked. Require administrative consent before a third-party OAuth or SaaS application obtains delegated access, and block unverified and over-permissioned applications at that gate. Then deploy a cloud access security broker to discover which sanctioned and unsanctioned SaaS tenants organizational identities actually sign in to and move data through. Since the identity platform's federation reach makes a third-party application an identity-layer exposure rather than an application-layer one, both the gate and the discovery sit in this domain.
 
 **NIST Control Mapping:**
 
@@ -564,7 +564,7 @@ It is tagged Automate because tool-enforced generation and rotation is what make
 - **External/Federated Trust:** the third-party OAuth and SaaS applications this outcome governs reach organizational identities through exactly this kind of federated trust relationship.
 - **Third-Party Runtime Service Dependency:** the SaaS tenants the CASB discovers and assesses are third-party runtime services organizational identities and data depend on.
 
-**Security Impact:** Moderate rather than the High its sibling Identity Platform Threat Detection and Hardening carries, because the platform-compromise consequence that drives that rating belongs to the platform itself, and because consent-grant abuse, the highest-consequence failure in this outcome's own scope, already draws partial compensating detection from Identity Platform Protection Tool Deployment, which watches for it explicitly.
+**Security Impact:** Moderate rather than the High its sibling Identity Platform Threat Detection and Hardening carries, because the platform-compromise consequence behind that rating belongs to the platform itself. Additionally, consent-grant abuse, the highest-consequence failure in this outcome's own scope, already draws partial compensating detection from Identity Platform Protection Tool Deployment, which watches for it explicitly.
 
 #### ID-1.6.1: Application Consent Control (OAuth/SaaS)
 
@@ -612,7 +612,7 @@ It is tagged Automate because the broker enumerates application usage and evalua
 
 ### ID-1.7: Identities and Entitlements Lifecycle
 
-**Description:** Identities and Entitlements Lifecycle governs, on an ongoing basis, what identities are entitled to across the environment: the day-to-day management of the entitlements themselves, the workflows through which they are requested, approved, and changed over time, and the continuous right-sizing of the effective permissions those entitlements confer. It bundles permissions into governable units, routes their assignment and modification through accountable approval, and analyzes granted access to enforce least privilege as roles and needs evolve. Where the platform establishes that accounts can exist, this outcome manages what those accounts are allowed to do throughout their working life.
+**Description:** Identities and Entitlements Lifecycle governs what identities are entitled to across the environment on an ongoing basis. It covers the day-to-day management of the entitlements themselves, the workflows through which they are requested, approved, and changed over time, and the continuous right-sizing of the effective permissions they confer. Specifically, it bundles permissions into governable units, routes their assignment and modification through accountable approval, and analyzes granted access to enforce least privilege as roles and needs evolve. Where the platform establishes that accounts can exist, this outcome manages what those accounts are allowed to do throughout their working life.
 
 **NIST Control Mapping:**
 
@@ -631,11 +631,11 @@ It is tagged Automate because the broker enumerates application usage and evalua
 - **Storage/Database:** the same CIEM analysis right-sizes permissions over storage and database resources.
 - **Identity Lifecycle and Governance:** the entitlement catalog and workflow state Entitlement Management and Entitlement Lifecycle Workflows maintain.
 
-**Security Impact:** Moderate, since entitlement creep it leaves unchecked is still bounded by the role model in Non-Privileged Access Control and caught periodically by Access Reviews.
+**Security Impact:** Moderate, since any entitlement creep it leaves unchecked is still bounded by the role model in Non-Privileged Access Control and caught periodically by Access Reviews.
 
 #### ID-1.7.1: Entitlement Management
 
-**Description:** Establish and maintain the catalog of entitlements (access packages, resource roles, and group memberships) that identities can hold, bundling raw permissions into governable, assignable units.
+**Description:** Establish and maintain the catalog of entitlements that identities can hold, such as access packages, resource roles, and group memberships, bundling raw permissions into governable, assignable units.
 
 **Control Type:** Technical
 
@@ -701,7 +701,7 @@ In an Air-Gapped/Isolated deployment only the on-premises effective-permissions 
 
 ### ID-1.8: Account Lifecycle and Identity Data Quality
 
-**Description:** Account Lifecycle and Identity Data Quality keeps identity records accurate and accounts correctly lifecycled after the initial enrollment that Identity Proofing and Enrollment performs, treating stale, orphaned, and duplicated identity data as a standing security exposure rather than a housekeeping concern. It continuously synchronizes accounts against the authoritative source, automatically deprovisions access when a person is terminated, and hunts down and remediates the orphaned, dormant, and duplicate accounts that accumulate as an environment ages. A posture dashboard surfaces the resulting data-quality and lifecycle signals so that drift is visible and actionable rather than latent.
+**Description:** Account Lifecycle and Identity Data Quality keeps identity records accurate and accounts correctly lifecycled after the initial enrollment that Identity Proofing and Enrollment performs. It treats stale, orphaned, and duplicated identity data as a standing security exposure rather than a housekeeping concern. Specifically, it continuously synchronizes accounts against the authoritative source, automatically deprovisions access when a person is terminated, and hunts down and remediates the orphaned, dormant, and duplicate accounts that accumulate as an environment ages. A posture dashboard then surfaces the resulting data-quality and lifecycle signals, so drift is visible and actionable rather than latent.
 
 **NIST Control Mapping:**
 
@@ -762,7 +762,7 @@ In an Air-Gapped/Isolated deployment only the on-premises effective-permissions 
 
 #### ID-1.8.3: Orphaned and Dormant Account Remediation
 
-**Description:** Define the inactivity threshold and detection cadence at which an account is considered dormant, and document them in the AMP; detect accounts with no valid owner or no recent activity against that threshold and disable or remove them on the defined cadence to shrink the standing attack surface of unused credentials.
+**Description:** Define the inactivity threshold and detection cadence at which an account is considered dormant and document them in the AMP, then detect accounts with no valid owner or no recent activity against that threshold and disable or remove them on that cadence to shrink the standing attack surface of unused credentials.
 
 **Control Type:** Technical
 
@@ -802,7 +802,7 @@ In an Air-Gapped/Isolated deployment only the on-premises effective-permissions 
 
 #### ID-1.8.5: Identity/Access Posture Dashboard
 
-**Description:** Provide a dashboard that surfaces identity and access posture metrics (entitlement sprawl, access review completion, and orphaned/dormant account counts) for the PMO ISSE and program leadership.
+**Description:** Provide a dashboard that surfaces identity and access posture metrics, such as entitlement sprawl, access review completion, and orphaned and dormant account counts, for the PMO ISSE and program leadership.
 
 **Control Type:** Technical
 
@@ -822,7 +822,7 @@ In an Air-Gapped/Isolated deployment only the on-premises effective-permissions 
 
 ### ID-1.9: Access Reviews
 
-**Description:** Access Reviews is the periodic recertification and audit layer that sits on top of the ongoing, day-to-day entitlement management performed by Identities and Entitlements Lifecycle, confirming on a defined cadence that the access identities currently hold is still warranted. It defines the scope and objectives of each review, assigns accountable reviewers, stands up review campaigns, captures reviewers' keep-or-revoke decisions, and drives the resulting changes to completion. It does not manage entitlements in the flow of daily work (that is the other outcome's job) but audits the standing state that work produces.
+**Description:** Access Reviews is the periodic recertification and audit layer above the day-to-day entitlement management that Identities and Entitlements Lifecycle performs, confirming on a defined cadence that the access identities currently hold is still warranted. It defines the scope and objectives of each review, assigns accountable reviewers, stands up review campaigns, captures reviewers' keep-or-revoke decisions, and drives the resulting changes to completion. It does not manage entitlements in the flow of daily work, since that is the other outcome's job, but instead audits the standing state that work produces.
 
 **NIST Control Mapping:**
 
@@ -842,7 +842,7 @@ In an Air-Gapped/Isolated deployment only the on-premises effective-permissions 
 
 #### ID-1.9.1: Access Review Scope and Objectives
 
-**Description:** Define which identities, entitlements, and resources each review campaign covers and what the review is intended to certify, documenting the scope and objectives in the AMP.
+**Description:** Define which identities, entitlements, and resources each review campaign covers and what the review is intended to certify, and document the scope and objectives in the AMP.
 
 **Control Type:** Process
 
@@ -860,7 +860,7 @@ In an Air-Gapped/Isolated deployment only the on-premises effective-permissions 
 
 #### ID-1.9.2: Access Review Assignments
 
-**Description:** Assign each in-scope entitlement to the accountable reviewer, typically the resource owner or the subject's manager, best positioned to judge whether the access remains warranted.
+**Description:** Assign each in-scope entitlement to the accountable reviewer best positioned to judge whether the access remains warranted, typically the resource owner or the subject's manager.
 
 **Control Type:** Process
 
@@ -954,7 +954,7 @@ In an Air-Gapped/Isolated deployment only the on-premises effective-permissions 
 
 ### ID-1.10: Physical and Logical Access Convergence
 
-**Description:** Physical and Logical Access Convergence integrates the program's physical access control system (PACS), spanning badge readers, controllers, and credential stores, with the centralized identity platform so that a subject's physical and logical access are governed by one identity rather than two disconnected systems. It binds badge credentials to the same authoritative identity records that drive logical access, lifecycles them together, and correlates physical-presence events against logical activity to expose disagreements between the two. The outcome exists so that identity assurance holds consistently across the cyber-physical boundary rather than stopping at the logical edge.
+**Description:** Physical and Logical Access Convergence integrates the program's physical access control system (PACS), including its badge readers, controllers, and credential stores, with the centralized identity platform. As a result, one identity governs a subject's physical and logical access rather than two disconnected systems. The outcome binds badge credentials to the same authoritative identity records that drive logical access, lifecycles them together, and correlates physical-presence events against logical activity to expose disagreements between the two. Ultimately, identity assurance holds consistently across the cyber-physical boundary rather than stopping at the logical edge.
 
 **NIST Control Mapping:**
 
@@ -1057,11 +1057,11 @@ In an Air-Gapped/Isolated deployment only the on-premises effective-permissions 
 
 ## ID-2: User Identity Protection
 
-User Identity Protection governs how human identities authenticate, receive baseline access, and stay continuously trustworthy for the life of a session, building on the authoritative identity Identity Platform and Management already establishes. It spans phishing-resistant credential issuance and management, single sign-on, default non-privileged access, and adaptive, risk-based, and continuous authentication that re-evaluates trust as conditions change rather than only at initial login. Where the prior capability answers who an identity is, this one answers how that identity proves itself and what happens to that trust for as long as the session lasts.
+User Identity Protection governs how human identities authenticate, receive baseline access, and stay trustworthy for the life of a session, building on the authoritative identity that Identity Platform and Management establishes. It spans phishing-resistant credential issuance and management, single sign-on, default non-privileged access, and adaptive, risk-based, and continuous authentication that re-evaluates trust as conditions change rather than only at login. In other words, where the prior capability answers who an identity is, this one answers how that identity proves itself and what happens to that trust for as long as the session lasts.
 
 ### ID-2.1: User Authentication Controls
 
-**Description:** User Authentication Controls establishes how human users prove themselves at access time, mandating phishing-resistant authenticators as the default and calibrating the required authenticator strength to each identity's assurance level and the sensitivity of the resource being reached. It defines the derived and mobile credential paths, the fallback and step-up policy, and the residual password requirements that govern the cases the primary mechanism cannot cover, and it extends compensating authentication controls to the legacy and OT systems that cannot present a phishing-resistant authenticator at all. Building on the authoritative identity and centralized platform already established, this outcome is where the program's zero-trust, verify-every-access posture becomes a concrete authenticator policy.
+**Description:** User Authentication Controls establishes how human users prove themselves at access time. It mandates phishing-resistant authenticators as the default and calibrates the required authenticator strength to each identity's assurance level and the sensitivity of the resource being reached. It also defines the derived and mobile credential paths, the fallback and step-up policy, and the residual password requirements for cases the primary mechanism cannot cover, and it extends compensating authentication controls to legacy and OT systems that cannot present a phishing-resistant authenticator at all. Building on the authoritative identity and centralized platform already established, this outcome turns the program's zero-trust, verify-every-access posture into a concrete authenticator policy.
 
 **NIST Control Mapping:**
 
@@ -1109,7 +1109,7 @@ User Identity Protection governs how human identities authenticate, receive base
 
 #### ID-2.1.2: Assurance-Level-to-Resource-Sensitivity Mapping
 
-**Description:** Determine the authenticator assurance level (AAL1/AAL2/AAL3) and phishing-resistant authenticator strength each resource-sensitivity tier requires at access time from the consequences of an authentication failure at that tier, selected on its own risk assessment rather than derived from the identity assurance level, and document the mapping in the AMP.
+**Description:** Determine the authenticator assurance level (AAL1/AAL2/AAL3) and phishing-resistant authenticator strength each resource-sensitivity tier requires at access time from the consequences of an authentication failure at that tier, selecting it on its own risk assessment rather than deriving it from the identity assurance level, and document the mapping in the AMP.
 
 **Control Type:** Process
 
@@ -1193,7 +1193,7 @@ Federation assurance for the sessions Single Sign on (SSO) establishes is the th
 
 #### ID-2.1.6: OT/Legacy Authentication Compensating Controls
 
-**Description:** Define compensating authentication controls (such as gateway-mediated authentication, network-enforced access restrictions, and monitored shared-credential handling) for legacy and OT systems that cannot support phishing-resistant authenticators, and document them in the AMP.
+**Description:** Define compensating authentication controls for legacy and OT systems that cannot support phishing-resistant authenticators, such as gateway-mediated authentication, network-enforced access restrictions, and monitored shared-credential handling, and document them in the AMP.
 
 **Control Type:** Process
 
@@ -1213,7 +1213,7 @@ Federation assurance for the sessions Single Sign on (SSO) establishes is the th
 
 #### ID-2.1.7: System Use Notification Banner Configuration
 
-**Description:** Configure the system to display a system use notification banner stating the absence of privacy expectations, consent to monitoring, and the consequences of unauthorized use, and require explicit acknowledgment before access is granted, following the standard DoD banner language pattern rather than program-specific wording.
+**Description:** Configure the system to display a system use notification banner that follows the standard DoD banner language pattern rather than program-specific wording and states the absence of privacy expectations, consent to monitoring, and the consequences of unauthorized use, and require explicit acknowledgment before access is granted.
 
 **Control Type:** Technical
 
@@ -1235,7 +1235,7 @@ It is event-driven because the banner text is revised only when policy or legal 
 
 #### ID-2.1.8: Logon Attempt Limits and Authentication Feedback
 
-**Description:** Limit consecutive invalid logon attempts within a defined window and lock the account or delay further attempts when the limit is reached, and obscure authentication feedback so that entered secrets are masked and failure messages do not reveal which factor was wrong.
+**Description:** Limit consecutive invalid logon attempts within a defined window, lock the account or delay further attempts once the limit is reached, and obscure authentication feedback so entered secrets are masked and failure messages do not reveal which factor was wrong.
 
 **Control Type:** Technical
 
@@ -1255,7 +1255,7 @@ It is event-driven because the banner text is revised only when policy or legal 
 
 ### ID-2.2: Credential Management
 
-**Description:** Credential Management owns the physical lifecycle of the phishing-resistant authenticators that User Authentication Controls selects: issuing PIV, CAC, and derived credentials to identities already proofed and bound upstream, renewing and re-keying them before expiration, and revoking them the moment a subject separates, loses a card, or is compromised. It stands up the internal revocation infrastructure and performs the certificate-path and revocation-status checking that keeps every active credential trustworthy at authentication time, and it defines the fallback procedures that keep authentication possible when that infrastructure or the connectivity to it is unavailable. Where User Authentication Controls decides which authenticators the program accepts, this outcome puts those authenticators in subjects' hands and keeps their validity current for their working life.
+**Description:** Credential Management owns the physical lifecycle of the phishing-resistant authenticators that User Authentication Controls selects. It issues PIV, CAC, and derived credentials to identities already proofed and bound upstream, renews and re-keys them before expiration, and revokes them the moment a subject separates, loses a card, or is compromised. It also stands up the internal revocation infrastructure, performs the certificate-path and revocation-status checking that keeps every active credential trustworthy at authentication time, and defines fallback procedures for when that infrastructure or the connectivity to it is unavailable. Where User Authentication Controls decides which authenticators the program accepts, this outcome puts them in subjects' hands and keeps their validity current for their working life.
 
 **NIST Control Mapping:**
 
@@ -1360,7 +1360,7 @@ It is especially relevant to Air-Gapped/Isolated and intermittently connected de
 
 ### ID-2.3: Single Sign on (SSO)
 
-**Description:** Single Sign on (SSO) consolidates authentication so that a subject proves themselves once against the centralized identity platform and gains federated access to the applications onboarded behind it, rather than maintaining separate credentials per application. It plans the federation approach (selecting the protocols, deciding how applications are onboarded, and scoping how far a single authenticated session is shared) and then integrates each in-scope application against the platform to realize that plan, pinning the protocol-level settings that decide whether an assertion the platform never issued is accepted as though it had. By routing application authentication through one authoritative platform, it removes the credential sprawl and inconsistent enforcement that per-application authentication produces.
+**Description:** Single Sign on (SSO) consolidates authentication so that a subject proves themselves once against the centralized identity platform and gains federated access to the applications onboarded behind it, rather than maintaining separate credentials per application. It plans the federation approach by selecting the protocols, deciding how applications are onboarded, and scoping how far a single authenticated session is shared. It then integrates each in-scope application against the platform to realize that plan, pinning the protocol-level settings that decide whether an assertion the platform never issued is accepted as though it had. Routing application authentication through one authoritative platform removes the credential sprawl and inconsistent enforcement that per-application authentication produces.
 
 **NIST Control Mapping:**
 
@@ -1451,7 +1451,7 @@ It is Level 1 where its two siblings are Level 2 because it is conditionally man
 
 ### ID-2.4: Non-Privileged Access Control
 
-**Description:** Non-Privileged Access Control establishes the role and group model that governs what an ordinary, non-privileged identity is entitled to reach, defining the minimal default permissions every identity holds before any role is assigned, the platform-provided and program-defined roles that grant scoped access beyond that default, and the group-based access control baseline that ties those roles to resource access. It is the authoritative, single definition of the non-privileged half of the program's access model, built once here so that downstream outcomes assemble and assign these roles and groups rather than reinventing them: Entitlement Management (Identities and Entitlements Lifecycle) assembles them into access packages and External User Access Authorization Mapping (External PKI Trust and Sponsorship) draws on them for external users, neither defining a parallel scheme. Keep every role and the default baseline scoped to least privilege, so that access is granted by deliberate role assignment rather than accumulated by default.
+**Description:** Non-Privileged Access Control establishes the role and group model that governs what an ordinary, non-privileged identity is entitled to reach, and it is the single authoritative definition of the non-privileged half of the program's access model. It defines the minimal default permissions every identity holds before any role is assigned, the platform-provided and program-defined roles that grant scoped access beyond that default, and the group-based access control baseline that ties those roles to resource access. Since these are built once here, downstream outcomes assemble and assign them rather than reinventing them, so Entitlement Management (Identities and Entitlements Lifecycle) builds them into access packages and External User Access Authorization Mapping (External PKI Trust and Sponsorship) draws on them for external users, neither defining a parallel scheme. Keep every role and the default baseline scoped to least privilege, so access is granted by deliberate role assignment rather than accumulated by default.
 
 **NIST Control Mapping:**
 
@@ -1573,7 +1573,7 @@ It is Level 1 where its two siblings are Level 2 because it is conditionally man
 
 ### ID-2.5: Adaptive, Risk-Based Access Control
 
-**Description:** Adaptive, Risk-Based Access Control owns the access-time decision layer that evaluates identity, device, location, and risk-score signals against defined policy at the moment access is requested and renders an allow, deny, or step-up-authentication decision. It stands up the policy engine that performs that evaluation and defines the risk-based policies the engine enforces, turning the identity-threat and physical-logical anomaly signals that detection produces into enforcement rather than alerts alone. Where earlier outcomes decide who an identity is and what role it holds, this outcome decides, per access attempt and in light of current risk, whether that access proceeds as-is, is denied, or must be reproven.
+**Description:** Adaptive, Risk-Based Access Control owns the access-time decision layer, which evaluates identity, device, location, and risk-score signals against defined policy at the moment access is requested and renders an allow, deny, or step-up-authentication decision. It stands up the policy engine that performs that evaluation and defines the risk-based policies the engine enforces. As a result, the identity-threat and physical-logical anomaly signals that detection produces become enforcement rather than alerts alone. Where earlier outcomes decide who an identity is and what role it holds, this outcome decides per access attempt, in light of current risk, whether that access proceeds as-is, is denied, or must be reproven.
 
 **NIST Control Mapping:**
 
@@ -1594,7 +1594,7 @@ It is Level 1 where its two siblings are Level 2 because it is conditionally man
 
 #### ID-2.5.1: Adaptive, Risk-Based Access Tool Deployment
 
-**Description:** Deploy the adaptive access policy engine (a conditional-access or equivalent decision service) that evaluates identity, device, location, and risk-score signals at the moment access is requested and renders an allow, deny, or step-up-authentication decision.
+**Description:** Deploy the adaptive access policy engine, a conditional-access or equivalent decision service, that evaluates identity, device, location, and risk-score signals at the moment access is requested and renders an allow, deny, or step-up-authentication decision.
 
 **Control Type:** Technical
 
@@ -1614,7 +1614,7 @@ It is Level 1 where its two siblings are Level 2 because it is conditionally man
 
 #### ID-2.5.2: Adaptive, Risk-Based Access Policy Definition
 
-**Description:** Define the risk-based access policies the engine enforces (the risk thresholds, signal combinations, and resource-sensitivity conditions that map to an allow, deny, or step-up-authentication outcome), and document them in the AMP.
+**Description:** Define the risk-based access policies the engine enforces, namely the risk thresholds, signal combinations, and resource-sensitivity conditions that map to an allow, deny, or step-up-authentication outcome, and document them in the AMP.
 
 **Control Type:** Process
 
@@ -1634,7 +1634,7 @@ It is Level 1 where its two siblings are Level 2 because it is conditionally man
 
 ### ID-2.6: Continuous Authentication
 
-**Description:** Continuous Authentication owns the session-lifecycle trust layer that keeps re-evaluating an already-authenticated identity for as long as its session lasts, rather than trusting the initial login until the session simply expires. It continuously scores each active session's risk from ongoing signals and, as that score changes mid-session, takes graduated session-level action: forcing step-up re-authentication when risk rises, revoking the session and its tokens outright when risk becomes severe, expiring sessions and rotating tokens on a bounded lifetime regardless of risk, binding each issued token to the client that holds it so a stolen one is useless anywhere else, and propagating every one of those decisions to the applications holding an already-issued token in near-real time rather than at its next expiry. Keep this layer distinct from the access-time policy decision Adaptive, Risk-Based Access Control renders: that outcome decides whether a new access proceeds, while this one governs what happens to trust inside a session that is already open.
+**Description:** Continuous Authentication owns the session-lifecycle trust layer, which keeps re-evaluating an already-authenticated identity for as long as its session lasts rather than trusting the initial login until the session simply expires. It continuously scores each active session's risk from ongoing signals and takes graduated session-level action as that score changes mid-session, forcing step-up re-authentication when risk rises and revoking the session and its tokens outright when risk becomes severe. It also expires sessions and rotates tokens on a bounded lifetime regardless of risk, binds each issued token to the client that holds it so a stolen one is useless anywhere else, and propagates every such decision to the applications holding an already-issued token in near-real time rather than at its next expiry. Keep this layer distinct from the access-time policy decision Adaptive, Risk-Based Access Control renders, since that outcome decides whether a new access proceeds while this one governs what happens to trust inside a session that is already open.
 
 **NIST Control Mapping:**
 
@@ -1661,7 +1661,7 @@ It is Level 1 where its two siblings are Level 2 because it is conditionally man
 
 #### ID-2.6.1: Session Risk Scoring
 
-**Description:** Continuously compute a per-session risk score for each already-active session from ongoing signals (including the identity threat signals produced by Identity Platform Protection Tool Deployment, device posture, and behavioral and location changes), and document the scoring inputs and thresholds in the AMP.
+**Description:** Continuously compute a per-session risk score for each already-active session from ongoing signals, including the identity threat signals produced by Identity Platform Protection Tool Deployment, device posture, and behavioral and location changes, and document the scoring inputs and thresholds in the AMP.
 
 **Control Type:** Technical
 
@@ -1839,11 +1839,11 @@ It is Event-Driven because binding is configured per application as each is onbo
 
 ## ID-3: Non-Person Entity Identity Protection
 
-Non-Person Entity Identity Protection extends the same proofing-to-continuous-trust discipline User Identity Protection applies to humans onto the workloads, service accounts, AI agents, servers, and devices that authenticate without a person present. It establishes native, credential-free identity for cloud workloads and service accounts wherever the platform supports it, falls back to managed and vaulted credentials where it cannot, governs the AI agents that act on the program's behalf as bounded, attributable identities layered on that base credential, authenticates servers and services to each other through mutual TLS, and detects and protects the secrets that non-person authentication still depends on. Where a device or system cannot support any of this (legacy or OT equipment with no native identity capability), this capability closes that gap with network- and gateway-based compensating controls instead.
+Non-Person Entity Identity Protection extends the same proofing-to-continuous-trust discipline that User Identity Protection applies to humans onto the workloads, service accounts, AI agents, servers, and devices that authenticate without a person present. It establishes native, credential-free identity for cloud workloads and service accounts wherever the platform supports it, and it falls back to managed and vaulted credentials where it cannot. It also governs the AI agents that act on the program's behalf as bounded, attributable identities layered on that base credential, authenticates servers and services to each other through mutual TLS, and detects and protects the secrets that non-person authentication still depends on. However, some legacy and OT equipment has no native identity capability at all. For those devices, this capability closes the gap with network- and gateway-based compensating controls instead.
 
 ### ID-3.1: Cloud Workload Identities
 
-**Description:** Cloud Workload Identities establishes native, credential-free identity for the program's cloud workloads by adopting the cloud provider's own workload identity mechanism (managed identities, IAM roles for compute, and equivalents) as the primary way a workload proves itself, rather than issuing it a secret to carry. It right-sizes the permissions those identities hold, integrates application code to authenticate through the platform mechanism instead of an embedded credential, and then actively finds and removes the static credentials that native identity renders unnecessary. Treat the native mechanism as the default for every workload the platform supports, so that a workload's identity is an attribute of the platform it runs on rather than a secret that can be stolen, leaked, or left behind in code.
+**Description:** Cloud Workload Identities gives the program's cloud workloads native, credential-free identity by adopting the cloud provider's own workload identity mechanism, such as managed identities, IAM roles for compute, and equivalents. That mechanism becomes the primary way a workload proves itself, rather than a secret issued for it to carry. The outcome right-sizes the permissions those identities hold, integrates application code to authenticate through the platform mechanism instead of an embedded credential, and then actively finds and removes the static credentials that native identity renders unnecessary. Treat the native mechanism as the default for every workload the platform supports, so a workload's identity is an attribute of the platform it runs on rather than a secret that can be stolen, leaked, or left behind in code.
 
 **NIST Control Mapping:**
 
@@ -1866,7 +1866,7 @@ Non-Person Entity Identity Protection extends the same proofing-to-continuous-tr
 
 #### ID-3.1.1: Cloud Workload Identity Selection
 
-**Description:** Select and adopt the cloud provider's native workload identity mechanism (such as managed identities or IAM roles for compute) as the program's primary non-person identity model for every cloud workload the platform can natively identify.
+**Description:** Select and adopt the cloud provider's native workload identity mechanism, such as managed identities or IAM roles for compute, as the program's primary non-person identity model for every cloud workload the platform can natively identify.
 
 **Control Type:** Process
 
@@ -1910,7 +1910,7 @@ That group is the Identity domain's entitlement right-sizing slice and not the c
 
 #### ID-3.1.3: Cloud Workload Identity Code Authentication Integration
 
-**Description:** Integrate application code to obtain its identity and access tokens from the native workload identity mechanism at runtime (through the platform's identity SDK or instance metadata endpoint) rather than reading an embedded or configured credential.
+**Description:** Integrate application code to obtain its identity and access tokens at runtime from the native workload identity mechanism, through the platform's identity SDK or instance metadata endpoint, rather than reading an embedded or configured credential.
 
 **Control Type:** Technical
 
@@ -1934,7 +1934,7 @@ Where the instance metadata endpoint is the retrieval path, harden it as part of
 
 #### ID-3.1.4: Native/Local Credential Elimination
 
-**Description:** Find and remove the embedded, static, and locally stored credentials (API keys, connection strings, and passwords) that native workload identity has rendered unnecessary, confirming each workload authenticates solely through its platform identity.
+**Description:** Find and remove the embedded, static, and locally stored credentials, such as API keys, connection strings, and passwords, that native workload identity has rendered unnecessary, and confirm each workload authenticates solely through its platform identity.
 
 **Control Type:** Technical
 
@@ -1954,7 +1954,7 @@ Where the instance metadata endpoint is the retrieval path, harden it as part of
 
 ### ID-3.2: Application and Service Account Identities
 
-**Description:** Application and Service Account Identities establishes the fallback, credential-carrying identity path for the workloads and applications that cannot use the native cloud workload identity Cloud Workload Identities provides (on-premises services, workloads on platforms with no native identity mechanism, and cross-boundary integrations) by provisioning traditional service accounts under governed control instead. It creates those accounts through an owned, approved process rather than ad hoc, continuously right-sizes the permissions they hold, and authenticates them with the strongest available credential, preferring certificate-based authentication and vaulting a client secret only where certificates are not possible. Treat this as the managed alternative to native workload identity, so that a workload the platform cannot natively identify still holds a governed, least-privileged, and non-embedded credential rather than an ungoverned secret.
+**Description:** Application and Service Account Identities provides the fallback, credential-carrying identity path for workloads and applications that cannot use the native cloud workload identity Cloud Workload Identities provides, such as on-premises services, workloads on platforms with no native identity mechanism, and cross-boundary integrations. For these, it provisions traditional service accounts under governed control, creating them through an owned, approved process rather than ad hoc and continuously right-sizing the permissions they hold. It authenticates them with the strongest available credential, preferring certificate-based authentication and vaulting a client secret only where certificates are not possible. Treat this as the managed alternative to native workload identity, so a workload the platform cannot natively identify still holds a governed, least-privileged, and non-embedded credential rather than an ungoverned secret.
 
 **NIST Control Mapping:**
 
@@ -1978,7 +1978,7 @@ Where the instance metadata endpoint is the retrieval path, harden it as part of
 
 #### ID-3.2.1: Service Account Creation
 
-**Description:** Provision service accounts only through a governed request-and-approval process (each with a named owner, a defined purpose, and a lifecycle bound to that purpose) rather than ad hoc, and document the provisioning process in the AMP.
+**Description:** Provision service accounts only through a governed request-and-approval process rather than ad hoc, giving each a named owner, a defined purpose, and a lifecycle bound to that purpose, and document the provisioning process in the AMP.
 
 **Control Type:** Process
 
@@ -2106,7 +2106,7 @@ It is not tagged Automate: enumerating the population and its last-used and owne
 
 ### ID-3.3: AI Agent Identities
 
-**Description:** AI Agent Identities governs the autonomous and semi-autonomous AI agents the program runs as first-class non-person identities, layering agent-specific controls on top of the base credential an agent must already hold (a native cloud workload identity from Cloud Workload Identities or a governed service account from Application and Service Account Identities) rather than re-establishing that base identity itself. Register each agent as its own governed identity, issue it short-lived task-scoped credentials, continuously right-size the tools and data sources it may reach, admit only vetted external tool-providing servers into that reachable set and monitor each one for drift after approval, bind its actions to the principal that invoked them, bound each session to a maximum duration with forced termination and human re-authorization to resume, and gate its high-risk actions behind human approval. Treat the agent as a bounded, attributable actor whose blast radius, reachable capabilities, and irreversible actions are all constrained by design, so that a manipulated or misbehaving agent cannot act beyond the task it was given.
+**Description:** AI Agent Identities governs the program's autonomous and semi-autonomous AI agents as first-class non-person identities, layering agent-specific controls on a base credential it does not re-establish, namely the native cloud workload identity from Cloud Workload Identities or the governed service account from Application and Service Account Identities that each agent must already hold. Register each agent as its own governed identity, issue it short-lived task-scoped credentials, and continuously right-size the tools and data sources it may reach, admitting only vetted external tool-providing servers into that set and monitoring each one for drift after approval. Bind its actions to the principal that invoked them, bound each session to a maximum duration with forced termination and human re-authorization to resume, and gate its high-risk actions behind human approval. Treat the agent as a bounded, attributable actor whose blast radius, reachable capabilities, and irreversible actions are all constrained by design, so a manipulated or misbehaving agent cannot act beyond the task it was given.
 
 **NIST Control Mapping:**
 
@@ -2133,7 +2133,7 @@ It is not tagged Automate: enumerating the population and its last-used and owne
 
 #### ID-3.3.1: Agent Identity Registration
 
-**Description:** Provision each AI agent as its own governed non-person identity (never a person account or a shared generic service account), recording its owning team, purpose, underlying model, and the tools and data sources it is authorized to reach, and document the registration process in the AMP.
+**Description:** Provision each AI agent as its own governed non-person identity, never a person account or a shared generic service account, recording its owning team, purpose, underlying model, and the tools and data sources it is authorized to reach, and document the registration process in the AMP.
 
 **Control Type:** Process
 
@@ -2297,7 +2297,7 @@ It is closer in kind to a change-approval workflow or step-up authentication tha
 
 #### ID-3.3.8: Agentic Session Timeout and Forced Termination
 
-**Description:** Define a maximum session duration per agentic deployment, automatically terminate any session that exceeds it, suspend a session and alert the ISSO if its action sequence approaches a prohibited action boundary before the duration limit is reached, require human re-authorization, logged with the authorizing individual and timestamp, before a suspended or timed-out session resumes, and document the duration limits and boundary-approach thresholds in the AMP.
+**Description:** Define a maximum session duration per agentic deployment, automatically terminate any session that exceeds it, suspend a session and alert the ISSO if its action sequence approaches a prohibited action boundary before the duration limit is reached, require human re-authorization logged with the authorizing individual and timestamp before a suspended or timed-out session resumes, and document the duration limits and boundary-approach thresholds in the AMP.
 
 **Control Type:** Technical
 
@@ -2321,7 +2321,7 @@ It is tagged Automate because duration tracking, termination, and the scope-boun
 
 ### ID-3.4: Server and Services Authentication
 
-**Description:** Server and Services Authentication establishes how servers and services prove their identity to one another when they communicate, so that a service accepts connections only from and initiates connections only to endpoints it can cryptographically authenticate rather than trusting any peer that can reach it on the network. It requires TLS with a valid server certificate at every service endpoint, defines which client certificates and trust anchors each service will accept, and enforces mutual TLS so both endpoints authenticate each other before exchanging data. Treat mutual authentication as the target state for service-to-service communication, so that identity, not network reachability, determines which services may talk to which.
+**Description:** Server and Services Authentication establishes how servers and services prove their identity to one another when they communicate. A service accepts connections only from endpoints it can cryptographically authenticate and initiates connections only to such endpoints, rather than trusting any peer that can reach it on the network. The outcome requires TLS with a valid server certificate at every service endpoint, defines which client certificates and trust anchors each service will accept, and enforces mutual TLS so both endpoints authenticate each other before exchanging data. Treat mutual authentication as the target state for service-to-service communication, so identity rather than network reachability determines which services may talk to which.
 
 **NIST Control Mapping:**
 
@@ -2403,7 +2403,7 @@ It is tagged Automate because duration tracking, termination, and the scope-boun
 
 ### ID-3.5: Secrets and Credentials Detection
 
-**Description:** Secrets and Credentials Detection finds the secrets and credentials that end up exposed despite the program's efforts to keep them out of code and configuration, across both the source surfaces developers control and the non-code surfaces where secrets leak incidentally. Scan repositories, source, and configuration for embedded secrets without requiring an agent on every system, and separately monitor chat, ticketing, logs, object storage, and container images for credentials that surface there. Treat detection as the safety net beneath prevention, so that a secret which slips past the developer workflow or the native-identity design is still found and driven to remediation rather than left standing.
+**Description:** Secrets and Credentials Detection finds the secrets and credentials that end up exposed despite the program's efforts to keep them out of code and configuration. It covers both the source surfaces developers control and the non-code surfaces where secrets leak incidentally. Scan repositories, source, and configuration for embedded secrets without requiring an agent on every system, and separately monitor chat, ticketing, logs, object storage, and container images for credentials that surface there. Treat detection as the safety net beneath prevention, so a secret that slips past the developer workflow or the native-identity design is still found and driven to remediation rather than left standing.
 
 **NIST Control Mapping:**
 
@@ -2447,7 +2447,7 @@ It is tagged Automate because duration tracking, termination, and the scope-boun
 
 #### ID-3.5.2: Secrets Exposure Monitoring
 
-**Description:** Monitor the non-code surfaces where secrets leak incidentally (chat and collaboration tools, ticketing systems, logs, object storage, and container images) for exposed credentials, distinct from the source and repository surfaces Agentless Scanning covers.
+**Description:** Monitor the non-code surfaces where secrets leak incidentally, namely chat and collaboration tools, ticketing systems, logs, object storage, and container images, for exposed credentials, distinct from the source and repository surfaces Agentless Scanning covers.
 
 **Control Type:** Technical
 
@@ -2489,7 +2489,7 @@ It is tagged Automate because duration tracking, termination, and the scope-boun
 
 #### ID-3.6.1: NPE Credential Vault Integration
 
-**Description:** Integrate non-person-entity credentials (service-account client secrets, API keys, connection strings, and machine certificates) into the secrets vault so that every NPE secret is stored in and retrieved from the vault rather than held in application configuration or source.
+**Description:** Integrate non-person-entity credentials, such as service-account client secrets, API keys, connection strings, and machine certificates, into the secrets vault so every NPE secret is stored in and retrieved from the vault rather than held in application configuration or source.
 
 **Control Type:** Technical
 
@@ -2529,7 +2529,7 @@ It is tagged Automate because duration tracking, termination, and the scope-boun
 
 #### ID-3.6.3: Developer Workflow for Secrets
 
-**Description:** Establish the developer workflow that keeps secrets out of code from the start (pre-commit scanning hooks, local secret retrieval from the vault instead of local files, and guardrails that remove any need to hardcode a secret), and document the workflow in the AMP.
+**Description:** Establish the developer workflow that keeps secrets out of code from the start, including pre-commit scanning hooks, local secret retrieval from the vault instead of local files, and guardrails that remove any need to hardcode a secret, and document the workflow in the AMP.
 
 **Control Type:** Process
 
@@ -2551,7 +2551,7 @@ Control Type is Process because what this activity delivers is a documented work
 
 #### ID-3.6.4: Secrets Continuous Monitoring
 
-**Description:** Continuously monitor how non-person entities consume and rotate vaulted secrets (verifying that rotation occurs on schedule, that secrets are retrieved from the vault as intended, and that access patterns are not anomalous), distinct from the Data domain's monitoring of the vault infrastructure itself.
+**Description:** Continuously monitor how non-person entities consume and rotate vaulted secrets by verifying that rotation occurs on schedule, that secrets are retrieved from the vault as intended, and that access patterns are not anomalous, distinct from the Data domain's monitoring of the vault infrastructure itself.
 
 **Control Type:** Technical
 
@@ -2571,7 +2571,7 @@ Control Type is Process because what this activity delivers is a documented work
 
 ### ID-3.7: OT/Legacy Device Identity Controls
 
-**Description:** OT/Legacy Device Identity Controls establishes identity for the operational-technology and legacy devices that cannot run an identity agent, present a modern credential, or complete the human proofing and enterprise PKI processes the person- and workload-identity outcomes depend on. Remediate the vendor-default credentials these devices ship with, verify their identity through network-layer signals and their placement within the network and environment domain's IT/OT zone-and-conduit segmentation, and, where a device cannot authenticate on its own at all, front it with a gateway that holds and presents credentials on its behalf. For devices that can support lightweight certificates, manage a constrained certificate lifecycle suited to their limits, and tie credential rotation to scheduled maintenance windows so that securing a device never disrupts the operational process it runs.
+**Description:** OT/Legacy Device Identity Controls establishes identity for the operational-technology and legacy devices that cannot run an identity agent, present a modern credential, or complete the human proofing and enterprise PKI processes the person- and workload-identity outcomes depend on. Remediate the vendor-default credentials these devices ship with, and verify their identity through network-layer signals and their placement within the network and environment domain's IT/OT zone-and-conduit segmentation. Where a device cannot authenticate on its own at all, front it with a gateway that holds and presents credentials on its behalf. For devices that can support lightweight certificates, manage a constrained certificate lifecycle suited to their limits, and tie credential rotation to scheduled maintenance windows so securing a device never disrupts the operational process it runs.
 
 **NIST Control Mapping:**
 
@@ -2615,7 +2615,7 @@ Control Type is Process because what this activity delivers is a documented work
 
 #### ID-3.7.2: Network-Based Device Identity Verification
 
-**Description:** Verify the identity of OT and legacy devices that cannot present a modern credential through network-layer signals (MAC address, traffic and protocol fingerprinting, and switch-port binding) anchored to each device's assigned zone and conduit within the network and environment domain's IT/OT segmentation.
+**Description:** Verify the identity of OT and legacy devices that cannot present a modern credential through network-layer signals, namely MAC address, traffic and protocol fingerprinting, and switch-port binding, anchored to each device's assigned zone and conduit within the network and environment domain's IT/OT segmentation.
 
 **Control Type:** Technical
 
@@ -2657,7 +2657,7 @@ It is not tagged Automate because it operates as an ongoing identity sensor acro
 
 #### ID-3.7.4: Constrained-Device Certificate Lifecycle Management
 
-**Description:** For OT and legacy devices that can support lightweight certificates but not the full enterprise PKI lifecycle, manage a constrained certificate lifecycle (longer validity, simplified enrollment, and maintenance-window renewal adapted to their compute and operational limits), coordinating issuance with the Data domain's key management and documenting the adapted lifecycle in the AMP.
+**Description:** For OT and legacy devices that can support lightweight certificates but not the full enterprise PKI lifecycle, manage a constrained certificate lifecycle adapted to their compute and operational limits, with longer validity, simplified enrollment, and maintenance-window renewal, coordinating issuance with the Data domain's key management and documenting the adapted lifecycle in the AMP.
 
 **Control Type:** Technical
 
@@ -2677,7 +2677,7 @@ It is not tagged Automate because it operates as an ongoing identity sensor acro
 
 #### ID-3.7.5: Credential Rotation via Maintenance Windows
 
-**Description:** Because many OT devices cannot have credentials rotated live without disrupting an operational process, schedule rotation of their remediated credentials, gateway credentials, and constrained certificates to align with planned maintenance windows rather than a continuous cadence, and document the rotation schedule in the AMP.
+**Description:** Schedule rotation of OT devices' remediated credentials, gateway credentials, and constrained certificates to align with planned maintenance windows rather than a continuous cadence, since many OT devices cannot have credentials rotated live without disrupting an operational process, and document the rotation schedule in the AMP.
 
 **Control Type:** Process
 
@@ -2697,7 +2697,7 @@ It is not tagged Automate because it operates as an ongoing identity sensor acro
 
 ## ID-4: Privileged Access Management
 
-Privileged Access Management governs the smaller set of identities and sessions that can change a system's security posture, building on the standing identity and authentication foundation the Identity Platform and Management, User Identity Protection, and Non-Person Entity Identity Protection capabilities already establish. It spans how privileged roles are defined and grouped, how administrative tiering and dedicated privileged workstations constrain where those roles may be exercised and which credentials may cross which boundary, how elevation is granted just-in-time rather than as standing access, how the shared administrative credentials that cannot be role-activated at all are instead vaulted, brokered, and recorded, how OT and legacy systems that cannot support live elevation instead bind privileged access to scheduled maintenance windows, how break-glass emergency access is provisioned and tightly monitored for the rare case normal elevation paths cannot reach, and how third-party vendor support access is approved, scoped, and audited. Where the prior identity capabilities answer who an identity is and how it authenticates, this one answers when and for how long that identity may hold elevated capability. The diagram below traces the standard elevation path, from role definition through to automatic expiration, with the OT/legacy, emergency, and third-party populations that don't fit that path shown as alternate routes into the same monitored active state.
+Privileged Access Management governs the smaller set of identities and sessions that can change a system's security posture. It builds on the identity and authentication foundation that Identity Platform and Management, User Identity Protection, and Non-Person Entity Identity Protection already establish. Its scope covers several questions. First, it defines how privileged roles are grouped and how administrative tiering and dedicated privileged workstations constrain where those roles may be used and which credentials may cross which boundary. Second, it grants elevation just-in-time rather than as standing access, while shared administrative credentials that cannot be role-activated are vaulted, brokered, and recorded instead. Third, it covers the populations that do not fit that standard path, namely OT and legacy systems that bind privileged access to scheduled maintenance windows, break-glass emergency access for the rare case normal elevation cannot reach, and third-party vendor support access that is approved, scoped, and audited. Where the prior identity capabilities answer who an identity is and how it authenticates, this one answers when and for how long that identity may hold elevated capability. The privileged access elevation diagram below traces the standard path from role definition through automatic expiration, with the OT and legacy, emergency, and third-party populations shown as alternate routes into the same monitored active state.
 
 ```mermaid
 %%| label: fig-pam-elevation
@@ -2722,7 +2722,7 @@ flowchart TB
 
 ### ID-4.1: Privileged Access Control
 
-**Description:** Privileged Access Control establishes the role and group model that governs elevated, security-consequential access. Three pieces make up that model: the platform-provided privileged roles the identity platform ships, the custom privileged roles built to cover administrative needs those do not reach, and the group-based access control baseline that binds those roles to the resources they administer. Defined once here, this privileged role set is the authoritative source that Just in Time Access later activates on demand rather than redefining, while Non-Privileged Access Control (User Identity Protection) governs the corresponding non-elevated half of the program's access model. Scope every privileged role to least privilege, so that elevated capability comes from a deliberate, narrowly defined role rather than a broad administrative grant.
+**Description:** Privileged Access Control establishes the role and group model that governs elevated, security-consequential access. That model has three pieces, namely the platform-provided privileged roles the identity platform ships, the custom privileged roles built to cover administrative needs those do not reach, and the group-based access control baseline that binds those roles to the resources they administer. Defined once here, this privileged role set is the authoritative source that Just in Time Access later activates on demand rather than redefining, while Non-Privileged Access Control (User Identity Protection) governs the corresponding non-elevated half of the program's access model. Scope every privileged role to least privilege, so elevated capability comes from a deliberate, narrowly defined role rather than a broad administrative grant.
 
 **NIST Control Mapping:**
 
@@ -2803,7 +2803,7 @@ flowchart TB
 
 ### ID-4.2: Privileged Access Workstations and Administrative Tiering
 
-**Description:** Privileged Access Workstations and Administrative Tiering answers where privileged work may be performed and which credentials may touch which systems, closing the exposure a correctly scoped privileged role still leaves open when an administrator signs in with it from the same workstation they read email on. Partition the estate into administrative tiers by the blast radius of what each tier controls, issue dedicated hardened workstations as the only origin from which the highest tiers may be administered, block a credential from authenticating across a tier boundary, and alert on the violations that would collapse the separation. This outcome constrains the origin and reach of the roles Privileged Access Control defines and Just in Time Access activates, so that an elevated role, however narrowly scoped or briefly held, is never exercised from a device carrying general-purpose internet and email risk.
+**Description:** Privileged Access Workstations and Administrative Tiering decides where privileged work may be performed and which credentials may touch which systems. It closes the exposure a correctly scoped privileged role still leaves open when an administrator signs in with it from the same workstation they read email on. Partition the estate into administrative tiers by the blast radius of what each tier controls, issue dedicated hardened workstations as the only origin from which the highest tiers may be administered, block a credential from authenticating across a tier boundary, and alert on the violations that would collapse the separation. This outcome constrains the origin and reach of the roles Privileged Access Control defines and Just in Time Access activates, so an elevated role, however narrowly scoped or briefly held, is never exercised from a device carrying general-purpose internet and email risk.
 
 **NIST Control Mapping:**
 
@@ -2827,7 +2827,7 @@ flowchart TB
 
 #### ID-4.2.1: Administrative Tier Model Definition
 
-**Description:** Define the program's administrative tier model by assigning every system, service, and privileged role to a tier according to the blast radius of what it controls (identity and directory control planes at tier 0, servers and enterprise applications at tier 1, and end-user workstations and devices at tier 2), and document the model and its tier assignments in the AMP.
+**Description:** Define the program's administrative tier model by assigning every system, service, and privileged role to a tier according to the blast radius of what it controls, with identity and directory control planes at tier 0, servers and enterprise applications at tier 1, and end-user workstations and devices at tier 2, and document the model and its tier assignments in the AMP.
 
 **Control Type:** Documentation
 
@@ -2853,7 +2853,7 @@ It is a definition activity rather than an enforcement one, so it is not tagged 
 
 #### ID-4.2.2: Privileged Access Workstation Deployment and Hardening
 
-**Description:** Issue dedicated privileged access workstations built from a restricted hardened image, with email, general web browsing, and unapproved applications removed, and make them the only origin from which tier 0 and tier 1 administration is permitted.
+**Description:** Issue dedicated privileged access workstations built from a restricted hardened image with email, general web browsing, and unapproved applications removed, and make them the only origin from which tier 0 and tier 1 administration is permitted.
 
 **Control Type:** Technical
 
@@ -2877,7 +2877,7 @@ It is not tagged Automate because it is the standing provisioning and hardening 
 
 #### ID-4.2.3: Tiered Credential Isolation Enforcement
 
-**Description:** Enforce, through logon-restriction policy in the identity platform and on the systems themselves, that a credential belonging to one administrative tier cannot authenticate to a system in another, so that an administrator working across tiers holds a separate account for each and no upper-tier credential is ever exposed on a lower-tier host.
+**Description:** Enforce logon-restriction policy in the identity platform and on the systems themselves so that a credential belonging to one administrative tier cannot authenticate to a system in another, giving an administrator who works across tiers a separate account for each and never exposing an upper-tier credential on a lower-tier host.
 
 **Control Type:** Technical
 
@@ -2925,7 +2925,7 @@ It is not tagged Automate because correlating logons against the tier model runs
 
 ### ID-4.3: Just in Time Access
 
-**Description:** Just in Time Access stands up the privileged access management (PAM) tooling and the time-bound eligibility, activation, and expiration workflow that let an eligible identity elevate a privileged role on demand for a bounded window rather than holding it as standing access. It makes the privileged roles defined by Privileged Access Control something an identity activates when needed and that expires automatically afterward, so that elevated capability exists only for as long as a justified task requires it. Configure eligibility, activation, and expiration so that the default state of every privileged role is inactive and every elevation is an auditable, expiring grant.
+**Description:** Just in Time Access stands up the privileged access management (PAM) tooling and the time-bound eligibility, activation, and expiration workflow that let an eligible identity elevate a privileged role on demand for a bounded window rather than holding it as standing access. In other words, the privileged roles defined by Privileged Access Control become something an identity activates when needed and that expires automatically afterward, so elevated capability exists only as long as a justified task requires it. Configure eligibility, activation, and expiration so that every privileged role is inactive by default and every elevation is an auditable, expiring grant.
 
 **NIST Control Mapping:**
 
@@ -2945,7 +2945,7 @@ It is not tagged Automate because correlating logons against the tier model runs
 
 #### ID-4.3.1: Privileged Access Management Tool Deployment
 
-**Description:** Deploy the privileged access management (PAM) or privileged identity management capability (whether a dedicated PAM platform or the identity platform's built-in privileged identity management feature) that enforces time-bound eligibility, activation, and expiration of privileged roles.
+**Description:** Deploy the privileged access management (PAM) or privileged identity management capability, whether a dedicated PAM platform or the identity platform's built-in privileged identity management feature, that enforces time-bound eligibility, activation, and expiration of privileged roles.
 
 **Control Type:** Technical
 
@@ -2969,7 +2969,7 @@ It operates on the privileged role model defined by Privileged Access Control, w
 
 #### ID-4.3.2: Time-Bound Role Eligibility Configuration
 
-**Description:** Configure, in the PAM tool, which identities are eligible to activate which privileged roles and the maximum activation duration each role permits, and document the eligibility and duration policy in the AMP.
+**Description:** Configure in the PAM tool which identities are eligible to activate which privileged roles and the maximum activation duration each role permits, and document the eligibility and duration policy in the AMP.
 
 **Control Type:** Technical
 
@@ -2989,7 +2989,7 @@ It operates on the privileged role model defined by Privileged Access Control, w
 
 #### ID-4.3.3: Activation Workflows
 
-**Description:** Configure the on-demand activation workflow (requiring justification, any required approval, and step-up authentication at activation time) through which an eligible identity elevates a privileged role for a bounded window.
+**Description:** Configure the on-demand activation workflow through which an eligible identity elevates a privileged role for a bounded window, requiring justification, any required approval, and step-up authentication at activation time.
 
 **Control Type:** Technical
 
@@ -3029,7 +3029,7 @@ It operates on the privileged role model defined by Privileged Access Control, w
 
 ### ID-4.4: Privileged Credential Vaulting and Session Brokering
 
-**Description:** Privileged Credential Vaulting and Session Brokering covers the privileged accounts that cannot be reduced to a role an identity activates on demand: the built-in administrative accounts on network and security appliances, database engines, hypervisors, out-of-band management controllers, and standalone hosts, which exist independently of the identity platform and are shared by whoever needs them. Hold every such credential in the privileged access management vault and release it only on a justified, approved, time-bound checkout that rotates it on return, broker each session through the tooling so the credential is injected into the connection rather than handed to the administrator, and record the session for review. Where Just in Time Access makes a standing account's privilege temporary, this outcome makes a permanent shared credential individually attributable and never disclosed to the person using it.
+**Description:** Privileged Credential Vaulting and Session Brokering covers the privileged accounts that cannot be reduced to a role an identity activates on demand. These are the built-in administrative accounts on network and security appliances, database engines, hypervisors, out-of-band management controllers, and standalone hosts, which exist independently of the identity platform and are shared by whoever needs them. Hold every such credential in the privileged access management vault and release it only on a justified, approved, time-bound checkout that rotates it on return, then broker each session through the tooling so the credential is injected into the connection rather than handed to the administrator, and record the session for review. Where Just in Time Access makes a standing account's privilege temporary, this outcome makes a permanent shared credential individually attributable and never disclosed to the person using it.
 
 **NIST Control Mapping:**
 
@@ -3057,7 +3057,7 @@ It operates on the privileged role model defined by Privileged Access Control, w
 
 #### ID-4.4.1: Privileged Credential Vaulting and Checkout
 
-**Description:** Bring every privileged account that cannot be role-activated under the privileged access management vault (appliance and network-device administrative accounts, database engine superuser accounts, hypervisor and out-of-band management accounts, and standalone local administrator accounts) and release each credential only on a justified, approved, time-bound checkout that rotates it automatically on return.
+**Description:** Bring every privileged account that cannot be role-activated under the privileged access management vault, including appliance and network-device administrative accounts, database engine superuser accounts, hypervisor and out-of-band management accounts, and standalone local administrator accounts, and release each credential only on a justified, approved, time-bound checkout that rotates it automatically on return.
 
 **Control Type:** Technical
 
@@ -3145,7 +3145,7 @@ The list of designated actions comes from the authority rather than from this fr
 
 ### ID-4.5: OT/Legacy Scheduled Maintenance-Window Access
 
-**Description:** OT/Legacy Scheduled Maintenance-Window Access is the compensating-control counterpart to Just in Time Access for the OT and legacy systems that cannot support live, automated privilege elevation: they have no PAM integration to activate a role on demand and no way to modify a live account without disrupting the operational process the system runs. Instead of on-demand elevation, bind privileged and maintenance access to pre-scheduled, coordinated maintenance windows: request and approve who may work in each window, enable the maintenance account only for the window's duration and disable it automatically at close, inspect the tools and diagnostic equipment the technician brings before any of it is connected, monitor and record the session, provide an approved path for legitimate overruns, and review after the fact what was done against what was authorized. Schedule these windows in coordination with the device-credential rotation that OT/Legacy Device Identity Controls (Non-Person Entity Identity Protection) already ties to maintenance windows, so human maintenance access and device-credential rotation ride the same planned outages rather than imposing two separate disruptions.
+**Description:** OT/Legacy Scheduled Maintenance-Window Access is the compensating-control counterpart to Just in Time Access for the OT and legacy systems that cannot support live, automated privilege elevation, since they have no PAM integration to activate a role on demand and no way to modify a live account without disrupting the operational process they run. Instead of on-demand elevation, bind privileged and maintenance access to pre-scheduled, coordinated maintenance windows by taking requests and approving who may work in each window, enabling the maintenance account only for the window's duration and disabling it automatically at close, and inspecting the technician's tools and diagnostic equipment before any of it is connected. Monitor and record each session, provide an approved path for legitimate overruns, and review after the fact what was done against what was authorized. Schedule these windows in coordination with the device-credential rotation that OT/Legacy Device Identity Controls (Non-Person Entity Identity Protection) already ties to maintenance windows, so human maintenance access and device-credential rotation ride the same planned outages rather than imposing two separate disruptions.
 
 **NIST Control Mapping:**
 
@@ -3212,7 +3212,7 @@ The list of designated actions comes from the authority rather than from this fr
 
 #### ID-4.5.3: Time-Bound Account Enablement and Automatic Disablement
 
-**Description:** Enable the maintenance account only at the start of its approved window and disable it automatically at the window's close, so no maintenance account remains active, and therefore usable, outside a scheduled, approved window.
+**Description:** Enable the maintenance account only at the start of its approved window and disable it automatically at the window's close, so no maintenance account remains active and usable outside a scheduled, approved window.
 
 **Control Type:** Technical
 
@@ -3236,7 +3236,7 @@ ConMon Activity is Continuous for the same reason it is on Automatic Expiration:
 
 #### ID-4.5.4: Maintenance Session Monitoring and Recording
 
-**Description:** Monitor and record the privileged actions taken during each maintenance session (session logging or recording of commands and changes) so the activity performed within a window is observable and reviewable after the fact.
+**Description:** Monitor and record the privileged actions taken during each maintenance session through session logging or recording of commands and changes, so activity performed within a window is observable and reviewable after the fact.
 
 **Control Type:** Technical
 
@@ -3322,7 +3322,7 @@ It is Process rather than Technical because the inspection is performed by peopl
 
 ### ID-4.6: Emergency Access
 
-**Description:** Emergency Access provisions the small, tightly controlled set of break-glass accounts that deliver privileged access when the normal elevation path (Just in Time Access's PAM tooling, or the identity platform itself) is unavailable or cannot be reached, as in an identity-platform outage, a network partition, or disaster recovery. It governs how these accounts are created and their credentials sealed, how they are strongly authenticated, how their activated sessions are scope- and time-restricted rather than granted unlimited administrative reach, how every use is alerted on in real time, and how the path is periodically tested so it still works when actually needed. Keep the account population minimal and every activation an immediately reviewable, exceptional event rather than a routine elevation path.
+**Description:** Emergency Access provisions the small, tightly controlled set of break-glass accounts that deliver privileged access when the normal elevation path, meaning Just in Time Access's PAM tooling or the identity platform itself, is unavailable or cannot be reached, as in an identity-platform outage, a network partition, or disaster recovery. It governs how these accounts are created and their credentials sealed, how they are strongly authenticated, and how their activated sessions are restricted in scope and time rather than granted unlimited administrative reach. It also governs real-time alerting on every use and periodic testing of the path, so it still works when actually needed. Keep the account population minimal, and treat every activation as an immediately reviewable, exceptional event rather than a routine elevation path.
 
 **NIST Control Mapping:**
 
@@ -3346,7 +3346,7 @@ It is Process rather than Technical because the inspection is performed by peopl
 
 #### ID-4.6.1: Emergency Access Account Creation
 
-**Description:** Provision the minimal set of break-glass emergency accounts and seal their credentials under split-knowledge, out-of-band custody whose retrieval path does not depend on the primary identity platform (a hardware token or printed credential held in a safe under two-person control, or a vault instance authenticating against an independent local path), and record each account's purpose, custodians, sealed-custody arrangement, and retrieval procedure.
+**Description:** Provision the minimal set of break-glass emergency accounts, seal their credentials under split-knowledge, out-of-band custody whose retrieval path does not depend on the primary identity platform, such as a hardware token or printed credential held in a safe under two-person control or a vault instance authenticating against an independent local path, and record each account's purpose, custodians, sealed-custody arrangement, and retrieval procedure.
 
 **Control Type:** Technical
 
@@ -3390,7 +3390,7 @@ Whichever mechanism is chosen, it depends on the secret-management and physical-
 
 #### ID-4.6.3: Emergency Session Scope and Time-Boxing
 
-**Description:** Constrain each activated emergency account with a restricted permission scope and a time-boxed session that deactivates automatically at its bound, and exclude these accounts from conditional-access and adaptive policy evaluation so that break-glass access grants only the capability the emergency requires while remaining usable when the policy engine itself is down.
+**Description:** Constrain each activated emergency account to a restricted permission scope and a time-boxed session that deactivates automatically at its bound, and exclude these accounts from conditional-access and adaptive policy evaluation, so break-glass access grants only the capability the emergency requires while staying usable when the policy engine itself is down.
 
 **Control Type:** Technical
 
@@ -3460,7 +3460,7 @@ The Automate tag is withheld because what this activity delivers is a standing a
 
 ### ID-4.7: Access Process for Third-Party Support
 
-**Description:** Access Process for Third-Party Support governs how an external vendor's or third-party provider's support personnel are granted temporary, scoped access to troubleshoot or maintain a specific system or product they support, such as a network appliance vendor's TAC engineer connecting during an active support case. It approves each engagement per support case, routes it through a workflow that fixes who authorizes it and the scope and duration it grants, monitors and audit-logs the vendor's session while access is active, and deactivates that access automatically when the approved bound elapses or the case closes. Grant this access as a routine, planned, case-bound and time-bound engagement rather than as standing external access, distinct from the internal on-demand elevation of Just in Time Access and the break-glass path of Emergency Access. A vendor engagement may ride the same underlying external-identity binding that External PKI Trust and Sponsorship (Identity Platform and Management) establishes rather than defining a parallel one, but its approval and lifecycle are per-case rather than standing.
+**Description:** Access Process for Third-Party Support governs how an external vendor's or third-party provider's support personnel receive temporary, scoped access to troubleshoot or maintain a specific system or product they support, such as a network appliance vendor's TAC engineer connecting during an active support case. It approves each engagement per support case through a workflow that fixes who authorizes it and the scope and duration it grants, then monitors and audit-logs the vendor's session and deactivates access automatically when the approved bound elapses or the case closes. Grant this access as a routine, planned, case-bound, and time-bound engagement rather than standing external access, distinct from the internal on-demand elevation of Just in Time Access and the break-glass path of Emergency Access. A vendor engagement may ride the same external-identity binding that External PKI Trust and Sponsorship (Identity Platform and Management) establishes rather than a parallel one, though its approval and lifecycle are per-case rather than standing.
 
 **NIST Control Mapping:**
 
@@ -3485,7 +3485,7 @@ The Automate tag is withheld because what this activity delivers is a standing a
 
 #### ID-4.7.1: Vendor Support Access Approval
 
-**Description:** Require each vendor support engagement to be requested against a specific, open support case and route it to an authorized sponsor or approver who determines the vendor engineer's eligibility, the systems in scope, and the time bound of the access, and document the vendor-support access policy in the AMP.
+**Description:** Require each vendor support engagement to be requested against a specific, open support case and routed to an authorized sponsor or approver who determines the vendor engineer's eligibility, the systems in scope, and the time bound of the access, and document the vendor-support access policy in the AMP.
 
 **Control Type:** Process
 
@@ -3569,11 +3569,11 @@ It is tagged Automate because scripted or tool-enforced deactivation is what rep
 
 ## ID-5: Account Management Planning
 
-Account Management Planning consolidates the account-management determinations produced across all four of the domain's other capabilities (Identity Platform and Management, User Identity Protection, Non-Person Entity Identity Protection, and Privileged Access Management) into a single governing document rather than leaving each capability's criteria, thresholds, and procedures scattered across separate outcomes. It exists because proofing levels, authenticator policy, session lifetimes, service-account provisioning, OT credential-rotation schedules, just-in-time elevation eligibility, and emergency-access procedures are all account-management decisions in substance, even though they are made by different capabilities; the Account Management Plan (AMP) is where they become one referenceable, AO-facing artifact. The preceding four capabilities each answer a different question about identity: platform, user, non-person entity, or privileged access. This capability answers where all of their governing decisions ultimately live. It spans both authoring that document and verifying the platform still matches it: the Account Management Plan (AMP) outcome produces and maintains the governing document itself, while AMP Compliance Verification periodically checks that identity-platform and PAM tool configuration have not drifted from what it documents.
+Account Management Planning consolidates the account-management determinations produced across the domain's other four capabilities, namely Identity Platform and Management, User Identity Protection, Non-Person Entity Identity Protection, and Privileged Access Management, into a single governing document. Without it, each capability's criteria, thresholds, and procedures would stay scattered across separate outcomes. Proofing levels, authenticator policy, session lifetimes, service-account provisioning, OT credential-rotation schedules, just-in-time elevation eligibility, and emergency-access procedures are all account-management decisions in substance, even though different capabilities make them. The Account Management Plan (AMP) is where they become one referenceable, AO-facing artifact. Essentially, the preceding four capabilities each answer a different question about identity, while this one answers where all of their governing decisions live. It spans both authoring that document and verifying that the platform still matches it. Specifically, the Account Management Plan (AMP) outcome produces and maintains the document, while AMP Compliance Verification periodically checks that identity-platform and PAM tool configuration have not drifted from it.
 
 ### ID-5.1: Account Management Plan (AMP)
 
-**Description:** The Account Management Plan (AMP) is the governing plan-type deliverable for the Identity domain. Identity Platform and Management, User Identity Protection, Non-Person Entity Identity Protection, and Privileged Access Management each hand their determinations, criteria, and procedures to this single authoritative document rather than leaving them scattered across their own outcomes: Identity Assurance Level Determination, Re-Proofing Triggers, and Access Review Scope and Objectives from the first; Phishing-Resistant Authenticator Selection (PIV/CAC/FIDO2) and Session and Token Lifetime Policy from the second; Service Account Creation and Credential Rotation via Maintenance Windows from the third; and Time-Bound Role Eligibility Configuration and Emergency Access Account Creation from the fourth. It is the concrete artifact that operationalizes the program's account-management policy and procedures, giving proofing, credentialing, authentication, lifecycle, elevation, and access-review activities one referenceable source.
+**Description:** The Account Management Plan (AMP) is the governing plan-type deliverable for the Identity domain. Identity Platform and Management, User Identity Protection, Non-Person Entity Identity Protection, and Privileged Access Management each hand their determinations, criteria, and procedures to this single authoritative document rather than scattering them across their own outcomes. For example, it absorbs Identity Assurance Level Determination, Re-Proofing Triggers, and Access Review Scope and Objectives from the first, Phishing-Resistant Authenticator Selection (PIV/CAC/FIDO2) and Session and Token Lifetime Policy from the second, Service Account Creation and Credential Rotation via Maintenance Windows from the third, and Time-Bound Role Eligibility Configuration and Emergency Access Account Creation from the fourth. It is the concrete artifact that operationalizes the program's account-management policy and procedures, giving proofing, credentialing, authentication, lifecycle, elevation, and access-review activities one referenceable source.
 
 **NIST Control Mapping:**
 
@@ -3668,7 +3668,7 @@ Account Management Planning consolidates the account-management determinations p
 
 #### ID-5.2.1: AMP-to-Configuration Reconciliation
 
-**Description:** Compare live identity-platform, PAM tool, and account-management configuration against the determinations the AMP documents (assurance-level criteria, authenticator policy, role eligibility and duration, credential-rotation cadence, and similar), and produce a variance report identifying where implementation has drifted from the written plan.
+**Description:** Compare live identity-platform, PAM tool, and account-management configuration against the determinations the AMP documents, such as assurance-level criteria, authenticator policy, role eligibility and duration, and credential-rotation cadence, and produce a variance report identifying where implementation has drifted from the written plan.
 
 **Control Type:** Technical
 

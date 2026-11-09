@@ -1,14 +1,14 @@
 # DI: Device and Infrastructure
 
-Device and Infrastructure secures the physical, virtual, and cloud-hosted compute surfaces where identity assertions are exercised and where intrusions most often begin. The domain treats every managed device, image, and platform service as an asset that must be discovered, hardened, monitored, and eventually retired under control. Its scope moves through the asset lifecycle: inventory and discovery, secure provisioning and change control, baseline configuration standards, ongoing policy orchestration, endpoint protection, detection, and response, and the configuration management and vulnerability and patch management planning that consolidate how those provisioning, baseline, drift-monitoring, and flaw-remediation decisions get documented. Baseline work establishes secure compute, storage, platform-service, and OT and legacy device configurations, and the monitoring capabilities detect drift away from those baselines and drive remediation. Endpoint protection and endpoint detection and response provide the active defenses on the device itself, including behavioral anti-malware, host firewalls, EDR and XDR, and device isolation. Vulnerability and patch management, together with compensating controls for unpatchable and legacy assets, close the gap where a device cannot be brought fully to standard.
+Device and Infrastructure secures the physical, virtual, and cloud-hosted compute surfaces where identity assertions are exercised and where intrusions most often begin. The domain treats every managed device, image, and platform service as an asset that must be discovered, hardened, monitored, and eventually retired under control. Its scope follows the asset lifecycle, moving from inventory and discovery to secure provisioning and change control, baseline configuration standards, ongoing policy orchestration, and endpoint protection, detection, and response. It closes with the configuration management and vulnerability and patch management planning that documents those decisions. Baseline work establishes secure compute, storage, platform-service, and OT and legacy device configurations, while the monitoring capabilities detect drift away from those baselines and drive remediation. Endpoint protection and endpoint detection and response then provide the active defenses on the device itself, such as behavioral anti-malware, host firewalls, EDR and XDR, and device isolation. Lastly, vulnerability and patch management, together with compensating controls for unpatchable and legacy assets, close the gap where a device cannot be brought fully to standard.
 
 ## DI-1: Asset Management
 
-Before any baseline, monitoring, or protective control can be applied to an asset, the program has to know the asset exists. Asset Management builds and maintains that authoritative record for everything this domain governs (compute, storage, platform services, and OT and legacy devices), splitting the work between active discovery for the general-purpose assets that can run an agent or tolerate scanning and passive discovery for the OT and legacy equipment that cannot. It also assigns every discovered asset an accountable owner through its resource tagging and ownership strategy, and gives the security organization the visibility into that inventory it needs to do its job. Every downstream Device and Infrastructure capability, from baseline configuration and policy orchestration to protection, detection, and response, depends on the complete, current inventory this capability produces.
+Before any baseline, monitoring, or protective control can be applied to an asset, the program has to know the asset exists. Asset Management builds and maintains that authoritative record for everything this domain governs, namely compute, storage, platform services, and OT and legacy devices. It splits the work between active discovery for general-purpose assets that can run an agent or tolerate scanning, and passive discovery for the OT and legacy equipment that cannot. It also assigns every discovered asset an accountable owner through its resource tagging and ownership strategy, and it gives the security organization the visibility into that inventory it needs. As a result, every downstream Device and Infrastructure capability, from baseline configuration and policy orchestration to protection, detection, and response, depends on the complete, current inventory this capability produces.
 
 ### DI-1.1: Asset Inventory and Discovery
 
-**Description:** Asset Inventory and Discovery is the active half of Asset Management's inventory: an actively maintained record of the program's non-OT assets (compute, storage, and platform services), kept current through active discovery mechanisms that surface devices the record does not yet account for. It owns the general-purpose asset classes that active scanning, agents, and the cloud provider's own inventory and event interfaces can reach directly, leaving the OT and legacy equipment those mechanisms cannot safely touch to its passive sibling, OT/Legacy Passive Protocol-Aware Discovery. Maintain the record continuously and run active discovery on an ongoing basis, across the ungoverned cloud accounts a program's footprint sprawls into as readily as across its addressable hosts, so that unmanaged or unauthorized assets surface for reconciliation rather than persisting as blind spots.
+**Description:** Asset Inventory and Discovery is the active half of Asset Management's inventory. It keeps an actively maintained record of the program's non-OT assets, namely compute, storage, and platform services, current through active discovery that surfaces devices the record does not yet account for. It owns the general-purpose asset classes that active scanning, agents, and the cloud provider's own inventory and event interfaces can reach directly, while the OT and legacy equipment those mechanisms cannot safely touch goes to its passive sibling, OT/Legacy Passive Protocol-Aware Discovery. Maintain the record and run active discovery continuously, across the ungoverned cloud accounts a program's footprint sprawls into as readily as across its addressable hosts, so unmanaged or unauthorized assets surface for reconciliation rather than persisting as blind spots.
 
 **NIST Control Mapping:**
 
@@ -59,7 +59,7 @@ Level of Effort is High rather than Moderate because a single authoritative reco
 
 #### DI-1.1.2: Asset Discovery
 
-**Description:** Deploy active discovery mechanisms across every plane the estate spans (network scanning and agent-based reporting for addressable hosts, provider resource-inventory and resource-graph APIs or a cloud security posture management platform for cloud-hosted resources, and event-driven subscription to resource-creation events for the ephemeral compute, container, and serverless resources that live and die inside a single scan interval) so that any asset absent from the inventory, and any unmanaged or unauthorized device, surfaces for reconciliation.
+**Description:** Deploy active discovery across every plane the estate spans, namely network scanning and agent-based reporting for addressable hosts, provider resource-inventory and resource-graph APIs or a cloud security posture management platform for cloud-hosted resources, and event-driven subscription to resource-creation events for the ephemeral compute, container, and serverless resources that live and die inside a single scan interval, so any asset absent from the inventory and any unmanaged or unauthorized device surfaces for reconciliation.
 
 **Control Type:** Technical
 
@@ -153,7 +153,7 @@ Because it queries records those activities already produce and stands up no col
 
 ### DI-1.2: OT/Legacy Passive Protocol-Aware Discovery
 
-**Description:** OT/Legacy Passive Protocol-Aware Discovery covers the OT and legacy assets Asset Inventory and Discovery cannot, standing as its compensating control for equipment that cannot run an agent or safely tolerate active scanning, whose probes can disrupt or crash fragile industrial control systems. Discover these assets passively by deploying network taps and sensors that listen to industrial protocol traffic (Modbus, DNP3, EtherNet/IP, and the like) and fingerprint each device from its communication patterns rather than probing it, then reconcile that discovery data into the same inventory Asset Inventory and Discovery maintains. Validate that passive coverage spans every OT network segment and conduit so that no segment remains a discovery blind spot.
+**Description:** OT/Legacy Passive Protocol-Aware Discovery covers the OT and legacy assets Asset Inventory and Discovery cannot. It is the compensating control for equipment that cannot run an agent or safely tolerate active scanning, since active probes can disrupt or crash fragile industrial control systems. Discover these assets passively with network taps and sensors that listen to industrial protocol traffic such as Modbus, DNP3, and EtherNet/IP, fingerprint each device from its communication patterns rather than probing it, and reconcile the results into the same inventory Asset Inventory and Discovery maintains. Validate that passive coverage spans every OT network segment and conduit so no segment remains a discovery blind spot.
 
 **NIST Control Mapping:**
 
@@ -198,7 +198,7 @@ One-time cost is High rather than Moderate because achieving that coverage means
 
 #### DI-1.2.2: Industrial Protocol-Aware Asset Fingerprinting
 
-**Description:** Configure the passive sensors to parse the industrial protocols in use (such as Modbus, DNP3, and EtherNet/IP) and fingerprint each observed device's identity, type, and, where the protocol carries it, firmware revision from its communication patterns, building an asset record without ever probing the device.
+**Description:** Configure the passive sensors to parse the industrial protocols in use, such as Modbus, DNP3, and EtherNet/IP, and to fingerprint each observed device's identity, type, and firmware revision where the protocol carries it, building an asset record from communication patterns without ever probing the device.
 
 **Control Type:** Technical
 
@@ -264,7 +264,7 @@ Recurring cost is Moderate because protocol-aware OT monitoring platforms typica
 
 ### DI-1.3: Resource Tagging and Ownership Strategy
 
-**Description:** Resource Tagging and Ownership Strategy assigns every discovered asset an accountable owner and organizes the inventory through a consistent tagging taxonomy, layering accountability and classification metadata onto the same inventory Asset Inventory and Discovery and OT/Legacy Passive Protocol-Aware Discovery populate. Define how assets are grouped, establish the required-tag taxonomy (owner, environment, data classification, mission-impact criticality, system boundary, and vendor end-of-life and end-of-support date), and enforce that those tags are applied and kept current as assets are provisioned and changed. This is what turns a bare component inventory into an accountable one, giving every asset a responsible owner and the classification context downstream Device and Infrastructure controls depend on.
+**Description:** Resource Tagging and Ownership Strategy gives every discovered asset an accountable owner and organizes the inventory through a consistent tagging taxonomy. It layers accountability and classification metadata onto the same inventory that Asset Inventory and Discovery and OT/Legacy Passive Protocol-Aware Discovery populate. Define how assets are grouped, establish the required-tag taxonomy covering owner, environment, data classification, mission-impact criticality, system boundary, and vendor end-of-life and end-of-support date, and enforce that those tags are applied and kept current as assets are provisioned and changed. This turns a bare component inventory into an accountable one, giving every asset a responsible owner and the classification context downstream Device and Infrastructure controls depend on.
 
 **NIST Control Mapping:**
 
@@ -284,7 +284,7 @@ Recurring cost is Moderate because protocol-aware OT monitoring platforms typica
 
 #### DI-1.3.1: Resource Organization
 
-**Description:** Define the scheme by which discovered assets are grouped and organized (by environment, business unit, and system boundary) so that ownership and policy apply to coherent asset groupings rather than to individual assets one at a time.
+**Description:** Define how discovered assets are grouped and organized, by environment, business unit, and system boundary, so ownership and policy apply to coherent asset groupings rather than to individual assets one at a time.
 
 **Control Type:** Documentation
 
@@ -304,7 +304,7 @@ Recurring cost is Moderate because protocol-aware OT monitoring platforms typica
 
 #### DI-1.3.2: Tagging Framework
 
-**Description:** Define the tag taxonomy applied to every asset (required tags for owner, environment, data classification, mission-impact criticality tier, system boundary, and the vendor end-of-life and end-of-support dates for the asset's hardware, operating system, or platform version), establishing the accountable-owner metadata that satisfies the inventory's accountability-information requirement.
+**Description:** Define the tag taxonomy applied to every asset, with required tags for owner, environment, data classification, mission-impact criticality tier, system boundary, and the vendor end-of-life and end-of-support dates for the asset's hardware, operating system, or platform version, which establishes the accountable-owner metadata that satisfies the inventory's accountability-information requirement.
 
 **Control Type:** Documentation
 
@@ -354,7 +354,7 @@ In cloud environments this is typically native tag policy applied as policy-as-c
 
 ### DI-1.4: Security Team Visibility
 
-**Description:** Security Team Visibility grants the security organization the access it needs into the asset-management tooling (the inventory, discovery, and tagging systems Asset Inventory and Discovery and OT/Legacy Passive Protocol-Aware Discovery maintain) and integrates the asset data those systems hold into the broader security-operations workflow. Grant security personnel least-privilege but sufficient read and audit permissions across that tooling, and feed inventory and tagging data into SOC monitoring, vulnerability management, and incident response so asset context is available where security operations act on it. Its job is the last mile: without it, the inventory the sibling outcomes produce stays siloed in the asset-management plane instead of reaching the security organization's day-to-day operations.
+**Description:** Security Team Visibility grants the security organization access into the asset-management tooling, namely the inventory, discovery, and tagging systems that Asset Inventory and Discovery and OT/Legacy Passive Protocol-Aware Discovery maintain. Grant security personnel least-privilege but sufficient read and audit permissions across that tooling, and feed inventory and tagging data into SOC monitoring, vulnerability management, and incident response so asset context is available where security operations act on it. Essentially, this outcome is the last mile, since without it the inventory the sibling outcomes produce stays siloed in the asset-management plane instead of reaching the security organization's day-to-day operations.
 
 **NIST Control Mapping:**
 
@@ -375,7 +375,7 @@ In cloud environments this is typically native tag policy applied as policy-as-c
 
 #### DI-1.4.1: Security Organization Permissions
 
-**Description:** Grant security personnel least-privilege but sufficient read and audit access across the asset inventory, discovery, and tagging tooling, authorizing the security-relevant access the organization needs to monitor the inventory without over-provisioning administrative rights.
+**Description:** Grant security personnel least-privilege but sufficient read and audit access across the asset inventory, discovery, and tagging tooling, giving the security organization the access it needs to monitor the inventory without over-provisioning administrative rights.
 
 **Control Type:** Technical
 
@@ -395,7 +395,7 @@ In cloud environments this is typically native tag policy applied as policy-as-c
 
 #### DI-1.4.2: Operational Security Integration
 
-**Description:** Feed the asset inventory and tagging data into the security organization's operational workflows (SOC monitoring, vulnerability management, and incident response) so asset context is available where security operations act on it rather than siloed in the asset-management tooling.
+**Description:** Feed the asset inventory and tagging data into the security organization's operational workflows, namely SOC monitoring, vulnerability management, and incident response, so asset context is available where security operations act on it rather than siloed in the asset-management tooling.
 
 **Control Type:** Process
 
@@ -415,11 +415,11 @@ In cloud environments this is typically native tag policy applied as policy-as-c
 
 ## DI-2: Asset Lifecycle
 
-Asset Lifecycle governs an asset from the moment it is provisioned through every subsequent change until it is decommissioned, applying secure-by-default provisioning, change approval and risk assessment, and decommissioning governance to the inventory Asset Management already established. It closes the gap between discovering what exists and controlling how it changes, so that no compute, storage, or platform-service resource is provisioned, modified, or retired outside a documented, approved process. The provisioning, change-control, and decommissioning determinations this capability produces feed into the domain's Configuration Management Plan (CMP), governed separately as its own capability.
+Asset Lifecycle governs an asset from the moment it is provisioned, through every change, until it is decommissioned. It applies secure-by-default provisioning, change approval and risk assessment, and decommissioning governance to the inventory Asset Management established. In doing so, it closes the gap between discovering what exists and controlling how it changes, so that no compute, storage, or platform-service resource is provisioned, modified, or retired outside a documented, approved process. The provisioning, change-control, and decommissioning determinations this capability produces feed into the domain's Configuration Management Plan (CMP), which is governed separately as its own capability.
 
 ### DI-2.1: Secure Resource Provisioning
 
-**Description:** Secure Resource Provisioning applies secure configuration settings by default at the moment a compute, storage, or platform-service resource is provisioned, so it enters the environment already hardened rather than relying on post-deployment remediation to close the gap. It pairs the automated provisioning mechanisms that bake secure defaults into every new resource with an approval gate that confirms the secure baseline before a resource is deployed, so that no asset is stood up in an insecure default state. This is the entry point of the asset lifecycle, establishing the secure starting posture on which Asset Lifecycle Change Control and every downstream Device and Infrastructure protective control then build.
+**Description:** Secure Resource Provisioning applies secure configuration settings by default when a compute, storage, or platform-service resource is provisioned, so it enters the environment already hardened instead of relying on post-deployment remediation. It pairs automated provisioning mechanisms that bake secure defaults into every new resource with an approval gate that confirms the secure baseline before deployment, so no asset is stood up in an insecure default state. As the entry point of the asset lifecycle, it sets the secure starting posture that Asset Lifecycle Change Control and every downstream Device and Infrastructure protective control build on.
 
 **NIST Control Mapping:**
 
@@ -439,7 +439,7 @@ Asset Lifecycle governs an asset from the moment it is provisioned through every
 
 #### DI-2.1.1: Secure-By-Default Provisioning
 
-**Description:** Configure the provisioning mechanisms (infrastructure-as-code modules, hardened base images, and landing-zone guardrails) so that every compute, storage, and platform-service resource is created with secure configuration settings applied by default, and document the required secure defaults in the CMP.
+**Description:** Configure the provisioning mechanisms, namely infrastructure-as-code modules, hardened base images, and landing-zone guardrails, so every compute, storage, and platform-service resource is created with secure configuration settings applied by default, and document the required secure defaults in the CMP.
 
 **Control Type:** Technical
 
@@ -461,7 +461,7 @@ The secure defaults it enforces are the design decision documented in the CMP; t
 
 #### DI-2.1.2: Provisioning Approval Workflows
 
-**Description:** Establish the approval workflow that reviews and authorizes a resource provisioning request (confirming the secure-by-default baseline and required tags are in place) before the resource is deployed, and document the approval process in the CMP.
+**Description:** Establish the approval workflow that reviews and authorizes each resource provisioning request, confirming the secure-by-default baseline and required tags are in place before the resource is deployed, and document the approval process in the CMP.
 
 **Control Type:** Process
 
@@ -481,7 +481,7 @@ The secure defaults it enforces are the design decision documented in the CMP; t
 
 ### DI-2.2: Asset Lifecycle Change Control
 
-**Description:** Asset Lifecycle Change Control governs every modification to a provisioned compute, storage, or platform-service asset after it enters the inventory, ensuring that no change reaches a resource without being reviewed, risk-assessed, approved, and validated against the secure baseline. It spans the standard change path (approval, impact analysis, pre-implementation testing, and post-change validation) and an expedited emergency path that trades pre-approval for mandatory retrospective review, so that urgent changes are still captured by the change-control record rather than bypassing it. This is what keeps the secure posture Secure Resource Provisioning establishes from eroding one undocumented change at a time.
+**Description:** Asset Lifecycle Change Control governs every modification to a provisioned compute, storage, or platform-service asset after it enters the inventory. Ensure no change reaches a resource without being reviewed, risk-assessed, approved, and validated against the secure baseline. It spans a standard change path of approval, impact analysis, pre-implementation testing, and post-change validation, plus an expedited emergency path that trades pre-approval for mandatory retrospective review so urgent changes still land in the change-control record rather than bypassing it. Ultimately, this keeps the secure posture Secure Resource Provisioning establishes from eroding one undocumented change at a time.
 
 **NIST Control Mapping:**
 
@@ -505,7 +505,7 @@ The secure defaults it enforces are the design decision documented in the CMP; t
 
 #### DI-2.2.1: Change Approval Workflow
 
-**Description:** Establish the change approval workflow that routes every proposed change to a provisioned asset through review and documented approval or disapproval before the change is implemented, route escalations and standing oversight to the Manage pillar's Configuration Control Board, and document the workflow in the CMP.
+**Description:** Establish the change approval workflow that routes every proposed change to a provisioned asset through review and documented approval or disapproval before implementation, send escalations and standing oversight to the Manage pillar's Configuration Control Board, and document the workflow in the CMP.
 
 **Control Type:** Process
 
@@ -525,7 +525,7 @@ The secure defaults it enforces are the design decision documented in the CMP; t
 
 #### DI-2.2.2: Change Risk Assessment
 
-**Description:** Analyze each proposed change to determine its potential security impact (affected components, blast radius, and control implications) prior to implementation, and document the impact-analysis criteria and results in the CMP so the approval decision rests on an assessed risk.
+**Description:** Analyze each proposed change for its potential security impact, including affected components, blast radius, and control implications, before implementation, and document the impact-analysis criteria and results in the CMP so the approval decision rests on an assessed risk.
 
 **Control Type:** Process
 
@@ -547,7 +547,7 @@ Its analysis is a prediction of what a change will do; Pre-Implementation Change
 
 #### DI-2.2.3: Pre-Implementation Change Testing and Validation
 
-**Description:** Exercise each approved change in a non-production or staging environment representative of the target configuration, confirm that it produces the intended result without breaking a dependent function or weakening a security control, and record the test evidence in the change record before the implementation is finalized in production.
+**Description:** Exercise each approved change in a non-production or staging environment representative of the target configuration, confirm it produces the intended result without breaking a dependent function or weakening a security control, and record the test evidence in the change record before the change is finalized in production.
 
 **Control Type:** Technical
 
@@ -577,7 +577,7 @@ Security patches and updates do not run through this path: they are tested throu
 
 #### DI-2.2.4: Post-Change Configuration Validation
 
-**Description:** After a change is implemented, validate that it applied as intended and that the asset still conforms to its secure baseline by running post-change configuration and compliance checks, before the change record is closed, capturing the validation result in the change record.
+**Description:** Validate after implementation that each change applied as intended and that the asset still conforms to its secure baseline by running post-change configuration and compliance checks, and capture the result in the change record before closing it.
 
 **Control Type:** Technical
 
@@ -621,7 +621,7 @@ The retrospective review it requires reuses the same Change Approval Workflow an
 
 ### DI-2.3: Resource Decommissioning Governance
 
-**Description:** Resource Decommissioning Governance ensures that no compute, storage, or platform-service resource leaves the environment without being securely sanitized, deallocated, and stripped of every access path it held, so that neither residual data nor a lingering credential survives its retirement. It also continuously finds resources that still exist in the inventory but have outlived a valid owner, purpose, or business justification (orphaned resources), so they are reconciled back to an owner or driven into the decommissioning process rather than persisting as unaccountable, unmonitored attack surface. This is the terminal stage of the asset lifecycle: it forecasts when an asset's supported life will end and governs how that asset is then retired, closing out the secure posture Secure Resource Provisioning establishes and Asset Lifecycle Change Control sustains so that retirement is as governed, and as planned for, as provisioning and change.
+**Description:** Resource Decommissioning Governance ensures no compute, storage, or platform-service resource leaves the environment without being securely sanitized, deallocated, and stripped of every access path it held, so neither residual data nor a lingering credential survives its retirement. It also continuously finds orphaned resources, namely those still in the inventory that have outlived a valid owner, purpose, or business justification, and reconciles them to an owner or drives them into decommissioning rather than leaving them as unaccountable, unmonitored attack surface. As the terminal stage of the asset lifecycle, it forecasts when an asset's supported life will end and governs how that asset is then retired. Thus, it closes out the secure posture Secure Resource Provisioning establishes and Asset Lifecycle Change Control sustains, so retirement is as governed and as planned for as provisioning and change.
 
 **NIST Control Mapping:**
 
@@ -645,7 +645,7 @@ The retrospective review it requires reuses the same Change Approval Workflow an
 
 #### DI-2.3.1: Secure Decommissioning Procedures
 
-**Description:** Establish the procedure that securely retires a resource (sanitizing or wiping its storage so no residual data remains, deallocating the resource, and reclaiming the identities, keys, and network access it held) and that tracks, documents, and verifies each retirement, documenting the decommissioning and sanitization requirements in the CMP.
+**Description:** Establish the procedure that securely retires a resource by sanitizing or wiping its storage so no residual data remains, deallocating it, and reclaiming the identities, keys, and network access it held, and that tracks, documents, and verifies each retirement, and document the decommissioning and sanitization requirements in the CMP.
 
 **Control Type:** Process
 
@@ -669,7 +669,7 @@ It is not tagged Automate because the deliverable is the governed procedure itse
 
 #### DI-2.3.2: Orphaned Resource Detection
 
-**Description:** Deploy tool-driven detection that continuously scans the inventory for resources that still exist but have lost a valid owner, purpose, or business justification (stale, unattributed, or long-idle resources), and route each finding back to an owner for reconciliation or into the decommissioning procedure, documenting the orphaned-resource criteria and disposition in the CMP.
+**Description:** Deploy tool-driven detection that continuously scans the inventory for resources that still exist but have lost a valid owner, purpose, or business justification, such as stale, unattributed, or long-idle resources, route each finding to an owner for reconciliation or into the decommissioning procedure, and document the orphaned-resource criteria and disposition in the CMP.
 
 **Control Type:** Technical
 
@@ -693,7 +693,7 @@ It is Level 2 because the mandatory inventory obligation is already met by Asset
 
 #### DI-2.3.3: End-of-Life and End-of-Support Refresh Planning
 
-**Description:** Forecast which assets are approaching the vendor end-of-life and end-of-support dates recorded on their inventory tags, drive each one into a refresh, upgrade, or preemptive-isolation workflow far enough ahead of the cutoff for the work to be funded and scheduled, and record the justification, offsetting controls, and approving authority in the CMP for any component authorized to stay in service once support has ended.
+**Description:** Forecast which assets are nearing the vendor end-of-life and end-of-support dates on their inventory tags, drive each into a refresh, upgrade, or preemptive-isolation workflow early enough for the work to be funded and scheduled, and record in the CMP the justification, offsetting controls, and approving authority for any component authorized to stay in service after support ends.
 
 **Control Type:** Process
 
@@ -727,7 +727,7 @@ It applies to the OT and legacy asset class as well as to the IT estate, which i
 
 ### DI-2.4: Controlled Maintenance and Support
 
-**Description:** Maintenance is the one time someone is expected to open a system up, replace its parts, and run diagnostic tools against it, which is why it needs the same discipline as any other change to the estate. Document the program's maintenance procedures for IT assets, schedule, approve, and record every maintenance action, account for and sanitize anything that leaves the facility, and hold support agreements and spare parts sufficient to restore a failed component within the time the mission tolerates. OT and legacy maintenance runs through the Identity domain's OT/Legacy Scheduled Maintenance-Window Access and remote vendor support through Access Process for Third-Party Support; this outcome covers the IT estate neither of them reaches.
+**Description:** Maintenance is the one time someone is expected to open a system up, replace its parts, and run diagnostic tools against it, which is why it needs the same discipline as any other change to the estate. Document the program's maintenance procedures for IT assets, and schedule, approve, and record every maintenance action. Account for and sanitize anything that leaves the facility, and hold support agreements and spare parts sufficient to restore a failed component within the time the mission tolerates. This outcome covers the IT estate, since OT and legacy maintenance runs through the Identity domain's OT/Legacy Scheduled Maintenance-Window Access and remote vendor support runs through Access Process for Third-Party Support.
 
 **NIST Control Mapping:**
 
@@ -751,7 +751,7 @@ It applies to the OT and legacy asset class as well as to the IT estate, which i
 - **Compute, Storage/Database, Network Infrastructure, Device/Workstation:** the IT asset classes whose maintenance, component removal, and repair this outcome governs.
 - **OT/ICS Device:** for Maintenance Tool Approval and Control only, which governs the tools used on OT devices as well as IT assets.
 
-**Security Impact:** Moderate, because sanitization of removed components is also governed by the Data domain's media procedures and Resource Decommissioning Governance, which leaves mainly the availability cost of unrecorded maintenance and missing spares.
+**Security Impact:** Moderate, because the Data domain's media procedures and Resource Decommissioning Governance also govern sanitization of removed components, which leaves mainly the availability cost of unrecorded maintenance and missing spares.
 
 #### DI-2.4.1: Maintenance Procedures Documentation
 
@@ -835,11 +835,11 @@ It applies to the OT and legacy asset class as well as to the IT estate, which i
 
 ## DI-3: Baseline Configuration Standards
 
-Baseline Configuration Standards defines what a secure configuration actually looks like for every class of asset the program operates, translating architecture and configuration frameworks into concrete, deployable baselines (golden images, IaC templates, and cloud landing zones) that Asset Lifecycle's Secure Resource Provisioning applies at creation and that Configuration Policy Orchestration continuously monitors for drift thereafter. It spans compute, storage, platform-service and application, and OT and legacy device baselines, adapting the same secure-by-design discipline to each asset class's constraints, so that a container golden image and an OT vendor hardening guide both express the same underlying intent even though they look nothing alike. Where Secure Resource Provisioning answers how a resource gets its secure defaults, this capability answers what those defaults are.
+Baseline Configuration Standards defines what a secure configuration actually looks like for every class of asset the program operates. It translates architecture and configuration frameworks into concrete, deployable baselines, such as golden images, IaC templates, and cloud landing zones. Asset Lifecycle's Secure Resource Provisioning then applies these baselines at creation, and Configuration Policy Orchestration monitors them for drift afterward. The capability spans compute, storage, platform-service and application, and OT and legacy device baselines, adapting the same secure-by-design discipline to each asset class's constraints. For example, a container golden image and an OT vendor hardening guide look nothing alike, but both express the same underlying intent. In short, where Secure Resource Provisioning answers how a resource gets its secure defaults, this capability answers what those defaults are.
 
 ### DI-3.1: Secure Configurations
 
-**Description:** Secure Configurations establishes the framework and methodology layer from which every concrete secure baseline is derived: adopting the reference architecture and configuration-hardening frameworks the program's baselines are built on, defining the cloud landing zone scaffolding new resources deploy into, and building the infrastructure-as-code mechanism that encodes those decisions as repeatable, deployable infrastructure. It does not itself produce any specific asset's golden image or baseline; that work belongs to Secure Compute Baselines and its sibling outcomes, which consume the frameworks, landing zones, and IaC mechanism this outcome establishes. Adopt and document the frameworks first, then stand up the landing zones and IaC templates that carry them into every environment, so that downstream baselines express a single, consistent secure-by-design intent rather than each being invented from scratch.
+**Description:** Secure Configurations establishes the framework and methodology layer from which every concrete secure baseline is derived. It adopts the reference architecture and configuration-hardening frameworks the program's baselines are built on, defines the cloud landing zone scaffolding new resources deploy into, and builds the infrastructure-as-code mechanism that encodes those decisions as repeatable, deployable infrastructure. It does not produce any specific asset's golden image or baseline, since that work belongs to Secure Compute Baselines and its sibling outcomes, which consume the frameworks, landing zones, and IaC mechanism established here. Adopt and document the frameworks first, then stand up the landing zones and IaC templates that carry them into every environment, so downstream baselines express one consistent secure-by-design intent rather than each being invented from scratch.
 
 **NIST Control Mapping:**
 
@@ -863,7 +863,7 @@ Baseline Configuration Standards defines what a secure configuration actually lo
 
 #### DI-3.1.1: Architecture Frameworks
 
-**Description:** Adopt and document the program's secure reference architecture: the authoritative set of architectural patterns, trust boundaries, and design standards the program's secure baselines are built to conform to.
+**Description:** Adopt and document the program's secure reference architecture, namely the authoritative set of architectural patterns, trust boundaries, and design standards the program's secure baselines are built to conform to.
 
 **Control Type:** Documentation
 
@@ -883,7 +883,7 @@ Baseline Configuration Standards defines what a secure configuration actually lo
 
 #### DI-3.1.2: Configuration Frameworks
 
-**Description:** Select, tailor, and document the configuration-hardening frameworks the program's baselines derive from (such as CIS Benchmarks and DISA STIGs), establishing the authoritative source of the hardening settings each concrete baseline applies, and record the adopted framework and its tailoring in the CMP.
+**Description:** Select, tailor, and document the configuration-hardening frameworks the program's baselines derive from, such as CIS Benchmarks and DISA STIGs, as the authoritative source of the hardening settings each concrete baseline applies, and record the adopted framework and its tailoring in the CMP.
 
 **Control Type:** Documentation
 
@@ -905,7 +905,7 @@ It is not tagged Automate because selecting and tailoring the framework is a def
 
 #### DI-3.1.3: Cloud Landing Zones
 
-**Description:** Define and build the cloud landing zone architecture: the hardened account, subscription, and network scaffolding, with its policy-as-code guardrails, into which new cloud resources are deployed already inside a governed security boundary.
+**Description:** Define and build the cloud landing zone architecture, namely the hardened account, subscription, and network scaffolding with policy-as-code guardrails, so new cloud resources deploy already inside a governed security boundary.
 
 **Control Type:** Technical
 
@@ -973,7 +973,7 @@ Realizing that claim means treating the repository as the authoritative baseline
 
 ### DI-3.2: Secure Compute Baselines
 
-**Description:** Secure Compute Baselines applies the framework layer Secure Configurations establishes to the program's compute assets, producing the concrete, hardened baselines each compute form factor is built from: virtual desktop and virtual machine golden images, container golden images, the secure baseline for the container orchestration platform, and the hardened configuration of the out-of-band management controllers embedded in the physical hardware all of them ultimately run on. Each baseline conforms to the adopted reference architecture and configuration-hardening frameworks and strips the compute asset to only its mission-essential functionality, so that every desktop, VM, container, cluster, and management controller starts from a known-hardened state. Secure Resource Provisioning deploys these hardened baselines at creation; confirming a running asset still matches one afterward is Configuration Policy Orchestration's job.
+**Description:** Secure Compute Baselines applies the framework layer Secure Configurations establishes to the program's compute assets, producing the concrete, hardened baseline each compute form factor is built from. These cover virtual desktop and virtual machine golden images, container golden images, the container orchestration platform's secure baseline, and the hardened configuration of the out-of-band management controllers embedded in the physical hardware they all run on. Each baseline conforms to the adopted reference architecture and configuration-hardening frameworks and strips the asset to only its mission-essential functionality, so every desktop, VM, container, cluster, and management controller starts from a known-hardened state. Secure Resource Provisioning deploys these baselines at creation, while confirming a running asset still matches one afterward is Configuration Policy Orchestration's job.
 
 **NIST Control Mapping:**
 
@@ -1022,7 +1022,7 @@ It is not tagged Automate because the deliverable is the baseline image definiti
 
 #### DI-3.2.2: Virtual Machine Golden Images
 
-**Description:** Build and harden the golden base images for the program's server and workload virtual machines (one per approved OS platform), applying the configuration-hardening framework and stripping each to only mission-essential functionality, and maintain them as the authoritative VM baselines.
+**Description:** Build and harden the golden base images for the program's server and workload virtual machines, one per approved OS platform, applying the configuration-hardening framework, stripping each to only mission-essential functionality, and maintaining them as the authoritative VM baselines.
 
 **Control Type:** Technical
 
@@ -1042,7 +1042,7 @@ It is not tagged Automate because the deliverable is the baseline image definiti
 
 #### DI-3.2.3: Container Golden Images
 
-**Description:** Build and harden the program's base container images (minimal, framework-conformant images with unnecessary packages, shells, and services removed), from which application images are layered, and maintain them as the authoritative container baselines in the trusted registry.
+**Description:** Build and harden the program's base container images as minimal, framework-conformant images with unnecessary packages, shells, and services removed, from which application images are layered, and maintain them as the authoritative container baselines in the trusted registry.
 
 **Control Type:** Technical
 
@@ -1068,7 +1068,7 @@ That inheritance is specific to the container form factor and does not extend to
 
 #### DI-3.2.4: Container Orchestration Secure Baselines
 
-**Description:** Define the secure baseline for the container orchestration platform (the hardened control-plane and node configuration, Pod Security Standards, default network policies, and RBAC defaults for the program's clusters) and maintain it as the authoritative orchestration baseline (e.g., a hardened Kubernetes configuration).
+**Description:** Define the secure baseline for the container orchestration platform, covering the hardened control-plane and node configuration, Pod Security Standards, default network policies, and RBAC defaults for the program's clusters, and maintain it as the authoritative orchestration baseline, such as a hardened Kubernetes configuration.
 
 **Control Type:** Technical
 
@@ -1092,7 +1092,7 @@ This outcome fixes what the cluster's baseline is; that outcome is where it is e
 
 #### DI-3.2.5: Baseboard Management Controller (BMC) Hardening
 
-**Description:** Bring the out-of-band management controllers embedded in the program's physical compute hardware (iDRAC, iLO, IPMI, and Redfish interfaces) under a documented baseline that replaces every vendor-default credential, disables the controller's unneeded and legacy network-facing services, and binds its interface to a dedicated management network rather than one carrying production traffic, and maintain that definition as the authoritative BMC baseline.
+**Description:** Bring the out-of-band management controllers in the program's physical compute hardware, namely iDRAC, iLO, IPMI, and Redfish interfaces, under a documented baseline that replaces every vendor-default credential, disables unneeded and legacy network-facing services, and binds each interface to a dedicated management network rather than one carrying production traffic, and maintain that definition as the authoritative BMC baseline.
 
 **Control Type:** Technical
 
@@ -1124,7 +1124,7 @@ It does not apply to cloud-hosted compute, where the provider owns the hardware 
 
 ### DI-3.3: Secure Storage Baselines
 
-**Description:** Secure Storage Baselines takes that same framework and defines the concrete secure baseline configurations for the program's data repositories wherever they run: cloud object and file storage and managed database services, and the on-premises file shares, SAN and NAS volumes, and self-hosted database instances that hold the same data inside an enclave. These baselines govern the repository's own configuration surface rather than the encryption of the data it holds, a complementary concern owned by the Data domain's Default Data at Rest Encryption outcome: constraining who may reach, read, and export a repository, keeping it off any network it has no reason to be reachable from, and enabling the access and audit logging that makes use of it reviewable, so that every bucket, share, volume, and database instance starts from a known-hardened, non-exposed state. Provisioning applies these defaults the moment a repository is created, and drift away from them afterward is what Configuration Policy Orchestration watches for.
+**Description:** Secure Storage Baselines takes that same framework and defines concrete secure baseline configurations for the program's data repositories wherever they run, namely cloud object and file storage, managed database services, and the on-premises file shares, SAN and NAS volumes, and self-hosted database instances that hold the same data inside an enclave. These baselines govern the repository's own configuration surface rather than encryption of the data it holds, which the Data domain's Default Data at Rest Encryption outcome owns. Specifically, they constrain who may reach, read, and export a repository, keep it off any network it has no reason to be reachable from, and enable the access and audit logging that makes its use reviewable, so every bucket, share, volume, and database instance starts from a known-hardened, non-exposed state. Provisioning applies these defaults the moment a repository is created, while drift away from them afterward is what Configuration Policy Orchestration watches for.
 
 **NIST Control Mapping:**
 
@@ -1146,7 +1146,7 @@ It does not apply to cloud-hosted compute, where the provider owns the hardware 
 
 #### DI-3.3.1: Cloud Storage Secure Baselines
 
-**Description:** Define and maintain the secure baseline configuration for the program's cloud object and file storage services (blocking public access by default, enforcing private network isolation, and enabling access and audit logging), as the authoritative storage-service baseline.
+**Description:** Define and maintain the secure baseline configuration for the program's cloud object and file storage services, which blocks public access by default, enforces private network isolation, and enables access and audit logging, as the authoritative storage-service baseline.
 
 **Control Type:** Technical
 
@@ -1168,7 +1168,7 @@ It is not tagged Automate because the deliverable is the baseline configuration 
 
 #### DI-3.3.2: Cloud Database Secure Baselines
 
-**Description:** Define and maintain the secure baseline configuration for the program's managed database services (disabling public network exposure, enforcing private connectivity and firewall restrictions, and enabling native audit and diagnostic logging), as the authoritative database-service baseline.
+**Description:** Define and maintain the secure baseline configuration for the program's managed database services, which disables public network exposure, enforces private connectivity and firewall restrictions, and enables native audit and diagnostic logging, as the authoritative database-service baseline.
 
 **Control Type:** Technical
 
@@ -1242,7 +1242,7 @@ Transparent data encryption and any other encryption of the stored data belongs 
 
 ### DI-3.4: Secure Platform Services and Application Baselines
 
-**Description:** Secure Platform Services and Application Baselines extends the same framework to the cloud service categories beyond compute and storage (managed platform services, PaaS offerings, and serverless functions) and to the infrastructure- and runtime-configuration surface of the applications the program hosts, whether the program built the application itself or deploys it as a self-hosted third-party or COTS product. These baselines harden how a platform service or an application is deployed and configured on its hosting platform rather than how its code is written, which the Application domain's code-level SDLC security controls govern where the program owns that code: disabling unnecessary features and default public endpoints, stripping sample content and unneeded management interfaces, and enforcing secure default settings, so that each service and application starts from a known-hardened state. Provisioning bakes these settings in at deployment time; catching a platform service or application that has since drifted off them is Configuration Policy Orchestration's job.
+**Description:** Secure Platform Services and Application Baselines extends the same framework to cloud service categories beyond compute and storage, namely managed platform services, PaaS offerings, and serverless functions, and to the infrastructure- and runtime-configuration surface of the applications the program hosts, whether the program built the application itself or deploys it as a self-hosted third-party or COTS product. These baselines harden how a service or application is deployed and configured on its hosting platform, not how its code is written, which the Application domain's code-level SDLC security controls govern where the program owns that code. Specifically, they disable unnecessary features and default public endpoints, strip sample content and unneeded management interfaces, and enforce secure default settings so each service and application starts from a known-hardened state. Provisioning bakes these settings in at deployment time, while catching a platform service or application that has since drifted off them is Configuration Policy Orchestration's job.
 
 **NIST Control Mapping:**
 
@@ -1266,7 +1266,7 @@ Transparent data encryption and any other encryption of the stored data belongs 
 
 #### DI-3.4.1: Cloud Platform Services Secure Baselines
 
-**Description:** Define and maintain the secure baseline configurations for the program's managed cloud platform services (PaaS offerings, serverless functions, and managed integration and messaging services), disabling unnecessary features and default public endpoints and enforcing least-privilege service settings and private connectivity, as the authoritative platform-service baselines.
+**Description:** Define and maintain the secure baseline configurations for the program's managed cloud platform services, namely PaaS offerings, serverless functions, and managed integration and messaging services, disabling unnecessary features and default public endpoints and enforcing least-privilege service settings and private connectivity, as the authoritative platform-service baselines.
 
 **Control Type:** Technical
 
@@ -1286,7 +1286,7 @@ Transparent data encryption and any other encryption of the stored data belongs 
 
 #### DI-3.4.2: Secure Application Baselines
 
-**Description:** Define and maintain the secure infrastructure- and runtime-configuration baseline for how applications are deployed on their hosting platform (hardened application-server, web-server, and runtime settings, disabled sample and default content, and restricted management interfaces), as the authoritative application-hosting baseline for both applications the program builds and self-hosted third-party or COTS applications it deploys and operates, distinct from the Application domain's code-level security controls.
+**Description:** Define and maintain the secure infrastructure- and runtime-configuration baseline for how applications are deployed on their hosting platform, covering hardened application-server, web-server, and runtime settings, disabled sample and default content, and restricted management interfaces, as the authoritative application-hosting baseline for both applications the program builds and self-hosted third-party or COTS applications it deploys and operates, distinct from the Application domain's code-level security controls.
 
 **Control Type:** Technical
 
@@ -1312,7 +1312,7 @@ Unlike the cloud-only Cloud Platform Services Secure Baselines, this activity ap
 
 ### DI-3.5: Secure OT/Legacy Device Baselines
 
-**Description:** Where the sibling baselines derive from the generic CIS and STIG benchmarks, operational-technology and legacy devices cannot be hardened that way, and many of them cannot be configured directly at all, so Secure OT/Legacy Device Baselines carries the same baseline-configuration discipline to that asset class on the terms the equipment allows. Adopt the device vendor's own published hardening guidance as the baseline where a device can be configured, define a baseline of compensating controls around the devices that cannot, and establish the approved firmware and patch level for each device model as a documented standard. Build and maintain these baselines so that the OT and legacy asset class starts from a known-good, vendor-appropriate posture that Configuration Policy Orchestration can then monitor actual devices against, just as the compute, storage, platform-service, and application baselines do for reachable IT assets.
+**Description:** Secure OT/Legacy Device Baselines carries the same baseline-configuration discipline to operational-technology and legacy devices on the terms the equipment allows. These devices cannot be hardened against the generic CIS and STIG benchmarks the sibling baselines derive from, and many of them cannot be configured directly at all. Adopt the device vendor's own published hardening guidance as the baseline where a device can be configured, define a baseline of compensating controls around the devices that cannot, and establish the approved firmware and patch level for each device model as a documented standard. Build and maintain these baselines so the OT and legacy asset class starts from a known-good, vendor-appropriate posture that Configuration Policy Orchestration can monitor actual devices against, just as the compute, storage, platform-service, and application baselines do for reachable IT assets.
 
 **NIST Control Mapping:**
 
@@ -1355,7 +1355,7 @@ It covers only the configurable subset of the asset class (the devices that can 
 
 #### DI-3.5.2: Compensating Control Baseline Definition
 
-**Description:** For the OT and legacy devices that cannot be hardened or configured directly at all, define and document the baseline of compensating controls required around each device (network-layer isolation, gateway-based protection, and passive monitoring) that stands in for the device-level baseline the device itself cannot support, and record the baseline in the CMP.
+**Description:** Define and document the baseline of compensating controls required around each OT and legacy device that cannot be hardened or configured directly at all, namely network-layer isolation, gateway-based protection, and passive monitoring, to stand in for the device-level baseline the device itself cannot support, and record the baseline in the CMP.
 
 **Control Type:** Documentation
 
@@ -1377,7 +1377,7 @@ It draws on the compensating-control mechanisms other outcomes already implement
 
 #### DI-3.5.3: Firmware Version and Patch-Level Baseline Tracking
 
-**Description:** Establish and maintain the approved firmware version and patch level for each OT and legacy device model as a documented baseline, so that downstream drift and compliance monitoring has a known-good version standard to check actual devices against, distinct from applying the patches themselves, and record the baseline in the CMP.
+**Description:** Establish and maintain the approved firmware version and patch level for each OT and legacy device model as a documented baseline, separate from applying the patches themselves, so downstream drift and compliance monitoring has a known-good version standard to check actual devices against, and record the baseline in the CMP.
 
 **Control Type:** Documentation
 
@@ -1403,11 +1403,11 @@ Checking live devices against this documented baseline is in turn the OT Baselin
 
 ## DI-4: Configuration Policy Orchestration
 
-Configuration Policy Orchestration is where the static baselines Baseline Configuration Standards defines, and Asset Lifecycle's Secure Resource Provisioning applies at creation, become a continuously enforced posture rather than a one-time snapshot. It manages endpoint device compliance through a unified endpoint management platform, restricts and monitors for unnecessary or unapproved services, watches every asset class's live configuration for drift away from its documented baseline, and manages the vulnerability and patch lifecycle for everything that baseline covers. Where an IT asset can be automatically remediated back to its baseline, this capability closes that loop directly; where an OT or legacy device cannot be remediated the same way, it falls back to passive, read-only drift detection with human notification; and where a device cannot be patched at all, compensating controls, largely inherited from the Network and Environment domain, substitute for the fix that isn't possible. This is the capability that keeps "secure by default" from decaying into "secure at creation only."
+Configuration Policy Orchestration is where the static baselines that Baseline Configuration Standards defines, and that Asset Lifecycle's Secure Resource Provisioning applies at creation, become a continuously enforced posture rather than a one-time snapshot. It manages endpoint device compliance through a unified endpoint management platform, restricts and monitors for unnecessary or unapproved services, and watches every asset class's live configuration for drift away from its documented baseline. It also manages the vulnerability and patch lifecycle for everything that baseline covers. The response to drift depends on the asset. First, where an IT asset can be automatically remediated back to its baseline, this capability closes that loop directly. Second, where an OT or legacy device cannot be remediated the same way, it falls back to passive, read-only drift detection with human notification. Third, where a device cannot be patched at all, compensating controls, largely inherited from the Network and Environment domain, substitute for the fix that is not possible. Ultimately, this is the capability that keeps "secure by default" from decaying into "secure at creation only."
 
 ### DI-4.1: Device Compliance
 
-**Description:** Device Compliance manages the configuration compliance of the program's managed end-user devices (laptops, desktops, and mobile devices) through a unified endpoint management platform, turning the end-user-device baselines Baseline Configuration Standards defines and Secure Resource Provisioning applies into a continuously verified device posture. Determine and record whether personally-owned devices may connect to program systems at all, stand up the UEM/MDM platform and enroll every managed device under it, define what a compliant device is, scan enrolled devices against that definition, and remediate the ones that fall out of compliance. This is the end-user-device arm of ongoing configuration enforcement, scoped to the managed device fleet rather than the server, cloud, and platform-service configuration that later outcomes in this capability watch for drift.
+**Description:** Device Compliance manages the configuration compliance of the program's managed end-user devices, namely laptops, desktops, and mobile devices, through a unified endpoint management platform. It turns the end-user-device baselines that Baseline Configuration Standards defines and Secure Resource Provisioning applies into a continuously verified device posture. Determine and record whether personally-owned devices may connect to program systems at all, stand up the UEM/MDM platform and enroll every managed device under it, define what a compliant device is, scan enrolled devices against that definition, and remediate the ones that fall out of compliance. As the end-user-device arm of ongoing configuration enforcement, it covers the managed device fleet rather than the server, cloud, and platform-service configuration that later outcomes in this capability watch for drift.
 
 **NIST Control Mapping:**
 
@@ -1433,7 +1433,7 @@ Configuration Policy Orchestration is where the static baselines Baseline Config
 
 #### DI-4.1.1: Personally-Owned Device (BYOD) Posture Determination
 
-**Description:** Decide and write down whether personally-owned devices may connect to the program's systems and networks at all, starting from a posture of prohibition, and record that determination in the CMP together with any AO-approved exception, the systems and data it covers, and the conditions attached to it.
+**Description:** Decide whether personally-owned devices may connect to the program's systems and networks at all, starting from a posture of prohibition, and record that determination in the CMP together with any AO-approved exception, the systems and data it covers, and the conditions attached to it.
 
 **Control Type:** Documentation
 
@@ -1487,7 +1487,7 @@ The estimates here are the heaviest in the capability by design: standing up a U
 
 #### DI-4.1.3: Compliance Policy Definitions
 
-**Description:** Define the compliance policy the UEM platform evaluates each managed device against (disk encryption enabled, passcode and screen-lock complexity, minimum OS and patch level, jailbreak or root status, and required security agents present), and document those compliance criteria in the CMP.
+**Description:** Define the compliance policy the UEM platform evaluates each managed device against, namely disk encryption enabled, passcode and screen-lock complexity, minimum OS and patch level, jailbreak or root status, and required security agents present, and document those compliance criteria in the CMP.
 
 **Control Type:** Technical
 
@@ -1533,7 +1533,7 @@ It carries the verification half of the outcome's AC-19(5) (partial) mapping as 
 
 #### DI-4.1.5: Compliance Remediation
 
-**Description:** Remediate non-compliant devices automatically by re-pushing the required configuration, and where a device cannot be brought back into compliance, quarantine or block its access through conditional access until it is, documenting the remediation actions and enforcement thresholds in the CMP.
+**Description:** Remediate non-compliant devices automatically by re-pushing the required configuration, quarantine or block through conditional access any device that cannot be brought back into compliance until it is, and document the remediation actions and enforcement thresholds in the CMP.
 
 **Control Type:** Technical
 
@@ -1557,7 +1557,7 @@ It is tagged Automate because remediation and conditional-access enforcement are
 
 ### DI-4.2: Policy Service Restrictions
 
-**Description:** Policy Service Restrictions governs which network-facing and operating-system-level services, ports, and protocols are permitted to run on the program's assets, and the scope across which that restriction is enforced. Where Baseline Configuration Standards strips least functionality into each baseline image at build time, this outcome maintains the ongoing policy for what may run across the live environment, so that the permitted-service set is a governed, enforceable standard rather than an implicit property of whatever a host was last imaged from. It is the policy layer the Unapproved Service Usage Monitoring and Alerting outcome checks live assets against.
+**Description:** Policy Service Restrictions governs which network-facing and operating-system-level services, ports, and protocols may run on the program's assets, and the scope across which that restriction is enforced. Baseline Configuration Standards strips least functionality into each baseline image at build time, while this outcome maintains the ongoing policy for what may run across the live environment. As a result, the permitted-service set is a governed, enforceable standard rather than an implicit property of whatever a host was last imaged from. It is the policy layer the Unapproved Service Usage Monitoring and Alerting outcome checks live assets against.
 
 **NIST Control Mapping:**
 
@@ -1579,7 +1579,7 @@ It is tagged Automate because remediation and conditional-access enforcement are
 
 #### DI-4.2.1: Service Restriction Policy Framework
 
-**Description:** Define the service restriction policy for the program (the permitted set of network-facing and operating-system-level services, ports, and protocols, and the prohibited or nonsecure ones), and document it as the authoritative least-functionality standard in the CMP.
+**Description:** Define the program's service restriction policy, namely the permitted set of network-facing and operating-system-level services, ports, and protocols and the prohibited or nonsecure ones, and document it as the authoritative least-functionality standard in the CMP.
 
 **Control Type:** Documentation
 
@@ -1601,7 +1601,7 @@ It is not tagged Automate because defining the permitted-service policy is a def
 
 #### DI-4.2.2: Policy Scope and Enforcement
 
-**Description:** Determine which asset classes and environments the service restriction policy binds to and the enforcement points that apply it (host-based firewalls, service managers, and platform service controls), and document that scope and enforcement approach in the CMP.
+**Description:** Determine which asset classes and environments the service restriction policy binds to and which enforcement points apply it, namely host-based firewalls, service managers, and platform service controls, and document that scope and enforcement approach in the CMP.
 
 **Control Type:** Documentation
 
@@ -1621,7 +1621,7 @@ It is not tagged Automate because defining the permitted-service policy is a def
 
 ### DI-4.3: Unapproved Service Usage Monitoring and Alerting
 
-**Description:** Unapproved Service Usage Monitoring and Alerting is the review-and-detection half of least functionality: it periodically examines the live environment for unnecessary, nonsecure, or unapproved services, ports, protocols, and software still running against the Policy Service Restrictions standard, then alerts on and routes those findings for disposition. It turns the permitted-service policy from a static document into a continuously checked posture, surfacing services that were never approved, were re-enabled after imaging, or have since become nonsecure. This is the outcome that catches least-functionality drift on live assets, complementing the baseline-time hardening the Baseline Configuration Standards outcomes perform.
+**Description:** Unapproved Service Usage Monitoring and Alerting is the review-and-detection half of least functionality. It periodically examines the live environment for unnecessary, nonsecure, or unapproved services, ports, protocols, and software still running against the Policy Service Restrictions standard, then alerts on and routes those findings for disposition. This turns the permitted-service policy from a static document into a continuously checked posture, surfacing services that were never approved, were re-enabled after imaging, or have since become nonsecure. Thus, it catches least-functionality drift on live assets, complementing the baseline-time hardening the Baseline Configuration Standards outcomes perform.
 
 **NIST Control Mapping:**
 
@@ -1685,7 +1685,7 @@ It is tagged Automate because the alerting and routing are driven by the detecti
 
 ### DI-4.4: Compute Configuration Monitoring
 
-**Description:** Compute Configuration Monitoring continuously verifies that the program's live compute assets still match the hardened baselines they were provisioned from, catching configuration drift on running virtual desktops, virtual machines, containers, and the orchestration platform before it becomes an exposure. Scan each compute asset against its documented Secure Compute Baseline on an ongoing basis, alert when a running configuration has diverged, and surface the fleet's compliance posture through a compute-configuration dashboard. This is the compute-asset arm of ongoing configuration enforcement: where Secure Resource Provisioning applies the compute baseline at creation, this outcome confirms it has not decayed afterward.
+**Description:** Compute Configuration Monitoring continuously verifies that the program's live compute assets still match the hardened baselines they were provisioned from, catching configuration drift on running virtual desktops, virtual machines, containers, and the orchestration platform before it becomes an exposure. Scan each compute asset against its documented Secure Compute Baseline on an ongoing basis, alert when a running configuration has diverged, and surface the fleet's compliance posture through a compute-configuration dashboard. As the compute-asset arm of ongoing configuration enforcement, it confirms that the compute baseline Secure Resource Provisioning applies at creation has not decayed afterward.
 
 **NIST Control Mapping:**
 
@@ -1726,7 +1726,7 @@ It is tagged Automate because the alerting and routing are driven by the detecti
 
 #### DI-4.4.2: Compute Configuration Compliance Dashboard/Reporting
 
-**Description:** Build and maintain a dashboard that surfaces the compute fleet's configuration-compliance posture (per-asset baseline conformance, open drift findings, and remediation status) as a single view for the PMO ISSE and asset owners.
+**Description:** Build and maintain a dashboard that surfaces the compute fleet's configuration-compliance posture, namely per-asset baseline conformance, open drift findings, and remediation status, as a single view for the PMO ISSE and asset owners.
 
 **Control Type:** Technical
 
@@ -1750,7 +1750,7 @@ Level of Effort is Low, matching the storage and platform-service compliance das
 
 ### DI-4.5: Storage Configuration Monitoring
 
-**Description:** Storage Configuration Monitoring keeps the program's cloud object storage, file storage, and managed database services measured against their secure baselines after provisioning, so that a bucket, share, or database instance reconfigured into a public or unlogged state is caught rather than silently exposed. Alert on any divergence from the non-exposed, access-logged default the documented Secure Storage Baseline sets, driving those alerts from continuous evaluation of every storage and database service and carrying the resulting compliance posture onto a dedicated dashboard. It is the storage-asset counterpart to the compute and platform-service drift monitoring in this capability, scoped to the storage and database service's own configuration surface rather than the data it holds.
+**Description:** Storage Configuration Monitoring keeps the program's cloud object storage, file storage, and managed database services measured against their secure baselines after provisioning. As a result, a bucket, share, or database instance reconfigured into a public or unlogged state is caught rather than silently exposed. Evaluate every storage and database service continuously, alert on any divergence from the non-exposed, access-logged default its documented Secure Storage Baseline sets, and carry the resulting compliance posture onto a dedicated dashboard. It is the storage-asset counterpart to the compute and platform-service drift monitoring in this capability, scoped to the storage and database service's own configuration surface rather than the data it holds.
 
 **NIST Control Mapping:**
 
@@ -1791,7 +1791,7 @@ Level of Effort is Low, matching the storage and platform-service compliance das
 
 #### DI-4.5.2: Storage Configuration Compliance Dashboard/Reporting
 
-**Description:** Build and maintain a dashboard that surfaces the configuration-compliance posture of the program's storage and database services (per-service baseline conformance, public-exposure and logging findings, and remediation status) as a single view for the PMO ISSE and service owners.
+**Description:** Build and maintain a dashboard that surfaces the configuration-compliance posture of the program's storage and database services, namely per-service baseline conformance, public-exposure and logging findings, and remediation status, as a single view for the PMO ISSE and service owners.
 
 **Control Type:** Technical
 
@@ -1811,7 +1811,7 @@ Level of Effort is Low, matching the storage and platform-service compliance das
 
 ### DI-4.6: Platform Services and Application Configuration Monitoring
 
-**Description:** Platform Services and Application Configuration Monitoring watches the program's managed platform services, PaaS and serverless offerings, and application-hosting configuration for drift away from the secure baselines those services were deployed with, so that a re-enabled public endpoint or a loosened platform-service setting surfaces as a finding rather than an unnoticed weakness. Give the PMO ISSE and service owners a platform and application configuration dashboard fed by ongoing evaluation of each platform service and application-hosting configuration against its documented Secure Platform Services and Application Baseline, with an alert raised the moment a live configuration has drifted off it. This outcome covers the platform-service and application-hosting slice of ongoing configuration enforcement, complementing rather than duplicating the Application domain's code-level SDLC controls.
+**Description:** Platform Services and Application Configuration Monitoring watches the program's managed platform services, PaaS and serverless offerings, and application-hosting configuration for drift from the secure baselines they were deployed with. A re-enabled public endpoint or a loosened platform-service setting therefore surfaces as a finding rather than an unnoticed weakness. Evaluate each platform service and application-hosting configuration continuously against its documented Secure Platform Services and Application Baseline, alert the moment a live configuration drifts off it, and feed the results to a platform and application configuration dashboard for the PMO ISSE and service owners. This outcome covers the platform-service and application-hosting slice of ongoing configuration enforcement, complementing rather than duplicating the Application domain's code-level SDLC controls.
 
 **NIST Control Mapping:**
 
@@ -1852,7 +1852,7 @@ Level of Effort is Low, matching the storage and platform-service compliance das
 
 #### DI-4.6.2: Platform/Application Configuration Compliance Dashboard/Reporting
 
-**Description:** Build and maintain a dashboard that surfaces the configuration-compliance posture of the program's platform services and application-hosting configuration (per-service baseline conformance, open drift findings, and remediation status) as a single view for the PMO ISSE and service owners.
+**Description:** Build and maintain a dashboard that surfaces the configuration-compliance posture of the program's platform services and application-hosting configuration, namely per-service baseline conformance, open drift findings, and remediation status, as a single view for the PMO ISSE and service owners.
 
 **Control Type:** Technical
 
@@ -1876,7 +1876,7 @@ Its Low Level of Effort matches the compute and storage compliance dashboards in
 
 ### DI-4.7: OT Baseline Configuration Drift Detection
 
-**Description:** OT Baseline Configuration Drift Detection is the OT and legacy counterpart to the compute, storage, and platform-service drift monitoring in this capability, constrained to passive, read-only observation because non-agentable OT and legacy devices cannot be actively scanned or automatically remediated. Passively capture the live configuration state of each OT and legacy device from the network, compare it against the vendor-hardening and compensating-control baselines Secure OT/Legacy Device Baselines documents, and alert a human operator when a device has drifted, never remediating it automatically. This is the drift-detection arm for the one asset class the active, agent-based monitoring outcomes deliberately exclude, drawing on the passive network monitoring Asset Management already established rather than standing up new collection on the devices themselves. The drift signal it produces is also how the program confirms that a device actually reached its approved firmware level after a vendor-validated patch's maintenance window, since no agent on the device reports that result.
+**Description:** OT Baseline Configuration Drift Detection is the OT and legacy counterpart to the compute, storage, and platform-service drift monitoring in this capability. It covers the one asset class the active, agent-based monitoring outcomes deliberately exclude, and it is limited to passive, read-only observation because non-agentable OT and legacy devices cannot be actively scanned or automatically remediated. Passively capture each device's live configuration state from the network, compare it against the vendor-hardening and compensating-control baselines Secure OT/Legacy Device Baselines documents, and alert a human operator on drift without ever remediating automatically, drawing on the passive network monitoring Asset Management already established rather than new collection on the devices themselves. The drift signal is also how the program confirms that a device actually reached its approved firmware level after a vendor-validated patch's maintenance window, since no agent on the device reports that result.
 
 **NIST Control Mapping:**
 
@@ -1897,7 +1897,7 @@ Its Low Level of Effort matches the compute and storage compliance dashboards in
 
 #### DI-4.7.1: Passive Configuration State Capture
 
-**Description:** Passively capture the live configuration state of the program's OT and legacy devices from the network using the passive protocol-aware monitoring OT/Legacy Passive Protocol-Aware Discovery (Asset Management) already established, without installing agents on or actively scanning the devices.
+**Description:** Passively capture the live configuration state of the program's OT and legacy devices from the network through the passive protocol-aware monitoring that OT/Legacy Passive Protocol-Aware Discovery already established under Asset Management, without installing agents on or actively scanning the devices.
 
 **Control Type:** Technical
 
@@ -1939,7 +1939,7 @@ It checks captured state against the baseline Secure OT/Legacy Device Baselines 
 
 ### DI-4.8: Vulnerability and Patch Management
 
-**Description:** Vulnerability and Patch Management governs the program's vulnerability and patch lifecycle across the compute, storage, platform-service, endpoint, network-infrastructure, and patchable OT and ICS asset classes: how fast flaws must be remediated, how discovered vulnerabilities are prioritized, how an update is proven safe before it is installed and backed out when it is not, how remediation status is tracked, and how un-remediable flaws are formally risk-accepted. Set the remediation service-level policy, define the risk-based prioritization criteria, establish the pilot rings and rollback path a patch advances through, define the vendor-validated remediation path for the OT and ICS devices that can accept an update at all, deploy and apply the updates themselves through an automated patch-management mechanism, track and report patch-compliance status against that policy, ingest the mandatory security directives issued to the program and track compliance against their own deadlines, and run the exception workflow for vulnerabilities that cannot be remediated on the standard schedule. This outcome owns the governance, deployment mechanism, and tracking of that lifecycle for infrastructure and platform flaws, consuming the findings the Vulnerability Scanning activity (Endpoint Detection, Endpoint Security) produces rather than performing the scanning itself and leaving vulnerabilities in code the program itself writes to the Application domain's own SAST/DAST testing and remediation SLAs; a CVE in a self-hosted third-party or COTS product's own code remains this outcome's to remediate, since a vendor-issued security patch for that product is a vendor-issued update in the same sense an OS or firmware patch is, and SAST and DAST only ever scan code the program authored. It is the flaw-remediation counterpart to the configuration-drift monitoring that precedes it in this capability.
+**Description:** Vulnerability and Patch Management is the flaw-remediation counterpart to the configuration-drift monitoring before it in this capability, governing the vulnerability and patch lifecycle across the compute, storage, platform-service, endpoint, network-infrastructure, and patchable OT and ICS asset classes. It decides how fast flaws must be remediated, how discovered vulnerabilities are prioritized, how an update is proven safe before installation and backed out when it is not, how remediation status is tracked, and how un-remediable flaws are formally risk-accepted. Set the remediation service-level policy and risk-based prioritization criteria, establish the pilot rings and rollback path a patch advances through, define the vendor-validated remediation path for the OT and ICS devices that can accept an update at all, deploy updates through an automated patch-management mechanism, track and report patch compliance against that policy, ingest the mandatory security directives issued to the program and track compliance against their own deadlines, and run the exception workflow for vulnerabilities that cannot be remediated on the standard schedule. This outcome owns the governance, deployment, and tracking of that lifecycle for infrastructure and platform flaws, consuming the findings of the Vulnerability Scanning activity (Endpoint Detection, Endpoint Security) rather than scanning itself, and it leaves flaws in code the program writes to the Application domain's own SAST/DAST testing and remediation SLAs, while a CVE in a self-hosted third-party or COTS product's own code stays here because the vendor's security patch is a vendor-issued update just like an OS or firmware patch and SAST and DAST only ever scan code the program authored.
 
 **NIST Control Mapping:**
 
@@ -1970,7 +1970,7 @@ It checks captured state against the baseline Secure OT/Legacy Device Baselines 
 
 #### DI-4.8.1: Patch/Vulnerability Remediation SLA Policy
 
-**Description:** Define the program's remediation service-level policy (the maximum time allowed to remediate a flaw at each severity tier, measured from discovery) and document it as the authoritative remediation-timeframe standard in the vulnerability and patch management plan (VPMP).
+**Description:** Define the program's remediation service-level policy, namely the maximum time allowed to remediate a flaw at each severity tier measured from discovery, and document it as the authoritative remediation-timeframe standard in the vulnerability and patch management plan (VPMP).
 
 **Control Type:** Documentation
 
@@ -1994,7 +1994,7 @@ The policy has to state that a vulnerability listed in the CISA Known Exploited 
 
 #### DI-4.8.2: Risk-Based Prioritization Criteria
 
-**Description:** Define the criteria for ranking discovered vulnerabilities for remediation, naming the concrete inputs each criterion is computed from (CVSS base scores adjusted by their temporal and environmental metrics for severity, CISA Known Exploited Vulnerabilities catalog membership and EPSS scores for exploitability, the asset's mission-impact criticality tag for criticality, and its network reachability for exposure) so that scan findings are prioritized in accordance with an organizational assessment of risk, and document the criteria in the VPMP.
+**Description:** Define the criteria for ranking discovered vulnerabilities for remediation and the concrete inputs each criterion is computed from, namely CVSS base scores adjusted by their temporal and environmental metrics for severity, CISA Known Exploited Vulnerabilities catalog membership and EPSS scores for exploitability, the asset's mission-impact criticality tag for criticality, and its network reachability for exposure, so scan findings are prioritized by an organizational assessment of risk, and document the criteria in the VPMP.
 
 **Control Type:** Documentation
 
@@ -2056,7 +2056,7 @@ It is not tagged Automate because the deliverable is the ring design, promotion 
 
 #### DI-4.8.4: Patching and Updates
 
-**Description:** Deploy and apply security patches and updates to managed endpoints and compute hosts through an automated patch-management mechanism, covering system and device firmware (UEFI/BIOS, TPM firmware, baseboard management controller firmware, and device and option-ROM firmware) alongside operating-system and application updates, including vendor-issued updates for the program's self-hosted third-party and COTS applications, and correcting the identified flaws within the remediation SLAs the vulnerability and patch management plan (VPMP) sets.
+**Description:** Deploy and apply security patches and updates to managed endpoints and compute hosts through an automated patch-management mechanism, covering system and device firmware, including UEFI/BIOS, TPM firmware, baseboard management controller firmware, and device and option-ROM firmware, alongside operating-system and application updates and vendor-issued updates for the program's self-hosted third-party and COTS applications, and correct the identified flaws within the remediation SLAs the vulnerability and patch management plan (VPMP) sets.
 
 **Control Type:** Technical
 
@@ -2164,7 +2164,7 @@ It is the disposition path for flaws whose Patch/Vulnerability Remediation SLA P
 
 #### DI-4.8.8: IAVM/Security Directive Intake and Compliance Tracking
 
-**Description:** Establish the channel that receives the Information Assurance Vulnerability Management alerts and security directives issued to the program (IAVA, IAVB, and IAVT notices and the equivalent tasking orders), determines which of the program's assets each applies to, and tracks remediation against the compliance date the directive itself mandates rather than the program's own remediation SLA, and document the intake channel and compliance-tracking procedure in the VPMP.
+**Description:** Establish the channel that receives the Information Assurance Vulnerability Management alerts and security directives issued to the program, such as IAVA, IAVB, and IAVT notices and the equivalent tasking orders, determines which of the program's assets each applies to, and tracks remediation against the directive's own mandated compliance date rather than the program's remediation SLA, and document the intake channel and compliance-tracking procedure in the VPMP.
 
 **Control Type:** Process
 
@@ -2190,7 +2190,7 @@ Where a directive's date genuinely cannot be met, the deviation is dispositioned
 
 ### DI-4.9: Unpatchable/Legacy Asset Compensating Controls
 
-**Description:** Unpatchable/Legacy Asset Compensating Controls is the terminal disposition for any asset that cannot receive a security patch at all, whether an OT or legacy device, an IT system past end-of-life, an unsupported operating-system version, or a legacy application, where the standard remediation SLA can never be met because no fix exists to apply. Wrap the asset in compensating controls that lower its exploitability in place of the patch it cannot take: constrain its network reachability through segmentation and isolation, shield its known vulnerabilities with IPS/WAF-based virtual patching, and watch it more closely than a patchable asset through enhanced monitoring. The two network-facing responses are largely inherited from the Network and Environment domain rather than reinvented here, while this outcome owns the risk-response decision to apply them and the heightened monitoring that compensates for the unfixable exposure.
+**Description:** Unpatchable/Legacy Asset Compensating Controls is the terminal disposition for any asset that cannot receive a security patch at all, such as an OT or legacy device, an IT system past end-of-life, an unsupported operating-system version, or a legacy application. For these assets the standard remediation SLA can never be met, because no fix exists to apply. Wrap each one in compensating controls that lower its exploitability in place of the patch it cannot take, namely segmentation and isolation to constrain its network reachability, IPS/WAF-based virtual patching to shield its known vulnerabilities, and enhanced monitoring that watches it more closely than a patchable asset. The two network-facing responses are largely inherited from the Network and Environment domain rather than reinvented here, while this outcome owns the risk-response decision to apply them and the heightened monitoring that compensates for the unfixable exposure.
 
 **NIST Control Mapping:**
 
@@ -2214,7 +2214,7 @@ Where a directive's date genuinely cannot be met, the deviation is dispositioned
 
 #### DI-4.9.1: Network Segmentation and Isolation Enforcement
 
-**Description:** Constrain each unpatchable asset's network reachability by placing it behind the Network and Environment domain's segmentation and isolation controls (dedicated zones and conduits and restrictive allow/deny rules) so that a flaw which cannot be fixed cannot be reached from outside the asset's enforced boundary.
+**Description:** Constrain each unpatchable asset's network reachability by placing it behind the Network and Environment domain's segmentation and isolation controls, namely dedicated zones and conduits and restrictive allow/deny rules, so a flaw that cannot be fixed cannot be reached from outside the asset's enforced boundary.
 
 **Control Type:** Technical
 
@@ -2258,7 +2258,7 @@ It is Level 2 rather than Level 1 because it is an additional shielding layer ab
 
 #### DI-4.9.3: Enhanced Monitoring for Unpatchable Assets
 
-**Description:** Subject each unpatchable asset to a heightened level of monitoring beyond the fleet baseline (tighter alert thresholds, closer traffic and behavior scrutiny, and priority triage) so that attempted exploitation of the unfixable flaw is detected quickly even though it cannot be prevented by a patch.
+**Description:** Subject each unpatchable asset to heightened monitoring beyond the fleet baseline, namely tighter alert thresholds, closer traffic and behavior scrutiny, and priority triage, so attempted exploitation of the unfixable flaw is detected quickly even though no patch can prevent it.
 
 **Control Type:** Technical
 
@@ -2280,11 +2280,11 @@ It is not tagged Automate because, like the domain's other ongoing runtime monit
 
 ## DI-5: Endpoint Security
 
-Endpoint Security is the active defense layer that runs on the device itself: where Configuration Policy Orchestration keeps a device's configuration matched to its baseline, this capability defends the device against compromise regardless of whether that baseline holds, and detects and responds when it doesn't. It spans three tiers. The preventive tier blocks known attack techniques before they succeed and is realized by three outcomes: Execution and Device Control restricts what code may run and what peripherals may attach, Malicious Code Protection blocks malicious code on the paths by which it reaches or executes on the device, and Host Hardening and Integrity Protection defends the running host, the security agent itself, and the host's own inbound network boundary. Endpoint Detection instruments the device to surface what protection alone misses, through vulnerability scanning, file integrity monitoring, EDR telemetry, and threat hunting. Endpoint Response gives the security organization the tools to act on what detection finds, directly on the affected device, without waiting for a broader incident-response process to mobilize. This capability owns the endpoint agent's own mechanisms; the Operate pillar's Response domain owns the process and orchestration that decides when and how those mechanisms get triggered.
+Endpoint Security is the active defense layer that runs on the device itself. While Configuration Policy Orchestration keeps a device's configuration matched to its baseline, this capability defends the device against compromise whether or not that baseline holds, and it detects and responds when it does not. It spans three tiers. First, the preventive tier blocks known attack techniques before they succeed through three outcomes. Execution and Device Control restricts what code may run and what peripherals may attach, Malicious Code Protection blocks malicious code on the paths by which it reaches or executes on the device, and Host Hardening and Integrity Protection defends the running host, the security agent itself, and the host's own inbound network boundary. Second, Endpoint Detection instruments the device to surface what protection alone misses, through vulnerability scanning, file integrity monitoring, EDR telemetry, and threat hunting. Third, Endpoint Response gives the security organization the tools to act on those findings directly on the affected device, without waiting for a broader incident response to mobilize. This capability owns the endpoint agent's own mechanisms, while the Operate pillar's Response domain owns the process that decides when and how those mechanisms are triggered.
 
 ### DI-5.1: Execution and Device Control
 
-**Description:** Execution and Device Control determines what code may run on a managed endpoint and what peripherals may attach to it. Configure the EPP's attack-surface-reduction rules and a deny-by-default application allowlist so that only authorized executables, scripts, and installers execute, and restrict which removable media and peripheral device classes may connect and move data on the managed endpoint and compute fleet. This is where the runtime program-execution prevention and software allowlisting that the compute and platform-service baselines defer downstream are actually enforced.
+**Description:** Execution and Device Control determines what code may run on a managed endpoint and what peripherals may attach to it. Configure the EPP's attack-surface-reduction rules and a deny-by-default application allowlist so only authorized executables, scripts, and installers execute. Additionally, restrict which removable media and peripheral device classes may connect and move data on the managed endpoint and compute fleet. Here, the runtime program-execution prevention and software allowlisting that the compute and platform-service baselines defer downstream are actually enforced.
 
 **NIST Control Mapping:**
 
@@ -2311,7 +2311,7 @@ Endpoint Security is the active defense layer that runs on the device itself: wh
 
 #### DI-5.1.1: Attack Surface Reduction
 
-**Description:** Configure the EPP's attack-surface-reduction rules to block common execution-based attack vectors (Office applications spawning child processes, obfuscated or macro-launched scripts, credential-theft attempts against LSASS, and executable content launched from email or removable media) before they run on the endpoint.
+**Description:** Configure the EPP's attack-surface-reduction rules to block common execution-based attack vectors before they run on the endpoint, namely Office applications spawning child processes, obfuscated or macro-launched scripts, credential-theft attempts against LSASS, and executable content launched from email or removable media.
 
 **Control Type:** Technical
 
@@ -2333,7 +2333,7 @@ With Application Control's CM-7(5) allowlisting, it fulfills the runtime program
 
 #### DI-5.1.2: Device Control
 
-**Description:** Restrict which removable media and peripheral device classes (USB mass storage, Bluetooth, and other portable I/O devices) may connect to and transfer data on managed endpoints, blocking or read-only-restricting unauthorized devices per policy, and document the permitted device classes and exception process in the CMP.
+**Description:** Restrict which removable media and peripheral device classes, namely USB mass storage, Bluetooth, and other portable I/O devices, may connect to and transfer data on managed endpoints, blocking or read-only-restricting unauthorized devices per policy, and document the permitted device classes and exception process in the CMP.
 
 **Control Type:** Technical
 
@@ -2401,7 +2401,7 @@ Level of Effort is Extensive and Time Estimation Long-term because an accurate a
 
 ### DI-5.2: Malicious Code Protection
 
-**Description:** Malicious Code Protection is the endpoint's anti-malware layer, blocking known and novel malicious code on each path by which it reaches or executes on a device. Deploy the EPP's behavioral and heuristic engine across the managed endpoint and compute fleet as the mandatory floor, then layer the narrower path-specific protections above it: controlled folder access against unauthorized encryption, host-level blocking of malicious network destinations and web content, and runtime protection sensors on the containers and cloud workloads a conventional endpoint agent cannot be installed on. It is the block-before-execution floor that Endpoint Detection instruments behind and Endpoint Response acts through.
+**Description:** Malicious Code Protection is the endpoint's anti-malware layer, blocking known and novel malicious code on each path by which it reaches or executes on a device. Deploy the EPP's behavioral and heuristic engine across the managed endpoint and compute fleet as the mandatory floor. Then layer the narrower path-specific protections above it, namely controlled folder access against unauthorized encryption, host-level blocking of malicious network destinations and web content, and runtime protection sensors on the containers and cloud workloads a conventional endpoint agent cannot be installed on. It is the block-before-execution floor that Endpoint Detection instruments behind and Endpoint Response acts through.
 
 **NIST Control Mapping:**
 
@@ -2537,7 +2537,7 @@ It likewise claims no RA-5, the vulnerability scanning of container images being
 
 ### DI-5.3: Host Hardening and Integrity Protection
 
-**Description:** Host Hardening and Integrity Protection defends the running host, and the security tooling installed on it, against an adversary who is already executing code there. Enable the EPP's memory-corruption exploit mitigations and its tamper-protection controls across the agentable endpoint and compute fleet, and enforce a default-deny inbound host-firewall ruleset on endpoints, servers, and mobile devices. These are what keep the rest of the preventive tier enforceable, since an agent that can be trivially disabled leaves every other preventive control on the device unenforced.
+**Description:** Host Hardening and Integrity Protection defends the running host, and the security tooling installed on it, against an adversary who is already executing code there. Enable the EPP's memory-corruption exploit mitigations and its tamper-protection controls across the agentable endpoint and compute fleet, and enforce a default-deny inbound host-firewall ruleset on endpoints, servers, and mobile devices. These controls keep the rest of the preventive tier enforceable, since an agent that can be trivially disabled leaves every other preventive control on the device unenforced.
 
 **NIST Control Mapping:**
 
@@ -2560,7 +2560,7 @@ It likewise claims no RA-5, the vulnerability scanning of container images being
 
 #### DI-5.3.1: Exploit Protection
 
-**Description:** Enable the EPP's exploit-protection mitigations on managed endpoints and compute hosts (data execution prevention, address space layout randomization, and control-flow guard) to block memory-corruption exploitation techniques from succeeding against running processes.
+**Description:** Enable the EPP's exploit-protection mitigations on managed endpoints and compute hosts, namely data execution prevention, address space layout randomization, and control-flow guard, to keep memory-corruption exploitation techniques from succeeding against running processes.
 
 **Control Type:** Technical
 
@@ -2646,7 +2646,7 @@ This is why Host Firewalls cites SC-7 where the sibling Malicious Code Protectio
 
 ### DI-5.4: Endpoint Detection
 
-**Description:** The sensors, scanners, and telemetry Endpoint Detection fields are what surface a compromise, a vulnerability, or an unauthorized change that the preventive controls did not stop or were never meant to catch. Deploy and operate the on-device detection mechanisms across the managed endpoint and compute fleet, including vulnerability scanning, file integrity monitoring, EDR telemetry, custom indicator matching, and analyst-driven threat hunting, so that what the preventive outcomes cannot block still becomes visible. This tier does not block or contain, that is the preventive tier's job and Endpoint Response's reactive one; it produces the findings and telemetry the security organization, Endpoint Response, and the Operate pillar's Response domain act on.
+**Description:** Endpoint Detection fields the sensors, scanners, and telemetry that surface a compromise, a vulnerability, or an unauthorized change the preventive controls did not stop or were never meant to catch. Deploy and operate the on-device detection mechanisms across the managed endpoint and compute fleet, including vulnerability scanning, file integrity monitoring, EDR telemetry, custom indicator matching, and analyst-driven threat hunting, so what the preventive outcomes cannot block still becomes visible. This tier does not block or contain, since that is the preventive tier's job and Endpoint Response's reactive one. Instead, it produces the findings and telemetry that the security organization, Endpoint Response, and the Operate pillar's Response domain act on.
 
 **NIST Control Mapping:**
 
@@ -2754,7 +2754,7 @@ It is deliberately not tagged Automate because it is a human-led, hypothesis-dri
 
 #### DI-5.4.4: Custom File Indicators
 
-**Description:** Define and deploy custom file-based indicators of compromise (cryptographic hashes, YARA rules, and file attributes) to the EDR platform so it detects and alerts on known-malicious files specific to the program's threat model.
+**Description:** Define and deploy custom file-based indicators of compromise, namely cryptographic hashes, YARA rules, and file attributes, to the EDR platform so it detects and alerts on known-malicious files specific to the program's threat model.
 
 **Control Type:** Technical
 
@@ -2776,7 +2776,7 @@ It shares SI-4(24) with Custom Network Indicators as a distinct slice, this acti
 
 #### DI-5.4.5: Custom Network Indicators
 
-**Description:** Define and deploy custom network-based indicators of compromise (malicious IP addresses, domains, URLs, and traffic signatures) to the EDR platform so it detects and alerts on adversary command-and-control and exfiltration infrastructure specific to the program's threat model.
+**Description:** Define and deploy custom network-based indicators of compromise, namely malicious IP addresses, domains, URLs, and traffic signatures, to the EDR platform so it detects and alerts on adversary command-and-control and exfiltration infrastructure specific to the program's threat model.
 
 **Control Type:** Technical
 
@@ -2926,7 +2926,7 @@ These are kept distinct from the outcome's SI-7(1), carried by Endpoint File Int
 
 ### DI-5.5: Endpoint Response
 
-**Description:** Once Endpoint Detection has surfaced a threat, something has to act on it where it lives, and that is what Endpoint Response supplies: the on-device mechanisms the security organization or an automated system invokes to contain and remediate a compromised endpoint directly. Operate the response actions the EDR/XDR platform exposes across the managed endpoint and compute fleet, including cross-source detection correlation, automated investigation and remediation, remote device and file remediation actions, network isolation of a compromised host, and interactive live-response forensic sessions. This capability owns the endpoint agent's own response mechanisms; the process and orchestration that decide when and how to trigger them, along with the broader incident lifecycle, belong to the Operate pillar's Response domain.
+**Description:** Once Endpoint Detection surfaces a threat, something has to act on it where it lives, and Endpoint Response supplies that. It provides the on-device mechanisms the security organization or an automated system invokes to contain and remediate a compromised endpoint directly. Operate the response actions the EDR/XDR platform exposes across the managed endpoint and compute fleet, including cross-source detection correlation, automated investigation and remediation, remote device and file remediation actions, network isolation of a compromised host, and interactive live-response forensic sessions. This capability owns the endpoint agent's own response mechanisms, while the process and orchestration that decide when and how to trigger them, along with the broader incident lifecycle, belong to the Operate pillar's Response domain.
 
 **NIST Control Mapping:**
 
@@ -3093,11 +3093,11 @@ The forensic-process and chain-of-custody territory around the evidence this ses
 
 ## DI-6: Configuration Management Planning
 
-Configuration Management Planning consolidates the configuration-management determinations produced across the domain's other capabilities (Asset Lifecycle, Baseline Configuration Standards, Configuration Policy Orchestration, and Endpoint Security) into a single governing document rather than leaving each capability's policies, thresholds, and procedures scattered across separate outcomes. It exists because secure-provisioning criteria, adopted hardening frameworks, change-control workflows, decommissioning requirements, compliance and service-restriction policy, and endpoint-protection and response thresholds are all configuration-management decisions in substance, even though they are made by different capabilities; the Configuration Management Plan (CMP) is where they become one referenceable, AO-facing artifact. Unlike the Identity domain's Account Management Plan, this capability does not need its own compliance-verification outcome: Configuration Policy Orchestration's Configuration Monitoring outcomes and Device Compliance already check live configuration against what the CMP documents on an ongoing basis domain-wide, so a duplicate verification function here would only re-cover ground those outcomes already own.
+Configuration Management Planning consolidates the configuration-management determinations produced across the domain's other capabilities, namely Asset Lifecycle, Baseline Configuration Standards, Configuration Policy Orchestration, and Endpoint Security, into a single governing document. Without it, each capability's policies, thresholds, and procedures would stay scattered across separate outcomes. Secure-provisioning criteria, adopted hardening frameworks, change-control workflows, decommissioning requirements, compliance and service-restriction policy, and endpoint-protection and response thresholds are all configuration-management decisions in substance, even though different capabilities make them. The Configuration Management Plan (CMP) is where they become one referenceable, AO-facing artifact. However, unlike the Identity domain's Account Management Plan, this capability does not need its own compliance-verification outcome. Configuration Policy Orchestration's Configuration Monitoring outcomes and Device Compliance already check live configuration against the CMP across the domain, so a separate verification function here would only repeat their work.
 
 ### DI-6.1: Configuration Management Plan (CMP)
 
-**Description:** The Configuration Management Plan (CMP) is the governing configuration-management plan-type deliverable for the Device and Infrastructure domain. Asset Lifecycle, Baseline Configuration Standards, Configuration Policy Orchestration, and Endpoint Security each hand their provisioning, hardening-standard, change-control, decommissioning, policy, and response-threshold determinations to this single authoritative document rather than leaving them scattered across their own outcomes: Secure-By-Default Provisioning and Provisioning Approval Workflows (Secure Resource Provisioning) together with Change Approval Workflow and Emergency Change Process (Asset Lifecycle Change Control) from the first; Configuration Frameworks (Secure Configurations) from the second; Compliance Policy Definitions (Device Compliance) and Service Restriction Policy Framework (Policy Service Restrictions) from the third; and Application Control (Execution and Device Control) and Host Firewalls (Host Hardening and Integrity Protection) from the fourth. It is the concrete artifact that operationalizes the program's configuration-management policy and procedures, giving provisioning, baseline enforcement, compliance, and endpoint protection and response activities one referenceable source.
+**Description:** The Configuration Management Plan (CMP) is the Device and Infrastructure domain's governing configuration-management plan-type deliverable. Asset Lifecycle, Baseline Configuration Standards, Configuration Policy Orchestration, and Endpoint Security each hand their provisioning, hardening-standard, change-control, decommissioning, policy, and response-threshold determinations to this single authoritative document rather than leaving them scattered across their own outcomes. Specifically, the first contributes Secure-By-Default Provisioning and Provisioning Approval Workflows (Secure Resource Provisioning) together with Change Approval Workflow and Emergency Change Process (Asset Lifecycle Change Control), the second Configuration Frameworks (Secure Configurations), the third Compliance Policy Definitions (Device Compliance) and Service Restriction Policy Framework (Policy Service Restrictions), and the fourth Application Control (Execution and Device Control) and Host Firewalls (Host Hardening and Integrity Protection). It is the concrete artifact that operationalizes the program's configuration-management policy and procedures, giving provisioning, baseline enforcement, compliance, and endpoint protection and response activities one referenceable source.
 
 **NIST Control Mapping:**
 
@@ -3183,11 +3183,11 @@ The same step is where the plan's handling is fixed, since an approved CMP descr
 
 ## DI-7: Vulnerability and Patch Management Planning
 
-Where Configuration Management Planning gathers the domain's configuration-management determinations, this capability does the same for its flaw-remediation ones: the remediation service levels, prioritization criteria, directive-compliance channel, and risk-acceptance workflow that Configuration Policy Orchestration and Endpoint Security each set while designing their own engineering work. The Vulnerability and Patch Management Plan (VPMP) is where those determinations become one referenceable, AO-facing artifact instead of policy embedded in the activities that produced it, joined there by the Application domain's Fielded Dependency Vulnerability Monitoring and the Artificial Intelligence domain's AI Dependency Vulnerability Scanning, each routing its own dependency-patch timeframe policy into this same plan rather than maintaining one of its own, for the populations neither this capability's own scope nor Application's build-time gates otherwise reach. No separate compliance-verification outcome is needed here either, since Patch Compliance Tracking and Reporting already measures live remediation status against what the plan documents.
+Where Configuration Management Planning gathers the domain's configuration-management determinations, this capability does the same for its flaw-remediation ones. These include the remediation service levels, prioritization criteria, directive-compliance channel, and risk-acceptance workflow that Configuration Policy Orchestration and Endpoint Security each set while designing their own work. The Vulnerability and Patch Management Plan (VPMP) is where those determinations become one referenceable, AO-facing artifact instead of policy embedded in the activities that produced it. Two other domains also route into this plan rather than keeping one of their own. Specifically, the Application domain's Fielded Dependency Vulnerability Monitoring and the Artificial Intelligence domain's AI Dependency Vulnerability Scanning each add their dependency-patch timeframe policy here, covering populations that neither this capability nor Application's build-time gates otherwise reach. As with the CMP, no separate compliance-verification outcome is needed, since Patch Compliance Tracking and Reporting already measures live remediation status against what the plan documents.
 
 ### DI-7.1: Vulnerability and Patch Management Plan (VPMP)
 
-**Description:** The Vulnerability and Patch Management Plan (VPMP) is the Device and Infrastructure domain's second governing plan-type deliverable, standing alongside the CMP rather than folded into it because the two are consumed by different readers on different cadences: the CMP is the standing configuration baseline an engineer builds and audits against, whereas the VPMP is the remediation clock an assessor and an operations team measure open findings against, and merging them would bury the second inside the first. It records the maximum time allowed to remediate a flaw at each severity tier, the criteria by which discovered vulnerabilities are ranked for remediation, and the workflow through which a flaw that cannot be fixed on that schedule is formally risk-accepted. Give the scanning, patching, and compliance-tracking activities that operate against those determinations one authoritative source to be measured against, Patching and Updates (Vulnerability and Patch Management) among them, which applies patches within the service levels this plan records. Two other domains route their own dependency-patch timeframe policies into this same plan rather than each maintaining one of their own: the Application domain's Fielded Dependency Vulnerability Monitoring, for a newly-disclosed vulnerability in an already-fielded application's own open-source dependency, and the Artificial Intelligence domain's AI Dependency Vulnerability Scanning, for a known-vulnerable ML framework or library version pinned in a training environment.
+**Description:** The Vulnerability and Patch Management Plan (VPMP) is the Device and Infrastructure domain's second governing plan-type deliverable, standing alongside the CMP rather than folded into it because the two are consumed by different readers on different cadences. The CMP is the standing configuration baseline an engineer builds and audits against, whereas the VPMP is the remediation clock an assessor and an operations team measure open findings against, so merging them would bury the second inside the first. It records the maximum time allowed to remediate a flaw at each severity tier, the criteria by which discovered vulnerabilities are ranked for remediation, and the workflow through which a flaw that cannot be fixed on that schedule is formally risk-accepted, giving the scanning, patching, and compliance-tracking activities one authoritative source to be measured against, such as Patching and Updates (Vulnerability and Patch Management), which applies patches within the service levels this plan records. Two other domains route their own dependency-patch timeframe policies into this same plan rather than each maintaining one, namely the Application domain's Fielded Dependency Vulnerability Monitoring, for a newly-disclosed vulnerability in an already-fielded application's own open-source dependency, and the Artificial Intelligence domain's AI Dependency Vulnerability Scanning, for a known-vulnerable ML framework or library version pinned in a training environment.
 
 **NIST Control Mapping:**
 

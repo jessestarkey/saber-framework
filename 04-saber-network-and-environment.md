@@ -1,14 +1,14 @@
 # NE: Network and Environment
 
-Network and Environment controls the flow of data across system boundaries and limits how far a compromise can spread once it occurs. The domain provides the segmentation and boundary enforcement that keeps an endpoint or identity failure from moving laterally through the environment. Its scope covers three areas: network management and segmentation, network boundary security, and network visibility. Segmentation work ranges from centralized policy enforcement, the hardening of the network devices themselves, and the discovery and retirement of insecure legacy protocols through macro and micro segmentation to IT and OT zone and conduit models and network access control, so that both conventional and cyber-physical segments are governed. Boundary security assembles private connectivity, firewalls, DDoS protection, web application firewalls, secure remote access, unidirectional gateways, cross domain solutions, and the ports, protocols, and services matrix into a layered perimeter. Network visibility then centralizes the collection and analysis of network telemetry and the posture view built on it, and adds intrusion detection and prevention, trusted, private, and threat-protected DNS services, native email messaging for programs that host it in-boundary rather than inheriting it from enterprise IT, the outside-in view of the program's own internet-facing exposure that no internal sensor can produce, and passive monitoring for OT segments, giving the Operate pillar the telemetry it depends on.
+Network and Environment controls the flow of data across system boundaries and limits how far a compromise can spread once it occurs. The domain provides the segmentation and boundary enforcement that keeps an endpoint or identity failure from moving laterally through the environment. Its scope covers three areas, namely network management and segmentation, network boundary security, and network visibility. First, segmentation work ranges from centralized policy enforcement, network device hardening, and the retirement of insecure legacy protocols to macro and micro segmentation, IT and OT zone and conduit models, and network access control, so that both conventional and cyber-physical segments are governed. Second, boundary security assembles private connectivity, firewalls, DDoS protection, web application firewalls, secure remote access, unidirectional gateways, cross domain solutions, and the ports, protocols, and services matrix into a layered perimeter. Third, network visibility centralizes the collection and analysis of network telemetry and the posture view built on it. It also adds intrusion detection and prevention, trusted, private, and threat-protected DNS, native email messaging for programs that host it in-boundary, an outside-in view of the program's internet-facing exposure, and passive monitoring for OT segments. Together, these give the Operate pillar the telemetry it depends on.
 
 ## NE-1: Network Management and Segmentation
 
-Network Management and Segmentation establishes how the network is centrally governed and how it is divided so that a compromise in one segment cannot freely reach another. It spans four complementary concerns: standardizing the configuration of the network infrastructure itself (policy enforcement, the approved firewall and routing baseline, change governance, and drift detection), hardening the devices carrying that configuration to a documented settings baseline of their own, discovering and retiring the cleartext and cryptographically obsolete protocols still running on that infrastructure, and segmenting the network into progressively finer-grained boundaries, from macro-level subnet design through workload-level micro-segmentation to the zone-and-conduit model IEC 62443 prescribes for IT/OT boundaries, plus the device-level admission control that decides what is allowed onto a segment in the first place. Where Device and Infrastructure's Baseline Configuration Standards and Configuration Policy Orchestration establish and monitor secure defaults for compute, storage, and platform-service assets, this capability performs the same discipline for the network infrastructure and topology those assets sit behind.
+Network Management and Segmentation establishes how the network is centrally governed and how it is divided, so that a compromise in one segment cannot freely reach another. It spans four complementary concerns. First, it standardizes the configuration of the network infrastructure itself through policy enforcement, an approved firewall and routing baseline, change governance, and drift detection. Second, it hardens the devices carrying that configuration to a documented settings baseline of their own. Third, it discovers and retires the cleartext and cryptographically obsolete protocols still running on that infrastructure. Fourth, it segments the network into progressively finer boundaries, from macro-level subnet design through workload-level micro-segmentation to the zone-and-conduit model IEC 62443 prescribes for IT and OT boundaries, along with the device-level admission control that decides what may join a segment at all. In short, where Device and Infrastructure's Baseline Configuration Standards and Configuration Policy Orchestration set and monitor secure defaults for compute, storage, and platform-service assets, this capability applies the same discipline to the network infrastructure and topology those assets sit behind.
 
 ### NE-1.1: Network Centralization and Standardization
 
-**Description:** Network Centralization and Standardization brings the program's network infrastructure (routers, switches, and firewalls, along with their own configuration) under a single, centrally governed standard, so that firewall rules and routing policy are defined once, applied from one control point, and continuously checked for drift rather than hand-maintained device by device. Stand up the central policy-enforcement platform, define the approved firewall and routing baseline, route every change to network resource configuration through documented review, and detect and alert on drift away from that baseline. This is the network-infrastructure counterpart to the baseline definition and drift monitoring Device and Infrastructure's Baseline Configuration Standards and Configuration Policy Orchestration perform for compute, storage, and platform-service assets, compressed into one outcome rather than split across separate baseline and monitoring capabilities.
+**Description:** Network Centralization and Standardization brings the program's network infrastructure, namely its routers, switches, and firewalls along with their configuration, under a single, centrally governed standard. Firewall rules and routing policy are then defined once, applied from one control point, and continuously checked for drift rather than hand-maintained device by device. Stand up the central policy-enforcement platform, define the approved firewall and routing baseline, route every change to network resource configuration through documented review, and detect and alert on drift away from that baseline. This is the network-infrastructure counterpart to the baseline definition and drift monitoring that Device and Infrastructure's Baseline Configuration Standards and Configuration Policy Orchestration perform for compute, storage, and platform-service assets, compressed into one outcome rather than split across separate baseline and monitoring capabilities.
 
 **NIST Control Mapping:**
 
@@ -53,7 +53,7 @@ It is the standing enforcement platform itself rather than a pipeline-integrated
 
 #### NE-1.1.2: Firewall Standardization and Routing Management
 
-**Description:** Define and document the approved firewall ruleset and routing configuration baseline that network devices must conform to, record it as the network-infrastructure standard the enforcement and drift-detection layers measure against, and document the baseline in the CMP.
+**Description:** Define the approved firewall ruleset and routing configuration baseline that network devices must conform to as the network-infrastructure standard the enforcement and drift-detection layers measure against, and document the baseline in the CMP.
 
 **Control Type:** Documentation
 
@@ -119,7 +119,7 @@ It is event-driven because approvals are exercised per change request, and it do
 
 ### NE-1.2: Network Infrastructure Device Hardening
 
-**Description:** Network Infrastructure Device Hardening fixes the security settings of the routers, switches, wireless controllers, and load balancers themselves, the device-level configuration sitting underneath whatever firewall rules and routing policy those devices happen to carry. Derive a hardening baseline for each device class from the benchmark and STIG content the program has already adopted, apply it to the management plane and to the device's own protocol behavior, and record an explicit disposition for IPv6 and dual-stack operation so that an address family is either governed or switched off rather than left running unattended. This is the network-infrastructure counterpart to the per-asset-class hardened baselines Device and Infrastructure's Baseline Configuration Standards produces for compute, storage, and platform-service assets.
+**Description:** Network Infrastructure Device Hardening fixes the security settings of the routers, switches, wireless controllers, and load balancers themselves, which sit underneath whatever firewall rules and routing policy those devices happen to carry. Derive a hardening baseline for each device class from the benchmark and STIG content the program has already adopted, and apply it to the management plane and to the device's own protocol behavior. Additionally, record an explicit disposition for IPv6 and dual-stack operation so that an address family is either governed or switched off rather than left running unattended. This is the network-infrastructure counterpart to the per-asset-class hardened baselines Device and Infrastructure's Baseline Configuration Standards produces for compute, storage, and platform-service assets.
 
 **NIST Control Mapping:**
 
@@ -165,7 +165,7 @@ It is Documentation rather than Technical because its output is the recorded set
 
 #### NE-1.2.2: Device Management Plane Hardening
 
-**Description:** Apply the hardened baseline to each device's management plane, binding administrative authentication to the program's central authentication service, restricting management reachability to the out-of-band network and its authorized source addresses, enforcing SNMPv3 and encrypted administrative transport, authenticating interior routing-protocol adjacencies, and setting idle-session timeouts.
+**Description:** Apply the hardened baseline to each device's management plane by binding administrative authentication to the program's central authentication service, restricting management reachability to the out-of-band network and its authorized source addresses, enforcing SNMPv3 and encrypted administrative transport, authenticating interior routing-protocol adjacencies, and setting idle-session timeouts.
 
 **Control Type:** Technical
 
@@ -209,7 +209,7 @@ It is event-driven because the disposition is revisited as segments are added an
 
 ### NE-1.3: Insecure Services and Protocols
 
-**Description:** Insecure Services and Protocols targets the cleartext and cryptographically obsolete protocols still carrying traffic on the program's network, Telnet, FTP, SMBv1, unencrypted LDAP, SNMPv1 and v2c, and deprecated SSL and TLS versions among them, each of which hands credentials or data to anyone positioned on the path. Find where each one is still in use, retire it in favor of its secure equivalent wherever the system at either end can be moved, and where a legacy system genuinely cannot be migrated, constrain the surviving protocol with compensating controls and register it as a bounded exception. This is the retirement arm of the capability: its discovery exists to remove a weakness from the network rather than to watch for an adversary using one.
+**Description:** Insecure Services and Protocols targets the cleartext and cryptographically obsolete protocols still carrying traffic on the program's network, such as Telnet, FTP, SMBv1, unencrypted LDAP, SNMPv1 and v2c, and deprecated SSL and TLS versions, each of which hands credentials or data to anyone positioned on the path. Find where each one is still in use and retire it in favor of its secure equivalent wherever the system at either end can be moved. Where a legacy system genuinely cannot be migrated, constrain the surviving protocol with compensating controls and register it as a bounded exception. As the retirement arm of the capability, its discovery exists to remove a weakness from the network rather than to watch for an adversary using one.
 
 **NIST Control Mapping:**
 
@@ -277,7 +277,7 @@ It is not tagged Automate because moving a system onto a secure replacement is e
 
 #### NE-1.3.3: Compensating Controls Implementation
 
-**Description:** Where a legacy system cannot be moved off an insecure protocol, constrain the surviving flow to a dedicated segment and its named peers, carry it inside an encrypted tunnel wherever the endpoints permit one, raise monitoring on it, and register the retained protocol as a bounded, approved exception in the PPSM baseline.
+**Description:** Constrain each insecure protocol that a legacy system cannot be moved off to a dedicated segment and its named peers, carry it inside an encrypted tunnel wherever the endpoints permit one, raise monitoring on it, and register the retained protocol as a bounded, approved exception in the PPSM baseline.
 
 **Control Type:** Technical
 
@@ -299,7 +299,7 @@ It is not tagged Automate because it is standing, inherited enforcement rather t
 
 ### NE-1.4: Network Macro Segmentation
 
-**Description:** Network Macro Segmentation divides the network into large, topology-level boundaries so that broad classes of systems sit behind their own managed interfaces and a compromise in one cannot move laterally into another without crossing an enforced boundary. Design the overall segmented topology, isolate high-risk workload classes into their own boundary, and document the subnet and segment allocation that realizes that design. This is the coarse-grained, architecture-level layer of segmentation that the finer Network Micro Segmentation and IT/OT Zone and Conduit Segmentation outcomes build inside.
+**Description:** Network Macro Segmentation divides the network into large, topology-level boundaries so that broad classes of systems sit behind their own managed interfaces. As a result, a compromise in one class cannot move laterally into another without crossing an enforced boundary. Design the overall segmented topology, isolate high-risk workload classes into their own boundary, and document the subnet and segment allocation that realizes that design. This is the coarse-grained, architecture-level layer of segmentation that the finer Network Micro Segmentation and IT/OT Zone and Conduit Segmentation outcomes build inside.
 
 **NIST Control Mapping:**
 
@@ -383,7 +383,7 @@ It is Documentation rather than Technical because the allocation scheme is a rec
 
 #### NE-1.4.4: Out-of-Band Management Network Isolation
 
-**Description:** Build a dedicated management network that carries device administration, console, and infrastructure-monitoring traffic on paths physically separate from the production data planes, reach it only through a managed interface with its own authentication and authorization, and permit no route between it and a production segment.
+**Description:** Build a dedicated management network that carries device administration, console, and infrastructure-monitoring traffic on paths physically separate from the production data planes, reachable only through a managed interface with its own authentication and authorization and with no route to any production segment.
 
 **Control Type:** Technical
 
@@ -405,7 +405,7 @@ It is the standing isolated network itself rather than a pipeline-integrated sca
 
 ### NE-1.5: Network Micro Segmentation
 
-**Description:** Network Micro Segmentation enforces fine-grained, workload- and application-level boundaries inside the macro segments, so that each workload may communicate only with the specific peers its function requires and nothing else by default. Map the communication each workload legitimately needs, express it as allow and deny rules applied against workload security groups, and monitor the resulting flow logs to keep the ruleset tight. This is the fine-grained layer that operates within the macro boundaries Network Macro Segmentation establishes.
+**Description:** Network Micro Segmentation enforces fine-grained, workload- and application-level boundaries inside the macro segments. Each workload may then communicate only with the specific peers its function requires, and with nothing else by default. Map the communication each workload legitimately needs, express it as allow and deny rules applied against workload security groups, and monitor the resulting flow logs to keep the ruleset tight. This is the fine-grained layer that operates within the macro boundaries Network Macro Segmentation establishes.
 
 **NIST Control Mapping:**
 
@@ -428,7 +428,7 @@ It is the standing isolated network itself rather than a pipeline-integrated sca
 
 #### NE-1.5.1: Communication Requirements Mapping
 
-**Description:** Map the workload-to-workload and application-to-application communication each system legitimately requires, record it as the approved-flow baseline the allow and deny rules are derived from, and document the baseline in the CMP.
+**Description:** Map the workload-to-workload and application-to-application communication each system legitimately requires as the approved-flow baseline the allow and deny rules are derived from, and document the baseline in the CMP.
 
 **Control Type:** Documentation
 
@@ -512,7 +512,7 @@ It is tagged Automate because tool-driven, continuous flow-log analysis against 
 
 #### NE-1.5.5: Security Group and Firewall Rule Drift Detection
 
-**Description:** Compare the security group, network security group, and host-level firewall rules actually deployed across the estate against the approved-flow baseline on a continuous automated cycle, and alert on any rule that permits a flow the baseline does not authorize or that has been widened beyond the peers and ports it was approved for.
+**Description:** Compare the security group, network security group, and host-level firewall rules deployed across the estate against the approved-flow baseline on a continuous automated cycle, and alert on any rule that permits a flow the baseline does not authorize or that has been widened beyond the peers and ports it was approved for.
 
 **Control Type:** Technical
 
@@ -536,7 +536,7 @@ It is tagged Automate because tool-driven comparison of deployed rules against t
 
 #### NE-1.5.6: Segmentation Enforcement Validation and Exfiltration Testing
 
-**Description:** Test on a recurring cycle that the segmentation actually enforces as designed, attempting lateral movement between segments that should not reach one another and simulated data egress along paths the boundary should refuse, and drive every boundary that does not hold into remediation.
+**Description:** Test on a recurring cycle that the segmentation actually enforces as designed by attempting lateral movement between segments that should not reach one another and simulated data egress along paths the boundary should refuse, and drive every boundary that does not hold into remediation.
 
 **Control Type:** Process
 
@@ -558,7 +558,7 @@ CA-8 is deliberately not claimed, that control being held full by the Applicatio
 
 ### NE-1.6: IT/OT Zone and Conduit Segmentation (IEC 62443)
 
-**Description:** IT/OT Zone and Conduit Segmentation applies IEC 62443's zone-and-conduit model to the program's operational-technology estate, grouping OT and legacy assets into security zones by criticality and controlling every conduit (the defined communication path between zones) so that traffic crosses a zone boundary only where it is explicitly authorized. Define the zone-and-conduit model, enforce allow-listed communication through the conduits, passively monitor zone-to-zone flows, and validate that the segmentation holds as designed. This is the OT-specific segmentation discipline that runs parallel to what Network Macro Segmentation and Network Micro Segmentation do for the IT estate, collapsing both the macro-level component isolation and the micro-level flow enforcement into the single zone-and-conduit construct IEC 62443 prescribes for cyber-physical networks.
+**Description:** IT/OT Zone and Conduit Segmentation applies IEC 62443's zone-and-conduit model to the program's operational-technology estate. It groups OT and legacy assets into security zones by criticality and controls every conduit, namely the defined communication path between zones, so that traffic crosses a zone boundary only where it is explicitly authorized. Define the zone-and-conduit model, enforce allow-listed communication through the conduits, passively monitor zone-to-zone flows, and validate that the segmentation holds as designed. This OT-specific discipline runs parallel to what Network Macro Segmentation and Network Micro Segmentation do for the IT estate, collapsing macro-level component isolation and micro-level flow enforcement into the single zone-and-conduit construct IEC 62443 prescribes for cyber-physical networks.
 
 **NIST Control Mapping:**
 
@@ -604,7 +604,7 @@ It is Documentation rather than Technical because the zone-and-conduit model is 
 
 #### NE-1.6.2: Security Level Target (SL-T) Assignment
 
-**Description:** Assign each defined security zone its target security level following IEC 62443-3-2, deriving the target from the consequence of a compromise in that zone and the threat the program expects it to withstand, and record each zone's target alongside its entry in the zone-and-conduit model.
+**Description:** Assign each defined security zone its target security level following IEC 62443-3-2, derived from the consequence of a compromise in that zone and the threat the program expects it to withstand, and record each target alongside the zone's entry in the zone-and-conduit model.
 
 **Control Type:** Documentation
 
@@ -646,7 +646,7 @@ It is Documentation rather than Technical because the target is a recorded engin
 
 #### NE-1.6.4: IT/OT Demilitarized Zone
 
-**Description:** Stand up a dedicated demilitarized zone between the IT and OT estates that terminates every IT-to-OT and OT-to-IT conduit, hosts the data historian replicas, patch and update repositories, jump hosts, and protocol brokers both sides need to reach, and permits no flow that originates in one estate and terminates in the other without being brokered by a component inside it.
+**Description:** Stand up a dedicated demilitarized zone between the IT and OT estates that terminates every IT-to-OT and OT-to-IT conduit, hosts the data historian replicas, patch and update repositories, jump hosts, and protocol brokers both sides need to reach, and permits no flow from one estate into the other unless a component inside it brokers that flow.
 
 **Control Type:** Technical
 
@@ -690,7 +690,7 @@ It is the standing mediation architecture itself rather than a pipeline-integrat
 
 #### NE-1.6.6: Zone Segmentation Enforcement Validation
 
-**Description:** Run automated validation that traffic cannot cross zone boundaries except through the authorized conduits, testing the enforced segmentation against the documented zone-and-conduit model and flagging any boundary that does not hold as designed.
+**Description:** Validate automatically that traffic cannot cross zone boundaries except through the authorized conduits by testing the enforced segmentation against the documented zone-and-conduit model, and flag any boundary that does not hold as designed.
 
 **Control Type:** Technical
 
@@ -712,7 +712,7 @@ It is tagged Automate because tool-driven segmentation testing exercises the zon
 
 ### NE-1.7: Network Access Control (NAC/802.1X)
 
-**Description:** Network Access Control governs what is allowed to join the wired network in the first place, authenticating each device at the point of admission and admitting it only when it both proves its identity and meets the program's posture requirements. Deploy 802.1X port-based authentication for wired admission, define the device compliance and posture policy admission is gated on, admit the OT and legacy devices that cannot run a supplicant through a registered fallback path, and quarantine devices that fail authentication or posture checking into a restricted segment. This is the device-level admission layer of the capability, deciding which wired endpoints reach a segment at all, upstream of the zone, macro, and micro boundaries that then constrain where an admitted device may communicate. Wireless admission is carried by the sibling outcome Wireless Network Access Control, split out from this one so that a program with no wireless footprint can drop it entirely without touching these wired obligations.
+**Description:** Network Access Control governs what may join the wired network in the first place, authenticating each device at the point of admission and admitting it only when it both proves its identity and meets the program's posture requirements. Deploy 802.1X port-based authentication for wired admission, define the device compliance and posture policy that admission is gated on, admit OT and legacy devices that cannot run a supplicant through a registered fallback path, and quarantine devices that fail authentication or posture checking into a restricted segment. This device-level admission layer decides which wired endpoints reach a segment at all, upstream of the zone, macro, and micro boundaries that then constrain where an admitted device may communicate. Wireless admission is split out into the sibling outcome Wireless Network Access Control, so that a program with no wireless footprint can drop it entirely without touching these wired obligations.
 
 **NIST Control Mapping:**
 
@@ -757,7 +757,7 @@ It is the standing authentication enforcement point itself rather than a pipelin
 
 #### NE-1.7.2: NAC Device Compliance/Posture Policy Definition
 
-**Description:** Define the device compliance and posture policy (the patch level, endpoint-protection state, and configuration criteria a device must satisfy) that the NAC admission decision applies alongside authentication, and document it as the admission standard the enforcement points are configured against, recording the resulting policy in the CMP.
+**Description:** Define the device compliance and posture policy that the NAC admission decision applies alongside authentication, covering the patch level, endpoint-protection state, and configuration criteria a device must satisfy, and document it in the CMP as the admission standard the enforcement points are configured against.
 
 **Control Type:** Documentation
 
@@ -779,7 +779,7 @@ It is Documentation rather than Technical because its output is the recorded adm
 
 #### NE-1.7.3: OT and Legacy Device Network Admission
 
-**Description:** Admit the devices that can run no 802.1X supplicant through a registered fallback path, authorizing each port by its device's verified network-layer identity, placing the admitted device directly into the zone its zone-and-conduit assignment gives it, and denying any port whose device does not match a registered profile.
+**Description:** Admit devices that cannot run an 802.1X supplicant through a registered fallback path that authorizes each port by its device's verified network-layer identity, places the admitted device directly into the zone its zone-and-conduit assignment gives it, and denies any port whose device does not match a registered profile.
 
 **Control Type:** Technical
 
@@ -823,7 +823,7 @@ It is tagged Automate because the NAC platform quarantines failed or non-complia
 
 ### NE-1.8: Wireless Network Access Control
 
-**Description:** Wireless Network Access Control governs what is allowed to join the network over RF, authorizing each type of wireless access the program permits before any device of that type connects, authenticating wireless clients through WPA2/3-Enterprise's per-user credential and encryption model, and monitoring the RF environment for the rogue access points and evil-twin beacons that would offer a path around admission altogether. Enumerate and authorize every wireless access type the program uses, require that embedded radios be disabled on components with no authorized wireless use case, authenticate wireless clients under WPA2/3-Enterprise rather than a shared pre-shared key, and deploy wireless intrusion detection sensors and RF spectrum monitoring to identify unauthorized transmitters. This is the wireless sibling of Network Access Control (NAC/802.1X)'s wired admission layer, sharing the same device-level admission philosophy applied to the RF medium, split into its own outcome because its governing controls, device population, and RF-specific detection mechanism are distinct enough to warrant independent tracking.
+**Description:** Wireless Network Access Control governs what may join the network over RF, authorizing each type of wireless access the program permits before any device of that type connects and authenticating wireless clients through WPA2/3-Enterprise's per-user credential and encryption model. It also monitors the RF environment for the rogue access points and evil-twin beacons that would offer a path around admission altogether. Enumerate and authorize every wireless access type the program uses, require that embedded radios be disabled on components with no authorized wireless use case, authenticate wireless clients under WPA2/3-Enterprise rather than a shared pre-shared key, and deploy wireless intrusion detection sensors and RF spectrum monitoring to identify unauthorized transmitters. As the wireless sibling of Network Access Control (NAC/802.1X)'s wired admission layer, it applies the same device-level admission philosophy to the RF medium, though its governing controls, device population, and RF-specific detection mechanism are distinct enough to warrant tracking it as its own outcome.
 
 **NIST Control Mapping:**
 
@@ -849,7 +849,7 @@ It is tagged Automate because the NAC platform quarantines failed or non-complia
 
 #### NE-1.8.1: Wireless Access Policy and Authorization
 
-**Description:** Enumerate every type of wireless access the program permits, establish the configuration requirements, connection requirements, and implementation guidance governing each, authorize each type before any connection of that type is allowed, require that embedded radios on components not authorized to use them are disabled, and record the resulting wireless policy in the CMP.
+**Description:** Enumerate every type of wireless access the program permits with the configuration requirements, connection requirements, and implementation guidance governing each, authorize each type before any connection of that type is allowed, require that embedded radios be disabled on components not authorized to use them, and record the resulting wireless policy in the CMP.
 
 **Control Type:** Documentation
 
@@ -915,11 +915,11 @@ It is tagged Automate because continuous RF observation and beacon correlation i
 
 ## NE-2: Network Boundary Security
 
-Network Boundary Security is the layered perimeter standing between the segments Network Management and Segmentation establishes internally and the networks a program does not control, whether that boundary faces the public internet, a connected partner enclave, or an OT/ICS environment with categorically different data-flow rules than IT. It covers cloud-native and platform-managed boundary mechanisms (private connectivity, platform service network integration, and each service's native firewall) alongside the traditional stack of network firewalls, DDoS protection, and web application firewalls, then extends into the access paths and one-way or mediated transfer mechanisms a program's most sensitive boundaries require: secure remote access, unidirectional gateways for the IT/OT boundary, cross domain solution transfer procedures, industrial protocol filtering, and the ports, protocols, and services matrix that governs what may legitimately cross any of these boundaries.
+Network Boundary Security is the layered perimeter between the segments Network Management and Segmentation establishes internally and the networks a program does not control. That boundary may face the public internet, a connected partner enclave, or an OT/ICS environment with very different data-flow rules than IT. The capability covers cloud-native and platform-managed boundary mechanisms, such as private connectivity, platform service network integration, and each service's native firewall, alongside the traditional stack of network firewalls, DDoS protection, and web application firewalls. It then extends into the access paths and one-way or mediated transfer mechanisms that a program's most sensitive boundaries require. These include secure remote access, unidirectional gateways for the IT/OT boundary, cross domain solution transfer procedures, industrial protocol filtering, and the ports, protocols, and services matrix that governs what may legitimately cross any of these boundaries.
 
 ### NE-2.1: Private Connectivity
 
-**Description:** Private Connectivity keeps the program's traffic off the public internet on both of the paths where it would otherwise land there: the provider-managed services it consumes, reached through a private endpoint projected into its own address space, and the circuit joining its on-premises estate to its cloud or partner environments. Deploy those private endpoints, disable each service's public network path so the endpoint becomes the only route in, monitor the endpoints to confirm the private-only posture continues to hold, terminate the dedicated circuit on a managed interface at each end, and protect the routing control plane that circuit runs on. This is the private-path layer of the boundary, complementing the inspecting managed interfaces the dedicated network firewall and segmentation outcomes enforce for the traffic that does cross.
+**Description:** Private Connectivity keeps the program's traffic off the public internet on the two paths where it would otherwise land there, namely the provider-managed services it consumes and the circuit joining its on-premises estate to its cloud or partner environments. Deploy private endpoints that project those services into the program's own address space, disable each service's public network path so the endpoint becomes the only route in, and monitor the endpoints to confirm the private-only posture continues to hold. Additionally, terminate the dedicated circuit on a managed interface at each end and protect the routing control plane that circuit runs on. This is the private-path layer of the boundary, complementing the inspecting managed interfaces the dedicated network firewall and segmentation outcomes enforce for the traffic that does cross.
 
 **NIST Control Mapping:**
 
@@ -1049,7 +1049,7 @@ It is the standing control-plane configuration itself rather than a pipeline-int
 
 ### NE-2.2: Platform Service Network Integration
 
-**Description:** Platform Service Network Integration brings provider-managed PaaS and serverless services into the program's virtual network topology so that services which run outside the program's compute yet operate inside its trust boundary participate in the same routing, segmentation, and inspection as program-owned workloads. Inject or delegate each managed service into a designated virtual network and subnet, then configure how it communicates across that network so its traffic follows the program's approved paths rather than a default provider route. This complements Private Connectivity: private endpoints pull a service's inbound path onto the private network, while this outcome places the service's own runtime into that network.
+**Description:** Platform Service Network Integration brings provider-managed PaaS and serverless services into the program's virtual network topology. These services run outside the program's compute yet operate inside its trust boundary, so integration lets them participate in the same routing, segmentation, and inspection as program-owned workloads. Inject or delegate each managed service into a designated virtual network and subnet, then configure how it communicates across that network so its traffic follows the program's approved paths rather than a default provider route. This complements Private Connectivity, since private endpoints pull a service's inbound path onto the private network while this outcome places the service's own runtime into that network.
 
 **NIST Control Mapping:**
 
@@ -1115,7 +1115,7 @@ It is distinct from the workload-to-workload allow and deny enforcement Network 
 
 #### NE-2.2.3: Load Balancer and Edge Listener Configuration
 
-**Description:** Configure each load balancer, application gateway, and edge listener in the program's request path to expose only the listeners, ports, and protocol versions its application requires, to terminate TLS under the cryptographic standard the program's transmission-protection policy sets, to redirect or refuse cleartext, and to forward only to the health-checked backend pool the application declares.
+**Description:** Configure each load balancer, application gateway, and edge listener in the program's request path to expose only the listeners, ports, and protocol versions its application requires, terminate TLS under the cryptographic standard the program's transmission-protection policy sets, redirect or refuse cleartext, and forward only to the health-checked backend pool the application declares.
 
 **Control Type:** Technical
 
@@ -1161,7 +1161,7 @@ It is Process rather than Technical because the judgment is the system owner's c
 
 ### NE-2.3: Service Native Firewall Configurations
 
-**Description:** Service Native Firewall Configurations governs the firewall each cloud service exposes on its own resource (the storage account, database, key vault, or messaging-service firewall) as opposed to a dedicated network firewall appliance, so that a service enforces a boundary at its own edge even for traffic that never traverses the central network path. Turn on the native firewall each in-scope service offers, author the rules that decide which sources reach it, and, where a service must remain reachable over public addresses, pin that access to an explicit allow-list rather than leaving it open to the internet. This is the service-edge layer beneath the dedicated Network Firewall outcome: the network firewall governs the shared traffic path, while this outcome hardens each service's own boundary.
+**Description:** Service Native Firewall Configurations governs the firewall each cloud service exposes on its own resource, such as the storage account, database, key vault, or messaging-service firewall, as opposed to a dedicated network firewall appliance. As a result, a service enforces a boundary at its own edge even for traffic that never traverses the central network path. Turn on the native firewall each in-scope service offers, author the rules that decide which sources reach it, and, where a service must remain reachable over public addresses, pin that access to an explicit allow-list rather than leaving it open to the internet. This is the service-edge layer beneath the dedicated Network Firewall outcome, which governs the shared traffic path while this outcome hardens each service's own boundary.
 
 **NIST Control Mapping:**
 
@@ -1223,7 +1223,7 @@ It is Process rather than Technical because the judgment is the system owner's c
 
 #### NE-2.3.3: Service Public Access Allow-List Configuration
 
-**Description:** Where a service must remain reachable over public addresses, pin that reachability to an explicit allow-list of authorized source IP ranges, remove any open-to-the-internet access, and document each retained public exception.
+**Description:** Pin the public reachability of any service that must remain reachable over public addresses to an explicit allow-list of authorized source IP ranges, remove any open-to-the-internet access, and document each retained public exception.
 
 **Control Type:** Technical
 
@@ -1245,7 +1245,7 @@ It is event-driven because the allow-list is revised as authorized public source
 
 ### NE-2.4: Network Firewall
 
-**Description:** Network Firewall positions the program's dedicated, centrally-managed firewall on the shared traffic path, at the hub of a hub-and-spoke topology in cloud and at the perimeter of each site or enclave on infrastructure the program owns, so that traffic between a workload and anything outside it is forced through one inspecting boundary rather than routed directly. Build the hub-and-spoke topology and its peerings, steer all spoke traffic through the hub with custom routes, deploy the cloud-native firewall there, stand a redundant appliance pair at each on-premises and enclave perimeter where the same consolidation has to be built from hardware rather than subscribed to, and author the policies, URL filtering, and TLS inspection that decide and inspect what crosses. This is the dedicated network-firewall-appliance layer the sibling Service Native Firewall Configurations defers to as the governor of the shared traffic path, distinct from each service hardening its own resource edge.
+**Description:** Network Firewall places the program's dedicated, centrally-managed firewall on the shared traffic path, so that traffic between a workload and anything outside it is forced through one inspecting boundary rather than routed directly. In cloud, build the hub-and-spoke topology and its peerings, steer all spoke traffic through the hub with custom routes, and deploy the cloud-native firewall there. On infrastructure the program owns, the same consolidation has to be built from hardware rather than subscribed to, so stand a redundant appliance pair at each on-premises and enclave perimeter. Across both, author the policies, URL filtering, and TLS inspection that decide and inspect what crosses, since this is the shared-path layer the sibling Service Native Firewall Configurations defers to while it hardens each service's own resource edge.
 
 **NIST Control Mapping:**
 
@@ -1436,7 +1436,7 @@ SC-8 is not claimed here because the activity terminates and inspects TLS rather
 
 ### NE-2.5: DDoS Protection
 
-**Description:** DDoS Protection defends the same boundary against volumetric and application-layer denial-of-service attacks, absorbing or filtering flood traffic before it exhausts the capacity of the services the program depends on, whether those face the public internet or only its own internal networks. Enable network-layer protection sized to absorb volumetric floods, engage application-layer protection against request-flood attacks on HTTP and HTTPS endpoints, and monitor for denial-of-service activity arriving at the boundary or arising inside the environment so operators are alerted when an attack is detected or under way, and bound what the program's own hosts and segments are able to emit so that the environment cannot become the source of a flood. It sits alongside Network Firewall at the perimeter, guarding availability where the firewall governs what may cross.
+**Description:** DDoS Protection defends the same boundary against volumetric and application-layer denial-of-service attacks, absorbing or filtering flood traffic before it exhausts the capacity of the services the program depends on, whether those face the public internet or only its own internal networks. Enable network-layer protection sized to absorb volumetric floods, engage application-layer protection against request-flood attacks on HTTP and HTTPS endpoints, and alert operators when denial-of-service activity is detected or under way, whether it arrives at the boundary or arises inside the environment. Additionally, bound what the program's own hosts and segments are able to emit so that the environment cannot become the source of a flood. It sits alongside Network Firewall at the perimeter, guarding availability where the firewall governs what may cross.
 
 **NIST Control Mapping:**
 
@@ -1504,7 +1504,7 @@ It is tagged Automate because the protection automatically detects and rate-limi
 
 #### NE-2.5.3: DDoS Protection Monitoring and Alerts
 
-**Description:** Monitor the DDoS mitigation service and the program's own network telemetry for inbound attack detections, protected-resource utilization, and the indicators of a denial-of-service condition arising inside the environment (internal resource exhaustion, broadcast and multicast storms, and a program host generating flood traffic toward an internal or external target), and alert operators on each so the response and availability impact can be tracked through to mitigation.
+**Description:** Monitor the DDoS mitigation service and the program's own network telemetry for inbound attack detections, protected-resource utilization, and signs of a denial-of-service condition arising inside the environment, such as internal resource exhaustion, broadcast and multicast storms, or a program host generating flood traffic toward an internal or external target, and alert operators on each so the response and availability impact can be tracked through to mitigation.
 
 **Control Type:** Technical
 
@@ -1548,7 +1548,7 @@ It is the standing rate and storm enforcement itself rather than a pipeline-inte
 
 ### NE-2.6: Web Application Firewall
 
-**Description:** Web Application Firewall inspects the HTTP and HTTPS requests reaching the program's web-facing applications and rejects those carrying exploit payloads: SQL injection, cross-site scripting, and the rest of the OWASP Top 10 attack classes that operate at the application layer rather than the network or transport layer. Deploy the WAF service in front of each internet- and enclave-facing application endpoint, configure the managed and custom rule sets that decide which requests are malicious, set each policy to actively block rather than merely log, attach the policy to the front-facing endpoints it protects, stand the equivalent reverse-proxy enforcement point in front of the applications the program hosts on its own infrastructure, separate and throttle the automated clients that abuse an application without ever exploiting it, hold each exposed API to the schema it declares, and refuse traffic to any route the program's runtime interface inventory does not list. This is the application-layer inspection tier of the boundary, distinct from the sibling Network Firewall's network- and transport-layer filtering and DDoS Protection's availability defense.
+**Description:** Web Application Firewall inspects the HTTP and HTTPS requests reaching the program's web-facing applications and rejects those carrying exploit payloads, such as SQL injection, cross-site scripting, and the rest of the OWASP Top 10 attack classes that operate at the application layer rather than the network or transport layer. Deploy the WAF service in front of each internet- and enclave-facing application endpoint, configure the managed and custom rule sets that decide which requests are malicious, set each policy to actively block rather than merely log, and attach the policy to the front-facing endpoints it protects. Additionally, stand the equivalent reverse-proxy enforcement point in front of the applications the program hosts on its own infrastructure, separate and throttle the automated clients that abuse an application without ever exploiting it, hold each exposed API to the schema it declares, and refuse traffic to any route the program's runtime interface inventory does not list. This is the application-layer inspection tier of the boundary, distinct from the sibling Network Firewall's network- and transport-layer filtering and from DDoS Protection's availability defense.
 
 **NIST Control Mapping:**
 
@@ -1597,7 +1597,7 @@ It is the standing rate and storm enforcement itself rather than a pipeline-inte
 
 #### NE-2.6.2: WAF Policy Configurations and Custom Rules
 
-**Description:** Configure the managed rule sets (the provider's OWASP core rule set and known-exploit signatures) and author any application-specific custom rules so the WAF inspects each HTTP and HTTPS request and blocks SQL injection, cross-site scripting, and other application-layer exploit payloads, and document the resulting rule set and policy configuration in the CMP.
+**Description:** Configure the managed rule sets, namely the provider's OWASP core rule set and known-exploit signatures, and author any application-specific custom rules so the WAF inspects each HTTP and HTTPS request and blocks SQL injection, cross-site scripting, and other application-layer exploit payloads, then document the resulting rule set and policy configuration in the CMP.
 
 **Control Type:** Technical
 
@@ -1619,7 +1619,7 @@ It is the standing rule-enforcement layer itself rather than a pipeline-integrat
 
 #### NE-2.6.3: WAF Policy Mode
 
-**Description:** Set each WAF policy to prevention (active blocking) mode once its rules have been tuned, using detection-only mode solely as a temporary tuning stage so that in steady state malicious requests are rejected rather than merely logged.
+**Description:** Set each WAF policy to prevention mode, which actively blocks, once its rules have been tuned, and use detection-only mode solely as a temporary tuning stage so that in steady state malicious requests are rejected rather than merely logged.
 
 **Control Type:** Technical
 
@@ -1639,7 +1639,7 @@ It is the standing rule-enforcement layer itself rather than a pipeline-integrat
 
 #### NE-2.6.4: WAF Policy and Service Endpoint Associations
 
-**Description:** Associate each configured WAF policy with the specific front-facing service endpoints (application gateway listeners, front-door routes, or load-balancer frontends) it protects, so every web-facing entry point is bound to an enforcing policy and none is left uncovered.
+**Description:** Associate each configured WAF policy with the specific front-facing service endpoints it protects, such as application gateway listeners, front-door routes, or load-balancer frontends, so every web-facing entry point is bound to an enforcing policy and none is left uncovered.
 
 **Control Type:** Technical
 
@@ -1703,7 +1703,7 @@ It is tagged Automate because classification and throttling are decided by the e
 
 #### NE-2.6.7: API Protection Policy and Schema Validation
 
-**Description:** Load each exposed API's schema into the WAF as an API protection policy, reject requests whose operation, path, parameters, types, or value ranges fall outside what that schema declares, restrict the interface to its registered client population, and enable the API-specific rule content covering broken object-level authorization, mass assignment, and the other abuse patterns generic web rules do not carry, and document the resulting API protection policy in the CMP.
+**Description:** Load each exposed API's schema into the WAF as an API protection policy, reject requests whose operation, path, parameters, types, or value ranges fall outside what that schema declares, restrict the interface to its registered client population, enable the API-specific rule content covering broken object-level authorization, mass assignment, and the other abuse patterns generic web rules do not carry, and document the resulting API protection policy in the CMP.
 
 **Control Type:** Technical
 
@@ -1751,7 +1751,7 @@ It is tagged Automate because the admission decision is evaluated by the gateway
 
 ### NE-2.7: Secure Remote Access
 
-**Description:** Secure Remote Access establishes the mediated, monitored paths by which legitimate human operators (administrators, remote workers, and third-party support personnel) reach the internal environment from outside it, without exposing internal systems directly to the operator's own endpoint or to the public network. Provide a private access broker rather than public RDP or SSH, manage the keys and certificates that authenticate those sessions, interpose an isolated virtual desktop or a clientless browser session so the user endpoint never joins the internal network directly, monitor and alert on the resulting sessions, and open a target host's port only for the window an approved request requires. This is the human-access concern of the boundary, distinct from the machine-traffic filtering the firewall, WAF, and DDoS outcomes perform.
+**Description:** Secure Remote Access establishes the mediated, monitored paths by which legitimate human operators reach the internal environment from outside it, without exposing internal systems directly to the operator's own endpoint or to the public network. Provide a private access broker rather than public RDP or SSH, manage the keys and certificates that authenticate those sessions, and interpose an isolated virtual desktop or a clientless browser session so the user endpoint never joins the internal network directly. Monitor and alert on the resulting sessions, and open a target host's port only for the window an approved request requires. This is the human-access concern of the boundary, covering administrators, remote workers, and third-party support personnel, and it is distinct from the machine-traffic filtering the firewall, WAF, and DDoS outcomes perform.
 
 **NIST Control Mapping:**
 
@@ -1783,7 +1783,7 @@ It is tagged Automate because the admission decision is evaluated by the gateway
 
 #### NE-2.7.1: Private Remote Access
 
-**Description:** Stand up a private remote-access broker (a bastion or private-link-fronted jump service) as the single managed access control point for administrative and remote-worker access, and remove any publicly exposed RDP or SSH so no internal system is reachable directly from the internet.
+**Description:** Stand up a private remote-access broker, such as a bastion or private-link-fronted jump service, as the single managed access control point for administrative and remote-worker access, and remove any publicly exposed RDP or SSH so no internal system is reachable directly from the internet.
 
 **Control Type:** Technical
 
@@ -1843,7 +1843,7 @@ It is tagged Automate because the admission decision is evaluated by the gateway
 
 #### NE-2.7.4: Virtual Desktop Isolation
 
-**Description:** Provision a virtual desktop infrastructure (VDI) tier that remote operators connect into, so the internal network is reached only from the managed virtual desktop and never directly from the operator's own, potentially untrusted, endpoint, and document its usage restrictions and connection requirements as an authorized remote-access type.
+**Description:** Provision a virtual desktop infrastructure (VDI) tier that remote operators connect into, so the internal network is reached only from the managed virtual desktop and never directly from the operator's own potentially untrusted endpoint, and document its usage restrictions and connection requirements as an authorized remote-access type.
 
 **Control Type:** Technical
 
@@ -1971,7 +1971,7 @@ It is not tagged Automate because the disconnect is a deliberate human decision 
 
 ### NE-2.8: Telemetry, Tracking, and Command (TT&C) Link Security
 
-**Description:** Telemetry, Tracking, and Command (TT&C) Link Security protects the RF space data link between the ground segment and a fielded spacecraft, the one channel in a space vehicle program that reaches directly into a physical platform without ever crossing the terrestrial network boundaries the rest of this domain defends. Authenticate and encrypt the command uplink and the telemetry downlink under the CCSDS Space Data Link Security Protocol so the spacecraft executes only commands originating from an authenticated ground segment and ground trusts the telemetry it receives as genuinely sourced from its own vehicle, and monitor the link's own signal-quality indicators for the degradation pattern a jamming, spoofing, or interference event produces. This is the boundary capability's command-and-control channel onto a cyber-physical platform beyond the reach of every other mechanism it builds, distinct from the ground segment's own IT access paths, which the sibling Secure Remote Access outcome already governs.
+**Description:** Telemetry, Tracking, and Command (TT&C) Link Security protects the RF space data link between the ground segment and a fielded spacecraft, which is the one channel in a space vehicle program that reaches directly into a physical platform without crossing the terrestrial network boundaries the rest of this domain defends. Authenticate and encrypt the command uplink and the telemetry downlink under the CCSDS Space Data Link Security Protocol, so the spacecraft executes only commands from an authenticated ground segment and ground trusts its telemetry as genuinely sourced from its own vehicle. Additionally, monitor the link's own signal-quality indicators for the degradation pattern a jamming, spoofing, or interference event produces. This link is the boundary capability's command-and-control channel onto a cyber-physical platform beyond the reach of every other mechanism it builds, distinct from the ground segment's own IT access paths, which the sibling Secure Remote Access outcome already governs.
 
 **NIST Control Mapping:**
 
@@ -1994,7 +1994,7 @@ It is not tagged Automate because the disconnect is a deliberate human decision 
 - **Network Infrastructure:** likewise cited at the parent level, since neither Remote Access/VPN Gateway, which names the entry point mediating a remote user's or third party's access, nor Wireless/RF Infrastructure, which names wireless access points, controllers, and the RF monitoring that watches for unauthorized terrestrial transmitters, describes a ground station's space-data-link antenna and receiver terminal, so no sub-value is forced onto a component class the taxonomy does not yet name.
 - **Cryptographic Hardware/HSM:** the onboard and ground-side hardware holding the SDLS key material the uplink and downlink activities operate under, the physical component whose provisioning, generation, and rotation the Data domain's Cryptographic Management capability governs, which is why Compute is cited at this sub-value rather than at the parent.
 
-**Security Impact:** High, because an unauthenticated command uplink is an uncompensated path to unauthorized control of a physical spacecraft, and no other mechanism in this framework, or in the program's terrestrial security architecture, reaches the RF link to compensate for its absence.
+**Security Impact:** High, because an unauthenticated command uplink is an uncompensated path to unauthorized control of a physical spacecraft. No other mechanism in this framework, or in the program's terrestrial security architecture, reaches the RF link to compensate for its absence.
 
 #### NE-2.8.1: Command Uplink Authentication and Encryption (CCSDS SDLS)
 
@@ -2062,7 +2062,7 @@ It is tagged Automate because continuous, tool-driven comparison of live signal-
 
 ### NE-2.9: Unidirectional Gateways
 
-**Description:** Unidirectional Gateways enforce strictly one-way data movement across the IT/OT boundary using hardware data diodes whose physics permit transmission in a single direction and make return traffic impossible, a stronger guarantee than a firewall rule that could be misconfigured or bypassed. Identify where each diode must sit on the boundary, deploy the diode hardware, define the specific data and protocols permitted to cross in the sanctioned direction, and monitor the gateway's own health and integrity. This is the transfer mechanism used wherever data must leave a protected environment but nothing may flow back into it, named for the IT/OT boundary it most often sits on and applied on the same terms to an isolated enclave that has to export its telemetry without accepting a return path, complementing the zone-and-conduit boundaries IT/OT Zone and Conduit Segmentation draws inside the OT estate.
+**Description:** Unidirectional Gateways enforce strictly one-way data movement across the IT/OT boundary using hardware data diodes, whose physics permit transmission in a single direction and make return traffic impossible, a stronger guarantee than a firewall rule that could be misconfigured or bypassed. Identify where each diode must sit on the boundary, deploy the diode hardware, define the specific data and protocols permitted to cross in the sanctioned direction, and monitor the gateway's own health and integrity. This is the transfer mechanism used wherever data must leave a protected environment but nothing may flow back into it, and it applies on the same terms to an isolated enclave that has to export its telemetry without accepting a return path. It is named for the IT/OT boundary it most often sits on, where it complements the zone-and-conduit boundaries IT/OT Zone and Conduit Segmentation draws inside the OT estate.
 
 **NIST Control Mapping:**
 
@@ -2192,7 +2192,7 @@ It is tagged Automate because tool-driven, continuous health and integrity monit
 
 ### NE-2.10: Cross Domain Solution (CDS) Transfer Procedures
 
-**Description:** Cross Domain Solution (CDS) Transfer Procedures mediate the movement of data between security domains of differing classification or sensitivity level through accredited cross domain products and a human-governed workflow, so that no data crosses a domain boundary without authorization, inspection, and an audit record. Select the product from the accredited baseline the national cross domain authority maintains, route each transfer through a request-and-approval gate, release the high-volume flows a human queue cannot absorb against explicit type and content rules instead, inspect and filter the content against the domain's transfer policy before it is released, log the filtering actions and their results for review, and reaccredit the CDS itself on a recurring cycle. This is the multi-level, differing-classification counterpart to the single-direction Unidirectional Gateways mechanism: where a diode enforces direction by physics at the IT/OT boundary, a CDS enforces domain-crossing policy on data whose sensitivity, not just its direction, is the boundary. Transfers that cannot use the accredited product run instead through a governed manual procedure performed by appointed transfer agents.
+**Description:** Cross Domain Solution (CDS) Transfer Procedures mediate the movement of data between security domains of differing classification or sensitivity level through accredited cross domain products and a human-governed workflow, so no data crosses a domain boundary without authorization, inspection, and an audit record. Select the product from the accredited baseline the national cross domain authority maintains, route each transfer through a request-and-approval gate, and release the high-volume flows a human queue cannot absorb against explicit type and content rules instead. Inspect and filter content against the domain's transfer policy before release, log the filtering actions and their results for review, reaccredit the CDS itself on a recurring cycle, and run any transfer that cannot use the accredited product through a governed manual procedure performed by appointed transfer agents. This is the multi-level counterpart to the single-direction Unidirectional Gateways mechanism, since a diode enforces direction by physics at the IT/OT boundary while a CDS enforces domain-crossing policy on data whose sensitivity, not just its direction, is the boundary.
 
 **NIST Control Mapping:**
 
@@ -2266,7 +2266,7 @@ It is not tagged Automate because the cross-domain release decision fundamentall
 
 #### NE-2.10.3: Policy-Based Automated Transfer Release
 
-**Description:** Define, for each high-volume or continuous transfer flow that a per-transfer human queue cannot absorb, the release rules the guard applies without human intervention, expressed as verified data type identifiers, structural conformance to an enumerated format, source and destination pairing, and the marking the content carries, and route every transfer that falls outside those rules into the human approval workflow as an exception.
+**Description:** Define the release rules the guard applies without human intervention for each high-volume or continuous transfer flow that a per-transfer human queue cannot absorb, expressed as verified data type identifiers, structural conformance to an enumerated format, source and destination pairing, and the marking the content carries, and route every transfer that falls outside those rules into the human approval workflow as an exception.
 
 **Control Type:** Technical
 
@@ -2288,7 +2288,7 @@ It is tagged Automate because the release decision is made by the guard against 
 
 #### NE-2.10.4: Content Inspection/Filtering Prior to Transfer
 
-**Description:** Inspect and filter each transfer's content against the domain's transfer policy (format checks, dirty-word and classification-marking filters, and structure validation) for the uniquely identified and authenticated source and destination domain pair before release, and block, strip, or quarantine any content that fails a filter so that it never reaches the receiving domain.
+**Description:** Inspect and filter each transfer's content against the domain's transfer policy, including format checks, dirty-word and classification-marking filters, and structure validation, for the uniquely identified and authenticated source and destination domain pair before release, and block, strip, or quarantine any content that fails a filter so that it never reaches the receiving domain.
 
 **Control Type:** Technical
 
@@ -2374,7 +2374,7 @@ The manual path is slower and depends on individual diligence in a way the accre
 
 ### NE-2.11: Industrial Protocol Filtering (DPI)
 
-**Description:** Industrial Protocol Filtering (DPI) reaches past the addresses and ports of an OT flow into the industrial protocol payload itself, so that traffic a conduit already permits is judged on the specific command it carries rather than on where it came from. Deploy inspection that parses the protocols the environment actually runs (Modbus, DNP3, EtherNet/IP, and OPC-UA among them), allow-list the function codes each source is sanctioned to issue, block and alert on every command outside that list, and tune the rules so operators are not buried in false positives. This is the command-layer control operating inside the conduits IT/OT Zone and Conduit Segmentation authorizes, a different guarantee than the one-way physics of Unidirectional Gateways.
+**Description:** Industrial Protocol Filtering (DPI) reaches past the addresses and ports of an OT flow into the industrial protocol payload itself, so that traffic a conduit already permits is judged on the specific command it carries rather than on where it came from. Deploy inspection that parses the protocols the environment actually runs, such as Modbus, DNP3, EtherNet/IP, and OPC-UA, allow-list the function codes each source is sanctioned to issue, block and alert on every command outside that list, and tune the rules so operators are not buried in false positives. This is the command-layer control operating inside the conduits IT/OT Zone and Conduit Segmentation authorizes, which offers a different guarantee than the one-way physics of Unidirectional Gateways.
 
 **NIST Control Mapping:**
 
@@ -2419,7 +2419,7 @@ It is the standing inspection component itself rather than a pipeline-integrated
 
 #### NE-2.11.2: Allowed Function Code/Command Allow-Listing
 
-**Description:** Enumerate, per protocol and per source, the function codes and commands each communicating party is sanctioned to issue (supervisory polling reads without the write, program-download, and device-mode codes, for example), permit only those, and record the resulting allow-list in the CMP.
+**Description:** Enumerate per protocol and per source the function codes and commands each communicating party is sanctioned to issue, for example supervisory polling reads without the write, program-download, and device-mode codes, then permit only those and record the resulting allow-list in the CMP.
 
 **Control Type:** Documentation
 
@@ -2485,7 +2485,7 @@ It is not tagged Automate because the tuning judgment belongs to engineers who u
 
 ### NE-2.12: Ports, Protocols, and Services Matrix (PPSM)
 
-**Description:** Ports, Protocols, and Services Matrix (PPSM) is the register of record for every port, protocol, and service permitted to cross a program boundary, holding each entry to its DoD Category Assurance List (CAL) assurance category and to a documented, approved justification. Register each boundary-crossing PPS and align it to its CAL category, publish the approved baseline, validate automatically that the firewalls, gateways, and service-edge policies actually deployed agree with that baseline, and recertify the matrix on a recurring cycle. This is the governing layer above the enforcement mechanisms the rest of the capability builds: those mechanisms decide traffic case by case, while the matrix decides what was ever permitted to be reachable at all.
+**Description:** Ports, Protocols, and Services Matrix (PPSM) is the register of record for every port, protocol, and service permitted to cross a program boundary, holding each entry to its DoD Category Assurance List (CAL) assurance category and to a documented, approved justification. Register each boundary-crossing PPS and align it to its CAL category, publish the approved baseline, validate automatically that the firewalls, gateways, and service-edge policies actually deployed agree with that baseline, and recertify the matrix on a recurring cycle. This is the governing layer above the enforcement mechanisms the rest of the capability builds, since those mechanisms decide traffic case by case while the matrix decides what was ever permitted to be reachable at all.
 
 **NIST Control Mapping:**
 
@@ -2595,7 +2595,7 @@ It is not tagged Automate because recertification turns on a stakeholder confirm
 
 ### NE-2.13: Authorized Cloud Access Point Integration
 
-**Description:** A cloud enclave at IL5 or IL6 may be reached from the networks around it only through the access point its authorization framework designates for its impact level, and an enclave that also accepts traffic by any other path has a boundary its AO never approved. Route every flow between the enclave and external networks through that designated access point, stand up the mission owner's own boundary security stack between the access point and the workloads, keep administration of the enclave on a separate management path, and register the enclave with the access point's operator before it accepts any traffic. For DoD cloud-hosted systems the reference architecture is the Secure Cloud Computing Architecture (SCCA), reached at IL5 through a boundary cloud access point; IL6 and intelligence community enclaves reach their own classified networks, SIPRNet and JWICS among them, through the gateways those networks designate.
+**Description:** A cloud enclave at IL5 or IL6 may be reached from the networks around it only through the access point its authorization framework designates for its impact level, and an enclave that also accepts traffic by any other path has a boundary its AO never approved. Route every flow between the enclave and external networks through that designated access point, stand up the mission owner's own boundary security stack between the access point and the workloads, keep administration of the enclave on a separate management path, and register the enclave with the access point's operator before it accepts any traffic. For DoD cloud-hosted systems, the reference architecture is the Secure Cloud Computing Architecture (SCCA), reached at IL5 through a boundary cloud access point. IL6 and intelligence community enclaves instead reach their own classified networks, such as SIPRNet and JWICS, through the gateways those networks designate.
 
 **NIST Control Mapping:**
 
@@ -2700,11 +2700,11 @@ It is not tagged Automate because recertification turns on a stakeholder confirm
 
 ## NE-3: Network Visibility
 
-Network Visibility supplies the telemetry and detection layer that watches what the rest of the Network and Environment domain permits, rather than deciding what crosses a boundary in the first place. It spans the central platform that collects and analyzes network telemetry across the estate and the posture view built on it, intrusion detection and prevention tuned to the traffic Network Boundary Security's firewalls already inspect, resolution-layer visibility and protection across the trusted, private, and threat-protected DNS tiers, native email messaging for the programs that operate it in-boundary rather than inheriting it from enterprise IT, the outside-in view of the program's own internet-facing exposure that no internal sensor can produce, and passive, non-interfering anomaly detection for the OT and legacy segments a network tap can observe but never touch. Where Network Management and Segmentation governs the topology and Network Boundary Security governs the perimeter, this capability is the sensing layer that feeds the Operate pillar's detection and response work with what is actually happening on the wire.
+Network Visibility supplies the telemetry and detection layer that watches what the rest of the Network and Environment domain permits, rather than deciding what crosses a boundary in the first place. It spans the central platform that collects and analyzes network telemetry across the estate and the posture view built on it. It also covers intrusion detection and prevention tuned to the traffic that Network Boundary Security's firewalls already inspect, as well as visibility and protection across the trusted, private, and threat-protected DNS tiers. Additionally, it includes native email messaging for programs that operate it in-boundary rather than inheriting it from enterprise IT, an outside-in view of the program's internet-facing exposure that no internal sensor can produce, and passive anomaly detection for the OT and legacy segments a network tap can observe but never touch. Essentially, where Network Management and Segmentation governs the topology and Network Boundary Security governs the perimeter, this capability is the sensing layer that feeds the Operate pillar's detection and response work with what is actually happening on the wire.
 
 ### NE-3.1: Network Telemetry and Security Posture Visualization
 
-**Description:** Network Telemetry and Security Posture Visualization is the collection backbone this capability's other sensors report into and the single view the resulting picture is read from, so that flow logs, device logs, and traffic metadata are gathered and analyzed centrally instead of sitting in per-device consoles, and segmentation coverage, firewall rule health, and denial-of-service and web application firewall alert status are presented together. Stand up the central telemetry and analytics platform across the network estate, and build the posture dashboard that renders what it and the domain's enforcement outcomes report. What is owned here is the monitoring capability and the view over it, not the detection analytics and response the Operate pillar performs on top of them.
+**Description:** Network Telemetry and Security Posture Visualization is the collection backbone this capability's other sensors report into, and the single view the resulting picture is read from. As a result, flow logs, device logs, and traffic metadata are gathered and analyzed centrally instead of sitting in per-device consoles, and segmentation coverage, firewall rule health, and denial-of-service and web application firewall alert status are presented together. Stand up the central telemetry and analytics platform across the network estate, and build the posture dashboard that renders what it and the domain's enforcement outcomes report. What is owned here is the monitoring capability and the view over it, not the detection analytics and response the Operate pillar performs on top of them.
 
 **NIST Control Mapping:**
 
@@ -2724,7 +2724,7 @@ Network Visibility supplies the telemetry and detection layer that watches what 
 
 #### NE-3.1.1: Centralized Network Telemetry and Analytics Platform
 
-**Description:** Deploy the platform that centrally collects and analyzes network telemetry (flow logs, device logs, and traffic metadata) across the network estate as the program's network-monitoring capability.
+**Description:** Deploy the platform that centrally collects and analyzes network telemetry, namely flow logs, device logs, and traffic metadata, across the network estate as the program's network-monitoring capability.
 
 **Control Type:** Technical
 
@@ -2766,7 +2766,7 @@ It is Level 2 because the mandatory verify obligation those inputs discharge is 
 
 ### NE-3.2: IDPS
 
-**Description:** IDPS holds traffic against intrusion signatures rather than judging it only by address, port, URL, and category, delivered in cloud as the advanced threat protection tier of the firewall the boundary capability already placed at the hub and in the program's own facilities as sensors positioned at the perimeters and interior segment boundaries it operates itself. Activate that licensed tier on the firewalls already deployed, deploy sensors where no such tier exists, select the signature rule sets the program's exposure actually warrants, decide for each rule set whether a match is alerted or dropped, and tune the signatures against observed traffic so operators can trust what the engine reports. Where the platform offers it, this is a capability tier riding the firewall Network Firewall stood up rather than a separate appliance inserted into the path; where it does not, the sensor is that appliance.
+**Description:** IDPS holds traffic against intrusion signatures rather than judging it only by address, port, URL, and category. In cloud it arrives as the advanced threat protection tier of the firewall the boundary capability already placed at the hub, and in the program's own facilities as sensors positioned at the perimeters and interior segment boundaries it operates itself. Activate that licensed tier on the firewalls already deployed, deploy sensors where no such tier exists, select the signature rule sets the program's exposure actually warrants, decide for each rule set whether a match is alerted or dropped, and tune the signatures against observed traffic so operators can trust what the engine reports. Where the platform offers it, this is a capability tier riding the firewall Network Firewall stood up rather than a separate appliance inserted into the path, though where it does not, the sensor is that appliance.
 
 **NIST Control Mapping:**
 
@@ -3008,7 +3008,7 @@ It is event-driven because the standard is revised as resolver capability and tr
 
 ### NE-3.4: Private DNS Service
 
-**Description:** Private DNS Service answers the names that exist only inside the program's own networks, so an internal hostname or a platform service fronted by a private endpoint resolves to a private address and never to a public one. Stand up the private zones holding those records and link them to the networks allowed to resolve them, integrate the private-endpoint zones so a service reached through Private Connectivity resolves to its endpoint rather than to the provider's public address, and build the custom resolver configuration that isolated enclaves depend on where no public or cloud-managed resolver can be reached. Where Trusted DNS Service faces outward, this outcome holds the inward-facing half of the same role separation.
+**Description:** Private DNS Service answers the names that exist only inside the program's own networks, so an internal hostname or a platform service fronted by a private endpoint resolves to a private address and never to a public one. Stand up the private zones holding those records and link them to the networks allowed to resolve them, and integrate the private-endpoint zones so a service reached through Private Connectivity resolves to its endpoint rather than to the provider's public address. Additionally, build the custom resolver configuration that isolated enclaves depend on where no public or cloud-managed resolver can be reached. Where Trusted DNS Service faces outward, this outcome holds the inward-facing half of the same role separation.
 
 **NIST Control Mapping:**
 
@@ -3095,7 +3095,7 @@ It is event-driven because the resolver configuration is revised as the enclave'
 
 ### NE-3.5: DNS Advanced Protection
 
-**Description:** DNS Advanced Protection treats resolution as a security decision rather than a lookup, refusing to answer for domains a threat-intelligence feed already knows to be hostile and reading the query stream itself as evidence of compromise. Subscribe the program's resolvers to a managed threat-protection feed that blocks known-malicious, newly-registered, and algorithmically-generated domains, analyze query telemetry for the tunneling, beaconing, and exfiltration patterns that abuse DNS as a covert channel, and reconcile the program's own records against the resources they point at so a stale entry cannot be reclaimed by someone else. This is the threat-detection tier riding on the resolution infrastructure Trusted DNS Service and Private DNS Service stood up, the layer both of those outcomes deferred their SI-4-family scope to.
+**Description:** DNS Advanced Protection treats resolution as a security decision rather than a lookup, refusing to answer for domains a threat-intelligence feed already knows to be hostile and reading the query stream itself as evidence of compromise. Subscribe the program's resolvers to a managed threat-protection feed that blocks known-malicious, newly-registered, and algorithmically-generated domains, and analyze query telemetry for the tunneling, beaconing, and exfiltration patterns that abuse DNS as a covert channel. Additionally, reconcile the program's own records against the resources they point at so a stale entry cannot be reclaimed by someone else. This is the threat-detection tier riding on the resolution infrastructure Trusted DNS Service and Private DNS Service stood up, and it is the layer both of those outcomes deferred their SI-4-family scope to.
 
 **NIST Control Mapping:**
 
@@ -3140,7 +3140,7 @@ It is tagged Automate, unlike the sibling Trusted DNS Service's Managed DNS Fire
 
 #### NE-3.5.2: Malicious DNS Activity Monitoring
 
-**Description:** Analyze the resolvers' query telemetry for the behavioral signatures of DNS abuse (high-entropy or oversized labels, unusual record types, excessive subdomain cardinality beneath a single parent, and fixed-interval query rhythms) and raise an alert into the program's central network telemetry platform on each detection of tunneling, beaconing, or exfiltration.
+**Description:** Analyze the resolvers' query telemetry for the behavioral signatures of DNS abuse, such as high-entropy or oversized labels, unusual record types, excessive subdomain cardinality beneath a single parent, and fixed-interval query rhythms, and raise an alert into the program's central network telemetry platform on each detection of tunneling, beaconing, or exfiltration.
 
 **Control Type:** Technical
 
@@ -3184,7 +3184,7 @@ It is tagged Automate because reconciling a zone's records against live resource
 
 ### NE-3.6: Native Email Messaging Service
 
-**Description:** Native Email Messaging Service covers the case where a program operates its own mail transfer agent and mailbox store in-boundary rather than consuming email as an enterprise-inherited service, most commonly a distributed team collaborating through a single accreditation boundary with no dependency on external DoD365 or service-branch NIPR/SIPR mail. Deploy and harden the mail platform, enforce transport encryption and internal sender authentication, and filter the spam, phishing, and attachment-borne threats that fall to the program itself to catch once it is the one operating the mail service. This outcome does not apply where email remains enterprise-inherited, the ordinary case the framework otherwise assumes.
+**Description:** Native Email Messaging Service covers the case where a program operates its own mail transfer agent and mailbox store in-boundary rather than consuming email as an enterprise-inherited service. The most common example is a distributed team collaborating through a single accreditation boundary with no dependency on external DoD365 or service-branch NIPR/SIPR mail. Deploy and harden the mail platform, enforce transport encryption and internal sender authentication, and filter the spam, phishing, and attachment-borne threats that fall to the program itself to catch once it is the one operating the mail service. This outcome does not apply where email remains enterprise-inherited, the ordinary case the framework otherwise assumes.
 
 **NIST Control Mapping:**
 
@@ -3336,7 +3336,7 @@ It is not tagged Automate, matching every activity in the sibling Malicious Code
 - **Network Infrastructure:** the domains, address ranges, and edge devices the outside-in enumeration attributes to the program and reconciles against the authoritative inventory.
 - **Identity Platform:** the accounts and credentials whose appearance in external breach, paste, and public repository sources is monitored and driven into revocation and rotation.
 
-**Security Impact:** High, because an asset the program does not know is internet-facing receives none of its other controls by definition: it is outside the patching schedule, the baseline, the monitoring, and the boundary, so the compensating coverage that would ordinarily soften a discovery gap is precisely what it lacks.
+**Security Impact:** High, because an asset the program does not know is internet-facing receives none of its other controls by definition. It sits outside the patching schedule, the baseline, the monitoring, and the boundary, so it lacks precisely the compensating coverage that would ordinarily soften a discovery gap.
 
 #### NE-3.7.1: Internet-Facing Asset and Exposure Discovery
 
@@ -3384,7 +3384,7 @@ It is tagged Automate because the discovery runs continuously against provider a
 
 #### NE-3.7.3: Leaked Credential and Exposed Secret Monitoring
 
-**Description:** Monitor the external sources where organizational credentials and secrets surface after a leak (paste sites, breach and combolist dumps, public code repositories, and criminal marketplaces) for material attributable to the program, and drive every confirmed exposure into immediate revocation and rotation.
+**Description:** Monitor the external sources where organizational credentials and secrets surface after a leak, such as paste sites, breach and combolist dumps, public code repositories, and criminal marketplaces, for material attributable to the program, and drive every confirmed exposure into immediate revocation and rotation.
 
 **Control Type:** Technical
 
@@ -3428,7 +3428,7 @@ It is Process rather than Technical because the work is ownership assignment and
 
 ### NE-3.8: OT/Legacy Passive Monitoring
 
-**Description:** OT/Legacy Passive Monitoring turns the repetitiveness of industrial traffic into a detection: because a process network's conversations are fixed, periodic, and few, a profile of what normal looks like is achievable there in a way it never is on an IT network, and departure from that profile is meaningful on its own. Profile each OT and legacy segment from the taps already listening to it, tune the platform's rules and models so deviation from that profile registers as an anomaly, alert a human operator when one occurs without ever acting on the traffic or the device, and re-profile after an authorized change so the new normal becomes the baseline. This is the sensing arm the capability reserves for the one asset class that can be observed but never touched, feeding the zone-conduit flow observation IT/OT Zone and Conduit Segmentation defers here.
+**Description:** OT/Legacy Passive Monitoring turns the repetitiveness of industrial traffic into a detection, since a process network's conversations are fixed, periodic, and few, which makes a profile of normal achievable there in a way it never is on an IT network. Profile each OT and legacy segment from the taps already listening to it, and tune the platform's rules and models so deviation from that profile, which is meaningful on its own, registers as an anomaly. Alert a human operator when one occurs without ever acting on the traffic or the device, and re-profile after an authorized change so the new normal becomes the baseline. This is the sensing arm the capability reserves for the one asset class that can be observed but never touched, feeding the zone-conduit flow observation IT/OT Zone and Conduit Segmentation defers here.
 
 **NIST Control Mapping:**
 
@@ -3537,7 +3537,7 @@ It is tagged Automate for the comparison and alert generation that replaces manu
 
 ### NE-3.9: GNSS/PNT Spoofing and Jamming Detection
 
-**Description:** GNSS/PNT Spoofing and Jamming Detection is this capability's passive detection layer for the Global Navigation Satellite System (GNSS) signal a program's aerial, space, or other Positioning, Navigation, and Timing (PNT)-dependent platform relies on, extending the profile-normal-alert-on-deviation posture Executive Order 13905's national PNT resilience policy calls for to the receiver's own reported output rather than to the RF signal chain. Profile each platform's normal GNSS receiver-reported signal and solution-quality characteristics, cross-check the GNSS-derived position and time against an independent onboard reference where the platform carries one, and alert the operator and any integrated platform contingency system the moment either check departs from the profiled baseline, without ever commanding the receiver, the antenna, or the navigation system directly. What is owned here is detection and notification; the receiver hardware, anti-spoofing antenna design, and the platform's own fallback-navigation logic remain systems security engineering and mission engineering the SABER does not perform.
+**Description:** GNSS/PNT Spoofing and Jamming Detection is this capability's passive detection layer for the Global Navigation Satellite System (GNSS) signal that a program's aerial, space, or other Positioning, Navigation, and Timing (PNT)-dependent platform relies on. It extends the profile-normal-alert-on-deviation posture that Executive Order 13905's national PNT resilience policy calls for to the receiver's own reported output rather than to the RF signal chain. Profile each platform's normal GNSS receiver-reported signal and solution-quality characteristics, cross-check the GNSS-derived position and time against an independent onboard reference where the platform carries one, and alert the operator and any integrated platform contingency system the moment either check departs from the profiled baseline, without ever commanding the receiver, the antenna, or the navigation system directly. What is owned here is detection and notification, while the receiver hardware, anti-spoofing antenna design, and the platform's own fallback-navigation logic remain systems security engineering and mission engineering the SABER does not perform.
 
 **NIST Control Mapping:**
 

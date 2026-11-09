@@ -1,14 +1,14 @@
 # RS: Response
 
-Respond takes the findings that Detect produces and turns them into coordinated actions that contain, investigate, and neutralize threats before they affect mission capability. The domain is organized around three phases: incident preparation, incident detection, analysis, and investigation, and incident containment, recovery, and lessons learned, governed throughout by the incident response plan (IRP). Preparation establishes the standing capability, including team structure and training, security contacts, and automated notification workflows. The middle phase handles live incidents through automated ticket creation and enrichment, incident-scoped log analysis, evidence preservation, impact assessment, and severity-based escalation. The final phase executes containment and eradication through SOAR automation and isolation procedures, while reserving human approval for OT and safety-critical actions where automated response carries operational risk. A systemic lessons learned process closes each cycle, feeding improvements back into preparation so the program's response capability matures over time; the IRP is where the procedures each phase produces are consolidated into one authoritative document.
+Response takes the findings that Detection produces and turns them into coordinated actions that contain, investigate, and neutralize threats before they affect mission capability. The domain is organized around three phases, governed throughout by the incident response plan (IRP). First, incident preparation establishes the standing capability, including team structure and training, security contacts, and automated notification workflows. Second, incident detection, analysis, and investigation handles live incidents through automated ticket creation and enrichment, incident-scoped log analysis, evidence preservation, impact assessment, and severity-based escalation. Third, incident containment, recovery, and lessons learned executes containment and eradication through SOAR automation and isolation procedures, while reserving human approval for OT and safety-critical actions where automated response carries operational risk. A systemic lessons learned process closes each cycle by feeding improvements back into preparation, so the program's response capability matures over time. Lastly, the IRP is where the procedures each phase produces are consolidated into one authoritative document.
 
 ## RS-1: Incident Preparation
 
-Everything the rest of this domain does at speed rests on decisions made slowly and in advance: who leads, what the procedure says to do on which platform, which channel the page arrives on and who is obliged to answer it, and which clock started running the moment the incident was discovered. Incident Preparation is that standing readiness layer, spanning the platform-specific handling procedures and the tooling they execute through, the response team and the training that makes its members useful on this program's systems rather than on incident response in the abstract, the exercises that test both before an adversary does, the contact records external providers reach the program through, and the internal notification, external reporting, and cross-organization coordination paths a declared incident travels. Every determination made here is consolidated by the domain's final capability into the incident response plan (IRP), which is where the plan-and-policy obligations IR-1 and IR-8 carry are met, so no outcome in this capability restates them.
+Everything the rest of this domain does at speed rests on decisions made slowly and in advance. These include who leads, what the procedure says to do on which platform, which channel the page arrives on and who must answer it, and which clock started running the moment the incident was discovered. Incident Preparation is that standing readiness layer. It spans the platform-specific handling procedures and the tooling they run through, as well as the response team and the training that makes its members useful on this program's systems rather than on incident response in the abstract. It also covers the exercises that test both before an adversary does, the contact records external providers use to reach the program, and the internal notification, external reporting, and cross-organization coordination paths a declared incident travels. Every determination made here is consolidated by the domain's final capability into the incident response plan (IRP). That is where the plan-and-policy obligations of IR-1 and IR-8 are met, so no outcome in this capability restates them.
 
 ### RS-1.1: Incident Response Development
 
-**Description:** A responder opening a cloud provider's console for the first time during an incident is learning the platform and containing the intrusion at once, and will do neither well, and the same is true of a responder meeting a poisoned or jailbroken model for the first time under pressure. Write the handling procedures for the incident types the program's cloud platforms and AI/ML serving stack actually generate, naming for each the console, API, log, or model-serving action that carries it from triage through containment, eradication, and recovery, and wire the provider's own threat protection service and the Artificial Intelligence domain's kill-switch and rollback mechanisms into those procedures so responders reach every response action from where they already work. What this outcome produces is the executable, platform-specific procedure; the platform-independent handling policy it runs under belongs to the domain's Incident Response Plan (IRP) outcome.
+**Description:** A responder meeting a cloud provider's console or a poisoned or jailbroken model for the first time under pressure is learning the platform and containing the intrusion at once, and will do neither well. Write handling procedures for the incident types the program's cloud platforms and AI/ML serving stack actually generate, naming for each the console, API, log, or model-serving action that carries it from triage through containment, eradication, and recovery. Wire the provider's own threat protection service and the Artificial Intelligence domain's kill-switch and rollback mechanisms into those procedures, so responders reach every response action from where they already work. This outcome produces the executable, platform-specific procedure, while the platform-independent handling policy it runs under belongs to the domain's Incident Response Plan (IRP) outcome.
 
 **NIST Control Mapping:**
 
@@ -30,7 +30,7 @@ Everything the rest of this domain does at speed rests on decisions made slowly 
 
 #### RS-1.1.1: Cloud Platform-Native Incident Response Runbook Development
 
-**Description:** Write a runbook for each incident type the program's cloud platforms actually produce, naming in each the provider console and API actions that triage, contain, collect evidence from, eradicate on, and restore the affected resource, and version every runbook alongside the IRP it executes under.
+**Description:** Write a runbook for each incident type the program's cloud platforms actually produce, naming the provider console and API actions that triage, contain, collect evidence from, eradicate on, and restore the affected resource, and version every runbook alongside the IRP it executes under.
 
 **Control Type:** Documentation
 
@@ -74,7 +74,7 @@ It is not tagged Automate, the framework excluding generic integration and confi
 
 #### RS-1.1.3: AI/ML Incident Runbook Development
 
-**Description:** Write a runbook for each AI-specific failure mode the program's fielded models can produce, data poisoning, prompt injection exploitation, model theft, adversarial concept drift, agentic scope violation, high-risk-action approval gate bypass, and unauthorized tool-call chaining among them, naming for each the detection source that raises it, the model-specific action it triggers, kill-switch invocation, version rollback, serving-traffic quarantine, revocation of the model's service identity and API keys, or revocation of an agent's delegated credential and forced session termination, and the point at which the model registry is consulted to identify every deployment the incident's scope reaches.
+**Description:** Write a runbook for each AI-specific failure mode the program's fielded models can produce, such as data poisoning, prompt injection exploitation, model theft, adversarial concept drift, agentic scope violation, high-risk-action approval gate bypass, and unauthorized tool-call chaining, naming for each the detection source that raises it, the model-specific action it triggers, whether kill-switch invocation, version rollback, serving-traffic quarantine, revocation of the model's service identity and API keys, or revocation of an agent's delegated credential and forced session termination, and the point at which the model registry is consulted to identify every deployment the incident's scope reaches.
 
 **Control Type:** Documentation
 
@@ -100,7 +100,7 @@ The model registry consultation is what the sibling Automated Context/Asset Enri
 
 ### RS-1.2: Incident Response Team Structure and Training
 
-**Description:** An incident worked by two people who each assume the other is leading produces discussion rather than decisions, and a responder taught incident response in the abstract still does not know where this program's logs live or who can approve isolating a production system. Name the response team as a standing structure with roles, decision authorities, on-call coverage, and escalation paths settled before they are needed, and train each role against the program's own systems, runbooks, and reporting deadlines. The structure and its authorities are recorded in the IRP; what this outcome owns is making the determination and building the training on top of it.
+**Description:** An incident worked by two people who each assume the other is leading produces discussion rather than decisions. Likewise, a responder taught incident response in the abstract still does not know where this program's logs live or who can approve isolating a production system. Name the response team as a standing structure with roles, decision authorities, on-call coverage, and escalation paths settled before they are needed, and train each role against the program's own systems, runbooks, and reporting deadlines. The IRP records the structure and its authorities, while this outcome owns making the determination and building the training on top of it.
 
 **NIST Control Mapping:**
 
@@ -118,7 +118,7 @@ The model registry consultation is what the sibling Automated Context/Asset Enri
 - **Compute, Storage/Database, Identity Platform, Network Infrastructure, Device/Workstation, Application/API, AI/ML System:** cited at the parent-category level because the team is structured and trained to respond across the whole of each.
 - **Industrial Controller/SCADA:** cited rather than the bare OT/ICS Device category, the control-system training this outcome adds being written against process equipment, the HMIs, and the engineering workstations and historians beside them rather than against the unpatchable legacy IT estate.
 
-**Security Impact:** Moderate, because the IRP records the roles and authorities and the program's operations staff would still act, so what is lost is the speed and decisiveness of a response that settled who leads before the incident began.
+**Security Impact:** Moderate, because the IRP records the roles and authorities and the program's operations staff would still act. What is lost is the speed and decisiveness of a response that settled who leads before the incident began.
 
 #### RS-1.2.1: Organize Team Structure
 
@@ -196,7 +196,7 @@ External reporting triggers specific to an AI incident are recorded here rather 
 
 #### RS-1.2.4: Response Capability Resourcing and Management Support
 
-**Description:** Determine the staffing level, on-call coverage capacity, and tooling and platform budget the response capability requires to sustain the coverage the team structure commits to and the cadence the training program repeats on, secure management's endorsement of that determination as a standing commitment rather than a one-time budget line, and document the resourcing determination and management support commitment in the IRP.
+**Description:** Determine the staffing level, on-call coverage capacity, and tooling and platform budget the response capability needs to sustain the team structure's committed coverage and the training program's cadence, secure management's endorsement of that determination as a standing commitment rather than a one-time budget line, and document the resourcing determination and management support commitment in the IRP.
 
 **Control Type:** Process
 
@@ -220,7 +220,7 @@ Management's endorsement is captured as a standing commitment revisited on the o
 
 ### RS-1.3: Incident Response Plan Testing and Exercises
 
-**Description:** A procedure nobody has executed is a hypothesis about what the program would do, and the exercise is where that hypothesis meets the people who would have to act on it. Run the response capability through discussion-based tabletops and through functional exercises that drive the actual tooling, bring in the owners of the plans an incident would run alongside so the handoffs between them are rehearsed rather than assumed, and drive every finding to a tracked change in a runbook, a procedure, or the IRP. The measures successive exercises produce are what tell the program whether its response capability is improving or is only being rehearsed.
+**Description:** A procedure nobody has executed is a hypothesis about what the program would do, and the exercise is where that hypothesis meets the people who would have to act on it. Run the response capability through discussion-based tabletops and through functional exercises that drive the actual tooling. Bring in the owners of the plans an incident would run alongside so the handoffs between them are rehearsed rather than assumed, and drive every finding to a tracked change in a runbook, a procedure, or the IRP. The measures successive exercises produce tell the program whether its response capability is improving or is only being rehearsed.
 
 **NIST Control Mapping:**
 
@@ -318,7 +318,7 @@ This is deliberately distinct from the later Systemic Lessons Learned Process, w
 
 ### RS-1.4: Security Contact Information
 
-**Description:** When a cloud provider's own abuse or security team observes activity originating in the program's tenant, its notice goes to whatever contact the account record holds, and a default address nobody monitors turns an external warning into an unread message. Populate the security contact fields every platform and external protection provider exposes with a monitored role address and the response team's own identities, and put the whole set on a review cycle so departures and reorganizations do not quietly break the path. This is the inbound counterpart to the notification and reporting outcomes beside it: it governs how someone outside the program reaches the response team rather than how the team reaches anyone.
+**Description:** When a cloud provider's own abuse or security team observes activity originating in the program's tenant, its notice goes to whatever contact the account record holds, and a default address nobody monitors turns an external warning into an unread message. Populate the security contact fields every platform and external protection provider exposes with a monitored role address and the response team's own identities. Put the whole set on a review cycle so departures and reorganizations do not quietly break the path. This is the inbound counterpart to the notification and reporting outcomes beside it, since it governs how someone outside the program reaches the response team rather than how the team reaches anyone.
 
 **NIST Control Mapping:**
 
@@ -385,7 +385,7 @@ Its scope is wider than its sibling's and reaches every external protection prov
 
 ### RS-1.5: Automated Notification Workflows
 
-**Description:** A detection that lands in a queue nobody is watching at two in the morning has not reached anyone, and the interval between an alert being raised and the first responder reading it is the part of response time a program buys down most cheaply. Configure the paths that carry a declared incident to the response team and its stakeholders on the channels each role is genuinely reachable through, and integrate the monitoring and event-streaming platforms so that an incident record raises the notification itself rather than waiting for a person to relay it. The same paths serve as the intake route by which personnel report a suspected incident to the response team within the period the program requires.
+**Description:** A detection that lands in a queue nobody is watching at two in the morning has not reached anyone. The interval between an alert being raised and the first responder reading it is also the part of response time a program buys down most cheaply. Configure the paths that carry a declared incident to the response team and its stakeholders on the channels each role is genuinely reachable through, and integrate the monitoring and event-streaming platforms so an incident record raises the notification itself rather than waiting for a person to relay it. The same paths serve as the intake route by which personnel report a suspected incident to the response team within the period the program requires.
 
 **NIST Control Mapping:**
 
@@ -456,7 +456,7 @@ A notification path that depends on the same platform an incident may have degra
 
 ### RS-1.6: Incident Reporting and External Communications
 
-**Description:** Reporting obligations run on clocks that start at discovery rather than at containment, and a program that works the technical problem first and reads its obligations afterward has usually already missed one. Establish the workflow carrying incident information to the AO, to the government reporting authorities, and to the mission stakeholders each obligation names, with the triggering criteria and the deadline attached to every destination, and define the procedures governing what is disclosed to affected parties, service providers, and organizations in the program's supply chain. Beyond that one-way reporting, coordinate active handling work with an implicated vendor and exchange incident-specific technical context with a designated cyber defense service provider or other external correlation partner while the incident is still open, and settle here, rather than during the incident, who signs a report and who may speak for the program.
+**Description:** Reporting obligations run on clocks that start at discovery rather than at containment, so a program that works the technical problem first and reads its obligations afterward has usually already missed one. Establish the workflow carrying incident information to the AO, the government reporting authorities, and the mission stakeholders each obligation names, with the triggering criteria and the deadline attached to every destination, and define the procedures governing what is disclosed to affected parties, service providers, and organizations in the program's supply chain. Beyond that one-way reporting, coordinate active handling work with an implicated vendor and exchange incident-specific technical context with a designated cyber defense service provider or other external correlation partner while the incident is still open. Settle here, rather than during the incident, who signs a report and who may speak for the program.
 
 **NIST Control Mapping:**
 
@@ -578,7 +578,7 @@ What may be shared with an uncleared or non-program correlation partner is a cla
 
 ### RS-1.7: Cyber Defense Service Provider Alignment
 
-**Description:** Most DoD and intelligence community systems do not defend themselves alone: a designated cyber defense service provider monitors them, receives their incident reports, and directs part of the response, and a program that learns the terms of that relationship during an incident is negotiating them at the worst possible time. Establish the program's subscription to its designated provider with a written agreement dividing responsibilities between the provider and the program's own response team, deliver the telemetry the provider needs to perform its share, and fix the path by which incidents, directives, and findings move between the two. For DoD systems this is the Cybersecurity Service Provider (CSSP) relationship DoDI 8530.01 requires; intelligence community systems align with the equivalent service their element designates.
+**Description:** Most DoD and intelligence community systems do not defend themselves alone. A designated cyber defense service provider monitors them, receives their incident reports, and directs part of the response, so a program that learns the terms of that relationship during an incident is negotiating them at the worst possible time. Establish the program's subscription to its designated provider with a written agreement dividing responsibilities between the provider and the program's own response team, deliver the telemetry the provider needs to perform its share, and fix the path by which incidents, directives, and findings move between the two. For DoD systems this is the Cybersecurity Service Provider (CSSP) relationship DoDI 8530.01 requires, while intelligence community systems align with the equivalent service their element designates.
 
 **NIST Control Mapping:**
 
@@ -595,7 +595,7 @@ What may be shared with an uncleared or non-program correlation partner is a cla
 - **Security Information and Event Management (SIEM) Platform, Network Telemetry/Monitoring Platform:** the sources whose telemetry the provider receives under the agreement.
 - **Intrusion Detection/Prevention System (IDPS):** the sensors the provider may require at the program's boundary, including those in a cloud enclave's boundary security stack.
 
-**Security Impact:** High, since the designated provider supplies external monitoring, threat intelligence, and directed response that the program's own team is not built to duplicate, and a system with no provider, or an alignment whose division of responsibilities was never written down, is defended on the assumption of coverage it does not have.
+**Security Impact:** High, since the designated provider supplies external monitoring, threat intelligence, and directed response that the program's own team is not built to duplicate. A system with no provider, or with an alignment whose division of responsibilities was never written down, is defended on the assumption of coverage it does not have.
 
 #### RS-1.7.1: Provider Service Agreement and Responsibility Division
 
@@ -659,11 +659,11 @@ What may be shared with an uncleared or non-program correlation partner is a cla
 
 ## RS-2: Incident Detection, Analysis, and Investigation
 
-A response becomes tractable at the moment an incident stops being a scatter of alerts and becomes one record with a name, a scope, an owner, and a clock. This capability covers the live analytical phase between that declaration and the first containment action: raising and enriching the incident record, working the program's logs against it until the scope is genuinely known rather than assumed, preserving what a later investigation or proceeding will need in a form that survives handling, weighing the affected assets against what the mission actually depends on, and scoring the result into the severity that decides who is woken and how quickly. The readiness the preceding Incident Preparation capability built is consumed here rather than rebuilt, its runbooks, team structure, notification channels, and reporting deadlines all being inputs to the work below. Nothing in this capability takes a containment or eradication action, those belonging to the Incident Containment, Recovery, and Lessons Learned capability that follows, and nothing here re-fields the search and correlation machinery the Detection domain's SIEM Platform capability already owns, this capability being that platform's consumer during an incident rather than a second instance of it.
+A response becomes manageable at the moment an incident stops being a scatter of alerts and becomes one record with a name, a scope, an owner, and a clock. This capability covers the live analytical phase between that declaration and the first containment action. It raises and enriches the incident record, works the program's logs against it until the scope is known rather than assumed, and preserves what a later investigation or proceeding will need in a form that survives handling. It also weighs the affected assets against what the mission actually depends on and scores the result into the severity that decides who is woken and how quickly. The readiness that Incident Preparation built is consumed here rather than rebuilt, since its runbooks, team structure, notification channels, and reporting deadlines are all inputs to this work. However, nothing here takes a containment or eradication action, since those belong to Incident Containment, Recovery, and Lessons Learned. Likewise, nothing here re-fields the search and correlation machinery the Detection domain's SIEM Platform already owns, since this capability is that platform's consumer during an incident rather than a second instance of it.
 
 ### RS-2.1: Automated Incident Creation and Enrichment
 
-**Description:** An incident record typed by hand is late, thin, and missing the timestamp that mattered, and the analyst who typed it spent the opening half hour of the response doing data entry. Raise the record automatically from the correlated alert that warrants it, attach the asset, ownership, and history context a responder would otherwise assemble by hand, and bind the security platforms to the ticketing system of record so that one incident exists once rather than three times under three identifiers. Carrying that record through every state change to closure is the tracking obligation this outcome puts on an automated footing.
+**Description:** An incident record typed by hand is late, thin, and missing the timestamp that mattered, and the analyst who typed it spent the opening half hour of the response doing data entry. Raise the record automatically from the correlated alert that warrants it, and attach the asset, ownership, and history context a responder would otherwise assemble by hand. Bind the security platforms to the ticketing system of record so that one incident exists once rather than three times under three identifiers. Carrying that record through every state change to closure is the tracking obligation this outcome puts on an automated footing.
 
 **NIST Control Mapping:**
 
@@ -854,7 +854,7 @@ It is deliberately not tagged Visualize despite the timeline and graph views: th
 
 ### RS-2.3: Evidence Preservation and Forensic Capabilities
 
-**Description:** A finding an analyst is confident in but cannot show the derivation of has limited value at an inquiry and none at a proceeding, and the artifacts that would have shown it are usually the first casualties of the eradication step. Capture the volatile and non-volatile evidence an incident calls for before the systems holding it are remediated, hold it where nobody including the administrator of the store can alter it, field the tools that examine collected images and artifacts offline, and maintain the custody record and retention obligations that keep any of it usable later.
+**Description:** A finding an analyst is confident in but cannot show the derivation of has limited value at an inquiry and none at a proceeding, and the artifacts that would have shown it are usually the first casualties of the eradication step. Capture the volatile and non-volatile evidence an incident calls for before the systems holding it are remediated, and hold it where nobody, including the administrator of the store, can alter it. Field the tools that examine collected images and artifacts offline, and maintain the custody record and retention obligations that keep any of it usable later.
 
 **NIST Control Mapping:**
 
@@ -977,7 +977,7 @@ Evidence taken from a classified system carries its classification with it into 
 
 ### RS-2.4: Asset Criticality and Business Impact Assessment
 
-**Description:** Identical malware on two hosts describes one incident where the host runs a development sandbox and quite another where it runs the mission's primary processing chain, and a response that treats the two alike will spend its scarcest hours in the wrong place. Establish what the program's systems, services, and data actually support, rate each accordingly, and carry that rating into the incident record so prioritization follows mission consequence rather than alert volume. Maintain the rating as a property of the asset inventory rather than assigning it during the incident, a criticality judgment made under time pressure by whoever is on call being the one least likely to be right.
+**Description:** Identical malware on two hosts describes one incident where the host runs a development sandbox and quite another where it runs the mission's primary processing chain, and a response that treats the two alike will spend its scarcest hours in the wrong place. Establish what the program's systems, services, and data actually support, rate each accordingly, and carry that rating into the incident record so prioritization follows mission consequence rather than alert volume. Maintain the rating as a property of the asset inventory rather than assigning it during the incident, since a criticality judgment made under time pressure by whoever is on call is the one least likely to be right.
 
 **NIST Control Mapping:**
 
@@ -995,7 +995,7 @@ Evidence taken from a classified system carries its classification with it into 
 - **Identity Platform, Network Infrastructure:** rated on the same scheme despite supporting the mission derivatively rather than directly, which is the class the Business Impact Classifications activity names as the most consistently under-rated.
 - **OT/ICS Device:** process-segment devices carry a criticality rating for the same reason the outcome spans the OT deployment type, a control-system asset's mission consequence being what decides where a response spends its scarcest hours.
 
-**Security Impact:** Moderate rather than High, because the rating enables correct prioritization without detecting, preventing, or containing anything itself, its absence producing a response that is slow in the wrong place rather than one that never happens.
+**Security Impact:** Moderate rather than High, because the rating enables correct prioritization without detecting, preventing, or containing anything itself. Its absence produces a response that is slow in the wrong place rather than one that never happens.
 
 #### RS-2.4.1: Business Impact Classifications
 
@@ -1047,7 +1047,7 @@ Decide explicitly what an asset missing from the inventory scores, because defau
 
 ### RS-2.5: Automated Severity Scoring and Escalation
 
-**Description:** Severity assigned by whoever happens to be looking produces a queue ordered by analyst temperament, and it is why two structurally identical incidents draw a phone call at midnight and a ticket read on Tuesday. Compute severity from the incident's own attributes against a model the program agreed to in advance, route and page on the tier that model produces, and measure the outcome so response performance is a number the program can watch move rather than an impression it defends. What this outcome owns is the model, the routing decision, and the measurement; the channels a page travels over are fielded by the preceding Incident Preparation capability.
+**Description:** Severity assigned by whoever happens to be looking produces a queue ordered by analyst temperament, which is why two structurally identical incidents draw a phone call at midnight and a ticket read on Tuesday. Compute severity from the incident's own attributes against a model the program agreed to in advance, route and page on the tier that model produces, and measure the outcome so response performance is a number the program can watch move rather than an impression it defends. This outcome owns the model, the routing decision, and the measurement, while the channels a page travels over are fielded by the preceding Incident Preparation capability.
 
 **NIST Control Mapping:**
 
@@ -1094,7 +1094,7 @@ Bind the top tier to the reporting deadlines the sibling capability's Regulatory
 
 #### RS-2.5.2: AI Incident Type Taxonomy and Severity Mapping
 
-**Description:** Enumerate the AI-specific incident types the program's fielded models can produce, adversarial or jailbroken output, data poisoning, prompt injection exploitation, model theft, inference manipulation, PII leakage via model output, adversarial concept drift, agentic scope violation, high-risk-action approval gate bypass, and unauthorized tool-call chaining among them, map each to the severity model's tier boundaries, embed the taxonomy in the incident ticketing system so an AI-flagged record classifies consistently regardless of who is on shift, and document the taxonomy and severity mapping in the IRP.
+**Description:** Enumerate the AI-specific incident types the program's fielded models can produce, such as adversarial or jailbroken output, data poisoning, prompt injection exploitation, model theft, inference manipulation, PII leakage via model output, adversarial concept drift, agentic scope violation, high-risk-action approval gate bypass, and unauthorized tool-call chaining, then map each to the severity model's tier boundaries, embed the taxonomy in the incident ticketing system so an AI-flagged record classifies consistently regardless of who is on shift, and document the taxonomy and severity mapping in the IRP.
 
 **Control Type:** Documentation
 
@@ -1168,11 +1168,11 @@ These measures feed the systemic lessons learned process in the following capabi
 
 ## RS-3: Incident Containment, Recovery, and Lessons Learned
 
-Analysis that never converts into an action leaves the adversary exactly where the first alert found them, and this is the phase in which a program either stops an intrusion or narrates it. The capability owns what is done to the incident once its record, its scope, and its severity exist: the orchestration layer that executes a decided response the same way every time, the automated containment that separates a compromised host or account from everything it can still reach, the human-approved path reserved for assets where an automatic action could injure someone or halt a process, the eradication that removes an adversary's footholds rather than the one artifact that was detected, the spillage procedures that treat classified information itself as the contaminant, the verification that gates a restoration, and the review loop through which a real intrusion changes the program. The incident record, scope, and severity the preceding Incident Detection, Analysis, and Investigation capability produced are consumed here rather than re-derived, and the determinations reached below are consolidated by the domain's closing Incident Response Planning capability into the IRP rather than restated in it.
+Analysis that never becomes action leaves the adversary exactly where the first alert found them. This is the phase in which a program either stops an intrusion or merely narrates it. The capability owns what is done to the incident once its record, scope, and severity exist. This includes the orchestration layer that executes a decided response the same way every time, the automated containment that separates a compromised host or account from everything it can still reach, and the human-approved path reserved for assets where an automatic action could injure someone or halt a process. It also includes the eradication that removes an adversary's footholds rather than only the one artifact that was detected, the spillage procedures that treat classified information itself as the contaminant, the verification that gates a restoration, and the review loop through which a real intrusion changes the program. The record, scope, and severity that Incident Detection, Analysis, and Investigation produced are consumed here rather than re-derived. Lastly, the determinations reached below are consolidated by the domain's closing Incident Response Planning capability into the IRP.
 
 ### RS-3.1: SOAR Capabilities
 
-**Description:** Executing a response from memory at three in the morning produces a different response each time, and the steps most often skipped are the ones nobody misses until the incident is over. Stand up the orchestration layer that runs the program's decided response as code, wire it to the detection platform it takes its triggers from and to the ticket it writes its actions back to, and put an explicit approval gate in front of every action whose blast radius exceeds what the program will let a machine decide alone. What this outcome owns is the execution engine and its authorization boundary; which containment actions exist and what they touch belong to the outcomes that follow.
+**Description:** Executing a response from memory at three in the morning produces a different response each time, and the steps most often skipped are the ones nobody misses until the incident is over. Stand up the orchestration layer that runs the program's decided response as code, and wire it to the detection platform it takes its triggers from and to the ticket it writes its actions back to. Put an explicit approval gate in front of every action whose blast radius exceeds what the program will let a machine decide alone. This outcome owns the execution engine and its authorization boundary, while which containment actions exist and what they touch belong to the outcomes that follow.
 
 **NIST Control Mapping:**
 
@@ -1267,7 +1267,7 @@ It is not tagged Automate, the deliverable being a decision and routing policy r
 
 ### RS-3.2: Automated Containment and Isolation Procedures
 
-**Description:** An adversary who reaches a second host during the twenty minutes it took to isolate the first has been handed the environment rather than denied it, and containment is the one phase of a response where elapsed time converts directly into scope. Implement the network-layer and identity-layer containment actions the program has authorized, invoking them through the enforcement points' own APIs so that a decision to contain becomes an enforced state in seconds rather than in a change ticket. Define for each action the condition that triggers it, the evidence it must not destroy, and the path by which it is reversed once the affected asset is clean.
+**Description:** An adversary who reaches a second host during the twenty minutes it took to isolate the first has been handed the environment rather than denied it, since containment is the one phase of a response where elapsed time converts directly into scope. Implement the network-layer and identity-layer containment actions the program has authorized, invoking them through the enforcement points' own APIs so that a decision to contain becomes an enforced state in seconds rather than in a change ticket. Define for each action the condition that triggers it, the evidence it must not destroy, and the path by which it is reversed once the affected asset is clean.
 
 **NIST Control Mapping:**
 
@@ -1293,7 +1293,7 @@ It is not tagged Automate, the deliverable being a decision and routing policy r
 
 #### RS-3.2.1: Network Isolation Automation
 
-**Description:** Implement the network-layer containment actions the program has authorized, moving a compromised host into a quarantine segment, revoking its cloud security group membership, and pushing block rules for adversary infrastructure to the firewall, network access control, and DNS enforcement points through their own APIs.
+**Description:** Implement the network-layer containment actions the program has authorized, namely moving a compromised host into a quarantine segment, revoking its cloud security group membership, and pushing block rules for adversary infrastructure to the firewall, network access control, and DNS enforcement points through their own APIs.
 
 **Control Type:** Technical
 
@@ -1345,7 +1345,7 @@ Reinstatement needs a defined path and an owner, because an account disabled dur
 
 ### RS-3.3: Human-in-the-Loop Containment
 
-**Description:** Isolating a controller mid-process can do more damage than the intrusion that prompted it, and no security argument survives an incident in which the response injured someone or destroyed a batch. Decide in advance, per asset class, which containment actions are safe to take at all and which of those a machine may take unattended, route everything else to the operations authority who owns the physical process, and hold a written isolation procedure that operations has already agreed to for each asset type. The slower path is the correct one for these assets rather than a concession to their limitations.
+**Description:** Isolating a controller mid-process can do more damage than the intrusion that prompted it, and no security argument survives an incident in which the response injured someone or destroyed a batch. Decide in advance, per asset class, which containment actions are safe to take at all and which of those a machine may take unattended, and route everything else to the operations authority who owns the physical process. Hold a written isolation procedure for each asset type that operations has already agreed to. For these assets the slower path is the correct one rather than a concession to their limitations.
 
 **NIST Control Mapping:**
 
@@ -1537,7 +1537,7 @@ Where no fix is available, the compensating control chosen instead is recorded a
 
 ### RS-3.5: Classified Data Spillage Response
 
-**Description:** Classified information landing on a system not accredited to hold it is the one incident class in which the data itself is the contaminant, and its cost grows with every replica, index, and backup taken after it arrived. Establish what spilled and everywhere it propagated, isolate the contaminated systems and suspend the access paths that reached them, sanitize or destroy what cannot be cleaned in place, and report the spill to the authorities whose deadlines govern it over a path that does not run through the contaminated systems. Treat the sequence as ordered, since a spill contained after the nightly backup has replicated it has multiplied the sanitization work rather than reduced it.
+**Description:** Classified information landing on a system not accredited to hold it is the one incident class in which the data itself is the contaminant, and its cost grows with every replica, index, and backup taken after it arrived. Establish what spilled and everywhere it propagated, isolate the contaminated systems, suspend the access paths that reached them, and sanitize or destroy what cannot be cleaned in place. Report the spill to the authorities whose deadlines govern it over a path that does not run through the contaminated systems. Treat the sequence as ordered, since a spill contained after the nightly backup has replicated it has multiplied the sanitization work rather than reduced it.
 
 **NIST Control Mapping:**
 
@@ -1663,7 +1663,7 @@ Name the accountable roles by position rather than by person, since a spill disc
 
 ### RS-3.6: Recovery and Return-to-Operations Validation
 
-**Description:** Restoring a system from an image taken after the adversary was already inside returns the intrusion to production alongside the service, on a schedule the program chose itself. Verify before any restoration begins that its source predates the earliest confirmed adversary activity and carries none of the artifacts eradication removed, then watch the recovered systems, accounts, and paths at a raised monitoring level for a defined period after they return to service. What this outcome supplies is the incident-side gate and the post-return watch; the backup, restoration, and disaster recovery machinery itself is the Recovery domain's.
+**Description:** Restoring a system from an image taken after the adversary was already inside returns the intrusion to production alongside the service, on a schedule the program chose itself. Before any restoration begins, verify that its source predates the earliest confirmed adversary activity and carries none of the artifacts eradication removed, then watch the recovered systems, accounts, and paths at a raised monitoring level for a defined period after they return to service. This outcome supplies the incident-side gate and the post-return watch, while the backup, restoration, and disaster recovery machinery itself belongs to the Recovery domain.
 
 **NIST Control Mapping:**
 
@@ -1752,7 +1752,7 @@ Reinfection inside this window is ordinarily a signal that eradication was incom
 - **Security Information and Event Management (SIEM) Platform:** the detection and orchestration rule sets this domain already fields, which are among the surfaces a finding is closed against.
 - **Self-Hosted Third-Party Application (COTS):** the work-tracking system the improvement items are driven to closure on. A finding whose remedy is an architectural or control change is implemented by the outcome that owns that control and counted against that outcome's components, which is why no compute, network, or endpoint category is cited here.
 
-**Security Impact:** Moderate rather than High because the loop compounds the program's defenses over time without detecting, containing, or removing anything itself, its absence producing a program that responds to the same incident indefinitely rather than one that cannot respond at all.
+**Security Impact:** Moderate rather than High, because the loop compounds the program's defenses over time without detecting, containing, or removing anything itself. Its absence produces a program that responds to the same incident indefinitely rather than one that cannot respond at all.
 
 #### RS-3.7.1: Lessons Learned Framework
 
@@ -1804,11 +1804,11 @@ Reporting closure rate and age next to response performance is what lets a progr
 
 ## RS-4: Incident Response Planning
 
-Incident Response Planning is where the determinations the domain's other three capabilities reached stop being local to the outcome that produced them and become one document a responder can read. Preparation settled who leads and who must be told, detection and analysis settled how an incident is scoped, rated, and escalated, and containment settled what may be done to an affected asset and on whose approval; none of those decisions survives contact with a live incident if the only record of it is the outcome that made it. The capability holds a single outcome, the incident response plan (IRP), and spans authoring that document, approving and issuing it, and running the revision cycle that keeps it true as the capabilities feeding it change.
+Incident Response Planning is where the determinations the domain's other three capabilities reached stop being local to the outcome that produced them and become one document a responder can read. Preparation settled who leads and who must be told, detection and analysis settled how an incident is scoped, rated, and escalated, and containment settled what may be done to an affected asset and on whose approval. However, none of those decisions survives contact with a live incident if the only record of it is the outcome that made it. The capability holds a single outcome, the incident response plan (IRP), and it spans authoring that document, approving and issuing it, and running the revision cycle that keeps it accurate as the capabilities feeding it change.
 
 ### RS-4.1: Incident Response Plan (IRP)
 
-**Description:** The incident response plan (IRP) is the Response domain's governing plan-type deliverable, and what it consolidates is everything the domain decided in advance so that nobody has to rediscover it under time pressure: the response team's roles and decision authorities, what counts as a reportable incident and the deadline attached to each reporting obligation, the criticality and severity models that drive escalation, the evidence-handling and retention terms, the containment actions permitted on safety-critical assets and the fallback when no approval arrives, the spillage notification paths, and the measures by which the capability is judged. Author it as the platform-independent policy layer the domain's platform-specific runbooks execute under, approve and distribute it to the personnel and organizational elements it names, and revise it as the determinations feeding it change. It consolidates rather than originates, each contributing outcome naming the deferral from its own side, and it stops where the Recovery domain's contingency plan (CP) begins, a separate deliverable on the division the exercise outcome rehearses across plan owners: the IRP governs response to an adversary, the CP governs restoration of the mission. It is the artifact an assessor reads to understand how this program responds, and the reference every outcome recording a determination "in the IRP" resolves to.
+**Description:** The incident response plan (IRP) is the Response domain's governing plan-type deliverable, and it consolidates everything the domain decided in advance so that nobody has to rediscover it under time pressure, namely the response team's roles and decision authorities, what counts as a reportable incident and the deadline attached to each reporting obligation, the criticality and severity models that drive escalation, the evidence-handling and retention terms, the containment actions permitted on safety-critical assets and the fallback when no approval arrives, the spillage notification paths, and the measures by which the capability is judged. Author it as the platform-independent policy layer the domain's platform-specific runbooks execute under, approve and distribute it to the personnel and organizational elements it names, and revise it as the determinations feeding it change. It consolidates rather than originates, with each contributing outcome naming the deferral from its own side, and it stops where the Recovery domain's contingency plan (CP), a separate deliverable, begins, since the IRP governs response to an adversary while the CP governs restoration of the mission, a division the exercise outcome rehearses across plan owners. It is the artifact an assessor reads to understand how this program responds, and the reference every outcome recording a determination "in the IRP" resolves to.
 
 **NIST Control Mapping:**
 

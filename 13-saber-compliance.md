@@ -1,14 +1,14 @@
 # CO: Compliance
 
-Compliance continuously collects evidence, assesses control effectiveness, and monitors the program's security posture to demonstrate that requirements are met on an ongoing basis. It produces the evidentiary record that shows the design decisions made across Protect, Operate, and the rest of Manage are implemented and operating as intended. The domain covers four areas of scope. Regulatory and framework compliance maps external obligations such as CNSSI 1253, DFARS, and CMMC to controls and runs automated technical control monitoring alongside evidence collection and retention. The continuous monitoring program maintains the ConMon plan, the formal control assessment cadence, and the annual security review that feed authorization posture. Audit management coordinates internal and external audits and tracks their findings to closure, and privacy compliance adds program-level privacy management and privacy impact assessments that complement the artificial intelligence domain's technical privacy controls. These capabilities keep the program's compliance state current between formal assessments rather than reconstructing it only when an audit arrives.
+Compliance continuously collects evidence, assesses control effectiveness, and monitors the program's security posture to show that requirements are met on an ongoing basis. It produces the evidentiary record that the design decisions made across Protect, Operate, and the rest of Manage are implemented and working as intended. The domain covers four capabilities. First, regulatory and framework compliance maps external obligations such as CNSSI 1253, DFARS, and CMMC to controls, and it runs automated technical control monitoring alongside evidence collection and retention. Second, the continuous monitoring program maintains the ConMon plan, the formal control assessment cadence, and the annual security review that feed the authorization's posture. Third, audit management coordinates internal and external audits and tracks their findings to closure. Fourth, privacy compliance adds program-level privacy management and privacy impact assessments that complement the Artificial Intelligence domain's technical privacy controls. Ultimately, these capabilities keep the program's compliance state current between formal assessments rather than rebuilding it only when an audit arrives.
 
 ## CO-1: Regulatory and Framework Compliance
 
-Regulatory and Framework Compliance answers the questions an external party asks, which are almost never phrased in the vocabulary of the tailored control baseline. It establishes which statutes, acquisition rules, and frameworks actually bind the program and what each one demands, keeps a running technical picture of whether the baselines underneath those demands are still holding across the estate, and retains the artifacts that let any of it be shown rather than asserted. The capability builds no protection of its own: what it adds is the ability to answer for protections built elsewhere, on someone else's schedule and in someone else's terms.
+Regulatory and Framework Compliance answers the questions an external party asks, which are almost never phrased in the vocabulary of the tailored control baseline. It establishes which statutes, acquisition rules, and frameworks actually bind the program and what each one demands. It also keeps a running technical picture of whether the baselines beneath those demands still hold across the estate, and it retains the artifacts that let any of it be shown rather than asserted. The capability builds no protection of its own. Instead, it adds the ability to answer for protections built elsewhere, on someone else's schedule and in someone else's terms.
 
 ### CO-1.1: Regulatory Compliance Mapping
 
-**Description:** An assessor asks whether a control works and a contracting officer asks whether a clause is met, and the two questions are answered out of different documents. Determine which statutes, acquisition regulations, and frameworks bind the program and on what authority each one does, break each into discrete requirements, and map every requirement to the outcomes that satisfy it, recording what nothing satisfies as an owned gap. Keep the register current as instruments are revised, since the obligations most likely to change reach the program through a contract modification rather than through anything it goes looking for.
+**Description:** An assessor asks whether a control works and a contracting officer asks whether a clause is met, and the two questions are answered out of different documents. Determine which statutes, acquisition regulations, and frameworks bind the program and on what authority each one binds it, break each into discrete requirements, and map every requirement to the outcomes that satisfy it. Record whatever nothing satisfies as an owned gap. Keep the register current as instruments are revised, since the obligations most likely to change reach the program through a contract modification rather than through anything it goes looking for.
 
 **NIST Control Mapping:** None
 
@@ -22,7 +22,7 @@ Regulatory and Framework Compliance answers the questions an external party asks
 
 - **Compute, Storage/Database, Network Infrastructure, Identity Platform, Device/Workstation, Application/API, AI/ML System, OT/ICS Device:** every class is listed for the reason the deployment types are, an instrument binding the program as a whole rather than any one surface, so a register scoped to part of the estate answers the question only for that part.
 
-**Security Impact:** Moderate, above the Low that AI/ML Regulatory Mapping rated itself: the substantive protections these requirements call for are implemented by outcomes elsewhere that carry their own ratings, which is that outcome's reasoning and holds here too, but an unmet obligation in this population carries a consequence its AI-specific sibling does not yet carry, a contract clause the program cannot demonstrate compliance with being enforceable against the program directly.
+**Security Impact:** Moderate, above the Low that AI/ML Regulatory Mapping rated itself, because an unmet obligation in this population carries a consequence its AI-specific sibling does not yet carry, namely a contract clause the program cannot demonstrate compliance with and that is enforceable against the program directly. That outcome's reasoning still holds here, since the substantive protections these requirements call for are implemented by outcomes elsewhere that carry their own ratings.
 
 #### CO-1.1.1: Regulatory/Framework Requirement Inventory
 
@@ -72,7 +72,7 @@ A gap routes to the outcome that would close it rather than being carried as a c
 
 #### CO-1.1.3: Regulatory Landscape Monitoring and Update Process
 
-**Description:** Assign a named position responsibility for watching the statutory, acquisition, and framework landscape the program is bound by, and re-run the inventory and gap analysis whenever an instrument is revised, a new clause is flowed down, or the program takes on a holding or mission that brings it into scope of requirements that did not previously apply.
+**Description:** Assign a named position to watch the statutory, acquisition, and framework landscape that binds the program, and re-run the inventory and gap analysis whenever an instrument is revised, a new clause is flowed down, or the program takes on a holding or mission that brings it into scope of requirements that did not previously apply.
 
 **Control Type:** Process
 
@@ -94,7 +94,7 @@ The trigger that produces the most missed obligations is contractual rather than
 
 ### CO-1.2: Automated Technical Control Compliance Monitoring
 
-**Description:** Every technical baseline in the program is already evaluated by something, and no one place says whether the estate as a whole is holding. Schedule the STIG and benchmark evaluations across the endpoint, compute, storage, platform-service, application, and control-system surfaces, pull their machine-readable results into a single compliance status view, and alert when a surface moves away from the posture it last reported. Carry each non-compliant finding through to a recorded disposition without opening a second plan of action beside the program's own.
+**Description:** Every technical baseline in the program is already evaluated by something, yet no one place says whether the estate as a whole is holding. Schedule the STIG and benchmark evaluations across the endpoint, compute, storage, platform-service, application, and control-system surfaces, and pull their machine-readable results into a single compliance status view. Alert when a surface moves away from the posture it last reported, and carry each non-compliant finding through to a recorded disposition without opening a second plan of action beside the program's own.
 
 **NIST Control Mapping:**
 
@@ -116,7 +116,7 @@ The trigger that produces the most missed obligations is contractual rather than
 - **Industrial Controller/SCADA, Legacy IT (Unpatchable, Non-Industrial):** the two classes OT Baseline Configuration Drift Detection produces a result for.
 - **AI/ML System:** omitted, a model artifact having no STIG or benchmark to be evaluated against, the infrastructure serving it being covered as Compute and the model estate's own posture monitoring being Model Drift Detection and Alerting's.
 
-**Security Impact:** Moderate rather than High: the technical checks themselves are implemented and rated at their source outcomes and each alerts locally, so what is uncompensated without this outcome is the program's ability to see that a surface has stopped reporting at all, which is the one failure a per-scanner view is structurally unable to show.
+**Security Impact:** Moderate rather than High, because the technical checks themselves are implemented and rated at their source outcomes and each alerts locally. What goes uncompensated without this outcome is the program's ability to see that a surface has stopped reporting at all, which is the one failure a per-scanner view is structurally unable to show.
 
 #### CO-1.2.1: Technical Control Compliance Status Aggregation and Scheduling
 
@@ -166,7 +166,7 @@ The Cyber-Physical System (OT/ICS) case ends at the alert, OT Baseline Configura
 
 #### CO-1.2.3: Non-Compliant Finding Remediation Tracking
 
-**Description:** Track every non-compliant finding through to a disposition of fixed, deviated, or accepted, binding any finding that will not close inside the program's remediation window to the POA&M item that owns it rather than opening a milestone here.
+**Description:** Track every non-compliant finding to a disposition of fixed, deviated, or accepted, and bind any finding that will not close inside the program's remediation window to the POA&M item that owns it rather than opening a milestone here.
 
 **Control Type:** Process
 
@@ -190,7 +190,7 @@ An OT finding ordinarily disposes as a tracked deviation with a compensating con
 
 ### CO-1.3: Compliance Evidence Collection and Retention
 
-**Description:** Evidence that lives only in the tool that produced it is evidence the program will regenerate under time pressure and present as though it had been held all along. Stand up the program-level repository that receives the pillars' evidence feeds, hold each artifact for the period its record class actually owes, and check the collection for the gaps and stale artifacts an assessor would otherwise find first. Publish the resulting posture so control status, audit findings, and POA&M aging are read from one place rather than assembled per audience.
+**Description:** Evidence that lives only in the tool that produced it is evidence the program will regenerate under time pressure and present as though it had been held all along. Stand up the program-level repository that receives the pillars' evidence feeds, and hold each artifact for the period its record class actually owes. Check the collection for the gaps and stale artifacts an assessor would otherwise find first, then publish the resulting posture so control status, audit findings, and POA&M aging are read from one place rather than assembled per audience.
 
 **NIST Control Mapping:**
 
@@ -210,7 +210,7 @@ An OT finding ordinarily disposes as a tracked deviation with a compensating con
 - **First-Party/Custom Application Code:** the compliance posture dashboard and the repository front end built over the store.
 - **Virtual Machine/Server, Serverless/Platform Service:** the server or platform service hosting the repository and that front end.
 
-**Security Impact:** Moderate, since the controls this evidence describes are implemented and rated elsewhere, and what is lost without this outcome is the ability to demonstrate that they operated across the period assessed, which turns a satisfied control into an undetermined one at exactly the moment the determination matters.
+**Security Impact:** Moderate, since the controls this evidence describes are implemented and rated elsewhere. What is lost without this outcome is the ability to demonstrate that they operated across the period assessed, which turns a satisfied control into an undetermined one at exactly the moment the determination matters.
 
 #### CO-1.3.1: Evidence Collection Automation (per control/assessment cycle)
 
@@ -282,7 +282,7 @@ The quality half is human, which is why Control Type is Process rather than Tech
 
 #### CO-1.3.4: Compliance Posture Dashboard
 
-**Description:** Build the view showing each control's current status alongside the age of the evidence supporting it, open audit findings by source and severity, and POA&M items aging against their milestone dates, refreshed from the repository and the registers rather than assembled ahead of each review.
+**Description:** Build a view that shows each control's current status alongside the age of its supporting evidence, open audit findings by source and severity, and POA&M items aging against their milestone dates, refreshing it from the repository and the registers rather than assembling it ahead of each review.
 
 **Control Type:** Technical
 
@@ -306,7 +306,7 @@ The panel that changes behavior is control status read against evidence age rath
 
 ## CO-2: Continuous Monitoring Program
 
-Continuous Monitoring Program settles how long a control determination stays true and what the program does when it stops being true. It fixes what is watched, how often, and who is entitled to reach a determination about it, then runs the recurring assessment cycle and the annual review that keep the authorization's factual basis current between formal events. Where the sibling capability watches technical baselines continuously and by machine, this one governs the human assessment apparatus those results feed, and the plan it produces is the document every other monitoring outcome in the framework orders its cadence against rather than choosing one of its own. Unlike the other diagrams in this document set, the one below is drawn as a closed loop rather than a line with a dashed feedback edge, since there is no first or last stage here, only a cadence that keeps running:
+Continuous Monitoring Program settles how long a control determination stays true and what the program does when it stops being true. It fixes what is watched, how often, and who may reach a determination about it, and it then runs the recurring assessment cycle and the annual review that keep the authorization's factual basis current between formal events. Where the sibling capability watches technical baselines continuously and by machine, this one governs the human assessment process those results feed. The plan it produces is also the document every other monitoring outcome in the framework sets its cadence against rather than choosing one of its own. Unlike the other diagrams in this document set, the continuous monitoring cycle diagram below is drawn as a closed loop rather than a line with a dashed feedback edge, since there is no first or last stage here, only a cadence that keeps running:
 
 ```mermaid
 %%| label: fig-conmon-cycle
@@ -320,7 +320,7 @@ flowchart TB
 
 ### CO-2.1: Continuous Monitoring Plan (ConMon)
 
-**Description:** A monitoring program with no written strategy is a set of tools each reporting on its own schedule to nobody in particular. Author the plan that names the metrics the program will monitor, fixes the frequency at which each is monitored and at which each control's effectiveness is assessed, states who receives the resulting security status and how often, and documents the procedures the assessment and monitoring functions run under. Secure the authorizing official's approval of it, then revise it against the empirical record of what the monitoring actually produced, tightening a cadence where findings cluster and relaxing one where successive clean results say it can be relaxed.
+**Description:** A monitoring program with no written strategy is a set of tools each reporting on its own schedule to nobody in particular. Author the plan that names the metrics the program will monitor, fixes how often each is monitored and how often each control's effectiveness is assessed, states who receives the resulting security status and how often, and documents the procedures the assessment and monitoring functions run under. Secure the authorizing official's approval of it. Then revise it against the empirical record of what the monitoring actually produced, tightening a cadence where findings cluster and relaxing one where successive clean results say it can be relaxed.
 
 **NIST Control Mapping:**
 
@@ -344,7 +344,7 @@ flowchart TB
 
 #### CO-2.1.1: ConMon Development and Authoring
 
-**Description:** Author the continuous monitoring plan, naming the metrics the program will monitor, the frequency at which each is monitored and at which each control family's effectiveness is assessed, the recipients and cadence of security status reporting, and the procedures the program's assessment and monitoring functions run under.
+**Description:** Author the continuous monitoring plan, naming the metrics the program will monitor, how often each is monitored and how often each control family's effectiveness is assessed, who receives security status reporting and on what cadence, and the procedures the program's assessment and monitoring functions run under.
 
 **Control Type:** Documentation
 
@@ -388,7 +388,7 @@ The conversation worth having before approval is the one about a cadence the pro
 
 #### CO-2.1.3: ConMon Periodic Review and Revision
 
-**Description:** Revise the plan on the cadence its approval fixed and whenever the accumulated monitoring record shows a frequency, a metric, or a type of monitoring activity is producing findings nobody acts on or missing findings the program discovers by other means, and re-approve the revised cadence.
+**Description:** Revise the plan on the cadence its approval fixed and whenever the accumulated monitoring record shows that a frequency, metric, or type of monitoring activity is producing findings nobody acts on or missing findings the program discovers by other means, then re-approve the revised cadence.
 
 **Control Type:** Documentation
 
@@ -410,7 +410,7 @@ Revise downward as readily as upward: a control family with four consecutive cle
 
 ### CO-2.2: Control Assessment Scheduling
 
-**Description:** Assessing every control every year is a schedule no program keeps, and assessing whichever controls are convenient is not a schedule at all. Lay out the calendar that places each control family into a frequency tier the ConMon's approved cadence allows, name the assessor or assessment team for each cycle and settle the independence that cycle requires, and track completion so a slipped cycle surfaces before an authorization decision depends on it. Where an external organization has already assessed a control to requirements the program accepts, leverage that result instead of scheduling a duplicate assessment.
+**Description:** Assessing every control every year is a schedule no program keeps, and assessing whichever controls are convenient is not a schedule at all. Lay out the calendar that places each control family into a frequency tier the ConMon's approved cadence allows, and name the assessor or assessment team for each cycle along with the independence that cycle requires. Track completion so a slipped cycle surfaces before an authorization decision depends on it. Where an external organization has already assessed a control to requirements the program accepts, leverage that result instead of scheduling a duplicate assessment.
 
 **NIST Control Mapping:**
 
@@ -430,7 +430,7 @@ Revise downward as readily as upward: a control family with four consecutive cle
 - **Compute, Storage/Database, Network Infrastructure, Identity Platform, Device/Workstation, Application/API:** every component class is listed because the tailored control set the calendar schedules spans the whole boundary rather than a subset of it.
 - **AI/ML System, OT/ICS Device:** named explicitly because controls implemented on the model estate and the control-system estate are the ones a conventionally scoped assessment calendar is most likely to leave unscheduled.
 
-**Security Impact:** Moderate, since the controls themselves keep operating and continuous monitoring partially compensates, though a slipped or unscheduled assessment cycle leaves controls with no recent determination when an authorization decision depends on them.
+**Security Impact:** Moderate, since the controls themselves keep operating and continuous monitoring partially compensates. However, a slipped or unscheduled assessment cycle leaves controls with no recent determination when an authorization decision depends on them.
 
 #### CO-2.2.1: Control Assessment Calendar/Cadence Definition
 
@@ -458,7 +458,7 @@ The plan each scheduled cycle runs against is Security Assessment Plan's, whose 
 
 #### CO-2.2.2: Assessor Assignment and Coordination
 
-**Description:** Name the assessor or assessment team for each scheduled cycle, determine the degree of independence that cycle requires, and coordinate access, scheduling, and any external organization's assessment results the program will leverage in place of assessing a control itself.
+**Description:** Name the assessor or assessment team for each scheduled cycle, determine the independence that cycle requires, and coordinate access, scheduling, and any external organization's assessment results the program will leverage instead of assessing a control itself.
 
 **Control Type:** Process
 
@@ -504,7 +504,7 @@ It surfaces through the sibling Compliance Evidence Collection and Retention's C
 
 ### CO-2.3: Annual Security Review
 
-**Description:** Once a year the program owes an answer to whether its controls are implemented correctly, operating as intended, and producing the intended outcome, and it owes that answer about the whole boundary rather than about the parts that happened to get looked at. Define the scope and methodology the cycle will run under, execute it and document a determination and its supporting evidence for every control in scope, and validate that policies are established and that implemented controls are operating consistently across the estate rather than only where the review looked hardest. Route what it finds into the register and the plan of action the program already keeps. Keep the cycle distinct from the Audit Management capability's Internal Audit Program, which examines whether the program follows its own processes where this outcome determines whether the tailored controls are effective: a program that merges the two gets one exercise that answers neither question completely.
+**Description:** Once a year the program owes an answer to whether its controls are implemented correctly, operating as intended, and producing the intended outcome across the whole boundary, rather than only in the parts that happened to get looked at. Define the scope and methodology for the cycle, execute it, and document a determination and its supporting evidence for every control in scope, validating that policies are established and that implemented controls operate consistently across the estate rather than only where the review looked hardest. Route what it finds into the register and the plan of action the program already keeps. Keep the cycle distinct from the Audit Management capability's Internal Audit Program, which examines whether the program follows its own processes while this outcome determines whether the tailored controls are effective, since merging the two yields one exercise that answers neither question completely.
 
 **NIST Control Mapping:**
 
@@ -523,11 +523,11 @@ It surfaces through the sibling Compliance Evidence Collection and Retention's C
 - **Compute, Storage/Database, Network Infrastructure, Identity Platform, Device/Workstation, Application/API:** every component class is listed because the annual determination is reached about the whole boundary rather than about the parts that happened to get looked at.
 - **AI/ML System, OT/ICS Device:** named explicitly because the model estate and the control-system estate are the surfaces a whole-boundary cycle is most likely to omit silently, and the omission is invisible in the resulting determination.
 
-**Security Impact:** Moderate, because automated compliance monitoring and scheduled assessments partially compensate, though without this review drift across the whole boundary goes unexamined until it has already broken a control.
+**Security Impact:** Moderate, because automated compliance monitoring and scheduled assessments partially compensate. Without this review, however, drift across the whole boundary goes unexamined until it has already broken a control.
 
 #### CO-2.3.1: Annual Review Scope and Methodology Definition
 
-**Description:** Fix which controls the annual cycle will cover, which examine, interview, and test methods will determine effectiveness for each, and which specialized forms of assessment the cycle includes, among them vulnerability scanning, malicious user testing, and insider threat assessment.
+**Description:** Fix which controls the annual cycle covers, which examine, interview, and test methods determine effectiveness for each, and which specialized forms of assessment the cycle includes, such as vulnerability scanning, malicious user testing, and insider threat assessment.
 
 **Control Type:** Documentation
 
@@ -551,7 +551,7 @@ Scope the cycle across the whole boundary and state the omissions explicitly whe
 
 #### CO-2.3.2: Annual Review Execution and Findings Documentation
 
-**Description:** Execute the cycle against the defined scope, recording for every control in scope a determination of whether it is implemented correctly, operating as intended, and producing the intended outcome, together with the evidence examined and the specific weakness behind any determination other than satisfied.
+**Description:** Execute the cycle against the defined scope, recording for every control in scope a determination of whether it is implemented correctly, operating as intended, and producing the intended outcome, along with the evidence examined and the specific weakness behind any determination other than satisfied.
 
 **Control Type:** Process
 
@@ -597,11 +597,11 @@ The condition this activity exists to prevent is the weakness with neither an it
 
 ## CO-3: Audit Management
 
-Audit Management is how the program handles being examined, whether it arranged the examination itself or somebody outside it did. One half runs the program's own periodic look at whether the processes it has written down are the processes people actually follow, a question no control assessment asks directly and no owner of a process reliably asks about their own work; the other half receives an outside body's audit, assembles what that body asks for from evidence the program already holds, and carries what it finds through to closure. Neither half keeps a finding population of its own: both feed the registers and the plan of action the rest of the pillar already maintains, so that an audit finding competes for remediation attention on the same terms as every other exposure.
+Audit Management is how the program handles being examined, whether it arranged the examination itself or an outside body did. It has two halves. The first runs the program's own periodic check on whether the processes it has written down are the processes people actually follow, which is a question no control assessment asks directly and no process owner reliably asks about their own work. The second receives an outside body's audit, assembles what that body asks for from evidence the program already holds, and carries what it finds through to closure. Neither half keeps its own population of findings. Instead, both feed the registers and the plan of action the rest of the pillar already maintains, so an audit finding competes for remediation attention on the same terms as every other exposure.
 
 ### CO-3.1: Internal Audit Program
 
-**Description:** A plan approved two years ago and never opened since is indistinguishable at rest from one the program runs to the letter. Charter an internal audit function with enough independence to examine whether the program's plans, procedures, and governance activities are executed as written, run it on a scope and cadence reaching every process the program owes rather than only those with a convenient trail to follow, and record each divergence between documented process and observed practice as a finding. Verify remediation by re-examining the process rather than by accepting the owner's account that it has changed.
+**Description:** A plan approved two years ago and never opened since is indistinguishable at rest from one the program runs to the letter. Charter an internal audit function independent enough to examine whether the program's plans, procedures, and governance activities are executed as written. Run it on a scope and cadence that reach every process the program owes rather than only those with a convenient trail to follow, and record each divergence between documented process and observed practice as a finding. Verify remediation by re-examining the process rather than by accepting the owner's account that it has changed.
 
 **NIST Control Mapping:**
 
@@ -618,11 +618,11 @@ Audit Management is how the program handles being examined, whether it arranged 
 - **Compute, Storage/Database, Network Infrastructure, Identity Platform, Device/Workstation, Application/API:** the plans, procedures, and governance activities the audit examines govern the whole of the program's estate, so no component class sits outside the population the audit scope has to reach.
 - **AI/ML System, OT/ICS Device:** named explicitly rather than left to a general clause, since these are the surfaces whose procedures are most often improvised locally and least often examined.
 
-**Security Impact:** Moderate, because every process this outcome examines is built, rated, and separately assessed elsewhere, so what goes uncompensated without it is the drift between the documented program and the operating one, which the annual control assessment catches only where that drift has already broken a control.
+**Security Impact:** Moderate, because every process this outcome examines is built, rated, and separately assessed elsewhere. What goes uncompensated without it is the drift between the documented program and the operating one, which the annual control assessment catches only where that drift has already broken a control.
 
 #### CO-3.1.1: Internal Audit Charter and Scope Definition
 
-**Description:** Charter the internal audit function, fixing the authority under which it may examine any process in the program, the reporting line that keeps it independent of the processes it audits, the population of plans and procedures inside its scope, and the criteria by which a divergence from documented process is recorded as a finding.
+**Description:** Charter the internal audit function, fixing its authority to examine any process in the program, the reporting line that keeps it independent of the processes it audits, the population of plans and procedures inside its scope, and the criteria for recording a divergence from documented process as a finding.
 
 **Control Type:** Documentation
 
@@ -646,7 +646,7 @@ State the finding criteria in advance, because the argument worth avoiding mid-e
 
 #### CO-3.1.2: Audit Schedule/Cadence and Execution
 
-**Description:** Lay the audit schedule out against the cadence the ConMon approved and the risk the program's remediation priorities attach to each process, then execute each engagement by comparing the documented process against the records it should have produced, the system state it should have left, and the accounts of the people who perform it.
+**Description:** Lay out the audit schedule against the ConMon's approved cadence and the risk the program's remediation priorities attach to each process, then execute each engagement by comparing the documented process against the records it should have produced, the system state it should have left, and the accounts of the people who perform it.
 
 **Control Type:** Process
 
@@ -694,7 +694,7 @@ Closing a finding by quietly rewriting the standard to match current practice is
 
 #### CO-3.1.4: Internal Audit Charter Periodic Review and Revision
 
-**Description:** Review the internal audit charter on the program's defined cadence and whenever the audit function's mandate or the program's organizational structure changes, and update its scope, its independence and reporting-line arrangement, and its finding criteria to match.
+**Description:** Review the internal audit charter on the program's defined cadence and whenever the audit function's mandate or the program's organizational structure changes, updating its scope, its independence and reporting-line arrangement, and its finding criteria to match.
 
 **Control Type:** Documentation
 
@@ -718,7 +718,7 @@ Revisit the independence and reporting-line arrangement first, since a program t
 
 ### CO-3.2: External Audit Coordination
 
-**Description:** An audit notice arrives with a deadline already attached, and a program that begins organizing at that point argues its own scope from the back foot. Establish the intake path by which an external audit request or notification reaches a named position and is triaged for its requesting body, authority, scope, and deadline, run the response through a single coordination point that assembles the requested artifacts from evidence the program already holds and reviews them for release, and carry each finding the auditor issues through to a recorded closure on the auditor's books as well as the program's. Draw from the existing evidence repository and the existing registers throughout rather than standing up a parallel set for the engagement.
+**Description:** An audit notice arrives with a deadline already attached, and a program that begins organizing at that point argues its own scope from the back foot. Establish the intake path that routes an external audit request or notification to a named position for triage by requesting body, authority, scope, and deadline. Run the response through a single coordination point that assembles the requested artifacts from evidence the program already holds and reviews them for release, then carry each finding the auditor issues to a recorded closure on the auditor's books as well as the program's. Draw from the existing evidence repository and the existing registers throughout rather than standing up a parallel set for the engagement.
 
 **NIST Control Mapping:** None
 
@@ -735,7 +735,7 @@ Revisit the independence and reporting-line arrangement first, since a program t
 - **First-Party/Custom Application Code:** the interface through which the response is assembled, reviewed for releasability, and furnished.
 - **Virtual Machine/Server, Serverless/Platform Service:** the hosting behind the repository and that interface, wherever the program runs them.
 
-**Security Impact:** Moderate, because every artifact the response contains exists and is rated elsewhere, but an uncoordinated response carries two consequences nothing else compensates for: a deadline missed or a scope conceded that turns an answerable question into a finding, and material leaving the program without a releasability review, which is a disclosure the program cannot retract once it has been made.
+**Security Impact:** Moderate, because every artifact the response contains exists and is rated elsewhere, though an uncoordinated response carries two consequences nothing else compensates for. The first is a missed deadline or conceded scope that turns an answerable question into a finding, and the second is material leaving the program without a releasability review, which is a disclosure the program cannot retract once it has been made.
 
 #### CO-3.2.1: External Audit Request/Notification Intake Process
 
@@ -785,7 +785,7 @@ Evidence held in the isolated enclave is extracted and reviewed by hand rather t
 
 #### CO-3.2.3: External Audit Findings Tracking and Closure
 
-**Description:** Track each finding the external body issues through the program's own registers to a recorded closure, furnishing whatever evidence of closure the auditor requires and confirming the finding is retired on the auditor's record rather than only on the program's.
+**Description:** Track each finding the external body issues through the program's own registers to a recorded closure, furnishing whatever evidence of closure the auditor requires and confirming the finding is retired on the auditor's record as well as the program's.
 
 **Control Type:** Process
 
@@ -809,11 +809,11 @@ Carry the source instrument on each item so the population stays separable insid
 
 ## CO-4: Privacy Compliance
 
-Privacy Compliance is the layer at which the program settles what it is permitted to do with personal information and who answers for that determination. The technical privacy work is built and rated elsewhere: the Artificial Intelligence domain's Privacy Requirements Definition, Training Data Privacy Controls, Inference-Time PII Handling, and Privacy-Attack Testing hold the model estate's, and the Data domain's Data Discovery, Labeling, and Classification and Data Minimization Requirement Definition hold the classification and minimization determinations the whole program runs on. What none of them supplies is a standing privacy function with a named official behind it and an assessment performed before a new system is built or a new collection begins, which is what this capability adds and what an assessor asks for first when the boundary contains personal information.
+Privacy Compliance is the layer at which the program settles what it is permitted to do with personal information and who answers for that determination. The technical privacy work is built and rated elsewhere. The Artificial Intelligence domain's Privacy Requirements Definition, Training Data Privacy Controls, Inference-Time PII Handling, and Privacy-Attack Testing hold the model estate's privacy work. Likewise, the Data domain's Data Discovery, Labeling, and Classification and Data Minimization Requirement Definition hold the classification and minimization determinations the whole program runs on. However, none of them supplies a standing privacy function with a named official behind it, or an assessment performed before a new system is built or a new collection begins. That is what this capability adds, and it is what an assessor asks for first when the boundary contains personal information.
 
 ### CO-4.1: Privacy Program Management
 
-**Description:** A privacy obligation with no standing owner is discharged by whoever happens to notice it, which for most programs means nobody until an inquiry arrives. Establish the privacy program: charter it and issue the privacy policy and procedures governing how the program collects, uses, retains, discloses, and disposes of personal information, appoint the official accountable for that position along with the data stewards who carry it into each system, and maintain the inventory of systems, applications, and projects that process personally identifiable information. Review the whole of it on a cadence, since a privacy position decays through changes in what the program collects rather than through anything a control assessment would flag. This outcome and the capability around it are conditioned on the program processing personally identifiable information at all, which is settled by whether the AO-approved tailoring includes the PT family and RA-8; where none is processed, these activities are tailored out rather than carried at a lower tier.
+**Description:** A privacy obligation with no standing owner is discharged by whoever happens to notice it, which for most programs means nobody until an inquiry arrives. Establish the privacy program by chartering it, issuing the privacy policy and procedures that govern how the program collects, uses, retains, discloses, and disposes of personal information, appointing the official accountable for the program's privacy position along with the data stewards who carry it into each system, and maintaining the inventory of systems, applications, and projects that process personally identifiable information. Review the whole of it on a cadence, since a privacy position decays through changes in what the program collects rather than through anything a control assessment would flag. This outcome and its capability apply only if the program processes personally identifiable information at all, which is settled by whether the AO-approved tailoring includes the PT family and RA-8, and where none is processed these activities are tailored out rather than carried at a lower tier.
 
 **NIST Control Mapping:**
 
@@ -836,11 +836,11 @@ Privacy Compliance is the layer at which the program settles what it is permitte
 - **AI/ML System:** the model estate sits on the same inventory and under the same policy, even though the technical privacy controls over training data and inference are built and separately rated by the Artificial Intelligence domain.
 - **OT/ICS Device:** the imagery, badge, and operator records a control system accumulates are the holdings nobody thinks of as records, which is exactly why they go missing from a privacy inventory that is not deliberately scoped to include them.
 
-**Security Impact:** Moderate, since the technical protections over personal information are built and rated separately by the Data and Artificial Intelligence domains, so what goes uncompensated is accountability and visibility rather than enforcement: a program with no named privacy owner and no list of what processes personal information.
+**Security Impact:** Moderate, since the Data and Artificial Intelligence domains build and rate the technical protections over personal information separately. What goes uncompensated is accountability and visibility rather than enforcement, namely a program with no named privacy owner and no list of what processes personal information.
 
 #### CO-4.1.1: Privacy Program Charter and Policy Development
 
-**Description:** Charter the privacy program and author the privacy policy and its implementing procedures, fixing how the program collects, uses, retains, discloses, and disposes of personal information, what structure and resources the program is given, which requirements it answers to, which senior official approves it, and that a standing inventory of systems processing personally identifiable information is maintained under it.
+**Description:** Charter the privacy program and author the privacy policy and its implementing procedures, fixing how the program collects, uses, retains, discloses, and disposes of personal information, the structure and resources the program receives, the requirements it answers to, the senior official who approves it, and the obligation to maintain a standing inventory of systems processing personally identifiable information under it.
 
 **Control Type:** Documentation
 
@@ -864,7 +864,7 @@ The document sits outside the family hierarchy Security Policy Framework issues,
 
 #### CO-4.1.2: Privacy Roles and Responsibilities Definition
 
-**Description:** Appoint the official accountable for the program's privacy position, with the authority and resources to carry it, name the data steward responsible for each system that processes personal information, and identify the personnel whose work involves that processing so their required instruction can be scoped.
+**Description:** Appoint the official accountable for the program's privacy position with the authority and resources to carry it, name the data steward responsible for each system that processes personal information, and identify the personnel whose work involves that processing so their required instruction can be scoped.
 
 **Control Type:** Documentation
 
@@ -888,7 +888,7 @@ The recurring cost figure is the staffing commitment rather than tooling, and it
 
 #### CO-4.1.3: PII Accuracy and Correction Request Handling
 
-**Description:** Establish a process for an individual or the data steward acting on their behalf to request correction or amendment of inaccurate personally identifiable information, and propagate an approved correction into the authoritative system of record and to every downstream system or recipient the personally identifiable information inventory shows received the uncorrected value.
+**Description:** Establish a process for an individual, or the data steward acting for them, to request correction or amendment of inaccurate personally identifiable information, and propagate each approved correction to the authoritative system of record and to every downstream system or recipient the personally identifiable information inventory shows received the uncorrected value.
 
 **Control Type:** Process
 
@@ -936,7 +936,7 @@ A gap the review cannot close by reassignment, most often an unfunded steward po
 
 ### CO-4.2: Privacy Impact Assessments (PIA)
 
-**Description:** Personal information enters a program through a collection nobody flagged far more often than through a system somebody assessed. Define the criteria that oblige a privacy impact assessment, run it before the system is developed or procured and before the collection begins, and record in it the authority the processing rests on, the purposes it is limited to, what is collected and from where, how it is used, shared, retained, and disposed of, and the risks the design carries with the mitigation chosen against each. Reassess when the processing changes rather than when the calendar turns, since what invalidates an assessment is a new data element, a new recipient, or a new purpose rather than the passage of time. Completed assessments are retained through the sibling capability's Compliance Evidence Collection and Retention and travel into the authorization package as Authorization Package Compilation artifacts, with their determinations reflected in the System Security Plan (SSP) rather than restated there.
+**Description:** Personal information enters a program through a collection nobody flagged far more often than through a system somebody assessed. Define the criteria that oblige a privacy impact assessment and run it before the system is developed or procured and before the collection begins, recording the authority the processing rests on, the purposes it is limited to, what is collected and from where, how it is used, shared, retained, and disposed of, and each risk the design carries with the mitigation chosen against it. Reassess when the processing changes rather than when the calendar turns, since a new data element, a new recipient, or a new purpose invalidates an assessment while the passage of time alone does not. Completed assessments are retained through the sibling capability's Compliance Evidence Collection and Retention and travel into the authorization package as Authorization Package Compilation artifacts, with their determinations reflected in the System Security Plan (SSP) rather than restated there.
 
 **NIST Control Mapping:**
 
@@ -957,7 +957,7 @@ A gap the review cannot close by reassignment, most often an unfunded steward po
 - **AI/ML System:** cited because a system can carry both populations, an assessment reaching the non-ML processing around a model whose own privacy determination runs through Privacy Requirements Definition.
 - **Industrial Controller/SCADA:** the control-system surface is cited at this sub-value and is retained at all on the basis Privacy Requirements Definition recorded for the same environment, a control system's imagery, badge, and operator records carrying identifiable information as readily as an enterprise dataset.
 
-**Security Impact:** Moderate, because the Data domain's classification, minimization, and retention determinations partially compensate over what is held, which leaves the narrower but material gap of processing personal information with no written finding of its authority and no record of the purposes it is bound to.
+**Security Impact:** Moderate, because the Data domain's classification, minimization, and retention determinations partially compensate over what is held. That leaves the narrower but material gap of processing personal information with no written finding of its authority and no record of the purposes it is bound to.
 
 #### CO-4.2.1: PIA Trigger Criteria and Intake Process
 
@@ -1009,7 +1009,7 @@ A risk the assessment identifies and the program elects not to mitigate is accep
 
 #### CO-4.2.3: PIA Periodic Review/Reassessment on System Change
 
-**Description:** Reassess an existing assessment whenever the system takes on a new data element, a new source, a new recipient, a new purpose, or a changed retention period, and work the assessed population on the program's cadence so that no assessment omits processing the system has started or describes processing it has stopped.
+**Description:** Reassess an existing assessment whenever the system takes on a new data element, source, recipient, or purpose, or a changed retention period, and work through the assessed population on the program's cadence so no assessment omits processing the system has started or describes processing it has stopped.
 
 **Control Type:** Process
 

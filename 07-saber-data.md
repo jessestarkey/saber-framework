@@ -1,14 +1,14 @@
 # DA: Data
 
-Data ensures that sensitive information is protected at rest, in transit, and in use, and it is the asset every other Protect domain ultimately exists to defend. Because identity, endpoint, network, application, and model controls all serve in the end to prevent unauthorized access to or disclosure of information, the integrity of this domain underwrites the rest of the pillar. Its scope covers three areas: data awareness and classification, data encryption, and cryptographic management. Awareness work establishes discovery, labeling, and classification, along with provenance and lineage verification, data loss prevention, data rights management, and media protection. Encryption applies classification-tied, transport, and at-rest protection and records the customer-managed-key decisions that determine who controls the keys. Cryptographic management then provides the supporting infrastructure, including FIPS-validated modules, key and certificate lifecycle automation, hardware security modules, and secrets vault access, hardening, and monitoring, all governed by a key management plan.
+Data ensures that sensitive information is protected at rest, in transit, and in use, and it is the asset every other Protect domain ultimately exists to defend. Since identity, endpoint, network, application, and model controls all serve in the end to prevent unauthorized access to or disclosure of information, this domain underwrites the rest of the pillar. Its scope covers three areas, namely data awareness and classification, data encryption, and cryptographic management. First, awareness work establishes discovery, labeling, and classification, along with provenance and lineage verification, data loss prevention, data rights management, and media protection. Second, encryption applies classification-tied, transport, and at-rest protection, and it records the customer-managed-key decisions that determine who controls the keys. Third, cryptographic management provides the supporting infrastructure, including FIPS-validated modules, key and certificate lifecycle automation, hardware security modules, and secrets vault access, hardening, and monitoring, all governed by a key management plan.
 
 ## DA-1: Data Awareness and Classification
 
-Everything else in the domain applies a rule to a piece of data, and none of those rules can be applied selectively until the program knows what it holds, where that data sits, and what handling each class of it demands. This capability produces that knowledge and then spends it: discovery and labeling assign the classification attributes, attribute-based enforcement and rights management resolve access and release decisions against them, provenance verification establishes what a record is before it is trusted, threat detection and loss prevention watch the query and egress paths by which data is reached and removed, de-identification and disclosure review govern the datasets the program releases or shares outside its own control, and the media procedures govern the copy that leaves on a physical article rather than over a network. The Data Management Plan (DMP) is where the retention, disposition, minimization, and policy determinations these outcomes each make are consolidated into one governing artifact rather than left in the outcome that produced them.
+Every other part of this domain applies a rule to a piece of data, and none of those rules can be applied selectively until the program knows what it holds, where that data sits, and what handling each class requires. This capability produces that knowledge and then puts it to use. Discovery and labeling assign the classification attributes, while attribute-based enforcement and rights management resolve access and release decisions against them. Provenance verification establishes what a record is before it is trusted, and threat detection and loss prevention watch the query and egress paths by which data is reached and removed. Additionally, de-identification and disclosure review govern the datasets the program releases or shares outside its control, and the media procedures govern the copy that leaves on a physical article rather than over a network. The Data Management Plan (DMP) is where the retention, disposition, minimization, and policy determinations these outcomes make are consolidated into one governing artifact.
 
 ### DA-1.1: Data Discovery, Labeling, and Classification
 
-**Description:** Data the program cannot locate cannot be protected at the grain its sensitivity requires, and an unlabeled record is handled at whatever level the store it happens to sit in provides. Deploy discovery scanning across the program's file, object, and endpoint storage to find where sensitive information actually resides, apply classification labels to what is found according to the program's information-type definitions, and enable the native classification features of the database platforms so that column- and field-level sensitivity is recorded where the structured data lives. The labels this outcome assigns are the input every classification-driven control downstream of it reads, the Artificial Intelligence domain's Scoping, Requirements, and Design capability among them, which inherits this outcome rather than restating it because a model trained on mislabeled data carries the wrong handling requirements for the rest of its service life.
+**Description:** Data the program cannot locate cannot be protected at the grain its sensitivity requires, and an unlabeled record is handled at whatever level its store happens to provide. Deploy discovery scanning across the program's file, object, and endpoint storage to find where sensitive information actually resides, then label what it finds according to the program's information-type definitions. Additionally, enable the native classification features of the database platforms so that column- and field-level sensitivity is recorded where the structured data lives. Every classification-driven control downstream reads these labels, and the Artificial Intelligence domain's Scoping, Requirements, and Design capability inherits this outcome rather than restating it, since a model trained on mislabeled data carries the wrong handling requirements for the rest of its service life.
 
 **NIST Control Mapping:**
 
@@ -80,7 +80,7 @@ The integration half is what makes the activity worth doing, since a label held 
 
 ### DA-1.2: Attribute-Based Data and Application Access Enforcement (ABAC)
 
-**Description:** Role membership alone cannot express a rule such as permitting cleared personnel on managed devices to read a specific program's controlled data, which is the class of rule classification labels exist to support. Stand up the attribute and policy schema, the decision point that evaluates it, and the enforcement points that consult that decision point on the program's data and application access paths, so an access request resolves against subject, resource, and environmental attributes instead of a static entitlement. Then test real classification-to-attribute cases against the deployed policy before it governs live access, and in a classified environment extend the same decision point to clearance, compartment, and need-to-know attributes and to the flows between compartments.
+**Description:** Role membership alone cannot express a rule such as permitting cleared personnel on managed devices to read a specific program's controlled data, and that is the class of rule classification labels exist to support. Stand up the attribute and policy schema, the decision point that evaluates it, and the enforcement points that consult that decision point on the program's data and application access paths, so that an access request resolves against subject, resource, and environmental attributes instead of a static entitlement. Then test real classification-to-attribute cases against the deployed policy before it governs live access. In a classified environment, extend the same decision point to clearance, compartment, and need-to-know attributes and to the flows between compartments.
 
 **NIST Control Mapping:**
 
@@ -223,7 +223,7 @@ Withdrawal latency is the measure that matters: a read-in revoked in the access 
 
 #### DA-1.2.6: Compartment Separation and Flow Enforcement
 
-**Description:** Enforce classification and compartment policy as a non-discretionary rule no user or data owner can override, and block, or route for review, any flow that would move information into a compartment, program, or classification its labels do not permit.
+**Description:** Enforce classification and compartment policy as a non-discretionary rule no user or data owner can override, and block or route for review any flow that would move information into a compartment, program, or classification its labels do not permit.
 
 **Control Type:** Technical
 
@@ -245,7 +245,7 @@ Aggregation is the case a per-object rule misses, a set of individually releasab
 
 ### DA-1.3: Data Provenance and Lineage Verification
 
-**Description:** A record's trustworthiness is a property of where it came from and what happened to it in transit, and neither is recoverable after the fact unless it was captured at ingest. Establish origin tracking for every external and internal feed the program ingests, capture provenance and transformation metadata as an append-only record the pipelines producing it cannot rewrite, and verify that record at the points where data is consumed rather than only where it arrives. This is the chain of custody other domains inherit rather than reconstruct, the Artificial Intelligence domain's Scoping, Requirements, and Design capability among them, since a substituted or poisoned training set is an origin problem before it is a model problem.
+**Description:** A record's trustworthiness depends on where it came from and what happened to it in transit, and neither is recoverable after the fact unless it was captured at ingest. Establish origin tracking for every external and internal feed the program ingests, and capture provenance and transformation metadata as an append-only record the producing pipelines cannot rewrite. Then verify that record at the points where data is consumed, not only where it arrives. Other domains inherit this chain of custody rather than reconstruct it, including the Artificial Intelligence domain's Scoping, Requirements, and Design capability, since a substituted or poisoned training set is an origin problem before it is a model problem.
 
 **NIST Control Mapping:**
 
@@ -341,7 +341,7 @@ Whether an unverifiable record blocks or flags is a decision taken per consumpti
 
 ### DA-1.4: Database and Storage Threat Detection
 
-**Description:** Attacks on data services rarely look like malware, they look like queries: an account reading tables it has never touched, an export at a volume no report needs, a connection from a network the service has never been reached from. Enable the threat detection capability the program's database and storage platforms provide, tune it against the query and access patterns that indicate compromise or misuse for this program's data, and define the workflow by which each finding is triaged and escalated. Scope stays on the data services themselves, feeding rather than duplicating the program's enterprise monitoring.
+**Description:** Attacks on data services rarely look like malware and instead look like queries, such as an account reading tables it has never touched, an export at a volume no report needs, or a connection from a network the service has never been reached from. Enable the threat detection capability the program's database and storage platforms provide, and tune it against the query and access patterns that indicate compromise or misuse for this program's data. Then define the workflow by which each finding is triaged and escalated. Scope stays on the data services themselves, so this outcome feeds the program's enterprise monitoring rather than duplicating it.
 
 **NIST Control Mapping:**
 
@@ -436,7 +436,7 @@ Escalation hands the confirmed finding to the Operate pillar's incident response
 
 ### DA-1.5: Data Loss Prevention (DLP) and Monitoring
 
-**Description:** Data leaves a program through mail, uploads, removable devices, and pasted text far more often than through a breached perimeter, and each of those paths is unexamined unless something inspects content against the classification it carries. Define the detection patterns and enforcement actions that constitute the program's DLP policy, deploy them across the egress paths the program actually uses, score the access behavior that precedes an exfiltration attempt, and present the resulting posture in a form the PMO ISSE and data owners can act on. Every enforcement decision here rests on the labels Data Discovery, Labeling, and Classification assigns.
+**Description:** Data leaves a program through mail, uploads, removable devices, and pasted text far more often than through a breached perimeter, and each of those paths goes unexamined unless something inspects content against the classification it carries. Define the detection patterns and enforcement actions that make up the program's DLP policy, and deploy them across the egress paths the program actually uses. Additionally, score the access behavior that precedes an exfiltration attempt, and present the resulting posture in a form the PMO ISSE and data owners can act on. Every enforcement decision here rests on the labels Data Discovery, Labeling, and Classification assigns.
 
 **NIST Control Mapping:**
 
@@ -556,7 +556,7 @@ The encryption compliance figures are drawn from the Data Encryption capability'
 
 ### DA-1.6: Data Rights Management (DRM)
 
-**Description:** Any control that stops at the boundary stops working the moment a file legitimately crosses it, and a released document is thereafter governed by whatever the recipient's environment chooses to enforce. Decide which data classes warrant protection that stays attached to the file, bind the rights set and encryption to those files at creation or release so the protection travels with every copy, and keep the revocation and expiration path exercised so a released file can still be withdrawn. DRM is the persistent-rights complement to DLP: one watches the exits, the other governs the file that is already through them.
+**Description:** Any control that stops at the boundary stops working the moment a file legitimately crosses it, after which a released document is governed by whatever the recipient's environment chooses to enforce. Decide which data classes warrant protection that stays attached to the file, and bind the rights set and encryption to those files at creation or release so the protection travels with every copy. Keep the revocation and expiration path exercised as well, so a released file can still be withdrawn. In other words, DRM is the persistent-rights complement to DLP, since DLP watches the exits while DRM governs the file that is already through them.
 
 **NIST Control Mapping:**
 
@@ -574,11 +574,11 @@ The encryption compliance figures are drawn from the Data Encryption capability'
 - **Object/File Storage:** the stores the in-scope files are held in and released from.
 - **Human Authentication:** a rights decision resolves against the recipient's authenticated identity, and the recipient's ability to reach the program's rights service and identity platform is the practical limit of the control.
 
-**Security Impact:** Low, because it protects only the file that has already been released legitimately, a narrow case that DLP, access enforcement, and encryption at rest already cover up to the point of release.
+**Security Impact:** Low, because it protects only a file that has already been legitimately released, and DLP, access enforcement, and encryption at rest already cover that narrow case up to the point of release.
 
 #### DA-1.6.1: DRM Policy Classification Mapping
 
-**Description:** Decide which classification labels and document types require persistent rights protection, and record the mapping and the permitted rights sets, covering view, print, copy, forward, and offline access, in the DMP.
+**Description:** Decide which classification labels and document types require persistent rights protection, and record in the DMP the mapping and the permitted rights sets for view, print, copy, forward, and offline access.
 
 **Control Type:** Documentation
 
@@ -646,7 +646,7 @@ Expiration is worth configuring even where revocation exists, since a rights set
 
 ### DA-1.7: Dataset De-Identification and Disclosure Review
 
-**Description:** A dataset de-identified for internal use is not thereby safe to release outside the program's control, and a released dataset's protection has to be evaluated as an attacker would evaluate it rather than assumed from the technique's name. Apply masking, generalization, or differential-privacy techniques to any dataset slated for release or sharing outside the program, drawing the technique and its parameters from the Data Management Plan (DMP), and run a motivated-intruder re-identification test against the resulting dataset before it is released. This outcome governs the released dataset itself, not the models the Artificial Intelligence domain trains on data that never leaves the pipeline. Which datasets are release candidates rests, as attribute-based enforcement does, on the labels Data Discovery, Labeling, and Classification assigns, since a program cannot judge what is a candidate without first knowing what sensitive content it holds.
+**Description:** A dataset de-identified for internal use is not thereby safe to release outside the program's control, and a released dataset's protection has to be evaluated the way an attacker would evaluate it rather than assumed from the technique's name. Apply the masking, generalization, or differential-privacy technique and parameters the Data Management Plan (DMP) assigns to any dataset slated for release or sharing outside the program, and run a motivated-intruder re-identification test against the result before it is released. This outcome governs the released dataset itself, not the models the Artificial Intelligence domain trains on data that never leaves the pipeline. As with attribute-based enforcement, deciding which datasets are release candidates rests on the labels Data Discovery, Labeling, and Classification assigns, since a program cannot judge what is a candidate without first knowing what sensitive content it holds.
 
 **NIST Control Mapping:**
 
@@ -670,7 +670,7 @@ Expiration is worth configuring even where revocation exists, since a rights set
 
 #### DA-1.7.1: De-Identification Technique Application for Release Datasets
 
-**Description:** For a classification tier with no technique yet on record, decide the masking, generalization, or differential-privacy technique and the utility floor the released dataset has to meet, and document that mapping in the DMP; apply the technique and parameters the DMP assigns to a dataset slated for release or sharing outside the program, and document the basis on which the resulting de-identified dataset is released.
+**Description:** For a classification tier with no technique yet on record, decide the masking, generalization, or differential-privacy technique and the utility floor the released dataset has to meet and document that mapping in the DMP, then apply the technique and parameters the DMP assigns to each dataset slated for release or sharing outside the program and document the basis on which the de-identified result is released.
 
 **Control Type:** Technical
 
@@ -748,7 +748,7 @@ Results are read independently of Privacy-Attack Testing's membership-inference 
 
 ### DA-1.8: Media Protection Policy and Procedures
 
-**Description:** Physical media is the one data path that leaves the program without traversing a network, and it is governed by procedure and marking rather than by anything a policy engine evaluates. Establish the marking and labeling conventions that make a piece of media's classification legible on sight, the handling, storage, and transport controls that govern removable media moving in and out of controlled areas, and the sanitization and destruction procedures applied when media is reused, transferred, or retired. These procedures attach to the physical article rather than to the data services the rest of this capability addresses, and what is defined here is the system-side procedure the ISSE is accountable for rather than the physical security and personnel controls the PSO owns around media.
+**Description:** Physical media is the one data path that leaves the program without traversing a network, and it is governed by procedure and marking rather than by anything a policy engine evaluates. Establish marking and labeling conventions that make a piece of media's classification legible on sight, along with handling, storage, and transport controls for removable media moving in and out of controlled areas. Also establish the sanitization and destruction procedures applied when media is reused, transferred, or retired. These procedures attach to the physical article rather than to the data services the rest of this capability addresses, and they define the system-side procedure the ISSE is accountable for, not the physical security and personnel controls the PSO owns around media.
 
 **NIST Control Mapping:**
 
@@ -880,7 +880,7 @@ The approval and verification discipline mirrors MP-6(1)'s rather than reinventi
 
 ### DA-1.9: Data Management Plan (DMP)
 
-**Description:** The Data Management Plan (DMP) is the governing plan-type deliverable for the Data domain, the document into which the handling determinations made across the domain's capabilities are consolidated rather than left in the outcomes that produced them. Author it to cover the program's classification scheme and data inventory, the retention and disposition schedule for each data and classification type, the minimization requirements limiting what is collected and kept, and the attribute, detection, DLP, and rights-management decisions the preceding capabilities record against it. Route it for approval, then keep it current as the determinations it consolidates change. Those determinations are produced elsewhere and recorded against the plan: Attribute and Policy Schema Definition contributes the attribute vocabulary, Anomalous Query/Access Pattern Alerting the detection thresholds, DLP Policy/Rule Definition the rule set and its exception process, Insider Risk Behavioral Analytics the behavioral monitoring scope, DRM Policy Classification Mapping the rights-protection mapping, Dataset De-Identification and Disclosure Review's technique-application activity the release technique and parameter decisions, and Provenance Verification at Consumption/Use Points its blocking decision per consumption point, while the Artificial Intelligence domain's Inference-Time PII Handling and its third-party AI service determinations record against this plan's retention and disposition schedule as well.
+**Description:** The Data Management Plan (DMP) is the governing plan-type deliverable for the Data domain, and it consolidates the handling determinations made across the domain's capabilities rather than leaving them in the outcomes that produced them. Author it to cover the program's classification scheme and data inventory, the retention and disposition schedule for each data and classification type, the minimization requirements limiting what is collected and kept, and the attribute, detection, DLP, and rights-management decisions the preceding capabilities record against it, then route it for approval and keep it current as those determinations change. Specifically, Attribute and Policy Schema Definition contributes the attribute vocabulary, Anomalous Query/Access Pattern Alerting the detection thresholds, DLP Policy/Rule Definition the rule set and its exception process, Insider Risk Behavioral Analytics the behavioral monitoring scope, DRM Policy Classification Mapping the rights-protection mapping, Dataset De-Identification and Disclosure Review's technique-application activity the release technique and parameter decisions, and Provenance Verification at Consumption/Use Points its blocking decision per consumption point. The Artificial Intelligence domain's Inference-Time PII Handling and its third-party AI service determinations also record against this plan's retention and disposition schedule.
 
 **NIST Control Mapping:**
 
@@ -945,7 +945,7 @@ Provenance and audit records are scheduled deliberately long and inference and t
 
 #### DA-1.9.3: Data Minimization Requirement Definition
 
-**Description:** Determine what data the program is permitted to collect and retain for each stated purpose, and state the resulting minimization requirements, including the limits on personal information in test, training, and research data, in the DMP.
+**Description:** Determine what data the program is permitted to collect and retain for each stated purpose, and state in the DMP the resulting minimization requirements, including the limits on personal information in test, training, and research data.
 
 **Control Type:** Documentation
 
@@ -1009,11 +1009,11 @@ The requirement is stated as what may be collected and kept for a purpose rather
 
 ## DA-2: Data Encryption
 
-Every other control in this domain decides who may reach a record; encryption decides what that record is worth to someone who reached it anyway. This capability applies that protection at four grains, the individual document or field keyed to its classification label, the session carrying data between services, the transfer and management protocols administrators move it on, and the disk and database it comes to rest on, so that no single misconfigured layer leaves data readable to whoever is positioned to read it. It also settles the question those four mechanisms depend on and none of them answers, whether the program or the platform holds the key that would decrypt what they protect, leaving the infrastructure that generates and rotates that key material to Cryptographic Management.
+Every other control in this domain decides who may reach a record, while encryption decides what that record is worth to someone who reaches it anyway. This capability applies that protection at four levels. First, it protects the individual document or field according to its classification label. Second, it protects the session carrying data between services. Third, it protects the transfer and management protocols administrators move data on. Fourth, it protects the disk and database where data comes to rest. As a result, no single misconfigured layer leaves data readable to whoever is positioned to read it. The capability also settles the question all four mechanisms depend on but none of them answers, namely whether the program or the platform holds the key. The infrastructure that generates and rotates that key material, however, is left to Cryptographic Management.
 
 ### DA-2.1: Classification-Tied Document/Field-Level Encryption
 
-**Description:** A store encrypted as a whole protects everything in it at exactly one level, and that level is whatever its least sensitive record justified paying for. Bind an encryption requirement to each classification label the discovery outcome assigns, apply that requirement to individual documents and database fields as they are created, ingested, or relabeled rather than to the volume beneath them, and scan the result so an item carrying a label whose encryption never took effect becomes visible. The protection is applied automatically from the label and stops there: nothing here travels with the file or can be withdrawn once the file has been released.
+**Description:** A store encrypted as a whole protects everything in it at exactly one level, namely whatever its least sensitive record justified paying for. Bind an encryption requirement to each classification label the discovery outcome assigns, and apply it to individual documents and database fields as they are created, ingested, or relabeled rather than to the volume beneath them. Then scan the result so that any item carrying a label whose encryption never took effect becomes visible. The protection is applied automatically from the label and stops there, and nothing here travels with the file or can be withdrawn once the file has been released.
 
 **NIST Control Mapping:**
 
@@ -1107,7 +1107,7 @@ Scanning content in place requires the scanner to read what it inspects, so its 
 
 ### DA-2.2: TLS Encryption Enforcement
 
-**Description:** Between any two components, data is readable by whatever sits on the path unless the session itself is encrypted, and a service that will still accept a plaintext connection when one is offered is effectively unencrypted regardless of what its documentation says. Set the minimum TLS version and cipher suites the program's data services may negotiate, deploy the certificates that let those services present a validatable identity, and refuse connections arriving without TLS rather than downgrading to serve them. The refusal is the control here, not the availability of an encrypted option alongside a plaintext one.
+**Description:** Data passing between any two components is readable by whatever sits on the path unless the session itself is encrypted. A service that still accepts a plaintext connection when one is offered is effectively unencrypted, whatever its documentation says. Set the minimum TLS version and cipher suites the program's data services may negotiate, deploy the certificates that let those services present a validatable identity, and refuse connections arriving without TLS rather than downgrading to serve them. Here, the refusal is the control, not the availability of an encrypted option alongside a plaintext one.
 
 **NIST Control Mapping:**
 
@@ -1202,7 +1202,7 @@ A service that accepts TLS but permits a downgrade is in scope here as much as o
 
 ### DA-2.3: Secure File Transfer and Management Protocols
 
-**Description:** Bulk movement of files and interactive administration of the systems holding them are the two paths where a single cleartext session hands over an entire data set or the credentials that reach it. Require an encrypted transfer protocol on every path files move along and turn off the plaintext listeners that would otherwise still answer, harden the SSH and RDP services administrators reach the program's data and infrastructure hosts through, and log transfers so that what moved, by whom, and to where remains answerable afterward. These are the protocol surfaces a general transport policy tends to skip, because they are operated by administrators and scheduled jobs rather than by applications.
+**Description:** Bulk file movement and interactive administration of the systems holding those files are the two paths where a single cleartext session hands over an entire data set or the credentials that reach it. Require an encrypted transfer protocol on every path files move along, and turn off the plaintext listeners that would otherwise still answer. Additionally, harden the SSH and RDP services administrators use to reach the program's data and infrastructure hosts, and log transfers so that what moved, by whom, and to where remains answerable afterward. A general transport policy tends to skip these protocol surfaces, because administrators and scheduled jobs operate them rather than applications.
 
 **NIST Control Mapping:**
 
@@ -1249,7 +1249,7 @@ It is not tagged Automate because moving a transfer path onto an encrypted proto
 
 #### DA-2.3.2: SSH/RDP Hardening for Remote Management Access
 
-**Description:** Harden the SSH and RDP services on the program's data and infrastructure hosts to the approved algorithm baseline, permitting only key or certificate authentication and network-level authentication and disabling the legacy ciphers, key exchanges, and message authentication codes each service still offers by default.
+**Description:** Harden the SSH and RDP services on the program's data and infrastructure hosts to the approved algorithm baseline by permitting only key or certificate authentication and network-level authentication and by disabling the legacy ciphers, key exchanges, and message authentication codes each service still offers by default.
 
 **Control Type:** Technical
 
@@ -1295,7 +1295,7 @@ These records are an input to the sibling capability's Data Loss Prevention (DLP
 
 ### DA-2.4: Default Data at Rest Encryption
 
-**Description:** Encryption that has to be requested is encryption some workload will forget to request, which is why the useful form of this control is a default the platform applies to a resource whether or not anyone asked for it. Turn on at-rest encryption for every virtual machine disk, storage service, and database the program operates, extend it into hardware-isolated execution and column-level protection where the data warrants staying unreadable to the platform operator and the database administrator as well, and monitor for the resource created without it. This is the floor the rest of the capability builds on and the first thing an assessor checks.
+**Description:** Encryption that has to be requested is encryption some workload will forget to request, so the useful form of this control is a default the platform applies to a resource whether or not anyone asked for it. Turn on at-rest encryption for every virtual machine disk, storage service, and database the program operates, and monitor for any resource created without it. Where the data warrants staying unreadable to the platform operator and the database administrator as well, extend that protection into hardware-isolated execution and column-level protection. This is the floor the rest of the capability builds on, and it is the first thing an assessor checks.
 
 **NIST Control Mapping:**
 
@@ -1393,7 +1393,7 @@ The wrong key tier is as much a finding as no encryption at all, because a resou
 
 ### DA-2.5: Encryption Key Ownership and Control
 
-**Description:** Each mechanism in this capability reduces to a question it cannot answer on its own: who holds the key, and who can therefore decrypt the data without asking the program. Decide which workloads and data classes require keys the program generates, holds, and can destroy on its own authority and which may run on keys the platform manages, then tie that answer to the classification tiers so the determination is made once per data class rather than repeatedly by whoever provisions the next resource. What is produced here is the requirement, and the infrastructure that generates, stores, rotates, and destroys the keys is the sibling Cryptographic Management capability's.
+**Description:** Each mechanism in this capability reduces to a question it cannot answer on its own, namely who holds the key and can therefore decrypt the data without asking the program. Decide which workloads and data classes require keys the program generates, holds, and can destroy on its own authority, and which may run on keys the platform manages. Then tie that answer to the classification tiers, so the determination is made once per data class rather than repeatedly by whoever provisions the next resource. This outcome produces the requirement, while the infrastructure that generates, stores, rotates, and destroys the keys belongs to the sibling Cryptographic Management capability.
 
 **NIST Control Mapping:**
 
@@ -1462,11 +1462,11 @@ A tier with no classification assigned to it is worth removing, since an unused 
 
 ## DA-3: Cryptographic Management
 
-Encryption is only ever as trustworthy as the module that performs it, the key it runs on, and the certificate or vaulted secret that delivers that key to the workload needing it. This capability builds and operates that supporting infrastructure: the FIPS 140-3-validated modules and approved algorithm baseline every cryptographic use in the program draws from, the readiness work that will carry those algorithms through the post-quantum transition, the key management platform and hardware roots of trust that generate and hold key material, the lifecycle automation and duty separations governing how that material is used, the certificate issuance and revocation the program's PKI runs on, and the secrets vault those credentials live in. Where the sibling Data Encryption capability decides what must be encrypted and who must hold the key, this capability supplies the machinery those answers depend on, with the Key Management Plan (KMP) consolidating the determinations made across it into one governing artifact.
+Encryption is only as trustworthy as the module that performs it, the key it runs on, and the certificate or vaulted secret that delivers that key to the workload. This capability builds and operates that supporting infrastructure. It covers the FIPS 140-3-validated modules and approved algorithm baseline every cryptographic use in the program draws from, along with the readiness work that will carry those algorithms through the post-quantum transition. It also covers the key management platform and hardware roots of trust that generate and hold key material, the lifecycle automation and duty separation governing how that material is used, the certificate issuance and revocation the program's PKI runs on, and the secrets vault those credentials live in. In short, where the sibling Data Encryption capability decides what must be encrypted and who must hold the key, this capability supplies the machinery those answers depend on. The Key Management Plan (KMP) then consolidates the determinations made across it into one governing artifact.
 
 ### DA-3.1: FIPS 140 / Approved Cryptographic Module Baseline
 
-**Description:** Left to their own defaults, platforms negotiate whatever their oldest client still understands, and a library nobody constrained will happily sign with an algorithm deprecated a decade ago. Select the validated cryptographic modules the program is permitted to use, publish the approved algorithms, key lengths, and protocols for each cryptographic use the program has (data at rest, data in transit, and key management), including the NSA-approved cryptography classified data requires, and find and retire the usages that fall outside them. This baseline is the single source every other outcome that encrypts, signs, or authenticates draws its algorithm choices from rather than deciding for itself.
+**Description:** Left to their own defaults, platforms negotiate whatever their oldest client still understands, and a library nobody constrained will happily sign with an algorithm deprecated a decade ago. Select the validated cryptographic modules the program is permitted to use, and publish the approved algorithms, key lengths, and protocols for each of its cryptographic uses, namely data at rest, data in transit, and key management. Include the NSA-approved cryptography classified data requires, then find and retire the usages that fall outside the baseline. Every other outcome that encrypts, signs, or authenticates draws its algorithm choices from this single baseline rather than deciding for itself.
 
 **NIST Control Mapping:**
 
@@ -1511,7 +1511,7 @@ Validations also lapse on their own schedule as modules move to the historical l
 
 #### DA-3.1.2: Approved Cryptographic Algorithm/Protocol Baseline Enforcement
 
-**Description:** Publish the approved algorithms, key lengths, modes, and protocol versions permitted for each of the program's cryptographic uses (data at rest, data in transit, and key management), record the baseline and its exception path in the KMP, and configure the platform, service, and application settings that hold each use to it.
+**Description:** Publish the approved algorithms, key lengths, modes, and protocol versions permitted for each of the program's cryptographic uses in data at rest, data in transit, and key management, record the baseline and its exception path in the KMP, and configure the platform, service, and application settings that hold each use to it.
 
 **Control Type:** Technical
 
@@ -1559,7 +1559,7 @@ Findings it cannot remediate become the exception population the baseline's exce
 
 #### DA-3.1.4: NSA-Approved Cryptography for Classified Data
 
-**Description:** Identify every cryptographic use that protects classified information and require NSA-approved cryptography for each, whether a Type 1 product or a Commercial Solutions for Classified (CSfC) layered solution built to an NSA-published capability package, in place of validated commercial modules alone.
+**Description:** Identify every cryptographic use that protects classified information and require NSA-approved cryptography for each in place of validated commercial modules alone, whether a Type 1 product or a Commercial Solutions for Classified (CSfC) layered solution built to an NSA-published capability package.
 
 **Control Type:** Technical
 
@@ -1581,7 +1581,7 @@ A CSfC solution is approved only as built to its capability package, so a deviat
 
 ### DA-3.2: Post-Quantum Cryptography Readiness
 
-**Description:** Public-key cryptography protecting data today is exposed to an adversary willing to capture that traffic now and decrypt it once a cryptographically relevant quantum computer exists, which makes the transition a present design obligation rather than a future one. Inventory where the program depends on quantum-vulnerable public-key algorithms and what the useful life of the data each protects is, plan the sequenced move to CNSA 2.0 algorithms against that inventory, and require new systems to be built so an algorithm can be replaced without rebuilding the system around it. The deliverable is a program that can change algorithms on notice, not a program that has already changed them.
+**Description:** Public-key cryptography protecting data today is exposed to an adversary willing to capture that traffic now and decrypt it once a cryptographically relevant quantum computer exists, which makes the transition a present design obligation rather than a future one. Inventory where the program depends on quantum-vulnerable public-key algorithms and the useful life of the data each one protects. Then plan the sequenced move to CNSA 2.0 algorithms against that inventory, and require new systems to be built so an algorithm can be replaced without rebuilding the system around it. Ultimately, the deliverable is a program that can change algorithms on notice, not one that has already changed them.
 
 **NIST Control Mapping:** None
 
@@ -1603,7 +1603,7 @@ A CSfC solution is approved only as built to its capability package, so a deviat
 
 #### DA-3.2.1: Cryptographic Inventory for PQC Migration
 
-**Description:** Inventory every place the program depends on quantum-vulnerable public-key cryptography (key exchange, digital signatures, certificate chains, code signing, and key wrapping), and record for each the data it protects and how long that data must stay confidential.
+**Description:** Inventory every place the program depends on quantum-vulnerable public-key cryptography, including key exchange, digital signatures, certificate chains, code signing, and key wrapping, and record for each the data it protects and how long that data must stay confidential.
 
 **Control Type:** Documentation
 
@@ -1744,7 +1744,7 @@ Where that required protection level implies a dedicated hardware module, the ti
 
 ### DA-3.4: HSM and Hardware Root-of-Trust Management
 
-**Description:** A key generated in software can be copied by anyone who reaches the memory holding it, and no policy above that layer changes the fact. Deploy the hardware security modules that generate and hold the program's most consequential keys so the private material never exists outside the module's boundary, use hardware roots of trust to generate and attest keys where the platform provides them, and control and record who is authenticated to those modules and what they did there. This is the hardware floor beneath the rest of the capability's key management.
+**Description:** A key generated in software can be copied by anyone who reaches the memory holding it, and no policy above that layer changes the fact. Deploy the hardware security modules that generate and hold the program's most consequential keys, so the private material never exists outside the module's boundary. Where the platform provides hardware roots of trust, use them to generate and attest keys, and control and record who is authenticated to those modules and what they did there. This is the hardware floor beneath the rest of the capability's key management.
 
 **NIST Control Mapping:**
 
@@ -1790,7 +1790,7 @@ Backup and disaster recovery for the module deserve a decision at the same time,
 
 #### DA-3.4.2: Hardware Root-of-Trust Key Generation and Attestation
 
-**Description:** Generate the program's designated symmetric and asymmetric keys inside the hardware module or platform root of trust so private material is never exported in the clear, and require attestation evidence that a given key was generated in, and remains resident in, that hardware.
+**Description:** Generate the program's designated symmetric and asymmetric keys inside the hardware module or platform root of trust so private material is never exported in the clear, and require attestation evidence that a given key was generated in and remains resident in that hardware.
 
 **Control Type:** Technical
 
@@ -1838,7 +1838,7 @@ The module's log is exported rather than read in place because an HSM's internal
 
 ### DA-3.5: Key Lifecycle Automation
 
-**Description:** Rotation performed by hand happens late, happens inconsistently, and eventually stops happening altogether, while key material nobody can recover is a data loss waiting for the day it is needed. Automate rotation on the cadence each key's use requires, structure the program's keys into a hierarchy with a defined path for customer-supplied key material, provision and configure the customer-managed keys the encryption decisions call for, and establish the escrow and recovery procedures that keep encrypted information reachable when key material is lost. This is the operational life of the key material the sibling infrastructure outcomes create and hold.
+**Description:** Rotation performed by hand happens late, happens inconsistently, and eventually stops happening altogether, while key material nobody can recover is a data loss waiting for the day it is needed. Automate rotation on the cadence each key's use requires, and structure the program's keys into a hierarchy with a defined path for customer-supplied key material. Then provision and configure the customer-managed keys the encryption decisions call for, and establish the escrow and recovery procedures that keep encrypted information reachable when key material is lost. This outcome covers the operational life of the key material the sibling infrastructure outcomes create and hold.
 
 **NIST Control Mapping:**
 
@@ -1861,7 +1861,7 @@ The module's log is exported rather than read in place because an HSM's internal
 
 #### DA-3.5.1: Automated Key Rotation
 
-**Description:** Configure automatic rotation for every key the program manages, at the cadence its key use and classification tier require, so that a new key version is issued and adopted without an operator initiating it, and record the cadences in the KMP.
+**Description:** Configure automatic rotation for every key the program manages at the cadence its key use and classification tier require, so that a new key version is issued and adopted without an operator initiating it, and record the cadences in the KMP.
 
 **Control Type:** Technical
 
@@ -1885,7 +1885,7 @@ Rotation cadence and re-encryption of existing data are separate decisions worth
 
 #### DA-3.5.2: Key Hierarchy and BYOK
 
-**Description:** Define the program's key hierarchy, separating root and key-encryption keys from the data-encryption keys they wrap, establish the bring-your-own-key path by which externally generated key material is imported under that hierarchy where the program must originate its own keys, and document the hierarchy and BYOK path in the KMP.
+**Description:** Define the program's key hierarchy, separating root and key-encryption keys from the data-encryption keys they wrap, establish the bring-your-own-key (BYOK) path for importing externally generated key material under that hierarchy where the program must originate its own keys, and document the hierarchy and BYOK path in the KMP.
 
 **Control Type:** Technical
 
@@ -1931,7 +1931,7 @@ Granularity is the decision to make deliberately, since one key per data class i
 
 #### DA-3.5.4: Key Escrow and Recovery Procedures
 
-**Description:** Establish and test the procedures by which escrowed key material is retained, protected, and recovered when an operational key is lost, destroyed, or rendered unusable, defining who may authorize a recovery and under what conditions, and record the procedures in the KMP.
+**Description:** Establish and test the procedures for retaining, protecting, and recovering escrowed key material when an operational key is lost, destroyed, or rendered unusable, define who may authorize a recovery and under what conditions, and record the procedures in the KMP.
 
 **Control Type:** Process
 
@@ -1955,7 +1955,7 @@ The Operate pillar's Backup Encryption Key Lifecycle Management draws its arrang
 
 ### DA-3.6: Key Access Separation of Duties
 
-**Description:** Concentrating the ability to authorize a key operation and the ability to perform it in one person makes every other key control conditional on that person's intent. Separate the roles that manage keys, use keys, and audit key use so no single identity holds more than one of them, and monitor key operations so that use of those privileged functions leaves a record independent of whoever performed it. The separation is what makes the record meaningful, since an operator who can also alter the logging configuration has not been audited.
+**Description:** Concentrating the ability to authorize a key operation and the ability to perform it in one person makes every other key control conditional on that person's intent. Separate the roles that manage keys, use keys, and audit key use so no single identity holds more than one of them. Then monitor key operations so that use of those privileged functions leaves a record independent of whoever performed it. The separation is what makes that record meaningful, since an operator who can also alter the logging configuration has not been audited.
 
 **NIST Control Mapping:**
 
@@ -2021,7 +2021,7 @@ The records land in the program's central log store and are correlated by the Op
 
 ### DA-3.7: Certificate Policies and Integration
 
-**Description:** Every mutual TLS handshake, signed artifact, and certificate-authenticated service account in the program presupposes something that issued the certificate and can be trusted to have checked who was asking. Stand up the certificate management infrastructure that issues, stores, and distributes the program's certificates, and integrate it with the internal and external certificate authorities that anchor them, defining which authority issues for which purpose. This outcome is the source of the certificates other domains consume, and it establishes the issuance side of the program's PKI rather than any one relying party's trust configuration.
+**Description:** Every mutual TLS handshake, signed artifact, and certificate-authenticated service account in the program presupposes an issuer that can be trusted to have checked who was asking. Stand up the certificate management infrastructure that issues, stores, and distributes the program's certificates, and integrate it with the internal and external certificate authorities that anchor them, defining which authority issues for which purpose. This outcome is the source of the certificates other domains consume, and it establishes the issuance side of the program's PKI rather than any one relying party's trust configuration.
 
 **NIST Control Mapping:**
 
@@ -2043,7 +2043,7 @@ The records land in the program's central log store and are correlated by the Op
 
 #### DA-3.7.1: Certificate Management Infrastructure
 
-**Description:** Deploy the certificate management service that requests, issues, stores, and distributes the program's certificates, integrate it with the key management service so private keys are generated and held under program key infrastructure, define the certificate profiles and issuance policy each certificate purpose uses, and document the profiles and issuance policy in the KMP.
+**Description:** Deploy the certificate management service that requests, issues, stores, and distributes the program's certificates, integrate it with the key management service so private keys are generated and held under program key infrastructure, and define and document in the KMP the certificate profiles and issuance policy each certificate purpose uses.
 
 **Control Type:** Technical
 
@@ -2087,7 +2087,7 @@ An offline or hardware-protected root with online issuing authorities beneath it
 
 ### DA-3.8: Automated Certificate Renewal
 
-**Description:** Certificate outages are almost never caused by a decision; they are caused by a renewal nobody was assigned and a binding nobody updated. Automate the renewal of the program's certificates ahead of expiry and the rebinding of the renewed certificate into the services presenting it, so that neither step depends on an operator noticing a date. This is the mechanism that makes the short validity periods the program's issuance policy sets operationally survivable.
+**Description:** Certificate outages are almost never caused by a decision, but by a renewal nobody was assigned and a binding nobody updated. Automate the renewal of the program's certificates ahead of expiry and the rebinding of each renewed certificate into the services presenting it, so that neither step depends on an operator noticing a date. This is the mechanism that makes the short validity periods the program's issuance policy sets operationally survivable.
 
 **NIST Control Mapping:** None
 
@@ -2108,7 +2108,7 @@ An offline or hardware-protected root with online issuing authorities beneath it
 
 #### DA-3.8.1: Automated Renewal Configuration
 
-**Description:** Configure automated renewal for every certificate the program issues, triggered on a defined interval ahead of expiry, using the certificate service's native renewal or an ACME-style agent, so that renewal completes without an operator initiating it.
+**Description:** Configure automated renewal for every certificate the program issues, triggered at a defined interval ahead of expiry through the certificate service's native renewal or an ACME-style agent, so that renewal completes without an operator initiating it.
 
 **Control Type:** Technical
 
@@ -2156,7 +2156,7 @@ Services that cannot reload without dropping connections are the ones to identif
 
 ### DA-3.9: Certificate Lifecycle and Revocation
 
-**Description:** A certificate is trusted until something authoritative says otherwise, and a program that cannot see what it has issued cannot know what it needs to withdraw. Watch the program's certificates for approaching expiry, unexpected issuance, and configuration that will fail validation, maintain an inventory and a view of that estate that shows what exists and what is at risk, and operate the procedures that revoke a certificate and publish its status where relying parties will actually check. Revocation is the half of the lifecycle that only matters after something has gone wrong, which is why it is built before it is needed.
+**Description:** A certificate is trusted until something authoritative says otherwise, and a program that cannot see what it has issued cannot know what it needs to withdraw. Watch the program's certificates for approaching expiry, unexpected issuance, and configuration that will fail validation, and maintain an inventory and view of that estate showing what exists and what is at risk. Additionally, operate the procedures that revoke a certificate and publish its status where relying parties will actually check. Revocation is the half of the lifecycle that only matters after something has gone wrong, which is why it is built before it is needed.
 
 **NIST Control Mapping:**
 
@@ -2223,7 +2223,7 @@ The unmanaged population, meaning certificates observed on endpoints that the is
 
 #### DA-3.9.3: Revocation Procedures
 
-**Description:** Establish and exercise the procedures for revoking a certificate on compromise, decommissioning, or role change, defining who may authorize a revocation, publish the resulting status through the program's CRL and OCSP responders within a defined time, and document the revocation procedures in the KMP.
+**Description:** Establish and exercise the procedures for revoking a certificate on compromise, decommissioning, or role change, define who may authorize a revocation, publish the resulting status through the program's CRL and OCSP responders within a defined time, and document the revocation procedures in the KMP.
 
 **Control Type:** Process
 
@@ -2247,7 +2247,7 @@ Revocation is coordinated with the sibling Automated Certificate Renewal so that
 
 ### DA-3.10: Secrets Vault Access Controls
 
-**Description:** The vault is where the program concentrates the credentials and key material that reach everything else, which makes its own access policy the highest-leverage authorization decision in the domain. Configure the vault's access policy so each principal reaches only the secrets and key operations its function requires, and give workloads a path to the vault based on platform-native identity and time-bounded elevation rather than a standing credential that has to be stored somewhere first. A vault reached by a long-lived credential in a configuration file has relocated the problem rather than solved it.
+**Description:** The vault is where the program concentrates the credentials and key material that reach everything else, which makes its own access policy the highest-leverage authorization decision in the domain. Configure that access policy so each principal reaches only the secrets and key operations its function requires. Additionally, give workloads a path to the vault based on platform-native identity and time-bounded elevation rather than a standing credential that has to be stored somewhere first. A vault reached by a long-lived credential in a configuration file has relocated the problem rather than solved it.
 
 **NIST Control Mapping:**
 
@@ -2270,7 +2270,7 @@ Revocation is coordinated with the sibling Automated Certificate Renewal so that
 
 #### DA-3.10.1: Secrets Vault Access Policy Configuration
 
-**Description:** Configure the vault's access policy so that each principal is granted only the specific secrets, keys, and operations its function requires, separate the ability to manage a secret from the ability to read it and the ability to use a key from the ability to export or delete it, and document the access policy in the KMP.
+**Description:** Configure the vault's access policy to grant each principal only the specific secrets, keys, and operations its function requires, separate managing a secret from reading it and using a key from exporting or deleting it, and document the access policy in the KMP.
 
 **Control Type:** Technical
 
@@ -2318,7 +2318,7 @@ Standing human access to a production vault is the assignment to eliminate first
 
 ### DA-3.11: Secrets Vault Network Security Hardening
 
-**Description:** A vault whose access policy is correct but whose management endpoint answers from the public internet has left an attacker free to attempt authentication continuously from anywhere. Place the vault behind a private endpoint and restrict its firewall to the networks and services with a reason to reach it, then disable the public path entirely so the private route is the only route rather than the preferred one. Network isolation here is defense in depth beneath the access policy, not a substitute for it.
+**Description:** A vault with a correct access policy but a management endpoint that answers from the public internet leaves an attacker free to attempt authentication continuously from anywhere. Place the vault behind a private endpoint and restrict its firewall to the networks and services with a reason to reach it. Then disable the public path entirely, so the private route is the only route rather than the preferred one. Here, network isolation is defense in depth beneath the access policy, not a substitute for it.
 
 **NIST Control Mapping:**
 
@@ -2387,7 +2387,7 @@ Sequencing matters more than difficulty here: the setting itself is a single tog
 
 ### DA-3.12: Secrets Vault Protection and Monitoring
 
-**Description:** The vault can be lost as completely by deletion as by compromise, and either loss takes with it the key material every encrypted store depends on. Enable the recovery window and purge protection that make deletion of the vault or its contents reversible for a defined period and resistant to an attacker or an operator acting alone, and monitor the vault service itself for the access patterns, configuration changes, and threat signals that indicate it is under attack. What is watched here is the vault infrastructure, not the behavior of the non-person entities consuming secrets from it.
+**Description:** The vault can be lost as completely by deletion as by compromise, and either loss takes with it the key material every encrypted store depends on. Enable the recovery window and purge protection that make deletion of the vault or its contents reversible for a defined period and resistant to an attacker or an operator acting alone. Additionally, monitor the vault service itself for the access patterns, configuration changes, and threat signals that indicate it is under attack. The scope here is the vault infrastructure, not the behavior of the non-person entities consuming secrets from it.
 
 **NIST Control Mapping:**
 
@@ -2457,7 +2457,7 @@ Alerts are correlated in the Operate pillar's monitoring rather than in a detect
 
 ### DA-3.13: Key Management Plan (KMP)
 
-**Description:** The Key Management Plan (KMP) is the governing plan-type deliverable for this capability and the destination for the cryptographic determinations made across the Data domain and beyond it. Approved algorithm baselines and exception paths, key ownership and hierarchy decisions, rotation cadences, escrow and recovery procedures, certificate and revocation policy, and the vault tier and access arrangements each record their determinations in this single authoritative document rather than leaving them in the outcome that produced them. It is the artifact an assessor reads to understand how the program manages cryptography, and the reference every outcome citing "the KMP" resolves to, Remote Access Key Management, the zone-signing key material Trusted DNS Service depends on, the Application and Artificial Intelligence domains' artifact-signing key arrangements, and the Operate pillar's Backup Encryption Key Lifecycle Management among them.
+**Description:** The Key Management Plan (KMP) is the governing plan-type deliverable for this capability and the destination for the cryptographic determinations made across the Data domain and beyond it. Approved algorithm baselines and exception paths, key ownership and hierarchy decisions, rotation cadences, escrow and recovery procedures, certificate and revocation policy, and vault tier and access arrangements all record their determinations in this single authoritative document rather than in the outcomes that produced them. It is the artifact an assessor reads to understand how the program manages cryptography, and the reference every outcome citing "the KMP" resolves to. Those outcomes include Remote Access Key Management, the zone-signing key material Trusted DNS Service depends on, the Application and Artificial Intelligence domains' artifact-signing key arrangements, and the Operate pillar's Backup Encryption Key Lifecycle Management.
 
 **NIST Control Mapping:**
 

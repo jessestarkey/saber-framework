@@ -1,14 +1,14 @@
 # DE: Detection
 
-Detect converts the Protect pillar's defensive posture into active situational awareness by collecting telemetry and surfacing indicators of compromise as they emerge. The domain spans intelligent detection systems, comprehensive logging, and the SIEM platform that ties them together. Intelligent detection systems provide the analytic layer, including platform-native and correlated detection, XDR, adversary emulation and detection validation, enterprise threat hunting, deception technology, user and entity behavior analytics, network and OT intrusion detection, and identity threat detection. Comprehensive logging establishes the underlying evidence base across infrastructure, identity, application, network, and OT or legacy sources so that detections rest on complete and consistent data. The SIEM platform centralizes that data, applies correlation and detection rules, and enforces retention and time synchronization so events can be reconstructed accurately. Together these capabilities ensure that anomalies are seen early, attributed to the right entities, and preserved for the response actions that follow.
+Detection turns the Protect pillar's defensive posture into active situational awareness by collecting telemetry and surfacing indicators of compromise as they emerge. The domain spans intelligent detection systems, comprehensive logging, and the SIEM platform that ties them together. First, intelligent detection systems provide the analytic layer. This includes platform-native and correlated detection, XDR, adversary emulation and detection validation, threat hunting, deception technology, user and entity behavior analytics, network and OT intrusion detection, and identity threat detection. Second, comprehensive logging establishes the underlying evidence base across infrastructure, identity, application, network, and OT or legacy sources, so that detections rest on complete and consistent data. Third, the SIEM platform centralizes that data, applies correlation and detection rules, and enforces retention and time synchronization so events can be reconstructed accurately. Together, these capabilities ensure that anomalies are seen early, attributed to the right entities, and preserved for the response actions that follow.
 
 ## DE-1: Intelligent Detection Systems
 
-Intelligent Detection Systems is the analytic layer the Detection domain's opening names: the platforms, the detection content, and the analyst practice that convert collected telemetry into findings a responder can act on. It spans the detection services the program's own platforms already provide, the adversary emulation that proves those detections actually fire, cross-source correlation and threat intelligence enrichment, hypothesis-driven hunting, deception, behavioral analytics over users and entities, network and OT intrusion detection, and identity threat detection. What this capability owns is the analysis and the content behind it; the evidence base those analytics read is Comprehensive Logging's subject, and the platform they execute on is SIEM Platform's.
+Intelligent Detection Systems is the analytic layer named in the Detection domain's opening. It covers the platforms, detection content, and analyst practice that turn collected telemetry into findings a responder can act on. Its scope spans the detection services the program's own platforms already provide, the adversary emulation that proves those detections actually fire, cross-source correlation and threat intelligence enrichment, hypothesis-driven hunting, deception, behavioral analytics over users and entities, network and OT intrusion detection, and identity threat detection. This capability owns the analysis and the content behind it. However, the evidence those analytics read belongs to Comprehensive Logging, and the platform they run on belongs to SIEM Platform.
 
 ### DE-1.1: Platform-Native Threat Detection
 
-**Description:** Every cloud platform, operating system, and managed service the program runs on ships with a detection service its provider already operates and updates, and a program that leaves those services switched off is paying for detection it never turned on. Enable the native detection services across the program's accounts, subscriptions, and platforms, tune their findings against the environment they are watching, assess what they do and do not cover against the techniques the program expects to face, close the gaps that assessment exposes, and hold the resulting alert stream to a quality analysts will still read six months in. This outcome establishes the detection floor the rest of the capability builds on rather than the correlation and analytics layered above it.
+**Description:** Every cloud platform, operating system, and managed service the program runs on ships with a detection service its provider already operates and updates, so a program that leaves those services switched off is paying for detection it never turned on. Enable the native detection services across the program's accounts, subscriptions, and platforms, and tune their findings against the environment they are watching. Then assess what they do and do not cover against the techniques the program expects to face, close the gaps that assessment exposes, and hold the resulting alert stream to a quality analysts will still read six months in. This outcome establishes the detection floor the rest of the capability builds on, rather than the correlation and analytics layered above it.
 
 **NIST Control Mapping:**
 
@@ -145,7 +145,7 @@ It carries no independent control citation, presenting the coverage the outcome'
 
 ### DE-1.2: Adversary Emulation and Detection Validation
 
-**Description:** A detection rule that has never fired against the technique it was written for is an assumption, and the program finds out which of its assumptions were wrong either in an exercise it designed or in an intrusion it did not. Field a breach and attack simulation platform that executes known techniques continuously against the fielded environment, run scoped adversary emulation campaigns that reproduce the tradecraft of the actors the program's threat model names, coordinate the purple team sessions in which emulators and defenders work the same timeline together, and carry every detection failure the exercises expose through to a fixed detection rather than a report. Success here is measured in detections that fired, not in techniques that were run, and a finding that cannot be closed within the program's remediation timeframes is carried as a POA&M item through the Manage pillar rather than left to age inside an exercise report.
+**Description:** A detection rule that has never fired against the technique it was written for is an assumption, and the program learns which of its assumptions were wrong either in an exercise it designed or in an intrusion it did not. Field a breach and attack simulation platform that executes known techniques continuously against the fielded environment, and run scoped adversary emulation campaigns that reproduce the tradecraft of the actors the program's threat model names. Additionally, coordinate the purple team sessions in which emulators and defenders work the same timeline together, and carry every detection failure the exercises expose through to a fixed detection rather than a report. Success is measured in detections that fired, not in techniques that were run, and a finding that cannot be closed within the program's remediation timeframes is carried as a POA&M item through the Manage pillar rather than left to age inside an exercise report.
 
 **NIST Control Mapping:**
 
@@ -260,7 +260,7 @@ Results feed the sibling Platform-Native Threat Detection outcome's coverage rev
 
 ### DE-1.3: Correlated Threat Detection and Analytics
 
-**Description:** An intrusion presents itself to each single-source detector as one unremarkable event, a login here, a process there, a connection somewhere else, and it is only when those events are read against each other and against what is known about the actor that they become a campaign. Bring the program's security telemetry into one analytic surface, stand up the unified detection and correlation platform that reasons across it, author the custom detection content the program's own environment and threat model require, attach threat intelligence context to alerts as they are raised, manage the indicator lifecycle that feeds every detection platform, and deploy all of that content through a version-controlled pipeline rather than a console. This outcome owns the correlation analytics and the detection content; the platform they execute on and its retention, integrity, and time-synchronization mechanics belong to the sibling SIEM Platform capability.
+**Description:** An intrusion presents itself to each single-source detector as one unremarkable event, such as a login here, a process there, or a connection somewhere else, and those events become a campaign only when read against each other and against what is known about the actor. Bring the program's security telemetry into one analytic surface, stand up the unified detection and correlation platform that reasons across it, and author the custom detection content the program's own environment and threat model require. Additionally, attach threat intelligence context to alerts as they are raised, manage the indicator lifecycle that feeds every detection platform, and deploy all of that content through a version-controlled pipeline rather than a console. This outcome owns the correlation analytics and the detection content, while the platform they execute on and its retention, integrity, and time-synchronization mechanics belong to the sibling SIEM Platform capability.
 
 **NIST Control Mapping:**
 
@@ -423,7 +423,7 @@ What it buys is the ability to answer why a detection stopped firing, a question
 
 ### DE-1.4: Enterprise Threat Hunting Program
 
-**Description:** Hunting begins from the opposite premise to detection engineering, that an adversary is already present and has by definition evaded everything the program built to catch it, and it looks for what that adversary would have had to do rather than for what a rule was written to match. Establish the standing hunt capability: develop and prioritize testable hypotheses from threat intelligence, observed tradecraft, and the program's own architecture, execute them across the full breadth of centralized telemetry rather than any single source, and convert what the hunts find into durable detection content so the same tradecraft is caught automatically the next time. A hunt that ends in a report and not a rule has bought the program one lookback and nothing more.
+**Description:** Hunting starts from the opposite premise to detection engineering, namely that an adversary is already present and has by definition evaded everything the program built to catch it, so it looks for what that adversary would have had to do rather than for what a rule was written to match. Establish the standing hunt capability by developing and prioritizing testable hypotheses from threat intelligence, observed tradecraft, and the program's own architecture, and then executing them across the full breadth of centralized telemetry rather than any single source. Finally, convert what the hunts find into durable detection content so the same tradecraft is caught automatically the next time. A hunt that ends in a report and not a rule has bought the program one lookback and nothing more.
 
 **NIST Control Mapping:**
 
@@ -516,7 +516,7 @@ It is not tagged Automate: the conversion is an analyst's judgment about what ge
 
 ### DE-1.5: Deception Technology
 
-**Description:** A decoy has no legitimate user, no business process behind it, and no reason for anyone to touch it, which makes any interaction with one a finding rather than a signal to be scored against a baseline. Plant credentials, tokens, and accounts that exist only to be stolen, stand up decoy hosts and services that look like the targets an intruder would move toward next, and route every trigger straight to investigation as a high-confidence event. The value of this outcome is precision: it detects the adversary who has already defeated the program's signature and behavioral detection, and it does so without the false-positive cost every other detection in this capability pays.
+**Description:** A decoy has no legitimate user, no business process behind it, and no reason for anyone to touch it, so any interaction with one is a finding rather than a signal to be scored against a baseline. Plant credentials, tokens, and accounts that exist only to be stolen, stand up decoy hosts and services that look like the targets an intruder would move toward next, and route every trigger straight to investigation as a high-confidence event. The value of this outcome is precision. It detects the adversary who has already defeated the program's signature and behavioral detection, and it does so without the false-positive cost every other detection in this capability pays.
 
 **NIST Control Mapping:**
 
@@ -534,7 +534,7 @@ It is not tagged Automate: the conversion is an analyst's judgment about what ge
 - **Directory/Platform Core Infrastructure, Application and Service Account Identity, Object/File Storage, Device/Workstation:** Honeytoken and Canary Credential Deployment plants across all four, reaching the directory, the service-account population, the file shares and documents an intruder searches, and the endpoints those artifacts are seeded on.
 - **Segmentation Policy:** Decoy System/Honeypot Deployment depends on it for the isolation that keeps a compromised decoy from leading anywhere.
 
-**Security Impact:** Low against the framework's own definition, this outcome strengthening defense in depth with the highest signal fidelity in the capability rather than closing a gap the other detection outcomes leave uncovered; its activities are correspondingly Level 3.
+**Security Impact:** Low against the framework's own definition, because this outcome strengthens defense in depth with the highest signal fidelity in the capability rather than closing a gap the other detection outcomes leave uncovered. Its activities are correspondingly Level 3.
 
 #### DE-1.5.1: Honeytoken and Canary Credential Deployment
 
@@ -608,7 +608,7 @@ The handoff runs to the Operate pillar's Response domain, which owns the inciden
 
 ### DE-1.6: User/Entity Behavior Analytics (UEBA) / Insider Threat Detection
 
-**Description:** The hardest activity to detect is an authorized account doing authorized things at an unusual scale, hour, or scope, because no signature describes it and every individual action is permitted. Build the technical detection layer of the insider threat program the PSO owns, and the behavioral analytics that serve it: profile what normal looks like for each person and each non-person account against its own history and its peer group, alert and score when behavior departs from that profile, and correlate those behavioral signals with the other indicators the insider threat function receives into an investigation the program can act on. This is the enterprise behavioral layer across the whole account population and workforce, not a view of any single data class or system, and because monitoring individuals is a policy decision before it is a tooling decision, settle the monitored population, the retention of the behavioral record, and who may view an individual's score with the PSO and program counsel before the platform is configured.
+**Description:** The hardest activity to detect is an authorized account doing authorized things at an unusual scale, hour, or scope, because no signature describes it and every individual action is permitted. Build the behavioral analytics that form the technical detection layer of the insider threat program the PSO owns, profiling what normal looks like for each person and non-person account against its own history and peer group, and alerting and scoring when behavior departs from that profile. Correlate those behavioral signals with the other indicators the insider threat function receives into an investigation the program can act on, as an enterprise layer across the whole account population and workforce rather than a view of any single data class or system. Since monitoring individuals is a policy decision before it is a tooling decision, settle the monitored population, the retention of the behavioral record, and who may view an individual's score with the PSO and program counsel before the platform is configured.
 
 **NIST Control Mapping:**
 
@@ -703,7 +703,7 @@ What may be collected about an individual, who may see it, and what standard sub
 
 ### DE-1.7: Network/OT Intrusion and Anomaly Detection
 
-**Description:** The traffic that never crosses a cloud-native firewall is the traffic an intrusion moves through once it is inside, and on the on-premises and internal paths that firewall tier does not sit in front of the program needs sensors of its own. Deploy the network intrusion detection sensor fleet across those paths and operate it as a detection rather than an enforcement capability, bring the OT and legacy anomaly signal the Protect pillar already produces onto the enterprise detection surface so a process-network deviation can be read against IT-side activity, and define the workflow by which the anomalies both sources raise are triaged and escalated. Detection is the whole of the mandate here: nothing in this outcome sits in a traffic path or acts on a device.
+**Description:** The traffic that never crosses a cloud-native firewall is the traffic an intrusion moves through once it is inside, so the on-premises and internal paths that firewall tier does not sit in front of need sensors of their own. Deploy the network intrusion detection sensor fleet across those paths and operate it as a detection rather than an enforcement capability. Additionally, bring the OT and legacy anomaly signal the Protect pillar already produces onto the enterprise detection surface so a process-network deviation can be read against IT-side activity, and define the workflow by which the anomalies both sources raise are triaged and escalated. Detection is the whole of the mandate here, since nothing in this outcome sits in a traffic path or acts on a device.
 
 **NIST Control Mapping:**
 
@@ -773,7 +773,7 @@ It is Level 2 because the mandatory OT detection floor is met by the passive mon
 
 #### DE-1.7.3: Anomaly Alert Triage and Escalation Workflow
 
-**Description:** Define the workflow that triages each network and OT anomaly, naming the network and control engineers who must participate in adjudicating one, the evidence collected at triage rather than at escalation, and the criteria that promote a triaged anomaly to an incident, and document the triage workflow and promotion criteria in the IRP.
+**Description:** Define the triage workflow for network and OT anomalies, naming the network and control engineers who must help adjudicate each one, the evidence collected at triage rather than at escalation, and the criteria that promote a triaged anomaly to an incident, and document the triage workflow and promotion criteria in the IRP.
 
 **Control Type:** Process
 
@@ -797,7 +797,7 @@ Escalation hands the confirmed anomaly to the Operate pillar's Response domain, 
 
 ### DE-1.8: Identity Threat Detection
 
-**Description:** Identity is where an intrusion becomes durable, because a stolen credential outlives the malware that took it and a granted entitlement outlives the session that abused it, and the evidence of both is spread across authentication, directory, and cloud-entitlement records that nobody reads in their native form. Analyze the identity audit record, monitor authentication activity for the sign-in patterns that indicate credential abuse, identify the accounts showing compromise indications, extend that view to the cloud infrastructure entitlement layer, integrate the whole of it into the program's correlation surface, and express the resulting identity posture as a score the program can track over time. This outcome is the analysis and alerting layer over identity events; the generation of those events belongs to the sibling Comprehensive Logging capability.
+**Description:** Identity is where an intrusion becomes durable, because a stolen credential outlives the malware that took it and a granted entitlement outlives the session that abused it. Analyze the identity audit record, where the evidence of both is spread across authentication, directory, and cloud-entitlement records nobody reads in their native form, and monitor authentication activity for the sign-in patterns that indicate credential abuse. Additionally, identify the accounts showing compromise indications, extend that view to the cloud infrastructure entitlement layer, integrate all of it into the program's correlation surface, and express the resulting identity posture as a score the program can track over time. This outcome is the analysis and alerting layer over identity events, while the generation of those events belongs to the sibling Comprehensive Logging capability.
 
 **NIST Control Mapping:**
 
@@ -936,7 +936,7 @@ An integration that lands identity events under an identifier the endpoint and n
 
 #### DE-1.8.6: Cloud Infrastructure Identity Threat Monitoring
 
-**Description:** Extend identity threat detection to the cloud infrastructure entitlement layer, monitoring the role assumptions, cross-account and cross-tenant grants, entitlement escalations, and access-key usage that a cloud identity compromise expresses itself through rather than through an interactive sign-in.
+**Description:** Extend identity threat detection to the cloud infrastructure entitlement layer, monitoring the role assumptions, cross-account and cross-tenant grants, entitlement escalations, and access-key usage, since a cloud identity compromise shows itself there rather than through an interactive sign-in.
 
 **Control Type:** Technical
 
@@ -984,7 +984,7 @@ The trend is what makes the score worth computing, since an absolute posture num
 
 ### DE-1.9: User Activity Monitoring
 
-**Description:** Classified systems are monitored at the level of what each user actually does on them, because an insider is authorized for everything they touch until the moment they move it somewhere it does not belong. Deploy user activity monitoring on every endpoint of the program's classified systems, capturing the keystroke, screen, file, and removable-media activity the monitoring policy defines from the moment the system starts, define the triggers that bring captured activity to review and who may review it, and refer what review substantiates to the insider threat program the PSO owns. For national security systems this is the user activity monitoring CNSSD 504 requires, and it is distinct from the sibling User/Entity Behavior Analytics (UEBA) / Insider Threat Detection, which scores behavior across the account population rather than capturing what a user did.
+**Description:** Classified systems are monitored at the level of what each user actually does on them, because an insider is authorized for everything they touch until the moment they move it somewhere it does not belong. Deploy user activity monitoring on every endpoint of the program's classified systems, capturing from system start the keystroke, screen, file, and removable-media activity the monitoring policy defines. Define the triggers that bring captured activity to review and who may review it, and refer what review substantiates to the insider threat program the PSO owns. For national security systems this is the user activity monitoring CNSSD 504 requires, and it is distinct from the sibling User/Entity Behavior Analytics (UEBA) / Insider Threat Detection, which scores behavior across the account population rather than capturing what a user did.
 
 **NIST Control Mapping:**
 
@@ -1067,11 +1067,11 @@ The trend is what makes the score worth computing, since an absolute posture num
 
 ## DE-2: Comprehensive Logging
 
-No detection is better than the record it reads, and that record either existed at the moment the event occurred or it did not. Comprehensive Logging is where those records come into being: it sets what each class of source in the program's estate emits, verifies that every instance of that class is actually emitting it, and translates the sources speaking nothing the enterprise understands into a schema that it does. The capability is organized by source class rather than by event type, spanning the infrastructure control plane and identity estate; the data services and, above them, the container and orchestration platform that schedules the workloads reaching those services; the application and API tier; the hosts and endpoints it runs on and the edge-attack-surface it runs behind; the network fabric between all of it; and the OT and legacy equipment that predates all of it; what it generates is what the sibling Intelligent Detection Systems capability's analytics run against and what the sibling SIEM Platform capability centralizes, protects, and retains.
+No detection is better than the record it reads, and that record either existed when the event occurred or it did not. Comprehensive Logging is where those records come into being. It sets what each class of source in the program's estate emits, verifies that every instance of that class is actually emitting it, and translates sources the enterprise cannot read into a schema it can. The capability is organized by source class rather than by event type. It spans the infrastructure control plane and identity estate, the data services and the container and orchestration platform above them, the application and API tier, the hosts and endpoints it runs on, the edge attack surface it runs behind, the network fabric between all of it, and the OT and legacy equipment that predates all of it. What it generates is what the sibling Intelligent Detection Systems capability's analytics run against, and what the sibling SIEM Platform capability centralizes, protects, and retains.
 
 ### DE-2.1: Infrastructure and Identity Logging
 
-**Description:** The control plane is where an intrusion does its most consequential work, since a change made there reaches every resource beneath it, and the identity estate is where the access to make that change was granted in the first place. Centralize the control-plane activity records from every cloud account, subscription, tenant, and management platform the program operates, capture the authentication and account-lifecycle events the identity estate produces, hold identity records long enough to cover the program's investigation window, and enforce that no account or tenant joins the estate without its logging already on. These are the two record classes a compromise is reconstructed from first, and the ones whose absence is discovered only once the reconstruction is attempted.
+**Description:** The control plane is where an intrusion does its most consequential work, since a change made there reaches every resource beneath it, and the identity estate is where the access to make that change was granted in the first place. Centralize the control-plane activity records from every cloud account, subscription, tenant, and management platform the program operates, and capture the authentication and account-lifecycle events the identity estate produces. Hold identity records long enough to cover the program's investigation window, and enforce that no account or tenant joins the estate without its logging already on. These are the two record classes a compromise is reconstructed from first, and their absence is discovered only once the reconstruction is attempted.
 
 **NIST Control Mapping:**
 
@@ -1235,7 +1235,7 @@ Cost is recurring rather than one-time because extension is normally purchased a
 
 ### DE-2.2: Data Service Logging
 
-**Description:** Beneath the control plane sits the layer where data is actually read, written, and taken: the storage accounts, relational and NoSQL engines, secrets vaults, and the message, analytics, and pipeline services built around them. Turn on the data-plane audit stream each of those services offers, since on almost every one it is off by default and costs money to enable, and extend the same treatment to the log storage destination holding the records themselves. Deploy the settings as code rather than by hand, and check continuously that a service created yesterday emits what its class is required to emit.
+**Description:** Beneath the control plane sits the layer where data is actually read, written, and taken, namely the storage accounts, relational and NoSQL engines, and secrets vaults, along with the message, analytics, and pipeline services built around them. Turn on the data-plane audit stream each of those services offers, since on almost every one it is off by default and costs money to enable, and extend the same treatment to the log storage destination holding the records themselves. Deploy the settings as code rather than by hand, and check continuously that a service created yesterday emits what its class is required to emit.
 
 **NIST Control Mapping:**
 
@@ -1446,7 +1446,7 @@ What this check can establish is that the setting is present and pointed somewhe
 
 ### DE-2.3: Container and Orchestration Platform Logging
 
-**Description:** The container platform scheduling the program's workloads runs a control plane of its own, distinct from the cloud or on-premises control plane beneath it and from the data services beside it: the cluster API server that admits and dispatches every workload, the container runtime executing it, and the image supply the workload is built from. Enable the audit stream each of those layers offers, since a cluster's default policy records almost nothing meaningful and a registry's event history is easy to treat as a build concern rather than a security record. Deploy the settings as code rather than by hand, and check continuously that a cluster or registry created yesterday emits what its class is required to emit.
+**Description:** The container platform scheduling the program's workloads runs a control plane of its own, distinct from the cloud or on-premises control plane beneath it and from the data services beside it. That control plane consists of the cluster API server that admits and dispatches every workload, the container runtime executing it, and the image supply the workload is built from. Enable the audit stream each of those layers offers, since a cluster's default policy records almost nothing meaningful and a registry's event history is easy to treat as a build concern rather than a security record. Deploy the settings as code rather than by hand, and check continuously that a cluster or registry created yesterday emits what its class is required to emit.
 
 **NIST Control Mapping:**
 
@@ -1588,7 +1588,7 @@ What this check can establish is that the setting is present and pointed somewhe
 
 ### DE-2.4: Application/API Logging
 
-**Description:** An application knows things about a request that no layer beneath it can see: which authenticated principal the session belonged to, which authorization decision was made, and which business transaction the request completed. Instrument the program's web applications, APIs, serverless functions, workflows, and agentic tool-calling loops to emit that knowledge as structured records, fix the schema every one of those records must conform to, and correlate the application performance telemetry those services already produce against the same request identifiers. The record format is as much of the deliverable as the record itself, because a log nothing can parse is a log nothing will read.
+**Description:** An application knows things about a request that no layer beneath it can see, such as which authenticated principal the session belonged to, which authorization decision was made, and which business transaction the request completed. Instrument the program's web applications, APIs, serverless functions, workflows, and agentic tool-calling loops to emit that knowledge as structured records, and fix the schema every one of those records must conform to. Additionally, correlate the application performance telemetry those services already produce against the same request identifiers. The record format is as much of the deliverable as the record itself, because a log nothing can parse is a log nothing will read.
 
 **NIST Control Mapping:**
 
@@ -1770,7 +1770,7 @@ The events named are the ones only the application can observe: an authorization
 
 #### DE-2.4.8: Agentic AI Tool-Call and Action Logging
 
-**Description:** Instrument each agentic tool-calling loop to emit a structured record of every tool call and action it takes, timestamp, tool called, parameters, result, agent session identifier, and, where applicable, the session termination reason.
+**Description:** Instrument each agentic tool-calling loop to emit a structured record of every tool call and action it takes, carrying the timestamp, tool called, parameters, result, agent session identifier, and, where applicable, the session termination reason.
 
 **Control Type:** Technical
 
@@ -1794,7 +1794,7 @@ This record set is what the Response domain's AI/ML Incident Runbook Development
 
 ### DE-2.5: Host and Endpoint Logging
 
-**Description:** The operating system beneath a workload sees things no application or network record can: the process that spawned an action, the account that ran it, and the security agent watching the host for both. Deploy log-collection and endpoint-protection agents across the program's virtual machines and compute hosts under an audit policy tuned to what host-based detection content depends on, capturing the logon, privilege-use, process-creation, and object-access events each operating system produces alongside the detections its endpoint protection agent makes. What is generated here is the host's own record of what ran on it, a vantage point no layer above the operating system can reconstruct after the fact.
+**Description:** The operating system beneath a workload sees things no application or network record can, namely the process that spawned an action, the account that ran it, and the security agent watching the host for both. Deploy log-collection and endpoint-protection agents across the program's virtual machines and compute hosts under an audit policy tuned to what host-based detection content depends on. Capture the logon, privilege-use, process-creation, and object-access events each operating system produces, alongside the detections its endpoint protection agent makes. The result is the host's own record of what ran on it, which no layer above the operating system can reconstruct after the fact.
 
 **NIST Control Mapping:**
 
@@ -1902,7 +1902,7 @@ Agent health and tamper events are worth forwarding above the detections themsel
 
 ### DE-2.6: Edge-Attack-Surface Logging
 
-**Description:** The protective tier standing in front of an application sees the traffic it rejected before a request ever reached the application it was defending, and the attack classes a signature-matching rule set alone does not catch. Capture the web application firewall's evaluated requests, the application-layer attack attempts the edge tier observes beyond the WAF's own rule matches, and the abuse signals the program's API tier records. What is generated here is the edge's own record of what it turned away and what got through anyway, a vantage point no application record can provide on its own, since a rejected request never reaches the application to be logged there.
+**Description:** The protective tier standing in front of an application sees the traffic it rejected before a request ever reached the application it was defending, and the attack classes a signature-matching rule set alone does not catch. Capture the web application firewall's evaluated requests, the application-layer attack attempts the edge tier observes beyond the WAF's own rule matches, and the abuse signals the program's API tier records. The result is the edge's own record of what it turned away and what got through anyway. No application record can provide that view on its own, since a rejected request never reaches the application to be logged there.
 
 **NIST Control Mapping:**
 
@@ -1995,7 +1995,7 @@ Repeated authorization failures attributable to one caller are the highest-value
 
 ### DE-2.7: Network Security Logging
 
-**Description:** Every intrusion has to move, and movement leaves a record on the fabric it crossed whether or not anything on either end of the connection was instrumented. Collect the flow records, firewall allow and deny events, and resolver query logs the program's network estate produces, stitch the records describing a single connection into one coherent account of it, and derive the conversation-level analytics that make a record set of this size usable. What is owned here is the production of those records, not the detection performed over them.
+**Description:** Every intrusion has to move, and movement leaves a record on the fabric it crossed whether or not anything on either end of the connection was instrumented. Collect the flow records, firewall allow and deny events, and resolver query logs the program's network estate produces, stitch the records describing a single connection into one coherent account of it, and derive the conversation-level analytics that make a record set of this size usable. This outcome owns the production of those records, not the detection performed over them.
 
 **NIST Control Mapping:**
 
@@ -2135,7 +2135,7 @@ It stops deliberately at describing what is normal, the decision about what is m
 
 ### DE-2.8: OT/Legacy Telemetry Ingestion and Normalization
 
-**Description:** A programmable logic controller emits no audit record, a serial console emits a character stream, and a proprietary historian emits a format its vendor never documented, so on this estate the record has to be manufactured from outside rather than requested from within. Capture the process-network protocol telemetry from taps and span ports that place nothing on the segment, translate the output legacy IT systems produce in formats the enterprise pipeline cannot read, and map both onto the common schema the correlation surface expects. Nothing in this outcome writes to, polls, or otherwise reaches a controller.
+**Description:** A programmable logic controller emits no audit record, a serial console emits a character stream, and a proprietary historian emits a format its vendor never documented. On this estate, therefore, the record has to be manufactured from outside rather than requested from within. Capture the process-network protocol telemetry from taps and span ports that place nothing on the segment, translate the output legacy IT systems produce in formats the enterprise pipeline cannot read, and map both onto the common schema the correlation surface expects. Nothing in this outcome writes to, polls, or otherwise reaches a controller.
 
 **NIST Control Mapping:**
 
@@ -2228,11 +2228,11 @@ Its applicability is narrower than the outcome's other two activities, reaching 
 
 ## DE-3: SIEM Platform
 
-Every detection rule and every log source in this domain rests on something underneath them that is already collecting, still holding what it collected, and unaltered since it arrived. SIEM Platform is that substrate: the aggregation platform and its source connections, the retention tiers and periods the program's investigation window requires, the tamper-evidence and duty separation that make a retained record worth reading, and the time discipline without which records drawn from different systems cannot be placed in order. What it owns is platform mechanics rather than detection content, which is why the sibling Intelligent Detection Systems and Comprehensive Logging capabilities each defer retention, audit-log integrity, cross-repository correlation, and time synchronization to this capability by name instead of solving them locally.
+Every detection rule and log source in this domain rests on a platform that is already collecting, still holding what it collected, and unaltered since that data arrived. SIEM Platform is that foundation. It covers the aggregation platform and its source connections, the retention tiers and periods the program's investigation window requires, and the tamper-evidence and duty separation that make a retained record worth reading. It also covers the time discipline without which records from different systems cannot be placed in order. This capability owns platform mechanics rather than detection content. For this reason, the sibling Intelligent Detection Systems and Comprehensive Logging capabilities each defer retention, audit-log integrity, cross-repository correlation, and time synchronization to it by name instead of solving them locally.
 
 ### DE-3.1: SIEM Capabilities
 
-**Description:** A program that has centralized its telemetry but connected only half of it, or connected all of it and written no rules over it, has bought storage rather than detection. Stand up the platform, connect each source class the sibling Comprehensive Logging capability generates, configure the correlation and alerting engine that reads across those sources into one time-ordered trail, automate the actions a matched rule triggers, present the result on the views the security organization actually works from, and integrate the platform's AI-assisted analysis where it reduces triage load rather than creating a second queue nobody reads. What is built here is the machinery; the detection content it executes belongs to the sibling Intelligent Detection Systems capability.
+**Description:** A program that has centralized its telemetry but connected only half of it, or connected all of it and written no rules over it, has bought storage rather than detection. Stand up the platform, connect each source class the sibling Comprehensive Logging capability generates, and configure the correlation and alerting engine that reads across those sources into one time-ordered trail. Additionally, automate the actions a matched rule triggers, present the result on the views the security organization actually works from, and integrate the platform's AI-assisted analysis where it reduces triage load rather than creating a second queue nobody reads. This outcome builds the machinery, while the detection content it executes belongs to the sibling Intelligent Detection Systems capability.
 
 **NIST Control Mapping:**
 
@@ -2332,7 +2332,7 @@ It is not tagged Automate, the framework excluding generic configuration and def
 
 #### DE-3.1.4: Response Action Automation
 
-**Description:** Enable the response actions a matched rule may take on its own, covering enrichment, ticket creation, tagging, suppression, and notification, and bound explicitly which of them are permitted to fire before an analyst has read the alert.
+**Description:** Enable the response actions a matched rule may take on its own, covering enrichment, ticket creation, tagging, suppression, and notification, and explicitly bound which of them may fire before an analyst has read the alert.
 
 **Control Type:** Technical
 
@@ -2380,7 +2380,7 @@ The ingestion-health view is the one that earns its place fastest, because it ma
 
 #### DE-3.1.6: AI-Powered Analysis Integration
 
-**Description:** Integrate the platform's AI-assisted analysis into the triage path, scoping what it may summarize, correlate, and recommend, and requiring that every assertion it makes is traceable to the underlying records before an analyst acts on it.
+**Description:** Integrate the platform's AI-assisted analysis into the triage path, scoping what it may summarize, correlate, and recommend, and require every assertion it makes to be traceable to the underlying records before an analyst acts on it.
 
 **Control Type:** Technical
 
@@ -2404,7 +2404,7 @@ Where the assistant is a model the program hosts rather than a feature the platf
 
 ### DE-3.2: Log Retention Strategy
 
-**Description:** Records cost money every day they are held and are worth nothing on the day an investigation asks for one that was already deleted, and retention is where those two facts get reconciled deliberately rather than by whatever the platform's default was. Decide how long each record class must remain queryable, move records between hot, cold, and archive tiers as they age, forward to the downstream systems that need their own copy without letting the forwarded copy become the only one, and hold alerts and detection results on a clock of their own rather than the raw telemetry's. The periods themselves are AO-facing determinations and belong in the CMP alongside the program's other configuration decisions.
+**Description:** Records cost money every day they are held and are worth nothing on the day an investigation asks for one already deleted, and retention is where the program reconciles those two facts deliberately rather than by whatever the platform's default was. Decide how long each record class must remain queryable, and move records between hot, cold, and archive tiers as they age. Additionally, forward to the downstream systems that need their own copy without letting the forwarded copy become the only one, and hold alerts and detection results on a clock of their own rather than the raw telemetry's. The periods themselves are AO-facing determinations and belong in the CMP alongside the program's other configuration decisions.
 
 **NIST Control Mapping:**
 
@@ -2523,7 +2523,7 @@ Incident case records are retained on the terms this pillar's Response domain se
 
 ### DE-3.3: Audit Log Integrity Protection
 
-**Description:** An audit record answers a question only if nobody with a reason to lie could have changed it first, and the party best placed to change it is an administrator of the system that holds it. Lock the centralized store so records can be neither modified nor deleted before their retention period expires, separate administration of the logging platform from administration of the systems it audits, and alert when the logging function itself fails, fills, or falls silent at a source that should still be reporting. These protections are applied at the destination the program's records converge on, which is the one place an adversary or an insider can reach in order to change the record everywhere at once.
+**Description:** An audit record answers a question only if nobody with a reason to lie could have changed it first, and the party best placed to change it is an administrator of the system that holds it. Lock the centralized store so records can be neither modified nor deleted before their retention period expires, and separate administration of the logging platform from administration of the systems it audits. Additionally, alert when the logging function itself fails, fills, or falls silent at a source that should still be reporting. These protections apply at the destination the program's records converge on, because that is the one place an adversary or an insider can reach to change the record everywhere at once.
 
 **NIST Control Mapping:**
 
@@ -2616,7 +2616,7 @@ Every connection the sibling SIEM Capabilities outcome's Data Source Connections
 
 ### DE-3.4: Time Synchronization
 
-**Description:** Two records of one event, drawn from two systems whose clocks differ by four minutes, describe two events, and no correlation rule written over them will ever conclude otherwise. Discipline every clock in the estate against a common authoritative source, operate the program's own time service where an external one cannot be reached or accredited, hold timestamps to a single format and granularity as records are written, and watch for the drift that returns quietly whenever a host loses its synchronization path. Without this outcome the platform's time ordering exists but means nothing, and the audit trail it produces cannot support the reconstruction it was retained for.
+**Description:** Two records of one event, drawn from two systems whose clocks differ by four minutes, describe two events, and no correlation rule written over them will ever conclude otherwise. Discipline every clock in the estate against a common authoritative source, and operate the program's own time service where an external one cannot be reached or accredited. Additionally, hold timestamps to a single format and granularity as records are written, and watch for the drift that returns quietly whenever a host loses its synchronization path. Without this outcome the platform's time ordering exists but means nothing, and the audit trail it produces cannot support the reconstruction it was retained for.
 
 **NIST Control Mapping:**
 

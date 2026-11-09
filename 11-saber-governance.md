@@ -1,14 +1,14 @@
 # GV: Governance
 
-Governance establishes the policies, organizational structures, and authorization artifacts that determine how the security program is designed and who is accountable for its decisions. It makes the technical choices in Protect and Operate traceable to a named authority rather than to implicit engineering convention. The domain spans five areas of scope. The security governance structure and policy and awareness capabilities define the policy hierarchy, roles and responsibilities, steering committee, and training that set expectations across the program. Third-party and supply chain governance extends that oversight to vendors and the software and hardware supply chain, including the supply chain risk management plan, and AI/ML governance adds a dedicated approval layer for AI/ML use cases, responsible AI principles, and a governance review board. Authorization management carries the program toward an Authorization to Operate, producing the Security Architecture and Design Document, the Security Implementation Plan, the System Security Plan, categorization, traceability matrix, and authorization package that an AO adjudicates. These capabilities fit together as one accountable line from policy through authorization.
+Governance establishes the policies, organizational structures, and authorization artifacts that determine how the security program is designed and who is accountable for its decisions. It makes the technical choices in Protect and Operate traceable to a named authority rather than to unwritten engineering convention. The domain spans five capabilities. First, the security governance structure and policy and awareness capabilities define the policy hierarchy, roles and responsibilities, steering committee, and training that set expectations across the program. Second, third-party and supply chain governance extends that oversight to vendors and to the software and hardware supply chain, including the supply chain risk management plan. Third, AI/ML governance adds a dedicated approval layer for AI/ML use cases, responsible AI principles, and a governance review board. Lastly, authorization management carries the program toward an Authorization to Operate. It produces the Security Architecture and Design Document, the Security Implementation Plan, the System Security Plan, the categorization, the traceability matrix, and the authorization package an AO adjudicates. Together, these capabilities form one accountable line from policy through authorization.
 
 ## GV-1: Security Governance Structure
 
-Security Governance Structure is where the program's authority is constituted rather than exercised. It establishes the tiered policy hierarchy that the family-level policy citations made throughout the Protect and Operate pillars resolve to, the security roles the program staffs and the letters that formally confer them, the governing body that adjudicates decisions no engineering team can settle on its own, and the zero trust maturity baseline and roadmap against which the Protect pillar's architecture is measured. Nothing in it is a technical control: what it produces is the authority under which the technical controls elsewhere are selected, resourced, and enforced. It is placed first in the domain because an assessor following any other outcome's mapping far enough arrives at a policy, a role, or a decision made here.
+Security Governance Structure is where the program's authority is constituted rather than exercised. It establishes the tiered policy hierarchy that the policy citations throughout the Protect and Operate pillars resolve to, as well as the security roles the program staffs and the letters that formally confer them. It also establishes the governing body that settles decisions no engineering team can settle alone, and the zero trust maturity baseline and roadmap against which the Protect pillar's architecture is measured. Nothing here is a technical control. Instead, it produces the authority under which technical controls elsewhere are selected, resourced, and enforced. It comes first in the domain because an assessor who follows any other outcome's mapping far enough arrives at a policy, a role, or a decision made here.
 
 ### GV-1.1: Security Policy Framework
 
-**Description:** A control citation that defers to the program's overarching policy is worth exactly as much as the document behind it. Establish the tiered policy, standard, and procedure structure that governs security documentation for the program, map each policy in that structure to the tailored control families it satisfies, and define the taxonomy and scope statements that fix which policy binds which system, enclave, and population. This is the top of the document tree every plan-type deliverable in the Protect and Operate pillars hangs beneath. What is recorded here remains design intent: the policy documents this outcome produces become evidence only through the separately maintained requirements traceability artifact and the SSP.
+**Description:** A control citation that defers to the program's overarching policy is worth exactly as much as the document behind it. Establish the tiered policy, standard, and procedure structure that governs the program's security documentation, which sits at the top of the document tree every plan-type deliverable in the Protect and Operate pillars hangs beneath. Map each policy in that structure to the tailored control families it satisfies, and define the taxonomy and scope statements that fix which policy binds which system, enclave, and population. What is recorded here remains design intent, since the policy documents this outcome produces become evidence only through the separately maintained requirements traceability artifact and the SSP.
 
 **NIST Control Mapping:**
 
@@ -102,7 +102,7 @@ This activity is what makes the breadth recorded in the outcome's Deployment Typ
 
 ### GV-1.2: Security Roles and Responsibilities
 
-**Description:** Security work that is everyone's responsibility is reliably no one's. Name the security functions the program requires, including the ISSO, ISSM, ISSE, SCA, and AO roles the program's authorization framework uses, state what each is accountable for and which decisions each may make on its own, and bind every named function to a specific position through a responsibility matrix that separates who performs the work from who approves it. Review the result on a cadence, since role structures decay through reorganization faster than any other governance artifact.
+**Description:** Security work that is everyone's responsibility is reliably no one's. Name the security functions the program requires, including the ISSO, ISSM, ISSE, SCA, and AO roles its authorization framework uses, and state what each is accountable for and which decisions each may make on its own. Then bind every named function to a specific position through a responsibility matrix that separates who performs the work from who approves it. Review the result on a cadence, since role structures decay through reorganization faster than any other governance artifact.
 
 **NIST Control Mapping:**
 
@@ -188,7 +188,7 @@ A gap that cannot be closed by reassignment, typically because the position no l
 
 ### GV-1.3: ISSO/ISSM Appointment Letters
 
-**Description:** Formal conferral is what turns a defined role into an accountability someone has accepted in writing. Issue signed appointment letters naming the individual, the role, the systems and boundary the appointment covers, the authority conferred, and the effective date, and maintain a register of every letter in force. Reissue and terminate letters on personnel change so that the register and the responsibility matrix never disagree about who currently holds a role. Letters in force are part of the Authorization Package Compilation the Authorization Management capability assembles.
+**Description:** Formal conferral is what turns a defined role into an accountability someone has accepted in writing. Issue signed appointment letters naming the individual, the role, the systems and boundary the appointment covers, the authority conferred, and the effective date, and maintain a register of every letter in force. Reissue and terminate letters on personnel change so that the register and the responsibility matrix never disagree about who currently holds a role. The letters in force are part of the Authorization Package Compilation the Authorization Management capability assembles.
 
 **NIST Control Mapping:**
 
@@ -202,11 +202,11 @@ A gap that cannot be closed by reassignment, typically because the position no l
 
 - **Compute, Storage/Database, Network Infrastructure, Identity Platform, Device/Workstation, Application/API, AI/ML System, OT/ICS Device:** the letters confer accountability over the systems themselves, so every component class the program fields falls under some appointment, and a class no letter reaches is a class with no named ISSO behind it.
 
-**Security Impact:** Moderate rather than High because the accountability itself is established by the sibling outcome and is independently visible in the responsibility matrix, leaving this outcome's own contribution the currency and provability of the record; its activities are nonetheless Level 1, since an authorization package without current appointment letters will not be accepted, which is a statement about ATO necessity rather than about posture significance.
+**Security Impact:** Moderate rather than High, because the accountability itself is established by the sibling outcome and is independently visible in the responsibility matrix, which leaves this outcome contributing the currency and provability of the record. Its activities are nonetheless Level 1, since an authorization package without current appointment letters will not be accepted, which speaks to ATO necessity rather than to posture significance.
 
 #### GV-1.3.1: Appointment Letter Template Development
 
-**Description:** Develop the appointment letter template, fixing the fields every letter must carry: the individual, the role, the system or boundary the appointment covers, the authority conferred, the responsibilities accepted, the effective date, and the signatures of both the appointing official and the appointee.
+**Description:** Develop the appointment letter template, fixing the fields every letter must carry, namely the individual, the role, the system or boundary the appointment covers, the authority conferred, the responsibilities accepted, the effective date, and the signatures of both the appointing official and the appointee.
 
 **Control Type:** Documentation
 
@@ -272,7 +272,7 @@ That is why a departure is worth wiring to this activity through the same person
 
 ### GV-1.4: Security Governance and Steering Committee
 
-**Description:** Decisions that cross team boundaries stall indefinitely when no body has the standing to settle them: a risk acceptance one program element wants and another objects to, or a control the delivery schedule cannot accommodate, sits unresolved until someone with authority adjudicates it. Charter a governance and steering committee with named membership, a stated decision authority, and a standing meeting cadence, hold it to a tracked record of every decision and action item it produces, and give leadership a posture view current enough that the committee is deciding against real numbers. This is the program's risk executive function in practice.
+**Description:** Decisions that cross team boundaries stall indefinitely when no body has the standing to settle them, so a risk acceptance one program element wants and another objects to, or a control the delivery schedule cannot accommodate, sits unresolved until someone with authority adjudicates it. Charter a governance and steering committee with named membership, a stated decision authority, and a standing meeting cadence, and hold it to a tracked record of every decision and action item it produces. Give leadership a posture view current enough that the committee is deciding against real numbers. In practice, this committee is the program's risk executive function.
 
 **NIST Control Mapping:**
 
@@ -382,7 +382,7 @@ It is Level 2 because PM-6's reporting obligation can be met by a periodic writt
 
 ### GV-1.5: Configuration Control Board
 
-**Description:** A change reviewed and approved by whoever happened to be available is not the coordinated oversight CM-3 requires; the review, approval, testing, and documentation steps Device and Infrastructure's Asset Lifecycle Change Control, Network and Environment's Network Resource Configuration Governance, and the Artificial Intelligence domain's System Prompt Governance each perform still need a standing body behind them that convenes on a defined cadence, holds named authority over the changes routed to it, and can be pointed to when an assessor asks who controls the baseline. Charter a configuration control board with named membership, a stated decision authority, and a standing meeting cadence, distinct from the asset-level review and approval work it oversees, and hold it to a tracked record of the changes and escalations it has coordinated.
+**Description:** A change reviewed and approved by whoever happened to be available is not the coordinated oversight CM-3 requires. Device and Infrastructure's Asset Lifecycle Change Control, Network and Environment's Network Resource Configuration Governance, and the Artificial Intelligence domain's System Prompt Governance each perform review, approval, testing, and documentation steps, but those steps still need a standing body behind them. That body convenes on a defined cadence, holds named authority over the changes routed to it, and can be pointed to when an assessor asks who controls the baseline. Charter a configuration control board, distinct from the asset-level review and approval work it oversees, with named membership, a stated decision authority, and a standing meeting cadence, and hold it to a tracked record of the changes and escalations it has coordinated.
 
 **NIST Control Mapping:**
 
@@ -398,7 +398,7 @@ It is Level 2 because PM-6's reporting obligation can be met by a periodic writt
 - **Routing/Switching Fabric, Network Firewall:** the network surface is cited at the sub-value level for the same reason the union is taken at all, Network Centralization and Standardization, the outcome Network Resource Configuration Governance sits under, being itself scoped to these two rather than to the connectivity fabric entire, so a board coordinating its changes reaches no more than that.
 - **Prompt/Instruction Layer:** the single AI sub-value System Prompt Governance routes here.
 
-**Security Impact:** Moderate on the same basis the Steering Committee records, the board changing how defensibly and how consistently a change decision is made rather than closing a technical exposure on its own, and a program without one still having the individual asset-scoped review processes functioning, only without a coordinating authority behind them.
+**Security Impact:** Moderate on the same basis the Steering Committee records, since the board changes how defensibly and how consistently a change decision is made rather than closing a technical exposure on its own. A program without one still has its individual asset-scoped review processes functioning, only without a coordinating authority behind them.
 
 #### GV-1.5.1: Board Charter and Membership Definition
 
@@ -424,7 +424,7 @@ The escalation threshold is the clause that keeps the board from either rubber-s
 
 #### GV-1.5.2: Meeting Cadence and Coordination Scope Definition
 
-**Description:** Set the board's standing meeting cadence, the out-of-cycle path for changes routed through the Emergency Change Process, and which asset-scoped review processes, Asset Lifecycle Change Control, Network Resource Configuration Governance, and the Artificial Intelligence domain's System Prompt Governance among them, route their changes through the board's coordination.
+**Description:** Set the board's standing meeting cadence and the out-of-cycle path for changes routed through the Emergency Change Process, and name the asset-scoped review processes that route their changes through the board's coordination, including Asset Lifecycle Change Control, Network Resource Configuration Governance, and the Artificial Intelligence domain's System Prompt Governance.
 
 **Control Type:** Process
 
@@ -468,7 +468,7 @@ It is Level 2 because the mandatory obligation is carried by the charter and cad
 
 ### GV-1.6: Zero Trust Maturity Assessment and Roadmap
 
-**Description:** The Protect pillar is named for and built against the DoW zero trust strategy, and a program that has adopted that architecture without measuring itself against it holds an aspiration rather than a plan. Assess current maturity across the reference architecture's pillars, identify the distance between that assessment and the target level the program is required to reach, and sequence the closure work into a roadmap carrying owners, dependencies, and dates. Reassess on a cadence so the roadmap reflects capability actually delivered rather than capability once projected.
+**Description:** The Protect pillar is named for and built against the DoW zero trust strategy, and a program that has adopted that architecture without measuring itself against it holds an aspiration rather than a plan. Assess current maturity across the reference architecture's pillars, and identify the distance between that assessment and the target level the program is required to reach. Then sequence the closure work into a roadmap carrying owners, dependencies, and dates. Reassess on a cadence so the roadmap reflects capability actually delivered rather than capability once projected.
 
 **NIST Control Mapping:** None
 
@@ -553,11 +553,11 @@ Progress is reported to the sibling Security Governance and Steering Committee t
 
 ## GV-2: Policy and Awareness
 
-Policy and Awareness puts the governance structure into circulation and keeps it current. Where the preceding capability constitutes the policy hierarchy, the roles, and the forum that decides, this one runs the machinery around them: the workflow that drafts, approves, publishes, and retires a policy document, the route by which a requirement that cannot be met is deviated from openly rather than quietly, the training that puts each policy in front of the population it binds, and the rules of behavior every user acknowledges before access is granted. Its outcomes are what make a policy a live obligation rather than an artifact filed for an assessor. One boundary is worth naming at the outset: an exception granted here is a bounded deviation from a written requirement, while the residual risk that deviation leaves is carried through the Risk domain's Risk Acceptance Process under that domain's tolerance thresholds.
+Policy and Awareness puts the governance structure into circulation and keeps it current. Where the preceding capability establishes the policy hierarchy, the roles, and the forum that decides, this one runs the machinery around them. This includes the workflow that drafts, approves, publishes, and retires a policy, and the route by which a requirement that cannot be met is deviated from openly rather than quietly. It also includes the training that puts each policy in front of the people it binds, and the rules of behavior every user acknowledges before receiving access. In short, its outcomes turn a policy into a live obligation rather than an artifact filed for an assessor. One boundary is worth stating up front. An exception granted here is a bounded deviation from a written requirement, while the residual risk that deviation leaves is carried through the Risk domain's Risk Acceptance Process under that domain's tolerance thresholds.
 
 ### GV-2.1: Policy Lifecycle Management
 
-**Description:** Every policy the program issues has a date after which it describes a system that no longer exists. Establish the workflow that carries a security policy from draft through review and approval to publication, hold each document to a review cadence and to the event triggers that force an off-cycle revision, and retire or supersede documents so that only one version of a requirement is ever in force. Publish through a version-controlled repository every bound population can actually reach, and encode into machine-enforceable form the subset of policy statements a system can evaluate on its own.
+**Description:** Every policy the program issues has a date after which it describes a system that no longer exists. Establish the workflow that carries a security policy from draft through review and approval to publication, and hold each document to a review cadence and to the event triggers that force an off-cycle revision. Retire or supersede documents so that only one version of a requirement is ever in force, and publish through a version-controlled repository every bound population can actually reach. Finally, encode into machine-enforceable form the subset of policy statements a system can evaluate on its own.
 
 **NIST Control Mapping:**
 
@@ -696,7 +696,7 @@ Applicability is narrower than the outcome's Deployment Type suggests, since a f
 
 ### GV-2.2: Policy Exception Management
 
-**Description:** A requirement that cannot be met is met on paper whenever the program offers no honest way to say otherwise. Open a route by which a system owner requests a bounded, time-limited deviation from a specific policy requirement, have each request assessed for the risk it creates and approved at an authority proportionate to that risk, and record every granted exception with its scope, its compensating measures, and the date it expires. Enforce those expirations and report on the population as a whole, since the shape of an exception register is the most direct evidence available of where the program's policy set and its operational reality disagree.
+**Description:** A requirement that cannot be met is met on paper whenever the program offers no honest way to say otherwise. Open a route by which a system owner requests a bounded, time-limited deviation from a specific policy requirement, with each request assessed for the risk it creates and approved at an authority proportionate to that risk. Record every granted exception with its scope, its compensating measures, and the date it expires. Enforce those expirations and report on the population as a whole, since the shape of an exception register is the most direct evidence available of where the program's policy set and its operational reality disagree.
 
 **NIST Control Mapping:** None
 
@@ -790,7 +790,7 @@ It is Level 2 because the register and its expirations satisfy the mandatory obl
 
 ### GV-2.3: Security Awareness and Training Program
 
-**Description:** Most of the program's controls are enforced by a system; the ones that are not are enforced by people acting on what they were taught. Give every person with access a general literacy curriculum at onboarding and on an annual cycle thereafter, built around the behaviors a user is the only available sensor for: social engineering, insider threat indicators, and anomalous system activity they are expected to recognize and report. Add role-based curricula for the populations whose mistakes carry more consequence than a general audience's, and reconcile completion against the access roster so the obligation is enforceable rather than merely offered.
+**Description:** Most of the program's controls are enforced by a system, and the ones that are not are enforced by people acting on what they were taught. Give every person with access a general literacy curriculum at onboarding and on an annual cycle thereafter, built around the behaviors for which a user is the only available sensor, namely social engineering, insider threat indicators, and anomalous system activity they are expected to recognize and report. Add role-based curricula for the populations whose mistakes carry more consequence than a general audience's. Reconcile completion against the access roster so the obligation is enforceable rather than merely offered.
 
 **NIST Control Mapping:**
 
@@ -892,7 +892,7 @@ The populations easiest to miss are those whose reporting line sits outside the 
 
 #### GV-2.3.4: Training Completion Tracking and Enforcement
 
-**Description:** Track individual completion of the baseline and role-based curricula against the program's access roster, retain the records for the period the program sets, and apply the access consequence policy defines when the obligation goes unmet.
+**Description:** Track individual completion of the baseline and role-based curricula against the program's access roster, retain the records for the period the program sets, and apply the access consequence that policy defines when the obligation goes unmet.
 
 **Control Type:** Process
 
@@ -916,7 +916,7 @@ The consequence for non-completion has to be stated in policy and then actually 
 
 ### GV-2.4: Rules of Behavior and Acceptable Use Policy
 
-**Description:** Holding a user to a limit presumes the user was told the limit in writing and said so. Author the rules of behavior and the acceptable use provisions stating what a person with access may and may not do, including the handling of organizational information, the use of external sites and social media, and the prohibition on using organization-issued identifiers and authenticators to create accounts elsewhere. Collect a documented acknowledgment from every individual before access is authorized, re-collect it on the program's cycle and whenever the rules are revised, and give non-acknowledgment and violation a defined escalation path.
+**Description:** Holding a user to a limit presumes the user was told the limit in writing and said so. Author the rules of behavior and the acceptable use provisions stating what a person with access may and may not do. These cover the handling of organizational information, the use of external sites and social media, and the prohibition on using organization-issued identifiers and authenticators to create accounts elsewhere. Collect a documented acknowledgment from every individual before access is authorized, re-collect it on the program's cycle and whenever the rules are revised, and give non-acknowledgment and violation a defined escalation path.
 
 **NIST Control Mapping:**
 
@@ -1009,11 +1009,11 @@ Non-acknowledgment is the more common case and needs a terminus: a reminder sequ
 
 ## GV-3: Third-Party and Supply Chain Governance
 
-Most of what a program fields, it did not build, and every control in the Protect and Operate pillars is layered on top of components someone else designed, manufactured, and delivered. This capability governs the parties on the far side of that boundary: the vendors whose security posture the program inherits along with their products, the contracts that are the only instrument through which a requirement reaches an organization the program has no authority over, the concentration and provenance exposure the resulting supply chain carries, and the supply chain risk management plan (SCRM) that consolidates the whole of it, following the practices NIST SP 800-161 sets out for cybersecurity supply chain risk management. Its layer is organizational and contractual rather than technical, and the technical supply chain work is deliberately not repeated here. Composition records, component acceptance, build provenance, and artifact signing belong to the Application domain's Development and Continuous Integration capability, through SBOM Generation and Enrichment, Vendor SBOM Intake, Dependency Review, Build Provenance and Attestation (SLSA), and Image Signing, and their model-estate counterparts belong to the Artificial Intelligence domain, through AI-BOM Generation, Model Provenance and Integrity Verification, and Trusted Model Registry Source Validation. What none of those outcomes can do is oblige a supplier to disclose anything, qualify the supplier in the first place, or reach hardware that never passes through a build pipeline, which is where this capability begins.
+Most of what a program fields, it did not build, and every control in the Protect and Operate pillars sits on top of components someone else designed, manufactured, and delivered. This capability governs the parties on the far side of that boundary. These include the vendors whose security posture the program inherits along with their products, and the contracts that are the only way a requirement reaches an organization the program has no authority over. They also include the concentration and provenance exposure the resulting supply chain carries, and the supply chain risk management plan (SCRM) that consolidates all of it, following the practices NIST SP 800-161 sets out for cybersecurity supply chain risk management. This capability works at the organizational and contractual layer rather than the technical one, so the technical supply chain work is deliberately not repeated here. Composition records, component acceptance, build provenance, and artifact signing belong to the Application domain's Development and Continuous Integration capability, through SBOM Generation and Enrichment, Vendor SBOM Intake, Dependency Review, Build Provenance and Attestation (SLSA), and Image Signing. Their model-estate counterparts belong to the Artificial Intelligence domain, through AI-BOM Generation, Model Provenance and Integrity Verification, and Trusted Model Registry Source Validation. However, none of those outcomes can oblige a supplier to disclose anything, qualify the supplier in the first place, or reach hardware that never passes through a build pipeline. That is where this capability begins.
 
 ### GV-3.1: Vendor Security Risk Assessment
 
-**Description:** A vendor's security posture becomes the program's the moment its product is fielded, and none of that transfer is visible from inside the boundary. Assess each vendor in the program's general supplier population against a defined security questionnaire, tier the population so that assessment depth and reassessment frequency follow the consequence of a vendor's compromise rather than the value of its contract, and drive the findings each assessment returns to a tracked disposition. What this produces is the record that makes a supplier decision reviewable later, when the question is no longer whether to onboard the vendor but why the program ever did.
+**Description:** A vendor's security posture becomes the program's the moment its product is fielded, and none of that transfer is visible from inside the boundary. Assess each vendor in the program's general supplier population against a defined security questionnaire, and tier the population so that assessment depth and reassessment frequency follow the consequence of a vendor's compromise rather than the value of its contract. Drive the findings each assessment returns to a tracked disposition. The result is the record that makes a supplier decision reviewable later, when the question is no longer whether to onboard the vendor but why the program ever did.
 
 **NIST Control Mapping:**
 
@@ -1059,7 +1059,7 @@ What this activity owns for FOCI is narrower than it sounds: recording a vendor'
 
 #### GV-3.1.2: Vendor Risk Tiering and Periodic Reassessment
 
-**Description:** Define the criteria that place each vendor in a risk tier, covering the sensitivity of the data it handles, the access its products or personnel hold, and the mission consequence of its failure, set the reassessment frequency each tier carries so that the highest-consequence suppliers are revisited on a schedule rather than at renewal, and record the tiering criteria and reassessment frequencies in the SCRM.
+**Description:** Define the criteria that place each vendor in a risk tier, covering the sensitivity of the data it handles, the access its products or personnel hold, and the mission consequence of its failure, then set the reassessment frequency each tier carries so the highest-consequence suppliers are revisited on a schedule rather than at renewal, and record the tiering criteria and reassessment frequencies in the SCRM.
 
 **Control Type:** Process
 
@@ -1131,7 +1131,7 @@ The record links to, rather than restates, the vendor risk tier Vendor Risk Tier
 
 ### GV-3.2: Contract Security Requirements
 
-**Description:** Everything else in this capability is advisory until it appears in an executed agreement, because a supplier owes the program only what the contract says it owes. Maintain the library of standard security clauses the program's acquisitions draw from, verify that each executed contract and each subcontract beneath it actually carries the clauses its scope requires, and monitor supplier performance against those obligations for the life of the agreement. This is the single instrument through which any requirement in this framework reaches a party outside the program's authority.
+**Description:** Everything else in this capability is advisory until it appears in an executed agreement, because a supplier owes the program only what the contract says it owes. Maintain the library of standard security clauses the program's acquisitions draw from, and verify that each executed contract, and each subcontract beneath it, actually carries the clauses its scope requires. Then monitor supplier performance against those obligations for the life of the agreement. The contract is the single instrument through which any requirement in this framework reaches a party outside the program's authority.
 
 **NIST Control Mapping:**
 
@@ -1248,7 +1248,7 @@ Findings raised here are recorded against the vendor in the sibling Vendor Secur
 
 ### GV-3.3: Supply Chain Risk Assessment and Dependency Mapping
 
-**Description:** Concentration is the exposure a supply chain hides best, because each individual acquisition looks reasonable and only the aggregate shows how much of the mission rests on one supplier, one component, or one country of origin. Run the standing supply chain risk assessment across the software and hardware the program acquires, map the components, services, and vendors the mission depends on so that single-source and concentration exposure is visible before it is load-bearing, and drive what the assessment finds to a tracked disposition. The assessment here is organizational and continuing, distinct from the per-component checks the build pipeline performs on a manifest change.
+**Description:** Concentration is the exposure a supply chain hides best, because each individual acquisition looks reasonable and only the aggregate shows how much of the mission rests on one supplier, one component, or one country of origin. Run the standing supply chain risk assessment across the software and hardware the program acquires, and map the components, services, and vendors the mission depends on so that single-source and concentration exposure is visible before it is load-bearing. Drive what the assessment finds to a tracked disposition. This assessment is organizational and continuing, which sets it apart from the per-component checks the build pipeline performs on a manifest change.
 
 **NIST Control Mapping:**
 
@@ -1341,7 +1341,7 @@ Recording the treatment path alongside the finding is what makes the difference 
 
 ### GV-3.4: Hardware and Firmware Provenance Verification
 
-**Description:** Hardware arrives having passed through hands the program never sees, and a component substituted, modified, or counterfeited in transit sits beneath every control layered above it. Restrict procurement to suppliers and resellers the program has qualified, inspect what arrives and what returns from vendor service for the counterfeit and tamper indicators the program defines, and authenticate firmware cryptographically against its producer before it is installed. The equipment in scope is the program's own: the hardware underneath a cloud-hosted workload belongs to the provider and is reached through supplier assessment rather than through inspection.
+**Description:** Hardware arrives having passed through hands the program never sees, and a component substituted, modified, or counterfeited in transit sits beneath every control layered above it. Restrict procurement to suppliers and resellers the program has qualified, and inspect what arrives and what returns from vendor service for the counterfeit and tamper indicators the program defines. Authenticate firmware cryptographically against its producer before it is installed. The equipment in scope is the program's own, since the hardware underneath a cloud-hosted workload belongs to the provider and is reached through supplier assessment rather than through inspection.
 
 **NIST Control Mapping:**
 
@@ -1449,7 +1449,7 @@ Prioritize the annual rescan against equipment installed in physically less-cont
 
 #### GV-3.4.4: Firmware Provenance and Integrity Verification
 
-**Description:** Obtain firmware only from the manufacturer or an authorized distribution channel, verify its signature or published hash against the producer before installation, record the verified version, source, and verification result for each device so the provenance of what is running is answerable later, and record the sourcing-and-verification requirement itself in the SCRM; the per-device version and result record stays in the device inventory this activity's Supplemental Guidance names, not the plan.
+**Description:** Obtain firmware only from the manufacturer or an authorized distribution channel, verify its signature or published hash against the producer before installation, record the verified version, source, and verification result for each device in the device inventory this activity's Supplemental Guidance names so the provenance of what is running is answerable later, and record the sourcing-and-verification requirement itself in the SCRM rather than in that per-device record.
 
 **Control Type:** Technical
 
@@ -1501,7 +1501,7 @@ Event-driven cadence follows from the trigger: disposal is performed per retirem
 
 ### GV-3.5: Supply Chain Risk Management Plan (SCRM)
 
-**Description:** Author the supply chain risk management plan (SCRM) as this capability's governing deliverable, consolidating the vendor assessment questions and tiering criteria, the contract clause standards and flow-down obligations, the supply chain risk assessment method and the critical component and vendor dependency picture, the sourcing, inspection, firmware verification, and disposal and sanitization requirements, and the team that leads the work with the roles it holds. Approve it, distribute it to the elements it names, protect it from unauthorized disclosure and modification, and revise it as the determinations feeding it change. The plan consolidates rather than originates, each contributing outcome depositing into it from its own side, and the SR-8 supplier notification terms Contract Security Requirements produces are recorded in it beside the reporting path the Response domain's IRP holds so that no responder has to infer which document governs a supplier compromise. A program that made every determination in this capability and recorded none of them has, from the position an assessor reads from, made none of them.
+**Description:** Author the supply chain risk management plan (SCRM) as this capability's governing deliverable, since a program that made every determination in this capability and recorded none of them has, from the position an assessor reads from, made none of them. The plan consolidates the vendor assessment questions and tiering criteria, the contract clause standards and flow-down obligations, the supply chain risk assessment method and the critical component and vendor dependency picture, the sourcing, inspection, firmware verification, and disposal and sanitization requirements, and the team that leads the work with the roles it holds. Approve it, distribute it to the elements it names, protect it from unauthorized disclosure and modification, and revise it as the determinations feeding it change. The plan consolidates rather than originates, with each contributing outcome depositing into it from its own side, and it records the SR-8 supplier notification terms Contract Security Requirements produces beside the reporting path the Response domain's IRP holds, so that no responder has to infer which document governs a supplier compromise.
 
 **NIST Control Mapping:**
 
@@ -1595,11 +1595,11 @@ Revisions are fed by the two sibling remediation registers and by the dependency
 
 ## GV-4: AI/ML Governance
 
-An AI/ML system is settled as a mission decision well before it becomes an engineering one, and every control the Artificial Intelligence domain operates presumes that decision was taken deliberately by someone entitled to take it. What is governed here sits above those controls rather than inside them, spanning the inventory of what the program is actually doing with AI/ML and how much risk each use carries, the responsible AI principles it commits to, the board that admits a use case by tier before data engineering begins, the crosswalk to the AI-specific frameworks the program answers to, and the escalation path for supplier and model risk the technical assessments can surface but not dispose of. Nothing technical is built here: model registration, robustness and adversarial testing, red teaming, model cards, and drift monitoring belong to the Artificial Intelligence domain and are referenced by name rather than restated.
+An AI/ML system is settled as a mission decision well before it becomes an engineering one, and every control the Artificial Intelligence domain operates assumes that someone entitled to make that decision made it deliberately. What is governed here sits above those controls rather than inside them. It spans the inventory of what the program is actually doing with AI/ML and how much risk each use carries, the responsible AI principles the program commits to, and the board that admits a use case by tier before data engineering begins. It also spans the crosswalk to the AI-specific frameworks the program answers to, and the escalation path for supplier and model risk that technical assessments can surface but not resolve. Nothing technical is built here. Model registration, robustness and adversarial testing, red teaming, model cards, and drift monitoring all belong to the Artificial Intelligence domain and are referenced by name rather than restated.
 
 ### GV-4.1: AI/ML Use Case Inventory
 
-**Description:** A program cannot govern AI it does not know it is running, and the uses that reach a fielded decision path without ever having looked like a project are the ones no control has touched. Maintain the authoritative inventory of the AI/ML use cases the program operates or has proposed, fed by the engineering intake path and by active discovery of work already underway, and assign each entry a risk tier from documented criteria covering mission consequence, data sensitivity and authority, human oversight, and autonomy. Reassess the inventory and its tiers on a cadence, since a use case's tier moves when its purpose, its data, or its degree of autonomy changes rather than when its code does.
+**Description:** A program cannot govern AI it does not know it is running, and the uses that reach a fielded decision path without ever having looked like a project are the ones no control has touched. Maintain the authoritative inventory of the AI/ML use cases the program operates or has proposed, fed both by the engineering intake path and by active discovery of work already underway. Assign each entry a risk tier from documented criteria covering mission consequence, data sensitivity and authority, human oversight, and autonomy. Reassess the inventory and its tiers on a cadence, since a use case's tier moves when its purpose, its data, or its degree of autonomy changes rather than when its code does.
 
 **NIST Control Mapping:**
 
@@ -1703,7 +1703,7 @@ Where a reassessment raises a use case's tier, the use case is routed back throu
 
 ### GV-4.2: Program-Level AI Threat Assessment
 
-**Description:** An adversary rarely stays inside the boundary of one model, and a program that only threat-models each system in isolation never asks what its AI estate looks like from the outside, as one architecture with one set of trust zones and external interfaces. Assess the program's AI estate as a whole against the taxonomy the Artificial Intelligence domain's own threat modeling has adopted, mapping system boundaries, data flows, trust zones, and external interfaces drawn from the SADD and ranking the resulting findings by likelihood and impact, and revise the assessment whenever a new data domain, deployment path, or external interface materially changes that architecture. Route the result to the ISSO and the AI/ML Governance Review Board for review, into the AO's evidence package, and to the outcomes that consume it, the risk tolerance bands it recalibrates and the per-model test scope it informs.
+**Description:** An adversary rarely stays inside the boundary of one model, yet a program that only threat-models each system in isolation never asks what its AI estate looks like from the outside, as one architecture with one set of trust zones and external interfaces. Assess the program's AI estate as a whole against the taxonomy the Artificial Intelligence domain's own threat modeling has adopted, mapping system boundaries, data flows, trust zones, and external interfaces drawn from the SADD and ranking the resulting findings by likelihood and impact. Revise the assessment whenever a new data domain, deployment path, or external interface materially changes that architecture. Route the result to the ISSO and the AI/ML Governance Review Board for review, into the AO's evidence package, and to the outcomes that consume it, namely the risk tolerance bands it recalibrates and the per-model test scope it informs.
 
 **NIST Control Mapping:**
 
@@ -1718,7 +1718,7 @@ Where a reassessment raises a use case's tier, the use case is routed back throu
 
 - **AI/ML System, First-Party/Custom Application Code, Edge/Embedded AI Device:** the sibling AI/ML Use Case Inventory's components less Self-Hosted Third-Party Application (COTS), which rests on that outcome's discovery activity rather than on anything performed here: what this outcome maps is the architecture the SADD describes, and a vendor-enabled feature enters that map only once the inventory has found it.
 
-**Security Impact:** Moderate on the same reasoning the sibling AI/ML Use Case Inventory records: this assessment directs where the domain's threat modeling, red teaming, and risk tolerance work concentrate without detecting, containing, or removing anything itself, and a program without it still has every per-model and per-use-case assessment functioning, only without an aggregate picture behind them.
+**Security Impact:** Moderate on the same reasoning the sibling AI/ML Use Case Inventory records, since this assessment directs where the domain's threat modeling, red teaming, and risk tolerance work concentrate without detecting, containing, or removing anything itself. A program without it still has every per-model and per-use-case assessment functioning, only without an aggregate picture behind them.
 
 #### GV-4.2.1: AI Program Architecture and Trust Zone Mapping
 
@@ -1744,7 +1744,7 @@ The material-change triggers named in the Description are deliberately the same 
 
 #### GV-4.2.2: MITRE ATLAS Program-Level Threat Ranking
 
-**Description:** Assess the mapped architecture against the taxonomy the Artificial Intelligence domain's AI Threat Modeling has adopted, MITRE ATLAS ordinarily, ranking each applicable attack category by likelihood and impact at the program level, and roll the findings AI Threat Modeling and Red Teaming have already produced per model into that ranking rather than re-deriving them.
+**Description:** Assess the mapped architecture against the taxonomy the Artificial Intelligence domain's AI Threat Modeling has adopted, ordinarily MITRE ATLAS, ranking each applicable attack category by likelihood and impact at the program level and rolling the findings AI Threat Modeling and Red Teaming have already produced per model into that ranking rather than re-deriving them.
 
 **Control Type:** Process
 
@@ -1790,7 +1790,7 @@ Linking into the AO's evidence package is what the Authorization Management capa
 
 ### GV-4.3: Responsible AI Policy and Principles
 
-**Description:** Principles a program never wrote down are the ones it will be accused of abandoning and unable to show it held. Author the responsible AI policy stating the program's commitments on fairness and unwanted bias, on transparency about when and how an AI system participates in a decision, on accountability for what a model produces, and on safety and human oversight, expressed specifically enough that a reviewer can tell whether a given design meets them. Trace each commitment to the technical control that enforces it, then publish the result through the program's existing policy machinery and put it in front of the populations whose decisions it constrains.
+**Description:** Principles a program never wrote down are the ones it will be accused of abandoning and unable to show it held. Author the responsible AI policy stating the program's commitments on fairness and unwanted bias, on transparency about when and how an AI system participates in a decision, on accountability for what a model produces, and on safety and human oversight. Express each commitment specifically enough that a reviewer can tell whether a given design meets it. Trace each commitment to the technical control that enforces it, publish the result through the program's existing policy machinery, and put it in front of the populations whose decisions it constrains.
 
 **NIST Control Mapping:** None
 
@@ -1886,7 +1886,7 @@ A policy circulated only inside the security organization reaches the population
 
 ### GV-4.4: AI/ML Governance Review Board
 
-**Description:** An assigned risk tier is an observation until someone is empowered to act on it, and a use case that reaches engineering on an informal nod leaves no record of what the program agreed to. Charter the board that adjudicates AI/ML use cases, with membership drawn from the mission, security, legal, privacy, and data science functions, a stated decision authority, and a committed turnaround fast enough that teams submit rather than route around it. Decide each use case against the responsible AI policy and its assigned tier by approving it, approving it with named conditions, or rejecting it, and track every decision and condition through to verified closure so that nothing proceeds into the Artificial Intelligence domain's lifecycle on an unrecorded understanding.
+**Description:** An assigned risk tier is an observation until someone is empowered to act on it, and a use case that reaches engineering on an informal nod leaves no record of what the program agreed to. Charter the board that adjudicates AI/ML use cases, with membership drawn from the mission, security, legal, privacy, and data science functions, a stated decision authority, and a committed turnaround fast enough that teams submit rather than route around it. Decide each use case against the responsible AI policy and its assigned tier by approving it, approving it with named conditions, or rejecting it. Track every decision and condition through to verified closure, so that nothing proceeds into the Artificial Intelligence domain's lifecycle on an unrecorded understanding.
 
 **NIST Control Mapping:**
 
@@ -1984,7 +1984,7 @@ A decision that was made but never recorded is indistinguishable at assessment t
 
 #### GV-4.4.4: AI/ML Governance Posture Report
 
-**Description:** Maintain the AI/ML estate's governance state as a single record in the program's security repository, drawing the use-case count by risk tier from the sibling AI/ML Use Case Inventory, the board's decision backlog and condition-closure status from Review Board Decision Tracking and Escalation, outstanding findings and the organizational risk tier from AI/ML Vendor/Model Risk Assessment, open items from AI/ML Regulatory Mapping, and the per-model inventory, each fielded model's registry identifier, vendor, approved deployment environments, accountable owner, mission criticality, and classification, from the Artificial Intelligence domain's Model Registration and Inventory Logging, rather than recomputing any of them, and export it on a committed cadence as a report the AO can read without standing access to any of the underlying registers.
+**Description:** Maintain the AI/ML estate's governance state as a single record in the program's security repository, drawing rather than recomputing the use-case count by risk tier from the sibling AI/ML Use Case Inventory, the board's decision backlog and condition-closure status from Review Board Decision Tracking and Escalation, outstanding findings and the organizational risk tier from AI/ML Vendor/Model Risk Assessment, open items from AI/ML Regulatory Mapping, and the per-model inventory, with each fielded model's registry identifier, vendor, approved deployment environments, accountable owner, mission criticality, and classification, from the Artificial Intelligence domain's Model Registration and Inventory Logging, and export it on a committed cadence as a report the AO can read without standing access to any of the underlying registers.
 
 **Control Type:** Process
 
@@ -2012,7 +2012,7 @@ The per-model inventory drawn from Model Registration and Inventory Logging carr
 
 ### GV-4.5: AI/ML Regulatory Mapping (NIST AI RMF, DoD RAI)
 
-**Description:** The obligations an AI system carries arrive through instruments no security control catalog contains, and a program that has mapped only its tailored 800-53 baseline has not answered any of them. Identify which AI-specific frameworks, directives, and departmental policies actually bind the program, decompose each into discrete requirements, and map every requirement to the outcomes and controls that satisfy it, recording what is left over as an owned gap rather than as an assumption, which is the framework's own gap identification step from the Control Mapping Methodology run in the opposite direction: starting from an external requirement and asking which outcome covers it. Keep the resulting traceability current in both directions and re-run the analysis when an instrument is revised or a new one reaches the program, since this is the fastest-moving obligation set the program carries.
+**Description:** The obligations an AI system carries arrive through instruments no security control catalog contains, and a program that has mapped only its tailored 800-53 baseline has not answered any of them. Identify which AI-specific frameworks, directives, and departmental policies actually bind the program, decompose each into discrete requirements, and map every requirement to the outcomes and controls that satisfy it, recording what is left over as an owned gap rather than as an assumption. This is the framework's own gap identification step from the Control Mapping Methodology run in the opposite direction, starting from an external requirement and asking which outcome covers it. Keep the resulting traceability current in both directions and re-run the analysis when an instrument is revised or a new one reaches the program, since this is the fastest-moving obligation set the program carries.
 
 **NIST Control Mapping:** None
 
@@ -2028,7 +2028,7 @@ The per-model inventory drawn from Model Registration and Inventory Logging carr
 - **First-Party/Custom Application Code:** cited rather than the bare Application/API category, being the program's own application a disclosure or human-oversight requirement lands in.
 - **Edge/Embedded AI Device:** cited rather than the bare OT/ICS Device category for the control-system autonomy model named above, neither parent category being something an AI framework requirement reaches except through the model it carries.
 
-**Security Impact:** Low, and the divergence from Zero Trust Maturity Assessment and Roadmap's Moderate is deliberate: that outcome measures the program against an architecture whose closure work is genuinely absent from the estate, whereas the substantive obligations this crosswalk identifies are implemented by outcomes elsewhere that carry their own ratings, including the sibling policy and board outcomes and the Artificial Intelligence domain's card, red team, and robustness work, so what is added here is the ability to answer an external question rather than a change in posture; a program that finds the crosswalk producing large uncovered areas should treat that as a signal to revisit this rating rather than as a property of the outcome.
+**Security Impact:** Low, and the divergence from Zero Trust Maturity Assessment and Roadmap's Moderate is deliberate, because that outcome measures the program against an architecture whose closure work is genuinely absent from the estate. The substantive obligations this crosswalk identifies are instead implemented by outcomes elsewhere that carry their own ratings, including the sibling policy and board outcomes and the Artificial Intelligence domain's card, red team, and robustness work, so what is added here is the ability to answer an external question rather than a change in posture. A program that finds the crosswalk producing large uncovered areas should treat that as a signal to revisit this rating rather than as a property of the outcome.
 
 #### GV-4.5.1: Regulatory/Framework Requirement Mapping and Gap Analysis
 
@@ -2108,7 +2108,7 @@ The trigger that matters most is internal rather than external: a use case that 
 
 ### GV-4.6: AI/ML Vendor/Model Risk Assessment
 
-**Description:** Four assessments already examine the program's AI/ML suppliers and none of them decides what the program will do about what they returned. Take the findings the Artificial Intelligence domain's Model Selection and Justification, Label Integrity Verification, and Third-Party/Foundation Model API Dependency Governance produce, together with the baseline the sibling Vendor Security Risk Assessment runs on the same vendors, and place each AI/ML supplier and adopted model in an organizational risk tier measured against the program's tolerance. Decide for every open finding whether the program will require a supplier fix, build a compensating control, carry the residual, or stop using the supplier or model, and track that decision through to a recorded disposition.
+**Description:** Four assessments already examine the program's AI/ML suppliers, and none of them decides what the program will do about what they returned. Take the findings the Artificial Intelligence domain's Model Selection and Justification, Label Integrity Verification, and Third-Party/Foundation Model API Dependency Governance produce, together with the baseline the sibling Vendor Security Risk Assessment runs on the same vendors. Place each AI/ML supplier and adopted model in an organizational risk tier measured against the program's tolerance. Decide for every open finding whether the program will require a supplier fix, build a compensating control, carry the residual, or stop using the supplier or model, and track that decision through to a recorded disposition.
 
 **NIST Control Mapping:**
 
@@ -2128,7 +2128,7 @@ The trigger that matters most is internal rather than external: a use case that 
 - **Third-Party Runtime Service Dependency:** cited rather than the bare Application/API category, the application-layer surface a supplier finding reaches being the vendor-hosted model endpoint a fielded application calls at request time rather than the program's own code.
 - **Edge/Embedded AI Device:** cited rather than the bare OT/ICS Device category, the vendor-supplied autonomy or sensor model above being a model fielded on equipment rather than the equipment as an asset class.
 
-**Security Impact:** Moderate, because the decisions made here direct and bound a supplier relationship without verifying anything themselves, the verification being held by the four assessments upstream and by the Artificial Intelligence domain's Model Provenance and Integrity Verification, and the residual the program elects to carry is recorded and expired in the Risk domain rather than here.
+**Security Impact:** Moderate, because the decisions made here direct and bound a supplier relationship without verifying anything themselves. The verification is held by the four assessments upstream and by the Artificial Intelligence domain's Model Provenance and Integrity Verification, while the residual the program elects to carry is recorded and expired in the Risk domain rather than here.
 
 #### GV-4.6.1: Vendor AI/ML Risk Tiering and Organizational Risk Acceptance Workflow
 
@@ -2208,7 +2208,7 @@ A finding that recurs across several model suppliers is a clause problem rather 
 
 ## GV-5: Authorization Management
 
-Everything an AO ever sees of this program arrives through this capability. It carries a tailored requirement set through design, implementation, categorization, and evidence into an adjudicated decision, then keeps that decision current rather than letting it decay into a date on a letter. Two of its artifacts are the framework's own account of where it sits: the Security Architecture and Design Document (SADD) is the design step RMF leaves unnamed between Select and Implement, and the Security Implementation Plan is what Step 3 becomes once tools, products, and sequencing are settled. Nothing technical is enforced here, which is the point: an outcome built anywhere else in the framework and recorded in none of these artifacts is, from the position the AO decides from, an outcome the program cannot show it built. The diagram below traces that package from the CCSD's information types and the security categorization, through SCA review and AO approval of the tailored baseline, to the ATO decision and the ongoing authorization loop that follows it.
+Everything an AO ever sees of this program arrives through this capability. It carries a tailored requirement set through design, implementation, categorization, and evidence into an adjudicated decision, and it then keeps that decision current rather than letting it decay into a date on a letter. Two of its artifacts describe where the framework itself sits. The Security Architecture and Design Document (SADD) is the design step RMF leaves unnamed between Select and Implement, while the Security Implementation Plan is what Step 3 becomes once tools, products, and sequencing are settled. Nothing technical is enforced here, and that is the point. From where the AO decides, an outcome built elsewhere in the framework but recorded in none of these artifacts is an outcome the program cannot show it built. The authorization package flow diagram below traces that package from the CCSD's information types and the security categorization, through SCA review and AO approval of the tailored baseline, to the ATO decision and the ongoing authorization loop that follows it.
 
 ```mermaid
 %%| label: fig-authorization-flow
@@ -2241,7 +2241,7 @@ flowchart TB
 
 ### GV-5.1: Security Architecture and Design Document (SADD)
 
-**Description:** RMF moves from Step 2, which selects and tailors the controls, to Step 3, which implements them, and names nothing in between; the SADD is that missing Step 2.5. Apply the SABER against the AO-scoped requirement set to produce it, grouping the tailored controls into coherent subsystems, settling what the architecture looks like across the program's cloud, on-premises, and cyber-physical environments, and building in the automation and posture-visualization disciplines no single control family owns. Approve it, and revise it whenever the requirement set is retailored or the estate stops matching what it describes, because every other artifact in this capability is derived from it.
+**Description:** RMF moves from Step 2, which selects and tailors the controls, to Step 3, which implements them, and names nothing in between. The SADD is that missing Step 2.5. Apply the SABER against the AO-scoped requirement set to produce it, grouping the tailored controls into coherent subsystems, settling what the architecture looks like across the program's cloud, on-premises, and cyber-physical environments, and building in the automation and posture-visualization disciplines no single control family owns. Approve it, and revise it whenever the requirement set is retailored or the estate stops matching what it describes, because every other artifact in this capability is derived from it.
 
 **NIST Control Mapping:**
 
@@ -2336,7 +2336,7 @@ A change arriving through the Device and Infrastructure domain's Asset Lifecycle
 
 ### GV-5.2: Security Implementation Plan
 
-**Description:** Where the SADD defines what must be built, RMF's Step 3 decides what to build it with and in what order, and in the SABER's terms that step is the Security Implementation Plan. Work the SADD through with the performer engineers, choosing the actual tools, cloud services, or on-premises products that realize each outcome, tailoring each choice to the environment it lands in, and sequencing rollout against the program's funding, dependency, and schedule constraints. Approve the result and keep it current as products are substituted and sequencing slips, since this, not the SADD, is the plan whose outcomes become issue-tracker stories and whose activities become their tasks. The introduction's Scope section states that the SABER is not the Security Implementation Plan, and nothing here disturbs that: this outcome names the plan as a deliverable the program owes and fixes who authors and approves it, without the framework absorbing the tool and vendor decisions it exists to keep out.
+**Description:** Where the SADD defines what must be built, RMF's Step 3 decides what to build it with and in what order, and in the SABER's terms that step is the Security Implementation Plan. Work the SADD through with the performer engineers, choosing the actual tools, cloud services, or on-premises products that realize each outcome, tailoring each choice to the environment it lands in, and sequencing rollout against the program's funding, dependency, and schedule constraints. Approve the result and keep it current as products are substituted and sequencing slips, since this plan, not the SADD, is the one whose outcomes become issue-tracker stories and whose activities become their tasks. The introduction's Scope section states that the SABER is not the Security Implementation Plan, and this outcome leaves that intact, because it names the plan as a deliverable the program owes and fixes who authors and approves it without the framework absorbing the tool and vendor decisions it exists to keep out.
 
 **NIST Control Mapping:** None
 
@@ -2350,7 +2350,7 @@ A change arriving through the Device and Infrastructure domain's Asset Lifecycle
 
 - **Compute, Storage/Database, Network Infrastructure, Identity Platform, Device/Workstation, Application/API, AI/ML System, OT/ICS Device:** every component class is listed because the plan carries a product decision and a position in the rollout sequence for every outcome the SADD allocates, and the SADD reaches all of them.
 
-**Security Impact:** Moderate, because the plan chooses and orders rather than defines or enforces, the SADD above it holds the design and the SSP below it holds the record, and a program without one still builds to the SADD, just in whatever order each team reaches its own work.
+**Security Impact:** Moderate, because the plan chooses and orders rather than defines or enforces, with the SADD above it holding the design and the SSP below it holding the record. A program without one still builds to the SADD, just in whatever order each team reaches its own work.
 
 #### GV-5.2.1: Security Implementation Plan Development and Authoring
 
@@ -2424,7 +2424,7 @@ Where a substitution changes what a control's implementation actually is rather 
 
 ### GV-5.3: System Security Plan (SSP)
 
-**Description:** An architecture states what a program intends to build and the SSP records what it did. Author the plan that defines the system's components and operational context, names the individuals holding its security roles, identifies the information types it processes, stores, and transmits, carries the categorization and its rationale, names the baseline and overlays in force, and describes how every control in the tailored set is implemented or planned. Have the authorizing official or their designated representative approve it before it governs, distribute it to the people it binds, protect it from unauthorized disclosure and modification, and update it whenever the system, its environment, or an assessment finding makes a statement in it untrue.
+**Description:** An architecture states what a program intends to build, and the SSP records what it did. Author the plan that defines the system's components and operational context, names the individuals holding its security roles, and identifies the information types it processes, stores, and transmits. The plan also carries the categorization and its rationale, names the baseline and overlays in force, and describes how every control in the tailored set is implemented or planned. Have the authorizing official or their designated representative approve it before it governs, distribute it to the people it binds, protect it from unauthorized disclosure and modification, and update it whenever the system, its environment, or an assessment finding makes a statement in it untrue.
 
 **NIST Control Mapping:**
 
@@ -2441,7 +2441,7 @@ Where a substitution changes what a control's implementation actually is rather 
 
 - **Compute, Storage/Database, Network Infrastructure, Identity Platform, Device/Workstation, Application/API, AI/ML System, OT/ICS Device:** every component class is listed because the plan defines the system's components and writes an implementation statement for every control in the tailored set, which reaches whatever the boundary contains rather than a chosen subset of it.
 
-**Security Impact:** High, because it is the one record of which controls are in place and how; without it, assessment, change analysis, and incident response all work from memory.
+**Security Impact:** High, because it is the one record of which controls are in place and how, and without it assessment, change analysis, and incident response all work from memory.
 
 #### GV-5.3.1: SSP Development and Authoring
 
@@ -2545,7 +2545,7 @@ The failure mode to design out is a program that generates OSCAL from a document
 
 ### GV-5.4: Categorization and Control Selection Document (CCSD)
 
-**Description:** Nothing downstream of a categorization is any better than the information-type list it was computed from. Enumerate every information type the system processes, stores, and transmits, working from the NIST SP 800-60 catalog and the values CNSSI 1253 establishes for national security systems, and record for each type a provisional confidentiality, integrity, and availability impact value with the rationale behind it, then draft the control selection and tailoring the document's name promises for SCA review and AO approval. Under JSIG this document is the Information Technology Categorization and Selection Checklist (ITCSC). Refresh the document when the system takes on a new data source, mission, or user population, since a type that entered without being recorded is a type the system-level determination above it never saw.
+**Description:** Nothing downstream of a categorization is any better than the information-type list it was computed from. Enumerate every information type the system processes, stores, and transmits, working from the NIST SP 800-60 catalog and the values CNSSI 1253 establishes for national security systems, and record for each type a provisional confidentiality, integrity, and availability impact value with the rationale behind it. Then draft the control selection and tailoring the document's name promises for SCA review and AO approval. Refresh the document, which under JSIG is the Information Technology Categorization and Selection Checklist (ITCSC), when the system takes on a new data source, mission, or user population, since a type that entered without being recorded is a type the system-level determination above it never saw.
 
 **NIST Control Mapping:**
 
@@ -2882,7 +2882,7 @@ A partner whose authorization has lapsed is a decision for the sibling Ongoing A
 
 - **Compute, Storage/Database, Network Infrastructure, Identity Platform, Device/Workstation, Application/API, AI/ML System, OT/ICS Device:** every component class is listed for the same reason, the decision covering whatever the boundary contains rather than the classes the package happened to describe well.
 
-**Security Impact:** High, because it is where the residual risk is weighed and accepted; a system that runs without that decision runs risks no one with the authority to accept them has accepted.
+**Security Impact:** High, because it is where the residual risk is weighed and accepted, and a system that runs without that decision runs risks no one with the authority to accept them has accepted.
 
 #### GV-5.7.1: ATO Package Submission
 
@@ -2982,7 +2982,7 @@ It is Level 2 because many programs never need one, testing entirely in an isola
 
 ### GV-5.8: Authorization Package Compilation
 
-**Description:** An AO adjudicates a package rather than a program, and an artifact that existed but was not included did not exist that day; under JSIG the assembled package is the Body of Evidence (BOE). Inventory the artifacts the authorization package must contain, collect each from the outcome that owns it, check the set for completeness, currency, and internal consistency, and have a named security authority attest to its accuracy before it is packaged. Version the result as a single reviewable submission so that what was sent, when, and against which revision of each artifact stays recoverable afterward. The relationship to the Compliance domain's Compliance Evidence Collection and Retention is one of draw rather than duplication: that outcome operates the program's continuing evidence repository and its retention rules, and this one draws a dated, versioned subset from it for a specific submission, so a program that stands up a second repository here has built a copy that will eventually disagree with the original.
+**Description:** An AO adjudicates a package rather than a program, and an artifact that existed but was not included did not exist that day. Inventory the artifacts the authorization package must contain, which under JSIG is the Body of Evidence (BOE), and collect each from the outcome that owns it. Check the set for completeness, currency, and internal consistency, have a named security authority attest to its accuracy before it is packaged, and version the result as a single reviewable submission so that what was sent, when, and against which revision of each artifact stays recoverable afterward. The Compliance domain's Compliance Evidence Collection and Retention operates the program's continuing evidence repository and its retention rules, and this outcome draws a dated, versioned subset from it for a specific submission rather than duplicating it, since a program that stands up a second repository here has built a copy that will eventually disagree with the original.
 
 **NIST Control Mapping:** None
 
@@ -3096,7 +3096,7 @@ Disclosing an evidence gap with a date costs less than an attestation later foun
 
 ### GV-5.9: Security Controls Traceability Matrix (SCTM)
 
-**Description:** A control set the program can only discuss in prose cannot be checked control by control by anybody. Build the matrix carrying every control in the tailored set to the implementation that satisfies it, the component or outcome providing it, its inheritance status, and the evidence behind it, so that a reviewer can traverse the set row by row. Validate it against the System Security Plan (SSP) so the two never disagree, and update it whenever the tailored set or an implementation changes. It is not the separately maintained requirements traceability artifact the introduction's Scope section keeps outside the SABER: this is the program's own matrix, and the implementation narratives, assessment results, and control status constituting the evidentiary record stay in that artifact.
+**Description:** A control set the program can only discuss in prose cannot be checked control by control by anybody. Build the matrix carrying every control in the tailored set to the implementation that satisfies it, the component or outcome providing it, its inheritance status, and the evidence behind it, so that a reviewer can traverse the set row by row. Validate it against the System Security Plan (SSP) so the two never disagree, and update it whenever the tailored set or an implementation changes. This is the program's own matrix rather than the separately maintained requirements traceability artifact the introduction's Scope section keeps outside the SABER, and the implementation narratives, assessment results, and control status constituting the evidentiary record stay in that artifact.
 
 **NIST Control Mapping:** None
 
@@ -3301,7 +3301,7 @@ It draws its content from the sibling posture view and from the Compliance domai
 
 ### GV-5.11: Security Impact Analysis (SIA)
 
-**Description:** A change can be safe for the asset it touches and still move the authorization: a new interconnection, a replaced control implementation, or a newly admitted information type can each leave every configuration baseline intact while invalidating what the AO approved. Bring every proposed change, from every change process in the framework, through one security impact analysis that determines its security and privacy impact on the authorized system, records that determination as a per-change SIA record, decides whether the change is significant enough to require the AO's action before it is implemented, and verifies afterward that the controls it touched still work. The asset-level analyses performed inside individual change processes, the Device and Infrastructure domain's Change Risk Assessment and the Artificial Intelligence domain's System Prompt Governance among them, remain where they are as inputs, and this outcome is where their results are judged against the authorization.
+**Description:** A change can be safe for the asset it touches and still move the authorization, since a new interconnection, a replaced control implementation, or a newly admitted information type can each leave every configuration baseline intact while invalidating what the AO approved. Bring every proposed change, from every change process in the framework, through one security impact analysis that determines its security and privacy impact on the authorized system and records that determination as a per-change SIA record. That analysis also decides whether the change is significant enough to require the AO's action before it is implemented, and verifies afterward that the controls it touched still work. The asset-level analyses performed inside individual change processes, the Device and Infrastructure domain's Change Risk Assessment and the Artificial Intelligence domain's System Prompt Governance among them, remain where they are as inputs, and this outcome is where their results are judged against the authorization.
 
 **NIST Control Mapping:**
 
@@ -3410,7 +3410,7 @@ Where the affected control is already covered by the Compliance domain's Automat
 
 ### GV-5.12: Inherited Control Validation
 
-**Description:** A control inherited from a provider is only as authorized as the provider's own authorization, and an SCTM row marked inherited is an assertion until someone has checked what stands behind it. Before the program inherits any control from a cloud service provider, an enterprise common control provider, or a cyber defense service provider, verify that the provider's offering holds a current authorization at the impact level the program requires, bring the provider's customer responsibility matrix into the SCTM so every affected control is recorded as inherited, shared, or program-owned, and keep watching that authorization for as long as the inheritance stands. Where the system answers to more than one authorizing authority, as a system holding both sensitive compartmented information and special access program data does, record how each authority accepts the other's decisions so the inheritance and the authorization rest on terms both have agreed.
+**Description:** A control inherited from a provider is only as authorized as the provider's own authorization, and an SCTM row marked inherited is an assertion until someone has checked what stands behind it. Before the program inherits any control from a cloud service provider, an enterprise common control provider, or a cyber defense service provider, verify that the provider's offering holds a current authorization at the impact level the program requires. Bring the provider's customer responsibility matrix into the SCTM so every affected control is recorded as inherited, shared, or program-owned, and keep watching that authorization for as long as the inheritance stands. Where the system answers to more than one authorizing authority, as a system holding both sensitive compartmented information and special access program data does, record how each authority accepts the other's decisions so the inheritance and the authorization rest on terms both have agreed.
 
 **NIST Control Mapping:**
 
@@ -3426,7 +3426,7 @@ Where the affected control is already covered by the Compliance domain's Automat
 
 - **Compute, Storage/Database, Network Infrastructure, Identity Platform, Device/Workstation, Application/API, AI/ML System, OT/ICS Device:** every component class is listed because an inherited control can sit beneath any of them, and the inheritance most often left unverified is the cloud provider's physical and infrastructure layer beneath the program's compute and storage.
 
-**Security Impact:** High, since an inheritance nobody verified is a control nobody implements: the program assumes the provider covers it, the provider's responsibility matrix says otherwise, and the gap surfaces at assessment.
+**Security Impact:** High, since an inheritance nobody verified is a control nobody implements. The program assumes the provider covers it, the provider's responsibility matrix says otherwise, and the gap surfaces at assessment.
 
 #### GV-5.12.1: Provider Authorization Verification
 
