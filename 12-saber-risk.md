@@ -66,9 +66,9 @@ flowchart TB
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the develop element of the outcome's PM-9 (partial) mapping. Choose between qualitative and quantitative honestly rather than aspirationally: a quantitative model the program cannot feed with loss data produces false precision that is harder to argue with than a coarse qualitative band, and a hybrid that scores qualitatively and reports numerically is the worst of both. Define the scales so that the top band is reachable, since a scale on which nothing the program has ever seen would score critical is a scale that will be quietly ignored.
+**Supplemental Guidance:** This activity carries the develop element of the outcome's PM-9 (partial) mapping. Choose between qualitative and quantitative honestly rather than aspirationally, since a quantitative model the program cannot feed with loss data produces false precision that is harder to argue with than a coarse qualitative band. A hybrid that scores qualitatively and reports numerically is the worst of both. Define the scales so that the top band is reachable, because a scale on which nothing the program has ever seen would score critical will be quietly ignored.
 
-The units settled here are consumed by name elsewhere in the framework, by the Third-Party and Supply Chain Governance capability's Supply Chain Risk Assessment and Dependency Mapping and by the domain's Enterprise Remediation Ranking Model, so a change to them is a change to those outcomes rather than a local edit.
+The units settled here are consumed by name elsewhere in the framework. Specifically, the Third-Party and Supply Chain Governance capability's Supply Chain Risk Assessment and Dependency Mapping and the domain's Enterprise Remediation Ranking Model both read them. Thus, a change to them is a change to those outcomes rather than a local edit.
 
 #### RK-1.1.2: Methodology Application Guidance and Training
 
@@ -88,9 +88,9 @@ The units settled here are consumed by name elsewhere in the framework, by the T
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the implement-consistently element of the outcome's PM-9 (partial) mapping, which is the element a written methodology alone never satisfies. Worked examples do the work that definitions cannot: the disagreements that actually arise are about whether a specific compensating control lowers likelihood or impact, and no scale settles that in the abstract. Draw the examples from findings the program has already scored, including at least one that was scored wrongly the first time.
+**Supplemental Guidance:** This activity carries the implement-consistently element of the outcome's PM-9 (partial) mapping, which is the element a written methodology alone never satisfies. Worked examples do the work that definitions cannot, since the disagreements that actually arise are about whether a specific compensating control lowers likelihood or impact, and no scale settles that in the abstract. Draw the examples from findings the program has already scored, including at least one that was scored wrongly the first time.
 
-AT-2 and AT-3 are not claimed here, the Security Awareness and Training Program holding both full, the same arrangement the AI/ML Governance capability's Responsible AI Policy and Principles recorded for its own awareness activity.
+AT-2 and AT-3 are not claimed here, since the Security Awareness and Training Program holds both full. The AI/ML Governance capability's Responsible AI Policy and Principles recorded the same arrangement for its own awareness activity.
 
 It is Level 2 rather than Level 1 because an assessor will not withhold an authorization for want of worked examples, while a register scored inconsistently across three teams is a real and common defect.
 
@@ -112,7 +112,7 @@ It is Level 2 rather than Level 1 because an assessor will not withhold an autho
 
 **Time Estimation:** Immediate (less than one sprint)
 
-**Supplemental Guidance:** This activity carries the review-and-update element of the outcome's PM-9 (partial) mapping. The signal to read is the distribution rather than any individual score: a register on which nearly everything is moderate is a register whose scale has stopped discriminating, and that is a methodology defect rather than a property of the program's risk. Rescoring the existing population after a scale change is the step programs skip, and skipping it leaves a register holding two vintages of rating that cannot be ranked against each other.
+**Supplemental Guidance:** This activity carries the review-and-update element of the outcome's PM-9 (partial) mapping. The signal to read is the distribution rather than any individual score. A register on which nearly everything is moderate is a register whose scale has stopped discriminating, and that is a methodology defect rather than a property of the program's risk. Rescoring the existing population after a scale change is the step programs skip, which leaves a register holding two vintages of rating that cannot be ranked against each other.
 
 Where the scales move, the sibling Risk Appetite and Tolerance Definition's bands are re-expressed in the new units in the same cycle, since a threshold stated in retired units silently changes meaning.
 
@@ -154,11 +154,11 @@ Where the scales move, the sibling Risk Appetite and Tolerance Definition's band
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the tolerance and trade-off elements of the outcome's PM-28 (partial) mapping and the whole of its PM-9 (partial) slice. Express the bands in the sibling Risk Assessment Methodology's units so that a rating maps to a band without translation, since a tolerance stated in words against a scale stated in numbers is a tolerance somebody will have to interpret at exactly the moment interpretation is contested.
+**Supplemental Guidance:** This activity carries the tolerance and trade-off elements of the outcome's PM-28 (partial) mapping and the whole of its PM-9 (partial) slice. Express the bands in the sibling Risk Assessment Methodology's units so that a rating maps to a band without translation. A tolerance stated in words against a scale stated in numbers is a tolerance somebody will have to interpret, and that happens at exactly the moment interpretation is contested.
 
-A single organization-wide band is the failure mode worth naming: it is either too permissive for the mission-critical tier or too restrictive for everything else, and in practice it becomes the second while being waived into the first.
+A single organization-wide band is the failure mode worth naming. It is either too permissive for the mission-critical tier or too restrictive for everything else, and in practice it becomes the second while being waived into the first.
 
-The distribution the control requires is not incidental, and thresholds held inside the security organization are applied only when the security organization happens to be in the room, so publish the statement where the risk owners and the approval workflows will encounter it.
+The distribution the control requires is not incidental, because thresholds held inside the security organization are applied only when the security organization happens to be in the room. Therefore, publish the statement where the risk owners and the approval workflows will encounter it.
 
 #### RK-1.2.2: Tolerance-to-Acceptance-Authority Tier Alignment
 
@@ -178,9 +178,9 @@ The distribution the control requires is not incidental, and thresholds held ins
 
 **Time Estimation:** Immediate (less than one sprint)
 
-**Supplemental Guidance:** This ladder is read by name from four places in the framework and is written once here rather than restated in any of them: the sibling Risk Acceptance Process's approval workflow, the sibling capability's Policy Exception Management, which states that its approval tiers align here rather than establishing a competing ladder, the AI/ML Governance Review Board's escalation path, and the AI/ML Vendor/Model Risk Assessment's routing of residual vendor risk.
+**Supplemental Guidance:** This ladder is read by name from four places in the framework, and it is written once here rather than restated in any of them. The first is the sibling Risk Acceptance Process's approval workflow. The second is the sibling capability's Policy Exception Management, which states that its approval tiers align here rather than establishing a competing ladder. The third is the AI/ML Governance Review Board's escalation path, and the fourth is the AI/ML Vendor/Model Risk Assessment's routing of residual vendor risk.
 
-A ladder whose top rung is not the authorizing official is a ladder that will eventually accept, at a level below the AO, a risk the AO would not have accepted, which is the specific failure the tiering exists to prevent. Bind each tier to a role rather than a person so that the ladder survives a reassignment, and state what happens when the entitled authority is unavailable, because the alternative is that urgency decides the tier.
+A ladder whose top rung is not the authorizing official will eventually accept, at a level below the AO, a risk the AO would not have accepted, which is the specific failure the tiering exists to prevent. Bind each tier to a role rather than a person so that the ladder survives a reassignment. Also state what happens when the entitled authority is unavailable, because otherwise urgency decides the tier.
 
 #### RK-1.2.3: Periodic Review and Revision
 
@@ -200,11 +200,11 @@ A ladder whose top rung is not the authorizing official is a ladder that will ev
 
 **Time Estimation:** Immediate (less than one sprint)
 
-**Supplemental Guidance:** This activity carries the review-and-update element of the outcome's PM-28 (partial) mapping. The acceptance record is the honest input and the one most likely to be ignored: a band that is routinely exceeded and accepted anyway is a tolerance the program has already revised without saying so, and writing that down is more useful than defending the original number.
+**Supplemental Guidance:** This activity carries the review-and-update element of the outcome's PM-28 (partial) mapping. The acceptance record is the honest input, though it is the one most likely to be ignored. A band that is routinely exceeded and accepted anyway is a tolerance the program has already revised without saying so, and writing that down is more useful than defending the original number.
 
-Where the thresholds move, the outcomes that consume them re-run against the new values rather than waiting for their own cycles, an arrangement the AI/ML Governance capability's own periodic review already records from its side. A revision that tightens a band needs a transition position for the acceptances granted under the old one, since silently reclassifying them turns a compliant population into a backlog overnight.
+Where the thresholds move, the outcomes that consume them re-run against the new values rather than waiting for their own cycles. The AI/ML Governance capability's own periodic review already records this arrangement from its side. A revision that tightens a band needs a transition position for the acceptances granted under the old one, since silently reclassifying them turns a compliant population into a backlog overnight.
 
-The threat picture named as a revision trigger has a specific source for the AI/ML population rather than standing as a general appeal to judgment: the AI/ML Governance capability's Program-Level AI Threat Assessment delivers its ranked findings here on the same event-driven basis, and an AI/ML tier's threshold is expressed in these bands rather than in a competing AI-specific tolerance document, on the same reasoning that keeps the control-system and isolated-enclave tiers in this one artifact instead of documents of their own.
+The threat picture named as a revision trigger has a specific source for the AI/ML population rather than standing as a general appeal to judgment. Namely, the AI/ML Governance capability's Program-Level AI Threat Assessment delivers its ranked findings here on the same event-driven basis. An AI/ML tier's threshold is expressed in these bands rather than in a competing AI-specific tolerance document. The same reasoning keeps the control-system and isolated-enclave tiers in this one artifact instead of documents of their own.
 
 ### RK-1.3: Risk Register and Tracking
 
@@ -244,11 +244,11 @@ The threat picture named as a revision trigger has a specific source for the AI/
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's RA-3 (partial) integration claim, since integration across tiers is a schema and intake property before it is a review property. The schema decides what can be asked later: without fields naming the source finding and the control the risk bears on, the register cannot answer whether a given assessment finding was ever dispositioned, which is the first question an assessor asks of it.
+**Supplemental Guidance:** This activity carries the outcome's RA-3 (partial) integration claim, since integration across tiers is a schema and intake property before it is a review property. The schema decides what can be asked later. Without fields naming the source finding and the control the risk bears on, the register cannot answer whether a given assessment finding was ever dispositioned, which is the first question an assessor asks of it.
 
-The treatment decision field is populated from the standard SP 800-30/SP 800-39 risk-response taxonomy: mitigate and accept are the two dispositions this framework already implements, through the sibling Plan of Action and Milestones (POA&M) and the sibling Risk Acceptance Process respectively; avoid is a live option, for example decommissioning an asset rather than remediating it; and transfer/share, while uncommon in a government context, is named as available in principle even where it is rarely exercised.
+The treatment decision field is populated from the standard SP 800-30/SP 800-39 risk-response taxonomy. Mitigate and accept are the two dispositions this framework already implements, through the sibling Plan of Action and Milestones (POA&M) and the sibling Risk Acceptance Process respectively. Avoid is a live option, for example decommissioning an asset rather than remediating it. Transfer/share is uncommon in a government context, though it is named as available in principle even where it is rarely exercised.
 
-Name the routes rather than inviting submissions, since a general mailbox collects what people remember to send; the sources this framework already produces are the Application domain's STIG Risk Tracking and Architecture Risk Tracking, the Artificial Intelligence domain's certification gates and Risk Acceptance and Approval Log, the sibling capability's Vendor Assessment Findings Remediation Tracking and Supply Chain Risk Finding Remediation Tracking, the Compliance domain's Annual Security Review and audit findings, and the sibling Emerging Technology Risk Assessment.
+Name the routes rather than inviting submissions, since a general mailbox collects what people remember to send. The sources this framework already produces are the Application domain's STIG Risk Tracking and Architecture Risk Tracking, and the Artificial Intelligence domain's certification gates and Risk Acceptance and Approval Log. They also include the sibling capability's Vendor Assessment Findings Remediation Tracking and Supply Chain Risk Finding Remediation Tracking, the Compliance domain's Annual Security Review and audit findings, and the sibling Emerging Technology Risk Assessment.
 
 Deduplicate on intake rather than at review, because the same weakness arriving from a scan and from an assessment will otherwise be treated twice and closed once.
 
@@ -272,9 +272,9 @@ Deduplicate on intake rather than at review, because the same weakness arriving 
 
 **Supplemental Guidance:** An owner is a person rather than a team, and a register whose entries are owned by organizations is one where no individual is answerable for any of them.
 
-Assignment is also the moment a risk the program cannot own becomes visible: a supplier weakness, a shared-service dependency, or an inherited common control has no owner inside the program, and the honest result is an escalation rather than an assignment to whoever sits nearest the problem.
+Assignment is also the moment a risk the program cannot own becomes visible. A supplier weakness, a shared-service dependency, or an inherited common control has no owner inside the program, and the honest result is an escalation rather than an assignment to whoever sits nearest the problem.
 
-Status maintained by the security organization on the owner's behalf is the pattern to avoid, since it produces a register that is accurate on review day and stale on every other, and it quietly relocates accountability to the people keeping the record.
+Status maintained by the security organization on the owner's behalf is the pattern to avoid. It produces a register that is accurate on review day and stale on every other, and it quietly relocates accountability to the people keeping the record.
 
 #### RK-1.3.3: Risk Register Periodic Review and Reporting
 
@@ -294,9 +294,9 @@ Status maintained by the security organization on the owner's behalf is the patt
 
 **Time Estimation:** Immediate (less than one sprint)
 
-**Supplemental Guidance:** Report the population's shape rather than its contents, since a list of every open entry is unreadable and an aging profile broken out by score band and owner is not. Aging carries more information than count: a register whose total holds steady while its oldest quartile keeps aging is a program closing easy items and accumulating hard ones, and no open-item total shows that.
+**Supplemental Guidance:** Report the population's shape rather than its contents, since a list of every open entry is unreadable and an aging profile broken out by score band and owner is not. Aging carries more information than count. A register whose total holds steady while its oldest quartile keeps aging is a program closing easy items and accumulating hard ones, and no open-item total shows that.
 
-Decisions the review cannot settle escalate through the sibling capability's Governance Decision/Action Item Tracking rather than being carried as recurring agenda items, and an entry the review finds nobody intends to treat goes to the sibling Risk Acceptance Process for an authority-tiered decision rather than being left open as a form of deferral.
+Decisions the review cannot settle escalate through the sibling capability's Governance Decision/Action Item Tracking rather than being carried as recurring agenda items. An entry the review finds nobody intends to treat goes to the sibling Risk Acceptance Process for an authority-tiered decision rather than being left open as a form of deferral.
 
 #### RK-1.3.4: Risk Register Automation/Integration with POA&M and SCTM
 
@@ -316,9 +316,9 @@ Decisions the review cannot settle escalate through the sibling capability's Gov
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** The bracket tag this activity carried is dropped now that Cross-Cutting Discipline records the designation as a structured field. This is where the automation and currency content CA-5(1) contributed to PM-4 when it was withdrawn is discharged in practice, but the claim itself stays with the sibling Plan of Action and Milestones (POA&M) so that nothing here reads as a second plan of action, which is the position every remediation tracker in this pillar has been held to.
+**Supplemental Guidance:** This is where the automation and currency content that CA-5(1) contributed to PM-4 when it was withdrawn is discharged in practice. However, the claim itself stays with the sibling Plan of Action and Milestones (POA&M) so that nothing here reads as a second plan of action, which is the position every remediation tracker in this pillar has been held to.
 
-Linked records beat synchronized ones for the same reason the Authorization Management capability's SCTM Automation via Machine-Readable Format (OSCAL) for Tool-Based Control Traceability gives: two stores that cannot disagree need no reconciling, and a reconciliation job is an admission that they can. Pair the work with that activity rather than doing it alone, since the SCTM is one of the three endpoints.
+Linked records beat synchronized ones for the reason the Authorization Management capability's SCTM Automation via Machine-Readable Format (OSCAL) for Tool-Based Control Traceability gives. Two stores that cannot disagree need no reconciling, and a reconciliation job is an admission that they can. Pair the work with that activity rather than doing it alone, since the SCTM is one of the three endpoints.
 
 It is Level 2 because a program can maintain the three by hand and many do, and the return scales with the size of the finding population rather than with the tailored control count.
 
@@ -340,7 +340,7 @@ It is Level 2 because a program can maintain the three by hand and many do, and 
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's PM-6 (partial) mapping and is the activity that reservation was written for, the bracket tag it carried being dropped now that Cross-Cutting Discipline records the designation. The threshold-breach panel is the one that changes behavior, because it is the only view in the program that answers a question with a defined right answer: an entry above tolerance is either being treated, accepted by the entitled authority, or neither, and only the third case needs anyone's attention.
+**Supplemental Guidance:** This activity carries the outcome's PM-6 (partial) mapping and is the activity that reservation was written for. The threshold-breach panel is the one that changes behavior, because it is the only view in the program that answers a question with a defined right answer. An entry above tolerance is either being treated, accepted by the entitled authority, or neither, and only the third case needs anyone's attention.
 
 Build it on the sibling integration activity rather than beside it, since a dashboard assembled from exports is stale by construction and will be trusted anyway. It feeds rather than duplicates the sibling capability's Security Program Metrics/Posture Dashboard for Leadership Reporting, which aggregates this view with the Compliance domain's, on the aggregation reasoning that outcome records.
 
@@ -381,7 +381,7 @@ Build it on the sibling integration activity rather than beside it, since a dash
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's RA-7 (partial) mapping, the control's operative requirement being that the response accord with organizational risk tolerance, which is what routing by band enforces. The routing rule is the substance rather than the form, on the terms the Artificial Intelligence domain's Risk Acceptance Decision Capture and Approval Routing set: an acceptance granted by whoever was available is a decision the program cannot defend afterwards, and the entitled authority is never the team whose delivery the finding is blocking.
+**Supplemental Guidance:** This activity carries the outcome's RA-7 (partial) mapping. The control's operative requirement is that the response accord with organizational risk tolerance, and routing by band enforces exactly that. The routing rule is the substance rather than the form, on the terms the Artificial Intelligence domain's Risk Acceptance Decision Capture and Approval Routing set. An acceptance granted by whoever was available is a decision the program cannot defend afterwards. Additionally, the entitled authority is never the team whose delivery the finding is blocking.
 
 Requiring the compensating measures in the request is what separates an acceptance from a surrender, since a residual stated with nothing beside it is usually an unstated assumption that some other control covers it.
 
@@ -405,9 +405,9 @@ A request that cannot state a duration is a request to change a requirement, and
 
 **Time Estimation:** Immediate (less than one sprint)
 
-**Supplemental Guidance:** An entry with no expiration is not an entry, the position the Artificial Intelligence domain's log took for its own population and the one this outcome depends on entirely, since an acceptance that never comes up again is a control the program decided not to implement without recording that decision.
+**Supplemental Guidance:** An entry with no expiration is not an entry, since an acceptance that never comes up again is a control the program decided not to implement without recording that decision. The Artificial Intelligence domain's log took this position for its own population, and this outcome depends on it entirely.
 
-Hold acceptances in the sibling risk register rather than in a separate log, which is what lets the sibling dashboard show accepted risk beside open risk and stops the program from answering the question of its posture twice.
+Hold acceptances in the sibling risk register rather than in a separate log. That lets the sibling dashboard show accepted risk beside open risk, and it stops the program from answering the question of its posture twice.
 
 Reference the source finding rather than restating it, on the pattern the Application domain's Architecture Risk Register Maintenance established, so that a re-tested finding updates one record instead of leaving two accounts to drift apart.
 
@@ -429,9 +429,9 @@ Reference the source finding rather than restating it, on the pattern the Applic
 
 **Time Estimation:** Immediate (less than one sprint)
 
-**Supplemental Guidance:** Re-decide rather than renew, and re-decide against the tolerance bands as they now stand rather than as they stood when the acceptance was granted, since a tightened band is exactly the condition that should reopen a carried risk.
+**Supplemental Guidance:** Re-decide rather than renew. Re-decide against the tolerance bands as they now stand rather than as they stood when the acceptance was granted, since a tightened band is exactly the condition that should reopen a carried risk.
 
-The extension count is the figure worth reporting and the one a live register will never show: a risk accepted for thirty days and extended eleven times reads identically to one accepted for a year, and only the extension history distinguishes a program that keeps re-deciding from one that decided once and meant it.
+The extension count is the figure worth reporting and the one a live register will never show. A risk accepted for thirty days and extended eleven times reads identically to one accepted for a year, and only the extension history distinguishes a program that keeps re-deciding from one that decided once and meant it.
 
 Where the underlying condition has become remediable, close the acceptance and open an item on the sibling Plan of Action and Milestones (POA&M) rather than extending on the basis that remediation is now planned.
 
@@ -474,9 +474,9 @@ Where the underlying condition has become remediable, close the acceptance and o
 
 **Supplemental Guidance:** This activity carries the plan-development element of the outcome's CA-2 (partial) mapping. Draw the control list from the Authorization Management capability's Security Controls Traceability Matrix (SCTM) rather than restating the tailored set here, since a plan built from a second copy will eventually assess a control the AO retailored out and miss one the AO added.
 
-Procedures come from the assessment procedure catalog the framework's references name rather than being written fresh, and the ones that need local work are the tailored and overlay-added controls the catalog does not cover. Where the assessment is performed by an independent security control assessor, the plan is authored with them rather than handed to them, because a procedure the assessor will not accept is a scoping argument deferred to the worst possible moment.
+Procedures come from the assessment procedure catalog the framework's references name rather than being written fresh. The ones that need local work are the tailored and overlay-added controls the catalog does not cover. Where an independent security control assessor performs the assessment, the plan is authored with them rather than handed to them. A procedure the assessor will not accept is a scoping argument deferred to the worst possible moment.
 
-Effort is High because the interpretive work, deciding what evidence would actually determine effectiveness for a control that three outcomes partly implement, is the product rather than the transcription.
+Effort is High because the interpretive work is the product rather than the transcription. That work means deciding what evidence would actually determine effectiveness for a control that three outcomes partly implement.
 
 #### RK-1.5.2: Security Assessment Plan Review and Approval
 
@@ -496,9 +496,9 @@ Effort is High because the interpretive work, deciding what evidence would actua
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the review-and-approval element of the outcome's CA-2 (partial) mapping, and it is the one element the control places explicitly before the assessment rather than around it: an approval obtained after the fieldwork is not the control's requirement, however complete the resulting package looks. What approval buys the program is the end of the scope argument, since a finding produced under an approved plan cannot later be dismissed as out of scope, and a control omitted under an approved plan is the AO's omission rather than the program's.
+**Supplemental Guidance:** This activity carries the review-and-approval element of the outcome's CA-2 (partial) mapping. It is the one element the control places explicitly before the assessment rather than around it. An approval obtained after the fieldwork is not the control's requirement, however complete the resulting package looks. What approval buys the program is the end of the scope argument, since a finding produced under an approved plan cannot later be dismissed as out of scope, and a control omitted under an approved plan is the AO's omission rather than the program's.
 
-Approval also fixes the cadence the sibling revision activity runs on rather than leaving that cadence to be chosen there, the arrangement every plan-type deliverable in this framework uses.
+Approval also fixes the cadence the sibling revision activity runs on, rather than leaving that cadence to be chosen there, which is the arrangement every plan-type deliverable in this framework uses.
 
 #### RK-1.5.3: Security Assessment Plan Periodic Review and Revision
 
@@ -518,9 +518,9 @@ Approval also fixes the cadence the sibling revision activity runs on rather tha
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** The most useful revision input is the previous cycle's report: a control determined other than satisfied for want of evidence rather than for want of implementation is a procedure defect, and repeating the same procedure the next year produces the same unusable determination.
+**Supplemental Guidance:** The most useful revision input is the previous cycle's report. A control determined other than satisfied for want of evidence rather than for want of implementation is a procedure defect, and repeating the same procedure the next year produces the same unusable determination.
 
-Which controls a given cycle covers is set by the Compliance domain's Control Assessment Scheduling, and this activity revises the plan those cycles run against rather than setting the cadence itself, which is the practical shape of the element split the outcome records. A retailoring by the AO reaches this plan through the SCTM, so a program whose SCTM is current has this revision as a diff rather than a rewrite.
+Which controls a given cycle covers is set by the Compliance domain's Control Assessment Scheduling. This activity revises the plan those cycles run against rather than setting the cadence itself, which is the practical shape of the element split the outcome records. A retailoring by the AO reaches this plan through the SCTM, so a program whose SCTM is current has this revision as a diff rather than a rewrite.
 
 ### RK-1.6: Security Assessment Report (SAR)
 
@@ -559,7 +559,7 @@ Which controls a given cycle covers is set by the Compliance domain's Control As
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the report-production element of the outcome's CA-2 (partial) mapping. A determination with no evidence cited is an opinion, and it is the form a report takes when the assessment ran short of time, so the evidence citation is the field to protect when the schedule compresses.
+**Supplemental Guidance:** This activity carries the report-production element of the outcome's CA-2 (partial) mapping. A determination with no evidence cited is an opinion, and it is the form a report takes when the assessment ran short of time. Thus, the evidence citation is the field to protect when the schedule compresses.
 
 Record a determination for every control the plan scoped, including the ones that passed, because a report listing only failures cannot demonstrate coverage and leaves the AO unable to tell an assessed control from an unassessed one.
 
@@ -583,9 +583,9 @@ Write each weakness so that a POA&M item can be opened directly from it, naming 
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** Validation is factual rather than editorial, and holding that line is what preserves the report's independence: the program may dispute whether the assessor read a configuration correctly and may not dispute the determination that follows once the reading is agreed.
+**Supplemental Guidance:** Validation is factual rather than editorial, and holding that line is what preserves the report's independence. The program may dispute whether the assessor read a configuration correctly, though it may not dispute the determination that follows once the reading is agreed.
 
-The coverage check against the plan catches the failure that otherwise surfaces at the worst time, a control the plan scoped that no procedure was actually run against, which reads in the report as an absence rather than as an error.
+The coverage check against the plan catches the failure that otherwise surfaces at the worst time. That failure is a control the plan scoped that no procedure was actually run against, which reads in the report as an absence rather than as an error.
 
 Where a dispute cannot be resolved, record both positions rather than dropping the finding, since an unresolved disagreement is information the AO needs and a silently removed finding is not something anyone can later reconstruct.
 
@@ -607,13 +607,13 @@ Where a dispute cannot be resolved, record both positions rather than dropping t
 
 **Time Estimation:** Immediate (less than one sprint)
 
-**Supplemental Guidance:** This activity carries the results-provision element of the outcome's CA-2 (partial) mapping, the control naming the recipients as an organization-defined assignment, which means the list is settled in advance rather than assembled at delivery.
+**Supplemental Guidance:** This activity carries the results-provision element of the outcome's CA-2 (partial) mapping. The control names the recipients as an organization-defined assignment, which means the list is settled in advance rather than assembled at delivery.
 
-Delivering to the AO alone is the common shortfall and leaves the people who must remediate reading about their own findings in a decision letter; the risk owners named in the sibling Risk Register and Tracking are recipients for the same reason.
+Delivering to the AO alone is the common shortfall, and it leaves the people who must remediate reading about their own findings in a decision letter. The risk owners named in the sibling Risk Register and Tracking are recipients for the same reason.
 
 The report inherits the system's own marking and handling caveats, and in a program operating under a Program Security Officer's direction the distribution runs through the established path rather than a channel invented for this artifact.
 
-Onward routing is fixed: the SAR enters the authorization package through the Authorization Management capability's Authorization Package Compilation, its weaknesses enter the sibling Plan of Action and Milestones (POA&M), and its determinations are synthesized by the sibling Risk Assessment Report (RAR).
+Onward routing is fixed. The SAR enters the authorization package through the Authorization Management capability's Authorization Package Compilation, and its weaknesses enter the sibling Plan of Action and Milestones (POA&M), while its determinations are synthesized by the sibling Risk Assessment Report (RAR).
 
 ### RK-1.7: Risk Assessment Report (RAR)
 
@@ -652,7 +652,7 @@ Onward routing is fixed: the SAR enters the authorization package through the Au
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the documentation element of the outcome's RA-3 (partial) mapping, and the synthesis is the work rather than the transcription: five low-severity deficiencies that together defeat one control objective are one material risk, and a report listing them as five is a spreadsheet with prose around it.
+**Supplemental Guidance:** This activity carries the documentation element of the outcome's RA-3 (partial) mapping, and the synthesis is the work rather than the transcription. For example, five low-severity deficiencies that together defeat one control objective are one material risk, and a report listing them as five is a spreadsheet with prose around it.
 
 Aggregation runs in both directions, since a single high-severity finding confined to a decommissioning subsystem is often less risk than its determination suggests, and saying so is more useful than inheriting the severity.
 
@@ -678,7 +678,7 @@ Scores use the sibling Risk Assessment Methodology's units so that the report's 
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the review element of the outcome's RA-3 (partial) mapping. The traceability check is the one worth insisting on in both directions: a risk in the report with no finding behind it is either an unrecorded finding or an opinion, and a finding that appears in no risk statement was either judged immaterial, which should be recorded, or dropped, which should not have happened.
+**Supplemental Guidance:** This activity carries the review element of the outcome's RA-3 (partial) mapping. The traceability check is the one worth insisting on in both directions. A risk in the report with no finding behind it is either an unrecorded finding or an opinion. A finding that appears in no risk statement was either judged immaterial, which should be recorded, or dropped, which should not have happened.
 
 Consistency of scoring across authors is the second check and the one that gets skipped when the report is written under deadline by several people, which is also when it is most needed.
 
@@ -704,7 +704,7 @@ Where the review reveals that a risk is material only because a compensating con
 
 **Supplemental Guidance:** This activity carries the dissemination and update elements of the outcome's RA-3 (partial) mapping, and the update element is what keeps the RAR from becoming an annual artifact that is accurate on the day it is signed.
 
-What counts as a significant change is not decided here: the criteria are the Authorization Management capability's Risk-Based Reauthorization Trigger Criteria, written once and read from three places, so a change that triggers a reauthorization question also triggers a risk restatement rather than the two being judged separately.
+What counts as a significant change is not decided here. The criteria are the Authorization Management capability's Risk-Based Reauthorization Trigger Criteria, written once and read from three places. As a result, a change that triggers a reauthorization question also triggers a risk restatement rather than the two being judged separately.
 
 The report enters the authorization package through Authorization Package Compilation, and where the program operates under ongoing authorization it is the RAR rather than the ATO letter that the AO's periodic status reporting is argued against.
 
@@ -746,11 +746,11 @@ The report enters the authorization package through Authorization Package Compil
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the development and maintenance elements of the outcome's CA-5 (partial) and PM-4 (partial) mappings. The mapping matters in both directions: a SAR weakness with neither an item nor an acceptance is an unanswered control obligation, and an item with no source finding is work the program cannot justify when the plan is reviewed.
+**Supplemental Guidance:** This activity carries the development and maintenance elements of the outcome's CA-5 (partial) and PM-4 (partial) mappings. The mapping matters in both directions. A SAR weakness with neither an item nor an acceptance is an unanswered control obligation, and an item with no source finding is work the program cannot justify when the plan is reviewed.
 
-Items arrive from every finding source the framework produces, and the named ones are the Application domain's STIG Risk Tracking register, the sibling capability's Vendor Assessment Findings Remediation Tracking and Supply Chain Risk Finding Remediation Tracking, the Compliance domain's Annual Security Review and audit findings, and the Device and Infrastructure domain's Vulnerability and Patch Management, each of which has already recorded that its findings land here rather than in a register of its own.
+Items arrive from every finding source the framework produces. The named ones are the Application domain's STIG Risk Tracking register, the sibling capability's Vendor Assessment Findings Remediation Tracking and Supply Chain Risk Finding Remediation Tracking, the Compliance domain's Annual Security Review and audit findings, and the Device and Infrastructure domain's Vulnerability and Patch Management. Each of these has already recorded that its findings land here rather than in a register of its own.
 
-Resource estimation is the field programs leave blank and the one CA-5 names explicitly, and an item with no resources named is a schedule commitment nobody has agreed to fund.
+Resource estimation is the field programs leave blank and the one CA-5 names explicitly, since an item with no resources named is a schedule commitment nobody has agreed to fund.
 
 #### RK-1.8.2: POA&M Milestone Monitoring and Status Reporting
 
@@ -770,7 +770,7 @@ Resource estimation is the field programs leave blank and the one CA-5 names exp
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the reporting element of the outcome's PM-4 (partial) mapping. Milestones exist so that a slip is visible before the completion date, and a plan monitored only at completion has milestones as decoration: the first useful signal is an interim milestone missed with the end date unchanged, which is almost always an end date that has already moved.
+**Supplemental Guidance:** This activity carries the reporting element of the outcome's PM-4 (partial) mapping. Milestones exist so that a slip is visible before the completion date, and a plan monitored only at completion has milestones as decoration. The first useful signal is an interim milestone missed with the end date unchanged, which is almost always an end date that has already moved.
 
 Report slip rate and aging rather than open counts, on the same reasoning the sibling Risk Register Periodic Review and Reporting records, and surface the figures through the sibling Enterprise Risk Posture Dashboard rather than compiling them separately.
 
@@ -794,7 +794,7 @@ Items the authorization was conditioned on are read from here by the Authorizati
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** A closure taken on an owner's assertion is the most common route by which a plan of action becomes fiction, and it is undetectable afterwards, which is why verification is a separate activity rather than a step inside the tracking one.
+**Supplemental Guidance:** A closure taken on an owner's assertion is the most common route by which a plan of action becomes fiction, and it is undetectable afterwards. That is why verification is a separate activity rather than a step inside the tracking one.
 
 Retest by the method that produced the finding, since a scan finding closed on the strength of a configuration change that was never rescanned is a finding that will reappear in the next cycle as a new item.
 
@@ -840,7 +840,7 @@ Closure evidence is filed through the Compliance domain's Compliance Evidence Co
 
 **Supplemental Guidance:** Scope the list to what could plausibly reach this program rather than to the technology landscape generally, since a watch list nobody can finish reading is one nobody reads.
 
-The most reliable input is the program's own engineering roadmap, because most emerging technology arrives because someone inside the program wanted it rather than because it appeared on an industry trend list, and an engineer's prototype is an earlier signal than any external source.
+The most reliable input is the program's own engineering roadmap, since most emerging technology arrives because someone inside the program wanted it rather than because it appeared on an industry trend list. An engineer's prototype is also an earlier signal than any external source.
 
 It is Level 3 because no assessor will withhold an authorization for the absence of a watch list, while a program that has one is the only kind that gets to make a design decision about a technology instead of a procurement decision.
 
@@ -862,11 +862,11 @@ It is Level 3 because no assessor will withhold an authorization for the absence
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** The output that matters is the control gap rather than the score: a technology whose risks are all coverable by controls the program already operates is a procurement decision, and one that is not needs a design answer before a purchase order exists.
+**Supplemental Guidance:** The output that matters is the control gap rather than the score. A technology whose risks are all coverable by controls the program already operates is a procurement decision, while one whose risks are not needs a design answer before a purchase order exists.
 
-Where the candidate is an AI or ML capability, the assessment is handed to the AI/ML Governance capability's AI/ML Use Case Inventory and AI/ML Vendor/Model Risk Assessment rather than duplicated here, this outcome's role ending at identifying that the question belongs there.
+Where the candidate is an AI or ML capability, the assessment is handed to the AI/ML Governance capability's AI/ML Use Case Inventory and AI/ML Vendor/Model Risk Assessment rather than duplicated here. This outcome's role ends at identifying that the question belongs there.
 
-Assess against the environments the technology would actually be fielded in, and record an environment where it cannot be fielded as a scoped exclusion rather than leaving it as an unexamined case, since a cloud-delivered capability assumed into an isolated enclave is the adoption failure this activity exists to catch early.
+Assess against the environments the technology would actually be fielded in. Record an environment where it cannot be fielded as a scoped exclusion rather than leaving it as an unexamined case, since a cloud-delivered capability assumed into an isolated enclave is the adoption failure this activity exists to catch early.
 
 #### RK-1.9.3: Emerging Tech Risk Findings Integration into Risk Register
 
@@ -933,7 +933,7 @@ Every risk figure the program produces rests on some picture of who would attack
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the program-implementation half of the outcome's PM-16 (partial) mapping. Write the requirements before the source list, because the reverse order produces a feed inventory the program then invents questions for, and the requirements worth writing are the ones whose answer would change a decision: which actors would target this mission, what they have been observed doing to systems built like this one, and which of the program's controls that tradecraft is known to defeat.
+**Supplemental Guidance:** This activity carries the program-implementation half of the outcome's PM-16 (partial) mapping. Write the requirements before the source list, because the reverse order produces a feed inventory the program then invents questions for. The requirements worth writing are the ones whose answer would change a decision. They ask which actors would target this mission, what those actors have been observed doing to systems built like this one, and which of the program's controls that tradecraft is known to defeat.
 
 Cost carries a recurring component because commercial intelligence is a subscription, and renewal is the cheapest moment to remove a feed nothing has ever been decided from.
 
@@ -963,7 +963,7 @@ What cannot be diffuse is the accountability, since intelligence that is everybo
 
 Where the function is bought as a service or drawn from a parent organization, the program still owns the requirements and the tasking, because a provider answering generic questions returns generic answers.
 
-Instruction for the role runs through the Security Awareness and Training Program's role-based curriculum rather than as a parallel training effort, the arrangement the sibling capability's Methodology Application Guidance and Training records for its own scoring roles.
+Instruction for the role runs through the Security Awareness and Training Program's role-based curriculum rather than as a parallel training effort. The sibling capability's Methodology Application Guidance and Training records the same arrangement for its own scoring roles.
 
 #### RK-2.1.3: Program Maturity Assessment and Periodic Review
 
@@ -983,7 +983,7 @@ Instruction for the role runs through the Security Awareness and Training Progra
 
 **Time Estimation:** Immediate (less than one sprint)
 
-**Supplemental Guidance:** This activity carries the review dimension of the outcome's PM-16 (partial) mapping, the control naming a program rather than a one-time establishment. The last measure is the one that separates a working function from a subscription: a year of intelligence production that changed no detection, no remediation order, and no risk score is a year of reading, and it should be recorded as such rather than reported as volume.
+**Supplemental Guidance:** This activity carries the review dimension of the outcome's PM-16 (partial) mapping, since the control names a program rather than a one-time establishment. The last measure is the one that separates a working function from a subscription. A year of intelligence production that changed no detection, no remediation order, and no risk score is a year of reading, and it should be recorded as such rather than reported as volume.
 
 Shortfalls representing exposure the program is actually carrying go to the sibling capability's Risk Register and Tracking through its named intake routes, and the rest stay as local improvement items.
 
@@ -1027,7 +1027,7 @@ It is Level 3 because no assessor withholds an authorization for the absence of 
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries part of the outcome's RA-3(3) (full) mapping. Relevance is the whole discipline: a tracked set containing every named actor in the public reporting is a reading list, and the useful version is short enough that an analyst can state what each entry would mean for this program specifically.
+**Supplemental Guidance:** This activity carries part of the outcome's RA-3(3) (full) mapping. Relevance is the whole discipline. A tracked set containing every named actor in the public reporting is a reading list, while the useful version is short enough that an analyst can state what each entry would mean for this program specifically.
 
 The last field is what makes an entry actionable, since an actor profile that does not end in observable expectations produces nothing the Operate pillar's Enterprise Threat Hunting Program can write a hypothesis from.
 
@@ -1051,13 +1051,13 @@ Attribution is not the product and is not worth arguing here, because the tradec
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the remainder of the outcome's RA-3(3) (full) mapping together with its PM-15 (partial) claim, the currency the control's second element requires being maintained through the community contact the sibling Indicator Sharing and Enrichment establishes.
+**Supplemental Guidance:** This activity carries the remainder of the outcome's RA-3(3) (full) mapping together with its PM-15 (partial) claim. The control's second element requires currency, which is maintained through the community contact the sibling Indicator Sharing and Enrichment establishes.
 
 Mapping to a common technique taxonomy is what makes the watch cumulative rather than episodic, since it lets this month's technique be compared against coverage the program has already claimed instead of being assessed on its own.
 
-A technique that would currently succeed is a finding and enters the sibling capability's Risk Register and Tracking through that outcome's named intake routes, rather than being carried in an intelligence report where no owner will ever see it.
+A technique that would currently succeed is a finding. It enters the sibling capability's Risk Register and Tracking through that outcome's named intake routes, rather than being carried in an intelligence report where no owner will ever see it.
 
-Novelty is the trap worth naming: most successful intrusions use tradecraft documented for years, so a watch tuned only to what is new will miss what is working.
+Novelty is the trap worth naming. Most successful intrusions use tradecraft documented for years, so a watch tuned only to what is new will miss what is working.
 
 #### RK-2.2.3: Threat Landscape Reporting to Leadership/Risk Function
 
@@ -1077,9 +1077,9 @@ Novelty is the trap worth naming: most successful intrusions use tradecraft docu
 
 **Time Estimation:** Immediate (less than one sprint)
 
-**Supplemental Guidance:** Write the report against decisions rather than against events, since a chronology of other organizations' incidents is read once, while a statement that the program's likeliest intrusion path is now a technique it has no detection for is acted on.
+**Supplemental Guidance:** Write the report against decisions rather than against events. A chronology of other organizations' incidents is read once, while a statement that the program's likeliest intrusion path is now a technique it has no detection for is acted on.
 
-The recipients are the ones whose work consumes it: the threat context the sibling capability's Risk Assessment Report (RAR) requires comes from here rather than from generic threat language, and the Enterprise Remediation Ranking Model reads it when a technique's prevalence changes what should be fixed first.
+The recipients are the ones whose work consumes it. The threat context the sibling capability's Risk Assessment Report (RAR) requires comes from here rather than from generic threat language. The Enterprise Remediation Ranking Model also reads it when a technique's prevalence changes what should be fixed first.
 
 Where reporting to the steering committee produces a decision, it is tracked through the Governance domain's Governance Decision/Action Item Tracking rather than restated in the next report.
 
@@ -1124,13 +1124,13 @@ Where reporting to the steering committee produces a decision, it is tracked thr
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's PM-15 (partial) mapping and part of its PM-16 (partial) and PM-16(1) (full) mappings. Contribution is the half programs skip, and a member that only consumes is one whose requests the sharing community eventually stops prioritizing; it is also the only route by which the program's own incidents produce value beyond the incident.
+**Supplemental Guidance:** This activity carries the outcome's PM-15 (partial) mapping and part of its PM-16 (partial) and PM-16(1) (full) mappings. Contribution is the half programs skip. A member that only consumes is one whose requests the sharing community eventually stops prioritizing, and contribution is also the only route by which the program's own incidents produce value beyond the incident.
 
-Handling rules bind before content does: traffic-light and equivalent markings, sponsor-imposed release conditions, and in a classified or special-access context a release determination made with the Program Security Officer, all settled before an indicator is queued rather than at the moment of sharing.
+Handling rules bind before content does. They include traffic-light and equivalent markings, sponsor-imposed release conditions, and, in a classified or special-access context, a release determination made with the Program Security Officer. All of these are settled before an indicator is queued rather than at the moment of sharing.
 
-The structured-format exchange stood up here is typically STIX for the indicator and observable data model and TAXII for its transport (or equivalent), the de facto open standard for inter-organization indicator exchange.
+The structured-format exchange stood up here is typically STIX for the indicator and observable data model and TAXII for its transport, or an equivalent. This is the de facto open standard for inter-organization indicator exchange.
 
-It is not tagged Automate despite the exchange being machine to machine, the substance of the activity being the membership, the agreements, and the release discipline rather than the transport.
+It is not tagged Automate despite the exchange being machine to machine, since the substance of the activity is the membership, the agreements, and the release discipline rather than the transport.
 
 #### RK-2.3.2: Strategic Indicator Curation and Quality Vetting
 
@@ -1150,11 +1150,11 @@ It is not tagged Automate despite the exchange being machine to machine, the sub
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries part of the outcome's PM-16 (partial) mapping and is the reason the heading annotates this capability as strategic curation rather than feed operation. Vet on provenance and relevance rather than on volume: an indicator that has passed through four aggregators has no traceable source and cannot be down-weighted intelligently once it starts producing false positives, and an indicator describing infrastructure the program does not run is noise however well sourced it is.
+**Supplemental Guidance:** This activity carries part of the outcome's PM-16 (partial) mapping, and it is the reason the heading annotates this capability as strategic curation rather than feed operation. Vet on provenance and relevance rather than on volume. An indicator that has passed through four aggregators has no traceable source, so it cannot be down-weighted intelligently once it starts producing false positives. An indicator describing infrastructure the program does not run is noise however well sourced it is.
 
-Confidence and expiry are assigned here and enforced downstream, the aging and deduplication mechanics belonging to the Operate pillar's Indicator of Compromise (IOC) Feed Management under the policy recorded in the CMP.
+Confidence and expiry are assigned here and enforced downstream. The aging and deduplication mechanics belong to the Operate pillar's Indicator of Compromise (IOC) Feed Management, under the policy recorded in the CMP.
 
-It is not tagged Automate: what happens here is analyst judgment about which sources deserve the program's trust, the category the framework excludes alongside penetration testing and red teaming.
+It is not tagged Automate, because what happens here is analyst judgment about which sources deserve the program's trust, a category the framework excludes alongside penetration testing and red teaming.
 
 #### RK-2.3.3: Indicator Hand-Off to Operate Pillar's IOC Feed Management
 
@@ -1174,13 +1174,13 @@ It is not tagged Automate: what happens here is analyst judgment about which sou
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the remainder of the outcome's PM-16(1) (full) mapping and is the activity the Operate pillar's Correlated Threat Detection and Analytics named by heading when it declined PM-16 and pointed at this capability. It is tagged Automate as the tool-driven delivery that replaces a manual per-indicator load, on the same reading the receiving activity applies to its own ingestion and distribution pipeline.
+**Supplemental Guidance:** This activity carries the remainder of the outcome's PM-16(1) (full) mapping. It is the activity the Operate pillar's Correlated Threat Detection and Analytics named by heading when it declined PM-16 and pointed at this capability. It is tagged Automate as the tool-driven delivery that replaces a manual per-indicator load, on the same reading the receiving activity applies to its own ingestion and distribution pipeline.
 
 Ship the metadata with the indicator rather than the value alone, since an indicator arriving without a source, a confidence, or an expiry cannot be aged or retired by the receiving mechanism and will therefore be carried forever.
 
-The structured, machine-readable form is typically STIX bundles delivered over TAXII (or equivalent), consistent with the sibling Inter-Org/ISAC Indicator Sharing Participation's exchange format so that no translation step sits between vetting and ingestion.
+The structured, machine-readable form is typically STIX bundles delivered over TAXII, or an equivalent. It matches the sibling Inter-Org/ISAC Indicator Sharing Participation's exchange format so that no translation step sits between vetting and ingestion.
 
-In an air-gapped enclave the delivery runs on the enclave's approved transfer rotation rather than continuously, which is the exception the outcome's Deployment Type records and the reason its Affected Components cites Cross-Domain/Boundary Transfer, a sub-value no other environment's delivery path reaches.
+In an air-gapped enclave the delivery runs on the enclave's approved transfer rotation rather than continuously. This is the exception the outcome's Deployment Type records, and it is also the reason its Affected Components cites Cross-Domain/Boundary Transfer, a sub-value no other environment's delivery path reaches.
 
 ## RK-3: Enterprise Risk Prioritization
 
@@ -1224,9 +1224,9 @@ Prioritization is where the program's risk work either becomes a schedule or sta
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's PM-4 (partial) mapping, the organization-wide priorities for risk response being exactly what a ranking function makes writable. Its inputs are named rather than invented: scores arrive in the units the sibling capability's Risk Assessment Methodology defines, bands from its Risk Appetite and Tolerance Definition, and mission criticality from the sibling Business Impact Analysis (BIA), which is why that outcome is a dependency rather than a convenience.
+**Supplemental Guidance:** This activity carries the outcome's PM-4 (partial) mapping, since the organization-wide priorities for risk response are exactly what a ranking function makes writable. Its inputs are named rather than invented. Scores arrive in the units the sibling capability's Risk Assessment Methodology defines, and bands come from its Risk Appetite and Tolerance Definition. Mission criticality comes from the sibling Business Impact Analysis (BIA), which is why that outcome is a dependency rather than a convenience.
 
-Including effort is what keeps the model honest and is what most programs omit, since a ranking that ignores cost produces an order whose top item is never started and a queue that is quietly worked from the bottom.
+Including effort is what keeps the model honest and what most programs omit, since a ranking that ignores cost produces an order whose top item is never started and a queue that is quietly worked from the bottom.
 
 State the tie-break, because ties are the common case once scores are banded, and an unbroken tie is resolved by whoever is asked.
 
@@ -1252,7 +1252,7 @@ State the tie-break, because ties are the common case once scores are banded, an
 
 Work the order against real capacity rather than an ideal one, because a plan assuming every team can start its top item simultaneously produces a schedule the program misses at the first competing maintenance window.
 
-Items resequenced here are the same records the sibling capability's Plan of Action and Milestones (POA&M) carries, so a change moves milestone dates there rather than creating a second schedule beside it, which is the position every remediation tracker in this pillar has been held to.
+Items resequenced here are the same records the sibling capability's Plan of Action and Milestones (POA&M) carries. Thus, a change moves milestone dates there rather than creating a second schedule beside it, which is the position every remediation tracker in this pillar has been held to.
 
 A finding that cannot be sequenced at all goes to the sibling Risk Acceptance Process for an authority-tiered decision rather than sitting permanently below the line.
 
@@ -1274,11 +1274,11 @@ A finding that cannot be sequenced at all goes to the sibling Risk Acceptance Pr
 
 **Time Estimation:** Immediate (less than one sprint)
 
-**Supplemental Guidance:** The deviation log is the input, and a consistent one-directional override is a weight that is wrong rather than a workflow that is undisciplined, which is the distinction worth drawing before anyone is asked to comply harder.
+**Supplemental Guidance:** The deviation log is the input, and a consistent one-directional override is a weight that is wrong rather than a workflow that is undisciplined, and that distinction is worth drawing before anyone is asked to comply harder.
 
 Recalibrate whenever the model's inputs move, since a change to the sibling capability's Risk Assessment Methodology scales or its Risk Appetite and Tolerance Definition bands changes what the model's numbers mean without changing the model.
 
-Re-rank the existing backlog after a change rather than applying new weights only to new findings, or the queue holds two vintages of priority that cannot be compared against each other, which is the defect Methodology Periodic Review and Update records for its own scales.
+Re-rank the existing backlog after a change rather than applying new weights only to new findings. Otherwise the queue holds two vintages of priority that cannot be compared against each other, which is the defect Methodology Periodic Review and Update records for its own scales.
 
 ### RK-3.2: Business Impact Analysis (BIA)
 
@@ -1321,9 +1321,9 @@ Re-rank the existing backlog after a change rather than applying new weights onl
 
 **Supplemental Guidance:** This activity carries part of the outcome's PM-11 (partial) mapping. Score against mission consequence rather than cost alone, because a scale denominated in dollars will rate a mission-essential process that generates no revenue below a business system that does.
 
-Time horizons are what turn a criticality label into a recovery objective, so ask what is lost after an hour, a day, and a week rather than what is lost in general, since the Recovery domain's RTO/RPO Determination per System/Data Criticality Tier reads those horizons directly.
+Time horizons are what turn a criticality label into a recovery objective. So ask what is lost after an hour, a day, and a week rather than what is lost in general, since the Recovery domain's RTO/RPO Determination per System/Data Criticality Tier reads those horizons directly.
 
-Keep the tiers aligned to the ones the Response domain's Business Impact Classifications already assigns, the framework's stated position across three outcomes being that one shared register serves both determinations rather than two scales that disagree.
+Keep the tiers aligned to the ones the Response domain's Business Impact Classifications already assigns. The framework's stated position across three outcomes is that one shared register serves both determinations, rather than two scales that disagree.
 
 #### RK-3.2.2: BIA Execution per System/Mission-Critical Process
 
@@ -1343,11 +1343,11 @@ Keep the tiers aligned to the ones the Response domain's Business Impact Classif
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the substance of the outcome's PM-11 (partial) mapping, the control's first element being met by the definition of the mission and business processes themselves together with the protection considerations recorded against each.
+**Supplemental Guidance:** This activity carries the substance of the outcome's PM-11 (partial) mapping. The control's first element is met by the definition of the mission and business processes themselves, together with the protection considerations recorded against each.
 
-Dependencies are where the analysis earns its cost: a process rated tolerable for a day is rated wrongly if the identity platform, the network, or the data pipeline it silently depends on is rated for three, and the derivative dependencies are the ones every owner omits. Interview the mission owner rather than the system owner, since the question is what the mission cannot do and not what the system does.
+Dependencies are where the analysis earns its cost. A process rated tolerable for a day is rated wrongly if the identity platform, the network, or the data pipeline it silently depends on is rated for three. The derivative dependencies are the ones every owner omits. Interview the mission owner rather than the system owner, since the question is what the mission cannot do and not what the system does.
 
-Effort is High because the work is elicitation across the whole program rather than analysis of a document, and it is the activity most often reduced to a survey, which returns the answers the owners already believed.
+Effort is High because the work is elicitation across the whole program rather than analysis of a document, and it is also the activity most often reduced to a survey, which returns the answers the owners already believed.
 
 #### RK-3.2.3: BIA Periodic Review and Update
 
@@ -1367,9 +1367,9 @@ Effort is High because the work is elicitation across the whole program rather t
 
 **Time Estimation:** Immediate (less than one sprint)
 
-**Supplemental Guidance:** This activity carries the update dimension of the outcome's PM-11 (partial) mapping. The change most likely to invalidate an impact figure produces nothing a configuration process would notice, a mission taking on a new function or retiring an old one, so the trigger is written against the mission rather than against the system.
+**Supplemental Guidance:** This activity carries the update dimension of the outcome's PM-11 (partial) mapping. The change most likely to invalidate an impact figure is a mission taking on a new function or retiring an old one, and it produces nothing a configuration process would notice. Thus, the trigger is written against the mission rather than against the system.
 
-Where a tier moves, the outcomes derived from it are re-run instead of waiting for their own cycles: the Recovery domain's Recovery Objective Definition (RTO/RPO) and Contingency Plan (CP) both read this determination, and the Response domain's Asset Criticality and Business Impact Assessment coordinates its annual review against it.
+Where a tier moves, the outcomes derived from it are re-run instead of waiting for their own cycles. The Recovery domain's Recovery Objective Definition (RTO/RPO) and Contingency Plan (CP) both read this determination, while the Response domain's Asset Criticality and Business Impact Assessment also coordinates its annual review against it.
 
 A process the review finds nobody claims as mission-essential is worth recording as such, since the assets supporting it then become candidates for a lower tier rather than permanent residents of the one they were first assigned.
 

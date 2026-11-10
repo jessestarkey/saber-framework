@@ -47,11 +47,11 @@ Intelligent Detection Systems is the analytic layer named in the Detection domai
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the deploy-the-monitoring-capability dimension of the outcome's SI-4 (partial) mapping and the whole of its SI-4(2) (partial) mapping, the provider's engine being the automated mechanism performing the analysis.
+**Supplemental Guidance:** This activity carries the deploy-the-monitoring-capability dimension of the outcome's SI-4 (partial) mapping and the whole of its SI-4(2) (partial) mapping. The provider's engine is the automated mechanism performing the analysis.
 
-Enablement is per account and per subscription rather than per organization, because the account created outside the landing zone is reliably the one the service was never turned on in, which makes coverage a property to be verified rather than assumed.
+Enablement is per account and per subscription rather than per organization. The account created outside the landing zone is reliably the one the service was never turned on in, so coverage is a property to be verified rather than assumed.
 
-It is not tagged Automate because it is ongoing provider-operated runtime detection rather than a pipeline-integrated gate replacing a manual review step, matching how the framework treats EDR sensor deployment.
+It is not tagged Automate because it is ongoing provider-operated runtime detection rather than a pipeline-integrated gate replacing a manual review step. This matches how the framework treats EDR sensor deployment.
 
 #### DE-1.1.2: Detection Capability Review
 
@@ -71,7 +71,7 @@ It is not tagged Automate because it is ongoing provider-operated runtime detect
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the monitoring-objectives dimension of the outcome's SI-4 (partial) mapping, the control obliging detection to be performed in accordance with objectives an organization has actually stated rather than inherited from a vendor's defaults.
+**Supplemental Guidance:** This activity carries the monitoring-objectives dimension of the outcome's SI-4 (partial) mapping. The control obliges detection to be performed in accordance with objectives an organization has actually stated rather than inherited from a vendor's defaults.
 
 Coverage is assessed against a technique taxonomy the program commits to and keeps, because a review that changes its frame of reference each cycle produces findings that cannot be compared to the last one. A claim of coverage is worth only what the sibling Adversary Emulation and Detection Validation outcome's testing says it is, so the review records which entries are asserted from documentation and which have been demonstrated.
 
@@ -93,9 +93,9 @@ Coverage is assessed against a technique taxonomy the program commits to and kee
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the remaining monitoring-objectives dimension of the outcome's SI-4 (partial) mapping, the objectives being met rather than merely stated only when what they exclude is deliberately dispositioned.
+**Supplemental Guidance:** This activity carries the remaining monitoring-objectives dimension of the outcome's SI-4 (partial) mapping. The objectives are met, rather than merely stated, only when what they exclude is deliberately dispositioned.
 
-Most closures land as custom detection content, which is authored through the sibling Correlated Threat Detection and Analytics outcome's Custom XDR/Platform-Native Detection Rule Creation rather than built here; what this activity owns is the decision and the ownership. A gap the program accepts rather than closes is dispositioned through the Manage pillar's Plan of Action and Milestones (POA&M) capability, so that an accepted detection gap is visible in the same place as every other accepted risk.
+Most closures land as custom detection content, which is authored through the sibling Correlated Threat Detection and Analytics outcome's Custom XDR/Platform-Native Detection Rule Creation rather than built here. What this activity owns is the decision and the ownership. A gap the program accepts rather than closes is dispositioned through the Manage pillar's Plan of Action and Milestones (POA&M) capability, so that an accepted detection gap is visible in the same place as every other accepted risk.
 
 #### DE-1.1.4: Alert Quality Optimization
 
@@ -115,7 +115,7 @@ Most closures land as custom detection content, which is authored through the si
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** Alert quality is a control rather than an operational nicety, because a queue an analyst has learned to close without reading is indistinguishable from a detection that was never enabled, and that is the failure mode this activity exists to prevent.
+**Supplemental Guidance:** Alert quality is a control rather than an operational nicety. A queue an analyst has learned to close without reading is indistinguishable from a detection that was never enabled, and that is the failure mode this activity exists to prevent.
 
 Suppression decisions are recorded in the CMP with the reason and an expiry, since a suppression written for a one-time migration and never revisited is how a real detection quietly disappears. It is Level 1 rather than an optimization tier because the mandatory detections above depend on being read.
 
@@ -137,7 +137,7 @@ Suppression decisions are recorded in the CMP with the reason and an expiry, sin
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** The dashboard is what makes the review's output usable to someone who is not running it, which is why it is the capability's designated Visualize instance and why the validated state is rendered distinctly from the asserted one.
+**Supplemental Guidance:** The dashboard makes the review's output usable to someone who is not running it. That is why it is the capability's designated Visualize instance and why the validated state is rendered distinctly from the asserted one.
 
 It reads the emulation results the sibling Adversary Emulation and Detection Validation outcome produces rather than restating them, so a technique moves from covered to validated only when something has actually executed against it.
 
@@ -184,11 +184,11 @@ It carries no independent control citation, presenting the coverage the outcome'
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity is tagged Automate as the one exception in this outcome, on the framework's substance-based test: the platform is a tool-driven check executing at volume and on a schedule, replacing a manual validation of each detection that no team performs at this frequency, which is the same reasoning that tags Vulnerability Scanning and Passive Network Baseline Profiling. The exclusion the framework applies to penetration testing and red teaming holds for this outcome's other three activities, which are human-led exercises rather than tool-driven checks.
+**Supplemental Guidance:** This activity is tagged Automate as the one exception in this outcome, on the framework's substance-based test. The platform is a tool-driven check executing at volume and on a schedule, replacing a manual validation of each detection that no team performs at this frequency. The same reasoning tags Vulnerability Scanning and Passive Network Baseline Profiling. The exclusion the framework applies to penetration testing and red teaming holds for this outcome's other three activities, which are human-led exercises rather than tool-driven checks.
 
-Technique selection is bounded by what is safe to execute against a production environment, and destructive techniques are either simulated in a non-executing mode or confined to a test environment; a platform configured without that boundary becomes the outage it was fielded to prevent.
+Technique selection is bounded by what is safe to execute against a production environment. Destructive techniques are either simulated in a non-executing mode or confined to a test environment, since a platform configured without that boundary becomes the outage it was fielded to prevent.
 
-It is Level 3 because continuous automated validation sits above the mandatory detection floor, the emulation exercises below being the minimum way a program learns whether its detections work.
+It is Level 3 because continuous automated validation sits above the mandatory detection floor. The emulation exercises below are the minimum way a program learns whether its detections work.
 
 #### DE-1.2.2: Adversary Emulation Exercise Planning and Execution
 
@@ -208,9 +208,9 @@ It is Level 3 because continuous automated validation sits above the mandatory d
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the core of the outcome's CA-8(2) (full) mapping, the simulated adversary attempt conducted under agreed rules of engagement. Emulating a named actor rather than a generic attacker is what makes the result actionable, because a campaign built from that actor's documented tradecraft tests the detections the program would actually need against the threat it actually faces.
+**Supplemental Guidance:** This activity carries the core of the outcome's CA-8(2) (full) mapping, the simulated adversary attempt conducted under agreed rules of engagement. Emulating a named actor rather than a generic attacker is what makes the result actionable. A campaign built from that actor's documented tradecraft tests the detections the program would actually need against the threat it actually faces.
 
-The record that matters is the one kept minute by minute during execution, since reconstructing afterward which action should have alerted and did not is guesswork once the telemetry window has rolled. It is not tagged Automate for the reason the framework excludes human-led assessment work generally.
+The record that matters is the one kept minute by minute during execution. Reconstructing afterward which action should have alerted and did not is guesswork once the telemetry window has rolled. It is not tagged Automate for the reason the framework excludes human-led assessment work generally.
 
 #### DE-1.2.3: Purple Team Exercise Coordination
 
@@ -230,9 +230,9 @@ The record that matters is the one kept minute by minute during execution, since
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the collaborative dimension of the outcome's CA-8(2) (full) mapping and is what converts an emulation from a score into an improvement, the enhancement's value lying in what changes afterward rather than in the campaign having been conducted.
+**Supplemental Guidance:** This activity carries the collaborative dimension of the outcome's CA-8(2) (full) mapping and is what converts an emulation from a score into an improvement. The enhancement's value lies in what changes afterward rather than in the campaign having been conducted.
 
-Purple team sessions are deliberately not a substitute for the unannounced campaign above, which measures the program as it actually operates rather than as it operates when it knows it is being watched; a program running only purple team sessions has optimized for a cooperative adversary. It is not tagged Automate on the same human-led basis as its sibling exercise activities.
+Purple team sessions are deliberately not a substitute for the unannounced campaign above, which measures the program as it actually operates rather than as it operates when it knows it is being watched. A program running only purple team sessions has optimized for a cooperative adversary. It is not tagged Automate on the same human-led basis as its sibling exercise activities.
 
 #### DE-1.2.4: Detection Efficacy Findings and Remediation Tracking
 
@@ -252,7 +252,7 @@ Purple team sessions are deliberately not a substitute for the unannounced campa
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the corrective-action dimension of the outcome's CA-8(2) (full) mapping, on the same reading the Application domain's Penetration Testing outcome applies to CA-8: the control is satisfied by what the program does with the result rather than by having run the exercise.
+**Supplemental Guidance:** This activity carries the corrective-action dimension of the outcome's CA-8(2) (full) mapping, on the same reading the Application domain's Penetration Testing outcome applies to CA-8. In other words, the control is satisfied by what the program does with the result rather than by having run the exercise.
 
 Closure by re-execution rather than by assertion is the whole mechanism, since a detection rule written in response to a finding is itself an untested assumption until the technique is run against it again.
 
@@ -299,11 +299,11 @@ Results feed the sibling Platform-Native Threat Detection outcome's coverage rev
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries part of the outcome's SI-4(16) (partial) mapping, the correlation the enhancement requires being impossible until the sources have been made comparable to one another. Entity resolution is the work that decides whether centralization produces analysis or a bigger pile: a correlation rule joining an identity-platform event to an endpoint event fails silently when the two name the same principal differently, and that failure looks exactly like an absence of malicious activity.
+**Supplemental Guidance:** This activity carries part of the outcome's SI-4(16) (partial) mapping, since the correlation the enhancement requires is impossible until the sources have been made comparable to one another. Entity resolution decides whether centralization produces analysis or a bigger pile. A correlation rule joining an identity-platform event to an endpoint event fails silently when the two name the same principal differently, and that failure looks exactly like an absence of malicious activity.
 
 It consumes what the sibling Comprehensive Logging capability collects and normalizes, including that capability's OT/Legacy Telemetry Ingestion and Normalization output, rather than establishing collection of its own.
 
-This ingestion pipeline is maintained independently of the sibling SIEM Platform capability's Data Source Connections activity, which performs the same schema-normalization and entity-resolution work over the same source classes for a different destination: this activity feeds the correlation engine Unified XDR Platform Deployment operates, and Data Source Connections feeds the SIEM platform SIEM Platform Deployment operates, and the two are run as separate pipelines rather than one because the platforms they feed carry independent retention and audit-log-integrity obligations, held by the sibling SIEM Platform capability's Log Retention Strategy and Audit Log Integrity Protection outcomes, that this outcome's correlation surface does not itself hold.
+This ingestion pipeline is maintained independently of the sibling SIEM Platform capability's Data Source Connections activity, which performs the same schema-normalization and entity-resolution work over the same source classes for a different destination. Specifically, this activity feeds the correlation engine Unified XDR Platform Deployment operates, while Data Source Connections feeds the SIEM platform SIEM Platform Deployment operates. The two run as separate pipelines because the platforms they feed carry independent retention and audit-log-integrity obligations. Those obligations are held by the sibling SIEM Platform capability's Log Retention Strategy and Audit Log Integrity Protection outcomes, and this outcome's correlation surface does not itself hold them.
 
 #### DE-1.3.2: Unified XDR Platform Deployment
 
@@ -323,9 +323,9 @@ This ingestion pipeline is maintained independently of the sibling SIEM Platform
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the remainder of the outcome's SI-4(16) (partial) mapping and is deliberately the detection and correlation half of the XDR platform, the response half being the Device and Infrastructure domain's Endpoint Response capability, whose Extended Detection and Response (XDR) activity holds IR-4(4) for the correlation that triggers its endpoint response actions. The heading's annotation records that split, and this activity does not reopen IR-4(4): what is claimed here is the analytic correlation across the program's monitoring tools, and what is claimed there is the incident view those response mechanisms fire from.
+**Supplemental Guidance:** This activity carries the remainder of the outcome's SI-4(16) (partial) mapping and is deliberately the detection and correlation half of the XDR platform. The response half is the Device and Infrastructure domain's Endpoint Response capability, whose Extended Detection and Response (XDR) activity holds IR-4(4) for the correlation that triggers its endpoint response actions. This activity does not reopen IR-4(4). What is claimed here is the analytic correlation across the program's monitoring tools, while what is claimed there is the incident view those response mechanisms fire from.
 
-It is not tagged Automate because it is an ongoing correlation layer rather than a pipeline-integrated gate, the same reading that activity applies to itself.
+It is not tagged Automate because it is an ongoing correlation layer rather than a pipeline-integrated gate, which is the same reading that activity applies to itself.
 
 #### DE-1.3.3: Custom XDR/Platform-Native Detection Rule Creation
 
@@ -345,9 +345,9 @@ It is not tagged Automate because it is an ongoing correlation layer rather than
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries no independent control citation: it is the authoring mechanism through which this outcome's SI-4(16) correlation content and the sibling Platform-Native Threat Detection outcome's SI-4 (partial) detection objectives are actually expressed, and claiming a control for the act of writing a rule would double-count the detections those mappings already hold.
+**Supplemental Guidance:** This activity carries no independent control citation. It is the authoring mechanism through which this outcome's SI-4(16) correlation content and the sibling Platform-Native Threat Detection outcome's SI-4 (partial) detection objectives are actually expressed. Claiming a control for the act of writing a rule would double-count the detections those mappings already hold.
 
-Its inputs are the three activities elsewhere in this capability that produce detection requirements, Addressing Detection Gaps, Detection Efficacy Findings and Remediation Tracking, and Hunt Finding-to-Detection-Rule Conversion, which is why it is event-driven rather than scheduled.
+Its inputs are the three activities elsewhere in this capability that produce detection requirements, namely Addressing Detection Gaps, Detection Efficacy Findings and Remediation Tracking, and Hunt Finding-to-Detection-Rule Conversion. That is why it is event-driven rather than scheduled.
 
 Every rule written here is deployed through the version-controlled pipeline below rather than pasted into a console, so that what is running in the platform and what is in the repository do not diverge.
 
@@ -369,11 +369,11 @@ Every rule written here is deployed through the version-controlled pipeline belo
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries part of the outcome's SI-5 (partial) mapping, the receipt of externally issued threat intelligence and its dissemination into the form the program's analysts consume it in, and it is tagged Automate for the lookup and attachment performed in the alerting path, which replaces the manual open-source research an analyst would otherwise do per alert.
+**Supplemental Guidance:** This activity carries part of the outcome's SI-5 (partial) mapping, namely the receipt of externally issued threat intelligence and its dissemination into the form the program's analysts consume it in. It is tagged Automate for the lookup and attachment performed in the alerting path, which replaces the manual open-source research an analyst would otherwise do per alert.
 
-Enrichment is scoped to context rather than verdict: a reputation score that silently closes an alert has become a detection decision made by a third party the program did not tune, which is a different control from the one this activity provides.
+Enrichment is scoped to context rather than verdict. A reputation score that silently closes an alert has become a detection decision made by a third party the program did not tune, which is a different control from the one this activity provides.
 
-The strategic curation of which sources are worth subscribing to is the Manage pillar's Threat Intelligence capability, this activity consuming its output at the alerting layer.
+The strategic curation of which sources are worth subscribing to belongs to the Manage pillar's Threat Intelligence capability, and this activity consumes its output at the alerting layer.
 
 #### DE-1.3.5: Indicator of Compromise (IOC) Feed Management
 
@@ -393,11 +393,11 @@ The strategic curation of which sources are worth subscribing to is the Manage p
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SI-4(24) (partial) mapping for the program-wide discovery, collection, and distribution of indicators, and part of its SI-5 (partial) mapping for the receipt of the indicator intelligence itself; it is tagged Automate for the ingestion and distribution pipeline, which replaces a manual per-platform indicator load nobody sustains at feed volume.
+**Supplemental Guidance:** This activity carries the outcome's SI-4(24) (partial) mapping for the program-wide discovery, collection, and distribution of indicators. It also carries part of its SI-5 (partial) mapping for the receipt of the indicator intelligence itself. It is tagged Automate for the ingestion and distribution pipeline, which replaces a manual per-platform indicator load nobody sustains at feed volume.
 
-Expiry is the part that decides whether the feed helps: an indicator set that only grows drives a false-positive rate that eventually retires the whole mechanism, so confidence tiers and aging rules are defined and recorded in the CMP rather than left to the platform's defaults.
+Expiry is the part that decides whether the feed helps. An indicator set that only grows drives a false-positive rate that eventually retires the whole mechanism, so confidence tiers and aging rules are defined and recorded in the CMP rather than left to the platform's defaults.
 
-This is the activity the Manage pillar's Indicator Hand-Off to Operate Pillar's IOC Feed Management is written to deliver into, and it is disjoint from the Device and Infrastructure domain's Endpoint Detection custom-indicator activities, which deploy program-authored indicators to the EDR platform specifically rather than managing the program's indicator supply.
+This is the activity the Manage pillar's Indicator Hand-Off to Operate Pillar's IOC Feed Management is written to deliver into. It is disjoint from the Device and Infrastructure domain's Endpoint Detection custom-indicator activities, which deploy program-authored indicators to the EDR platform specifically rather than managing the program's indicator supply.
 
 #### DE-1.3.6: Detection-Rule-as-Code / Version-Controlled Rule Deployment Pipeline
 
@@ -417,9 +417,9 @@ This is the activity the Manage pillar's Indicator Hand-Off to Operate Pillar's 
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity is tagged Automate as a named automation-engineering practice and as the pipeline-integrated gate through which rule changes pass, and it carries no independent control citation, being the deployment mechanism for the detection content its sibling activities author rather than a detection obligation of its own.
+**Supplemental Guidance:** This activity is tagged Automate as a named automation-engineering practice and as the pipeline-integrated gate through which rule changes pass. It carries no independent control citation, since it is the deployment mechanism for the detection content its sibling activities author rather than a detection obligation of its own.
 
-What it buys is the ability to answer why a detection stopped firing, a question a console-managed rule set cannot answer at all, and the ability to restore the prior version in the time it takes to revert a commit. Backtesting a rule against retained telemetry before promotion is what keeps the pipeline from delivering false positives faster than the console did.
+What it buys is the ability to answer why a detection stopped firing, which a console-managed rule set cannot answer at all. It also lets the program restore the prior version in the time it takes to revert a commit. Backtesting a rule against retained telemetry before promotion is what keeps the pipeline from delivering false positives faster than the console did.
 
 ### DE-1.4: Enterprise Threat Hunting Program
 
@@ -460,7 +460,7 @@ What it buys is the ability to answer why a detection stopped firing, a question
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the establish-the-capability dimension of the outcome's RA-10 (partial) mapping, since a hunt program without a hypothesis backlog is a set of ad hoc searches that cannot be prioritized, repeated, or shown to have covered anything.
+**Supplemental Guidance:** This activity carries the establish-the-capability dimension of the outcome's RA-10 (partial) mapping. A hunt program without a hypothesis backlog is a set of ad hoc searches that cannot be prioritized, repeated, or shown to have covered anything.
 
 A hypothesis stated so that no observation could refute it is the common failure, and the requirement that it name the telemetry that would settle it is what keeps hunts from becoming open-ended browsing.
 
@@ -484,11 +484,11 @@ Prioritization deliberately favors techniques the coverage review marks uncovere
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the core of the outcome's RA-10 (partial) mapping, the exercised search for indicators evading existing controls, and the heading's SIEM-wide qualifier is retained to keep the boundary against the Device and Infrastructure domain's endpoint-scoped Advanced Threat Hunting explicit at a glance.
+**Supplemental Guidance:** This activity carries the core of the outcome's RA-10 (partial) mapping, namely the exercised search for indicators evading existing controls. Its SIEM-wide scope keeps it distinct from the Device and Infrastructure domain's endpoint-scoped Advanced Threat Hunting.
 
-Recording the negative result matters as much as the positive one: a hunt that found nothing is evidence about a technique and a time window, and without the record the program cannot say what it has looked for.
+Recording the negative result matters as much as recording the positive one. A hunt that found nothing is evidence about a technique and a time window, and without the record the program cannot say what it has looked for.
 
-A confirmed finding is handed to the Operate pillar's Response domain as an incident rather than worked here, this activity ending at the handoff.
+A confirmed finding is handed to the Operate pillar's Response domain as an incident rather than worked here, so this activity ends at the handoff.
 
 #### DE-1.4.3: Hunt Finding-to-Detection-Rule Conversion
 
@@ -508,11 +508,11 @@ A confirmed finding is handed to the Operate pillar's Response domain as an inci
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the disrupt dimension of the outcome's RA-10 (partial) mapping, the hunt disrupting threats persistently rather than once only when what it learned is left behind as automation.
+**Supplemental Guidance:** This activity carries the disrupt dimension of the outcome's RA-10 (partial) mapping. The hunt disrupts threats persistently, rather than once, only when what it learned is left behind as automation.
 
-Not every finding converts, and recording why a signal is not automatable, whether it needs context only an analyst holds or produces volume no queue could absorb, is what keeps the hunt backlog from re-hunting the same ground.
+Not every finding converts. Recording why a signal is not automatable, whether it needs context only an analyst holds or produces volume no queue could absorb, is what keeps the hunt backlog from re-hunting the same ground.
 
-It is not tagged Automate: the conversion is an analyst's judgment about what generalizes, and the deployment of the resulting rule runs through the version-controlled pipeline that holds the Automate designation.
+It is not tagged Automate, because the conversion is an analyst's judgment about what generalizes. The deployment of the resulting rule runs through the version-controlled pipeline that holds the Automate designation.
 
 ### DE-1.5: Deception Technology
 
@@ -554,9 +554,9 @@ It is not tagged Automate: the conversion is an analyst's judgment about what ge
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries part of the outcome's SC-26 (full) mapping and is where the deception program returns the most per unit of effort, a credential planted in a script, a password vault export, or a shared drive costing almost nothing and reporting precisely the discovery step every intrusion performs.
+**Supplemental Guidance:** This activity carries part of the outcome's SC-26 (full) mapping and is where the deception program returns the most per unit of effort. A credential planted in a script, a password vault export, or a shared drive costs almost nothing and reports precisely the discovery step every intrusion performs.
 
-Placement is the whole design: a token no adversary would plausibly find reports nothing, and a token an administrator might legitimately stumble into reports a false positive that erodes trust in the mechanism.
+Placement is the whole design. A token no adversary would plausibly find reports nothing, while a token an administrator might legitimately stumble into reports a false positive that erodes trust in the mechanism.
 
 The inventory of planted tokens is held with restricted access and outside the systems they are planted in, since an intruder who finds the list learns exactly which credentials to avoid.
 
@@ -578,9 +578,9 @@ The inventory of planted tokens is held with restricted access and outside the s
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the remainder of the outcome's SC-26 (full) mapping, including the analysis dimension, since a decoy that records the full interaction teaches the program the tradecraft in use rather than merely that someone arrived.
+**Supplemental Guidance:** This activity carries the remainder of the outcome's SC-26 (full) mapping, including the analysis dimension. A decoy that records the full interaction teaches the program the tradecraft in use rather than merely that someone arrived.
 
-Isolation is the safety requirement that makes the rest acceptable: a decoy is by design a system an adversary is invited to compromise, so its network position, credentials, and outbound reachability are constrained such that succeeding on it leads nowhere.
+Isolation is the safety requirement that makes the rest acceptable. A decoy is by design a system an adversary is invited to compromise, so its network position, credentials, and outbound reachability are constrained such that succeeding on it leads nowhere.
 
 Decoys are enrolled in the program's asset inventory and marked as such, so that the vulnerability and configuration-compliance processes do not spend their cycles reporting the weaknesses the decoy was built to present.
 
@@ -602,7 +602,7 @@ Decoys are enrolled in the program's asset inventory and marked as such, so that
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the detection dimension of the outcome's SC-26 (full) mapping, and the routing is deliberately unlike every other alert path in this capability: a deception trigger is not scored, correlated, or aged, because there is no benign explanation to weigh it against, and treating it like an ordinary alert discards the one property that justifies the outcome.
+**Supplemental Guidance:** This activity carries the detection dimension of the outcome's SC-26 (full) mapping, and the routing is deliberately unlike every other alert path in this capability. A deception trigger is not scored, correlated, or aged, because there is no benign explanation to weigh it against. Treating it like an ordinary alert discards the one property that justifies the outcome.
 
 The handoff runs to the Operate pillar's Response domain, which owns the incident from that point under the IRP. Triggers are also fed to the correlation surface so that the intruder's other activity around the trigger time can be reconstructed, but the alert does not wait on that correlation to be raised.
 
@@ -647,11 +647,11 @@ The handoff runs to the Operate pillar's Response domain, which owns the inciden
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the monitoring half of the outcome's AC-2(12) (partial) mapping and part of its PM-12 (partial) mapping, and it is tagged Automate for the profiling engine, which derives a per-principal baseline at a volume no manual characterization of the account population could reach.
+**Supplemental Guidance:** This activity carries the monitoring half of the outcome's AC-2(12) (partial) mapping and part of its PM-12 (partial) mapping. It is tagged Automate for the profiling engine, which derives a per-principal baseline at a volume no manual characterization of the account population could reach.
 
-Including non-person accounts is the part programs most often skip and the part that pays: a service account's behavior is far more regular than a person's, so a deviation from it is both rarer and more meaningful, and service accounts are what an intruder reaches for once a person's credential has been burned.
+Including non-person accounts is the part programs most often skip and the part that pays. A service account's behavior is far more regular than a person's, so a deviation from it is both rarer and more meaningful. Service accounts are also what an intruder reaches for once a person's credential has been burned.
 
-The observation window must span the program's own cycles, since a quarterly close or a scheduled bulk process learned as an anomaly will alert every time the program operates correctly, which is the same failure the Network and Environment domain's OT profiling activity guards against.
+The observation window must span the program's own cycles, since a quarterly close or a scheduled bulk process learned as an anomaly will alert every time the program operates correctly. The Network and Environment domain's OT profiling activity guards against the same failure.
 
 #### DE-1.6.2: Anomalous Behavior Alerting and Risk Scoring
 
@@ -671,9 +671,9 @@ The observation window must span the program's own cycles, since a quarterly clo
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the report-atypical-usage half of the outcome's AC-2(12) (partial) mapping and is tagged Automate for the scoring engine, which replaces a review of account activity nobody performs at this volume.
+**Supplemental Guidance:** This activity carries the report-atypical-usage half of the outcome's AC-2(12) (partial) mapping. It is tagged Automate for the scoring engine, which replaces a review of account activity nobody performs at this volume.
 
-A cumulative score is more useful than a per-event alert for this signal class, because the pattern that matters is an accumulation of individually unremarkable deviations rather than any single one, and a score that decays returns a principal to normal standing without an analyst having to clear it.
+A cumulative score is more useful than a per-event alert for this signal class, because the pattern that matters is an accumulation of individually unremarkable deviations rather than any single one. A score that decays also returns a principal to normal standing without an analyst having to clear it.
 
 Thresholds are set knowing that a low one produces an investigation queue over the program's own workforce, which is a cost measured in trust as well as in analyst hours.
 
@@ -695,11 +695,11 @@ Thresholds are set knowing that a low one produces an investigation queue over t
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the core of the outcome's PM-12 (partial) mapping, the control's operative requirement being a cross-discipline insider threat incident handling team rather than an analytic tool, and the part of that team's work the program's technical staff perform being the correlation and case handoff described here, and it shares Level 2 with its analytic siblings because PM-12 is an organization-level control outside the system baselines, though a program whose insider threat program depends on the technical team's participation treats it as mandatory.
+**Supplemental Guidance:** This activity carries the core of the outcome's PM-12 (partial) mapping. The control's operative requirement is a cross-discipline insider threat incident handling team rather than an analytic tool, and the part of that team's work the program's technical staff perform is the correlation and case handoff described here. It shares Level 2 with its analytic siblings because PM-12 is an organization-level control outside the system baselines. However, a program whose insider threat program depends on the technical team's participation treats it as mandatory.
 
 It consumes the Data domain's Insider Risk Behavioral Analytics output as one indicator class alongside its own behavioral scores, which is the complementary relationship that outcome's guidance describes from the other side.
 
-What may be collected about an individual, who may see it, and what standard substantiates a case are set with the PSO and program counsel rather than by the security organization alone, and a case that becomes a security incident is handed to the Operate pillar's Response domain under the IRP while any personnel action runs through the PSO's own process.
+What may be collected about an individual, who may see it, and what standard substantiates a case are set with the PSO and program counsel rather than by the security organization alone. A case that becomes a security incident is handed to the Operate pillar's Response domain under the IRP, while any personnel action runs through the PSO's own process.
 
 ### DE-1.7: Network/OT Intrusion and Anomaly Detection
 
@@ -741,9 +741,9 @@ What may be collected about an individual, who may see it, and what standard sub
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SI-4(11) (partial) mapping and is scoped to the paths the cloud-native firewall's IDPS tier does not sit in, which is what keeps it disjoint from that outcome's SI-4(1) claim rather than a second deployment of the same function.
+**Supplemental Guidance:** This activity carries the outcome's SI-4(11) (partial) mapping and is scoped to the paths the cloud-native firewall's IDPS tier does not sit in. That scope keeps it disjoint from that outcome's SI-4(1) claim rather than a second deployment of the same function.
 
-Detection-only operation is a deliberate design choice rather than a limitation: an inline device on an internal path is an availability dependency the program did not previously have, and the enforcement points the architecture already provides are the firewalls and the endpoint agents that hold the SI-4(7) claims.
+Detection-only operation is a deliberate design choice rather than a limitation. An inline device on an internal path is an availability dependency the program did not previously have, and the enforcement points the architecture already provides are the firewalls and the endpoint agents that hold the SI-4(7) claims.
 
 Sensor placement is decided by where traffic aggregates rather than by where it would be convenient to tap, since a sensor fleet with no visibility of the east-west path reports only what the perimeter already reported. It is not tagged Automate, being ongoing runtime detection rather than a pipeline-integrated gate.
 
@@ -765,7 +765,7 @@ Sensor placement is decided by where traffic aggregates rather than by where it 
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries no independent control citation, and the reason is the boundary the outcome's guidance sets out: the Network and Environment domain's OT/Legacy Passive Monitoring outcome already holds SI-4(13) and SI-4(5) for the passive collection, baseline profiling, model tuning, and operator alerting performed on the process segments, and re-claiming either here would double-count a detection that outcome already owns.
+**Supplemental Guidance:** This activity carries no independent control citation because of the boundary the outcome's guidance sets out. The Network and Environment domain's OT/Legacy Passive Monitoring outcome already holds SI-4(13) and SI-4(5) for the passive collection, baseline profiling, model tuning, and operator alerting performed on the process segments. Re-claiming either here would double-count a detection that outcome already owns.
 
 What is added is enterprise correlation of a signal that would otherwise stay inside the OT zone, which is the analysis this outcome contributes rather than a second collection or profiling mechanism. It remains strictly read-only over already-collected records and reaches no controller, tap, or process, so nothing here relaxes the non-disruptive constraint the Protect pillar's OT content establishes.
 
@@ -789,11 +789,11 @@ It is Level 2 because the mandatory OT detection floor is met by the passive mon
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** The workflow's value is in naming the engineer as a participant, because the question that settles most anomalies, whether this conversation had an operational reason to occur, is one no security analyst can answer alone, and on the OT side it is one only the asset owner can answer.
+**Supplemental Guidance:** The workflow's value is in naming the engineer as a participant. The question that settles most anomalies, namely whether this conversation had an operational reason to occur, is one no security analyst can answer alone. On the OT side, it is one only the asset owner can answer.
 
 Evidence is collected at triage because packet capture and session context age out of a sensor's own buffers on the sensor's schedule rather than the program's.
 
-Escalation hands the confirmed anomaly to the Operate pillar's Response domain, which owns the response from that point under the IRP, and containment of an OT anomaly runs through that domain's human-in-the-loop path rather than any automated action taken here.
+Escalation hands the confirmed anomaly to the Operate pillar's Response domain, which owns the response from that point under the IRP. Containment of an OT anomaly runs through that domain's human-in-the-loop path rather than any automated action taken here.
 
 ### DE-1.8: Identity Threat Detection
 
@@ -838,11 +838,11 @@ Escalation hands the confirmed anomaly to the Operate pillar's Response domain, 
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries part of the outcome's AU-6 (partial) mapping and is the review-and-analysis half of it rather than a generation claim: the sibling Comprehensive Logging capability's Infrastructure and Identity Logging outcome generates, forwards, and retains these records, and this activity establishes that the event classes detection requires are among them and that they are being read.
+**Supplemental Guidance:** This activity carries part of the outcome's AU-6 (partial) mapping and is the review-and-analysis half of it rather than a generation claim. The sibling Comprehensive Logging capability's Infrastructure and Identity Logging outcome generates, forwards, and retains these records. This activity establishes that the event classes detection requires are among them and that they are being read.
 
-It also carries the whole of the outcome's AU-2 (partial) mapping, the confirmation of which event types the identity platform is capable of logging and the defined-cadence review of that determination both being AU-2's obligations, both distinct from the AU-6 share this activity also carries.
+It also carries the whole of the outcome's AU-2 (partial) mapping. Confirming which event types the identity platform is capable of logging, and reviewing that determination on a defined cadence, are both AU-2's obligations, distinct from the AU-6 share this activity also carries.
 
-The event set is what makes the record useful rather than merely voluminous, and the classes most often missing are the ones that matter most, a consent grant to an external application and a directory permission added outside the entitlement process being invisible in a log that records only successful sign-ins. Where a required event class is absent, the remedy is raised against that logging outcome rather than solved by a second collection path built here.
+The event set is what makes the record useful rather than merely voluminous, and the classes most often missing are the ones that matter most. For example, a consent grant to an external application and a directory permission added outside the entitlement process are invisible in a log that records only successful sign-ins. Where a required event class is absent, the remedy is raised against that logging outcome rather than solved by a second collection path built here.
 
 #### DE-1.8.2: Authentication Activities Monitoring
 
@@ -862,9 +862,9 @@ The event set is what makes the record useful rather than merely voluminous, and
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the remainder of the outcome's AU-6 (partial) mapping. Coverage of the legacy and non-federated authentication paths is the part that decides whether the monitoring means anything, because an adversary selects the authentication protocol that is least watched, and a program monitoring only its modern identity provider has instrumented the path an intruder will not use.
+**Supplemental Guidance:** This activity carries the remainder of the outcome's AU-6 (partial) mapping. Coverage of the legacy and non-federated authentication paths decides whether the monitoring means anything, because an adversary selects the authentication protocol that is least watched. A program monitoring only its modern identity provider has instrumented the path an intruder will not use.
 
-It is not tagged Automate, being ongoing observability over an event stream rather than a pipeline gate replacing a discrete manual review step, the same reading the Identity domain applies to its own monitoring and alerting activities.
+It is not tagged Automate, since it is ongoing observability over an event stream rather than a pipeline gate replacing a discrete manual review step. The Identity domain applies the same reading to its own monitoring and alerting activities.
 
 #### DE-1.8.3: Risky Sign-In Pattern Detection
 
@@ -884,9 +884,9 @@ It is not tagged Automate, being ongoing observability over an event stream rath
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries part of the outcome's SI-4(5) (partial) mapping, the sign-in risk signal being an indication of potential compromise the identity platform generates rather than a behavioral score derived from a profile, which is what keeps it distinct from the sibling UEBA outcome's analytics.
+**Supplemental Guidance:** This activity carries part of the outcome's SI-4(5) (partial) mapping. The sign-in risk signal is an indication of potential compromise the identity platform generates rather than a behavioral score derived from a profile, which keeps it distinct from the sibling UEBA outcome's analytics.
 
-Risk levels are tuned to the program's actual operating pattern, since a workforce that routinely works from deployed locations or through a shared egress will otherwise generate a permanent volume of impossible-travel findings that trains analysts to dismiss the category.
+Risk levels are tuned to the program's actual operating pattern. Otherwise, a workforce that routinely works from deployed locations or through a shared egress will generate a permanent volume of impossible-travel findings that trains analysts to dismiss the category.
 
 Where a risk detection is wired to a conditional access response, the enforcement decision belongs to the Identity domain's access-policy outcomes rather than to this detection activity.
 
@@ -908,9 +908,9 @@ Where a risk detection is wired to a conditional access response, the enforcemen
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the remainder of the outcome's SI-4(5) (partial) mapping. The token and session dimension is the one most often left out and the one that matters after the password has been changed, because a stolen refresh token survives a credential reset and an adversary who has registered an additional authenticator survives both.
+**Supplemental Guidance:** This activity carries the remainder of the outcome's SI-4(5) (partial) mapping. The token and session dimension is the one most often left out and the one that matters after the password has been changed. A stolen refresh token survives a credential reset, and an adversary who has registered an additional authenticator survives both.
 
-The response itself, revoking sessions, resetting credentials, and removing attacker-registered authenticators, is executed through the Identity domain's account and credential management controls and coordinated by the Operate pillar's Response domain under the IRP, this activity ending at the identification and the handoff.
+The response itself is executed through the Identity domain's account and credential management controls and coordinated by the Operate pillar's Response domain under the IRP. It covers revoking sessions, resetting credentials, and removing attacker-registered authenticators, while this activity ends at the identification and the handoff.
 
 #### DE-1.8.5: SIEM Platform Integration
 
@@ -930,9 +930,9 @@ The response itself, revoking sessions, resetting credentials, and removing atta
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries no independent control citation: it is the identity-source connection into the correlation surface that Security Telemetry Centralization establishes and that the sibling SIEM Platform capability's Data Source Connections activity will own as a platform mechanic, and it is recorded here because the identity-specific entity resolution is what makes the connection useful rather than merely present.
+**Supplemental Guidance:** This activity carries no independent control citation. It is the identity-source connection into the correlation surface that Security Telemetry Centralization establishes and that the sibling SIEM Platform capability's Data Source Connections activity will own as a platform mechanic. It is recorded here because the identity-specific entity resolution is what makes the connection useful rather than merely present.
 
-An integration that lands identity events under an identifier the endpoint and network sources do not share produces a feed that correlates with nothing, which is the failure mode this activity exists to prevent. It is not tagged Automate, being a standing data-source integration rather than a gate or check that replaces a manual review step.
+An integration that lands identity events under an identifier the endpoint and network sources do not share produces a feed that correlates with nothing, and that is the failure mode this activity exists to prevent. It is not tagged Automate, being a standing data-source integration rather than a gate or check that replaces a manual review step.
 
 #### DE-1.8.6: Cloud Infrastructure Identity Threat Monitoring
 
@@ -952,9 +952,9 @@ An integration that lands identity events under an identifier the endpoint and n
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** The cloud entitlement layer is a separate detection surface rather than an extension of the enterprise directory, because a compromise there often involves no human sign-in at all: a workload identity assuming a role it has never assumed, a long-lived access key used from a new region, or an entitlement quietly widened through a policy edit produce no authentication event of the kind the sibling activities watch.
+**Supplemental Guidance:** The cloud entitlement layer is a separate detection surface rather than an extension of the enterprise directory, because a compromise there often involves no human sign-in at all. For example, a workload identity assuming a role it has never assumed, a long-lived access key used from a new region, or an entitlement quietly widened through a policy edit produce no authentication event of the kind the sibling activities watch.
 
-Detection content is authored against the cloud provider's own control-plane records, which the sibling Platform-Native Threat Detection outcome's services also read, this activity adding the identity-specific analysis over them rather than a second collection.
+Detection content is authored against the cloud provider's own control-plane records, which the sibling Platform-Native Threat Detection outcome's services also read. This activity adds the identity-specific analysis over them rather than a second collection.
 
 It does not reopen the Identity domain's Identity Platform Threat Detection and Hardening SI-4(2) claim, which covers the enterprise identity platform as a defended asset rather than the cloud entitlement plane.
 
@@ -976,9 +976,9 @@ It does not reopen the Identity domain's Identity Platform Threat Detection and 
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity is tagged Visualize on the structured field's own definition, a metric that surfaces posture in a consumable, actionable form, notwithstanding that its heading carries no dashboard wording; it is the identity-posture counterpart to the coverage dashboard the sibling Platform-Native Threat Detection outcome publishes.
+**Supplemental Guidance:** This activity is tagged Visualize on the structured field's own definition, namely a metric that surfaces posture in a consumable, actionable form, even though its heading carries no dashboard wording. It is the identity-posture counterpart to the coverage dashboard the sibling Platform-Native Threat Detection outcome publishes.
 
-It carries no independent control citation, presenting the state of controls the Identity domain owns rather than adding a detection obligation, and it deliberately reports rather than enforces: each component of the score is remediated through the Identity domain outcome that owns it.
+It carries no independent control citation, since it presents the state of controls the Identity domain owns rather than adding a detection obligation. It deliberately reports rather than enforces, and each component of the score is remediated through the Identity domain outcome that owns it.
 
 The trend is what makes the score worth computing, since an absolute posture number invites argument about its weighting while a number moving in the wrong direction invites the question that matters.
 
@@ -1023,7 +1023,7 @@ The trend is what makes the score worth computing, since an absolute posture num
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the outcome's AU-14 (partial) and AU-14(1) (full) mappings. An endpoint that silently stops reporting is the coverage gap to design against, since a user who can disable the agent has disabled the control, so loss of reporting is itself an alert routed like any other.
+**Supplemental Guidance:** This activity carries the outcome's AU-14 (partial) and AU-14(1) (full) mappings. An endpoint that silently stops reporting is the coverage gap to design against, since a user who can disable the agent has disabled the control. Thus, loss of reporting is itself an alert routed like any other.
 
 #### DE-1.9.2: Monitoring Policy, Trigger, and Reviewer Definition
 
@@ -1043,7 +1043,7 @@ The trend is what makes the score worth computing, since an absolute posture num
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** Monitoring individuals is a policy decision before it is a tooling decision, which is why the PSO and counsel set it rather than the engineers deploying the agent. Triggers are what keep the volume reviewable: keyword and classification-marking matches, removable media use, printing, and activity outside a user's normal pattern bring a session to review, while the rest is retained and searched only when an investigation needs it. Restricting who may review captured activity matters as much as capturing it, since the reviewers themselves see the most sensitive record the program holds.
+**Supplemental Guidance:** Monitoring individuals is a policy decision before it is a tooling decision, which is why the PSO and counsel set it rather than the engineers deploying the agent. Triggers are what keep the volume reviewable. Keyword and classification-marking matches, removable media use, printing, and activity outside a user's normal pattern bring a session to review, while the rest is retained and searched only when an investigation needs it. Restricting who may review captured activity matters as much as capturing it, since the reviewers themselves see the most sensitive record the program holds.
 
 #### DE-1.9.3: Review, Triage, and Insider Threat Program Referral
 
@@ -1063,7 +1063,7 @@ The trend is what makes the score worth computing, since an absolute posture num
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's PM-12 (partial) contribution. Referral rather than investigation is the boundary: the security operations team establishes what happened on the system, and what it means about a person is the insider threat program's question, answered by people with the personnel security and legal authority to answer it. A referral that is also a security incident, an actual spillage or exfiltration, runs through the Response domain at the same time rather than waiting on the referral's outcome.
+**Supplemental Guidance:** This activity carries the outcome's PM-12 (partial) contribution. Referral rather than investigation is the boundary. The security operations team establishes what happened on the system, while what it means about a person is the insider threat program's question, answered by people with the personnel security and legal authority to answer it. A referral that is also a security incident, such as an actual spillage or exfiltration, runs through the Response domain at the same time rather than waiting on the referral's outcome.
 
 ## DE-2: Comprehensive Logging
 
@@ -1111,11 +1111,11 @@ No detection is better than the record it reads, and that record either existed 
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries part of the outcome's AU-12 (partial) mapping and produces the first record class an investigation reaches for, which is also why the destination has to sit outside the account it describes: a control-plane log left where it was generated is deletable by whoever took that account.
+**Supplemental Guidance:** This activity carries part of the outcome's AU-12 (partial) mapping and produces the first record class an investigation reaches for. That is also why the destination has to sit outside the account it describes, since a control-plane log left where it was generated is deletable by whoever took that account.
 
 Regional and per-tenant coverage is where this is most often incomplete, because a provider that enables the trail per region records nothing in the region an intruder chose precisely for being empty.
 
-Retention and immutability of the centralized destination belong to the sibling SIEM Platform capability's Log Retention Strategy and Audit Log Integrity Protection outcomes, this activity ending at delivery.
+Retention and immutability of the centralized destination belong to the sibling SIEM Platform capability's Log Retention Strategy and Audit Log Integrity Protection outcomes, and this activity ends at delivery.
 
 #### DE-2.1.2: Consistent Logging Coverage Enforcement (infrastructure/identity sources)
 
@@ -1135,11 +1135,11 @@ Retention and immutability of the centralized destination belong to the sibling 
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the all-components dimension of the outcome's AU-12 (partial) mapping, the control obliging record generation across the system's components rather than across the ones somebody remembered to configure, and it is tagged Automate as a policy-as-code evaluation replacing a manual audit of logging settings that nobody performs at estate scale.
+**Supplemental Guidance:** This activity carries the all-components dimension of the outcome's AU-12 (partial) mapping, since the control obliges record generation across the system's components rather than across the ones somebody remembered to configure. It is tagged Automate as a policy-as-code evaluation replacing a manual audit of logging settings that nobody performs at estate scale.
 
-Its heading parenthetical is a permanent disambiguation from the identically named activities under the sibling Data Service Logging and Container and Orchestration Platform Logging outcomes, which apply the same enforcement pattern to different source classes.
+It is distinct from the identically named activities under the sibling Data Service Logging and Container and Orchestration Platform Logging outcomes. Those activities apply the same enforcement pattern to different source classes.
 
-The failure it exists to catch is the account stood up outside the landing zone, reliably both the least governed account in the estate and the most interesting one.
+The failure it exists to catch is the account stood up outside the landing zone, which is reliably both the least governed account in the estate and the most interesting one.
 
 #### DE-2.1.3: Authentication Events Capture
 
@@ -1159,11 +1159,11 @@ The failure it exists to catch is the account stood up outside the landing zone,
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries part of the outcome's AU-12 (partial) mapping and is the generation half of a pair whose analysis half is the sibling Intelligent Detection Systems capability's Authentication Activities Monitoring, which consumes these records rather than collecting them.
+**Supplemental Guidance:** This activity carries part of the outcome's AU-12 (partial) mapping and is the generation half of a pair. The analysis half is the sibling Intelligent Detection Systems capability's Authentication Activities Monitoring, which consumes these records rather than collecting them.
 
-Failed and challenged attempts matter as much as successful ones and are the pair most often dropped for volume, since a password spray is visible only in the failures and a multi-factor fatigue attack only in the challenges.
+Failed and challenged attempts matter as much as successful ones and are the pair most often dropped for volume. A password spray is visible only in the failures, and a multi-factor fatigue attack only in the challenges.
 
-The legacy and non-federated paths are in scope for the reason that monitoring activity states from the other side, that an adversary selects the authentication protocol which is least watched.
+The legacy and non-federated paths are in scope for the reason that monitoring activity states from the other side, namely that an adversary selects the authentication protocol which is least watched.
 
 #### DE-2.1.4: Identity Change Tracking
 
@@ -1183,9 +1183,9 @@ The legacy and non-federated paths are in scope for the reason that monitoring a
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's AC-2(4) (partial) mapping and part of its AU-12 (partial) mapping, the enhancement naming exactly the five account actions the first half of this activity records.
+**Supplemental Guidance:** This activity carries the outcome's AC-2(4) (partial) mapping and part of its AU-12 (partial) mapping. The enhancement names exactly the five account actions the first half of this activity records.
 
-Consent grants to external applications and permissions added outside the entitlement process are the classes an identity platform most often leaves out of a default audit configuration, and they are the ones the sibling Intelligent Detection Systems capability's Identity Audit Record Coverage Confirmation and Review activity names as required present, which is the requirement this activity satisfies.
+Consent grants to external applications and permissions added outside the entitlement process are the classes an identity platform most often leaves out of a default audit configuration. They are also the ones the sibling Intelligent Detection Systems capability's Identity Audit Record Coverage Confirmation and Review activity names as required present, and this activity satisfies that requirement.
 
 Where the platform cannot emit a required change class at all, that limitation is recorded in the CMP rather than left as an unexplained absence from the record set.
 
@@ -1207,9 +1207,9 @@ Where the platform cannot emit a required change class at all, that limitation i
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** AU-11 is deliberately not claimed here, program-wide audit record retention belonging to the sibling SIEM Platform capability's Log Retention Strategy, and what this activity contributes is the identity-specific period appropriate to how long a credential compromise typically goes unnoticed, on the same pattern the Artificial Intelligence domain's Audit Log Retention and Review Workflow applies to training records.
+**Supplemental Guidance:** AU-11 is deliberately not claimed here, since program-wide audit record retention belongs to the sibling SIEM Platform capability's Log Retention Strategy. Instead, this activity contributes the identity-specific period appropriate to how long a credential compromise typically goes unnoticed. The Artificial Intelligence domain's Audit Log Retention and Review Workflow applies the same pattern to training records.
 
-The default is the problem this activity exists for: several major identity platforms retain sign-in and audit records for thirty days at the licensing tier programs buy without thinking about it, a window shorter than the dwell time an investigation has to reach back through.
+The default is the problem this activity exists for. Several major identity platforms retain sign-in and audit records for thirty days at the licensing tier programs buy without thinking about it, which is a window shorter than the dwell time an investigation has to reach back through.
 
 Cost is recurring rather than one-time because extension is normally purchased as a licensing tier or paid for as an export destination rather than configured for free.
 
@@ -1272,11 +1272,11 @@ Cost is recurring rather than one-time because extension is normally purchased a
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries part of the outcome's AU-12 (partial) mapping and produces the record class that distinguishes an intrusion which reached a data store from one that merely reached the account holding it, a distinction no control-plane log can make.
+**Supplemental Guidance:** This activity carries part of the outcome's AU-12 (partial) mapping. It produces the record class that distinguishes an intrusion which reached a data store from one that merely reached the account holding it, a distinction no control-plane log can make.
 
-Recurring cost is rated High because data-plane logging is metered per operation on most providers and is commonly the largest single line item in a program's logging bill, which is exactly why it is the setting most often left off.
+Recurring cost is rated High because data-plane logging is metered per operation on most providers and is commonly the largest single line item in a program's logging bill. That is exactly why it is the setting most often left off.
 
-The scope decision, meaning which stores warrant operation-level recording, is made against the Data domain's classification and documented in the CMP rather than settled by declining the cost everywhere.
+The scope decision, namely which stores warrant operation-level recording, is made against the Data domain's classification and documented in the CMP rather than settled by declining the cost everywhere.
 
 #### DE-2.2.2: Log Storage Operations
 
@@ -1296,9 +1296,9 @@ The scope decision, meaning which stores warrant operation-level recording, is m
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries part of the outcome's AU-12 (partial) mapping applied to the logging system itself, on the principle that the first thing an intruder holding sufficient privilege attends to is the record of having been there.
+**Supplemental Guidance:** This activity carries part of the outcome's AU-12 (partial) mapping applied to the logging system itself. The principle is that the first thing an intruder holding sufficient privilege attends to is the record of having been there.
 
-Routing these records away from the store they describe is what gives the property any value, since an audit trail an administrator can edit alongside the data it protects records nothing an adversary cannot remove.
+Routing these records away from the store they describe is what gives the property any value. An audit trail an administrator can edit alongside the data it protects records nothing an adversary cannot remove.
 
 Protection of the destination once the records arrive is the sibling SIEM Platform capability's Audit Log Integrity Protection outcome, and AU-9 is not claimed here.
 
@@ -1320,11 +1320,11 @@ Protection of the destination once the records arrive is the sibling SIEM Platfo
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries part of the outcome's AU-12 (partial) mapping and generates the record set the Data domain's Database and Storage Threat Detection reads, which is why no SI-4-family claim is opened for it here.
+**Supplemental Guidance:** This activity carries part of the outcome's AU-12 (partial) mapping and generates the record set the Data domain's Database and Storage Threat Detection reads. That is why no SI-4-family claim is opened for it here.
 
-Auditing every statement against every table produces a volume no program retains and no analyst reads, so the audited object set is scoped against data classification and recorded in the CMP, with privileged and schema-changing operations audited everywhere regardless of what the tables hold.
+Auditing every statement against every table produces a volume no program retains and no analyst reads. Therefore, the audited object set is scoped against data classification and recorded in the CMP, with privileged and schema-changing operations audited everywhere regardless of what the tables hold.
 
-Failed authorization attempts are the class worth keeping in full, being small in volume and the clearest signal that a legitimate credential is reaching past what it was issued for.
+Failed authorization attempts are the class worth keeping in full, since they are small in volume and the clearest signal that a legitimate credential is reaching past what it was issued for.
 
 #### DE-2.2.4: Secrets Access Monitoring
 
@@ -1344,11 +1344,11 @@ Failed authorization attempts are the class worth keeping in full, being small i
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries part of the outcome's AU-12 (partial) mapping as the record-generation layer beneath two analysis activities that both already hold SI-4 slices and are not reopened here: the Data domain's Secrets Vault Monitoring and Threat Detection watches the vault as a system, and the Identity domain's Secrets Continuous Monitoring watches how non-person entities consume and rotate what is in it.
+**Supplemental Guidance:** This activity carries part of the outcome's AU-12 (partial) mapping as the record-generation layer beneath two analysis activities that both already hold SI-4 slices and are not reopened here. The Data domain's Secrets Vault Monitoring and Threat Detection watches the vault as a system. The Identity domain's Secrets Continuous Monitoring watches how non-person entities consume and rotate what is in it.
 
-The heading's annotation is permanent and records that three-way division of labor rather than acting as a scoping note; the wording names the Data and Identity domains rather than pillars, since the framework has three pillars and both of those are domains within Protect.
+The heading's annotation is permanent and records that three-way division of labor with the Data and Identity domains rather than acting as a scoping note.
 
-The event both consumers depend on most, an identity enumerating or reading many secrets in a short interval, exists as a signal only if list and read operations are recorded individually rather than summarized, and that is the configuration decision this activity actually makes.
+The event both consumers depend on most is an identity enumerating or reading many secrets in a short interval. It exists as a signal only if list and read operations are recorded individually rather than summarized, and that is the configuration decision this activity actually makes.
 
 #### DE-2.2.5: NoSQL Operations Tracking
 
@@ -1368,9 +1368,9 @@ The event both consumers depend on most, an identity enumerating or reading many
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries part of the outcome's AU-12 (partial) mapping and is kept separate from Database Activity Auditing because the two engine classes present genuinely different auditing surfaces: a NoSQL store commonly records at the request or collection level with no statement text at all, so its event set has to be chosen from what the engine actually emits rather than mapped over from the relational model.
+**Supplemental Guidance:** This activity carries part of the outcome's AU-12 (partial) mapping and is kept separate from Database Activity Auditing because the two engine classes present genuinely different auditing surfaces. A NoSQL store commonly records at the request or collection level with no statement text at all. Its event set therefore has to be chosen from what the engine actually emits rather than mapped over from the relational model.
 
-The scoping decision follows the same classification-driven basis its relational sibling uses and is recorded in the same place, the CMP, so one store's coverage can be compared against another's rather than each being argued on its own terms.
+The scoping decision follows the same classification-driven basis its relational sibling uses and is recorded in the same place, the CMP. As a result, one store's coverage can be compared against another's rather than each being argued on its own terms.
 
 #### DE-2.2.6: Other Data Services Coverage
 
@@ -1390,9 +1390,9 @@ The scoping decision follows the same classification-driven basis its relational
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries part of the outcome's AU-12 (partial) mapping and exists because the services a program forgets are the ones no checklist names: a message queue carrying the same records as the database beside it is a data store by every measure except the one the logging standard was written against.
+**Supplemental Guidance:** This activity carries part of the outcome's AU-12 (partial) mapping and exists because the services a program forgets are the ones no checklist names. For example, a message queue carrying the same records as the database beside it is a data store by every measure except the one the logging standard was written against.
 
-It is periodic rather than continuous because the work is a recurring enumeration of what the program has adopted since the last pass, with the resulting configuration then held in place by the coverage-enforcement activity below.
+It is periodic rather than continuous because the work is a recurring enumeration of what the program has adopted since the last pass. The coverage-enforcement activity below then holds the resulting configuration in place.
 
 A service whose provider offers no audit stream at all is recorded in the CMP with whatever compensating record exists, rather than left as an unexplained absence in the coverage report.
 
@@ -1414,11 +1414,11 @@ A service whose provider offers no audit stream at all is recorded in the CMP wi
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries no independent control citation, being the deployment mechanism through which the outcome's other activities are actually applied rather than a record-generation obligation of its own, and it is tagged Automate as a named automation-engineering practice on the framework's substance-based test.
+**Supplemental Guidance:** This activity carries no independent control citation, since it is the deployment mechanism through which the outcome's other activities are actually applied rather than a record-generation obligation of its own. It is tagged Automate as a named automation-engineering practice on the framework's substance-based test.
 
-It is the data-service-scoped counterpart to the sibling Container and Orchestration Platform Logging outcome's Container and Orchestration Logging Automation, the two kept separate because the pipeline that provisions a storage account or a database differs enough from the one that provisions a cluster that one shared policy set would fit neither well.
+It is the data-service-scoped counterpart to the sibling Container and Orchestration Platform Logging outcome's Container and Orchestration Logging Automation. The two are kept separate because the pipeline that provisions a storage account or a database differs enough from the one that provisions a cluster that one shared policy set would fit neither well.
 
-Provisioning-time inheritance changes the shape of the problem rather than the effort spent on it: the coverage enforcement below detects the data service created without logging, and this activity is what leaves it nothing to detect.
+Provisioning-time inheritance changes the shape of the problem rather than the effort spent on it. The coverage enforcement below detects the data service created without logging, and this activity is what leaves it nothing to detect.
 
 #### DE-2.2.8: Consistent Logging Coverage Enforcement (data-service sources)
 
@@ -1438,11 +1438,11 @@ Provisioning-time inheritance changes the shape of the problem rather than the e
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the all-components dimension of the outcome's AU-12 (partial) mapping and is tagged Automate for the continuous policy evaluation it performs in place of a manual review across a data-service estate that changes daily.
+**Supplemental Guidance:** This activity carries the all-components dimension of the outcome's AU-12 (partial) mapping. It is tagged Automate for the continuous policy evaluation it performs in place of a manual review across a data-service estate that changes daily.
 
-Its heading parenthetical is a permanent disambiguation from the identically named activities under the sibling Infrastructure and Identity Logging and Container and Orchestration Platform Logging outcomes; all three apply the same enforcement pattern to disjoint source classes and stay separate because the required configuration, the remediation action, and the owning team all differ between them.
+It is distinct from the identically named activities under the sibling Infrastructure and Identity Logging and Container and Orchestration Platform Logging outcomes. All three apply the same enforcement pattern to disjoint source classes, and they stay separate because the required configuration, the remediation action, and the owning team all differ between them.
 
-What this check can establish is that the setting is present and pointed somewhere, not that records are arriving, so detection of a source that has gone quiet is the sibling SIEM Platform capability's Audit Processing Failure and Silent-Source Alerting rather than a second check built here.
+What this check can establish is that the setting is present and pointed somewhere, not that records are arriving. Thus, detection of a source that has gone quiet is the sibling SIEM Platform capability's Audit Processing Failure and Silent-Source Alerting rather than a second check built here.
 
 ### DE-2.3: Container and Orchestration Platform Logging
 
@@ -1484,11 +1484,11 @@ What this check can establish is that the setting is present and pointed somewhe
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries part of the outcome's AU-12 (partial) mapping for cluster control-plane events, the audit-record dimension the outcome's guidance separates from the configuration and vulnerability claims the Protect pillar already holds over the same asset class.
+**Supplemental Guidance:** This activity carries part of the outcome's AU-12 (partial) mapping for cluster control-plane events. This is the audit-record dimension the outcome's guidance separates from the configuration and vulnerability claims the Protect pillar already holds over the same asset class.
 
-The audit policy is the whole of the deliverable rather than the collection, since a cluster's default policy records almost nothing and a policy set to record everything produces a volume retention discards before anyone reads it.
+The audit policy, rather than the collection, is the whole of the deliverable. A cluster's default policy records almost nothing, while a policy set to record everything produces a volume retention discards before anyone reads it.
 
-Exec and port-forward events are the ones to keep at full request detail, being the closest a cluster comes to handing an interactive shell to a workload.
+Exec and port-forward events are the ones to keep at full request detail, since they are the closest a cluster comes to handing an interactive shell to a workload.
 
 #### DE-2.3.2: Container Runtime Monitoring
 
@@ -1508,9 +1508,9 @@ Exec and port-forward events are the ones to keep at full request detail, being 
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries part of the outcome's AU-12 (partial) mapping for runtime events on the container fleet and does not reopen the SI-3 (partial) claim the Device and Infrastructure domain's Container/Workload Runtime Protection (CWPP) activity holds for the sensor that detects and blocks on the workload itself; that sensor's findings are one input to this stream rather than the whole of it.
+**Supplemental Guidance:** This activity carries part of the outcome's AU-12 (partial) mapping for runtime events on the container fleet. It does not reopen the SI-3 (partial) claim the Device and Infrastructure domain's Container/Workload Runtime Protection (CWPP) activity holds for the sensor that detects and blocks on the workload itself. That sensor's findings are one input to this stream rather than the whole of it.
 
-Attaching workload identity at collection time is what makes the records usable, because a runtime event carrying only a container identifier cannot be joined to anything once the container is gone, which on an ephemeral fleet is a matter of minutes.
+Attaching workload identity at collection time is what makes the records usable. A runtime event carrying only a container identifier cannot be joined to anything once the container is gone, which on an ephemeral fleet is a matter of minutes.
 
 It is Level 2 because the mandatory record is the cluster control-plane audit log above, and this adds the node-level view beneath it.
 
@@ -1532,11 +1532,11 @@ It is Level 2 because the mandatory record is the cluster control-plane audit lo
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries part of the outcome's AU-12 (partial) mapping for registry and deployment events and is strictly the record-generation dimension: the CM-8-family inventory of what the program runs, the SR-4 provenance the Application domain's Base Image Lineage Report and Trusted Registry ConMon Report hold, and that domain's registry hygiene reporting are separate obligations this activity feeds rather than restates.
+**Supplemental Guidance:** This activity carries part of the outcome's AU-12 (partial) mapping for registry and deployment events and is strictly the record-generation dimension. This activity feeds, rather than restates, three separate obligations. These are the CM-8-family inventory of what the program runs, the SR-4 provenance the Application domain's Base Image Lineage Report and Trusted Registry ConMon Report hold, and that domain's registry hygiene reporting.
 
-Keying records to the image digest rather than the tag is what makes them worth generating, since a mutable tag repointed between the scan and the deployment describes two different images under one name.
+Keying records to the image digest rather than the tag is what makes them worth generating. A mutable tag repointed between the scan and the deployment describes two different images under one name.
 
-It is Level 2 because the pre-deployment supply-chain controls are the mandatory floor and what this adds is the after-the-fact answer to which build is actually running.
+It is Level 2 because the pre-deployment supply-chain controls are the mandatory floor, and what this adds is the after-the-fact answer to which build is actually running.
 
 #### DE-2.3.4: Container and Orchestration Logging Automation
 
@@ -1556,11 +1556,11 @@ It is Level 2 because the pre-deployment supply-chain controls are the mandatory
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries no independent control citation, being the deployment mechanism through which the outcome's other activities are actually applied rather than a record-generation obligation of its own, and it is tagged Automate as a named automation-engineering practice on the framework's substance-based test.
+**Supplemental Guidance:** This activity carries no independent control citation, since it is the deployment mechanism through which the outcome's other activities are actually applied rather than a record-generation obligation of its own. It is tagged Automate as a named automation-engineering practice on the framework's substance-based test.
 
-It is the container-and-orchestration-scoped counterpart to the sibling Data Service Logging outcome's Data Service Logging Automation, the two kept separate because a cluster's audit policy is expressed and admitted through the orchestration platform itself rather than through the resource-provider policy engine a data service is governed by.
+It is the container-and-orchestration-scoped counterpart to the sibling Data Service Logging outcome's Data Service Logging Automation. The two are kept separate because a cluster's audit policy is expressed and admitted through the orchestration platform itself rather than through the resource-provider policy engine a data service is governed by.
 
-Provisioning-time inheritance changes the shape of the problem rather than the effort spent on it: the coverage enforcement below detects the cluster or registry created without logging, and this activity is what leaves it nothing to detect.
+Provisioning-time inheritance changes the shape of the problem rather than the effort spent on it. The coverage enforcement below detects the cluster or registry created without logging, and this activity is what leaves it nothing to detect.
 
 #### DE-2.3.5: Consistent Logging Coverage Enforcement (container/orchestration sources)
 
@@ -1580,11 +1580,11 @@ Provisioning-time inheritance changes the shape of the problem rather than the e
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the all-components dimension of the outcome's AU-12 (partial) mapping and is tagged Automate for the continuous policy evaluation it performs in place of a manual review across a fleet of clusters and registries that changes daily.
+**Supplemental Guidance:** This activity carries the all-components dimension of the outcome's AU-12 (partial) mapping. It is tagged Automate for the continuous policy evaluation it performs in place of a manual review across a fleet of clusters and registries that changes daily.
 
-Its heading parenthetical is a permanent disambiguation from the identically named activities under the sibling Infrastructure and Identity Logging and Data Service Logging outcomes; all three apply the same enforcement pattern to disjoint source classes and stay separate because the required configuration, the remediation action, and the owning team all differ between them.
+It is distinct from the identically named activities under the sibling Infrastructure and Identity Logging and Data Service Logging outcomes. All three apply the same enforcement pattern to disjoint source classes, and they stay separate because the required configuration, the remediation action, and the owning team all differ between them.
 
-What this check can establish is that the setting is present and pointed somewhere, not that records are arriving, so detection of a source that has gone quiet is the sibling SIEM Platform capability's Audit Processing Failure and Silent-Source Alerting rather than a second check built here.
+What this check can establish is that the setting is present and pointed somewhere, not that records are arriving. Thus, detection of a source that has gone quiet is the sibling SIEM Platform capability's Audit Processing Failure and Silent-Source Alerting rather than a second check built here.
 
 ### DE-2.4: Application/API Logging
 
@@ -1628,9 +1628,9 @@ What this check can establish is that the setting is present and pointed somewhe
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries part of the outcome's AU-12 (partial) mapping for application-tier events, the class no infrastructure or network record can reconstruct because only the application knows which authenticated principal a request belonged to once the load balancer has terminated the session.
+**Supplemental Guidance:** This activity carries part of the outcome's AU-12 (partial) mapping for application-tier events. No infrastructure or network record can reconstruct this class, because only the application knows which authenticated principal a request belonged to once the load balancer has terminated the session.
 
-The events that have to be present are the ones an investigation asks for and a developer rarely instruments unprompted: authorization denials, privilege changes made inside the application, and the state-changing transactions themselves rather than only the requests that carried them.
+The events that have to be present are the ones an investigation asks for and a developer rarely instruments unprompted. These are authorization denials, privilege changes made inside the application, and the state-changing transactions themselves rather than only the requests that carried them.
 
 #### DE-2.4.2: API Gateway Operations Monitoring
 
@@ -1650,7 +1650,7 @@ The events that have to be present are the ones an investigation asks for and a 
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries part of the outcome's AU-12 (partial) mapping and produces the record set the Application domain's Runtime API Inventory and Governance uses to discover which routes are actually in service, which is why no claim is opened here on that outcome's own mappings.
+**Supplemental Guidance:** This activity carries part of the outcome's AU-12 (partial) mapping and produces the record set the Application domain's Runtime API Inventory and Governance uses to discover which routes are actually in service. That is why no claim is opened here on that outcome's own mappings.
 
 The calling principal is the field that decides whether the log is worth keeping, since a gateway recording only a client address describes traffic rather than callers and cannot answer which consumer of a shared API changed its behavior.
 
@@ -1674,7 +1674,7 @@ The calling principal is the field that decides whether the log is worth keeping
 
 **Supplemental Guidance:** This activity carries part of the outcome's AU-12 (partial) mapping and matters out of proportion to its footprint, because a serverless workload leaves no host to examine after it finishes and the execution record is the only artifact that persists.
 
-The invoking event source belongs on the record alongside the identity, since a function triggered by an object landing in a storage bucket is reached by controlling the bucket rather than by authenticating to the function, and a log recording only the execution role attributes that invocation to the program itself.
+The invoking event source belongs on the record alongside the identity, since a function triggered by an object landing in a storage bucket is reached by controlling the bucket rather than by authenticating to the function. A log recording only the execution role attributes that invocation to the program itself.
 
 #### DE-2.4.4: Business Process Workflows Logging
 
@@ -1694,9 +1694,9 @@ The invoking event source belongs on the record alongside the identity, since a 
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries part of the outcome's AU-12 (partial) mapping and is what separates an intrusion that reached a system from one that used the system exactly as designed, a difference invisible in every record class beneath the business logic.
+**Supplemental Guidance:** This activity carries part of the outcome's AU-12 (partial) mapping and is what separates an intrusion that reached a system from one that used the system exactly as designed, which is a difference invisible in every record class beneath the business logic.
 
-It is the record class insider-threat and fraud investigations actually run on, feeding the sibling Intelligent Detection Systems capability's Insider Threat Indicator Correlation and Investigation rather than being analyzed here.
+It is the record class insider-threat and fraud investigations actually run on, and it feeds the sibling Intelligent Detection Systems capability's Insider Threat Indicator Correlation and Investigation rather than being analyzed here.
 
 It is Level 2 because the technical record set beneath it meets the mandatory detection floor, while this serves an investigative question a program may reasonably scope to its highest-consequence workflows.
 
@@ -1718,7 +1718,7 @@ It is Level 2 because the technical record set beneath it meets the mandatory de
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the outcome's AU-3 (partial) mapping, the control obliging audit records to establish what type of event occurred, when and where it occurred, its source, its outcome, and the identities associated with it, which is precisely the element set this schema fixes for the application estate.
+**Supplemental Guidance:** This activity carries the outcome's AU-3 (partial) mapping. The control obliges audit records to establish what type of event occurred, when and where it occurred, its source, its outcome, and the identities associated with it, which is precisely the element set this schema fixes for the application estate.
 
 The correlation identifier is the field with the most leverage and the one added last if it is not required from the start, because without it a request crossing four services produces four records that cannot be shown to describe one transaction.
 
@@ -1742,9 +1742,9 @@ Conformance is enforced through the shared logging library the program's applica
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries no independent control citation, performance telemetry not being an audit record class, and it is recorded here because the question that most often separates an attack from an outage, whether a service degraded under load or under what was being sent to it, is answerable only when both record sets share a request identifier.
+**Supplemental Guidance:** This activity carries no independent control citation, since performance telemetry is not an audit record class. It is recorded here because the question that most often separates an attack from an outage, namely whether a service degraded under load or under what was being sent to it, is answerable only when both record sets share a request identifier.
 
-It is Level 3 as an enrichment above the audit record set the outcome's other activities establish, and its recurring cost is rated High because trace-volume pricing is how these platforms are sold and sampling is the lever a program will end up pulling.
+It is Level 3 as an enrichment above the audit record set the outcome's other activities establish. Its recurring cost is rated High because trace-volume pricing is how these platforms are sold, and sampling is the lever a program will end up pulling.
 
 #### DE-2.4.7: Application Security Event Logging
 
@@ -1764,9 +1764,9 @@ It is Level 3 as an enrichment above the audit record set the outcome's other ac
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries part of the outcome's AU-12 (partial) mapping and is separated from Web Application Activities Logging because a security event buried in a general request log at a ratio of thousands to one is present without being findable, and detection content written against it will not survive the first schema change.
+**Supplemental Guidance:** This activity carries part of the outcome's AU-12 (partial) mapping and is separated from Web Application Activities Logging because a security event buried in a general request log at a ratio of thousands to one is present without being findable. Detection content written against such a log will not survive the first schema change.
 
-The events named are the ones only the application can observe: an authorization denial reflects a decision nothing outside the application made, and an input-validation rejection reflects a payload the edge tier had already allowed through.
+The events named are the ones only the application can observe. An authorization denial reflects a decision nothing outside the application made, while an input-validation rejection reflects a payload the edge tier had already allowed through.
 
 #### DE-2.4.8: Agentic AI Tool-Call and Action Logging
 
@@ -1786,11 +1786,11 @@ The events named are the ones only the application can observe: an authorization
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries part of the outcome's AU-12 (partial) mapping, the same allocation Web Application Activities Logging and Application Security Event Logging carry for their own event classes, and generates a record whether the call was dispatched, blocked, or escalated rather than a sampled transcript review. It is separated from Application Security Event Logging on the reasoning that activity already recorded for its own split from the general request log: an agentic action buried in a general application log at a ratio of thousands to one is present without being findable, and the schema an agent's tool call needs, action identifier, parameters, and result, is not the schema an authentication failure or an authorization denial needs.
+**Supplemental Guidance:** This activity carries part of the outcome's AU-12 (partial) mapping, the same allocation Web Application Activities Logging and Application Security Event Logging carry for their own event classes. It generates a record whether the call was dispatched, blocked, or escalated rather than a sampled transcript review. It is separated from Application Security Event Logging on the same reasoning that activity gives for its own split from the general request log. An agentic action buried in a general application log at a ratio of thousands to one is present without being findable, and the schema an agent's tool call needs, namely action identifier, parameters, and result, is not the schema an authentication failure or an authorization denial needs.
 
-What is captured here is what the Artificial Intelligence domain's Agentic Tool-Call/Action Output Validation decides at the point of dispatch: a call Tool-Call Schema and Parameter Validation Against Action Contract blocks, one Provenance-Gated Escalation to Human Approval escalates, and one that clears both and runs inside Sandboxed Tool-Call Execution Environment are each written here as they occur, so a call whose parameters were rewritten mid-session, a session that issued the same high-risk action twice after a first denial, and a sequence of ordinarily low-risk calls that in combination reach a prohibited outcome are each visible in the action-by-action record rather than reconstructed after the fact. The principal each record attributes an action to is the one the Identity domain's Delegated Authority Attribution resolves; this activity writes that resolved principal into the record rather than re-deriving attribution of its own.
+What is captured here is what the Artificial Intelligence domain's Agentic Tool-Call/Action Output Validation decides at the point of dispatch. A call Tool-Call Schema and Parameter Validation Against Action Contract blocks, one Provenance-Gated Escalation to Human Approval escalates, and one that clears both and runs inside Sandboxed Tool-Call Execution Environment are each written here as they occur. As a result, a call whose parameters were rewritten mid-session, a session that issued the same high-risk action twice after a first denial, and a sequence of ordinarily low-risk calls that in combination reach a prohibited outcome are each visible in the action-by-action record rather than reconstructed after the fact. The principal each record attributes an action to is the one the Identity domain's Delegated Authority Attribution resolves, and this activity writes that resolved principal into the record rather than re-deriving attribution of its own.
 
-This record set is what the Response domain's AI/ML Incident Runbook Development activity reads to investigate an agentic scope violation or an unauthorized tool-call chain and what the Artificial Intelligence domain's Red Team Finding Remediation Tracking and Validation reads to confirm a finding actually closed, so an investigator or a red team reconstructing an agentic incident reads one record rather than reconciling several.
+This record set is what the Response domain's AI/ML Incident Runbook Development activity reads to investigate an agentic scope violation or an unauthorized tool-call chain. It is also what the Artificial Intelligence domain's Red Team Finding Remediation Tracking and Validation reads to confirm a finding actually closed, so an investigator or a red team reconstructing an agentic incident reads one record rather than reconciling several.
 
 ### DE-2.5: Host and Endpoint Logging
 
@@ -1830,7 +1830,7 @@ This record set is what the Response domain's AI/ML Incident Runbook Development
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries part of the outcome's AU-12 (partial) mapping as the collection substrate the two operating-system activities below depend on, and it opens no SI-4 claim: what is deployed here is a log-forwarding agent, while the detection sensor across the same fleet is the Device and Infrastructure domain's EDR Sensor Deployment.
+**Supplemental Guidance:** This activity carries part of the outcome's AU-12 (partial) mapping as the collection substrate the two operating-system activities below depend on, and it opens no SI-4 claim. What is deployed here is a log-forwarding agent, while the detection sensor across the same fleet is the Device and Infrastructure domain's EDR Sensor Deployment.
 
 Building the agent into the image is the difference between a coverage figure that holds and one that decays with every host provisioned outside the standard path, which is the same reasoning that outcome applies to its own enrollment.
 
@@ -1852,9 +1852,9 @@ Building the agent into the image is the difference between a coverage figure th
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries part of the outcome's AU-12 (partial) mapping, and the audit policy rather than the collection is the substantive deliverable, since a default Windows configuration does not record process creation with its command line and that single field is what most host-based detection content depends on.
+**Supplemental Guidance:** This activity carries part of the outcome's AU-12 (partial) mapping, and the audit policy rather than the collection is the substantive deliverable. A default Windows configuration does not record process creation with its command line, and that single field is what most host-based detection content depends on.
 
-Script-block logging is included on the same basis and is where the volume concentrates, so its scope is set deliberately against the hosts most likely to be targeted and recorded in the CMP rather than enabled everywhere and then quietly reduced when the bill arrives.
+Script-block logging is included on the same basis and is where the volume concentrates. Its scope is therefore set deliberately against the hosts most likely to be targeted and recorded in the CMP rather than enabled everywhere and then quietly reduced when the bill arrives.
 
 #### DE-2.5.3: Linux System Log Gathering
 
@@ -1896,7 +1896,7 @@ The rule set is the deliverable and is maintained as configuration alongside the
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries part of the outcome's AU-12 (partial) mapping and does not reopen the Device and Infrastructure domain's Endpoint Detection SI-4 (partial) claim, which covers the sensor and the detections it makes; what is added here is that those detections land where every other record class lands, so an endpoint alert can be read against the identity and network activity surrounding it.
+**Supplemental Guidance:** This activity carries part of the outcome's AU-12 (partial) mapping and does not reopen the Device and Infrastructure domain's Endpoint Detection SI-4 (partial) claim, which covers the sensor and the detections it makes. What is added here is that those detections land where every other record class lands, so an endpoint alert can be read against the identity and network activity surrounding it.
 
 Agent health and tamper events are worth forwarding above the detections themselves, since an agent that has stopped reporting produces no detections at all and is otherwise indistinguishable from a quiet host.
 
@@ -1939,9 +1939,9 @@ Agent health and tamper events are worth forwarding above the detections themsel
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries part of the outcome's AU-12 (partial) mapping for the WAF's event stream and sits beneath the Network and Environment domain's Web Application Firewall outcome, whose SI-10 (partial) claim covers the input validation and rejection the WAF performs and is not reopened here.
+**Supplemental Guidance:** This activity carries part of the outcome's AU-12 (partial) mapping for the WAF's event stream and sits beneath the Network and Environment domain's Web Application Firewall outcome. That outcome's SI-10 (partial) claim covers the input validation and rejection the WAF performs and is not reopened here.
 
-Recording evaluated requests rather than only blocked ones is the substantive choice: a block is the end of one attempt, and the reconnaissance that preceded it is visible only in the requests that passed.
+Recording evaluated requests rather than only blocked ones is the substantive choice, because a block is the end of one attempt and the reconnaissance that preceded it is visible only in the requests that passed.
 
 Payload capture is bounded so the log does not become a store of the credentials and personal data attackers submit, and that bound is recorded in the CMP.
 
@@ -1963,7 +1963,7 @@ Payload capture is bounded so the log does not become a store of the credentials
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries part of the outcome's AU-12 (partial) mapping and is separated from the WAF stream above because the attack classes it records are the ones a signature-matching rule set does not fire on: a credential-stuffing run is well-formed traffic in every individual request and exists only as a shape across many of them.
+**Supplemental Guidance:** This activity carries part of the outcome's AU-12 (partial) mapping and is separated from the WAF stream above because the attack classes it records are the ones a signature-matching rule set does not fire on. For example, a credential-stuffing run is well-formed traffic in every individual request and exists only as a shape across many of them.
 
 It generates records rather than acting on them, so it opens no claim on the boundary controls the Network and Environment domain holds.
 
@@ -1991,7 +1991,7 @@ It is Level 2 because the mandatory application-layer record floor is met by the
 
 What is generated here is the record of the attempt, including every attempt a ceiling refused, without which an enforcement action leaves no evidence of what it stopped.
 
-Repeated authorization failures attributable to one caller are the highest-value pattern in the set, being the signature of object-identifier enumeration against an API whose authorization is otherwise working exactly as designed.
+Repeated authorization failures attributable to one caller are the highest-value pattern in the set, since they are the signature of object-identifier enumeration against an API whose authorization is otherwise working exactly as designed.
 
 ### DE-2.7: Network Security Logging
 
@@ -2037,7 +2037,7 @@ Repeated authorization failures attributable to one caller are the highest-value
 
 Coverage of the internal east-west path is what decides the record set's value, since flow records collected only at the perimeter describe an intrusion's arrival and nothing about its movement afterward.
 
-Recurring cost is rated High because flow records are priced per record on most cloud providers and are, with data-plane logs, where a logging budget is actually spent, so sampling decisions are made deliberately and recorded in the CMP rather than inherited from a provider default.
+Recurring cost is rated High because flow records are priced per record on most cloud providers and are, with data-plane logs, where a logging budget is actually spent. Sampling decisions are therefore made deliberately and recorded in the CMP rather than inherited from a provider default.
 
 #### DE-2.7.2: Firewall Activity Monitoring
 
@@ -2057,9 +2057,9 @@ Recurring cost is rated High because flow records are priced per record on most 
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries part of the outcome's AU-12 (partial) mapping. The matched rule identifier is what turns a firewall log into an answerable record, because a denial with no rule attached tells an investigator that something was stopped and nothing about which part of the policy stopped it, and it is also the field the Network and Environment domain's rule-tightening work depends on.
+**Supplemental Guidance:** This activity carries part of the outcome's AU-12 (partial) mapping. The matched rule identifier is what turns a firewall log into an answerable record, because a denial with no rule attached tells an investigator that something was stopped and nothing about which part of the policy stopped it. It is also the field the Network and Environment domain's rule-tightening work depends on.
 
-Rule-change events are collected alongside the traffic events and are the class an investigation reaches for first, a permitted connection being unremarkable until the record shows the rule permitting it was added an hour earlier.
+Rule-change events are collected alongside the traffic events and are the class an investigation reaches for first, since a permitted connection is unremarkable until the record shows the rule permitting it was added an hour earlier.
 
 #### DE-2.7.3: DNS Query Data Collection
 
@@ -2083,7 +2083,7 @@ Rule-change events are collected alongside the traffic events and are the class 
 
 Attribution to the querying workload is what makes the records usable, since resolution through a forwarder chain that rewrites the source attributes every query to the resolver and leaves the record set answerable only in aggregate.
 
-An encrypted resolution path bypassing the program's resolvers is recorded as a coverage gap rather than read as an absence of queries, the enforcement that closes it belonging to that same domain.
+An encrypted resolution path bypassing the program's resolvers is recorded as a coverage gap rather than read as an absence of queries, while the enforcement that closes it belongs to that same domain.
 
 #### DE-2.7.4: Network Event Correlation
 
@@ -2103,7 +2103,7 @@ An encrypted resolution path bypassing the program's resolvers is recorded as a 
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries no independent control citation and deliberately does not reopen the SI-4(16) (partial) claim the sibling Intelligent Detection Systems capability's Correlated Threat Detection and Analytics holds: that claim covers correlation across the program's monitoring tools for detection purposes, and what is performed here is source-side assembly of records describing the same connection before any detection logic reads them.
+**Supplemental Guidance:** This activity carries no independent control citation and deliberately does not reopen the SI-4(16) (partial) claim the sibling Intelligent Detection Systems capability's Correlated Threat Detection and Analytics holds. That claim covers correlation across the program's monitoring tools for detection purposes, while what is performed here is source-side assembly of records describing the same connection before any detection logic reads them.
 
 Address translation is where the distinction becomes necessary rather than tidy, since a connection recorded at three points under three addresses is three unrelated events to any rule that reads it unstitched.
 
@@ -2127,11 +2127,11 @@ It is Level 2 because the mandatory obligation is generating the underlying reco
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries no independent control citation, consuming the Centralized Network Telemetry and Analytics Platform that the Network and Environment domain's Network Telemetry and Security Posture Visualization established under its SI-4 (partial) claim rather than standing up a monitoring capability of its own, which is the basis on which that domain's Flow Logs Monitoring and Optimization declines a citation while working from the same records.
+**Supplemental Guidance:** This activity carries no independent control citation. It consumes the Centralized Network Telemetry and Analytics Platform that the Network and Environment domain's Network Telemetry and Security Posture Visualization established under its SI-4 (partial) claim rather than standing up a monitoring capability of its own. That domain's Flow Logs Monitoring and Optimization declines a citation on the same basis while working from the same records.
 
-It is tagged Visualize on the structured field's own definition, a report surfacing status in a consumable and actionable form, on the same reading the sibling Intelligent Detection Systems capability applies to its Identity Security Posture Scoring activity despite neither heading carrying dashboard wording.
+It is tagged Visualize on the structured field's own definition, namely a report surfacing status in a consumable and actionable form. The sibling Intelligent Detection Systems capability applies the same reading to its Identity Security Posture Scoring activity, even though neither heading carries dashboard wording.
 
-It stops deliberately at describing what is normal, the decision about what is malicious belonging to that capability's detection content rather than to this view.
+It stops deliberately at describing what is normal, since the decision about what is malicious belongs to that capability's detection content rather than to this view.
 
 ### DE-2.8: OT/Legacy Telemetry Ingestion and Normalization
 
@@ -2174,11 +2174,11 @@ It stops deliberately at describing what is normal, the decision about what is m
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries part of the outcome's AU-12 (partial) mapping for the telemetry-capture dimension and produces the record stream both the Network and Environment domain's OT/Legacy Passive Monitoring and the enterprise correlation surface read, without reopening that outcome's own claims.
+**Supplemental Guidance:** This activity carries part of the outcome's AU-12 (partial) mapping for the telemetry-capture dimension. It produces the record stream both the Network and Environment domain's OT/Legacy Passive Monitoring and the enterprise correlation surface read, without reopening that outcome's own claims.
 
-The non-disruptive constraint its heading previously carried as a parenthetical is a design requirement rather than a preference, and the Description now states it: an active scan or a poll against a controller can itself produce the process consequence the monitoring exists to prevent, which is why collection reuses taps already placed rather than introducing a device onto the segment.
+The non-disruptive constraint is a design requirement rather than a preference, because an active scan or a poll against a controller can itself produce the process consequence the monitoring exists to prevent. That is why collection reuses taps already placed rather than introducing a device onto the segment.
 
-Protocol decoding coverage is the practical limit worth stating up front, since a proprietary protocol the collector cannot decode yields a record of the conversation without its meaning, and that limitation is recorded in the CMP rather than presented as coverage.
+Protocol decoding coverage is the practical limit worth stating up front. A proprietary protocol the collector cannot decode yields a record of the conversation without its meaning, and that limitation is recorded in the CMP rather than presented as coverage.
 
 #### DE-2.8.2: Telemetry Normalization to Common Schema for SIEM Ingestion
 
@@ -2200,7 +2200,7 @@ Protocol decoding coverage is the practical limit worth stating up front, since 
 
 **Supplemental Guidance:** This activity carries part of the outcome's AU-12 (partial) mapping and is the specific output the sibling Intelligent Detection Systems capability names twice by reference to this outcome, in its Security Telemetry Centralization and OT/ICS-Aware Anomaly Detection activities. It is tagged Automate for the transformation pipeline, which applies at stream volume a field mapping no operator could perform per record.
 
-Asset identity is the field most often underivable from the telemetry alone and is resolved against the OT inventory the Device and Infrastructure domain's OT/Legacy Passive Protocol-Aware Discovery maintains rather than inferred from an address, because an address on a process segment identifies a position in the topology and not reliably the device occupying it.
+Asset identity is the field most often underivable from the telemetry alone. It is resolved against the OT inventory the Device and Infrastructure domain's OT/Legacy Passive Protocol-Aware Discovery maintains rather than inferred from an address, because an address on a process segment identifies a position in the topology and not reliably the device occupying it.
 
 #### DE-2.8.3: Legacy System Log Format/Protocol Translation
 
@@ -2220,11 +2220,11 @@ Asset identity is the field most often underivable from the telemetry alone and 
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries part of the outcome's AU-12 (partial) mapping and stays distinct from the OT protocol collection above because the problem is a different one: an industrial protocol is captured off the wire and decoded, while a legacy IT system emits a record it considers complete in a format written before the enterprise pipeline existed, so the examples its heading previously carried as a parenthetical now sit in the Description where the distinction is visible.
+**Supplemental Guidance:** This activity carries part of the outcome's AU-12 (partial) mapping and stays distinct from the OT protocol collection above because the problem is a different one. An industrial protocol is captured off the wire and decoded, while a legacy IT system emits a record it considers complete in a format written before the enterprise pipeline existed.
 
-Collection frequently needs a physical intermediary, a terminal server for a serial console or a scheduled export for a historian, and that intermediary becomes part of the audit path whose own availability has to be watched or the source goes quiet without anyone noticing.
+Collection frequently needs a physical intermediary, such as a terminal server for a serial console or a scheduled export for a historian. That intermediary becomes part of the audit path, so its own availability has to be watched or the source goes quiet without anyone noticing.
 
-Its applicability is narrower than the outcome's other two activities, reaching wherever a legacy IT system exists rather than requiring a process segment, and it is Level 2 because the mandatory record classes are met by the modern estate's own logging while this recovers what the systems predating it would otherwise contribute nothing to.
+Its applicability is narrower than the outcome's other two activities, since it reaches wherever a legacy IT system exists rather than requiring a process segment. It is Level 2 because the mandatory record classes are met by the modern estate's own logging, while this recovers what the systems predating it would otherwise contribute nothing to.
 
 ## DE-3: SIEM Platform
 
@@ -2276,9 +2276,9 @@ Every detection rule and log source in this domain rests on a platform that is a
 
 **Time Estimation:** Long-term (6+ months)
 
-**Supplemental Guidance:** This activity carries part of the outcome's AU-7 (full) and AU-7(1) (full) mappings, the platform being what provides the reduction, report generation, and field-level search capability those cite.
+**Supplemental Guidance:** This activity carries part of the outcome's AU-7 (full) and AU-7(1) (full) mappings, since the platform provides the reduction, report generation, and field-level search capability those cite.
 
-Sizing is done against measured volume rather than an estimate, because the ingestion tier is licensed per unit of data on nearly every product and a program that under-sized it discovers the fact by having sources silently dropped at the point where it most needs them.
+Sizing is done against measured volume rather than an estimate, because the ingestion tier is licensed per unit of data on nearly every product. A program that under-sized it discovers the fact by having sources silently dropped at the point where it most needs them.
 
 An air-gapped or otherwise isolated enclave needs its own instance rather than a connection to the enterprise one, which makes the platform a per-boundary cost and is the single largest driver of the recurring rating here.
 
@@ -2300,11 +2300,11 @@ An air-gapped or otherwise isolated enclave needs its own instance rather than a
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries part of the outcome's AU-6(3) (full) and AU-12(1) (partial) mappings, since records cannot be correlated across repositories or compiled into one trail until each repository has an active connection delivering them in a comparable form. A connector that ingests but does not parse is the failure that looks like success on a coverage report: the data is present, the volume is billed, and no rule can read it.
+**Supplemental Guidance:** This activity carries part of the outcome's AU-6(3) (full) and AU-12(1) (partial) mappings, since records cannot be correlated across repositories or compiled into one trail until each repository has an active connection delivering them in a comparable form. A connector that ingests but does not parse is the failure that looks like success on a coverage report, because the data is present and the volume is billed while no rule can read it.
 
-Whether a connected source is still delivering is not this activity's to watch, the sibling Audit Log Integrity Protection outcome's Audit Processing Failure and Silent-Source Alerting owning that question for every connection made here.
+Whether a connected source is still delivering is not this activity's to watch, since the sibling Audit Log Integrity Protection outcome's Audit Processing Failure and Silent-Source Alerting owns that question for every connection made here.
 
-This activity is maintained independently of the sibling Intelligent Detection Systems capability's Security Telemetry Centralization activity, which performs the same source-to-schema and entity-resolution work over the same source classes for the XDR correlation engine's ingestion specifically; the two pipelines are kept separate because this activity's connections are what its own AU-6(3) (full) and AU-12(1) (partial) mappings apply to, and collapsing the two into one shared pipeline would make the SIEM platform's cross-repository correlation and audit-trail compilation dependent on an ingestion path this outcome does not control.
+This activity is maintained independently of the sibling Intelligent Detection Systems capability's Security Telemetry Centralization activity, which performs the same source-to-schema and entity-resolution work over the same source classes for the XDR correlation engine's ingestion specifically. The two pipelines are kept separate because this activity's connections are what its own AU-6(3) (full) and AU-12(1) (partial) mappings apply to. Collapsing them into one shared pipeline would make the SIEM platform's cross-repository correlation and audit-trail compilation dependent on an ingestion path this outcome does not control.
 
 #### DE-3.1.3: Detection/Correlation Rule Configuration
 
@@ -2324,11 +2324,11 @@ This activity is maintained independently of the sibling Intelligent Detection S
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries part of the outcome's AU-6 (partial), AU-6(1) (full), and AU-6(3) (full) mappings and part of its SI-4(12) (partial) mapping, the engine performing the review across repositories and the routing being the automated alert to organizational personnel the enhancement names.
+**Supplemental Guidance:** This activity carries part of the outcome's AU-6 (partial), AU-6(1) (full), and AU-6(3) (full) mappings and part of its SI-4(12) (partial) mapping. The engine performs the review across repositories, and the routing is the automated alert to organizational personnel the enhancement names.
 
-The boundary against the sibling Intelligent Detection Systems capability is worth stating plainly because the two are adjacent: that capability's Correlated Threat Detection and Analytics authors the detection logic and deploys it through its own version-controlled pipeline, while what is configured here is the engine that runs it, the thresholds it evaluates against, and the path an alert takes once raised.
+The boundary against the sibling Intelligent Detection Systems capability is worth stating plainly because the two are adjacent. That capability's Correlated Threat Detection and Analytics authors the detection logic and deploys it through its own version-controlled pipeline, while what is configured here is the engine that runs it, the thresholds it evaluates against, and the path an alert takes once raised.
 
-It is not tagged Automate, the framework excluding generic configuration and definition activities from the discipline regardless of what the configured system then does automatically.
+It is not tagged Automate, because the framework excludes generic configuration and definition activities from the discipline regardless of what the configured system then does automatically.
 
 #### DE-3.1.4: Response Action Automation
 
@@ -2348,9 +2348,9 @@ It is not tagged Automate, the framework excluding generic configuration and def
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the remainder of the outcome's SI-4(12) (partial) mapping and is tagged Automate on the framework's substance-based test, the actions replacing analyst effort that would otherwise be spent on the mechanical part of every alert.
+**Supplemental Guidance:** This activity carries the remainder of the outcome's SI-4(12) (partial) mapping and is tagged Automate on the framework's substance-based test, since the actions replace analyst effort that would otherwise be spent on the mechanical part of every alert.
 
-No IR-family citation is taken: the Device and Infrastructure domain's Endpoint Response holds IR-4(1) for the automated investigation and remediation its agent performs on a device, and the playbooks, containment procedures, and approval gates that decide when a response fires belong to this pillar's Response domain, so the actions configured here stop at enrichment, ticketing, and notification unless that domain's procedures authorize more.
+No IR-family citation is taken. The Device and Infrastructure domain's Endpoint Response holds IR-4(1) for the automated investigation and remediation its agent performs on a device, while the playbooks, containment procedures, and approval gates that decide when a response fires belong to this pillar's Response domain. Thus, the actions configured here stop at enrichment, ticketing, and notification unless that domain's procedures authorize more.
 
 Actions touching OT or safety-critical systems are excluded from automation outright and routed to the Response domain's human-in-the-loop path, on the same basis the Network and Environment domain applies to containment of a process segment.
 
@@ -2372,7 +2372,7 @@ Actions touching OT or safety-critical systems are excluded from automation outr
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the report-generation dimension of the outcome's AU-7 (full) mapping and part of its AU-7(1) (full) mapping, a saved view over searchable fields being the form audit record reduction actually takes on a modern platform.
+**Supplemental Guidance:** This activity carries the report-generation dimension of the outcome's AU-7 (full) mapping and part of its AU-7(1) (full) mapping, since a saved view over searchable fields is the form audit record reduction actually takes on a modern platform.
 
 It is the capability's designated Visualize instance and is distinct from the sibling Intelligent Detection Systems capability's Detection Coverage/MITRE ATT&CK Mapping Visualization Dashboard, which renders what the program is able to detect while these views render what it is detecting and whether the data behind that is arriving.
 
@@ -2396,11 +2396,11 @@ The ingestion-health view is the one that earns its place fastest, because it ma
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the core of the outcome's AU-6(1) (full) mapping, the enhancement's concern being the integration of review and analysis through automated mechanisms, and it is tagged Automate as a named automation-engineering practice.
+**Supplemental Guidance:** This activity carries the core of the outcome's AU-6(1) (full) mapping, whose concern is the integration of review and analysis through automated mechanisms. It is tagged Automate as a named automation-engineering practice.
 
 A summary an analyst cannot trace back to the records it was drawn from is a second unreviewed queue rather than a reduction in one, which is why traceability is a scoping requirement here and not a preference.
 
-Where the assistant is a model the program hosts rather than a feature the platform vendor operates, it is governed as a fielded model under the Protect pillar's Artificial Intelligence domain rather than as a SIEM setting, and where the enclave has no route to a vendor service the activity does not apply at all, which is why it is Level 3 and why the recurring cost is rated against consumption-metered pricing.
+Where the assistant is a model the program hosts rather than a feature the platform vendor operates, it is governed as a fielded model under the Protect pillar's Artificial Intelligence domain rather than as a SIEM setting. Where the enclave has no route to a vendor service, the activity does not apply at all, which is why it is Level 3 and why the recurring cost is rated against consumption-metered pricing.
 
 ### DE-3.2: Log Retention Strategy
 
@@ -2445,9 +2445,9 @@ Where the assistant is a model the program hosts rather than a feature the platf
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's AU-4 (full) mapping, tiering being the mechanism by which capacity is allocated to meet a retention requirement that hot storage alone could not fund.
+**Supplemental Guidance:** This activity carries the outcome's AU-4 (full) mapping, since tiering is the mechanism by which capacity is allocated to meet a retention requirement that hot storage alone could not fund.
 
-The boundary that matters is the hot-to-cold one, since it is set by how far back a live investigation reaches without an analyst having to ask for a restore, and a boundary drawn purely on cost reliably lands inside that window.
+The boundary that matters is the hot-to-cold one, since it is set by how far back a live investigation reaches without an analyst having to ask for a restore. A boundary drawn purely on cost reliably lands inside that window.
 
 Rehydration latency and per-query cost are properties of the cold and archive tiers to be measured before the boundary is chosen, not discovered during the first incident that needs them.
 
@@ -2469,7 +2469,7 @@ Rehydration latency and per-query cost are properties of the cold and archive ti
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's AU-11 (full) and AU-11(1) (full) mappings. Long-term retrievability is a format and key-availability problem at least as much as a storage one: an archive written in a schema the current platform no longer parses, or encrypted under a key rotated out of existence, has been deleted by a slower route, so a periodic restore-and-read test is what turns the enhancement's claim into something demonstrable.
+**Supplemental Guidance:** This activity carries the outcome's AU-11 (full) and AU-11(1) (full) mappings. Long-term retrievability is a format and key-availability problem at least as much as a storage one. An archive written in a schema the current platform no longer parses, or encrypted under a key rotated out of existence, has been deleted by a slower route, so a periodic restore-and-read test is what turns the enhancement's claim into something demonstrable.
 
 Where the program's retention obligation exceeds the platform vendor's maximum configurable period, the residual is met through the sibling External Forwarding activity's destination rather than by shortening the period to what the product supports.
 
@@ -2491,11 +2491,11 @@ Where the program's retention obligation exceeds the platform vendor's maximum c
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's AU-4(1) (full) mapping, the enhancement's point being that records held only on the system that produced them are within reach of whoever compromised it.
+**Supplemental Guidance:** This activity carries the outcome's AU-4(1) (full) mapping, because the enhancement's point is that records held only on the system that produced them are within reach of whoever compromised it.
 
 A forwarding configuration is not a retention control until the destination's own retention has been confirmed, because a downstream analytics platform commonly keeps far less than the security pipeline does and the program discovers the difference only when both copies are gone.
 
-In an air-gapped or isolated enclave the forward is a reviewed transfer through the program's approved cross-domain path rather than a network route, which changes its cadence from continuous to whatever that path supports and makes the transfer itself an auditable event.
+In an air-gapped or isolated enclave, the forward is a reviewed transfer through the program's approved cross-domain path rather than a network route. This changes its cadence from continuous to whatever that path supports and makes the transfer itself an auditable event.
 
 #### DE-3.2.4: Security Alert and Detection Data Retention/Archival Policy
 
@@ -2515,7 +2515,7 @@ In an air-gapped or isolated enclave the forward is a reviewed transfer through 
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity contributes the detection-data dimension of the outcome's AU-11 (full) mapping and is separated from the raw-telemetry periods above because the two are answering different questions: an alert raised eighteen months ago is frequently the reason someone wants telemetry that was aged out at twelve, which means the alert record has to be readable on its own and carry enough context to stand without the records behind it.
+**Supplemental Guidance:** This activity contributes the detection-data dimension of the outcome's AU-11 (full) mapping and is separated from the raw-telemetry periods above because the two answer different questions. An alert raised eighteen months ago is frequently the reason someone wants telemetry that was aged out at twelve, so the alert record has to be readable on its own and carry enough context to stand without the records behind it.
 
 Detection data is also a fraction of the volume, so a longer period costs little and is the cheapest lever the program has on its own investigative reach.
 
@@ -2564,7 +2564,7 @@ Incident case records are retained on the terms this pillar's Response domain se
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's AU-9 (partial), AU-9(2) (full), and AU-9(3) (partial) mappings. A retention lock that a sufficiently privileged account can shorten is not immutability, which is why the distinction between a governance-mode and a compliance-mode lock is the substantive configuration decision here rather than a vendor detail: only the latter binds the account that set it.
+**Supplemental Guidance:** This activity carries the outcome's AU-9 (partial), AU-9(2) (full), and AU-9(3) (partial) mappings. A retention lock that a sufficiently privileged account can shorten is not immutability, which is why the distinction between a governance-mode and a compliance-mode lock is the substantive configuration decision here rather than a vendor detail. Only the latter binds the account that set it.
 
 Cryptographic binding is what remains meaningful when the platform is operated by the same organization whose systems it audits, since an integrity property that depends on the operator not tampering answers nothing about the operator.
 
@@ -2586,9 +2586,9 @@ Cryptographic binding is what remains meaningful when the platform is operated b
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's AU-9(4) (full) mapping. The separation has to be verified as an effective-permissions question rather than a role-assignment one, because the ordinary cloud tenant grants its global administrator implicit authority over the log workspace as well as over everything the workspace watches, and a role diagram showing two distinct groups is silent about that path.
+**Supplemental Guidance:** This activity carries the outcome's AU-9(4) (full) mapping. The separation has to be verified as an effective-permissions question rather than a role-assignment one, because the ordinary cloud tenant grants its global administrator implicit authority over the log workspace as well as over everything the workspace watches. A role diagram showing two distinct groups is silent about that path.
 
-Break-glass access to the logging platform is retained rather than eliminated, since a program that can lock itself out of its own audit trail has traded one integrity failure for an availability one, and every use of it alerts through the sibling Audit Processing Failure and Silent-Source Alerting activity.
+Break-glass access to the logging platform is retained rather than eliminated, since a program that can lock itself out of its own audit trail has traded one integrity failure for an availability one. Every use of it alerts through the sibling Audit Processing Failure and Silent-Source Alerting activity.
 
 #### DE-3.3.3: Audit Processing Failure and Silent-Source Alerting
 
@@ -2608,9 +2608,9 @@ Break-glass access to the logging platform is retained rather than eliminated, s
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's AU-5 (full) and AU-5(1) (full) mappings. The silent source is the harder of the two halves by a wide margin: a pipeline failure announces itself with an error, while a source that simply stopped emitting produces nothing at all, so detection has to be built as a per-source expectation of arrival with its own cadence rather than as an error to catch.
+**Supplemental Guidance:** This activity carries the outcome's AU-5 (full) and AU-5(1) (full) mappings. The silent source is the harder of the two halves by a wide margin, because a pipeline failure announces itself with an error while a source that simply stopped emitting produces nothing at all. Detection therefore has to be built as a per-source expectation of arrival with its own cadence rather than as an error to catch.
 
-The response that the AU-5 base's second part requires is a real decision and not a formality, since an isolated enclave whose log volume is full must choose between overwriting its oldest records and halting the function generating them, and that choice belongs in the CMP made deliberately in advance rather than by whoever is on shift.
+The response that the AU-5 base's second part requires is a real decision and not a formality. An isolated enclave whose log volume is full must choose between overwriting its oldest records and halting the function generating them, and that choice is made deliberately in advance and recorded in the CMP rather than left to whoever is on shift.
 
 Every connection the sibling SIEM Capabilities outcome's Data Source Connections activity establishes becomes a source this activity is expected to watch, which is the coupling that keeps a decommissioned source from being indistinguishable from a suppressed one.
 
@@ -2657,7 +2657,7 @@ Every connection the sibling SIEM Capabilities outcome's Data Source Connections
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries part of the outcome's SC-45 (full) and SC-45(1) (full) mappings. The failure specific to this platform is the virtualized domain controller that holds the forest's time role while quietly taking its own time from the hypervisor's integration service, which produces a hierarchy that is perfectly self-consistent and wrong by whatever the host is wrong by.
+**Supplemental Guidance:** This activity carries part of the outcome's SC-45 (full) and SC-45(1) (full) mappings. The failure specific to this platform is the virtualized domain controller that holds the forest's time role while quietly taking its own time from the hypervisor's integration service. This produces a hierarchy that is perfectly self-consistent and wrong by whatever the host is wrong by.
 
 Domain-joined members inherit correctly once the root is right, so the whole of the effort here is at the root and in confirming that no member has been given a manual override.
 
@@ -2681,7 +2681,7 @@ Domain-joined members inherit correctly once the root is right, so the whole of 
 
 **Supplemental Guidance:** This activity carries part of the outcome's SC-45 (full) and SC-45(1) (full) mappings. Two synchronization clients running against different sources on the same host is the characteristic defect here, and it presents as intermittent rather than constant offset, which makes it far harder to attribute than a host that is simply wrong.
 
-Containers take the host kernel's clock and cannot be synchronized independently, so coverage is counted per host rather than per workload, and a cloud instance defaulting to its provider's link-local time service satisfies this activity only where the program has designated that service authoritative.
+Containers take the host kernel's clock and cannot be synchronized independently, so coverage is counted per host rather than per workload. A cloud instance defaulting to its provider's link-local time service satisfies this activity only where the program has designated that service authoritative.
 
 #### DE-3.4.3: Custom NTP Servers
 
@@ -2727,7 +2727,7 @@ It is Level 2 rather than Level 1 because a program with a reachable accredited 
 
 **Supplemental Guidance:** This activity carries the outcome's AU-8 (full) mapping. Local time written without an offset is the most common defect by a wide margin and the most deceptive, because it is invisible in a single-site test and produces an hour of apparently reordered events at every daylight-saving boundary and between every pair of enclaves in different zones.
 
-Granularity matters wherever ordering within a second decides which of two events caused the other, which is most of what a lateral-movement reconstruction turns on, and a source recording only whole seconds is worth knowing about before an investigation depends on it.
+Granularity matters wherever ordering within a second decides which of two events caused the other, which is most of what a lateral-movement reconstruction turns on. A source recording only whole seconds is worth knowing about before an investigation depends on it.
 
 #### DE-3.4.5: Time Drift Monitoring
 
@@ -2747,7 +2747,7 @@ Granularity matters wherever ordering within a second decides which of two event
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the compare-and-synchronize half of the outcome's SC-45(1) (full) mapping and the whole of its AU-12(1) (partial) mapping, a tolerance being a claim about the audit trail only once something measures against it. The tolerance is derived from what correlation actually needs rather than from what the synchronization protocol can achieve, and the two are rarely the same number.
+**Supplemental Guidance:** This activity carries the compare-and-synchronize half of the outcome's SC-45(1) (full) mapping and the whole of its AU-12(1) (partial) mapping, since a tolerance is a claim about the audit trail only once something measures against it. The tolerance is derived from what correlation actually needs rather than from what the synchronization protocol can achieve, and the two are rarely the same number.
 
-Drift returns quietly whenever a host loses its synchronization path, a firewall change blocking the time protocol being the ordinary cause, which is why this is a standing measurement rather than a verification performed once at fielding and treated as settled.
+Drift returns quietly whenever a host loses its synchronization path, most often because a firewall change blocked the time protocol. That is why this is a standing measurement rather than a verification performed once at fielding and treated as settled.
 

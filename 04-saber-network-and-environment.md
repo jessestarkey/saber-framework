@@ -47,9 +47,9 @@ Network Management and Segmentation establishes how the network is centrally gov
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the central apply-and-maintain dimension of the outcome's CM-2 (partial) mapping for network infrastructure: it enforces the approved baseline Firewall Standardization and Routing Management defines, so the two together establish and maintain the network-infrastructure baseline configuration.
+**Supplemental Guidance:** This activity carries the central apply-and-maintain dimension of the outcome's CM-2 (partial) mapping for network infrastructure. It enforces the approved baseline that Firewall Standardization and Routing Management defines, so the two together establish and maintain the network-infrastructure baseline configuration.
 
-It is the standing enforcement platform itself rather than a pipeline-integrated scan or gate, so it is not tagged Automate; the automated verification of what it enforces is carried by Firewall/Routing Configuration Drift Detection and Alerting.
+It is the standing enforcement platform itself rather than a pipeline-integrated scan or gate, so it is not tagged Automate. Instead, Firewall/Routing Configuration Drift Detection and Alerting carries the automated verification of what it enforces.
 
 #### NE-1.1.2: Firewall Standardization and Routing Management
 
@@ -69,9 +69,9 @@ It is the standing enforcement platform itself rather than a pipeline-integrated
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the define-and-document dimension of the outcome's CM-2 (partial) mapping, producing the approved firewall and routing baseline that Centralized Policy Enforcement applies and Firewall/Routing Configuration Drift Detection and Alerting verifies against.
+**Supplemental Guidance:** This activity carries the define-and-document dimension of the outcome's CM-2 (partial) mapping. It produces the approved firewall and routing baseline that Centralized Policy Enforcement applies and that Firewall/Routing Configuration Drift Detection and Alerting verifies against.
 
-It is Documentation rather than Technical because its entire output is the recorded standard itself, with the enforcement and verification of that standard belonging to its two sibling activities, following the same typing PPS Baseline Documentation and Approval (Ports, Protocols, and Services Matrix (PPSM)) carries.
+It is Documentation rather than Technical because its entire output is the recorded standard itself, while the enforcement and verification of that standard belong to its two sibling activities. This follows the same typing that PPS Baseline Documentation and Approval (Ports, Protocols, and Services Matrix (PPSM)) carries.
 
 It is event-driven because the standard is revised when the approved firewall or routing configuration changes rather than on a fixed cadence.
 
@@ -93,9 +93,9 @@ It is event-driven because the standard is revised when the approved firewall or
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's CM-3 (partial) claim, scoped to network resource configuration and distinct from Asset Lifecycle Change Control's CM-3 (partial) claim on compute, storage, and platform-service assets, so the two govern disjoint asset scopes; the coordination and standing-oversight clause both defer to is the Manage pillar's Configuration Control Board.
+**Supplemental Guidance:** This activity carries the outcome's CM-3 (partial) claim, scoped to network resource configuration. It is distinct from Asset Lifecycle Change Control's CM-3 (partial) claim on compute, storage, and platform-service assets, so the two govern disjoint asset scopes. Both defer the coordination and standing-oversight clause to the Manage pillar's Configuration Control Board.
 
-It is event-driven because approvals are exercised per change request, and it documents its process in the CMP rather than deriving a separate network plan. It is also the change-control gate a network device's firmware or software patch is applied through, the vehicle Vulnerability and Patch Management (Configuration Policy Orchestration) relies on for the correct dimension of its SI-2 (partial) claim on the network-infrastructure asset class; this activity does not itself track remediation SLAs or patch-compliance status, which remain that outcome's.
+It is event-driven because approvals are exercised per change request, and it documents its process in the CMP rather than deriving a separate network plan. It is also the change-control gate through which a network device's firmware or software patch is applied. Vulnerability and Patch Management (Configuration Policy Orchestration) relies on it for the correct dimension of its SI-2 (partial) claim on the network-infrastructure asset class. However, this activity does not itself track remediation SLAs or patch-compliance status, which remain that outcome's.
 
 #### NE-1.1.4: Firewall/Routing Configuration Drift Detection and Alerting
 
@@ -115,7 +115,7 @@ It is event-driven because approvals are exercised per change request, and it do
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity is where the verify dimension of the outcome's CM-6(1) (partial) mapping lands for network infrastructure, and is tagged Automate because tool-driven configuration scanning evaluates live firewall and routing configuration against its baseline automatically, replacing manual device-by-device inspection; the drift it detects is surfaced on the Network Security Posture Dashboard that Network Visibility's Network Telemetry and Security Posture Visualization holds. Its check is against the baseline Firewall Standardization and Routing Management maintains rather than one it derives itself, mirroring Configuration Policy Orchestration's Compute Baseline Drift Detection and Alerting for the network-infrastructure asset class.
+**Supplemental Guidance:** This activity is where the verify dimension of the outcome's CM-6(1) (partial) mapping lands for network infrastructure. It is tagged Automate because tool-driven configuration scanning evaluates live firewall and routing configuration against its baseline automatically, which replaces manual device-by-device inspection. The drift it detects is surfaced on the Network Security Posture Dashboard that Network Visibility's Network Telemetry and Security Posture Visualization holds. Its check runs against the baseline Firewall Standardization and Routing Management maintains rather than one it derives itself, mirroring Configuration Policy Orchestration's Compute Baseline Drift Detection and Alerting for the network-infrastructure asset class.
 
 ### NE-1.2: Network Infrastructure Device Hardening
 
@@ -157,9 +157,9 @@ It is event-driven because approvals are exercised per change request, and it do
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the establish-and-document dimension of the outcome's CM-6 (partial) mapping, producing the per-device-class settings standard the two implementation activities apply.
+**Supplemental Guidance:** This activity carries the establish-and-document dimension of the outcome's CM-6 (partial) mapping, and it produces the per-device-class settings standard the two implementation activities apply.
 
-It consumes the hardening-framework selection Configuration Frameworks (Secure Configurations, Device and Infrastructure) already made rather than choosing benchmark sources of its own, extending that selection to the router, switch, wireless controller, and load balancer classes that outcome's compute, storage, and platform-service baselines do not cover.
+It consumes the hardening-framework selection that Configuration Frameworks (Secure Configurations, Device and Infrastructure) already made rather than choosing benchmark sources of its own. It then extends that selection to the router, switch, wireless controller, and load balancer classes that the outcome's compute, storage, and platform-service baselines do not cover.
 
 It is Documentation rather than Technical because its output is the recorded settings standard, and it is event-driven because baselines are reissued as vendor benchmark and STIG releases land rather than on a fixed cadence.
 
@@ -181,7 +181,7 @@ It is Documentation rather than Technical because its output is the recorded set
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the implement dimension of the outcome's CM-6 (partial) mapping for the settings that decide who can administer a network device and over what path. The reachability restriction it enforces is written against the isolated management network Out-of-Band Management Network Isolation (Network Macro Segmentation) provides, so the two are built together rather than independently. Interior routing-protocol adjacency authentication is treated here as a device setting rather than as a control of its own, the external and hybrid routing control plane being the sibling capability's Routing Protocol and Control Plane Protection claim under SC-7(4); IA-3 is not reopened for it, that control being held jointly by Network Access Control (NAC/802.1X) and the Identity domain's OT/Legacy Device Identity Controls for admitting a device to the network rather than for the adjacency two infrastructure devices form once both are already on it.
+**Supplemental Guidance:** This activity carries the implement dimension of the outcome's CM-6 (partial) mapping for the settings that decide who can administer a network device and over what path. The reachability restriction it enforces is written against the isolated management network that Out-of-Band Management Network Isolation (Network Macro Segmentation) provides, so the two are built together rather than independently. Interior routing-protocol adjacency authentication is treated here as a device setting rather than as a control of its own, since the external and hybrid routing control plane is the sibling capability's Routing Protocol and Control Plane Protection claim under SC-7(4). IA-3 is not reopened for it. That control is held jointly by Network Access Control (NAC/802.1X) and the Identity domain's OT/Legacy Device Identity Controls, and it covers admitting a device to the network rather than the adjacency two infrastructure devices form once both are already on it.
 
 It is the standing device configuration itself rather than a pipeline-integrated scan or gate, so it is not tagged Automate.
 
@@ -203,7 +203,7 @@ It is the standing device configuration itself rather than a pipeline-integrated
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the implement dimension of the outcome's CM-6 (partial) mapping for the address-family setting, and the reason it exists as its own activity is that the failure mode is silence rather than misconfiguration: most network devices and host operating systems enable IPv6 by default, so a program that has only ever written IPv4 rules is commonly running a second, unfiltered and unlogged address family alongside the one it governs. Parity where IPv6 is enabled means the router-advertisement and DHCPv6 first-hop protections, the segmentation and boundary rules, and the flow logging all reach it, and it means the transition and tunneling mechanisms that would carry IPv6 inside IPv4 across a boundary are blocked unless explicitly registered in the PPSM baseline.
+**Supplemental Guidance:** This activity carries the implement dimension of the outcome's CM-6 (partial) mapping for the address-family setting. It exists as its own activity because the failure mode is silence rather than misconfiguration. Most network devices and host operating systems enable IPv6 by default, so a program that has only ever written IPv4 rules is commonly running a second, unfiltered and unlogged address family alongside the one it governs. Parity where IPv6 is enabled means the router-advertisement and DHCPv6 first-hop protections, the segmentation and boundary rules, and the flow logging all reach it. It also means the transition and tunneling mechanisms that would carry IPv6 inside IPv4 across a boundary are blocked unless explicitly registered in the PPSM baseline.
 
 It is event-driven because the disposition is revisited as segments are added and as mission requirements introduce IPv6 rather than on a fixed cadence.
 
@@ -249,9 +249,9 @@ It is event-driven because the disposition is revisited as segments are added an
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the review-and-identify dimension of the outcome's CM-7(1) (partial) mapping, and it deliberately works from the network rather than from the host, so that a switch, printer, appliance, or OT device that no service-enumeration agent can reach is still caught by the protocol it speaks.
+**Supplemental Guidance:** This activity carries the review-and-identify dimension of the outcome's CM-7(1) (partial) mapping. It deliberately works from the network rather than from the host, so a switch, printer, appliance, or OT device that no service-enumeration agent can reach is still caught by the protocol it speaks.
 
-It draws on the Centralized Network Telemetry and Analytics Platform that Network Visibility's Network Telemetry and Security Posture Visualization established rather than standing up a new collection capability, so it adds no independent SI-4 citation, and it is tagged Automate because tool-driven telemetry analysis and scanning replace system-by-system manual inspection. Where a scan would touch OT segments it is run passively against observed traffic rather than by active probing, consistent with every OT observation path in the framework.
+It draws on the Centralized Network Telemetry and Analytics Platform that Network Visibility's Network Telemetry and Security Posture Visualization established rather than standing up a new collection capability, so it adds no independent SI-4 citation. It is tagged Automate because tool-driven telemetry analysis and scanning replace system-by-system manual inspection. Where a scan would touch OT segments, it is run passively against observed traffic rather than by active probing, consistent with every OT observation path in the framework.
 
 #### NE-1.3.2: Insecure Services and Protocols Disabling
 
@@ -271,9 +271,9 @@ It draws on the Centralized Network Telemetry and Analytics Platform that Networ
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the disable-or-remove dimension of the outcome's CM-7(1) (partial) mapping, the terminal disposition the Endpoint-scoped CM-7(1) claim explicitly defers rather than closes. Its applicability is narrower than the outcome's Deployment Type: on much OT and legacy equipment the insecure protocol is the only one the device speaks and cannot be turned off at all, and those cases pass to Compensating Controls Implementation instead of being forced.
+**Supplemental Guidance:** This activity carries the disable-or-remove dimension of the outcome's CM-7(1) (partial) mapping, which is the terminal disposition the Endpoint-scoped CM-7(1) claim explicitly defers rather than closes. Its applicability is narrower than the outcome's Deployment Type. On much OT and legacy equipment, the insecure protocol is the only one the device speaks and cannot be turned off at all, so those cases pass to Compensating Controls Implementation instead of being forced.
 
-It is not tagged Automate because moving a system onto a secure replacement is engineering work coordinated with the system owner rather than a tool-driven gate, and it is event-driven because retirements proceed per finding as owners are engaged rather than on a fixed cadence.
+It is not tagged Automate because moving a system onto a secure replacement is engineering work coordinated with the system owner rather than a tool-driven gate. It is event-driven because retirements proceed per finding as owners are engaged rather than on a fixed cadence.
 
 #### NE-1.3.3: Compensating Controls Implementation
 
@@ -293,7 +293,7 @@ It is not tagged Automate because moving a system onto a secure replacement is e
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries no independent control citation because every control it applies is owned elsewhere and inherited here: the segment-and-named-peer restriction is the AC-4 and SC-7(5) enforcement Network Micro Segmentation performs, the encrypted tunnel discharges the transmission-protection obligation the Data domain's encryption outcomes hold, and the heightened watch leans on the Operate pillar's detection apparatus, the same inheritance pattern Device and Infrastructure's Unpatchable/Legacy Asset Compensating Controls follows for its network-facing activities. It is what makes the Cyber-Physical System (OT/ICS) portion of the outcome's Deployment Type meaningful, since industrial equipment frequently offers no secure protocol at all, and the exception it produces is registered in the existing PPSM baseline rather than a separate list, so a retained insecure protocol remains visible to the recertification cycle that baseline already runs.
+**Supplemental Guidance:** This activity carries no independent control citation because every control it applies is owned elsewhere and inherited here. Specifically, the segment-and-named-peer restriction is the AC-4 and SC-7(5) enforcement Network Micro Segmentation performs, and the encrypted tunnel discharges the transmission-protection obligation the Data domain's encryption outcomes hold. Additionally, the heightened watch leans on the Operate pillar's detection apparatus, which is the same inheritance pattern Device and Infrastructure's Unpatchable/Legacy Asset Compensating Controls follows for its network-facing activities. This activity is what makes the Cyber-Physical System (OT/ICS) portion of the outcome's Deployment Type meaningful, since industrial equipment frequently offers no secure protocol at all. The exception it produces is registered in the existing PPSM baseline rather than a separate list, so a retained insecure protocol remains visible to the recertification cycle that baseline already runs.
 
 It is not tagged Automate because it is standing, inherited enforcement rather than a pipeline-integrated gate that replaces manual review.
 
@@ -337,7 +337,7 @@ It is not tagged Automate because it is standing, inherited enforcement rather t
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the design dimension of the outcome's SC-7 (partial) mapping, producing the macro boundary architecture that High-Risk Workload Isolation places workloads into and Subnet Allocation and Segmentation Plan records. It is the foundation the other two activities build on, and is event-driven because the topology is revised when the network architecture changes rather than on a fixed cadence.
+**Supplemental Guidance:** This activity carries the design dimension of the outcome's SC-7 (partial) mapping. It produces the macro boundary architecture that High-Risk Workload Isolation places workloads into and that Subnet Allocation and Segmentation Plan records. It is the foundation the other two activities build on, and it is event-driven because the topology is revised when the network architecture changes rather than on a fixed cadence.
 
 #### NE-1.4.2: High-Risk Workload Isolation
 
@@ -357,7 +357,7 @@ It is not tagged Automate because it is standing, inherited enforcement rather t
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SC-7(21) (partial) mapping, cited at the enhancement level because separating a mission-differentiated, high-risk workload class into its own physically or logically distinct subnetwork is exactly the isolation of system components SC-7(21)'s discussion describes, more precisely than SC-7's general boundary intent. It is event-driven because isolation boundaries are applied and revised as high-risk workload classes are identified rather than on a fixed cadence.
+**Supplemental Guidance:** This activity carries the outcome's SC-7(21) (partial) mapping. It is cited at the enhancement level because separating a mission-differentiated, high-risk workload class into its own physically or logically distinct subnetwork is exactly the isolation of system components SC-7(21)'s discussion describes, more precisely than SC-7's general boundary intent. It is event-driven because isolation boundaries are applied and revised as high-risk workload classes are identified rather than on a fixed cadence.
 
 #### NE-1.4.3: Subnet Allocation and Segmentation Plan
 
@@ -377,9 +377,9 @@ It is not tagged Automate because it is standing, inherited enforcement rather t
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the define-and-document dimension of the outcome's SC-7 (partial) mapping, recording the concrete subnet and segment allocation that realizes Network Topology Design's architecture. Despite the "Plan" in its name, its output is documented in the CMP alongside the network configuration baseline rather than deriving a new acronymed plan-type deliverable.
+**Supplemental Guidance:** This activity carries the define-and-document dimension of the outcome's SC-7 (partial) mapping, and it records the concrete subnet and segment allocation that realizes Network Topology Design's architecture. Despite the "Plan" in its name, its output is documented in the CMP alongside the network configuration baseline rather than deriving a new acronymed plan-type deliverable.
 
-It is Documentation rather than Technical because the allocation scheme is a recorded assignment that the provisioning and enforcement layers then build to, not an enforcement mechanism of its own, and it is event-driven because the allocation is updated when the topology changes.
+It is Documentation rather than Technical because the allocation scheme is a recorded assignment that the provisioning and enforcement layers then build to, not an enforcement mechanism of its own. It is event-driven because the allocation is updated when the topology changes.
 
 #### NE-1.4.4: Out-of-Band Management Network Isolation
 
@@ -399,7 +399,7 @@ It is Documentation rather than Technical because the allocation scheme is a rec
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SC-7(13) (partial) mapping, isolating the management and support components onto a physically separate subnetwork reached through a managed interface. The property that makes it worth the cost is that an adversary who reaches a production segment gains no path to the control surface of the devices enforcing that segment, which is precisely the path a flat management VLAN hands over. It is the network these devices' administrative reachability restrictions are written against, so it is built alongside Device Management Plane Hardening (Network Infrastructure Device Hardening) rather than after it, and the access that traverses its managed interface is brokered by Secure Remote Access rather than by a separate path opened here. In a cloud deployment the equivalent is a dedicated management virtual network holding the administrative jump and tooling tier with no peering to workload spokes, which is why the activity applies across the outcome's full Deployment Type rather than only to physical estates.
+**Supplemental Guidance:** This activity carries the outcome's SC-7(13) (partial) mapping by isolating the management and support components onto a physically separate subnetwork reached through a managed interface. It is worth the cost because an adversary who reaches a production segment gains no path to the control surface of the devices enforcing that segment, which is precisely the path a flat management VLAN hands over. The administrative reachability restrictions of these devices are written against this network, so it is built alongside Device Management Plane Hardening (Network Infrastructure Device Hardening) rather than after it. Secure Remote Access brokers the access that traverses its managed interface rather than a separate path opened here. In a cloud deployment, the equivalent is a dedicated management virtual network holding the administrative jump and tooling tier with no peering to workload spokes. That is why the activity applies across the outcome's full Deployment Type rather than only to physical estates.
 
 It is the standing isolated network itself rather than a pipeline-integrated scan or gate, so it is not tagged Automate.
 
@@ -444,7 +444,7 @@ It is the standing isolated network itself rather than a pipeline-integrated sca
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the define dimension of the outcome's AC-4 (partial) mapping, producing the approved-flow baseline that Allow and Deny Rules enforce. It is Documentation rather than Technical because its output is the recorded statement of which flows are approved, with the enforcement of that statement belonging entirely to its sibling rule activity, and it is event-driven because the mapping is revised as applications and their communication dependencies change rather than on a fixed cadence.
+**Supplemental Guidance:** This activity carries the define dimension of the outcome's AC-4 (partial) mapping, producing the approved-flow baseline that Allow and Deny Rules enforce. It is Documentation rather than Technical because its output is the recorded statement of which flows are approved, while the enforcement of that statement belongs entirely to its sibling rule activity. It is event-driven because the mapping is revised as applications and their communication dependencies change rather than on a fixed cadence.
 
 #### NE-1.5.2: Allow and Deny Rules
 
@@ -464,7 +464,7 @@ It is the standing isolated network itself rather than a pipeline-integrated sca
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries both the enforcement dimension of the outcome's AC-4 (partial) mapping and its SC-7(5) (partial) claim: it enforces the approved flows Communication Requirements Mapping defines (AC-4) and does so from a deny-by-default posture that permits traffic only by explicit exception (SC-7(5)). The rules are written against the security groups Workload/Application-Based Security Grouping provides, and enforcement is continuous.
+**Supplemental Guidance:** This activity carries both the enforcement dimension of the outcome's AC-4 (partial) mapping and its SC-7(5) (partial) claim. It enforces the approved flows Communication Requirements Mapping defines, which is the AC-4 portion, and it does so from a deny-by-default posture that permits traffic only by explicit exception, which is the SC-7(5) portion. The rules are written against the security groups Workload/Application-Based Security Grouping provides, and enforcement is continuous.
 
 It is the standing rule-enforcement layer itself rather than a pipeline-integrated scan or gate, so it is not tagged Automate.
 
@@ -486,7 +486,7 @@ It is the standing rule-enforcement layer itself rather than a pipeline-integrat
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries no independent control citation because it is the grouping construct the Allow and Deny Rules are applied against rather than a control obligation of its own, in the same supporting role Provisioning Approval Workflows plays elsewhere in this file. It is Level 2 because the mandatory flow-enforcement obligation is met by Allow and Deny Rules while stable security grouping strengthens the manageability of that enforcement, and it is event-driven because groups are revised as workloads are added or reclassified.
+**Supplemental Guidance:** This activity carries no independent control citation because it is the grouping construct the Allow and Deny Rules are applied against rather than a control obligation of its own. It plays the same supporting role Provisioning Approval Workflows plays elsewhere in the framework. It is Level 2 because Allow and Deny Rules meet the mandatory flow-enforcement obligation, while stable security grouping strengthens the manageability of that enforcement. It is event-driven because groups are revised as workloads are added or reclassified.
 
 #### NE-1.5.4: Flow Logs Monitoring and Optimization
 
@@ -506,9 +506,9 @@ It is the standing rule-enforcement layer itself rather than a pipeline-integrat
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries no independent control citation because it consumes the Centralized Network Telemetry and Analytics Platform that Network Visibility's Network Telemetry and Security Posture Visualization already established under its SI-4 (partial) claim rather than standing up a new monitoring capability; the flow analysis it performs is a segmentation-specific use of that platform whose optimization output refines the AC-4 allow and deny ruleset.
+**Supplemental Guidance:** This activity carries no independent control citation because it consumes the Centralized Network Telemetry and Analytics Platform rather than standing up a new monitoring capability. Network Visibility's Network Telemetry and Security Posture Visualization already established that platform under its SI-4 (partial) claim. The flow analysis performed here is a segmentation-specific use of that platform, and its optimization output refines the AC-4 allow and deny ruleset.
 
-It is tagged Automate because tool-driven, continuous flow-log analysis against the segmentation model replaces manual log inspection to surface unused or over-permissive rules, and it is Level 2 because the mandatory enforcement obligation is met by Allow and Deny Rules while this monitoring strengthens the tightness of that enforcement.
+It is tagged Automate because tool-driven, continuous flow-log analysis against the segmentation model replaces manual log inspection to surface unused or over-permissive rules. It is Level 2 because Allow and Deny Rules meet the mandatory enforcement obligation, while this monitoring strengthens the tightness of that enforcement.
 
 #### NE-1.5.5: Security Group and Firewall Rule Drift Detection
 
@@ -528,11 +528,11 @@ It is tagged Automate because tool-driven, continuous flow-log analysis against 
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries no independent control citation because it verifies the AC-4 approved-flow baseline Communication Requirements Mapping defines rather than establishing a control of its own, and it deliberately does not open a second CM-6(1) claim: the device-configuration verify dimension for network infrastructure is held by Network Centralization and Standardization's Firewall/Routing Configuration Drift Detection and Alerting, which measures a device's live configuration against the approved firewall and routing baseline, where this activity measures a rule set against the segmentation model it was derived from. The distinction is what makes both worth running, since a security group can be perfectly consistent with the device baseline and still permit a flow no one ever approved.
+**Supplemental Guidance:** This activity carries no independent control citation because it verifies the AC-4 approved-flow baseline Communication Requirements Mapping defines rather than establishing a control of its own. It also deliberately does not open a second CM-6(1) claim. Network Centralization and Standardization's Firewall/Routing Configuration Drift Detection and Alerting holds the device-configuration verify dimension for network infrastructure, measuring a device's live configuration against the approved firewall and routing baseline. This activity, on the other hand, measures a rule set against the segmentation model it was derived from. The distinction is what makes both worth running, since a security group can be perfectly consistent with the device baseline and still permit a flow no one ever approved.
 
 It is likewise distinct from the compute, storage, and platform-service configuration drift Configuration Policy Orchestration monitors, whose subject is the asset's own settings rather than the rules governing what may reach it.
 
-It is tagged Automate because tool-driven comparison of deployed rules against the baseline replaces rule-by-rule manual review across every subscription and segment, and it is Level 2 because the mandatory flow-enforcement obligation is met by Allow and Deny Rules while this detection keeps that enforcement from silently eroding.
+It is tagged Automate because tool-driven comparison of deployed rules against the baseline replaces rule-by-rule manual review across every subscription and segment. It is Level 2 because Allow and Deny Rules meet the mandatory flow-enforcement obligation, while this detection keeps that enforcement from silently eroding.
 
 #### NE-1.5.6: Segmentation Enforcement Validation and Exfiltration Testing
 
@@ -552,9 +552,9 @@ It is tagged Automate because tool-driven comparison of deployed rules against t
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries no independent control citation because it validates that the AC-4 and SC-7(5) enforcement the sibling activities establish, together with the macro boundaries Network Macro Segmentation draws, holds under test rather than establishing an obligation of its own, the same standing IT/OT Zone and Conduit Segmentation's Zone Segmentation Enforcement Validation has for the OT estate and the reason this activity exists: the IT segments had no equivalent proof.
+**Supplemental Guidance:** This activity carries no independent control citation because it validates rather than establishes an obligation of its own. Specifically, it tests that the AC-4 and SC-7(5) enforcement the sibling activities establish, together with the macro boundaries Network Macro Segmentation draws, holds under test. It has the same standing that IT/OT Zone and Conduit Segmentation's Zone Segmentation Enforcement Validation has for the OT estate, and it exists because the IT segments had no equivalent proof.
 
-CA-8 is deliberately not claimed, that control being held full by the Application domain's Penetration Testing outcome, whose engagements are where an adversarial, human-led test of these boundaries belongs; what is performed here is the narrower, repeatable confirmation that named segment pairs remain unreachable and named egress paths remain refused, which is why it is Process and is not tagged Automate even where a breach-and-attack-simulation platform executes the traffic. Its findings are recorded as rule and topology defects for the enforcement activities to close rather than as vulnerabilities, and it is Level 2 because the mandatory enforcement obligations are met by the rule and topology activities while this testing evidences that they work.
+CA-8 is deliberately not claimed, since that control is held full by the Application domain's Penetration Testing outcome, whose engagements are where an adversarial, human-led test of these boundaries belongs. What is performed here is the narrower, repeatable confirmation that named segment pairs remain unreachable and named egress paths remain refused. That is why it is Process and is not tagged Automate, even where a breach-and-attack-simulation platform executes the traffic. Its findings are recorded as rule and topology defects for the enforcement activities to close rather than as vulnerabilities. It is Level 2 because the rule and topology activities meet the mandatory enforcement obligations, while this testing evidences that they work.
 
 ### NE-1.6: IT/OT Zone and Conduit Segmentation (IEC 62443)
 
@@ -598,9 +598,9 @@ CA-8 is deliberately not claimed, that control being held full by the Applicatio
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SC-7 (partial) base claim for the zone-and-conduit boundary architecture and its SC-7(21) (partial) claim for the criticality-based zone isolation, since assigning OT and legacy assets to criticality-differentiated zones is itself the component isolation SC-7(21) names. It is the design foundation the conduit-enforcement and validation activities build on, documented in the CMP alongside the network segmentation records rather than deriving a separate plan.
+**Supplemental Guidance:** This activity carries the outcome's SC-7 (partial) base claim for the zone-and-conduit boundary architecture and its SC-7(21) (partial) claim for the criticality-based zone isolation. Assigning OT and legacy assets to criticality-differentiated zones is itself the component isolation SC-7(21) names. It is the design foundation the conduit-enforcement and validation activities build on, and it is documented in the CMP alongside the network segmentation records rather than deriving a separate plan.
 
-It is Documentation rather than Technical because the zone-and-conduit model is a recorded architecture the sibling activities are configured against, carrying no enforcement of its own, and it is event-driven because the zone model is revised as the OT architecture changes rather than on a fixed cadence.
+It is Documentation rather than Technical because the zone-and-conduit model is a recorded architecture the sibling activities are configured against, and it carries no enforcement of its own. It is event-driven because the zone model is revised as the OT architecture changes rather than on a fixed cadence.
 
 #### NE-1.6.2: Security Level Target (SL-T) Assignment
 
@@ -620,9 +620,9 @@ It is Documentation rather than Technical because the zone-and-conduit model is 
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries no independent control citation because the target it assigns is a design input to the SC-7(21) zone isolation and SC-7(5) conduit posture the sibling activities already claim rather than a control obligation of its own, and the zone-by-zone risk assessment it draws on is the Manage pillar's rather than a second assessment run here. What it adds is the answer to a question the zone model alone does not settle, how much protection a given zone is actually meant to have, which is what makes it possible to say whether a conduit's controls are sufficient rather than merely present, and it is the reference the achieved security level is later measured against.
+**Supplemental Guidance:** This activity carries no independent control citation because the target it assigns is a design input to the SC-7(21) zone isolation and SC-7(5) conduit posture the sibling activities already claim, not a control obligation of its own. Additionally, the zone-by-zone risk assessment it draws on is the Manage pillar's rather than a second assessment run here. What it adds is an answer the zone model alone does not settle, namely how much protection a given zone is actually meant to have. That answer makes it possible to say whether a conduit's controls are sufficient rather than merely present, and it is the reference the achieved security level is later measured against.
 
-It is Documentation rather than Technical because the target is a recorded engineering decision the enforcement activities are built to, and it is Level 2 because the mandatory isolation and flow-enforcement obligations are met without it while target assignment gives them a defensible sizing.
+It is Documentation rather than Technical because the target is a recorded engineering decision the enforcement activities are built to. It is Level 2 because the mandatory isolation and flow-enforcement obligations are met without it, while target assignment gives them a defensible sizing.
 
 #### NE-1.6.3: Conduit Access Control and Allow-Listing
 
@@ -642,7 +642,7 @@ It is Documentation rather than Technical because the target is a recorded engin
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries both the outcome's AC-4 (partial) mapping, enforcing the approved zone-to-zone flows through the conduits, and its SC-7(5) (partial) mapping, permitting those flows only by explicit exception from a deny-by-default posture, the same pairing Network Micro Segmentation's Allow and Deny Rules carries for IT workload flows but scoped here to the OT conduit boundary. It is the standing conduit-enforcement layer itself rather than a pipeline-integrated scan or gate, so it is not tagged Automate, and enforcement is continuous.
+**Supplemental Guidance:** This activity carries both the outcome's AC-4 (partial) mapping, by enforcing the approved zone-to-zone flows through the conduits, and its SC-7(5) (partial) mapping, by permitting those flows only by explicit exception from a deny-by-default posture. This is the same pairing Network Micro Segmentation's Allow and Deny Rules carries for IT workload flows, but scoped here to the OT conduit boundary. It is the standing conduit-enforcement layer itself rather than a pipeline-integrated scan or gate, so it is not tagged Automate, and enforcement is continuous.
 
 #### NE-1.6.4: IT/OT Demilitarized Zone
 
@@ -662,9 +662,9 @@ It is Documentation rather than Technical because the target is a recorded engin
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the boundary-architecture dimension of the outcome's SC-7 (partial) base mapping and the deny-by-default dimension of its SC-7(5) (partial) mapping at the one boundary the zone model treats differently from every other, the IT/OT interface itself; it is the mediation layer the Purdue Model places between enterprise and control networks and that IEC 62443's zone-and-conduit language assumes when it describes a conduit terminating rather than traversing a boundary. The property it delivers is that no session begun on the IT side ever reaches a control device, because every conduit terminates on a broker or replica in the demilitarized zone and a second, separately authorized conduit carries the result onward, so a compromise of an enterprise host inherits a session to a replica rather than to a controller.
+**Supplemental Guidance:** This activity carries the boundary-architecture dimension of the outcome's SC-7 (partial) base mapping and the deny-by-default dimension of its SC-7(5) (partial) mapping. It does so at the one boundary the zone model treats differently from every other, namely the IT/OT interface itself. It is the mediation layer the Purdue Model places between enterprise and control networks, and the one IEC 62443's zone-and-conduit language assumes when it describes a conduit terminating rather than traversing a boundary. As a result, no session begun on the IT side ever reaches a control device. Every conduit terminates on a broker or replica in the demilitarized zone, and a second, separately authorized conduit carries the result onward, so a compromise of an enterprise host inherits a session to a replica rather than to a controller.
 
-It is distinct from the sibling Unidirectional Gateways outcome by the direction problem each solves: a diode is used where nothing may return at all, while this zone is what carries the bidirectional exchanges (patch distribution, historian queries, and engineering access) an OT estate genuinely needs.
+It differs from the sibling Unidirectional Gateways outcome by the direction problem each solves. A diode is used where nothing may return at all, while this zone carries the bidirectional exchanges an OT estate genuinely needs, such as patch distribution, historian queries, and engineering access.
 
 It is the standing mediation architecture itself rather than a pipeline-integrated scan or gate, so it is not tagged Automate.
 
@@ -686,7 +686,7 @@ It is the standing mediation architecture itself rather than a pipeline-integrat
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries no independent control citation because its monitoring is passive and is fed by the Network and Environment domain's own OT-specific passive monitoring outcome (OT/Legacy Passive Monitoring, Network Visibility) rather than standing up a new monitoring capability or consuming the active Centralized Network Telemetry and Analytics Platform, keeping it clear of both that outcome's SI-4(13)/SI-4(5) claims and the SI-4 claim Network Telemetry and Security Posture Visualization holds for that platform. It is passive in the same read-only sense as every OT observation path in the framework, tagged Automate because the tool-driven flow analysis against the allow-listed model replaces manual inspection, and Level 2 because the mandatory enforcement obligation is met by Conduit Access Control and Allow-Listing while this monitoring strengthens the tightness of that enforcement.
+**Supplemental Guidance:** This activity carries no independent control citation because its monitoring is passive and is fed by the Network and Environment domain's own OT-specific passive monitoring outcome, OT/Legacy Passive Monitoring (Network Visibility). It neither stands up a new monitoring capability nor consumes the active Centralized Network Telemetry and Analytics Platform. This keeps it clear of both that outcome's SI-4(13)/SI-4(5) claims and the SI-4 claim Network Telemetry and Security Posture Visualization holds for that platform. It is passive in the same read-only sense as every OT observation path in the framework. It is tagged Automate because the tool-driven flow analysis against the allow-listed model replaces manual inspection. It is Level 2 because Conduit Access Control and Allow-Listing meets the mandatory enforcement obligation, while this monitoring strengthens the tightness of that enforcement.
 
 #### NE-1.6.6: Zone Segmentation Enforcement Validation
 
@@ -708,7 +708,7 @@ It is the standing mediation architecture itself rather than a pipeline-integrat
 
 **Supplemental Guidance:** This activity carries no independent control citation because it validates that the SC-7, SC-7(21), AC-4, and SC-7(5) boundaries the sibling activities establish are enforced as designed rather than establishing a control obligation of its own.
 
-It is tagged Automate because tool-driven segmentation testing exercises the zone boundaries and conduit rules automatically, replacing manual boundary probing, and it is Level 2 because the mandatory isolation and flow-enforcement obligations are met by the definition and conduit-control activities while this validation strengthens assurance that they hold.
+It is tagged Automate because tool-driven segmentation testing exercises the zone boundaries and conduit rules automatically, which replaces manual boundary probing. It is Level 2 because the definition and conduit-control activities meet the mandatory isolation and flow-enforcement obligations, while this validation strengthens assurance that they hold.
 
 ### NE-1.7: Network Access Control (NAC/802.1X)
 
@@ -751,7 +751,7 @@ It is tagged Automate because tool-driven segmentation testing exercises the zon
 
 **Time Estimation:** Long-term (6+ months)
 
-**Supplemental Guidance:** This activity carries the mechanism dimension of the outcome's IA-3 (partial) mapping, performing the device identification and authentication before network connection that the base control requires; the posture criteria it gates admission against are defined by NAC Device Compliance/Posture Policy Definition. Its effort, cost, and timeline are rated at the top of each scale because a full wired rollout touches every switch port in the estate and every device behind one, including the printers, cameras, badge readers, and appliances that cannot run a supplicant and need MAC authentication bypass exceptions individually justified and registered, which makes it an organization-wide project with a new authentication infrastructure tier beneath it rather than a scoped platform deployment.
+**Supplemental Guidance:** This activity carries the mechanism dimension of the outcome's IA-3 (partial) mapping by performing the device identification and authentication before network connection that the base control requires. NAC Device Compliance/Posture Policy Definition defines the posture criteria it gates admission against. Its effort, cost, and timeline are rated at the top of each scale because a full wired rollout touches every switch port in the estate and every device behind one. That includes the printers, cameras, badge readers, and appliances that cannot run a supplicant and need MAC authentication bypass exceptions individually justified and registered. As a result, it is an organization-wide project with a new authentication infrastructure tier beneath it rather than a scoped platform deployment.
 
 It is the standing authentication enforcement point itself rather than a pipeline-integrated scan or gate, so it is not tagged Automate.
 
@@ -773,9 +773,9 @@ It is the standing authentication enforcement point itself rather than a pipelin
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the policy dimension of the outcome's IA-3 (partial) mapping, defining the compliance and posture criteria the NAC admission decision applies on top of the 802.1X authentication mechanism, the same define-and-enforce split Firewall Standardization and Routing Management and Centralized Policy Enforcement use elsewhere in this capability. The posture criteria it sets extend the admission decision beyond identity alone.
+**Supplemental Guidance:** This activity carries the policy dimension of the outcome's IA-3 (partial) mapping by defining the compliance and posture criteria the NAC admission decision applies on top of the 802.1X authentication mechanism. This is the same define-and-enforce split that Firewall Standardization and Routing Management and Centralized Policy Enforcement use elsewhere in this capability. The posture criteria it sets extend the admission decision beyond identity alone.
 
-It is Documentation rather than Technical because its output is the recorded admission standard, with the evaluation and enforcement of that standard performed by the NAC platform under its sibling activities, and it is event-driven because the policy is revised as the compliance baseline changes rather than on a fixed cadence.
+It is Documentation rather than Technical because its output is the recorded admission standard, while the NAC platform evaluates and enforces that standard under its sibling activities. It is event-driven because the policy is revised as the compliance baseline changes rather than on a fixed cadence.
 
 #### NE-1.7.3: OT and Legacy Device Network Admission
 
@@ -795,9 +795,9 @@ It is Documentation rather than Technical because its output is the recorded adm
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the admission-decision dimension of the outcome's IA-3 (partial) mapping for the population that the 802.1X mechanism cannot reach, and it is what makes Cyber-Physical System (OT/ICS) meaningful in this outcome's Deployment Type. It opens no new claim against the Identity domain's OT/Legacy Device Identity Controls, which holds the joint IA-3 slice for verifying these devices' identity from MAC address, protocol fingerprint, and switch-port binding: that verification is this activity's input, and what is added here is the enforcement point that authorizes or refuses the port on the strength of it, the same define-and-enforce split the outcome uses between NAC Device Compliance/Posture Policy Definition and the 802.1X deployment. A fallback path is a weaker assurance than a supplicant and is treated as one: address-based admission is spoofable, so each registered device is bound to a specific port wherever the switch supports it, the admitted device lands in a zone that assumes it may be impersonated rather than in a general segment, and the registration is a bounded exception carried in the same record the 802.1X rollout keeps for its own bypass entries.
+**Supplemental Guidance:** This activity carries the admission-decision dimension of the outcome's IA-3 (partial) mapping for the population the 802.1X mechanism cannot reach, and it is what makes Cyber-Physical System (OT/ICS) meaningful in this outcome's Deployment Type. It opens no new claim against the Identity domain's OT/Legacy Device Identity Controls, which holds the joint IA-3 slice for verifying these devices' identity from MAC address, protocol fingerprint, and switch-port binding. That verification is this activity's input. What is added here is the enforcement point that authorizes or refuses the port on the strength of it, which is the same define-and-enforce split the outcome uses between NAC Device Compliance/Posture Policy Definition and the 802.1X deployment. A fallback path is a weaker assurance than a supplicant and is treated as one. Since address-based admission is spoofable, each registered device is bound to a specific port wherever the switch supports it. The admitted device also lands in a zone that assumes it may be impersonated rather than in a general segment. Finally, the registration is a bounded exception carried in the same record the 802.1X rollout keeps for its own bypass entries.
 
-It is not tagged Automate because it is standing admission enforcement rather than a gate replacing manual review, and its effort sits at High because every profile is built by hand against equipment that cannot be asked what it is.
+It is not tagged Automate because it is standing admission enforcement rather than a gate replacing manual review. Its effort sits at High because every profile is built by hand against equipment that cannot be asked what it is.
 
 #### NE-1.7.4: Rogue Device Detection and Quarantine
 
@@ -817,9 +817,9 @@ It is not tagged Automate because it is standing admission enforcement rather th
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SC-7(20) (partial) mapping: moving a device that fails 802.1X authentication or the NAC posture policy into a restricted or isolated segment at the moment of detection is the dynamic isolation of a system component from the rest of the system that the enhancement names, and the enhancement is unused elsewhere in the file. The isolation is triggered by the outcome's IA-3 admission decision rather than adding a second voice to it, and it deliberately adds no further slice to the multi-way CM-8(3) discovery split held by Asset Inventory and Discovery, OT/Legacy Passive Protocol-Aware Discovery, the Application domain's Deployment Inventory Report, and the Artificial Intelligence domain's Trusted Model Registry Source Validation, routing its findings into that existing discovery process exactly as the Device and Infrastructure domain's Unmanaged/Rogue Device Discovery does. Per the heading annotation it complements that Device and Infrastructure domain's EDR-based discovery, which surfaces devices lacking an enrolled sensor and feeds this admission-layer quarantine, the two forming the network-admission and agent-coverage views of the same unmanaged-device problem without either performing the other's function.
+**Supplemental Guidance:** This activity carries the outcome's SC-7(20) (partial) mapping. Moving a device that fails 802.1X authentication or the NAC posture policy into a restricted or isolated segment at the moment of detection is the dynamic isolation of a system component from the rest of the system that the enhancement names. The outcome's IA-3 admission decision triggers the isolation rather than this activity adding a second voice to it. It also deliberately adds no further slice to the multi-way CM-8(3) discovery split held by Asset Inventory and Discovery, OT/Legacy Passive Protocol-Aware Discovery, the Application domain's Deployment Inventory Report, and the Artificial Intelligence domain's Trusted Model Registry Source Validation. Instead, it routes its findings into that existing discovery process exactly as the Device and Infrastructure domain's Unmanaged/Rogue Device Discovery does. It complements that Device and Infrastructure domain's EDR-based discovery, which surfaces devices lacking an enrolled sensor and feeds this admission-layer quarantine. The two form the network-admission and agent-coverage views of the same unmanaged-device problem without either performing the other's function.
 
-It is tagged Automate because the NAC platform quarantines failed or non-compliant devices automatically on detection, replacing manual isolation, and it is Level 2 because the mandatory authenticate-and-deny obligation is met by 802.1X Port-Based Authentication Deployment while automated quarantine strengthens the containment of admission failures.
+It is tagged Automate because the NAC platform quarantines failed or non-compliant devices automatically on detection, which replaces manual isolation. It is Level 2 because 802.1X Port-Based Authentication Deployment meets the mandatory authenticate-and-deny obligation, while automated quarantine strengthens the containment of admission failures.
 
 ### NE-1.8: Wireless Network Access Control
 
@@ -865,9 +865,9 @@ It is tagged Automate because the NAC platform quarantines failed or non-complia
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's AC-18 (partial) base mapping and its AC-18(3) (partial) mapping, the base for the per-type requirements and the authorization that precedes any connection, and the enhancement for the determination that a component with no authorized wireless use case carries no enabled radio. Its scope is deliberately wider than the 802.11 infrastructure the sibling authentication activity protects, since the control's own discussion names packet radio, microwave, and Bluetooth alongside it, and the wireless a program most often fails to govern is the radio embedded in a printer, a sensor, a management controller, or an OT device rather than the access points it deliberately deployed. The disable itself is applied through the asset-class baselines Device and Infrastructure's Baseline Configuration Standards and Secure OT/Legacy Device Baselines produce, this activity supplying the determination those baselines implement, and the unauthorized radios that appear anyway are what Rogue Access Point Detection is looking for.
+**Supplemental Guidance:** This activity carries the outcome's AC-18 (partial) base mapping and its AC-18(3) (partial) mapping. The base covers the per-type requirements and the authorization that precedes any connection, while the enhancement covers the determination that a component with no authorized wireless use case carries no enabled radio. Its scope is deliberately wider than the 802.11 infrastructure the sibling authentication activity protects, since the control's own discussion names packet radio, microwave, and Bluetooth alongside it. The wireless a program most often fails to govern is the radio embedded in a printer, a sensor, a management controller, or an OT device rather than the access points it deliberately deployed. The disable itself is applied through the asset-class baselines that Device and Infrastructure's Baseline Configuration Standards and Secure OT/Legacy Device Baselines produce, with this activity supplying the determination those baselines implement. The unauthorized radios that appear anyway are what Rogue Access Point Detection is looking for.
 
-It is Documentation rather than Technical because its output is the recorded policy and the authorization record, and it is event-driven because types are added and authorized as the program's wireless footprint changes rather than on a fixed cadence.
+It is Documentation rather than Technical because its output is the recorded policy and the authorization record. It is event-driven because types are added and authorized as the program's wireless footprint changes rather than on a fixed cadence.
 
 #### NE-1.8.2: Wireless Network Authentication (WPA2/3-Enterprise)
 
@@ -887,7 +887,7 @@ It is Documentation rather than Technical because its output is the recorded pol
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's AC-18(1) (partial) mapping, cited at the enhancement level because WPA2/3-Enterprise protects wireless access using authentication and encryption, precisely the enhancement's mechanism, rather than the AC-18 base's general authorize-wireless-access intent. It extends the same 802.1X admission model to the wireless medium, using the enterprise mode's per-user authentication in place of a shared pre-shared key.
+**Supplemental Guidance:** This activity carries the outcome's AC-18(1) (partial) mapping. It is cited at the enhancement level because WPA2/3-Enterprise protects wireless access using authentication and encryption, which is precisely the enhancement's mechanism, rather than the AC-18 base's general authorize-wireless-access intent. It extends the same 802.1X admission model to the wireless medium, using the enterprise mode's per-user authentication in place of a shared pre-shared key.
 
 #### NE-1.8.3: Rogue Access Point Detection
 
@@ -907,11 +907,11 @@ It is Documentation rather than Technical because its output is the recorded pol
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SI-4(14) (full) mapping, the enhancement naming a wireless intrusion detection system employed to identify rogue wireless devices and detect wireless attack attempts outright; the enhancement is unused elsewhere in the file, so this is a clean claim, and it is cited rather than the SI-4 base, a control the framework splits across many monitoring surfaces by the subject each observes, none of them the radio-frequency environment.
+**Supplemental Guidance:** This activity carries the outcome's SI-4(14) (full) mapping, since the enhancement names a wireless intrusion detection system employed to identify rogue wireless devices and detect wireless attack attempts outright. It is cited rather than the SI-4 base, which the framework splits across many monitoring surfaces by the subject each observes, none of them the radio-frequency environment.
 
-It does not reopen the outcome's AC-18(1) (partial) claim, held by Wireless Network Authentication (WPA2/3-Enterprise): that claim protects the program's own wireless access with authentication and encryption, where this activity looks for the wireless infrastructure the program did not authorize and cannot authenticate. Its relationship to the wired outcome's Rogue Device Detection and Quarantine (Network Access Control (NAC/802.1X)) is one of medium rather than function: that activity acts at the wired admission layer on a device that presented itself to a switch port and failed, while a rogue access point is dangerous precisely because it never presents itself to that layer, opening an unauthenticated path around 802.1X entirely, and an evil twin never touches the program's network at all, harvesting credentials from clients that associate with it. It adds no further slice to the multi-way CM-8(3) discovery split held by Asset Inventory and Discovery, OT/Legacy Passive Protocol-Aware Discovery, the Application domain's Deployment Inventory Report, and the Artificial Intelligence domain's Trusted Model Registry Source Validation, for the same reason the wired outcome's Rogue Device Detection and Quarantine adds none, findings being routed into that existing discovery process rather than establishing a further voice on the control.
+It does not reopen the outcome's AC-18(1) (partial) claim, held by Wireless Network Authentication (WPA2/3-Enterprise). That claim protects the program's own wireless access with authentication and encryption, while this activity looks for the wireless infrastructure the program did not authorize and cannot authenticate. Its relationship to the wired outcome's Rogue Device Detection and Quarantine (Network Access Control (NAC/802.1X)) is one of medium rather than function. That activity acts at the wired admission layer on a device that presented itself to a switch port and failed. A rogue access point, however, is dangerous precisely because it never presents itself to that layer, opening an unauthenticated path around 802.1X entirely. Likewise, an evil twin never touches the program's network at all, since it harvests credentials from clients that associate with it. This activity adds no further slice to the multi-way CM-8(3) discovery split held by Asset Inventory and Discovery, OT/Legacy Passive Protocol-Aware Discovery, the Application domain's Deployment Inventory Report, and the Artificial Intelligence domain's Trusted Model Registry Source Validation. The reason is the same one that keeps the wired outcome's Rogue Device Detection and Quarantine from adding one, namely that findings are routed into that existing discovery process rather than establishing a further voice on the control.
 
-It is tagged Automate because continuous RF observation and beacon correlation is enumeration no operator performs by hand, and it is Level 2 because the mandatory admission obligations are met by the 802.1X and wireless authentication activities while this monitoring closes the path that bypasses them.
+It is tagged Automate because continuous RF observation and beacon correlation is enumeration no operator performs by hand. It is Level 2 because the 802.1X and wireless authentication activities meet the mandatory admission obligations, while this monitoring closes the path that bypasses them.
 
 ## NE-2: Network Boundary Security
 
@@ -959,7 +959,7 @@ Network Boundary Security is the layered perimeter between the segments Network 
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the managed-interface dimension of the outcome's SC-7(4) (partial) mapping, projecting each external service into the program's address space as the controlled interface, while Public Network Access Disablement enforces that it is the only path. It is event-driven because endpoints are provisioned as services are onboarded rather than on a fixed cadence, and it is the standing deployment action itself rather than a pipeline-integrated scan or gate, so it is not tagged Automate.
+**Supplemental Guidance:** This activity carries the managed-interface dimension of the outcome's SC-7(4) (partial) mapping by projecting each external service into the program's address space as the controlled interface, while Public Network Access Disablement enforces that it is the only path. It is event-driven because endpoints are provisioned as services are onboarded rather than on a fixed cadence. It is the standing deployment action itself rather than a pipeline-integrated scan or gate, so it is not tagged Automate.
 
 #### NE-2.1.2: Public Network Access Disablement (private-only enforcement)
 
@@ -979,7 +979,7 @@ Network Boundary Security is the layered perimeter between the segments Network 
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the traffic-flow-policy dimension of the outcome's SC-7(4) (partial) mapping, removing the public path so the managed interface Private Network Endpoint Deployment provides is the only route into the service. It is deliberately distinct from the residual-public-access allow-listing Service Native Firewall Configurations performs under SC-7(11): where a service can be made private-only it is disabled here, and only where public reachability must remain is it constrained to an allow-list there.
+**Supplemental Guidance:** This activity carries the traffic-flow-policy dimension of the outcome's SC-7(4) (partial) mapping by removing the public path, so the managed interface Private Network Endpoint Deployment provides is the only route into the service. It is deliberately distinct from the residual-public-access allow-listing Service Native Firewall Configurations performs under SC-7(11). Where a service can be made private-only, public access is disabled here, and only where public reachability must remain is it constrained to an allow-list there.
 
 #### NE-2.1.3: Private Network Endpoint Monitoring
 
@@ -999,9 +999,9 @@ Network Boundary Security is the layered perimeter between the segments Network 
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries no independent control citation because it consumes the Centralized Network Telemetry and Analytics Platform that Network Visibility's Network Telemetry and Security Posture Visualization established under its SI-4 (partial) claim rather than standing up a new monitoring capability; its focus is confirming that the private-only posture the other two activities set continues to hold.
+**Supplemental Guidance:** This activity carries no independent control citation because it consumes the Centralized Network Telemetry and Analytics Platform rather than standing up a new monitoring capability. Network Visibility's Network Telemetry and Security Posture Visualization established that platform under its SI-4 (partial) claim. The focus here is confirming that the private-only posture the other two activities set continues to hold.
 
-It is tagged Automate because tool-driven, continuous endpoint monitoring replaces manual inspection, and it is Level 2 because the mandatory private-only obligation is met by the deployment and disablement activities while this monitoring strengthens assurance that the posture is not silently regressed.
+It is tagged Automate because tool-driven, continuous endpoint monitoring replaces manual inspection. It is Level 2 because the deployment and disablement activities meet the mandatory private-only obligation, while this monitoring strengthens assurance that the posture is not silently regressed.
 
 #### NE-2.1.4: Dedicated Private Circuit Connectivity
 
@@ -1021,7 +1021,7 @@ It is tagged Automate because tool-driven, continuous endpoint monitoring replac
 
 **Time Estimation:** Long-term (6+ months)
 
-**Supplemental Guidance:** This activity carries the external-telecommunications-service dimension of the outcome's SC-7(4) (partial) mapping, a dedicated carrier or provider circuit being exactly the external telecommunication service the enhancement is written about and its termination point being the managed interface the enhancement requires for each one. It is the activity that puts On-Premises into this outcome's Deployment Type, since the interface, the routers behind it, and the traffic flow policy applied there all live in the program's own facilities. Its recurring cost is High rather than Moderate because a dedicated circuit is billed as standing carrier capacity for as long as the program keeps it, and its timeline is Long-term because provisioning is bounded by carrier lead times and cross-connect scheduling rather than by engineering effort. Confidentiality and integrity across the circuit are not assumed from its privacy: a dedicated circuit is unshared, not encrypted, so the transmission protection the Data domain's encryption outcomes require applies to what crosses it exactly as it would on any other path.
+**Supplemental Guidance:** This activity carries the external-telecommunications-service dimension of the outcome's SC-7(4) (partial) mapping. A dedicated carrier or provider circuit is exactly the external telecommunication service the enhancement is written about, and its termination point is the managed interface the enhancement requires for each one. This activity puts On-Premises into the outcome's Deployment Type, since the interface, the routers behind it, and the traffic flow policy applied there all live in the program's own facilities. Its recurring cost is High rather than Moderate because a dedicated circuit is billed as standing carrier capacity for as long as the program keeps it. Its timeline is Long-term because carrier lead times and cross-connect scheduling bound provisioning rather than engineering effort. Confidentiality and integrity across the circuit are not assumed from its privacy. A dedicated circuit is unshared but not encrypted, so the transmission protection the Data domain's encryption outcomes require applies to what crosses it exactly as it would on any other path.
 
 It is the standing interface itself rather than a pipeline-integrated scan or gate, so it is not tagged Automate.
 
@@ -1043,7 +1043,7 @@ It is the standing interface itself rather than a pipeline-integrated scan or ga
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the control plane dimension of the outcome's SC-7(4) (partial) mapping across all three of the enhancement's control plane parts: adjacency authentication and prefix filtering prevent the unauthorized exchange of control plane traffic with external networks, published route origin authorizations are the information that lets remote networks detect an unauthorized announcement of the program's address space, and origin validation on accepted announcements is the filtering of unauthorized control plane traffic arriving inbound. The reason it is worth stating separately from the circuit it runs over is that the circuit is a managed interface only for as long as the routing that steers traffic to it is trustworthy: an accepted bogus announcement moves the program's traffic onto someone else's path without touching a single firewall rule. Interior routing-protocol adjacency authentication is not claimed here, being applied as a device setting through Device Management Plane Hardening (Network Infrastructure Device Hardening), and the origin authorizations published here are only meaningful for a program that holds and announces its own address space, which is why the activity narrows to adjacency authentication and prefix filtering where the address space is the provider's.
+**Supplemental Guidance:** This activity carries the control plane dimension of the outcome's SC-7(4) (partial) mapping across all three of the enhancement's control plane parts. First, adjacency authentication and prefix filtering prevent the unauthorized exchange of control plane traffic with external networks. Second, published route origin authorizations are the information that lets remote networks detect an unauthorized announcement of the program's address space. Third, origin validation on accepted announcements filters unauthorized control plane traffic arriving inbound. It is worth stating separately from the circuit it runs over because the circuit is a managed interface only for as long as the routing that steers traffic to it is trustworthy. An accepted bogus announcement moves the program's traffic onto someone else's path without touching a single firewall rule. Interior routing-protocol adjacency authentication is not claimed here, since Device Management Plane Hardening (Network Infrastructure Device Hardening) applies it as a device setting. Additionally, the origin authorizations published here are only meaningful for a program that holds and announces its own address space. That is why the activity narrows to adjacency authentication and prefix filtering where the address space is the provider's.
 
 It is the standing control-plane configuration itself rather than a pipeline-integrated scan or gate, so it is not tagged Automate.
 
@@ -1087,7 +1087,7 @@ It is the standing control-plane configuration itself rather than a pipeline-int
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the outcome's CA-9 (partial) mapping, authorizing and documenting each managed service's connection into the program's virtual network as an internal connection. It is event-driven because services are integrated as they are onboarded rather than on a fixed cadence.
+**Supplemental Guidance:** This activity carries the outcome's CA-9 (partial) mapping by authorizing and documenting each managed service's connection into the program's virtual network as an internal connection. It is event-driven because services are integrated as they are onboarded rather than on a fixed cadence.
 
 #### NE-2.2.2: Service Communication Configuration
 
@@ -1107,11 +1107,11 @@ It is the standing control-plane configuration itself rather than a pipeline-int
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's CM-7 (partial) mapping, restricting each network-integrated service to the functions, ports, protocols, and destinations it requires and denying the rest, which is the least-functionality decision the base control describes made on the program's side of the boundary.
+**Supplemental Guidance:** This activity carries the outcome's CM-7 (partial) mapping by restricting each network-integrated service to the functions, ports, protocols, and destinations it requires and denying the rest. This is the least-functionality decision the base control describes, made on the program's side of the boundary.
 
-SA-9(2) is not cited even though its wording names the same four items, because that enhancement obliges the external provider to disclose what its service requires, while this activity is the program permitting what the service may then use.
+SA-9(2) is not cited even though its wording names the same four items. That enhancement obliges the external provider to disclose what its service requires, while this activity is the program permitting what the service may then use.
 
-It is distinct from the workload-to-workload allow and deny enforcement Network Micro Segmentation performs, scoping only the managed service's own required communication, and it is event-driven because the configuration is revised as a service's communication dependencies change rather than on a fixed cadence.
+It is distinct from the workload-to-workload allow and deny enforcement Network Micro Segmentation performs, since it scopes only the managed service's own required communication. It is event-driven because the configuration is revised as a service's communication dependencies change rather than on a fixed cadence.
 
 #### NE-2.2.3: Load Balancer and Edge Listener Configuration
 
@@ -1131,9 +1131,9 @@ It is distinct from the workload-to-workload allow and deny enforcement Network 
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the request-path-edge dimension of the outcome's CM-7 (partial) mapping, an edge listener being a service surface whose exposed functions, ports, and protocols are decided by configuration exactly as an integrated service's outbound communication is. It claims nothing in the SC-8 family for the TLS termination it performs: which cipher suites, protocol versions, and certificates are acceptable is set by the Data domain's transmission-protection and certificate outcomes, and this activity applies that standard at the listener rather than restating it.
+**Supplemental Guidance:** This activity carries the request-path-edge dimension of the outcome's CM-7 (partial) mapping, because an edge listener is a service surface whose exposed functions, ports, and protocols are decided by configuration exactly as an integrated service's outbound communication is. It claims nothing in the SC-8 family for the TLS termination it performs. The Data domain's transmission-protection and certificate outcomes set which cipher suites, protocol versions, and certificates are acceptable, and this activity applies that standard at the listener rather than restating it.
 
-It is deliberately distinct from the sibling capability's Web Application Firewall, which inspects the requests a listener accepts, and from Network Firewall, which governs the shared traffic path: the concern here is the listener's own surface, which is where a forgotten cleartext port, an unrestricted backend pool, or a legacy protocol version survives every inspection layer by never being looked at.
+It is deliberately distinct from the sibling capability's Web Application Firewall, which inspects the requests a listener accepts, and from Network Firewall, which governs the shared traffic path. The concern here is the listener's own surface. That is where a forgotten cleartext port, an unrestricted backend pool, or a legacy protocol version survives every inspection layer by never being looked at.
 
 It is event-driven because listeners are configured as applications are published rather than on a fixed cadence.
 
@@ -1155,9 +1155,9 @@ It is event-driven because listeners are configured as applications are publishe
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the terminate-and-review dimensions of the outcome's CA-9 (partial) mapping, the parts of the control that keep an authorized-connection record honest after the authorization was granted. Its value is in what it removes rather than what it records: a service integration that outlived the workload it was built for keeps a route, a subnet delegation, and a set of permitted flows standing long after anyone would defend them, and nothing else in the framework retires it, since the PPSM recertification cycle covers boundary-crossing ports, protocols, and services rather than the internal connections a managed service holds inside the network.
+**Supplemental Guidance:** This activity carries the terminate-and-review dimensions of the outcome's CA-9 (partial) mapping, namely the parts of the control that keep an authorized-connection record honest after the authorization was granted. Its value lies in what it removes rather than what it records. A service integration that outlived the workload it was built for keeps a route, a subnet delegation, and a set of permitted flows standing long after anyone would defend them. Nothing else in the framework retires it, since the PPSM recertification cycle covers boundary-crossing ports, protocols, and services rather than the internal connections a managed service holds inside the network.
 
-It is Process rather than Technical because the judgment is the system owner's confirmation that the connection is still required, which is also why it is not tagged Automate, and Periodic (Annual) reflects a baseline cadence the AO may shorten for higher-risk integrations.
+It is Process rather than Technical because the judgment is the system owner's confirmation that the connection is still required, which is also why it is not tagged Automate. Periodic (Annual) reflects a baseline cadence the AO may shorten for higher-risk integrations.
 
 ### NE-2.3: Service Native Firewall Configurations
 
@@ -1199,7 +1199,7 @@ It is Process rather than Technical because the judgment is the system owner's c
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SC-7 (partial) base claim, establishing the service-edge boundary-protection mechanism that Service Firewall Rules and Service Public Access Allow-List Configuration then constrain. It is event-driven because the capability is enabled as services are onboarded rather than on a fixed cadence.
+**Supplemental Guidance:** This activity carries the outcome's SC-7 (partial) base claim by establishing the service-edge boundary-protection mechanism that Service Firewall Rules and Service Public Access Allow-List Configuration then constrain. It is event-driven because the capability is enabled as services are onboarded rather than on a fixed cadence.
 
 #### NE-2.3.2: Service Firewall Rules
 
@@ -1219,7 +1219,7 @@ It is Process rather than Technical because the judgment is the system owner's c
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries part of the outcome's SC-7(11) (partial) mapping, defining the authorized sources and destinations permitted through each service's native firewall from a default-deny base. It is the standing rule-enforcement layer itself rather than a pipeline-integrated scan or gate, so it is not tagged Automate.
+**Supplemental Guidance:** This activity carries part of the outcome's SC-7(11) (partial) mapping by defining the authorized sources and destinations permitted through each service's native firewall from a default-deny base. It is the standing rule-enforcement layer itself rather than a pipeline-integrated scan or gate, so it is not tagged Automate.
 
 #### NE-2.3.3: Service Public Access Allow-List Configuration
 
@@ -1239,7 +1239,7 @@ It is Process rather than Technical because the judgment is the system owner's c
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the residual-public-access portion of the outcome's SC-7(11) (partial) mapping, restricting any retained public reachability to explicitly enumerated authorized sources. It is the complement to Private Connectivity's Public Network Access Disablement: that activity removes public access where a service can be private-only, while this one constrains it where public reachability must remain, so the two do not overlap.
+**Supplemental Guidance:** This activity carries the residual-public-access portion of the outcome's SC-7(11) (partial) mapping by restricting any retained public reachability to explicitly enumerated authorized sources. It complements Private Connectivity's Public Network Access Disablement. That activity removes public access where a service can be private-only, while this one constrains it where public reachability must remain, so the two do not overlap.
 
 It is event-driven because the allow-list is revised as authorized public sources change rather than on a fixed cadence.
 
@@ -1286,9 +1286,9 @@ It is event-driven because the allow-list is revised as authorized public source
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the design dimension of the outcome's SC-7(3) (partial) mapping, establishing the single managed access point that Cloud-Native Firewall Deployment sits at and Firewall Policies and Filtering Rules control. It is documented in the CMP alongside the network topology records rather than deriving a separate plan.
+**Supplemental Guidance:** This activity carries the design dimension of the outcome's SC-7(3) (partial) mapping by establishing the single managed access point where Cloud-Native Firewall Deployment sits and which Firewall Policies and Filtering Rules control. It is documented in the CMP alongside the network topology records rather than deriving a separate plan.
 
-It is Documentation rather than Technical because its output is the recorded topology design, with Spoke Cloud Network Peering and Custom Routing Configuration performing the plumbing that realizes it, and it is event-driven because the topology is revised when the network architecture changes rather than on a fixed cadence.
+It is Documentation rather than Technical because its output is the recorded topology design, while Spoke Cloud Network Peering and Custom Routing Configuration perform the plumbing that realizes it. It is event-driven because the topology is revised when the network architecture changes rather than on a fixed cadence.
 
 #### NE-2.4.2: Spoke Cloud Network Peering
 
@@ -1328,7 +1328,7 @@ It is Documentation rather than Technical because its output is the recorded top
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries no independent control citation because it steers traffic to the SC-7(3) consolidated access point and the SC-7(8) filtering proxy rather than establishing a control of its own; without it the hub firewall could be bypassed. It is event-driven because routes are revised as spokes and destinations change rather than on a fixed cadence.
+**Supplemental Guidance:** This activity carries no independent control citation because it steers traffic to the SC-7(3) consolidated access point and the SC-7(8) filtering proxy rather than establishing a control of its own. Without it, the hub firewall could be bypassed. It is event-driven because routes are revised as spokes and destinations change rather than on a fixed cadence.
 
 #### NE-2.4.4: Cloud-Native Firewall Deployment
 
@@ -1348,7 +1348,7 @@ It is Documentation rather than Technical because its output is the recorded top
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the enforcement dimension of the outcome's SC-7(3) (partial) mapping, placing the boundary-protection component at the single managed access point the topology consolidates traffic to. Its recurring cost is High rather than Moderate because a premium-tier cloud firewall is billed on deployment hours plus inspected throughput, and forcing every spoke's egress, ingress, and inter-spoke flow through it makes that throughput the whole estate's traffic volume, which is a standing budget line rather than a modest subscription.
+**Supplemental Guidance:** This activity carries the enforcement dimension of the outcome's SC-7(3) (partial) mapping by placing the boundary-protection component at the single managed access point the topology consolidates traffic to. Its recurring cost is High rather than Moderate because a premium-tier cloud firewall is billed on deployment hours plus inspected throughput. Forcing every spoke's egress, ingress, and inter-spoke flow through it makes that throughput the whole estate's traffic volume, which is a standing budget line rather than a modest subscription.
 
 It is the standing firewall appliance itself rather than a pipeline-integrated scan or gate, so it is not tagged Automate.
 
@@ -1370,7 +1370,7 @@ It is the standing firewall appliance itself rather than a pipeline-integrated s
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SC-7(3) (partial) mapping in the on-premises and isolated-enclave estate, consolidating each site's external connections to a single managed access point exactly as the hub firewall does in cloud, with the consolidation achieved through physical topology and routing rather than through peering and user-defined routes. It is the one activity in this outcome that makes a disconnected enclave's interior boundaries real: an enclave has no internet edge, but it still has perimeters between mission segments, between a laboratory and its production network, and between the program's enclave and any enclave it is authorized to exchange with, and each of those needs the same enforcement point. The rules this pair carries are the same ones Firewall Policies and Filtering Rules authors, and the device's own configuration settings are the responsibility of Network Infrastructure Device Hardening rather than of this deployment. Its one-time cost is High because the pair is bought per site with the interfaces, licensing, and rack and power provisioning behind it, and it is the standing appliance itself rather than a pipeline-integrated scan or gate, so it is not tagged Automate.
+**Supplemental Guidance:** This activity carries the outcome's SC-7(3) (partial) mapping in the on-premises and isolated-enclave estate. It consolidates each site's external connections to a single managed access point exactly as the hub firewall does in cloud, though the consolidation comes from physical topology and routing rather than from peering and user-defined routes. It is the one activity in this outcome that makes a disconnected enclave's interior boundaries real. An enclave has no internet edge, but it still has perimeters between mission segments, between a laboratory and its production network, and between the program's enclave and any enclave it is authorized to exchange with. Each of those needs the same enforcement point. The rules this pair carries are the same ones Firewall Policies and Filtering Rules authors, while the device's own configuration settings are the responsibility of Network Infrastructure Device Hardening rather than of this deployment. Its one-time cost is High because the pair is bought per site with the interfaces, licensing, and rack and power provisioning behind it. It is the standing appliance itself rather than a pipeline-integrated scan or gate, so it is not tagged Automate.
 
 #### NE-2.4.6: Firewall Policies and Filtering Rules
 
@@ -1390,7 +1390,7 @@ It is the standing firewall appliance itself rather than a pipeline-integrated s
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the traffic-control dimension of the outcome's SC-7(3) (partial) mapping, expressing what may cross the consolidated access point. It builds on the approved firewall baseline Network Centralization and Standardization's Firewall Standardization and Routing Management maintains under CM-2 rather than re-claiming that configuration-management control, and it is the standing rule-enforcement layer itself rather than a pipeline-integrated scan or gate, so it is not tagged Automate.
+**Supplemental Guidance:** This activity carries the traffic-control dimension of the outcome's SC-7(3) (partial) mapping by expressing what may cross the consolidated access point. It builds on the approved firewall baseline that Network Centralization and Standardization's Firewall Standardization and Routing Management maintains under CM-2 rather than re-claiming that configuration-management control. It is the standing rule-enforcement layer itself rather than a pipeline-integrated scan or gate, so it is not tagged Automate.
 
 #### NE-2.4.7: HTTP/HTTPS Traffic URL Filtering
 
@@ -1410,7 +1410,7 @@ It is the standing firewall appliance itself rather than a pipeline-integrated s
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SC-7(8) (partial) mapping, routing egress web traffic through the firewall's filtering proxy at the managed interface so requests can be permitted or denied by URL and category. It is the standing content-filtering enforcement layer itself rather than a pipeline-integrated scan or gate, so it is not tagged Automate, and it is Level 2 because the mandatory boundary-control obligation is met by Firewall Policies and Filtering Rules while URL-level egress filtering strengthens that control.
+**Supplemental Guidance:** This activity carries the outcome's SC-7(8) (partial) mapping by routing egress web traffic through the firewall's filtering proxy at the managed interface, so requests can be permitted or denied by URL and category. It is the standing content-filtering enforcement layer itself rather than a pipeline-integrated scan or gate, so it is not tagged Automate. It is Level 2 because Firewall Policies and Filtering Rules meets the mandatory boundary-control obligation, while URL-level egress filtering strengthens that control.
 
 #### NE-2.4.8: TLS Inspection Advanced Filtering
 
@@ -1430,9 +1430,9 @@ It is the standing firewall appliance itself rather than a pipeline-integrated s
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SC-7(10) (partial) mapping, decrypting otherwise-opaque TLS so the firewall can inspect content for exfiltration and policy violations before re-encrypting and forwarding.
+**Supplemental Guidance:** This activity carries the outcome's SC-7(10) (partial) mapping by decrypting otherwise-opaque TLS so the firewall can inspect content for exfiltration and policy violations before re-encrypting and forwarding it.
 
-SC-8 is not claimed here because the activity terminates and inspects TLS rather than protecting it in transit; it is the standing inspection enforcement layer rather than a pipeline scan or gate, so it is not tagged Automate, and it is Level 2 because it strengthens the mandatory boundary control that Firewall Policies and Filtering Rules provides.
+SC-8 is not claimed here because the activity terminates and inspects TLS rather than protecting it in transit. It is the standing inspection enforcement layer rather than a pipeline scan or gate, so it is not tagged Automate. It is Level 2 because it strengthens the mandatory boundary control that Firewall Policies and Filtering Rules provides.
 
 ### NE-2.5: DDoS Protection
 
@@ -1476,9 +1476,9 @@ SC-8 is not claimed here because the activity terminates and inspects TLS rather
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SC-5(2) (partial) mapping, managing capacity, bandwidth, and redundancy to absorb volumetric layer-3 and layer-4 floods. Its applicability is narrower than the outcome's Deployment Type: an isolated enclave holds no public address space and can reach no upstream scrubbing service, so there the enhancement's capacity and redundancy obligation is met by the architecture's own headroom rather than by a mitigation subscription.
+**Supplemental Guidance:** This activity carries the outcome's SC-5(2) (partial) mapping by managing capacity, bandwidth, and redundancy to absorb volumetric layer-3 and layer-4 floods. Its applicability is narrower than the outcome's Deployment Type. An isolated enclave holds no public address space and can reach no upstream scrubbing service, so there the enhancement's capacity and redundancy obligation is met by the architecture's own headroom rather than by a mitigation subscription.
 
-It is tagged Automate because the managed protection continuously detects volumetric attacks and triggers mitigation automatically, replacing manual traffic scrubbing and response rather than being a one-time configuration.
+It is tagged Automate because the managed protection continuously detects volumetric attacks and triggers mitigation automatically, which replaces manual traffic scrubbing and response rather than being a one-time configuration.
 
 #### NE-2.5.2: Application Layer DDoS Protection
 
@@ -1498,9 +1498,9 @@ It is tagged Automate because the managed protection continuously detects volume
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SC-5 (partial) base mapping, protecting application endpoints against request-flood denial-of-service events that the network-layer capacity mechanism does not address.
+**Supplemental Guidance:** This activity carries the outcome's SC-5 (partial) base mapping by protecting application endpoints against request-flood denial-of-service events that the network-layer capacity mechanism does not address.
 
-It is tagged Automate because the protection automatically detects and rate-limits anomalous request patterns, replacing manual intervention, and it is Level 2 because the mandatory volumetric-protection obligation is met by Network Layer DDoS Protection while application-layer protection strengthens that defense against lower-rate, resource-exhausting attacks.
+It is tagged Automate because the protection automatically detects and rate-limits anomalous request patterns, which replaces manual intervention. It is Level 2 because Network Layer DDoS Protection meets the mandatory volumetric-protection obligation, while application-layer protection strengthens that defense against lower-rate, resource-exhausting attacks.
 
 #### NE-2.5.3: DDoS Protection Monitoring and Alerts
 
@@ -1520,9 +1520,9 @@ It is tagged Automate because the protection automatically detects and rate-limi
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SC-5(3) (partial) mapping, employing monitoring tools to detect denial-of-service indicators and alert operators while watching protected-resource utilization to confirm sufficient headroom remains. The enhancement names indicators of attacks directed against the system and of attacks launched from it, so the detection scope is deliberately bidirectional: an internal host exhausting a shared service, a segment saturated by a broadcast storm, and a program host sourcing flood traffic outbound are each in scope alongside the mitigation service's inbound detections, which is what makes this activity meaningful in the on-premises and isolated environments the outcome's Deployment Type includes. Detecting an outbound flood is not the same as preventing one, and the SC-5(1) restriction that would prevent it is recorded as a known gap in the outcome's guidance rather than claimed here.
+**Supplemental Guidance:** This activity carries the outcome's SC-5(3) (partial) mapping by employing monitoring tools to detect denial-of-service indicators and alert operators, while watching protected-resource utilization to confirm sufficient headroom remains. The enhancement names indicators of attacks directed against the system and of attacks launched from it, so the detection scope is deliberately bidirectional. For example, an internal host exhausting a shared service, a segment saturated by a broadcast storm, and a program host sourcing flood traffic outbound are each in scope alongside the mitigation service's inbound detections. That is what makes this activity meaningful in the on-premises and isolated environments the outcome's Deployment Type includes. However, detecting an outbound flood is not the same as preventing one, and the SC-5(1) restriction that would prevent it is recorded as a known gap in the outcome's guidance rather than claimed here.
 
-It is tagged Automate because tool-driven detection and alerting replaces manual observation, its alerts feed the Network Security Posture Dashboard that Network Visibility's Network Telemetry and Security Posture Visualization holds, and it is Level 2 because the mandatory protection obligation is met by the mitigation activities while this monitoring strengthens assurance and response.
+It is tagged Automate because tool-driven detection and alerting replaces manual observation, and its alerts feed the Network Security Posture Dashboard that Network Visibility's Network Telemetry and Security Posture Visualization holds. It is Level 2 because the mitigation activities meet the mandatory protection obligation, while this monitoring strengthens assurance and response.
 
 #### NE-2.5.4: Outbound and Internal Flood Containment
 
@@ -1542,9 +1542,9 @@ It is tagged Automate because tool-driven detection and alerting replaces manual
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SC-5(1) (partial) mapping, restricting the ability of a compromised host or a hostile insider to launch a denial-of-service attack against another system, which the enhancement's discussion describes in terms of boundary-device protections against malicious egress and limits on excessive resource consumption. It is the enforcement counterpart to the outbound and internal indicators DDoS Protection Monitoring and Alerts already detects, and it is the activity that gives this outcome substance in an isolated enclave, where there is no upstream scrubbing service to subscribe to and the availability threat is almost entirely internal: a storm on a shared segment, a runaway host, or a compromised workload saturating the link a mission service depends on. Source-address filtering is included because a spoofed source is what makes a program's own network usable for a reflected or amplified attack on someone else, which is the harm the enhancement is written about.
+**Supplemental Guidance:** This activity carries the outcome's SC-5(1) (partial) mapping by restricting the ability of a compromised host or a hostile insider to launch a denial-of-service attack against another system. The enhancement's discussion describes this in terms of boundary-device protections against malicious egress and limits on excessive resource consumption. It is the enforcement counterpart to the outbound and internal indicators DDoS Protection Monitoring and Alerts already detects. It also gives this outcome substance in an isolated enclave, where there is no upstream scrubbing service to subscribe to and the availability threat is almost entirely internal. Examples include a storm on a shared segment, a runaway host, or a compromised workload saturating the link a mission service depends on. Source-address filtering is included because a spoofed source is what makes a program's own network usable for a reflected or amplified attack on someone else, which is the harm the enhancement is written about.
 
-It is the standing rate and storm enforcement itself rather than a pipeline-integrated scan or gate, so it is not tagged Automate, and it is Level 2 because the mandatory protection obligations are met by the inbound mitigation activities while this containment addresses the direction those do not.
+It is the standing rate and storm enforcement itself rather than a pipeline-integrated scan or gate, so it is not tagged Automate. It is Level 2 because the inbound mitigation activities meet the mandatory protection obligations, while this containment addresses the direction those do not.
 
 ### NE-2.6: Web Application Firewall
 
@@ -1613,7 +1613,7 @@ It is the standing rate and storm enforcement itself rather than a pipeline-inte
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries both of the outcome's SI-10 (partial) and SI-10(6) (partial) mappings: the base for the input-validity checks it applies across every request component, headers, query strings, cookies, and body alike, and the enhancement for the injection-prevention subset of those checks, since the OWASP core rule set and the custom rules written beside it exist to stop untrusted data being injected into a query, a page, or a shell before the application ever parses it.
+**Supplemental Guidance:** This activity carries both of the outcome's SI-10 (partial) and SI-10(6) (partial) mappings. The base covers the input-validity checks it applies across every request component, including headers, query strings, cookies, and body alike. The enhancement covers the injection-prevention subset of those checks, since the OWASP core rule set and the custom rules written beside it exist to stop untrusted data being injected into a query, a page, or a shell before the application ever parses it.
 
 It is the standing rule-enforcement layer itself rather than a pipeline-integrated scan or gate, following the sibling Network Firewall's Firewall Policies and Filtering Rules, so it is not tagged Automate.
 
@@ -1635,7 +1635,7 @@ It is the standing rule-enforcement layer itself rather than a pipeline-integrat
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the enforcement dimension of the outcome's SI-10 (partial) and SI-10(6) (partial) mappings alike, determining whether an input that fails validation is blocked or only recorded: prevention mode is what makes the rule set an active reject rather than a passive log, and an injection rule left in detection-only mode prevents nothing. It is event-driven because a policy's mode is changed as rules move from tuning into enforcement rather than on a fixed cadence.
+**Supplemental Guidance:** This activity carries the enforcement dimension of the outcome's SI-10 (partial) and SI-10(6) (partial) mappings alike, since it determines whether an input that fails validation is blocked or only recorded. Prevention mode is what makes the rule set an active reject rather than a passive log, and an injection rule left in detection-only mode prevents nothing. It is event-driven because a policy's mode is changed as rules move from tuning into enforcement rather than on a fixed cadence.
 
 #### NE-2.6.4: WAF Policy and Service Endpoint Associations
 
@@ -1655,7 +1655,7 @@ It is the standing rule-enforcement layer itself rather than a pipeline-integrat
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries no independent control citation because it binds the SI-10 policy that WAF Policy Configurations and Custom Rules authors to the endpoints in the request path rather than establishing a control of its own; without it a configured policy would inspect no traffic. It is event-driven because associations are added as web-facing endpoints are onboarded rather than on a fixed cadence.
+**Supplemental Guidance:** This activity carries no independent control citation because it binds the SI-10 policy that WAF Policy Configurations and Custom Rules authors to the endpoints in the request path rather than establishing a control of its own. Without it, a configured policy would inspect no traffic. It is event-driven because associations are added as web-facing endpoints are onboarded rather than on a fixed cadence.
 
 #### NE-2.6.5: On-Premises Reverse-Proxy WAF Deployment
 
@@ -1675,7 +1675,7 @@ It is the standing rule-enforcement layer itself rather than a pipeline-integrat
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SI-10 (partial) and SI-10(6) (partial) mappings in the on-premises and disconnected estate, performing the same request-component validity checks and injection prevention as the provider-edge policies against an enforcement point the program operates itself. It is why On-Premises appears in this outcome's Deployment Type and why Air-Gapped/Isolated now means a real enclave rather than only a sovereign cloud region: an enclave's internal web applications, its mission dashboards, its ticketing and wiki services, and its administrative consoles are reachable by every host on the enclave network and are attacked by an adversary who has already gained a foothold there, which is the case a cloud-edge WAF was never positioned to cover. Rule content is not authored separately for it, being the same managed and custom rule sets WAF Policy Configurations and Custom Rules maintains, and signature currency in a disconnected enclave depends on the same offline update path the program's other signature-driven controls use.
+**Supplemental Guidance:** This activity carries the outcome's SI-10 (partial) and SI-10(6) (partial) mappings in the on-premises and disconnected estate. It performs the same request-component validity checks and injection prevention as the provider-edge policies, but against an enforcement point the program operates itself. It is why On-Premises appears in this outcome's Deployment Type and why Air-Gapped/Isolated means a real enclave rather than only a sovereign cloud region. An enclave's internal web applications, mission dashboards, ticketing and wiki services, and administrative consoles are reachable by every host on the enclave network. They are attacked by an adversary who has already gained a foothold there, which is the case a cloud-edge WAF was never positioned to cover. Rule content is not authored separately for it, since it uses the same managed and custom rule sets WAF Policy Configurations and Custom Rules maintains. Signature currency in a disconnected enclave depends on the same offline update path the program's other signature-driven controls use.
 
 It is the standing enforcement point itself rather than a pipeline-integrated scan or gate, so it is not tagged Automate.
 
@@ -1697,9 +1697,9 @@ It is the standing enforcement point itself rather than a pipeline-integrated sc
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SC-5 (partial) mapping as the third disjoint slice of that base control, bounding what an unauthenticated automated client may attempt rather than absorbing a flood or metering an entitled caller. The traffic it addresses is invisible to both of the other slices and to the outcome's own rule sets: a credential-stuffing run sends perfectly well-formed requests at a volume no capacity control notices, and it is abusive only in aggregate, which is why rate and client classification rather than payload inspection are what stop it. The allow-list matters as much as the blocking, since search indexing, monitoring probes, and partner integrations are automation the program depends on and a bot policy tuned without them breaks the mission before it stops the adversary.
+**Supplemental Guidance:** This activity carries the outcome's SC-5 (partial) mapping as the third disjoint slice of that base control. It bounds what an unauthenticated automated client may attempt rather than absorbing a flood or metering an entitled caller. The traffic it addresses is invisible to both of the other slices and to the outcome's own rule sets. For example, a credential-stuffing run sends perfectly well-formed requests at a volume no capacity control notices, and it is abusive only in aggregate. That is why rate and client classification, rather than payload inspection, are what stop it. The allow-list matters as much as the blocking, since search indexing, monitoring probes, and partner integrations are automation the program depends on. A bot policy tuned without them breaks the mission before it stops the adversary.
 
-It is tagged Automate because classification and throttling are decided by the engine per request against continuously refreshed bot intelligence, replacing any prospect of manual client review, and it is Level 2 because the mandatory input-validation obligations are met by the rule set and policy mode activities while this bounds an abuse class those do not see.
+It is tagged Automate because the engine decides classification and throttling per request against continuously refreshed bot intelligence, which replaces any prospect of manual client review. It is Level 2 because the rule set and policy mode activities meet the mandatory input-validation obligations, while this bounds an abuse class those do not see.
 
 #### NE-2.6.7: API Protection Policy and Schema Validation
 
@@ -1719,9 +1719,9 @@ It is tagged Automate because classification and throttling are decided by the e
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SI-10(5) (partial) mapping, and it is the one place in this outcome where the posture is genuinely an allow-list: a schema states what a request is permitted to look like, so anything else is refused without a signature having to describe it first, which is the approved-format restriction the enhancement names, while confining the interface to its registered clients is its trusted-sources half. It depends on a schema being accurate, so an interface whose specification has drifted from its implementation is a defect for the Application domain's API inventory and testing outcomes to resolve rather than a reason to relax the policy, and an undocumented API is outside this activity's reach until it is documented, which is the gap the sibling API Gateway Runtime Policy Enforcement closes by refusing a route that carries no inventory record at all.
+**Supplemental Guidance:** This activity carries the outcome's SI-10(5) (partial) mapping, and it is the one place in this outcome where the posture is genuinely an allow-list. A schema states what a request is permitted to look like, so anything else is refused without a signature having to describe it first. That is the approved-format restriction the enhancement names, while confining the interface to its registered clients is its trusted-sources half. The activity depends on a schema being accurate. An interface whose specification has drifted from its implementation is therefore a defect for the Application domain's API inventory and testing outcomes to resolve rather than a reason to relax the policy. An undocumented API is outside this activity's reach until it is documented, and the sibling API Gateway Runtime Policy Enforcement closes that gap by refusing a route that carries no inventory record at all.
 
-It contributes to the outcome's SI-10 (partial) and SI-10(6) (partial) claims as well, its checks being applied to the same request components, but the enhancement claimed here is the one no other activity in this outcome supports.
+It contributes to the outcome's SI-10 (partial) and SI-10(6) (partial) claims as well, since its checks apply to the same request components. However, the enhancement claimed here is the one no other activity in this outcome supports.
 
 It is the standing policy enforcement itself rather than a pipeline-integrated scan or gate, so it is not tagged Automate.
 
@@ -1743,9 +1743,9 @@ It is the standing policy enforcement itself rather than a pipeline-integrated s
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the outcome's CM-7(1) (partial) mapping and is the enforcement half of an obligation whose identification and disposition-decision half the Application domain's Runtime API Inventory and Governance holds: that outcome discovers the routes no schema declares and reaches the retire-or-govern determination on each, and default-deny at the gateway is what makes the determination take effect, since without it discovery produces a list that grows faster than anyone retires from it. The inventory is consumed as a cross-domain input rather than rebuilt here, so a route missing from it is a gap in this activity's coverage rather than a policy to be written twice, and the two claims are assessed as a pair. It also closes the reach limit the sibling API Protection Policy and Schema Validation records, since a schema policy can only constrain an interface that published a schema, whereas an undeclared route is refused here on the absence of a record rather than on the content of a request. Roll out in observe-then-enforce order, running the policy in report mode long enough to find the legitimate routes the inventory is missing, because a default-deny switched on against an incomplete inventory takes production down and teaches the program to leave it off. Policies are expressed through the engine the Application domain's Policy-as-Code Evaluation deploys rather than as gateway-specific configuration, which keeps one statement of the rule rather than one per gateway. No AC-3 or AC-6 claim is opened for the policy the gateway applies, which enforces the authorization the Identity domain establishes rather than establishing any of it, and no further SC-5 claim is opened for the rate ceilings a record specifies, the sibling Bot Management and Request Rate Limiting already carrying this outcome's slice of that base.
+**Supplemental Guidance:** This activity carries the outcome's CM-7(1) (partial) mapping. It is the enforcement half of an obligation whose identification and disposition-decision half the Application domain's Runtime API Inventory and Governance holds. That outcome discovers the routes no schema declares and reaches the retire-or-govern determination on each. Default-deny at the gateway is what makes the determination take effect, since without it discovery produces a list that grows faster than anyone retires from it. The inventory is consumed as a cross-domain input rather than rebuilt here, so a route missing from it is a gap in this activity's coverage rather than a policy to be written twice, and the two claims are assessed as a pair. It also closes the reach limit the sibling API Protection Policy and Schema Validation records. A schema policy can only constrain an interface that published a schema, whereas an undeclared route is refused here on the absence of a record rather than on the content of a request. Roll out in observe-then-enforce order, running the policy in report mode long enough to find the legitimate routes the inventory is missing. A default-deny switched on against an incomplete inventory takes production down and teaches the program to leave it off. Policies are expressed through the engine the Application domain's Policy-as-Code Evaluation deploys rather than as gateway-specific configuration, which keeps one statement of the rule rather than one per gateway. No AC-3 or AC-6 claim is opened for the policy the gateway applies, because it enforces the authorization the Identity domain establishes rather than establishing any of it. Likewise, no further SC-5 claim is opened for the rate ceilings a record specifies, since the sibling Bot Management and Request Rate Limiting already carries this outcome's slice of that base.
 
-It is Level 2 because the mandatory obligation is that undeclared interfaces be found and dispositioned, which the Application domain's discovery and enrichment activities satisfy, while enforcement is what makes their recurrence structurally difficult; an application reached without a gateway or reverse proxy in front of it records that architectural fact rather than leaving the activity open.
+It is Level 2 because the mandatory obligation is that undeclared interfaces be found and dispositioned, which the Application domain's discovery and enrichment activities satisfy, while enforcement is what makes their recurrence structurally difficult. An application reached without a gateway or reverse proxy in front of it records that architectural fact rather than leaving the activity open.
 
 It is tagged Automate because the admission decision is evaluated by the gateway on every request against the inventory rather than by a person reviewing routes.
 
@@ -1799,7 +1799,7 @@ It is tagged Automate because the admission decision is evaluated by the gateway
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the outcome's AC-17(3) (partial) mapping, funneling remote access through a managed access control point instead of publicly exposed listeners. It is the standing broker itself rather than a pipeline-integrated scan or gate, so it is not tagged Automate.
+**Supplemental Guidance:** This activity carries the outcome's AC-17(3) (partial) mapping by funneling remote access through a managed access control point instead of publicly exposed listeners. It is the standing broker itself rather than a pipeline-integrated scan or gate, so it is not tagged Automate.
 
 #### NE-2.7.2: JIT Network Port Access
 
@@ -1819,7 +1819,7 @@ It is tagged Automate because the admission decision is evaluated by the gateway
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** Time-bound, just-in-time opening of a specific host port is this activity's least-functionality slice, carrying the outcome's CM-7 (partial) claim at the base: closing host ports by default and opening one only for the duration of an authenticated, approved request is a distinct dimension of least functionality from the standing permitted-service policy that Policy Service Restrictions (Configuration Policy Orchestration, Device and Infrastructure) governs, similar in spirit to how that domain's Secure Resource Provisioning holds the apply dimension of CM-6(1) where its baseline capability holds the manage-and-verify dimension of the same control. It is cited at the CM-7 base rather than an enhancement because per-session, time-bound port access is the base control's least-functionality intent applied dynamically rather than any one enhancement's mechanism. It opens no AC-17-family claim of its own: mediating, authenticating, and monitoring the operator's session is what this outcome's other activities do, whereas the heading's host-port scoping marks this one as governing only whether the target host is listening at the moment a session arrives. It is Level 2 as an advanced reduction of standing exposure above the mandatory service-restriction floor, it is the one activity here that also applies inside an isolated enclave, and it is tagged Automate because the just-in-time broker grants and revokes the port automatically on request and expiry rather than through manual firewall changes.
+**Supplemental Guidance:** Time-bound, just-in-time opening of a specific host port is this activity's least-functionality slice, and it carries the outcome's CM-7 (partial) claim at the base. Closing host ports by default and opening one only for the duration of an authenticated, approved request is a distinct dimension of least functionality. It differs from the standing permitted-service policy that Policy Service Restrictions (Configuration Policy Orchestration, Device and Infrastructure) governs. This is similar in spirit to how that domain's Secure Resource Provisioning holds the apply dimension of CM-6(1) while its baseline capability holds the manage-and-verify dimension of the same control. It is cited at the CM-7 base rather than an enhancement because per-session, time-bound port access is the base control's least-functionality intent applied dynamically rather than any one enhancement's mechanism. It opens no AC-17-family claim of its own. Mediating, authenticating, and monitoring the operator's session is what this outcome's other activities do, whereas the heading's host-port scoping marks this one as governing only whether the target host is listening at the moment a session arrives. It is Level 2 as an advanced reduction of standing exposure above the mandatory service-restriction floor, and it is the one activity here that also applies inside an isolated enclave. It is tagged Automate because the just-in-time broker grants and revokes the port automatically on request and expiry rather than through manual firewall changes.
 
 #### NE-2.7.3: Remote Access Key Management
 
@@ -1839,7 +1839,7 @@ It is tagged Automate because the admission decision is evaluated by the gateway
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's AC-17(2) (partial) mapping, ensuring the keys and certificates that protect remote-session confidentiality and integrity are managed rather than static or shared. The governing lifecycle policy (algorithms, rotation intervals, revocation triggers) is documented in the KMP rather than duplicated here, and it is event-driven because keys and certificates are enrolled and revoked as operators and access paths change rather than on a fixed cadence.
+**Supplemental Guidance:** This activity carries the outcome's AC-17(2) (partial) mapping by ensuring the keys and certificates that protect remote-session confidentiality and integrity are managed rather than static or shared. The governing lifecycle policy, covering algorithms, rotation intervals, and revocation triggers, is documented in the KMP rather than duplicated here. It is event-driven because keys and certificates are enrolled and revoked as operators and access paths change rather than on a fixed cadence.
 
 #### NE-2.7.4: Virtual Desktop Isolation
 
@@ -1859,7 +1859,7 @@ It is tagged Automate because the admission decision is evaluated by the gateway
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries part of the outcome's AC-17 (partial) base mapping, establishing the isolated virtual desktop as a documented, authorized type of remote access whose configuration keeps the user endpoint off the internal network. Its cost sits above the rest of this outcome in both columns because standing up a virtual desktop tier for the remote workforce is a platform acquisition sized to the concurrent-session count, with the host capacity, brokering, and profile storage behind it, and it carries per-seat desktop and application licensing that continues for as long as the tier does.
+**Supplemental Guidance:** This activity carries part of the outcome's AC-17 (partial) base mapping by establishing the isolated virtual desktop as a documented, authorized type of remote access whose configuration keeps the user endpoint off the internal network. Its cost sits above the rest of this outcome in both columns for two reasons. First, standing up a virtual desktop tier for the remote workforce is a platform acquisition sized to the concurrent-session count, with the host capacity, brokering, and profile storage behind it. Second, it carries per-seat desktop and application licensing that continues for as long as the tier does.
 
 It is event-driven because the VDI tier and its access requirements are revised as the remote-workforce footprint changes rather than on a fixed cadence.
 
@@ -1881,7 +1881,7 @@ It is event-driven because the VDI tier and its access requirements are revised 
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries part of the outcome's AC-17 (partial) base mapping as a second documented, authorized remote-access type, distinct from Virtual Desktop Isolation in that access is mediated entirely through the browser with no installed client. It is Level 2 because the mandatory isolated-access obligation is met by Virtual Desktop Isolation while clientless browser access strengthens coverage for scenarios a full virtual desktop does not fit, and it is event-driven for the same onboarding-driven reason.
+**Supplemental Guidance:** This activity carries part of the outcome's AC-17 (partial) base mapping as a second documented, authorized remote-access type. It differs from Virtual Desktop Isolation in that access is mediated entirely through the browser with no installed client. It is Level 2 because Virtual Desktop Isolation meets the mandatory isolated-access obligation, while clientless browser access strengthens coverage for scenarios a full virtual desktop does not fit. It is event-driven for the same onboarding-driven reason.
 
 #### NE-2.7.6: Virtual Desktop Monitoring and Alerting
 
@@ -1901,9 +1901,9 @@ It is event-driven because the VDI tier and its access requirements are revised 
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's AC-17(1) (partial) mapping, employing automated mechanisms to monitor and control remote-access sessions, and it is the general remote-session monitoring fabric that the Identity domain's per-case vendor-session monitoring defers to.
+**Supplemental Guidance:** This activity carries the outcome's AC-17(1) (partial) mapping by employing automated mechanisms to monitor and control remote-access sessions. It is the general remote-session monitoring fabric that the Identity domain's per-case vendor-session monitoring defers to.
 
-It is tagged Automate because tool-driven session monitoring and alerting replaces manual observation, and it is Level 2 because the mandatory access-mediation obligations are met by the private-broker and isolation activities while this monitoring strengthens assurance over the sessions.
+It is tagged Automate because tool-driven session monitoring and alerting replaces manual observation. It is Level 2 because the private-broker and isolation activities meet the mandatory access-mediation obligations, while this monitoring strengthens assurance over the sessions.
 
 #### NE-2.7.7: Split Tunneling Prevention
 
@@ -1923,7 +1923,7 @@ It is tagged Automate because tool-driven session monitoring and alerting replac
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SC-7(7) (full) mapping, which the enhancement supports as a complete claim because it asks for a prohibition and the conditions under which the prohibition may be relaxed, both of which this activity establishes. What makes it worth enforcing rather than assuming is that a split-tunneled endpoint is a bridge: it is simultaneously inside the program's environment and on a network the program neither sees nor controls, which puts an uninspected egress path around every boundary control this domain builds and gives an adversary on the remote network a route in. Where an exception is genuinely required, local printing and a bandwidth-constrained conferencing service being the usual cases, the permitted destinations are enumerated rather than expressed as a general exclusion.
+**Supplemental Guidance:** This activity carries the outcome's SC-7(7) (full) mapping. The enhancement supports a complete claim because it asks for a prohibition and the conditions under which the prohibition may be relaxed, and this activity establishes both. It is worth enforcing rather than assuming because a split-tunneled endpoint is a bridge. It is simultaneously inside the program's environment and on a network the program neither sees nor controls. That puts an uninspected egress path around every boundary control this domain builds and gives an adversary on the remote network a route in. Where an exception is genuinely required, the permitted destinations are enumerated rather than expressed as a general exclusion. Local printing and a bandwidth-constrained conferencing service are the usual cases.
 
 It is the standing client configuration itself rather than a pipeline-integrated scan or gate, so it is not tagged Automate.
 
@@ -1945,7 +1945,7 @@ It is the standing client configuration itself rather than a pipeline-integrated
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's AC-17(9) (full) mapping, the enhancement asking for the capability and a defined period and nothing beyond them. It is the enforcement end of the monitoring Virtual Desktop Monitoring and Alerting performs, since a detected hostile session is only contained if someone can actually end it, and it is deliberately built at two granularities: a single session, which is what an incident responder needs, and the entire remote-access path, which is what the program needs when the broker itself is implicated. It is documented in the IRP rather than the CMP because the decision to invoke it is an incident-response action and the responders who invoke it work from that plan, and it is Periodic (Annual) because the capability is exercised on a recurring test rather than left to be discovered during an incident.
+**Supplemental Guidance:** This activity carries the outcome's AC-17(9) (full) mapping, since the enhancement asks for the capability and a defined period and nothing beyond them. It is the enforcement end of the monitoring Virtual Desktop Monitoring and Alerting performs, because a detected hostile session is only contained if someone can actually end it. It is deliberately built at two granularities. The first is a single session, which is what an incident responder needs. The second is the entire remote-access path, which is what the program needs when the broker itself is implicated. It is documented in the IRP rather than the CMP because invoking it is an incident-response action and the responders who invoke it work from that plan. It is Periodic (Annual) because the capability is exercised on a recurring test rather than left to be discovered during an incident.
 
 It is not tagged Automate because the disconnect is a deliberate human decision rather than an automated response, which is what distinguishes it from the session-termination enhancements the framework holds elsewhere.
 
@@ -1967,7 +1967,7 @@ It is not tagged Automate because the disconnect is a deliberate human decision 
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SC-10 (full) mapping. It is distinct from the sibling Remote Session Disconnect Capability, which lets an operator cut a session on demand, and from the Identity domain's session termination, which ends the logical session; an abandoned VPN or management tunnel whose application session has ended is the case this closes.
+**Supplemental Guidance:** This activity carries the outcome's SC-10 (full) mapping. It is distinct from the sibling Remote Session Disconnect Capability, which lets an operator cut a session on demand. It is also distinct from the Identity domain's session termination, which ends the logical session. Instead, it closes the case of an abandoned VPN or management tunnel whose application session has ended.
 
 ### NE-2.8: Telemetry, Tracking, and Command (TT&C) Link Security
 
@@ -2014,7 +2014,7 @@ It is not tagged Automate because the disconnect is a deliberate human decision 
 
 **Time Estimation:** Long-term (6+ months)
 
-**Supplemental Guidance:** This activity carries the ground-to-spacecraft dimension of the outcome's IA-3(1) (partial) mapping, the cryptographically based authentication that lets the spacecraft refuse a command frame not proven to originate from the authenticated ground segment, and it carries the uplink half of the outcome's SC-8 and SC-8(1) (partial) mappings, protecting the command content's confidentiality and integrity under the SDLS authenticated-encryption transform. An unauthenticated command uplink is the single highest-consequence gap this outcome closes, since a spacecraft that executes any frame arriving on its command frequency is fully commandable by whoever can reach that frequency, which is why this activity is rated at the top of the outcome's effort, cost, and timeline scales: the cryptographic material and the frame-processing logic it depends on are typically built into the spacecraft's flight software and ground command system before launch, and a program that did not plan for it at that stage faces a costly retrofit rather than a configuration change.
+**Supplemental Guidance:** This activity carries the ground-to-spacecraft dimension of the outcome's IA-3(1) (partial) mapping. That is the cryptographically based authentication that lets the spacecraft refuse a command frame not proven to originate from the authenticated ground segment. It also carries the uplink half of the outcome's SC-8 and SC-8(1) (partial) mappings by protecting the command content's confidentiality and integrity under the SDLS authenticated-encryption transform. An unauthenticated command uplink is the single highest-consequence gap this outcome closes. A spacecraft that executes any frame arriving on its command frequency is fully commandable by whoever can reach that frequency. That is why this activity is rated at the top of the outcome's effort, cost, and timeline scales. The cryptographic material and the frame-processing logic it depends on are typically built into the spacecraft's flight software and ground command system before launch. As a result, a program that did not plan for it at that stage faces a costly retrofit rather than a configuration change.
 
 It is the standing cryptographic enforcement mechanism itself rather than a pipeline-integrated scan or gate, so it is not tagged Automate.
 
@@ -2036,7 +2036,7 @@ It is the standing cryptographic enforcement mechanism itself rather than a pipe
 
 **Time Estimation:** Long-term (6+ months)
 
-**Supplemental Guidance:** This activity carries the spacecraft-to-ground dimension of the outcome's IA-3(1) (partial) mapping and the downlink half of its SC-8 and SC-8(1) (partial) mappings, the counterpart to Command Uplink Authentication and Encryption's ground-to-spacecraft direction. Its consequence is different in kind from the uplink's rather than smaller: a spoofed or altered downlink does not hand an adversary control of the vehicle, but it feeds ground's health monitoring, attitude and orbit determination, and mission-planning decisions false data, which can drive an operator into a command decision that a genuine anomaly would not have warranted, so authenticating the source of telemetry protects the integrity of every decision ground makes from it. It shares the uplink activity's cost and timeline profile because the two are typically engineered and qualified together as one SDLS implementation spanning both link directions, and it is likewise the standing cryptographic enforcement mechanism itself rather than a pipeline-integrated scan or gate, so it is not tagged Automate.
+**Supplemental Guidance:** This activity carries the spacecraft-to-ground dimension of the outcome's IA-3(1) (partial) mapping and the downlink half of its SC-8 and SC-8(1) (partial) mappings. It is the counterpart to Command Uplink Authentication and Encryption's ground-to-spacecraft direction. Its consequence differs in kind from the uplink's rather than being smaller. A spoofed or altered downlink does not hand an adversary control of the vehicle. However, it feeds false data into ground's health monitoring, attitude and orbit determination, and mission-planning decisions, which can drive an operator into a command decision a genuine anomaly would not have warranted. Authenticating the source of telemetry therefore protects the integrity of every decision ground makes from it. It shares the uplink activity's cost and timeline profile because the two are typically engineered and qualified together as one SDLS implementation spanning both link directions. It is likewise the standing cryptographic enforcement mechanism itself rather than a pipeline-integrated scan or gate, so it is not tagged Automate.
 
 #### NE-2.8.3: Link-Anomaly and Jamming-Indicator Monitoring and Alerting
 
@@ -2056,9 +2056,9 @@ It is the standing cryptographic enforcement mechanism itself rather than a pipe
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SC-5(3) (partial) mapping, employing monitoring tools against the ground receiver's own signal-quality indicators to detect a denial-of-service condition on the space link and alert operators, a disjoint channel and indicator set from the network-layer flood telemetry the sibling Network and Environment domain's DDoS Protection Monitoring and Alerts watches. It detects rather than defeats: the RF-layer engineering that would resist or defeat jamming at the waveform level is out of this outcome's scope entirely, declined at the outcome level as physical and RF systems engineering belonging to the Program Protection Plan, and what this activity contributes is the cybersecurity observation that turns a degraded link into a tracked security event with an owner and a response rather than an unexplained outage.
+**Supplemental Guidance:** This activity carries the outcome's SC-5(3) (partial) mapping by employing monitoring tools against the ground receiver's own signal-quality indicators to detect a denial-of-service condition on the space link and alert operators. Its channel and indicator set are disjoint from the network-layer flood telemetry that the sibling Network and Environment domain's DDoS Protection Monitoring and Alerts watches. It detects rather than defeats. The RF-layer engineering that would resist or defeat jamming at the waveform level is out of this outcome's scope entirely, since the outcome level declines it as physical and RF systems engineering belonging to the Program Protection Plan. What this activity contributes is the cybersecurity observation that turns a degraded link into a tracked security event with an owner and a response rather than an unexplained outage.
 
-It is tagged Automate because continuous, tool-driven comparison of live signal-quality telemetry against defined thresholds replaces manual monitoring of link status, and it is Level 2 because the mandatory authentication and encryption obligations are met by the uplink and downlink activities while this monitoring strengthens the program's ability to detect and respond to an availability event affecting either.
+It is tagged Automate because continuous, tool-driven comparison of live signal-quality telemetry against defined thresholds replaces manual monitoring of link status. It is Level 2 because the uplink and downlink activities meet the mandatory authentication and encryption obligations, while this monitoring strengthens the program's ability to detect and respond to an availability event affecting either.
 
 ### NE-2.9: Unidirectional Gateways
 
@@ -2100,9 +2100,9 @@ It is tagged Automate because continuous, tool-driven comparison of live signal-
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries no independent control citation because it is the boundary-design foundation that Data Diode/Gateway Hardware Deployment then physically enforces, and it is documented in the CMP alongside the OT zone-and-conduit records rather than deriving a separate plan.
+**Supplemental Guidance:** This activity carries no independent control citation because it is the boundary-design foundation that Data Diode/Gateway Hardware Deployment then physically enforces. It is documented in the CMP alongside the OT zone-and-conduit records rather than deriving a separate plan.
 
-It is Documentation rather than Technical because it produces the recorded boundary and direction map that the hardware deployment is executed from, enforcing nothing itself, and it is event-driven because boundary placements are revised as the OT architecture changes rather than on a fixed cadence.
+It is Documentation rather than Technical because it produces the recorded boundary and direction map that the hardware deployment is executed from, and it enforces nothing itself. It is event-driven because boundary placements are revised as the OT architecture changes rather than on a fixed cadence.
 
 #### NE-2.9.2: Data Diode/Gateway Hardware Deployment
 
@@ -2122,9 +2122,9 @@ It is Documentation rather than Technical because it produces the recorded bound
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the physical-separation dimension of the outcome's AC-4(21) (partial) mapping, providing the hardware that separates information flows by physical means so the reverse direction is electrically impossible. Its one-time cost is Extensive because a diode is purpose-built hardware bought per boundary, not a license applied across them, and each installation carries the transmit-side and receive-side proxy tier that reassembles the protocols crossing it, which puts a multi-boundary deployment into program-level capital planning rather than a single procurement.
+**Supplemental Guidance:** This activity carries the physical-separation dimension of the outcome's AC-4(21) (partial) mapping by providing the hardware that separates information flows by physical means, so the reverse direction is electrically impossible. Its one-time cost is Extensive because a diode is purpose-built hardware bought per boundary, not a license applied across them. Each installation also carries the transmit-side and receive-side proxy tier that reassembles the protocols crossing it, which puts a multi-boundary deployment into program-level capital planning rather than a single procurement.
 
-It is the standing diode hardware itself rather than a pipeline-integrated scan or gate, so it is not tagged Automate, and it is event-driven because diodes are installed as boundary points are identified rather than on a fixed cadence.
+It is the standing diode hardware itself rather than a pipeline-integrated scan or gate, so it is not tagged Automate. It is event-driven because diodes are installed as boundary points are identified rather than on a fixed cadence.
 
 #### NE-2.9.3: Allowed Data Flow/Protocol Definition
 
@@ -2146,7 +2146,7 @@ It is the standing diode hardware itself rather than a pipeline-integrated scan 
 
 **Supplemental Guidance:** This activity carries the definition dimension of the outcome's AC-4(21) (partial) mapping, specifying the required separations by information type that the deployed diode physically enforces.
 
-It is Documentation rather than Technical because the permitted-flow list is a recorded specification the diode and its proxies are configured from, with the denial of everything else delivered by the hardware rather than by this activity, and it is event-driven because the permitted one-way flows are revised as the telemetry a control environment must export changes rather than on a fixed cadence.
+It is Documentation rather than Technical because the permitted-flow list is a recorded specification the diode and its proxies are configured from, while the hardware rather than this activity delivers the denial of everything else. It is event-driven because the permitted one-way flows are revised as the telemetry a control environment must export changes rather than on a fixed cadence.
 
 #### NE-2.9.4: Gateway Health and Integrity Monitoring
 
@@ -2168,7 +2168,7 @@ It is Documentation rather than Technical because the permitted-flow list is a r
 
 **Supplemental Guidance:** This activity carries no independent control citation because its observation is passive and confirms that the AC-4(21) physical-separation guarantee the other activities establish continues to hold rather than standing up a new control, consistent with the framework's other OT observation paths.
 
-It is tagged Automate because tool-driven, continuous health and integrity monitoring replaces manual inspection, and it is Level 2 because the mandatory one-way-enforcement obligation is met by the deployment and flow-definition activities while this monitoring strengthens assurance that the diode has not silently failed.
+It is tagged Automate because tool-driven, continuous health and integrity monitoring replaces manual inspection. It is Level 2 because the deployment and flow-definition activities meet the mandatory one-way-enforcement obligation, while this monitoring strengthens assurance that the diode has not silently failed.
 
 #### NE-2.9.5: One-Way Enclave Telemetry and Audit Export
 
@@ -2188,7 +2188,7 @@ It is tagged Automate because tool-driven, continuous health and integrity monit
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the outcome's AC-4(21) (partial) mapping at a boundary other than the IT/OT one, applying the same physical separation of information flows where an enclave must be observable from outside without becoming reachable from outside. It exists because the alternative postures are both bad: an enclave that keeps its telemetry to itself gives the Operate pillar nothing to correlate and no view of the environment most likely to be targeted, while an enclave connected bidirectionally to a monitoring platform has traded its isolation for that visibility. The engineering that makes it work is on the transmit side, since a one-way path carries no acknowledgement: the proxy buffers, sequences, and re-sends on a schedule, and gaps are detected by the receiving side from the sequence rather than reported back by the sender. The permitted record types cross under the same specification Allowed Data Flow/Protocol Definition maintains rather than a separate list, and it is Level 2 because the mandatory one-way enforcement obligations are met by the deployment and definition activities while this application extends the mechanism to a boundary a program may or may not have.
+**Supplemental Guidance:** This activity carries the outcome's AC-4(21) (partial) mapping at a boundary other than the IT/OT one. It applies the same physical separation of information flows where an enclave must be observable from outside without becoming reachable from outside. It exists because the alternative postures are both bad. An enclave that keeps its telemetry to itself gives the Operate pillar nothing to correlate and no view of the environment most likely to be targeted. On the other hand, an enclave connected bidirectionally to a monitoring platform has traded its isolation for that visibility. The engineering that makes it work is on the transmit side, since a one-way path carries no acknowledgement. The proxy buffers, sequences, and re-sends on a schedule, and the receiving side detects gaps from the sequence rather than having the sender report them. The permitted record types cross under the same specification Allowed Data Flow/Protocol Definition maintains rather than a separate list. It is Level 2 because the deployment and definition activities meet the mandatory one-way enforcement obligations, while this application extends the mechanism to a boundary a program may or may not have.
 
 ### NE-2.10: Cross Domain Solution (CDS) Transfer Procedures
 
@@ -2238,9 +2238,9 @@ It is tagged Automate because tool-driven, continuous health and integrity monit
 
 **Time Estimation:** Long-term (6+ months)
 
-**Supplemental Guidance:** This activity carries no independent control citation, the selection and laboratory assessment of an accredited product being authorization and assessment evidence the separately-maintained requirements traceability artifact records rather than a design-intent control mapping, the same reason the sibling CDS Accreditation and Periodic Reassessment carries none. It is written down anyway because the sequence it fixes drives this outcome's schedule and is frequently discovered late: a program cannot design a cross domain path around a product of its choosing, since the acceptable products are enumerated on a baseline list held by an external authority, that authority's design requirements govern the filters, the separation, and the self-protection the solution must exhibit, and a laboratory assessment against them precedes the program's own accreditation. Engaging early is the whole of the activity's value, because a requirement identified after the architecture is fixed commonly cannot be met by any listed product without rework.
+**Supplemental Guidance:** This activity carries no independent control citation. The selection and laboratory assessment of an accredited product are authorization and assessment evidence that the separately-maintained requirements traceability artifact records rather than a design-intent control mapping, which is the same reason the sibling CDS Accreditation and Periodic Reassessment carries none. It is written down anyway because the sequence it fixes drives this outcome's schedule and is frequently discovered late. A program cannot design a cross domain path around a product of its choosing, since an external authority holds the baseline list that enumerates the acceptable products. That authority's design requirements govern the filters, the separation, and the self-protection the solution must exhibit, and a laboratory assessment against them precedes the program's own accreditation. Engaging early is the whole of the activity's value, because a requirement identified after the architecture is fixed commonly cannot be met by any listed product without rework.
 
-It is Process rather than Documentation because the work is engagement and qualification with an external authority, and its Long-term estimate matches the sibling accreditation activity for the same reason: the calendar belongs to the assessing authority rather than to the program.
+It is Process rather than Documentation because the work is engagement and qualification with an external authority. Its Long-term estimate matches the sibling accreditation activity for the same reason, namely that the calendar belongs to the assessing authority rather than to the program.
 
 #### NE-2.10.2: CDS Transfer Request and Approval Workflow
 
@@ -2260,9 +2260,9 @@ It is Process rather than Documentation because the work is engagement and quali
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SC-46 (partial) mapping, operating the accredited CDS as the cross-domain policy enforcement mechanism whose authorization gate every transfer must pass before crossing the boundary.
+**Supplemental Guidance:** This activity carries the outcome's SC-46 (partial) mapping by operating the accredited CDS as the cross-domain policy enforcement mechanism whose authorization gate every transfer must pass before crossing the boundary.
 
-It is not tagged Automate because the cross-domain release decision fundamentally requires human review and approval of the data leaving or entering a classified domain, consistent with how the framework treats other human-led work, and it is Process rather than Technical because it is the human governance workflow wrapping the technical CDS product.
+It is not tagged Automate because the cross-domain release decision fundamentally requires human review and approval of the data leaving or entering a classified domain, consistent with how the framework treats other human-led work. It is Process rather than Technical because it is the human governance workflow wrapping the technical CDS product.
 
 #### NE-2.10.3: Policy-Based Automated Transfer Release
 
@@ -2282,9 +2282,9 @@ It is not tagged Automate because the cross-domain release decision fundamentall
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the outcome's AC-4(12) (partial) mapping, the data type identifiers the enhancement names being exactly what an automated release decision is allowed to rest on, and it exists because a per-transfer human approval model does not survive contact with the flows a real program runs: streamed telemetry, replicated situational-awareness feeds, and continuous log egress arrive at rates no reviewer can meet, and a control that cannot be operated is worked around rather than obeyed. The safety of the model is in its shape rather than in its automation: rules are written as an allow-list of narrowly typed, structurally validated content on a named source and destination pair, everything outside them is an exception routed to the human workflow rather than a default release, and the rule set itself is part of what the accreditation authority assesses rather than something the program tunes afterward. Filtering still runs on every transfer regardless of release path, so an automatically released transfer is inspected exactly as a human-approved one is, and its release is recorded in the same audit trail Transfer Audit Logging and Review keeps.
+**Supplemental Guidance:** This activity carries the outcome's AC-4(12) (partial) mapping, since the data type identifiers the enhancement names are exactly what an automated release decision is allowed to rest on. It exists because a per-transfer human approval model does not survive contact with the flows a real program runs. Streamed telemetry, replicated situational-awareness feeds, and continuous log egress arrive at rates no reviewer can meet, and a control that cannot be operated is worked around rather than obeyed. The safety of the model lies in its shape rather than in its automation. Rules are written as an allow-list of narrowly typed, structurally validated content on a named source and destination pair. Everything outside them is an exception routed to the human workflow rather than a default release. The rule set itself is also part of what the accreditation authority assesses rather than something the program tunes afterward. Filtering still runs on every transfer regardless of release path, so an automatically released transfer is inspected exactly as a human-approved one is. Its release is recorded in the same audit trail Transfer Audit Logging and Review keeps.
 
-It is tagged Automate because the release decision is made by the guard against the rule set in place of a human reviewer, which is precisely the manual effort it replaces, and it is Level 2 because the mandatory release-authorization obligation is met by the human workflow while this path makes the control sustainable at volume.
+It is tagged Automate because the guard makes the release decision against the rule set in place of a human reviewer, which is precisely the manual effort it replaces. It is Level 2 because the human workflow meets the mandatory release-authorization obligation, while this path makes the control sustainable at volume.
 
 #### NE-2.10.4: Content Inspection/Filtering Prior to Transfer
 
@@ -2304,9 +2304,9 @@ It is tagged Automate because the release decision is made by the guard against 
 
 **Time Estimation:** Long-term (6+ months)
 
-**Supplemental Guidance:** This activity carries four of the outcome's AC-4-family mappings, one for each part of what a cross-domain filter does: AC-4(8) (partial) for enforcing flow control through the defined security policy filters, AC-4(15) (partial) for the dirty-word and classification-marking examination that looks for unsanctioned information inside the content, AC-4(17) (partial) for binding each decision to an identified and authenticated source and destination point rather than applying it to anonymous data, and AC-4(31) (partial) for the disposition that keeps content failing a filter out of the receiving domain entirely. Its cost and timeline reflect that the filtering is delivered by an accredited cross domain product rather than built, an acquisition sized at the program level, and that the technical build cannot finish ahead of the accreditation it depends on, which the sibling CDS Accreditation and Periodic Reassessment already carries as Long-term.
+**Supplemental Guidance:** This activity carries four of the outcome's AC-4-family mappings, one for each part of what a cross-domain filter does. AC-4(8) (partial) covers enforcing flow control through the defined security policy filters. AC-4(15) (partial) covers the dirty-word and classification-marking examination that looks for unsanctioned information inside the content. AC-4(17) (partial) covers binding each decision to an identified and authenticated source and destination point rather than applying it to anonymous data. Finally, AC-4(31) (partial) covers the disposition that keeps content failing a filter out of the receiving domain entirely. Its cost reflects that an accredited cross domain product delivers the filtering rather than the program building it, which is an acquisition sized at the program level. Its timeline reflects that the technical build cannot finish ahead of the accreditation it depends on, which the sibling CDS Accreditation and Periodic Reassessment already carries as Long-term.
 
-It is not tagged Automate because the filters supplement rather than replace the human content review the cross-domain release requires: automated filtering narrows what a reviewer must examine but does not stand in for the human inspection of data moving between classified domains.
+It is not tagged Automate because the filters supplement rather than replace the human content review the cross-domain release requires. Automated filtering narrows what a reviewer must examine, but it does not stand in for the human inspection of data moving between classified domains.
 
 #### NE-2.10.5: Transfer Audit Logging and Review
 
@@ -2326,7 +2326,7 @@ It is not tagged Automate because the filters supplement rather than replace the
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's AC-4(26) (partial) mapping, recording and auditing the content-filtering actions and their results for information transferred between security domains. The automated capture of filtering actions produces the audit record while the periodic human review of that record detects violations and filter failures; it is not tagged Automate because the review that gives the record its value is human, and the logging itself is inherent record generation rather than a gate replacing manual review.
+**Supplemental Guidance:** This activity carries the outcome's AC-4(26) (partial) mapping by recording and auditing the content-filtering actions and their results for information transferred between security domains. The automated capture of filtering actions produces the audit record, while the periodic human review of that record detects violations and filter failures. It is not tagged Automate because the review that gives the record its value is human, and the logging itself is inherent record generation rather than a gate replacing manual review.
 
 #### NE-2.10.6: CDS Accreditation and Periodic Reassessment
 
@@ -2346,7 +2346,7 @@ It is not tagged Automate because the filters supplement rather than replace the
 
 **Time Estimation:** Long-term (6+ months)
 
-**Supplemental Guidance:** This activity carries no independent control citation because accreditation and reaccreditation are the authorization and assessment of the SC-46 mechanism the sibling activities operate, and the framework records authorization and ATO evidence in the separately-maintained requirements traceability artifact rather than as a design-intent control mapping here. The connection-approval requirements it accredits against are where the outcome's SC-7(22) (partial) subnet separation between the CDS's high-side and low-side interfaces is confirmed, but confirming an architectural property is assessment rather than implementation, so the claim stays at the outcome level rather than moving here.
+**Supplemental Guidance:** This activity carries no independent control citation because accreditation and reaccreditation are the authorization and assessment of the SC-46 mechanism the sibling activities operate. The framework records authorization and ATO evidence in the separately-maintained requirements traceability artifact rather than as a design-intent control mapping here. The connection-approval requirements it accredits against are where the outcome's SC-7(22) (partial) subnet separation between the CDS's high-side and low-side interfaces is confirmed. However, confirming an architectural property is assessment rather than implementation, so the claim stays at the outcome level rather than moving here.
 
 It is Process rather than Technical because it is the recurring assessment and authorization workflow governing the CDS, and Periodic (Annual) reflects the recurring reassessment cadence within the CDS's authorization period.
 
@@ -2368,9 +2368,9 @@ It is Process rather than Technical because it is the recurring assessment and a
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries no independent citation: the handling, transport, and downgrading of the media involved are governed by the Data domain's Media Protection Policy and Procedures, which holds the MP-5 and MP-8 claims, and the AC-4 enhancements this outcome claims describe the automated mechanism rather than a person carrying media. DoD and intelligence community programs commonly call the appointed agents data transfer agents and the procedure assured file transfer.
+**Supplemental Guidance:** This activity carries no independent citation. The handling, transport, and downgrading of the media involved are governed by the Data domain's Media Protection Policy and Procedures, which holds the MP-5 and MP-8 claims. Additionally, the AC-4 enhancements this outcome claims describe the automated mechanism rather than a person carrying media. DoD and intelligence community programs commonly call the appointed agents data transfer agents and the procedure assured file transfer.
 
-The manual path is slower and depends on individual diligence in a way the accredited product does not, so recurring flows that run through it are candidates to move onto the product, and the transfer log is the evidence of which flows those are. A manual transfer to a lower classification that skips the second agent's review is the spillage this activity exists to prevent, and a failure here is handled through the Response domain's spillage response rather than as a procedural note.
+The manual path is slower and depends on individual diligence in a way the accredited product does not. Recurring flows that run through it are therefore candidates to move onto the product, and the transfer log is the evidence of which flows those are. A manual transfer to a lower classification that skips the second agent's review is the spillage this activity exists to prevent. A failure here is handled through the Response domain's spillage response rather than as a procedural note.
 
 ### NE-2.11: Industrial Protocol Filtering (DPI)
 
@@ -2413,9 +2413,9 @@ The manual path is slower and depends on individual diligence in a way the accre
 
 **Time Estimation:** Long-term (6+ months)
 
-**Supplemental Guidance:** This activity carries the mechanism dimension of the outcome's SC-7(17) (partial) mapping, standing up the application-layer inspection component the enhancement's discussion describes, which the allow-listing and blocking activities then give content to. Because inline inspection sits in the path of a live physical process, the fail-open or fail-closed disposition of each inspection point is decided with the process owner and recorded in the CMP alongside the zone-and-conduit records, and that decision is what carries the outcome's SC-7(18) (partial) mapping: the enhancement asks that a boundary protection device's operational failure not leave the system in an unsecure state, and here the answer has to be reached point by point because the safe failure mode of a conduit is a property of the process behind it rather than a setting applied uniformly. Its timeline is Long-term because the appliances land at every conduit in the OT estate and each one's insertion and failure disposition is negotiated against a running physical process with its own outage windows, so the schedule is set by plant availability rather than by the build.
+**Supplemental Guidance:** This activity carries the mechanism dimension of the outcome's SC-7(17) (partial) mapping by standing up the application-layer inspection component the enhancement's discussion describes, which the allow-listing and blocking activities then give content to. Since inline inspection sits in the path of a live physical process, the fail-open or fail-closed disposition of each inspection point is decided with the process owner. That decision is recorded in the CMP alongside the zone-and-conduit records, and it is what carries the outcome's SC-7(18) (partial) mapping. The enhancement asks that a boundary protection device's operational failure not leave the system in an unsecure state. Here the answer has to be reached point by point, because the safe failure mode of a conduit is a property of the process behind it rather than a setting applied uniformly. Its timeline is Long-term because the appliances land at every conduit in the OT estate. Each one's insertion and failure disposition is negotiated against a running physical process with its own outage windows, so plant availability rather than the build sets the schedule.
 
-It is the standing inspection component itself rather than a pipeline-integrated scan or gate, so it is not tagged Automate, and it is event-driven because inspection points are added as conduits and protocols come into scope rather than on a fixed cadence.
+It is the standing inspection component itself rather than a pipeline-integrated scan or gate, so it is not tagged Automate. It is event-driven because inspection points are added as conduits and protocols come into scope rather than on a fixed cadence.
 
 #### NE-2.11.2: Allowed Function Code/Command Allow-Listing
 
@@ -2435,9 +2435,9 @@ It is the standing inspection component itself rather than a pipeline-integrated
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the specification dimension of the outcome's SC-7(17) (partial) mapping, defining the protocol specification the inspection engine holds each conversation to, and it supplies the criteria half of the SI-4(4) (partial) mapping that the blocking and alerting activity then monitors against. The sanctioned command set is derived with the control and process engineers who know which commands are operationally required, and it is documented in the CMP rather than deriving a separate plan, following the sibling OT boundary outcomes.
+**Supplemental Guidance:** This activity carries the specification dimension of the outcome's SC-7(17) (partial) mapping by defining the protocol specification the inspection engine holds each conversation to. It also supplies the criteria half of the SI-4(4) (partial) mapping that the blocking and alerting activity then monitors against. The sanctioned command set is derived with the control and process engineers who know which commands are operationally required. Following the sibling OT boundary outcomes, it is documented in the CMP rather than deriving a separate plan.
 
-It is Documentation rather than Technical because its output is the recorded allow-list itself, with Unauthorized Command Blocking and Alerting performing the enforcement of that list at the inspection engine, and it is event-driven because the allow-list is revised as control logic, devices, and operational procedures change rather than on a fixed cadence.
+It is Documentation rather than Technical because its output is the recorded allow-list itself, while Unauthorized Command Blocking and Alerting enforces that list at the inspection engine. It is event-driven because the allow-list is revised as control logic, devices, and operational procedures change rather than on a fixed cadence.
 
 #### NE-2.11.3: Unauthorized Command Blocking and Alerting
 
@@ -2457,9 +2457,9 @@ It is Documentation rather than Technical because its output is the recorded all
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the enforcement dimension of the outcome's SC-7(17) (partial) mapping and the monitoring-and-alert dimension of its SI-4(4) (partial) mapping, rejecting commands that violate the sanctioned specification and reporting the attempt.
+**Supplemental Guidance:** This activity carries the enforcement dimension of the outcome's SC-7(17) (partial) mapping and the monitoring-and-alert dimension of its SI-4(4) (partial) mapping. It rejects commands that violate the sanctioned specification and reports the attempt.
 
-It is tagged Automate because the block-and-alert decision is made by the inspection engine at line rate against the allow-list, replacing any prospect of human review of individual protocol commands. Alerts are routed to control-room operators as well as security operations because an attempted unsanctioned command carries a physical-process consequence that a security analyst alone cannot assess.
+It is tagged Automate because the inspection engine makes the block-and-alert decision at line rate against the allow-list, which replaces any prospect of human review of individual protocol commands. Alerts are routed to control-room operators as well as security operations, because an attempted unsanctioned command carries a physical-process consequence that a security analyst alone cannot assess.
 
 #### NE-2.11.4: DPI Rule Tuning and False-Positive Management
 
@@ -2479,9 +2479,9 @@ It is tagged Automate because the block-and-alert decision is made by the inspec
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the criteria-refinement dimension of the outcome's SI-4(4) (partial) mapping, keeping the definition of unauthorized activity accurate as the process baseline is learned. A false positive in an OT environment can halt a physical process, so new and revised rules are observed in detection-only mode before they are set to block, and persistent noise is treated as a defect to be fixed rather than tolerated, since operators who learn to work around the inspection defeat it.
+**Supplemental Guidance:** This activity carries the criteria-refinement dimension of the outcome's SI-4(4) (partial) mapping by keeping the definition of unauthorized activity accurate as the process baseline is learned. A false positive in an OT environment can halt a physical process, so new and revised rules are observed in detection-only mode before they are set to block. Persistent noise is treated as a defect to be fixed rather than tolerated, since operators who learn to work around the inspection defeat it.
 
-It is not tagged Automate because the tuning judgment belongs to engineers who understand the process, and it is Level 2 because the mandatory allow-listing and blocking obligations are met by the sibling activities while tuning sustains their effectiveness.
+It is not tagged Automate because the tuning judgment belongs to engineers who understand the process. It is Level 2 because the sibling activities meet the mandatory allow-listing and blocking obligations, while tuning sustains their effectiveness.
 
 ### NE-2.12: Ports, Protocols, and Services Matrix (PPSM)
 
@@ -2525,7 +2525,7 @@ It is not tagged Automate because the tuning judgment belongs to engineers who u
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the registration dimension of the outcome's CM-7(3) (partial) mapping, establishing the tracked, per-boundary record of each port, protocol, and service and the assurance category governing it. It is Process rather than Technical because registration is a governance workflow performed against the enterprise PPSM authority, and it is event-driven because entries are registered and amended as boundary crossings are introduced, changed, or retired rather than on a fixed cadence.
+**Supplemental Guidance:** This activity carries the registration dimension of the outcome's CM-7(3) (partial) mapping by establishing the tracked, per-boundary record of each port, protocol, and service and the assurance category governing it. It is Process rather than Technical because registration is a governance workflow performed against the enterprise PPSM authority. It is event-driven because entries are registered and amended as boundary crossings are introduced, changed, or retired rather than on a fixed cadence.
 
 #### NE-2.12.2: PPS Baseline Documentation and Approval
 
@@ -2545,7 +2545,7 @@ It is not tagged Automate because the tuning judgment belongs to engineers who u
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the approved-baseline dimension of the outcome's CM-7(3) (partial) mapping, turning the registered entries into a single authorized document that the validation and recertification activities measure against. It is documented in the CMP rather than deriving a separate plan, and it does not restate the CM-2 network-infrastructure baseline Network Centralization and Standardization maintains: that baseline governs how devices are configured, while this one governs which ports, protocols, and services those devices may expose across a boundary.
+**Supplemental Guidance:** This activity carries the approved-baseline dimension of the outcome's CM-7(3) (partial) mapping by turning the registered entries into a single authorized document that the validation and recertification activities measure against. It is documented in the CMP rather than deriving a separate plan. It does not restate the CM-2 network-infrastructure baseline that Network Centralization and Standardization maintains. That baseline governs how devices are configured, while this one governs which ports, protocols, and services those devices may expose across a boundary.
 
 It is event-driven because the baseline is reissued as registrations change rather than on a fixed cadence.
 
@@ -2567,9 +2567,9 @@ It is event-driven because the baseline is reissued as registrations change rath
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SI-4(22) (partial) mapping, detecting services present at a boundary that the registration and approval process never authorized and alerting on them.
+**Supplemental Guidance:** This activity carries the outcome's SI-4(22) (partial) mapping by detecting services present at a boundary that the registration and approval process never authorized and alerting on them.
 
-It is tagged Automate because tool-driven comparison of live enforcement against the approved baseline replaces rule-by-rule manual review across every boundary device. It is complementary to Network Centralization and Standardization's Firewall/Routing Configuration Drift Detection and Alerting rather than a duplicate of it: that activity compares device configurations against the approved firewall baseline under CM-6(1), while this one compares what is actually reachable against the registered PPS entries, so an unregistered but correctly-configured service is still caught.
+It is tagged Automate because tool-driven comparison of live enforcement against the approved baseline replaces rule-by-rule manual review across every boundary device. It complements rather than duplicates Network Centralization and Standardization's Firewall/Routing Configuration Drift Detection and Alerting. That activity compares device configurations against the approved firewall baseline under CM-6(1), while this one compares what is actually reachable against the registered PPS entries. As a result, an unregistered but correctly-configured service is still caught.
 
 #### NE-2.12.4: PPSM Periodic Review and Recertification
 
@@ -2589,9 +2589,9 @@ It is tagged Automate because tool-driven comparison of live enforcement against
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the oversight dimension of the outcome's CM-7(3) (partial) mapping, keeping the registration current rather than letting the matrix accumulate entries that no longer reflect the mission. It is not a third CM-7(1) claim: the periodic review of services running on live assets is owned by Configuration Policy Orchestration's Unapproved Service Usage Monitoring and Alerting, and the wire-side discovery of nonsecure protocols by Network Management and Segmentation's Insecure Services and Protocols, while this review covers the boundary-crossing register instead.
+**Supplemental Guidance:** This activity carries the oversight dimension of the outcome's CM-7(3) (partial) mapping by keeping the registration current rather than letting the matrix accumulate entries that no longer reflect the mission. It is not a third CM-7(1) claim. Configuration Policy Orchestration's Unapproved Service Usage Monitoring and Alerting owns the periodic review of services running on live assets, and Network Management and Segmentation's Insecure Services and Protocols owns the wire-side discovery of nonsecure protocols. This review covers the boundary-crossing register instead.
 
-It is not tagged Automate because recertification turns on a stakeholder confirming the entry is still mission-required, a judgment the automated validation activity cannot supply, and Periodic (Annual) reflects the baseline recertification cadence, which the AO may shorten for higher-risk boundaries.
+It is not tagged Automate because recertification turns on a stakeholder confirming the entry is still mission-required, which is a judgment the automated validation activity cannot supply. Periodic (Annual) reflects the baseline recertification cadence, which the AO may shorten for higher-risk boundaries.
 
 ### NE-2.13: Authorized Cloud Access Point Integration
 
@@ -2636,7 +2636,7 @@ It is not tagged Automate because recertification turns on a stakeholder confirm
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SC-7(4) (partial) mapping. Cloud platforms make a direct internet path the easy default, a public address on a single resource or a provider-native gateway attached for convenience, so the bypass to design against is usually a configuration rather than an attack; checking for it belongs in the Device and Infrastructure domain's configuration baselines and in the Security Impact Analysis (SIA) of any change that touches routing.
+**Supplemental Guidance:** This activity carries the outcome's SC-7(4) (partial) mapping. Cloud platforms make a direct internet path the easy default, such as a public address on a single resource or a provider-native gateway attached for convenience. The bypass to design against is therefore usually a configuration rather than an attack. Checking for it belongs in the Device and Infrastructure domain's configuration baselines and in the Security Impact Analysis (SIA) of any change that touches routing.
 
 #### NE-2.13.2: Mission-Owner Boundary Security Stack
 
@@ -2656,7 +2656,7 @@ It is not tagged Automate because recertification turns on a stakeholder confirm
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SC-7(8) (partial) mapping. The functions this stack performs are already defined elsewhere in this capability, Network Firewall, Web Application Firewall, and the intrusion detection the Network Visibility capability operates, so this activity places and configures those functions at the access point's inner edge rather than defining them again. Its telemetry has two consumers, the program's own detection and the provider the Response domain's Cyber Defense Service Provider Alignment establishes, and neither should have to ask for it.
+**Supplemental Guidance:** This activity carries the outcome's SC-7(8) (partial) mapping. The functions this stack performs are already defined elsewhere in this capability, namely Network Firewall, Web Application Firewall, and the intrusion detection the Network Visibility capability operates. This activity therefore places and configures those functions at the access point's inner edge rather than defining them again. Its telemetry has two consumers, the program's own detection and the provider the Response domain's Cyber Defense Service Provider Alignment establishes, and neither should have to ask for it.
 
 #### NE-2.13.3: Segregated Management Path
 
@@ -2676,7 +2676,7 @@ It is not tagged Automate because recertification turns on a stakeholder confirm
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's AC-17(3) (partial) and SC-2 (partial) mappings. Keeping management traffic off the mission path means a compromise of an internet-facing workload does not hand an attacker the console that administers the whole enclave, which is the reason the DoD reference architecture separates the two. The privileged sessions themselves are still brokered and recorded by the Identity domain's Privileged Credential Vaulting and Session Brokering.
+**Supplemental Guidance:** This activity carries the outcome's AC-17(3) (partial) and SC-2 (partial) mappings. Keeping management traffic off the mission path means a compromise of an internet-facing workload does not hand an attacker the console that administers the whole enclave. That is why the DoD reference architecture separates the two. The Identity domain's Privileged Credential Vaulting and Session Brokering still brokers and records the privileged sessions themselves.
 
 #### NE-2.13.4: Access Point Registration and Connection Approval
 
@@ -2696,7 +2696,7 @@ It is not tagged Automate because recertification turns on a stakeholder confirm
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** Connection approval is usually a precondition the access point operator enforces rather than a formality, and the lead time is long enough that it belongs on the program's schedule before the enclave is built. A change to what the enclave exposes, a new service or port reaching the access point, is an update to the registration and to the Ports, Protocols, and Services Matrix (PPSM) at the same time, and both are flagged by the Security Impact Analysis (SIA) of the change that introduced it.
+**Supplemental Guidance:** Connection approval is usually a precondition the access point operator enforces rather than a formality. The lead time is long enough that it belongs on the program's schedule before the enclave is built. A change to what the enclave exposes, such as a new service or port reaching the access point, updates the registration and the Ports, Protocols, and Services Matrix (PPSM) at the same time. The Security Impact Analysis (SIA) of the change that introduced it flags both.
 
 ## NE-3: Network Visibility
 
@@ -2740,7 +2740,7 @@ Network Visibility supplies the telemetry and detection layer that watches what 
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity is where the outcome's SI-4 (partial) mapping lands: it establishes the centralized network-monitoring capability itself rather than any single detection function, which is why SI-4 is cited at the base. The telemetry it centralizes is protective infrastructure the Operate pillar's SIEM and Detection domain later consume; this activity owns standing up and centralizing the collection and analysis capability, not the detection analytics and response the Operate pillar performs on top of it.
+**Supplemental Guidance:** This activity is where the outcome's SI-4 (partial) mapping lands. It establishes the centralized network-monitoring capability itself rather than any single detection function, which is why SI-4 is cited at the base. The telemetry it centralizes is protective infrastructure that the Operate pillar's SIEM and Detection domain later consume. This activity owns standing up and centralizing the collection and analysis capability, not the detection analytics and response the Operate pillar performs on top of it.
 
 #### NE-3.1.2: Network Security Posture Dashboard
 
@@ -2760,9 +2760,9 @@ Network Visibility supplies the telemetry and detection layer that watches what 
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity is tagged Visualize because it presents network security posture as a dashboard view rather than performing the scanning itself; the firewall rule health it shows is the drift Network Management and Segmentation's Firewall/Routing Configuration Drift Detection and Alerting produces, while the segmentation coverage it surfaces is fed by that same capability's Network Macro Segmentation and Network Micro Segmentation and the DDoS/WAF alert status by Network Boundary Security's DDoS Protection and Web Application Firewall outcomes, so its claimed scope stays within what this outcome presents and does not reach for those outcomes' controls. Its Level of Effort is Moderate rather than Low because those inputs arrive from separate cloud and on-premises sources on different schemas and have to be normalized and correlated into one consistent picture, which is integration work beyond enabling a single platform's native console.
+**Supplemental Guidance:** This activity is tagged Visualize because it presents network security posture as a dashboard view rather than performing the scanning itself. The firewall rule health it shows is the drift Network Management and Segmentation's Firewall/Routing Configuration Drift Detection and Alerting produces. The segmentation coverage it surfaces is fed by that same capability's Network Macro Segmentation and Network Micro Segmentation, and the DDoS/WAF alert status by Network Boundary Security's DDoS Protection and Web Application Firewall outcomes. Its claimed scope therefore stays within what this outcome presents and does not reach for those outcomes' controls. Its Level of Effort is Moderate rather than Low because those inputs arrive from separate cloud and on-premises sources on different schemas. They have to be normalized and correlated into one consistent picture, which is integration work beyond enabling a single platform's native console.
 
-It is Level 2 because the mandatory verify obligation those inputs discharge is met in the outcomes producing them, while the dashboard strengthens posture visibility rather than independently gating ATO.
+It is Level 2 because the outcomes producing those inputs meet the mandatory verify obligation they discharge, while the dashboard strengthens posture visibility rather than independently gating ATO.
 
 ### NE-3.2: IDPS
 
@@ -2806,7 +2806,7 @@ It is Level 2 because the mandatory verify obligation those inputs discharge is 
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the mechanism dimension of the outcome's SI-4(1) (partial) mapping, standing up the detection engine and linking its findings into one correlated, system-wide view rather than leaving each firewall to detect in isolation. Because the tier is a licensed add-on to firewalls the program already runs, its cost is recurring license and inspected-throughput charges rather than new hardware, and enabling deep inspection on an existing boundary warrants a throughput review before it is switched on.
+**Supplemental Guidance:** This activity carries the mechanism dimension of the outcome's SI-4(1) (partial) mapping by standing up the detection engine and linking its findings into one correlated, system-wide view rather than leaving each firewall to detect in isolation. The tier is a licensed add-on to firewalls the program already runs, so its cost is recurring license and inspected-throughput charges rather than new hardware. Enabling deep inspection on an existing boundary warrants a throughput review before it is switched on.
 
 It is the standing inspection engine itself rather than a pipeline-integrated scan or gate, so it is not tagged Automate.
 
@@ -2828,7 +2828,7 @@ It is the standing inspection engine itself rather than a pipeline-integrated sc
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SI-4(1) (partial) mapping in the on-premises and disconnected estate, and the enhancement's own wording is the reason it is a separate activity rather than a footnote to the tier activation: connecting individual intrusion detection tools into a system-wide intrusion detection system is precisely what a fleet of independently deployed sensors requires and what a single provider-managed tier delivers by construction. The inline or tap decision is made per boundary rather than as a policy, on the same reasoning Protocol-Aware DPI Deployment applies to its own insertion points: an inline sensor at a boundary carrying mission-critical traffic converts its own failure into an outage, so the placement follows what the boundary can tolerate. Sensor coverage is sized against the segmentation model rather than against the perimeter alone, since an enclave's interior boundaries are where lateral movement would show. The rule content these sensors evaluate against and the alert or drop disposition they take are the sibling selection and mode activities' rather than decisions made here, and it is the standing sensor deployment itself rather than a pipeline-integrated scan or gate, so it is not tagged Automate.
+**Supplemental Guidance:** This activity carries the outcome's SI-4(1) (partial) mapping in the on-premises and disconnected estate. The enhancement's own wording is why it is a separate activity rather than a footnote to the tier activation. Connecting individual intrusion detection tools into a system-wide intrusion detection system is precisely what a fleet of independently deployed sensors requires and what a single provider-managed tier delivers by construction. The inline or tap decision is made per boundary rather than as a policy, on the same reasoning Protocol-Aware DPI Deployment applies to its own insertion points. An inline sensor at a boundary carrying mission-critical traffic converts its own failure into an outage, so the placement follows what the boundary can tolerate. Sensor coverage is sized against the segmentation model rather than against the perimeter alone, since an enclave's interior boundaries are where lateral movement would show. The rule content these sensors evaluate against and the alert or drop disposition they take belong to the sibling selection and mode activities rather than being decided here. It is the standing sensor deployment itself rather than a pipeline-integrated scan or gate, so it is not tagged Automate.
 
 #### NE-3.2.3: IDPS Signature Rules Selection
 
@@ -2848,9 +2848,9 @@ It is the standing inspection engine itself rather than a pipeline-integrated sc
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the configuration dimension of the outcome's SI-4(1) (partial) mapping, determining what the system-wide detection capability is actually looking for. Enabling every available rule set is not the goal: signatures for platforms and protocols the program does not run produce the alert volume Signature Fine-Tuning then has to unwind, so selection is scoped to the deployed technology stack and revisited as it changes.
+**Supplemental Guidance:** This activity carries the configuration dimension of the outcome's SI-4(1) (partial) mapping by determining what the system-wide detection capability is actually looking for. Enabling every available rule set is not the goal. Signatures for platforms and protocols the program does not run produce the alert volume Signature Fine-Tuning then has to unwind, so selection is scoped to the deployed technology stack and revisited as it changes.
 
-It is event-driven because the enabled set is revised as exposure and vendor rule content change rather than on a fixed cadence, and the vendor's own signature updates flow into the engine continuously without a selection decision.
+It is event-driven because the enabled set is revised as exposure and vendor rule content change rather than on a fixed cadence. The vendor's own signature updates flow into the engine continuously without a selection decision.
 
 #### NE-3.2.4: IDPS Mode Configuration
 
@@ -2872,7 +2872,7 @@ It is event-driven because the enabled set is revised as exposure and vendor rul
 
 **Supplemental Guidance:** This activity carries the outcome's SI-4(7) (partial) mapping, since the deny disposition is what makes a signature match an automated termination of a suspicious session rather than a log entry awaiting triage.
 
-It is tagged Automate for the same reason Endpoint Detection's EDR Blocking/Enforcement Mode is, the drop-and-report decision being made by the engine at line rate in place of analyst review, which distinguishes it from the sibling capability's WAF Policy Mode, where switching a standing input-validation rule set into enforcement carries no automated-response claim. Rule sets that are noisy on first deployment stay in alert until Signature Fine-Tuning has settled them, so the promotion path from alert to deny, and any rule set deliberately left in alert, is recorded in the CMP.
+It is tagged Automate for the same reason Endpoint Detection's EDR Blocking/Enforcement Mode is, since the engine makes the drop-and-report decision at line rate in place of analyst review. This distinguishes it from the sibling capability's WAF Policy Mode, where switching a standing input-validation rule set into enforcement carries no automated-response claim. Rule sets that are noisy on first deployment stay in alert until Signature Fine-Tuning has settled them. The promotion path from alert to deny, and any rule set deliberately left in alert, is therefore recorded in the CMP.
 
 #### NE-3.2.5: Signature Fine-Tuning
 
@@ -2892,9 +2892,9 @@ It is tagged Automate for the same reason Endpoint Detection's EDR Blocking/Enfo
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the keep-it-accurate dimension of the outcome's SI-4(1) (partial) mapping, since a detection capability that floods operators with false positives stops functioning as one in practice. Suppression is scoped as narrowly as the platform allows, to the specific source, destination, or application that generates the benign match rather than to the signature globally, so that tuning does not quietly turn coverage off.
+**Supplemental Guidance:** This activity carries the keep-it-accurate dimension of the outcome's SI-4(1) (partial) mapping, since a detection capability that floods operators with false positives stops functioning as one in practice. Suppression is scoped as narrowly as the platform allows, namely to the specific source, destination, or application that generates the benign match rather than to the signature globally. That way, tuning does not quietly turn coverage off.
 
-It is not tagged Automate because deciding whether a match reflects legitimate application behavior is an engineering judgment the platform cannot make, and it is Level 2 because the mandatory detection and enforcement obligations are met by the deployment, selection, and mode activities while tuning sustains their usefulness.
+It is not tagged Automate because deciding whether a match reflects legitimate application behavior is an engineering judgment the platform cannot make. It is Level 2 because the deployment, selection, and mode activities meet the mandatory detection and enforcement obligations, while tuning sustains their usefulness.
 
 ### NE-3.3: Trusted DNS Service
 
@@ -2938,7 +2938,7 @@ It is not tagged Automate because deciding whether a match reflects legitimate a
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SC-22 (partial) mapping in both of its parts: redundant provisioning removes the single point of failure the control's fault-tolerance requirement targets, and splitting the authoritative role from the recursive role is the internal and external role separation it names, realized concretely by keeping internal-only records out of the publicly answerable zones and in the sibling Private DNS Service's private zones instead. The architecture is documented in the CMP alongside the network topology records rather than deriving a separate plan, and it is event-driven because the resolution design is revised when the estate's DNS footprint changes rather than on a fixed cadence.
+**Supplemental Guidance:** This activity carries the outcome's SC-22 (partial) mapping in both of its parts. Redundant provisioning removes the single point of failure the control's fault-tolerance requirement targets. Splitting the authoritative role from the recursive role is the internal and external role separation it names, realized concretely by keeping internal-only records out of the publicly answerable zones and in the sibling Private DNS Service's private zones instead. The architecture is documented in the CMP alongside the network topology records rather than deriving a separate plan. It is event-driven because the resolution design is revised when the estate's DNS footprint changes rather than on a fixed cadence.
 
 #### NE-3.3.2: Managed DNS Firewall Rules
 
@@ -2958,7 +2958,7 @@ It is not tagged Automate because deciding whether a match reflects legitimate a
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries no independent control citation: the threat-intelligence-fed blocking of known-malicious domains and the monitoring of what the resolver catches belong to the sibling DNS Advanced Protection outcome, and destination filtering by URL and site category at the egress boundary is Network Firewall's SC-7(8) claim, so the rule set here states the program's resolution policy without opening a control of its own.
+**Supplemental Guidance:** This activity carries no independent control citation. The threat-intelligence-fed blocking of known-malicious domains and the monitoring of what the resolver catches belong to the sibling DNS Advanced Protection outcome. Destination filtering by URL and site category at the egress boundary is Network Firewall's SC-7(8) claim. As a result, the rule set here states the program's resolution policy without opening a control of its own.
 
 SC-7(5) is not reopened either, because a recursive resolver answers from a global hierarchy by default and is constrained by policy lists rather than standing on the deny-by-default boundary posture that enhancement describes.
 
@@ -2982,7 +2982,7 @@ It is the standing rule-enforcement layer at the resolution point rather than a 
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SC-20 (partial) mapping across both parts of the control: signing each hosted zone supplies the origin authentication and integrity verification artifacts returned alongside the authoritative answer, and publishing delegation-signer records indicates the security status of child zones and enables chain-of-trust verification within the hierarchy. The zone-signing key material is governed by the Key Management Plan (KMP) rather than restated here, and it is event-driven because zones and their delegations are added, re-signed, and rolled as the program's domain footprint changes rather than on a fixed cadence.
+**Supplemental Guidance:** This activity carries the outcome's SC-20 (partial) mapping across both parts of the control. Signing each hosted zone supplies the origin authentication and integrity verification artifacts returned alongside the authoritative answer. Publishing delegation-signer records indicates the security status of child zones and enables chain-of-trust verification within the hierarchy. The Key Management Plan (KMP) governs the zone-signing key material rather than this activity restating it. It is event-driven because zones and their delegations are added, re-signed, and rolled as the program's domain footprint changes rather than on a fixed cadence.
 
 #### NE-3.3.4: Secure DNS Deployment Guidelines
 
@@ -3002,7 +3002,7 @@ It is the standing rule-enforcement layer at the resolution point rather than a 
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SC-21 (partial) mapping, the control's obligation being to request and perform data origin authentication and integrity verification on responses received from authoritative sources, which is what validation on the recursive resolver does; the base is cited because SC-21(1) was withdrawn and incorporated into it in Rev 5. The encrypted transport the standard requires is not claimed under SC-8, that obligation belonging to the Data domain's encryption outcomes, and the bypass prohibition is what keeps the SC-20 and SC-22 posture the sibling activities set from being sidestepped by a host pointed at an unapproved resolver.
+**Supplemental Guidance:** This activity carries the outcome's SC-21 (partial) mapping. The control's obligation is to request and perform data origin authentication and integrity verification on responses received from authoritative sources, which is what validation on the recursive resolver does. The base is cited because SC-21(1) was withdrawn and incorporated into it in Rev 5. The encrypted transport the standard requires is not claimed under SC-8, since that obligation belongs to the Data domain's encryption outcomes. The bypass prohibition is what keeps the SC-20 and SC-22 posture the sibling activities set from being sidestepped by a host pointed at an unapproved resolver.
 
 It is event-driven because the standard is revised as resolver capability and transport support change rather than on a fixed cadence.
 
@@ -3047,7 +3047,7 @@ It is event-driven because the standard is revised as resolver capability and tr
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the internal-zone dimension of the outcome's SC-20(2) (partial) mapping, standing up the authoritative source for the program's internal name and address resolution queries and scoping each zone to the networks entitled to it. Its applicability is narrower than the outcome's Deployment Type: managed private zones are a cloud and hybrid construct, and an enclave with no cloud platform beneath it is served by Custom DNS for Restricted Resolution instead.
+**Supplemental Guidance:** This activity carries the internal-zone dimension of the outcome's SC-20(2) (partial) mapping by standing up the authoritative source for the program's internal name and address resolution queries and scoping each zone to the networks entitled to it. Its applicability is narrower than the outcome's Deployment Type, since managed private zones are a cloud and hybrid construct and an enclave with no cloud platform beneath it is served by Custom DNS for Restricted Resolution instead.
 
 It is event-driven because zones and network links are created as internal namespaces and networks are onboarded rather than on a fixed cadence.
 
@@ -3069,7 +3069,7 @@ It is event-driven because zones and network links are created as internal names
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the private-endpoint dimension of the outcome's SC-20(2) (partial) mapping and completes, without reopening, Private Connectivity's SC-7(4) claim: that outcome provides the managed interface and removes the public path, while resolution is what actually sends a client to the endpoint instead of to an address it can no longer use, and the DNS resolution correctness Private Network Endpoint Monitoring watches for is the posture set here. Like its sibling zone activity, its applicability is narrower than the outcome's Deployment Type, private endpoints and their zones being cloud and hybrid constructs, and it is event-driven because zones are wired as endpoints are provisioned rather than on a fixed cadence.
+**Supplemental Guidance:** This activity carries the private-endpoint dimension of the outcome's SC-20(2) (partial) mapping and completes, without reopening, Private Connectivity's SC-7(4) claim. That outcome provides the managed interface and removes the public path, while resolution is what actually sends a client to the endpoint instead of to an address it can no longer use. The DNS resolution correctness that Private Network Endpoint Monitoring watches for is the posture set here. Like its sibling zone activity, its applicability is narrower than the outcome's Deployment Type because private endpoints and their zones are cloud and hybrid constructs. It is event-driven because zones are wired as endpoints are provisioned rather than on a fixed cadence.
 
 #### NE-3.4.3: Custom DNS for Restricted Resolution
 
@@ -3089,7 +3089,7 @@ It is event-driven because zones and network links are created as internal names
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SC-22 (partial) mapping as the second independent claimant of that control, scoped to an enclave with no reachable upstream: redundant local resolvers supply the fault tolerance the control requires, and internal root hints with no off-enclave path make the internal role the only role the architecture has, which is the same role separation Trusted DNS Service's Managed DNS Service Selection reaches from the opposite direction. It is what makes the Air-Gapped/Isolated and On-Premises entries in the outcome's Deployment Type meaningful, neither managed private zone activity applying there, and the architecture is documented in the CMP alongside the network topology records rather than deriving a separate plan.
+**Supplemental Guidance:** This activity carries the outcome's SC-22 (partial) mapping as the second independent claimant of that control, scoped to an enclave with no reachable upstream. Redundant local resolvers supply the fault tolerance the control requires, while internal root hints with no off-enclave path make the internal role the only role the architecture has, which is the same role separation Trusted DNS Service's Managed DNS Service Selection reaches from the opposite direction. It is what makes the Air-Gapped/Isolated and On-Premises entries in the outcome's Deployment Type meaningful, since neither managed private zone activity applies there. The architecture is documented in the CMP alongside the network topology records rather than deriving a separate plan.
 
 It is event-driven because the resolver configuration is revised as the enclave's internal namespace changes rather than on a fixed cadence.
 
@@ -3134,9 +3134,9 @@ It is event-driven because the resolver configuration is revised as the enclave'
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the mechanism dimension of the outcome's SI-4 (partial) mapping, putting a detection decision in front of every query the program asks.
+**Supplemental Guidance:** This activity carries the mechanism dimension of the outcome's SI-4 (partial) mapping by putting a detection decision in front of every query the program asks.
 
-It is tagged Automate, unlike the sibling Trusted DNS Service's Managed DNS Firewall Rules, because the feed adds and retires malicious domains continuously without a human curating the list, replacing the manual blocklist maintenance that hand-authored resolution policy would otherwise require; the hand-authored policy remains that activity's, and this one layers threat intelligence over it. Sinkholing rather than returning a bare failure is what makes a blocked attempt investigable, since the querying host, the domain, and the time are all preserved. Newly-registered-domain blocking is the category most likely to catch legitimate business destinations, so the exception path for releasing one, and every exception granted, is recorded in the CMP alongside the resolution policy.
+It is tagged Automate, unlike the sibling Trusted DNS Service's Managed DNS Firewall Rules, because the feed adds and retires malicious domains continuously without a human curating the list, which replaces the manual blocklist maintenance that hand-authored resolution policy would otherwise require. The hand-authored policy remains that activity's, and this one layers threat intelligence over it. Sinkholing rather than returning a bare failure is what makes a blocked attempt investigable, since the querying host, the domain, and the time are all preserved. Newly-registered-domain blocking is the category most likely to catch legitimate business destinations, so the exception path for releasing one, and every exception granted, is recorded in the CMP alongside the resolution policy.
 
 #### NE-3.5.2: Malicious DNS Activity Monitoring
 
@@ -3156,9 +3156,9 @@ It is tagged Automate, unlike the sibling Trusted DNS Service's Managed DNS Fire
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SI-4(18) (partial) mapping, the resolver being the interior point the enhancement asks an organization to analyze and DNS tunneling being the covert exfiltration channel it names; it is the query-telemetry and malicious-activity detection that both Trusted DNS Service and Private DNS Service declined in favor of this outcome.
+**Supplemental Guidance:** This activity carries the outcome's SI-4(18) (partial) mapping, because the resolver is the interior point the enhancement asks an organization to analyze and DNS tunneling is the covert exfiltration channel it names. It is the query-telemetry and malicious-activity detection that both Trusted DNS Service and Private DNS Service declined in favor of this outcome.
 
-It is tagged Automate because behavioral analysis of a query stream at production volume is tool-driven by necessity, no manual log review reaching it. Detections are delivered into the Centralized Network Telemetry and Analytics Platform that the sibling Network Telemetry and Security Posture Visualization outcome established, joining the correlated view the sibling IDPS outcome's SI-4(1) claim maintains, and their triage and response belong to the Operate pillar rather than being performed here. A detection that fires on legitimate high-cardinality behavior, content delivery and telemetry services being the usual sources, is suppressed to the specific parent domain rather than to the technique.
+It is tagged Automate because behavioral analysis of a query stream at production volume is tool-driven by necessity, since no manual log review reaches it. Detections are delivered into the Centralized Network Telemetry and Analytics Platform that the sibling Network Telemetry and Security Posture Visualization outcome established, where they join the correlated view the sibling IDPS outcome's SI-4(1) claim maintains. Their triage and response belong to the Operate pillar rather than being performed here. A detection that fires on legitimate high-cardinality behavior, such as content delivery and telemetry services, is suppressed to the specific parent domain rather than to the technique.
 
 #### NE-3.5.3: Dangling DNS Records Detection
 
@@ -3178,9 +3178,9 @@ It is tagged Automate because behavioral analysis of a query stream at productio
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the attack-surface dimension of the outcome's SI-4 (partial) mapping and opens no inventory control of its own: a record left pointing at a released storage account, load balancer, or platform endpoint is the residue of an incomplete decommissioning, so findings are routed into Device and Infrastructure's Resource Decommissioning Governance for disposition under the CM-8 (partial) claim that outcome already holds, exactly as Orphaned Resource Detection routes its own findings into Secure Decommissioning Procedures. What makes the exposure serious is that the released target is usually re-claimable by anyone: whoever next allocates that name in the provider's namespace inherits the program's subdomain and can serve content, receive credentials, or obtain a certificate under it.
+**Supplemental Guidance:** This activity carries the attack-surface dimension of the outcome's SI-4 (partial) mapping and opens no inventory control of its own. A record left pointing at a released storage account, load balancer, or platform endpoint is the residue of an incomplete decommissioning. Findings are therefore routed into Device and Infrastructure's Resource Decommissioning Governance for disposition under the CM-8 (partial) claim that outcome already holds, exactly as Orphaned Resource Detection routes its own findings into Secure Decommissioning Procedures. The exposure is serious because the released target is usually re-claimable by anyone, so whoever next allocates that name in the provider's namespace inherits the program's subdomain and can serve content, receive credentials, or obtain a certificate under it.
 
-It is tagged Automate because reconciling a zone's records against live resource state is enumeration no operator performs by hand, and it is Level 2 because the mandatory detection obligations are met by the threat-protection and monitoring activities while this reconciliation removes an exposure rather than independently gating ATO.
+It is tagged Automate because reconciling a zone's records against live resource state is enumeration no operator performs by hand. It is Level 2 because the threat-protection and monitoring activities meet the mandatory detection obligations, while this reconciliation removes an exposure rather than independently gating ATO.
 
 ### NE-3.6: Native Email Messaging Service
 
@@ -3222,9 +3222,9 @@ It is tagged Automate because reconciling a zone's records against live resource
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity opens no independent NIST Control Mapping citation of its own: standing up the platform and wiring its authentication to the identity platform inherits Identity's Single Sign on (SSO) and authentication controls rather than reopening them, and the security properties an AO would look for land in the sibling transport, authentication, and filtering activities instead.
+**Supplemental Guidance:** This activity opens no independent NIST Control Mapping citation of its own, because standing up the platform and wiring its authentication to the identity platform inherits Identity's Single Sign on (SSO) and authentication controls rather than reopening them. The security properties an AO would look for land in the sibling transport, authentication, and filtering activities instead.
 
-It is Level 1 as the floor the other four activities build on, and it is event-driven because the deployment's sizing and redundancy posture is revised as the distributed team's footprint changes rather than on a fixed cadence.
+It is Level 1 as the floor the other four activities build on. It is event-driven because the deployment's sizing and redundancy posture is revised as the distributed team's footprint changes rather than on a fixed cadence.
 
 #### NE-3.6.2: Mail Transport Encryption
 
@@ -3244,9 +3244,9 @@ It is Level 1 as the floor the other four activities build on, and it is event-d
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity is not claimed under SC-8, matching the sibling Trusted DNS Service capability's Secure DNS Deployment Guidelines: transmission confidentiality and integrity is the Data domain's TLS Encryption Enforcement outcome's claim, and this activity enacts that standard for the mail transport protocol specifically rather than reopening it.
+**Supplemental Guidance:** This activity is not claimed under SC-8, matching the sibling Trusted DNS Service capability's Secure DNS Deployment Guidelines. Transmission confidentiality and integrity is the Data domain's TLS Encryption Enforcement outcome's claim, and this activity enacts that standard for the mail transport protocol specifically rather than reopening it.
 
-It is Level 1 because unencrypted mail transport would leave message content and credentials readable in transit, and it is not tagged Automate because enforcing a transport configuration is a standing enforcement setting rather than a pipeline-integrated scan or gate.
+It is Level 1 because unencrypted mail transport would leave message content and credentials readable in transit. It is not tagged Automate because enforcing a transport configuration is a standing enforcement setting rather than a pipeline-integrated scan or gate.
 
 #### NE-3.6.3: Internal Sender Authentication (DKIM/SPF/DMARC)
 
@@ -3266,9 +3266,9 @@ It is Level 1 because unencrypted mail transport would leave message content and
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries one of the outcome's two SI-8 (partial) slices: sender authentication is the mechanism that lets the sibling Anti-Spam and Anti-Phishing Filtering activity's spam-protection decision trust or distrust a message's claimed origin, rather than filtering on content signals alone, which is why the two are cited under the same control as distinct slices of one spam-protection function. SI-8 is cited at the base because neither of its two live Rev 5 enhancements, SI-8(1) Central Management and SI-8(2) Automatic Updates, describes sender-authentication-based filtering more precisely than the base control's detect-and-act-on-unsolicited-messages intent.
+**Supplemental Guidance:** This activity carries one of the outcome's two SI-8 (partial) slices. Sender authentication is the mechanism that lets the sibling Anti-Spam and Anti-Phishing Filtering activity's spam-protection decision trust or distrust a message's claimed origin rather than filtering on content signals alone, which is why the two are cited under the same control as distinct slices of one spam-protection function. SI-8 is cited at the base because neither of its two live Rev 5 enhancements, SI-8(1) Central Management and SI-8(2) Automatic Updates, describes sender-authentication-based filtering more precisely than the base control's detect-and-act-on-unsolicited-messages intent.
 
-It is event-driven because the DMARC policy is tightened from monitor to quarantine to reject as sender coverage is verified through aggregate reports rather than on a fixed cadence, and the interim monitor-mode period, along with the record of when enforcement was reached, is recorded in the CMP.
+It is event-driven because the DMARC policy is tightened from monitor to quarantine to reject as sender coverage is verified through aggregate reports rather than on a fixed cadence. The interim monitor-mode period, along with the record of when enforcement was reached, is recorded in the CMP.
 
 #### NE-3.6.4: Anti-Spam and Anti-Phishing Filtering
 
@@ -3288,9 +3288,9 @@ It is event-driven because the DMARC policy is tightened from monitor to quarant
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's other SI-8 (partial) slice, the content- and reputation-based half of the spam-protection function the sibling Internal Sender Authentication (DKIM/SPF/DMARC) activity's sender-trust signal feeds into.
+**Supplemental Guidance:** This activity carries the outcome's other SI-8 (partial) slice, namely the content- and reputation-based half of the spam-protection function that the sibling Internal Sender Authentication (DKIM/SPF/DMARC) activity's sender-trust signal feeds into.
 
-It is tagged Automate because the filtering engine's reputation and content-classification models update continuously without a human curating each rule, the same reasoning the sibling capability's Managed DNS Threat Protection carries for its own threat-intelligence feed. Messages this activity blocks or quarantines feed the Manage pillar's Security Awareness and Training Program as real-world phishing samples rather than being discarded once actioned.
+It is tagged Automate because the filtering engine's reputation and content-classification models update continuously without a human curating each rule, which is the same reasoning the sibling capability's Managed DNS Threat Protection carries for its own threat-intelligence feed. Messages this activity blocks or quarantines feed the Manage pillar's Security Awareness and Training Program as real-world phishing samples rather than being discarded once actioned.
 
 #### NE-3.6.5: Attachment and Content Malware Scanning
 
@@ -3310,7 +3310,7 @@ It is tagged Automate because the filtering engine's reputation and content-clas
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SI-3 (partial) mapping, a second independent claim of that control disjoint from Device and Infrastructure's Malicious Code Protection: that outcome blocks malicious code at on-device execution across the endpoint and compute fleet, while this activity inspects attachment content at the mail transfer point before a message is ever delivered to a host, a pre-delivery content-layer scan rather than an on-execution device-layer block. SI-3 is cited at the base for the same reason Malicious Code Protection's own claim is, none of its Rev 5 enhancements describing attachment scanning at a messaging gateway more precisely than the base control's malicious-code-protection intent.
+**Supplemental Guidance:** This activity carries the outcome's SI-3 (partial) mapping, a second independent claim of that control disjoint from Device and Infrastructure's Malicious Code Protection. That outcome blocks malicious code at on-device execution across the endpoint and compute fleet, while this activity inspects attachment content at the mail transfer point before a message is ever delivered to a host. In other words, it is a pre-delivery content-layer scan rather than an on-execution device-layer block. SI-3 is cited at the base for the same reason Malicious Code Protection's own claim is, since none of its Rev 5 enhancements describes attachment scanning at a messaging gateway more precisely than the base control's malicious-code-protection intent.
 
 It is not tagged Automate, matching every activity in the sibling Malicious Code Protection outcome, because it is an ongoing content-inspection service rather than a pipeline-integrated gate that replaces a manual review step.
 
@@ -3356,9 +3356,9 @@ It is not tagged Automate, matching every activity in the sibling Malicious Code
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the discoverable-information half of the outcome's RA-5(4) (full) mapping, determining what the system exposes to an observer who holds no credentials and no inventory. Attribution is the hard part rather than the scanning: an asset registered under a program domain, presenting a certificate naming one, or sitting in an address block the program was allocated is the program's whether or not anyone recorded it, and the reconciliation against the authoritative inventory is what turns a list of hosts into a list of unaccounted-for exposures. Findings that resolve to an unrecorded component are fed into the CM-8(3) discovery process Asset Inventory and Discovery (Asset Management) holds jointly, and findings that resolve to a resource which should already have been retired go to Resource Decommissioning Governance, in the same way Dangling DNS Records Detection routes its own; no inventory control is re-claimed here.
+**Supplemental Guidance:** This activity carries the discoverable-information half of the outcome's RA-5(4) (full) mapping by determining what the system exposes to an observer who holds no credentials and no inventory. Attribution rather than scanning is the hard part. An asset registered under a program domain, presenting a certificate naming one, or sitting in an address block the program was allocated is the program's whether or not anyone recorded it, and the reconciliation against the authoritative inventory is what turns a list of hosts into a list of unaccounted-for exposures. Findings that resolve to an unrecorded component are fed into the CM-8(3) discovery process that Asset Inventory and Discovery (Asset Management) holds jointly. Findings that resolve to a resource which should already have been retired go to Resource Decommissioning Governance, in the same way Dangling DNS Records Detection routes its own, and no inventory control is re-claimed here.
 
-It is tagged Automate because outside-in enumeration at internet scale is tool-driven by necessity, and it is Level 2 because the mandatory inventory obligation is met by Asset Management while this view corrects it from a position that inventory cannot occupy.
+It is tagged Automate because outside-in enumeration at internet scale is tool-driven by necessity. It is Level 2 because Asset Management meets the mandatory inventory obligation, while this view corrects it from a position that inventory cannot occupy.
 
 #### NE-3.7.2: Shadow IT and Unsanctioned Cloud Resource Discovery
 
@@ -3378,9 +3378,9 @@ It is tagged Automate because outside-in enumeration at internet scale is tool-d
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity contributes to the discoverable-information half of the outcome's RA-5(4) (full) mapping and is scoped to infrastructure specifically, which is what separates it from SaaS Application Discovery and Security Posture Management (CASB) in the Identity domain's Third-Party Application and SaaS Access Governance: that activity discovers which applications the program's own identities sign in to, working inward from identity and traffic telemetry, while this one finds compute and storage the program is paying for or is attributable for that no provisioning workflow ever touched, working inward from the outside. The two are complementary views of the same shadow-IT problem, and a resource found here is expected to appear in neither the inventory nor the identity telemetry, which is precisely why an external vantage point is needed to see it. Disposition is not this activity's to perform: a resource brought under governance enters through Secure Resource Provisioning (Asset Lifecycle) and Resource Tagging and Ownership Strategy (Asset Management), and one that should not exist goes to Secure Decommissioning Procedures, so neither CM-8 claim in that domain is reopened.
+**Supplemental Guidance:** This activity contributes to the discoverable-information half of the outcome's RA-5(4) (full) mapping and is scoped to infrastructure specifically. That scope separates it from SaaS Application Discovery and Security Posture Management (CASB) in the Identity domain's Third-Party Application and SaaS Access Governance. That activity discovers which applications the program's own identities sign in to, working inward from identity and traffic telemetry, while this one works inward from the outside to find compute and storage that the program is paying for or is attributable for and that no provisioning workflow ever touched. The two are complementary views of the same shadow-IT problem. A resource found here is expected to appear in neither the inventory nor the identity telemetry, which is precisely why an external vantage point is needed to see it. Disposition is not this activity's to perform. A resource brought under governance enters through Secure Resource Provisioning (Asset Lifecycle) and Resource Tagging and Ownership Strategy (Asset Management), and one that should not exist goes to Secure Decommissioning Procedures, so neither CM-8 claim in that domain is reopened.
 
-It is tagged Automate because the discovery runs continuously against provider and internet-wide data rather than through a periodic manual audit, and it is Level 2 for the same reason as its sibling discovery activity.
+It is tagged Automate because the discovery runs continuously against provider and internet-wide data rather than through a periodic manual audit. It is Level 2 for the same reason as its sibling discovery activity.
 
 #### NE-3.7.3: Leaked Credential and Exposed Secret Monitoring
 
@@ -3400,9 +3400,9 @@ It is tagged Automate because the discovery runs continuously against provider a
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's AU-13 (partial) and AU-13(1) (partial) mappings, the base for monitoring the open-source and public information sites where unauthorized disclosure shows up and the enhancement for the automated mechanisms that determine whether the program's information is among what has been disclosed. The heading's qualifier is a permanent scope boundary against the Identity domain's Secrets Exposure Monitoring, which watches the program's own chat, ticketing, logs, object storage, and container images under its SI-4 claim: that outcome's guidance cites AU-13 by name as the control it is not claiming precisely because its surfaces are internal, and this activity is the external counterpart it was pointing at. Remediation is executed elsewhere rather than here, a leaked person-entity credential running through the Identity domain's account and authenticator controls and a leaked secret through Secrets and Credentials Protection, so no IA-5-family claim is opened.
+**Supplemental Guidance:** This activity carries the outcome's AU-13 (partial) and AU-13(1) (partial) mappings. The base covers monitoring the open-source and public information sites where unauthorized disclosure shows up, while the enhancement covers the automated mechanisms that determine whether the program's information is among what has been disclosed. The heading's qualifier is a permanent scope boundary against the Identity domain's Secrets Exposure Monitoring, which watches the program's own chat, ticketing, logs, object storage, and container images under its SI-4 claim. That outcome's guidance cites AU-13 by name as the control it is not claiming precisely because its surfaces are internal, and this activity is the external counterpart it was pointing at. Remediation is executed elsewhere, so no IA-5-family claim is opened. A leaked person-entity credential runs through the Identity domain's account and authenticator controls, and a leaked secret runs through Secrets and Credentials Protection.
 
-It is tagged Automate because attribution against continuously refreshed external corpora is not work an analyst can perform by hand, and its Recurring cost is Moderate because the capability is characteristically bought as a subscription to those corpora rather than built.
+It is tagged Automate because attribution against continuously refreshed external corpora is not work an analyst can perform by hand. Its Recurring cost is Moderate because the capability is characteristically bought as a subscription to those corpora rather than built.
 
 #### NE-3.7.4: Exposure Finding Remediation Tracking
 
@@ -3422,9 +3422,9 @@ It is tagged Automate because attribution against continuously refreshed externa
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the corrective-action half of the outcome's RA-5(4) (full) mapping, the enhancement being satisfied only when what is found to be discoverable is actually acted on rather than merely catalogued. It measures against the timeframes the Vulnerability and Patch Management Plan (VPMP) already establishes rather than setting its own, so no SI-2-family claim is reopened, and an exposure that cannot be closed within them is dispositioned through Exception and Risk Acceptance Workflow (Vulnerability and Patch Management) under the RA-7 (partial) claim that activity holds.
+**Supplemental Guidance:** This activity carries the corrective-action half of the outcome's RA-5(4) (full) mapping, since the enhancement is satisfied only when what is found to be discoverable is actually acted on rather than merely catalogued. It measures against the timeframes the Vulnerability and Patch Management Plan (VPMP) already establishes rather than setting its own, so no SI-2-family claim is reopened. An exposure that cannot be closed within them is dispositioned through Exception and Risk Acceptance Workflow (Vulnerability and Patch Management) under the RA-7 (partial) claim that activity holds.
 
-It is Process rather than Technical because the work is ownership assignment and escalation over findings the sibling activities produce, and it is not tagged Automate for that reason even where the tracking is recorded in the same issue tracker the Implementation Plan uses.
+It is Process rather than Technical because the work is ownership assignment and escalation over findings the sibling activities produce. For that reason it is not tagged Automate, even where the tracking is recorded in the same issue tracker the Implementation Plan uses.
 
 ### NE-3.8: OT/Legacy Passive Monitoring
 
@@ -3467,9 +3467,9 @@ It is Process rather than Technical because the work is ownership assignment and
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the analyze-and-develop dimensions of the outcome's SI-4(13) (partial) mapping, producing the profile of common traffic and event patterns the enhancement requires before any tuning against it is possible. The observation window has to span a full operational cycle, including shift changes, batch or campaign transitions, and scheduled maintenance, because a legitimate pattern that occurs only quarterly will otherwise be learned as an anomaly and alert every time the plant runs correctly. It reuses the taps and sensors OT/Legacy Passive Protocol-Aware Discovery (Asset Management) deployed rather than placing new collection on the segments, and it is strictly read-only: nothing is queried, probed, or written, which is what makes profiling safe on equipment that active scanning can crash.
+**Supplemental Guidance:** This activity carries the analyze-and-develop dimensions of the outcome's SI-4(13) (partial) mapping by producing the profile of common traffic and event patterns the enhancement requires before any tuning against it is possible. The observation window has to span a full operational cycle, including shift changes, batch or campaign transitions, and scheduled maintenance, because a legitimate pattern that occurs only quarterly will otherwise be learned as an anomaly and alert every time the plant runs correctly. It reuses the taps and sensors that OT/Legacy Passive Protocol-Aware Discovery (Asset Management) deployed rather than placing new collection on the segments. It is also strictly read-only, so nothing is queried, probed, or written, which is what makes profiling safe on equipment that active scanning can crash.
 
-It is tagged Automate because the platform derives the profile from observed traffic at volume, replacing a manual characterization of the process network that no engineer could sustain.
+It is tagged Automate because the platform derives the profile from observed traffic at volume, which replaces a manual characterization of the process network that no engineer could sustain.
 
 #### NE-3.8.2: Anomaly Detection Rule/Model Tuning
 
@@ -3489,9 +3489,9 @@ It is tagged Automate because the platform derives the profile from observed tra
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the third part of the outcome's SI-4(13) (partial) mapping literally, the enhancement's obligation to use the traffic and event profiles in tuning the monitoring devices. It sits at Level 2 with the framework's other tuning activities, IDPS's Signature Fine-Tuning and Industrial Protocol Filtering's DPI Rule Tuning and False-Positive Management, because the control it carries lies outside the Moderate reference baseline, but it differs from them in a way worth weighing at tailoring: those refine a detection that already functions on vendor content, whereas a profile that has not been tuned into the platform produces no detection at all, so a program that relies on this detection treats the tuning as mandatory. Sensitivity is set with the control engineers who know which deviations carry process meaning, since an anomaly console that cries wolf is one operators learn to dismiss, and that dismissal is indistinguishable from having no detection.
+**Supplemental Guidance:** This activity carries the third part of the outcome's SI-4(13) (partial) mapping literally, namely the enhancement's obligation to use the traffic and event profiles in tuning the monitoring devices. It sits at Level 2 with the framework's other tuning activities, IDPS's Signature Fine-Tuning and Industrial Protocol Filtering's DPI Rule Tuning and False-Positive Management, because the control it carries lies outside the Moderate reference baseline. However, it differs from them in a way worth weighing at tailoring. Those refine a detection that already functions on vendor content, whereas a profile that has not been tuned into the platform produces no detection at all, so a program that relies on this detection treats the tuning as mandatory. Sensitivity is set with the control engineers who know which deviations carry process meaning, since operators learn to dismiss an anomaly console that cries wolf, and that dismissal is indistinguishable from having no detection.
 
-It is not tagged Automate because the judgment of what deviation matters on a given process cannot be made by the platform, and it is event-driven because tuning follows a profile revision rather than a fixed cadence.
+It is not tagged Automate because the platform cannot judge what deviation matters on a given process. It is event-driven because tuning follows a profile revision rather than a fixed cadence.
 
 #### NE-3.8.3: Anomaly Alerting and Operator Notification
 
@@ -3511,9 +3511,9 @@ It is not tagged Automate because the judgment of what deviation matters on a gi
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SI-4(5) (partial) mapping, alerting defined personnel on system-generated indications of potential compromise, an obligation that ends at the notification and asks for no response, which is why it is the right enhancement for a path that must not act. The disambiguation qualifier in the heading is literal, in the same sense as Configuration Policy Orchestration's OT Baseline Configuration Drift Detection and its Drift Alerting and Operator Notification: the anomaly routes to a person who decides the disposition, and no session is dropped, no port is shut, and no device is isolated. Alerts reach control-room operators as well as security operations because judging whether a deviation reflects an intrusion or an unrecorded process adjustment requires knowledge of the process that a security analyst alone does not hold.
+**Supplemental Guidance:** This activity carries the outcome's SI-4(5) (partial) mapping by alerting defined personnel on system-generated indications of potential compromise. That obligation ends at the notification and asks for no response, which is why it is the right enhancement for a path that must not act. The disambiguation qualifier in the heading is literal, in the same sense as Configuration Policy Orchestration's OT Baseline Configuration Drift Detection and its Drift Alerting and Operator Notification. The anomaly routes to a person who decides the disposition, and no session is dropped, no port is shut, and no device is isolated. Alerts reach control-room operators as well as security operations, because judging whether a deviation reflects an intrusion or an unrecorded process adjustment requires knowledge of the process that a security analyst alone does not hold.
 
-It is tagged Automate for the comparison and alert generation that replaces manual review of the traffic, never for a response, the same distinction the endpoint-side OT drift alerting draws.
+It is tagged Automate for the comparison and alert generation that replaces manual review of the traffic, never for a response, which is the same distinction the endpoint-side OT drift alerting draws.
 
 #### NE-3.8.4: Baseline Re-Profiling After Authorized Change
 
@@ -3533,7 +3533,7 @@ It is tagged Automate for the comparison and alert generation that replaces manu
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the re-development dimension of the outcome's SI-4(13) (partial) mapping, keeping the profile representative of the process it describes as that process legitimately changes. The trigger matters as much as the work: re-profiling runs from an approved change record produced by the CMP-governed change process, never from alert noise alone, because a profile rebuilt to quiet an unexplained anomaly would silently absorb an intrusion into the definition of normal. It is a defined step of an authorized change rather than a periodic exercise, which is why it is event-driven, and it is Level 2 because the mandatory profiling, tuning, and alerting obligations are met by the sibling activities while re-profiling sustains their accuracy over the life of the plant.
+**Supplemental Guidance:** This activity carries the re-development dimension of the outcome's SI-4(13) (partial) mapping by keeping the profile representative of the process it describes as that process legitimately changes. The trigger matters as much as the work. Re-profiling runs from an approved change record produced by the CMP-governed change process, never from alert noise alone, because a profile rebuilt to quiet an unexplained anomaly would silently absorb an intrusion into the definition of normal. It is a defined step of an authorized change rather than a periodic exercise, which is why it is event-driven. It is Level 2 because the sibling activities meet the mandatory profiling, tuning, and alerting obligations, while re-profiling sustains their accuracy over the life of the plant.
 
 ### NE-3.9: GNSS/PNT Spoofing and Jamming Detection
 
@@ -3576,9 +3576,9 @@ It is tagged Automate for the comparison and alert generation that replaces manu
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the profile-and-tune dimensions of the outcome's SI-4(13) (partial) mapping for the GNSS receiver-output data class, the same two dimensions OT/Legacy Passive Monitoring's Passive Network Baseline Profiling and Anomaly Detection Rule/Model Tuning carry for OT process-network traffic. It reads only what the receiver already reports through its standard status and quality interface rather than probing or reconfiguring the receiver, which is what keeps this activity inside cybersecurity detection rather than crossing into receiver firmware or RF engineering.
+**Supplemental Guidance:** This activity carries the profile-and-tune dimensions of the outcome's SI-4(13) (partial) mapping for the GNSS receiver-output data class, which are the same two dimensions OT/Legacy Passive Monitoring's Passive Network Baseline Profiling and Anomaly Detection Rule/Model Tuning carry for OT process-network traffic. It reads only what the receiver already reports through its standard status and quality interface rather than probing or reconfiguring the receiver, which keeps this activity inside cybersecurity detection rather than crossing into receiver firmware or RF engineering.
 
-It is tagged Automate because the platform derives and tunes the profile from observed telemetry at a rate no analyst could sustain by hand. Level of Effort is High and Time Estimation is Medium-term because standing up profiling across a fleet of platforms and their varied receiver models is a build spanning the platforms' telemetry architecture and a new anomaly-detection capability, matching the effort OT/Legacy Passive Monitoring's own baseline-profiling activity carries for the same reason.
+It is tagged Automate because the platform derives and tunes the profile from observed telemetry at a rate no analyst could sustain by hand. Level of Effort is High and Time Estimation is Medium-term because standing up profiling across a fleet of platforms and their varied receiver models is a build spanning the platforms' telemetry architecture and a new anomaly-detection capability. This matches the effort OT/Legacy Passive Monitoring's own baseline-profiling activity carries for the same reason.
 
 #### NE-3.9.2: Cross-Source PNT Consistency Validation
 
@@ -3598,7 +3598,7 @@ It is tagged Automate because the platform derives and tunes the profile from ob
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the second, disjoint slice of the outcome's SI-4(13) (partial) mapping, applying the same profile-and-tune mechanism to cross-sensor consistency rather than to the GNSS receiver's own reported metrics. It is Level 2 rather than the Level 1 the sibling profiling activity carries because it depends on the platform carrying an independent reference sensor in the first place, a design decision belonging to the platform's own systems engineering rather than to this outcome, whereas signal profiling is achievable on any GNSS-dependent platform from the receiver's own output alone and is therefore the mandatory floor. This activity is a consistency check against an existing sensor's output, not the sensor fusion or navigation algorithm itself: the tolerance it flags against is read from the platform's own published navigation error model rather than derived here, and building or tuning that model is the same systems-engineering territory the outcome's Supplemental Guidance declines. The DOT's Report on PNT Backup and Complementary Capabilities to GPS and DHS/CISA PNT guidance inform the independent-reference concept this activity applies as a detection technique.
+**Supplemental Guidance:** This activity carries the second, disjoint slice of the outcome's SI-4(13) (partial) mapping by applying the same profile-and-tune mechanism to cross-sensor consistency rather than to the GNSS receiver's own reported metrics. It is Level 2 rather than the Level 1 the sibling profiling activity carries because it depends on the platform carrying an independent reference sensor in the first place, which is a design decision belonging to the platform's own systems engineering rather than to this outcome. Signal profiling, on the other hand, is achievable on any GNSS-dependent platform from the receiver's own output alone and is therefore the mandatory floor. This activity is a consistency check against an existing sensor's output, not the sensor fusion or navigation algorithm itself. The tolerance it flags against is read from the platform's own published navigation error model rather than derived here, and building or tuning that model is the same systems-engineering territory the outcome's Supplemental Guidance declines. The DOT's Report on PNT Backup and Complementary Capabilities to GPS and DHS/CISA PNT guidance inform the independent-reference concept this activity applies as a detection technique.
 
 #### NE-3.9.3: Spoofing/Jamming Alerting and Operator Notification
 
@@ -3618,7 +3618,7 @@ It is tagged Automate because the platform derives and tunes the profile from ob
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SI-4(5) (partial) mapping, alerting defined personnel on an indication of potential compromise and stopping there, which is why it is the right enhancement for a path that must not act. The heading's qualifier is literal, in the same sense as OT/Legacy Passive Monitoring's Anomaly Alerting and Operator Notification: the alert routes to a person, and to the platform's own contingency system if one is integrated, and no command is issued to the receiver, the antenna, or the navigation system.
+**Supplemental Guidance:** This activity carries the outcome's SI-4(5) (partial) mapping by alerting defined personnel on an indication of potential compromise and stopping there, which is why it is the right enhancement for a path that must not act. The heading's qualifier is literal, in the same sense as OT/Legacy Passive Monitoring's Anomaly Alerting and Operator Notification. The alert routes to a person, and to the platform's own contingency system if one is integrated, while no command is issued to the receiver, the antenna, or the navigation system.
 
-It is tagged Automate for the comparison and alert generation that replaces manual review of receiver and cross-source telemetry, never for a response, the same distinction every human-in-the-loop alerting activity in this framework draws. What the alert triggers downstream, whether a platform enters a defined degraded-navigation mode or an operator makes the call manually, is the platform's own contingency logic and is outside what this activity builds; where a program's platform implements that mechanism, its readiness is validated the way the Artificial Intelligence domain's Rollback/Kill-Switch Readiness Check validates its own kill switch, a cross-reference worth making at tailoring time rather than a mechanism this activity re-implements.
+It is tagged Automate for the comparison and alert generation that replaces manual review of receiver and cross-source telemetry, never for a response, which is the same distinction every human-in-the-loop alerting activity in this framework draws. What the alert triggers downstream, whether a platform enters a defined degraded-navigation mode or an operator makes the call manually, is the platform's own contingency logic and is outside what this activity builds. Where a program's platform implements that mechanism, its readiness is validated the way the Artificial Intelligence domain's Rollback/Kill-Switch Readiness Check validates its own kill switch. That cross-reference is worth making at tailoring time rather than being a mechanism this activity re-implements.
 

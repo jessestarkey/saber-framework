@@ -46,7 +46,7 @@ Everything the rest of this domain does at speed rests on decisions made slowly 
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the core of the outcome's IR-4 (partial) mapping, the procedures being what a handling capability is demonstrated through. Scope the set by what the environment produces rather than by an exhaustive taxonomy: a compromised access key, an exposed storage container, an unauthorized compute workload, and a control-plane privilege escalation each earn a runbook, while a catalog covering every conceivable incident ages into a document nobody trusts.
+**Supplemental Guidance:** This activity carries the core of the outcome's IR-4 (partial) mapping, since the procedures are how a handling capability is demonstrated. Scope the set by what the environment produces rather than by an exhaustive taxonomy. For example, a compromised access key, an exposed storage container, an unauthorized compute workload, and a control-plane privilege escalation each earn a runbook, while a catalog covering every conceivable incident ages into a document nobody trusts.
 
 Each runbook names the account, role, and permission a responder needs to execute it, because finding out mid-incident that the engineer on call cannot perform the containment step is a preparation failure rather than a response one.
 
@@ -68,9 +68,9 @@ Each runbook names the account, role, and permission a responder needs to execut
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the remainder of the outcome's IR-4 (partial) mapping, supplying the tooling half of the handling capability whose procedural half the runbooks describe. The boundary against the Detection domain's Platform-Native Threat Detection is deliberate and narrow: that outcome turns the provider's detection service on and tunes what it reports, while this one connects what it reports to the procedure that acts on it, which is why no SI-4 claim is reopened.
+**Supplemental Guidance:** This activity carries the remainder of the outcome's IR-4 (partial) mapping, supplying the tooling half of the handling capability whose procedural half the runbooks describe. The boundary against the Detection domain's Platform-Native Threat Detection is deliberate and narrow, since that outcome turns the provider's detection service on and tunes what it reports, while this one connects what it reports to the procedure that acts on it, which is why no SI-4 claim is reopened.
 
-It is not tagged Automate, the framework excluding generic integration and configuration work from the discipline regardless of what the connected platform then does on its own, and it is Level 2 because a program whose responders open each provider console directly still satisfies the mandatory handling obligation, only more slowly and with more room for a missed step.
+It is not tagged Automate, since the framework excludes generic integration and configuration work from the discipline regardless of what the connected platform then does on its own. It is Level 2 because a program whose responders open each provider console directly still satisfies the mandatory handling obligation, only more slowly and with more room for a missed step.
 
 #### RS-1.1.3: AI/ML Incident Runbook Development
 
@@ -90,13 +90,13 @@ It is not tagged Automate, the framework excluding generic integration and confi
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries a further slice of the outcome's IR-4 (partial) mapping, the same platform-specific-procedure dimension its sibling Cloud Platform-Native Incident Response Runbook Development activity carries, split by platform class rather than by phase: that activity's platform is a cloud provider's console and API, and this activity's platform is the AI/ML serving stack the Artificial Intelligence domain fields.
+**Supplemental Guidance:** This activity carries a further slice of the outcome's IR-4 (partial) mapping. It covers the same platform-specific-procedure dimension its sibling Cloud Platform-Native Incident Response Runbook Development activity carries, split by platform class rather than by phase, since that activity's platform is a cloud provider's console and API, while this activity's platform is the AI/ML serving stack the Artificial Intelligence domain fields.
 
-A model does not contain the same way a host does: quarantining a compromised host denies an adversary a foothold, while a poisoned or jailbroken model is still answering requests correctly for every caller it has not yet failed, which is why the containment action a runbook here calls for is ordinarily the Artificial Intelligence domain's Rollback/Kill-Switch Mechanism rather than a network isolation action this domain's Automated Containment and Isolation Procedures outcome would invoke for a host. Each runbook names which of the two the failure mode calls for, and a failure mode that calls for neither, an agentic action taken against an external system with irreversible effect, names the compensating action instead, revoking the agent's delegated credential through the Identity domain's AI Agent Identities mechanisms.
+A model does not contain the same way a host does, because quarantining a compromised host denies an adversary a foothold, while a poisoned or jailbroken model is still answering requests correctly for every caller it has not yet failed. Thus, the containment action a runbook here calls for is ordinarily the Artificial Intelligence domain's Rollback/Kill-Switch Mechanism. It is not the network isolation action this domain's Automated Containment and Isolation Procedures outcome would invoke for a host. Each runbook names which of the two the failure mode calls for. A failure mode that calls for neither, such as an agentic action taken against an external system with irreversible effect, names the compensating action instead, namely revoking the agent's delegated credential through the Identity domain's AI Agent Identities mechanisms.
 
-The three agentic-specific failure modes each resolve to a different mechanism rather than one shared response. Agentic scope violation and unauthorized tool-call chaining, an action sequence that reaches a prohibited outcome no single call in it would reach alone, both name Agent Tool/API Access Scoping's reachable-set revocation and Agentic Session Timeout and Forced Termination's forced suspension as the immediate containment, with the action-by-action record the Detection domain's Agentic AI Tool-Call and Action Logging (Application/API Logging) maintains as the investigation's starting point rather than a reconstruction pieced together after the fact. High-risk-action approval gate bypass, an agent action that reached execution without the human confirmation High-Risk Action Human Approval Gate or Provenance-Gated Escalation to Human Approval should have required, is an integrity failure in the gate itself rather than in the agent's task, and its runbook names disabling the affected agent's task-scoped credential issuance pending a review of why the gate did not fire, distinct from the ordinary credential revocation the other two failure modes call for.
+The three agentic-specific failure modes each resolve to a different mechanism rather than one shared response. Agentic scope violation is the first. Unauthorized tool-call chaining is the second, meaning an action sequence that reaches a prohibited outcome no single call in it would reach alone. Both name Agent Tool/API Access Scoping's reachable-set revocation and Agentic Session Timeout and Forced Termination's forced suspension as the immediate containment. The investigation starts from the action-by-action record the Detection domain's Agentic AI Tool-Call and Action Logging (Application/API Logging) maintains, rather than from a reconstruction pieced together after the fact. High-risk-action approval gate bypass is the third, where an agent action reached execution without the human confirmation that High-Risk Action Human Approval Gate or Provenance-Gated Escalation to Human Approval should have required. This is an integrity failure in the gate itself rather than in the agent's task, so its runbook names disabling the affected agent's task-scoped credential issuance pending a review of why the gate did not fire, which is distinct from the ordinary credential revocation the other two failure modes call for.
 
-The model registry consultation is what the sibling Automated Context/Asset Enrichment activity performs generically for any asset; naming it here is a reminder that the field it reads for an AI incident is populated by the Artificial Intelligence domain's model inventory rather than by the general asset inventory Endpoint Response and Vulnerability and Patch Management maintain, so an incident against a fine-tuned or self-hosted model resolves to every serving deployment of that version rather than to the one endpoint that happened to raise the alert.
+The model registry consultation is what the sibling Automated Context/Asset Enrichment activity performs generically for any asset. Naming it here is a reminder that, for an AI incident, the field it reads is populated by the Artificial Intelligence domain's model inventory. It is not populated by the general asset inventory Endpoint Response and Vulnerability and Patch Management maintain. As a result, an incident against a fine-tuned or self-hosted model resolves to every serving deployment of that version rather than to the one endpoint that happened to raise the alert.
 
 ### RS-1.2: Incident Response Team Structure and Training
 
@@ -138,13 +138,13 @@ The model registry consultation is what the sibling Automated Context/Asset Enri
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's IR-4(11) (full) mapping, and the enhancement is what makes it a control obligation rather than the uncited organizational scaffolding it would otherwise be.
+**Supplemental Guidance:** This activity carries the outcome's IR-4(11) (full) mapping. The enhancement is what makes it a control obligation rather than the uncited organizational scaffolding it would otherwise be.
 
-The deployability the enhancement asks for is worth reading literally in a program whose facilities are access-controlled: a responder who cannot be admitted to the facility holding the affected system is not deployable to it within any time period, so coverage is planned per facility and per enclave rather than as one roster.
+The deployability the enhancement asks for is worth reading literally in a program whose facilities are access-controlled, since a responder who cannot be admitted to the facility holding the affected system is not deployable to it within any time period. Therefore, coverage is planned per facility and per enclave rather than as one roster.
 
-Authority is the part most often left implicit and the part an incident tests first, since the decision to isolate a production system or to notify outside the program is made under time pressure by whoever is present, and is defensible afterward only if it was assigned in advance.
+Authority is the part most often left implicit and the part an incident tests first, since the decision to isolate a production system or to notify outside the program is made under time pressure by whoever is present, and it is defensible afterward only if it was assigned in advance.
 
-IR-4(14) is not claimed, a standing security operations center being an organizational construct broader than the team named here, and IR-8 is left to the domain's Incident Response Plan (IRP) outcome, which records this structure as one of the plan elements that control enumerates.
+IR-4(14) is not claimed, because a standing security operations center is an organizational construct broader than the team named here. IR-8 is left to the domain's Incident Response Plan (IRP) outcome, which records this structure as one of the plan elements that control enumerates.
 
 #### RS-1.2.2: Develop Team Training
 
@@ -164,11 +164,11 @@ IR-4(14) is not claimed, a standing security operations center being an organiza
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's IR-2 (full) mapping across all four of the control's dimensions, the before-assuming-the-role condition being the one programs most often miss, since a responder added to the rotation between annual cycles otherwise waits up to a year for training the control expects within days.
+**Supplemental Guidance:** This activity carries the outcome's IR-2 (full) mapping across all four of the control's dimensions. The before-assuming-the-role condition is the one programs most often miss, since a responder added to the rotation between annual cycles otherwise waits up to a year for training the control expects within days.
 
-Training written against the program's own runbooks, log locations, and reporting deadlines is what separates this from the general awareness curriculum, and it is the reason the material has to be revised whenever the sibling Incident Response Development outcome revises a runbook.
+Training written against the program's own runbooks, log locations, and reporting deadlines is what separates this from the general awareness curriculum, and it is also the reason the material has to be revised whenever the sibling Incident Response Development outcome revises a runbook.
 
-IR-2(1) is not claimed here, the simulated events it names being delivered through the sibling Incident Response Plan Testing and Exercises outcome under IR-3, and IR-2(2) is not claimed either, an automated training environment being tooling a program of this scale is unlikely to have tailored in; IR-2(3) concerns breach of personally identifiable information and belongs with the Manage pillar's Privacy Compliance capability.
+IR-2(1) is not claimed here, since the simulated events it names are delivered through the sibling Incident Response Plan Testing and Exercises outcome under IR-3. IR-2(2) is not claimed either, because an automated training environment is tooling a program of this scale is unlikely to have tailored in. IR-2(3) concerns breach of personally identifiable information and belongs with the Manage pillar's Privacy Compliance capability.
 
 #### RS-1.2.3: AI Incident Escalation Path and Model Owner Accountability
 
@@ -188,11 +188,11 @@ IR-2(1) is not claimed here, the simulated events it names being delivered throu
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries no independent citation, elaborating for the AI-specific population the escalation path and decision-authority content the sibling Organize Team Structure activity already names generically under the outcome's IR-4(11) (full) mapping; what it adds is the model owner as a named role the general structure does not itself enumerate and the AI/ML Governance Review Board as the escalation destination that board's own charter, held by the Manage pillar's Governance domain, does not state from the incident-response side.
+**Supplemental Guidance:** This activity carries no independent citation. It elaborates, for the AI-specific population, the escalation path and decision-authority content the sibling Organize Team Structure activity already names generically under the outcome's IR-4(11) (full) mapping. It adds two things. First, it names the model owner as a role the general structure does not itself enumerate. Second, it names the AI/ML Governance Review Board as the escalation destination, which that board's own charter, held by the Manage pillar's Governance domain, does not state from the incident-response side.
 
-Routing to the governance board rather than to the response team's own leadership is the substantive difference from the sibling activity: an AI incident routinely raises a disposition question, whether a model is retired, retrained, or fielded with a narrowed use case, that sits with the body holding that authority rather than with the incident commander, whose authority ends at containment and eradication.
+Routing to the governance board rather than to the response team's own leadership is the substantive difference from the sibling activity. An AI incident routinely raises a disposition question, such as whether a model is retired, retrained, or fielded with a narrowed use case, which sits with the body holding that authority rather than with the incident commander, whose authority ends at containment and eradication.
 
-External reporting triggers specific to an AI incident are recorded here rather than folded into the sibling capability's Regulatory/AO Incident Reporting Workflow and Timelines activity, since the AO's expectations for an AI failure mode are a determination the AI/ML Governance Review Board carries to the AO rather than a reporting deadline discovered independently.
+External reporting triggers specific to an AI incident are recorded here rather than folded into the sibling capability's Regulatory/AO Incident Reporting Workflow and Timelines activity, because the AO's expectations for an AI failure mode are a determination the AI/ML Governance Review Board carries to the AO rather than a reporting deadline discovered independently.
 
 #### RS-1.2.4: Response Capability Resourcing and Management Support
 
@@ -212,11 +212,11 @@ External reporting triggers specific to an AI incident are recorded here rather 
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries no independent citation, existing to make the determination IR-8a's resources and management support element asks the plan to state; the base IR-8 obligation is carried in full by the domain's Incident Response Plan (IRP) outcome, which authors the plan and draws this activity in as one of its sources the same way it draws in the sibling Organize Team Structure activity for the plan's structural element.
+**Supplemental Guidance:** This activity carries no independent citation, existing to make the determination IR-8a's resources and management support element asks the plan to state. The base IR-8 obligation is carried in full by the domain's Incident Response Plan (IRP) outcome. That outcome authors the plan and draws this activity in as one of its sources, the same way it draws in the sibling Organize Team Structure activity for the plan's structural element.
 
-The staffing level and on-call coverage capacity are set against the roster the sibling Organize Team Structure activity's coverage commitment requires and the cadence the sibling Develop Team Training activity repeats training on, rather than determined independently, and the same determination states the tooling and platform budget the team's runbooks and detection dependencies assume are funded.
+The staffing level and on-call coverage capacity are not determined independently. Instead, they are set against the roster the sibling Organize Team Structure activity's coverage commitment requires and the cadence the sibling Develop Team Training activity repeats training on. The same determination states the tooling and platform budget that the team's runbooks and detection dependencies assume is funded.
 
-Management's endorsement is captured as a standing commitment revisited on the outcome's review cycle rather than a one-time approval, since a response capability funded once and never revisited is the gap an assessor finds when the roster the IRP describes has grown past the budget that was last approved for it.
+Management's endorsement is captured as a standing commitment revisited on the outcome's review cycle rather than a one-time approval, since a response capability funded once and never revisited is the gap an assessor finds when the roster the IRP describes has grown past the budget last approved for it.
 
 ### RS-1.3: Incident Response Plan Testing and Exercises
 
@@ -260,13 +260,13 @@ Management's endorsement is captured as a standing commitment revisited on the o
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries part of the outcome's IR-3 (full) mapping and is the cheapest test the program has, needing a room and the right people rather than a lab.
+**Supplemental Guidance:** This activity carries part of the outcome's IR-3 (full) mapping. It is the cheapest test the program has, since it needs a room and the right people rather than a lab.
 
-Its value sits almost entirely in the decisions the group cannot make, since a scenario everyone answers confidently has tested recall rather than the procedure, and the questions that stall the room are the ones an incident would have stalled on for real.
+Its value sits almost entirely in the decisions the group cannot make, since a scenario everyone answers confidently has tested recall rather than the procedure, while the questions that stall the room are the ones an incident would have stalled on for real.
 
-Include the AO's representative, the PSO, and program counsel in at least one scenario per cycle, because the disclosure, reporting, and classification decisions an incident forces are theirs and are not decisions the response team can rehearse on their behalf.
+Include the AO's representative, the PSO, and program counsel in at least one scenario per cycle, because the disclosure, reporting, and classification decisions an incident forces are theirs, and the response team cannot rehearse them on their behalf.
 
-Draw at least one scenario per cycle from the AI incident taxonomy the Incident Detection, Analysis, and Investigation capability's Automated Severity Scoring and Escalation outcome maintains, and prefer a cross-domain failure, a data poisoning finding that surfaces as concept drift, or a prompt injection that escalates into an agentic scope violation, over a single-cause scenario, since a cross-domain case is what the AI-specific runbooks and the model owner's escalation path have not yet been tested against.
+Draw at least one scenario per cycle from the AI incident taxonomy that the Incident Detection, Analysis, and Investigation capability's Automated Severity Scoring and Escalation outcome maintains. Prefer a cross-domain failure over a single-cause scenario. Examples include a data poisoning finding that surfaces as concept drift, or a prompt injection that escalates into an agentic scope violation. A cross-domain case is what the AI-specific runbooks and the model owner's escalation path have not yet been tested against.
 
 #### RS-1.3.2: Functional Incident Response Exercise Execution
 
@@ -286,11 +286,11 @@ Draw at least one scenario per cycle from the AI incident taxonomy the Incident 
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the remainder of the outcome's IR-3 (full) mapping and the whole of its IR-3(2) (full) mapping, the presence of the related-plan owners being what the coordination enhancement actually asks for rather than a courtesy invitation.
+**Supplemental Guidance:** This activity carries the remainder of the outcome's IR-3 (full) mapping and the whole of its IR-3(2) (full) mapping. The presence of the related-plan owners is what the coordination enhancement actually asks for, rather than a courtesy invitation.
 
-What a functional exercise finds that a tabletop cannot is the mechanical failure: the account whose permissions were revoked in a cleanup, the runbook step that references a console the provider has since redesigned, the paging integration that has been silently failing since a certificate rotated.
+What a functional exercise finds that a tabletop cannot is the mechanical failure, such as the account whose permissions were revoked in a cleanup, the runbook step that references a console the provider has since redesigned, and the paging integration that has been silently failing since a certificate rotated.
 
-Seed the scenario into a representative environment rather than production, and treat a control-system segment as out of scope for live execution, exercising it in simulator or discussion form instead, on the same basis the domain reserves automated containment of OT for a human-in-the-loop path; that exception is why the outcome's Deployment Type includes Cyber-Physical System (OT/ICS) while this activity's live execution does not reach it.
+Seed the scenario into a representative environment rather than production, and treat a control-system segment as out of scope for live execution, and exercise it in simulator or discussion form instead. This follows the same basis on which the domain reserves automated containment of OT for a human-in-the-loop path. That exception is why the outcome's Deployment Type includes Cyber-Physical System (OT/ICS) while this activity's live execution does not reach it.
 
 #### RS-1.3.3: Exercise Findings and Plan Update Tracking
 
@@ -310,11 +310,11 @@ Seed the scenario into a representative environment rather than production, and 
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's IR-3(3) (full) mapping and part of its IR-3(2) (full) mapping, the enhancement requiring not only that findings be used to improve the process but that the resulting measures be accurate, consistent, and reproducible, which is why measurement is named in the Description rather than left to follow from good intentions.
+**Supplemental Guidance:** This activity carries the outcome's IR-3(3) (full) mapping and part of its IR-3(2) (full) mapping. The enhancement requires not only that findings be used to improve the process but that the resulting measures be accurate, consistent, and reproducible. That is why measurement is named in the Description rather than left to follow from good intentions.
 
 A finding with no owner and no date is an observation, and a program that runs an exercise every year without closing the previous year's findings has documented the same defects annually rather than fixed them.
 
-This is deliberately distinct from the later Systemic Lessons Learned Process, which performs the same loop over real incidents; both feed the IRP, and keeping them separate preserves the difference between a defect the program found on its own schedule and one an adversary found first.
+This is deliberately distinct from the later Systemic Lessons Learned Process, which performs the same loop over real incidents. Both feed the IRP, and keeping them separate preserves the difference between a defect the program found on its own schedule and one an adversary found first.
 
 ### RS-1.4: Security Contact Information
 
@@ -355,7 +355,7 @@ This is deliberately distinct from the later Systemic Lessons Learned Process, w
 
 **Time Estimation:** Immediate (less than one sprint)
 
-**Supplemental Guidance:** This activity carries the identify-the-team-to-the-provider half of the outcome's IR-7(2) (full) mapping. Most platforms hold these fields per account or per subscription rather than inheriting them from an organization root, so a newly created account carries the provider's default until someone changes it, which makes this a per-account check rather than a one-time setting.
+**Supplemental Guidance:** This activity carries the identify-the-team-to-the-provider half of the outcome's IR-7(2) (full) mapping. Most platforms hold these fields per account or per subscription rather than inheriting them from an organization root. As a result, a newly created account carries the provider's default until someone changes it, which makes this a per-account check rather than a one-time setting.
 
 An individual's mailbox is the failure mode worth naming outright, because it works perfectly until the individual changes roles, at which point the provider's notices continue to be delivered successfully and read by nobody.
 
@@ -377,11 +377,11 @@ An individual's mailbox is the failure mode worth naming outright, because it wo
 
 **Time Estimation:** Immediate (less than one sprint)
 
-**Supplemental Guidance:** This activity carries the maintain-the-relationship half of the outcome's IR-7(2) (full) mapping, a relationship that is not maintained by having been established once.
+**Supplemental Guidance:** This activity carries the maintain-the-relationship half of the outcome's IR-7(2) (full) mapping, since a relationship is not maintained by having been established once.
 
-The verification by test message is the part that finds the failure, since a contact record can be syntactically valid, present in every account, and routed to a distribution list whose last member left the program.
+The verification by test message is the part that finds the failure, since a contact record can be syntactically valid, present in every account, and still routed to a distribution list whose last member left the program.
 
-Its scope is wider than its sibling's and reaches every external protection provider the program deals with, including managed and government cyber defense service providers and vendor support paths for on-premises and isolated enclaves, which is why the outcome's Deployment Type is broader than the cloud-only configuration activity beside it.
+Its scope is wider than its sibling's and reaches every external protection provider the program deals with. This includes managed and government cyber defense service providers and vendor support paths for on-premises and isolated enclaves. That is why the outcome's Deployment Type is broader than the cloud-only configuration activity beside it.
 
 ### RS-1.5: Automated Notification Workflows
 
@@ -424,11 +424,11 @@ Its scope is wider than its sibling's and reaches every external protection prov
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the whole of the outcome's IR-6 (partial) mapping and part of its IR-6(1) (full) mapping, the intake and delivery paths being what a reporting obligation is exercised through. A channel with no acknowledgment and no re-escalation behavior sends a notification rather than a page, and the difference is invisible during business hours and decisive outside them.
+**Supplemental Guidance:** This activity carries the whole of the outcome's IR-6 (partial) mapping and part of its IR-6(1) (full) mapping, since the intake and delivery paths are what a reporting obligation is exercised through. A channel with no acknowledgment and no re-escalation behavior sends a notification rather than a page, and the difference is invisible during business hours and decisive outside them.
 
-Bind each path to a role and a rotation rather than to named individuals, so that the structure the sibling Organize Team Structure activity defines is what the notification follows and a personnel change does not require reconfiguring channels.
+Bind each path to a role and a rotation rather than to named individuals. That way the notification follows the structure the sibling Organize Team Structure activity defines, and a personnel change does not require reconfiguring channels.
 
-It is not tagged Automate, the discipline reaching the integration that fires a notification without a person rather than the channel definitions that notification travels over.
+It is not tagged Automate, because the discipline reaches the integration that fires a notification without a person rather than the channel definitions that notification travels over.
 
 #### RS-1.5.2: Monitoring Platform and Event Streaming Integration
 
@@ -448,11 +448,11 @@ It is not tagged Automate, the discipline reaching the integration that fires a 
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the core of the outcome's IR-6(1) (full) mapping and is the capability's designated Automate instance, resolving the discipline tag the outcome previously carried in its heading; it qualifies on the framework's substance-based test because it removes the human relay between a raised incident and a paged responder, which is the step that fails at exactly the hours it matters most.
+**Supplemental Guidance:** This activity carries the core of the outcome's IR-6(1) (full) mapping and is the capability's designated Automate instance. It qualifies on the framework's substance-based test because it removes the human relay between a raised incident and a paged responder. That relay is the step that fails at exactly the hours it matters most.
 
-The threshold deciding which records page is not chosen here, being the severity scoring the domain's Incident Detection, Analysis, and Investigation capability owns, and this activity delivers whatever that threshold declares.
+The threshold deciding which records page is not chosen here, since it is the severity scoring the domain's Incident Detection, Analysis, and Investigation capability owns, and this activity delivers whatever that threshold declares.
 
-A notification path that depends on the same platform an incident may have degraded is not a notification path, so an out-of-band alternate is part of the build rather than an enhancement to it, and this matters most in an isolated enclave where the alternate cannot be a commercial paging service reached over the internet.
+A notification path that depends on the same platform an incident may have degraded is not a notification path. Thus, an out-of-band alternate is part of the build rather than an enhancement to it. This matters most in an isolated enclave, where the alternate cannot be a commercial paging service reached over the internet.
 
 ### RS-1.6: Incident Reporting and External Communications
 
@@ -498,9 +498,9 @@ A notification path that depends on the same platform an incident may have degra
 
 **Supplemental Guidance:** This activity carries the outcome's IR-6 (partial) mapping. Deadlines are recorded as measured from discovery because that is how they are written, and a program that measures its own performance from containment will report late while believing it reported on time.
 
-Name the approving authority for each report alongside the deadline, since a report that is technically complete and waiting on a signature is not a report that was filed, and an approval chain nobody identified in advance is the ordinary reason a deadline is missed.
+Name the approving authority for each report alongside the deadline, since a report that is technically complete but waiting on a signature has not been filed, and an approval chain nobody identified in advance is the ordinary reason a deadline is missed.
 
-Reporting obligations change with the program's authorization and its contract, so this enumeration is revisited on the AO's cycle rather than treated as settled once written.
+Reporting obligations change with the program's authorization and its contract. Thus, this enumeration is revisited on the AO's cycle rather than treated as settled once written.
 
 #### RS-1.6.2: External Stakeholder and Authority Notification Procedures
 
@@ -520,13 +520,13 @@ Reporting obligations change with the program's authorization and its contract, 
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's IR-6(3) (full) mapping, the supply chain notification the enhancement describes being one of the disclosure paths defined here.
+**Supplemental Guidance:** This activity carries the outcome's IR-6(3) (full) mapping, since the supply chain notification the enhancement describes is one of the disclosure paths defined here.
 
-What may be told to an uncleared vendor about an incident on a classified system is a classification determination before it is a communications one, and it is made with the PSO and program counsel rather than by the response team under time pressure, which is the reason the procedure exists in advance at all.
+What may be told to an uncleared vendor about an incident on a classified system is a classification determination before it is a communications one. It is made with the PSO and program counsel rather than by the response team under time pressure, which is the reason the procedure exists in advance at all.
 
 The agreements that create these notification paths are the Manage pillar's Third-Party and Supply Chain Governance capability's Contract Security Requirements, which this procedure executes against rather than negotiates.
 
-It is Level 2 because the mandatory reporting obligation is met by the sibling activity's authority-facing workflow, while the stakeholder and supply chain disclosure procedures strengthen the program's posture and its standing with the partners an incident touches.
+It is Level 2 because the mandatory reporting obligation is met by the sibling activity's authority-facing workflow. The stakeholder and supply chain disclosure procedures here strengthen the program's posture and its standing with the partners an incident touches.
 
 #### RS-1.6.3: Vendor and Supply Chain Incident-Handling Coordination
 
@@ -546,11 +546,11 @@ It is Level 2 because the mandatory reporting obligation is met by the sibling a
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's IR-4(10) (full) mapping, the enhancement's obligation being a mechanism to coordinate incident handling activities themselves with the affected product or service's provider and other supply chain organizations, not merely to notify them.
+**Supplemental Guidance:** This activity carries the outcome's IR-4(10) (full) mapping. The enhancement asks for a mechanism to coordinate incident handling activities themselves with the affected product or service's provider and other supply chain organizations, not merely to notify them.
 
-It is the coordination counterpart to the sibling External Stakeholder and Authority Notification Procedures activity's IR-6(3) claim: that activity discloses that an incident occurred and what a partner needs to know, one-way and after the fact, while this one works the incident jointly with the vendor, scoping a shared investigation, agreeing an eradication or patch timeline, and exchanging the technical indicators each side holds.
+It is the coordination counterpart to the sibling External Stakeholder and Authority Notification Procedures activity's IR-6(3) claim. That activity discloses that an incident occurred and what a partner needs to know, one-way and after the fact, while this one works the incident jointly with the vendor. Specifically, it scopes a shared investigation, agrees an eradication or patch timeline, and exchanges the technical indicators each side holds.
 
-What is coordinated here feeds directly into the eradication phase the Incident Containment, Recovery, and Lessons Learned capability's Eradication and Threat Removal outcome executes, particularly its Exploited-Vulnerability Closure Verification activity where the fix originates with the vendor rather than the program; this outcome owns the relationship and the exchange, that outcome owns the technical remediation the exchange makes possible.
+What is coordinated here feeds directly into the eradication phase that the Incident Containment, Recovery, and Lessons Learned capability's Eradication and Threat Removal outcome executes. This applies particularly to its Exploited-Vulnerability Closure Verification activity where the fix originates with the vendor rather than the program. In other words, this outcome owns the relationship and the exchange, while that outcome owns the technical remediation the exchange makes possible.
 
 #### RS-1.6.4: Cross-Organization Correlation and Incident Information Sharing
 
@@ -570,11 +570,11 @@ What is coordinated here feeds directly into the eradication phase the Incident 
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's IR-4(8) (full) mapping, the enhancement's obligation being coordination of incident information sharing with external organizations to achieve a cross-organization perspective on incident awareness, distinct from the AO and regulatory reporting the outcome's other activities cover.
+**Supplemental Guidance:** This activity carries the outcome's IR-4(8) (full) mapping. The enhancement asks for coordination of incident information sharing with external organizations to achieve a cross-organization perspective on incident awareness. This is distinct from the AO and regulatory reporting the outcome's other activities cover.
 
-It builds on the contact relationship the Incident Preparation capability's Security Contact Information outcome already establishes with the CDSP under IR-7(2): that outcome maintains the channel by which a provider reaches the program, while this one defines the substance and the classification boundary of what travels over it once an incident is underway, confirming whether the activity observed is part of a broader campaign a peer organization is also seeing rather than an isolated event.
+It builds on the contact relationship the Incident Preparation capability's Security Contact Information outcome already establishes with the CDSP under IR-7(2). That outcome maintains the channel by which a provider reaches the program, while this one defines the substance and the classification boundary of what travels over it once an incident is underway. Specifically, it confirms whether the activity observed is part of a broader campaign a peer organization is also seeing rather than an isolated event.
 
-What may be shared with an uncleared or non-program correlation partner is a classification determination made with the PSO, the same discipline the sibling External Stakeholder and Authority Notification Procedures activity applies to supply chain disclosure, and the two procedures are natural candidates to author together even though they serve different partners.
+What may be shared with an uncleared or non-program correlation partner is a classification determination made with the PSO. This is the same discipline the sibling External Stakeholder and Authority Notification Procedures activity applies to supply chain disclosure. The two procedures are natural candidates to author together even though they serve different partners.
 
 ### RS-1.7: Cyber Defense Service Provider Alignment
 
@@ -615,7 +615,7 @@ What may be shared with an uncleared or non-program correlation partner is a cla
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's IR-7 (full) and IR-7(2) (partial) mappings. The division is the substance: which events the provider watches for and which the program does, who declares an incident, and whose direction prevails during one, written in terms both teams would recognize at three in the morning. The responsibilities the provider takes on are inherited controls, so the agreement's division also feeds the Governance domain's Inherited Control Validation and the SCTM entries it maintains.
+**Supplemental Guidance:** This activity carries the outcome's IR-7 (full) and IR-7(2) (partial) mappings. The division is the substance. It states which events the provider watches for and which the program does, who declares an incident, and whose direction prevails during one, written in terms both teams would recognize at three in the morning. The responsibilities the provider takes on are inherited controls. Thus, the agreement's division also feeds the Governance domain's Inherited Control Validation and the SCTM entries it maintains.
 
 #### RS-1.7.2: Telemetry and Sensor Delivery to the Provider
 
@@ -635,7 +635,7 @@ What may be shared with an uncleared or non-program correlation partner is a cla
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** A provider can only defend what it can see, and the feed that silently stopped is the most common reason it cannot, so feed health is monitored as a control rather than assumed. Telemetry crossing from a classified or isolated segment to a provider outside it travels by the approved path for that boundary, a cross domain solution where one is required, rather than by a connection opened for the purpose.
+**Supplemental Guidance:** A provider can only defend what it can see, and the feed that silently stopped is the most common reason it cannot, so feed health is monitored as a control rather than assumed. Telemetry crossing from a classified or isolated segment to a provider outside it travels by the approved path for that boundary. That means a cross domain solution where one is required, rather than a connection opened for the purpose.
 
 #### RS-1.7.3: Provider Incident Reporting and Directive Handling
 
@@ -655,7 +655,7 @@ What may be shared with an uncleared or non-program correlation partner is a cla
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** Reporting to the provider is one destination of the sibling Incident Reporting and External Communications workflow rather than a second workflow, and this activity adds the return path: directives from the provider, such as a mandated configuration change or a block on an indicator, arrive with deadlines of their own and are tracked to closure like any other obligation. A directive the program cannot meet is raised with the provider and the AO rather than left open.
+**Supplemental Guidance:** Reporting to the provider is one destination of the sibling Incident Reporting and External Communications workflow rather than a second workflow. This activity adds the return path. Directives from the provider, such as a mandated configuration change or a block on an indicator, arrive with deadlines of their own and are tracked to closure like any other obligation. A directive the program cannot meet is raised with the provider and the AO rather than left open.
 
 ## RS-2: Incident Detection, Analysis, and Investigation
 
@@ -701,13 +701,13 @@ A response becomes manageable at the moment an incident stops being a scatter of
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the creation half of the outcome's IR-5 (full) and IR-5(1) (full) mappings and is tagged Automate on the framework's substance-based test, replacing the manual transcription step between a detection and a tracked incident.
+**Supplemental Guidance:** This activity carries the creation half of the outcome's IR-5 (full) and IR-5(1) (full) mappings. It is tagged Automate on the framework's substance-based test, since it replaces the manual transcription step between a detection and a tracked incident.
 
-The discovery timestamp is the field worth naming explicitly, because every external reporting deadline the sibling Incident Reporting and External Communications outcome enumerated is measured from it, and a timestamp reconstructed afterward from an analyst's recollection will be wrong in the program's favor.
+The discovery timestamp is the field worth naming explicitly, because every external reporting deadline the sibling Incident Reporting and External Communications outcome enumerated is measured from it. A timestamp reconstructed afterward from an analyst's recollection will be wrong in the program's favor.
 
-Not every alert warrants a record, so the declaration criteria are set deliberately rather than by pointing every rule at the ticket queue, an over-inclusive trigger producing a backlog that trains the response team to close records without reading them.
+Not every alert warrants a record, so the declaration criteria are set deliberately rather than by pointing every rule at the ticket queue, since an over-inclusive trigger produces a backlog that trains the response team to close records without reading them.
 
-For an OT-sourced correlated alert specifically, the declaration criteria include confirmation from the Detection domain's Anomaly Alert Triage and Escalation Workflow that the named network or control engineer has adjudicated the anomaly, rather than firing on the correlated alert alone; this keeps automatic ticket creation consistent with the framework's treatment of OT detections elsewhere as requiring human adjudication before they leave the Detection domain, the same reservation that outcome's own guidance states for containment and that the Detection domain's Response Action Automation states for automated response actions on OT and safety-critical systems. A correlated alert with no OT-sourced constituent event is unaffected and opens the record on the criteria alone.
+For an OT-sourced correlated alert specifically, the declaration criteria require more than the correlated alert alone. They include confirmation from the Detection domain's Anomaly Alert Triage and Escalation Workflow that the named network or control engineer has adjudicated the anomaly. This keeps automatic ticket creation consistent with the framework's treatment of OT detections elsewhere as requiring human adjudication before they leave the Detection domain. That outcome's own guidance states the same reservation for containment, and the Detection domain's Response Action Automation states it for automated response actions on OT and safety-critical systems. A correlated alert with no OT-sourced constituent event is unaffected and opens the record on the criteria alone.
 
 #### RS-2.1.2: Automated Context/Asset Enrichment
 
@@ -727,9 +727,9 @@ For an OT-sourced correlated alert specifically, the declaration criteria includ
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the collection and analysis half of the outcome's IR-5(1) (full) mapping, the enhancement's concern being the information gathered around an incident rather than the bare fact of its existence.
+**Supplemental Guidance:** This activity carries the collection and analysis half of the outcome's IR-5(1) (full) mapping. The enhancement's concern is the information gathered around an incident rather than the bare fact of its existence.
 
-Enrichment inherits the quality of its sources, so an asset absent from the Protect pillar's Device and Infrastructure domain's inventory arrives with an empty owner field and a responder who has to go and ask, which is the ordinary reason enrichment is judged unreliable when the inventory is the actual defect.
+Enrichment inherits the quality of its sources, so an asset absent from the Protect pillar's Device and Infrastructure domain's inventory arrives with an empty owner field and a responder who has to go and ask. That is the ordinary reason enrichment is judged unreliable when the inventory is the actual defect.
 
 Prior incident history is the field that earns its place least obviously and pays back most, since it is what turns a series of individually unremarkable tickets against one host into a pattern somebody looks at. The criticality field it reads is produced by the sibling Asset Criticality and Business Impact Assessment outcome and is not defined here.
 
@@ -751,11 +751,11 @@ Prior incident history is the field that earns its place least obviously and pay
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the remainder of the outcome's IR-5 (full) mapping, a tracking obligation being met by one authoritative record rather than by several partial ones that disagree.
+**Supplemental Guidance:** This activity carries the remainder of the outcome's IR-5 (full) mapping, since a tracking obligation is met by one authoritative record rather than by several partial ones that disagree.
 
-A one-way integration is the common build and the common failure: the security platform creates the ticket, the analyst then works the incident in the security platform, and the service management record stays open at its initial severity forever, which is the state an assessor finds.
+A one-way integration is the common build and the common failure. The security platform creates the ticket, and the analyst then works the incident in the security platform. Meanwhile, the service management record stays open at its initial severity forever, which is the state an assessor finds.
 
-It is deliberately not tagged Automate, the framework excluding generic integration and configuration work from the discipline regardless of what the connected systems then do. Where an enclave has no route to the enterprise service management system, the record of authority is that enclave's own tracker and reconciliation is a documented manual step rather than an assumed sync.
+It is deliberately not tagged Automate, since the framework excludes generic integration and configuration work from the discipline regardless of what the connected systems then do. Some enclaves have no route to the enterprise service management system. There, the record of authority is that enclave's own tracker, and reconciliation is a documented manual step rather than an assumed sync.
 
 ### RS-2.2: Incident-Scoped Log Analysis and Investigation
 
@@ -798,11 +798,11 @@ It is deliberately not tagged Automate, the framework excluding generic integrat
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries part of the outcome's IR-4 (partial) mapping, an adversary campaign fragmented across forty tickets having been detected without ever being understood.
+**Supplemental Guidance:** This activity carries part of the outcome's IR-4 (partial) mapping. An adversary campaign fragmented across forty tickets has been detected without ever being understood.
 
-The boundary against the Detection domain's SIEM Capabilities and its Detection/Correlation Rule Configuration activity is one level of aggregation: that activity correlates raw events into an alert, while this one correlates alerts into an incident, and a program that builds only the first ends up with an incident queue whose length reflects its detection coverage rather than its adversary.
+The boundary against the Detection domain's SIEM Capabilities and its Detection/Correlation Rule Configuration activity is one level of aggregation, since that activity correlates raw events into an alert, while this one correlates alerts into an incident. A program that builds only the first ends up with an incident queue whose length reflects its detection coverage rather than its adversary.
 
-Grouping too aggressively is the opposite failure and the harder one to notice, because two genuinely separate intrusions merged under one record get one scope, one severity, and one closure. It is not tagged Automate, the framework excluding generic rule definition and configuration work from the discipline.
+Grouping too aggressively is the opposite failure and the harder one to notice, because two genuinely separate intrusions merged under one record get one scope, one severity, and one closure. It is not tagged Automate, since the framework excludes generic rule definition and configuration work from the discipline.
 
 #### RS-2.2.2: Investigative Log Query and Collection
 
@@ -822,11 +822,11 @@ Grouping too aggressively is the opposite failure and the harder one to notice, 
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the whole of the outcome's AU-12(3) (full) mapping and part of its IR-4 (partial) mapping. Preserving the query alongside its result is the step most often skipped and the one that decides whether a finding can be reproduced six months later by someone who was not there, a result set with no query behind it being an assertion.
+**Supplemental Guidance:** This activity carries the whole of the outcome's AU-12(3) (full) mapping and part of its IR-4 (partial) mapping. Preserving the query alongside its result is the step most often skipped. It is also the one that decides whether someone who was not there can reproduce a finding six months later, since a result set with no query behind it is an assertion.
 
-The raised logging level is returned when the incident closes rather than left in place, both because the ingestion tier is billed on volume and because a permanently verbose source quietly rewrites the retention arithmetic the Detection domain's Log Retention Strategy outcome was sized against.
+The raised logging level is returned when the incident closes rather than left in place, because the ingestion tier is billed on volume, and a permanently verbose source quietly rewrites the retention arithmetic the Detection domain's Log Retention Strategy outcome was sized against.
 
-On control-system devices the logging level is frequently not adjustable at all, and where it is, the change is made through the vendor's engineering path with operations concurrence rather than by a responder, which is the exception behind the outcome's inclusion of Cyber-Physical System (OT/ICS).
+On control-system devices the logging level is frequently not adjustable at all, and where it is, the change is made through the vendor's engineering path with operations concurrence rather than by a responder. This is the exception behind the outcome's inclusion of Cyber-Physical System (OT/ICS).
 
 #### RS-2.2.3: SIEM-Based Investigation Workbench Usage
 
@@ -846,11 +846,11 @@ On control-system devices the logging level is frequently not adjustable at all,
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the remainder of the outcome's IR-4 (partial) mapping and depends entirely on the time synchronization the Detection domain's Time Synchronization outcome enforces, since a timeline assembled from sources whose clocks disagree by more than the interval between the adversary's steps will order those steps wrongly and read as a different intrusion.
+**Supplemental Guidance:** This activity carries the remainder of the outcome's IR-4 (partial) mapping. It depends entirely on the time synchronization the Detection domain's Time Synchronization outcome enforces. A timeline assembled from sources whose clocks disagree by more than the interval between the adversary's steps will order those steps wrongly and read as a different intrusion.
 
-Saved query sets are what let a responder who is not the program's strongest analyst work a common incident type competently at three in the morning, which is when most of them are worked.
+Saved query sets let a responder who is not the program's strongest analyst work a common incident type competently at three in the morning, which is when most of them are worked.
 
-It is deliberately not tagged Visualize despite the timeline and graph views: the discipline covers dashboards and reports that surface status, health, or posture in consumable form, while a workbench is an analytic working surface, and this capability's Visualize instance is the Incident Response Metrics Dashboard.
+It is deliberately not tagged Visualize despite the timeline and graph views, since the discipline covers dashboards and reports that surface status, health, or posture in consumable form, while a workbench is an analytic working surface. This capability's Visualize instance is the Incident Response Metrics Dashboard.
 
 ### RS-2.3: Evidence Preservation and Forensic Capabilities
 
@@ -893,11 +893,11 @@ It is deliberately not tagged Visualize despite the timeline and graph views: th
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity is tagged Automate because it replaces a manual collection sequence that has to run correctly under time pressure, in volatility order, before a containment action the same responders are being pressed to take.
+**Supplemental Guidance:** This activity is tagged Automate because it replaces a manual collection sequence. That sequence has to run correctly under time pressure and in volatility order, before a containment action the same responders are being pressed to take.
 
-The window it protects is narrow and closes at that containment action: isolating a host preserves the disk and frequently loses the memory, and a program that discovers the ordering problem during its first real intrusion has already lost the evidence.
+The window it protects is narrow and closes at that containment action, since isolating a host preserves the disk and frequently loses the memory. A program that discovers the ordering problem during its first real intrusion has already lost the evidence.
 
-On endpoints the on-device mechanism is the Protect pillar's Device and Infrastructure domain's Live Response session, which anticipates this use by name; in cloud environments the equivalent is a volume snapshot plus an API export of the control-plane and configuration state rather than a disk image, and on a running control-system device collection is manual, vendor-supported, and taken only with operations concurrence, which is the OT exception the outcome records.
+On endpoints the on-device mechanism is the Protect pillar's Device and Infrastructure domain's Live Response session, which anticipates this use by name. In cloud environments the equivalent is a volume snapshot plus an API export of the control-plane and configuration state rather than a disk image. On a running control-system device, collection is manual, vendor-supported, and taken only with operations concurrence, which is the OT exception the outcome records.
 
 #### RS-2.3.2: Forensic Analysis Tools Integration
 
@@ -917,13 +917,13 @@ On endpoints the on-device mechanism is the Protect pillar's Device and Infrastr
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the outcome's IR-4(12) (partial) mapping, the enhancement's analysis of malicious code and residual artifacts being performed here against a working copy rather than against the original or against a production host.
+**Supplemental Guidance:** This activity carries the outcome's IR-4(12) (partial) mapping. The enhancement's analysis of malicious code and residual artifacts is performed here against a working copy rather than against the original or against a production host.
 
-The examination environment is isolated by construction, since detonating recovered malware to learn what it does is a legitimate forensic step and a catastrophic one to perform on a network the adversary can still reach.
+The examination environment is isolated by construction, since detonating recovered malware to learn what it does is a legitimate forensic step, though a catastrophic one to perform on a network the adversary can still reach.
 
-In a classified program the analysis environment has to sit inside the boundary at the classification of the highest evidence it may hold, which is the driver behind the one-time cost rating, because a commercial forensic lab service is not an option and the toolchain has to be procured, accredited, and staffed inside the enclave.
+In a classified program the analysis environment has to sit inside the boundary at the classification of the highest evidence it may hold. That is the driver behind the one-time cost rating. A commercial forensic lab service is not an option, so the toolchain has to be procured, accredited, and staffed inside the enclave.
 
-It is not tagged Automate, the integration being generic and the examination itself analyst-led, the same exclusion the framework applies to threat hunting and penetration testing.
+It is not tagged Automate, because the integration is generic and the examination itself is analyst-led. The framework applies the same exclusion to threat hunting and penetration testing.
 
 #### RS-2.3.3: Immutable Evidence Storage
 
@@ -943,13 +943,13 @@ It is not tagged Automate, the integration being generic and the examination its
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity supports the outcome's AU-10 (partial) mapping by making the custody record and the items it covers tamper-evident, a custody entry being deniable if the store it lives in can be edited by the party with the motive.
+**Supplemental Guidance:** This activity supports the outcome's AU-10 (partial) mapping by making the custody record and the items it covers tamper-evident. A custody entry is deniable if the party with the motive can edit the store it lives in.
 
-The separation requirement is the substantive one and the one most often collapsed for convenience: evidence collected from a system must not be deletable by that system's administrator, who is among the populations an insider investigation would examine.
+The separation requirement is the substantive one and the one most often collapsed for convenience, since evidence collected from a system must not be deletable by that system's administrator, who is among the populations an insider investigation would examine.
 
 Hash at ingest rather than at first examination, since a hash computed after the item has sat in a mutable staging location attests to nothing that happened before it.
 
-This store is deliberately not the centralized audit log repository the Detection domain's Audit Log Integrity Protection outcome hardens, and in a classified program it is accredited at the classification of the highest evidence it may hold, which ordinarily rules out the enterprise object storage tier.
+This store is deliberately not the centralized audit log repository the Detection domain's Audit Log Integrity Protection outcome hardens. In a classified program it is accredited at the classification of the highest evidence it may hold, which ordinarily rules out the enterprise object storage tier.
 
 #### RS-2.3.4: Compliance and Legal Requirements
 
@@ -969,11 +969,11 @@ This store is deliberately not the centralized audit log repository the Detectio
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's AU-10 (partial) mapping, the custody record being the mechanism that makes evidence handling non-repudiable rather than merely logged, which is why the binding to an authenticated identity is stated in the Description as a requirement rather than left to the store's default access log.
+**Supplemental Guidance:** This activity carries the outcome's AU-10 (partial) mapping, since the custody record is the mechanism that makes evidence handling non-repudiable rather than merely logged. That is why the Description states the binding to an authenticated identity as a requirement rather than leaving it to the store's default access log.
 
-Set the default retention on the evidence repository from the longest obligation the program carries, because a hold placed after a retention policy already expired the item is not a hold and the determination is normally made weeks after the incident closed.
+Set the default retention on the evidence repository from the longest obligation the program carries, because a hold placed after a retention policy already expired the item is not a hold, and the determination is normally made weeks after the incident closed.
 
-Evidence taken from a classified system carries its classification with it into the store and out to any recipient, so release is a classification determination made with the PSO before it is a records one, on the same basis the sibling capability's External Stakeholder and Authority Notification Procedures activity records. The determinations reached here are consolidated into the IRP rather than kept only in this outcome.
+Evidence taken from a classified system carries its classification with it into the store and out to any recipient. Thus, release is a classification determination made with the PSO before it is a records one, on the same basis the sibling capability's External Stakeholder and Authority Notification Procedures activity records. The determinations reached here are consolidated into the IRP rather than kept only in this outcome.
 
 ### RS-2.4: Asset Criticality and Business Impact Assessment
 
@@ -1017,9 +1017,9 @@ Evidence taken from a classified system carries its classification with it into 
 
 **Supplemental Guidance:** This activity carries the outcome's RA-9 (partial) mapping. Keep the scheme to three or four tiers with a stated expectation of how few assets belong in the top one, since a rating exercise in which every system owner declares their own system most critical has produced a flat list under a tiered name.
 
-The assets most consistently under-rated are the ones whose criticality is derivative rather than intrinsic, the identity platform, DNS, PKI, and the log pipeline itself doing nothing for the mission directly while everything the mission runs on stops without them.
+The assets most consistently under-rated are the ones whose criticality is derivative rather than intrinsic, since the identity platform, DNS, PKI, and the log pipeline itself do nothing for the mission directly, while everything the mission runs on stops without them.
 
-Ratings drift as the program changes, which is why the review is annual and keyed to the asset inventory rather than performed once at fielding, and it is coordinated with the Recovery domain's contingency planning owner so both efforts read the same register.
+Ratings drift as the program changes, which is why the review is annual and keyed to the asset inventory rather than performed once at fielding. It is coordinated with the Recovery domain's contingency planning owner so both efforts read the same register.
 
 #### RS-2.4.2: Business Impact Scoring Integration into Incident Prioritization
 
@@ -1039,11 +1039,11 @@ Ratings drift as the program changes, which is why the review is annual and keye
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity is the join between the rating its sibling produces, the enrichment that attaches it under Automated Context/Asset Enrichment, and the model that weighs it under Severity Scoring Model Definition, and none of the three delivers anything alone.
+**Supplemental Guidance:** This activity is the join between three things, and none of them delivers anything alone. They are the rating its sibling produces, the enrichment that attaches it under Automated Context/Asset Enrichment, and the model that weighs it under Severity Scoring Model Definition.
 
-A criticality scheme that lives in a spreadsheet is documentation rather than an input, and the distinction is what separates a program whose severities reflect mission consequence from one that agreed they should.
+A criticality scheme that lives in a spreadsheet is documentation rather than an input, and that distinction separates a program whose severities reflect mission consequence from one that merely agreed they should.
 
-Decide explicitly what an asset missing from the inventory scores, because defaulting an unknown asset to the lowest tier means the systems nobody tracked are also the ones nobody escalated. It is not tagged Automate, the framework excluding generic integration work from the discipline regardless of what the integrated systems then compute.
+Decide explicitly what an asset missing from the inventory scores, because defaulting an unknown asset to the lowest tier means the systems nobody tracked are also the ones nobody escalated. It is not tagged Automate, since the framework excludes generic integration work from the discipline regardless of what the integrated systems then compute.
 
 ### RS-2.5: Automated Severity Scoring and Escalation
 
@@ -1084,13 +1084,13 @@ Decide explicitly what an asset missing from the inventory scores, because defau
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's IR-4 (partial) mapping, the model being the instrument through which handling rigor becomes predictable rather than personal.
+**Supplemental Guidance:** This activity carries the outcome's IR-4 (partial) mapping, since the model is the instrument through which handling rigor becomes predictable rather than personal.
 
-Confidence earns its place as an explicit term because without one the model has no way to distinguish a high-impact certainty from a high-impact guess, and a program that omits it either pages on every unconfirmed detection or quietly discounts severity in ways nobody can audit.
+Confidence earns its place as an explicit term because without it the model cannot distinguish a high-impact certainty from a high-impact guess, and a program that omits it either pages on every unconfirmed detection or quietly discounts severity in ways nobody can audit.
 
-A model with no documented override will be overridden anyway, so name who may raise or lower a computed severity and require the reason on the record, which turns an override from a silent defeat of the model into evidence for revising it.
+A model with no documented override will be overridden anyway, so name who may raise or lower a computed severity and require the reason on the record. That turns an override from a silent defeat of the model into evidence for revising it.
 
-Bind the top tier to the reporting deadlines the sibling capability's Regulatory/AO Incident Reporting Workflow and Timelines activity enumerated, so that declaring an incident at that tier starts the correct clock rather than leaving the two determinations to be reconciled later. The criticality term is supplied by the sibling Asset Criticality and Business Impact Assessment outcome and is not defined here.
+Bind the top tier to the reporting deadlines the sibling capability's Regulatory/AO Incident Reporting Workflow and Timelines activity enumerated. That way, declaring an incident at that tier starts the correct clock rather than leaving the two determinations to be reconciled later. The criticality term is supplied by the sibling Asset Criticality and Business Impact Assessment outcome and is not defined here.
 
 #### RS-2.5.2: AI Incident Type Taxonomy and Severity Mapping
 
@@ -1110,11 +1110,11 @@ Bind the top tier to the reporting deadlines the sibling capability's Regulatory
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries a further instance of the outcome's IR-4 (partial) comparable-and-predictable clause, the same clause the sibling Severity Scoring Model Definition activity carries, extending that activity's generic impact, criticality, and confidence function with the incident-type term an AI failure mode needs to classify consistently: a data poisoning finding and a single jailbroken response are not comparable events under the same impact scoring even when they reach assets of identical criticality, and a taxonomy naming each type explicitly is what keeps the model from being reverse-engineered per incident by whoever triages it.
+**Supplemental Guidance:** This activity carries a further instance of the outcome's IR-4 (partial) comparable-and-predictable clause, the same clause the sibling Severity Scoring Model Definition activity carries. It extends that activity's generic impact, criticality, and confidence function with the incident-type term an AI failure mode needs to classify consistently. A data poisoning finding and a single jailbroken response are not comparable events under the same impact scoring, even when they reach assets of identical criticality. A taxonomy naming each type explicitly keeps the model from being reverse-engineered per incident by whoever triages it.
 
-The taxonomy's entries are populated from where each failure mode is actually detected rather than defined from first principles: adversarial output and prompt injection are what the Artificial Intelligence domain's Model Serving capability's input and output filtering surfaces, data poisoning is what that domain's Data Poisoning Prevention and Detection outcome surfaces, model theft is what its Extraction Abuse Monitoring surfaces, adversarial concept drift is what its Model Drift Detection and Alerting surfaces, agentic scope violation is what the Identity domain's AI Agent Identities outcome's authorization boundary and delegated-authority controls surface, high-risk-action approval gate bypass is what Model Serving's Agentic Tool-Call/Action Output Validation and the Identity domain's High-Risk Action Human Approval Gate surface jointly, and unauthorized tool-call chaining is what the Detection domain's Agentic AI Tool-Call and Action Logging (Application/API Logging) surfaces from the action-by-action record; this activity maps each source's finding to a severity tier rather than re-detecting any of them.
+The taxonomy's entries are populated from where each failure mode is actually detected rather than defined from first principles. Adversarial output and prompt injection are what the Artificial Intelligence domain's Model Serving capability's input and output filtering surfaces. Data poisoning is what that domain's Data Poisoning Prevention and Detection outcome surfaces. Model theft is what its Extraction Abuse Monitoring surfaces, and adversarial concept drift is what its Model Drift Detection and Alerting surfaces. Agentic scope violation is what the Identity domain's AI Agent Identities outcome's authorization boundary and delegated-authority controls surface. High-risk-action approval gate bypass is what Model Serving's Agentic Tool-Call/Action Output Validation and the Identity domain's High-Risk Action Human Approval Gate surface jointly. Unauthorized tool-call chaining is what the Detection domain's Agentic AI Tool-Call and Action Logging (Application/API Logging) surfaces from the action-by-action record. This activity maps each source's finding to a severity tier rather than re-detecting any of them.
 
-It is not tagged Automate despite feeding an automated ticketing pipeline, the taxonomy itself being a classification decision rather than an enforcement or detection mechanism, the same distinction the outcome's own guidance draws around Severity Scoring Model Definition.
+It is not tagged Automate despite feeding an automated ticketing pipeline, because the taxonomy itself is a classification decision rather than an enforcement or detection mechanism. The outcome's own guidance draws the same distinction around Severity Scoring Model Definition.
 
 #### RS-2.5.3: Automated Escalation Routing and Paging
 
@@ -1134,11 +1134,11 @@ It is not tagged Automate despite feeding an automated ticketing pipeline, the t
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity is tagged Automate on the framework's substance-based test, resolving the discipline tag the outcome heading previously carried, because it removes the human relay between a scored incident and the person obliged to answer for it.
+**Supplemental Guidance:** This activity is tagged Automate on the framework's substance-based test, because it removes the human relay between a scored incident and the person obliged to answer for it.
 
-It delivers over the channels Incident Preparation's Incident Notification Channel Configuration activity fields and through the integration its Monitoring Platform and Event Streaming Integration activity built, which is why no IR-6(1) or SI-4(12) claim is opened here and why what is configured is the tier-to-path mapping rather than a transport.
+It delivers over the channels Incident Preparation's Incident Notification Channel Configuration activity fields, and through the integration its Monitoring Platform and Event Streaming Integration activity built. That is why no IR-6(1) or SI-4(12) claim is opened here, and why what is configured is the tier-to-path mapping rather than a transport.
 
-Test the path for every tier rather than for one, since the highest tier is exercised least often in normal operation and is the one whose silent failure costs most, and verify it again after any change to the on-call roster or the paging vendor's configuration.
+Test the path for every tier rather than for one, since the highest tier is exercised least often in normal operation and is the one whose silent failure costs most. Verify it again after any change to the on-call roster or the paging vendor's configuration.
 
 #### RS-2.5.4: Incident Response Metrics Dashboard
 
@@ -1158,13 +1158,13 @@ Test the path for every tier rather than for one, since the highest tier is exer
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity is the capability's Visualize instance, resolving the tag the heading previously carried, and it is distinct from the Detection domain's SIEM Capabilities Dashboard Monitoring activity, which renders the alert queue and ingestion health while these views render what the program did with the incidents that queue produced.
+**Supplemental Guidance:** This activity is the capability's Visualize instance. It is distinct from the Detection domain's SIEM Capabilities Dashboard Monitoring activity, which renders the alert queue and ingestion health, while these views render what the program did with the incidents that queue produced.
 
 Mean time to detect is only meaningful when the discovery timestamp was captured at record creation rather than reconstructed afterward, which is a direct dependency on this capability's Automated Incident Ticket Creation from Correlated Detection Alerts activity and the reason that field is named there.
 
-Age of open incidents by severity is the measure that exposes the failure the averages hide, a program with a good mean time to respond and three top-tier incidents open for a month having a staffing problem rather than a tooling one.
+Age of open incidents by severity is the measure that exposes the failure the averages hide, since a program with a good mean time to respond and three top-tier incidents open for a month has a staffing problem rather than a tooling one.
 
-These measures feed the systemic lessons learned process in the following capability and are kept separate from the exercise-derived measures Incident Response Plan Testing and Exercises produces under IR-3(3), the difference between them being whether the program found the defect or an adversary did.
+These measures feed the systemic lessons learned process in the following capability. They are kept separate from the exercise-derived measures Incident Response Plan Testing and Exercises produces under IR-3(3), since the difference between them is whether the program found the defect or an adversary did.
 
 ## RS-3: Incident Containment, Recovery, and Lessons Learned
 
@@ -1209,13 +1209,13 @@ Analysis that never becomes action leaves the adversary exactly where the first 
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the core of the outcome's IR-4(1) (partial) mapping and is the capability's first Automate instance, resolving the discipline tag both this heading and the outcome heading previously carried, since a playbook replaces the manual console sequence a responder would otherwise perform under time pressure.
+**Supplemental Guidance:** This activity carries the core of the outcome's IR-4(1) (partial) mapping and is the capability's first Automate instance. A playbook replaces the manual console sequence a responder would otherwise perform under time pressure.
 
-Scope the set to the incident types the environment actually produces, on the same basis Incident Preparation's Cloud Platform-Native Incident Response Runbook Development activity scopes its own, and build each playbook against a runbook that already exists rather than inventing the procedure inside the automation tool, where it becomes unreadable to anyone not maintaining it.
+Scope the set to the incident types the environment actually produces, on the same basis Incident Preparation's Cloud Platform-Native Incident Response Runbook Development activity scopes its own. Build each playbook against a runbook that already exists rather than inventing the procedure inside the automation tool, where it becomes unreadable to anyone not maintaining it.
 
 A playbook that has not run since the platform it calls last changed its API is a liability rather than an asset, so exercise the set on the cycle the functional exercise runs on.
 
-It is Level 3 because the mandatory handling obligation is met by procedures a responder executes, orchestration raising the speed and consistency of that execution rather than substituting for its existence.
+It is Level 3 because the mandatory handling obligation is met by procedures a responder executes. Orchestration raises the speed and consistency of that execution rather than substituting for its existence.
 
 #### RS-3.1.2: SOAR-to-SIEM/Ticketing Integration
 
@@ -1237,7 +1237,7 @@ It is Level 3 because the mandatory handling obligation is met by procedures a r
 
 **Supplemental Guidance:** This activity carries the remainder of the outcome's IR-4(1) (partial) mapping by supplying the trigger the automation fires on and the record its actions are accountable to. Write-back is the half most often deferred and the one an assessor asks about, because an automated containment nobody can reconstruct afterward is indistinguishable from an outage of unknown cause.
 
-It is deliberately not tagged Automate, the framework excluding generic integration work from the discipline regardless of what the connected platforms then do, the same treatment the preceding capability's XDR/SIEM-to-ITSM Integration for Incident Record Creation activity receives. The record it writes to is the one that capability's Automated Incident Creation and Enrichment outcome raises, and no second record is opened here.
+It is deliberately not tagged Automate, since the framework excludes generic integration work from the discipline regardless of what the connected platforms then do. The preceding capability's XDR/SIEM-to-ITSM Integration for Incident Record Creation activity receives the same treatment. The record it writes to is the one that capability's Automated Incident Creation and Enrichment outcome raises, and no second record is opened here.
 
 #### RS-3.1.3: Automated Response Action Approval Workflow
 
@@ -1257,13 +1257,13 @@ It is deliberately not tagged Automate, the framework excluding generic integrat
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity is the authorization boundary the outcome's IR-4(1) (partial) mapping depends on, since an enhancement about automated support for incident handling is only tolerable where the program has decided in advance which actions a machine may take unattended.
+**Supplemental Guidance:** This activity is the authorization boundary the outcome's IR-4(1) (partial) mapping depends on. An enhancement about automated support for incident handling is only tolerable where the program has decided in advance which actions a machine may take unattended.
 
-Set the boundary by consequence rather than by technology: quarantining a workstation and quarantining the domain controller are the same API call against different assets, so the classification is made per asset class rather than per action type.
+Set the boundary by consequence rather than by technology, since quarantining a workstation and quarantining the domain controller are the same API call against different assets, so the classification is made per asset class rather than per action type.
 
 Give every request a deadline and a documented default, because an approval workflow with no timeout converts an automated response into a manual one that also waits for a notification to be read.
 
-It is not tagged Automate, the deliverable being a decision and routing policy rather than an enforcement mechanism, and the control-system instance of the same pattern is the sibling Human-in-the-Loop Containment outcome's, which routes to operations personnel rather than to the response team.
+It is not tagged Automate, because the deliverable is a decision and routing policy rather than an enforcement mechanism. The control-system instance of the same pattern belongs to the sibling Human-in-the-Loop Containment outcome, which routes to operations personnel rather than to the response team.
 
 ### RS-3.2: Automated Containment and Isolation Procedures
 
@@ -1309,11 +1309,11 @@ It is not tagged Automate, the deliverable being a decision and routing policy r
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the whole of the outcome's IR-4(2) (full) mapping and part of its IR-4 (partial) containment slice, and is tagged Automate on the framework's substance-based test, resolving the tag this heading previously carried.
+**Supplemental Guidance:** This activity carries the whole of the outcome's IR-4(2) (full) mapping and part of its IR-4 (partial) containment slice. It is tagged Automate on the framework's substance-based test.
 
-The mechanism is what separates it from the endpoint agent's own quarantine: the action is taken at the switch, the firewall, the network access control system, and the cloud security group, which is the only path that reaches an unmanaged host, an appliance, or a workload no agent runs on.
+The mechanism is what separates it from the endpoint agent's own quarantine, since the action is taken at the switch, the firewall, the network access control system, and the cloud security group, which is the only path that reaches an unmanaged host, an appliance, or a workload no agent runs on.
 
-Isolation has to preserve what the investigation still needs, so a quarantine segment that keeps the management and telemetry paths open is worth more than a port shutdown that also blinds the responder to what the host does next.
+Isolation has to preserve what the investigation still needs. Thus, a quarantine segment that keeps the management and telemetry paths open is worth more than a port shutdown that also blinds the responder to what the host does next.
 
 Write the reversal path at the same time as the action, since containment rules pushed during an incident and never removed accumulate into a network nobody can explain a year later.
 
@@ -1335,11 +1335,11 @@ Write the reversal path at the same time as the action, since containment rules 
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's AC-2(3) (partial) and AC-2(13) (full) mappings and the remainder of its IR-4 (partial) and IR-4(2) (full) coverage, and is tagged Automate on the same basis as its sibling, resolving the tag this heading previously carried.
+**Supplemental Guidance:** This activity carries the outcome's AC-2(3) (partial) and AC-2(13) (full) mappings and the remainder of its IR-4 (partial) and IR-4(2) (full) coverage. It is tagged Automate on the same basis as its sibling.
 
-Disabling an account without revoking its live sessions and refresh tokens leaves the adversary authenticated for as long as the token lives, which is the most common gap between a containment action believed complete and one that was, and it is why revocation is named in the Description rather than assumed to follow.
+Disabling an account without revoking its live sessions and refresh tokens leaves the adversary authenticated for as long as the token lives, which is the most common gap between a containment action believed complete and one that was. It is why the Description names revocation rather than assuming it follows.
 
-Privileged role assignments outlive the account they were granted to on several platforms, so the assignment is stripped as well as the account disabled.
+Privileged role assignments outlive the account they were granted to on several platforms. Thus, the assignment is stripped as well as the account disabled.
 
 Reinstatement needs a defined path and an owner, because an account disabled during an incident and forgotten becomes a mission outage the response team is blamed for, while one reinstated informally undoes the containment.
 
@@ -1382,11 +1382,11 @@ Reinstatement needs a defined path and an owner, because an account disabled dur
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the identification half of the outcome's IR-4(3) (full) mapping and is performed with the engineering and operations organizations rather than by the security organization alone, since the consequence of de-energizing a segment is knowledge they hold and the response team does not.
+**Supplemental Guidance:** This activity carries the identification half of the outcome's IR-4(3) (full) mapping. It is performed with the engineering and operations organizations rather than by the security organization alone, since they hold the knowledge of what de-energizing a segment does and the response team does not.
 
-The prohibited category is worth stating explicitly: some actions are never safe on some assets under any incident, and recording that is more useful than an approval workflow nobody will ever approve.
+The prohibited category is worth stating explicitly, since some actions are never safe on some assets under any incident, and recording that is more useful than an approval workflow nobody will ever approve.
 
-Where an asset's classification cannot be established, treat it as requiring approval by default, because the assets whose behavior nobody could describe are the ones an automatic action is most likely to break.
+Where an asset's classification cannot be established, treat it as requiring approval by default. The assets whose behavior nobody could describe are the ones an automatic action is most likely to break.
 
 #### RS-3.3.2: Human Approval Workflow Routing to OT/Plant Operations Personnel
 
@@ -1406,7 +1406,7 @@ Where an asset's classification cannot be established, treat it as requiring app
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the authorization half of the outcome's IR-4(3) (full) mapping and differs from the sibling SOAR Capabilities outcome's approval workflow in who answers: that path routes to the response team's own decision authority, while this one routes to whoever holds the process at that moment, which on a rotating shift is a role rather than a person.
+**Supplemental Guidance:** This activity carries the authorization half of the outcome's IR-4(3) (full) mapping. It differs from the sibling SOAR Capabilities outcome's approval workflow in who answers. That path routes to the response team's own decision authority, while this one routes to whoever holds the process at that moment, which on a rotating shift is a role rather than a person.
 
 The request has to arrive over a path the control room actually watches, and an approval sitting in an enterprise mail queue nobody in the plant reads is the failure this activity exists to prevent.
 
@@ -1430,11 +1430,11 @@ Record in the IRP what happens when no authority answers inside the window, sinc
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the predefined-action core of the outcome's IR-4(3) (full) mapping, the enhancement's fallback-to-manual-mode and orderly-degradation language being what these procedures describe for the program's own equipment.
+**Supplemental Guidance:** This activity carries the predefined-action core of the outcome's IR-4(3) (full) mapping. The enhancement's fallback-to-manual-mode and orderly-degradation language is what these procedures describe for the program's own equipment.
 
-Pre-approval is the substance of it: a procedure operations agreed to during a planning cycle is executable during an incident, while one drafted during the incident becomes a negotiation held with the adversary still resident.
+Pre-approval is the substance of it, since a procedure operations agreed to during a planning cycle is executable during an incident, while one drafted during the incident becomes a negotiation held with the adversary still resident.
 
-Rehearse the set through the discussion or simulator form Incident Preparation's Functional Incident Response Exercise Execution activity reserves for control-system segments, since live execution against process equipment is itself the risk this outcome addresses.
+Rehearse the set through the discussion or simulator form that Incident Preparation's Functional Incident Response Exercise Execution activity reserves for control-system segments. Live execution against process equipment is itself the risk this outcome addresses.
 
 It is classified Documentation rather than Process because the deliverable is the written procedure operations has countersigned, not the act of executing it.
 
@@ -1481,11 +1481,11 @@ It is classified Documentation rather than Process because the deliverable is th
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the core of the outcome's IR-4 (partial) eradication slice. Persistence is where eradication is ordinarily judged and ordinarily fails, because the mechanism found first is rarely the only one installed, and the identity-side footholds, a malicious application registration, a consented OAuth grant, an added federation trust, survive a rebuild of every host in the environment.
+**Supplemental Guidance:** This activity carries the core of the outcome's IR-4 (partial) eradication slice. Persistence is where eradication is ordinarily judged and ordinarily fails, because the mechanism found first is rarely the only one installed. The identity-side footholds survive a rebuild of every host in the environment. Examples include a malicious application registration, a consented OAuth grant, and an added federation trust.
 
 Where the compromise reached the operating system's trust boundary, rebuild from a known-good image rather than clean in place, and make that a decision the program takes on stated criteria rather than one an engineer takes on confidence.
 
-On a control-system device the equivalent action is a vendor-supported firmware or project reflash scheduled into a maintenance window, which is the OT exception the outcome records. It is not tagged Automate, the removal being an analyst-directed action taken per incident rather than a standing enforcement mechanism, the same treatment the Protect pillar's Device Response activity receives.
+On a control-system device the equivalent action is a vendor-supported firmware or project reflash scheduled into a maintenance window, which is the OT exception the outcome records. It is not tagged Automate, because the removal is an analyst-directed action taken per incident rather than a standing enforcement mechanism. The Protect pillar's Device Response activity receives the same treatment.
 
 #### RS-3.4.2: Post-Compromise Credential and Secret Reset/Rotation
 
@@ -1505,11 +1505,11 @@ On a control-system device the equivalent action is a vendor-supported firmware 
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's IA-5 (partial) mapping and part of its IR-4 (partial) eradication slice. It executes through mechanisms that already exist, the Identity domain's Secrets and Credentials Protection for vaulted non-person-entity secrets, its Credential Management for PIV and CAC revocation and reissue, and the Data domain's Key Lifecycle Automation for cryptographic keys, so what is defined locally is the blast radius, the ordering, and the verification rather than a second rotation mechanism.
+**Supplemental Guidance:** This activity carries the outcome's IA-5 (partial) mapping and part of its IR-4 (partial) eradication slice. It executes through mechanisms that already exist. These are the Identity domain's Secrets and Credentials Protection for vaulted non-person-entity secrets, its Credential Management for PIV and CAC revocation and reissue, and the Data domain's Key Lifecycle Automation for cryptographic keys. Thus, what is defined locally is the blast radius, the ordering, and the verification rather than a second rotation mechanism.
 
 Scope by what the adversary could have reached rather than by what they were seen using, since a credential harvested and unused is the one they return with.
 
-Ordering matters wherever secrets are chained, a vault credential rotated before the workloads consuming it are updated producing a self-inflicted outage in the middle of an incident, which is the ordinary reason a program defers the rotation it most needs.
+Ordering matters wherever secrets are chained, since a vault credential rotated before the workloads consuming it are updated produces a self-inflicted outage in the middle of an incident. That is the ordinary reason a program defers the rotation it most needs.
 
 #### RS-3.4.3: Exploited-Vulnerability Closure Verification
 
@@ -1529,11 +1529,11 @@ Ordering matters wherever secrets are chained, a vault credential rotated before
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the remainder of the outcome's IR-4 (partial) eradication slice and is the step that decides whether the same intrusion happens twice. Remediating only the compromised instance is the common shortcut and leaves every identically configured host available, so closure is driven across the whole population the initial access vector exists in.
+**Supplemental Guidance:** This activity carries the remainder of the outcome's IR-4 (partial) eradication slice and is the step that decides whether the same intrusion happens twice. Remediating only the compromised instance is the common shortcut and leaves every identically configured host available. Therefore, closure is driven across the whole population the initial access vector exists in.
 
 Verification is by rescan or test rather than by a change record marked complete, because a patch deployed to a host that has not rebooted is a patch not yet in effect.
 
-Where no fix is available, the compensating control chosen instead is recorded against the incident and carried into the Device and Infrastructure domain's Vulnerability and Patch Management backlog rather than closed out here.
+Where no fix is available, the compensating control chosen instead is recorded against the incident. It is carried into the Device and Infrastructure domain's Vulnerability and Patch Management backlog rather than closed out here.
 
 ### RS-3.5: Classified Data Spillage Response
 
@@ -1581,7 +1581,7 @@ Where no fix is available, the compensating control chosen instead is recorded a
 
 **Supplemental Guidance:** This activity carries the identification clauses of the outcome's IR-9 (full) mapping and is where a spill is either bounded or underestimated.
 
-The locations most often missed are the derived ones: the search index holding a snippet of the document, the backup taken after arrival, the replica in a second region, the endpoint cache of the user who opened it, and the mail item forwarded before anyone noticed, each of which is a separate sanitization action later.
+The locations most often missed are the derived ones, which include the search index holding a snippet of the document, the backup taken after arrival, the replica in a second region, the endpoint cache of the user who opened it, and the mail item forwarded before anyone noticed. Each of these is a separate sanitization action later.
 
 Determining the information's actual classification and caveats belongs to the original classification authority rather than to the response team, and the scope work proceeds on the conservative assumption while that determination is pending.
 
@@ -1607,11 +1607,11 @@ Discovery runs against the labeling and classification the Protect pillar's Data
 
 **Supplemental Guidance:** This activity carries the isolation clause of the outcome's IR-9 (full) mapping and the whole of its IR-9(4) (partial) mapping.
 
-Isolation is stricter here than in ordinary incident containment because the objective is to stop further replication rather than to cut an adversary's connectivity, which puts the backup job, the replication target, and the synchronization client first among the things stopped and none of them within reach of a network quarantine alone.
+Isolation is stricter here than in ordinary incident containment because the objective is to stop further replication rather than to cut an adversary's connectivity. That puts the backup job, the replication target, and the synchronization client first among the things stopped. None of them is within reach of a network quarantine alone.
 
-Suspend rather than delete: an account or mailbox removed outright destroys the record of who was exposed, which the PSO's own determination depends on.
+Suspend rather than delete, because an account or mailbox removed outright destroys the record of who was exposed, which the PSO's own determination depends on.
 
-Release of any suspended system or account is authorized by the PSO and the AO rather than by the response team, which is why the hold is stated in the Description as running until they act.
+Release of any suspended system or account is authorized by the PSO and the AO rather than by the response team. That is why the Description states the hold as running until they act.
 
 #### RS-3.5.3: Contaminated Media and System Sanitization
 
@@ -1631,9 +1631,9 @@ Release of any suspended system or account is authorized by the PSO and the AO r
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the eradication clause of the outcome's IR-9 (full) mapping and the whole of its IR-9(3) (full) mapping, the clean replacements being what keeps impacted personnel working while corrective action runs and being the part programs discover they need on the second day of a spill rather than the first.
+**Supplemental Guidance:** This activity carries the eradication clause of the outcome's IR-9 (full) mapping and the whole of its IR-9(3) (full) mapping. The clean replacements are what keep impacted personnel working while corrective action runs. They are also the part programs discover they need on the second day of a spill rather than the first.
 
-Method follows the classification of the spilled information and the media type together, and for high-classification information on flash-backed media the answer is ordinarily destruction, for the reason the Data domain's media sanitization activity records: the device reports what it overwrote and the translation layer reallocates blocks the command never reached.
+Method follows the classification of the spilled information and the media type together, and for high-classification information on flash-backed media the answer is ordinarily destruction, for the reason the Data domain's media sanitization activity records. Specifically, the device reports what it overwrote, while the translation layer reallocates blocks the command never reached.
 
 Every action is verified and recorded, since an unwitnessed sanitization is indistinguishable from a drive that was set aside. The replacement hardware and the destruction of contaminated media are real per-event spend, which is what the one-time cost rating reflects.
 
@@ -1655,9 +1655,9 @@ Every action is verified and recorded, since an unwitnessed sanitization is indi
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the responsibility-assignment and alerting clauses of the outcome's IR-9 (full) mapping. The out-of-band requirement is the enhancement-grade detail sitting inside the base control and the one most often violated in practice, since the reflex is to mail the details of the spill to the security officer over the system that is holding it, which spreads the contamination and creates a second reportable event.
+**Supplemental Guidance:** This activity carries the responsibility-assignment and alerting clauses of the outcome's IR-9 (full) mapping. The out-of-band requirement is the enhancement-grade detail sitting inside the base control and the one most often violated in practice. The reflex is to mail the details of the spill to the security officer over the system that is holding it, which spreads the contamination and creates a second reportable event.
 
-Reporting a spill is a different obligation from the incident reporting Incident Preparation's Regulatory/AO Incident Reporting Workflow and Timelines activity enumerates under IR-6, running to the PSO and the original classification authority on deadlines set by security policy rather than by the AO's incident expectations, and the two workflows are recorded side by side in the IRP so no responder is left to infer which applies.
+Reporting a spill is a different obligation from the incident reporting that Incident Preparation's Regulatory/AO Incident Reporting Workflow and Timelines activity enumerates under IR-6. It runs to the PSO and the original classification authority, on deadlines set by security policy rather than by the AO's incident expectations. The two workflows are recorded side by side in the IRP so no responder is left to infer which applies.
 
 Name the accountable roles by position rather than by person, since a spill discovered outside business hours is reported by whoever is present.
 
@@ -1702,11 +1702,11 @@ Name the accountable roles by position rather than by person, since a spill disc
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the coordination clause of the outcome's IR-4 (partial) mapping and is the reason that clause is claimed at all. The verification needs a date to compare against, which is the earliest confirmed adversary activity the preceding capability's investigation established, and a restoration authorized before that date exists is a guess dressed as a decision.
+**Supplemental Guidance:** This activity carries the coordination clause of the outcome's IR-4 (partial) mapping and is the reason that clause is claimed at all. The verification needs a date to compare against, namely the earliest confirmed adversary activity the preceding capability's investigation established. A restoration authorized before that date exists is a guess dressed as a decision.
 
-Backups taken during an undetected dwell period are contaminated by definition, so the program needs a retention depth reaching behind its plausible dwell time, a requirement this activity raises against the Recovery domain's backup coverage rather than one it can satisfy itself.
+Backups taken during an undetected dwell period are contaminated by definition, so the program needs a retention depth reaching behind its plausible dwell time. This activity raises that requirement against the Recovery domain's backup coverage rather than satisfying it itself.
 
-Where no clean source exists, rebuilding from a golden image and restoring data selectively is the fallback, and settling that in advance is what keeps it from being invented during the outage.
+Where no clean source exists, the fallback is rebuilding from a golden image and restoring data selectively, and settling that in advance is what keeps it from being invented during the outage.
 
 #### RS-3.6.2: Post-Incident Heightened Monitoring
 
@@ -1728,11 +1728,11 @@ Where no clean source exists, rebuilding from a golden image and restoring data 
 
 **Supplemental Guidance:** This activity carries the outcome's SI-4 (partial) mapping and the recovery-phase portion of its IR-4 (partial) mapping.
 
-What distinguishes it from the program's standing detection coverage is specificity and duration: the indicators watched for are the ones this incident produced, promoted to alerting for a stated period rather than added to the permanent rule set, and the Detection domain's Indicator of Compromise (IOC) Feed Management outcome is where any that prove durable are carried afterward.
+What distinguishes it from the program's standing detection coverage is specificity and duration. The indicators watched for are the ones this incident produced, promoted to alerting for a stated period rather than added to the permanent rule set. Any that prove durable are carried afterward by the Detection domain's Indicator of Compromise (IOC) Feed Management outcome.
 
-Standing back down is a decision recorded against the incident record, because a heightened level nobody retired becomes the new normal and its alert volume is what eventually trains analysts to ignore the source.
+Standing back down is a decision recorded against the incident record, because a heightened level nobody retired becomes the new normal, and its alert volume is what eventually trains analysts to ignore the source.
 
-Reinfection inside this window is ordinarily a signal that eradication was incomplete rather than that a new intrusion occurred, and it reopens the original incident rather than opening a second one.
+Reinfection inside this window ordinarily signals that eradication was incomplete rather than that a new intrusion occurred. Thus, it reopens the original incident rather than opening a second one.
 
 ### RS-3.7: Systemic Lessons Learned Process
 
@@ -1772,11 +1772,11 @@ Reinfection inside this window is ordinarily a signal that eradication was incom
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the incorporation half of the outcome's IR-4 (partial) mapping. Two parameters decide whether the process runs at all: the severity threshold that triggers a review, set low enough that the program learns from more than its catastrophes, and the interval within which the review convenes, since recollection degrades quickly and a review held two months later reconstructs the incident rather than examining it.
+**Supplemental Guidance:** This activity carries the incorporation half of the outcome's IR-4 (partial) mapping. Two parameters decide whether the process runs at all. First, the severity threshold that triggers a review is set low enough that the program learns from more than its catastrophes. Second, the review convenes within a set interval, since recollection degrades quickly and a review held two months later reconstructs the incident rather than examining it.
 
-The blameless format is a mechanism rather than a courtesy, because the finding with the most value, the step a responder skipped because the runbook was wrong, is the one a review that assigns fault will never hear.
+The blameless format is a mechanism rather than a courtesy, because the finding with the most value is the step a responder skipped because the runbook was wrong, and a review that assigns fault will never hear it.
 
-Include the performer engineers who own the affected system alongside the response team, the architectural findings being theirs to act on. The severity tiers it keys to are the preceding capability's Severity Scoring Model Definition and are not redefined here.
+Include the performer engineers who own the affected system alongside the response team, since the architectural findings are theirs to act on. The severity tiers it keys to are the preceding capability's Severity Scoring Model Definition and are not redefined here.
 
 #### RS-3.7.2: Improvement Implementation Tracking
 
@@ -1796,11 +1796,11 @@ Include the performer engineers who own the affected system alongside the respon
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the implement-the-resulting-changes half of the outcome's IR-4 (partial) mapping, which is the half the control names explicitly and the half programs most often leave undone.
+**Supplemental Guidance:** This activity carries the implement-the-resulting-changes half of the outcome's IR-4 (partial) mapping. That is the half the control names explicitly and the half programs most often leave undone.
 
 Route the items onto the same backlog the engineering organization already works rather than onto a security-only list, since a tracker only the security organization reads is a tracker only the security organization closes.
 
-Reporting closure rate and age next to response performance is what lets a program with a good mean time to respond and a year of open lessons-learned items see the two numbers together. It is not tagged Visualize despite that reporting, the measures being contributed to the preceding capability's Incident Response Metrics Dashboard rather than constituting a new view of their own.
+Reporting closure rate and age next to response performance lets a program see two numbers together, namely a good mean time to respond and a year of open lessons-learned items. It is not tagged Visualize despite that reporting, because the measures are contributed to the preceding capability's Incident Response Metrics Dashboard rather than forming a new view of their own.
 
 ## RS-4: Incident Response Planning
 
@@ -1847,9 +1847,9 @@ Incident Response Planning is where the determinations the domain's other three 
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the plan-development clause of the outcome's IR-8 (full) mapping together with its protection clause, IR-8d, which is why marking, storage, and access restriction are stated in the Description rather than assumed: a document naming the program's response team, its escalation thresholds, and the containment actions it will and will not take is useful to an adversary who obtains it.
+**Supplemental Guidance:** This activity carries the plan-development clause of the outcome's IR-8 (full) mapping together with its protection clause, IR-8d. That is why the Description states marking, storage, and access restriction rather than assuming them. A document naming the program's response team, its escalation thresholds, and the containment actions it will and will not take is useful to an adversary who obtains it.
 
-It is authored once the determinations it consolidates exist and depends on them rather than making them itself, the elements IR-8a enumerates being drawn from Organize Team Structure, Business Impact Classifications, Severity Scoring Model Definition, and Regulatory/AO Incident Reporting Workflow and Timelines among others. Its One-Time issuance is thereafter kept current by IRP Periodic Review and Revision.
+It is authored once the determinations it consolidates exist, and it depends on them rather than making them itself. The elements IR-8a enumerates are drawn from Organize Team Structure, Business Impact Classifications, Severity Scoring Model Definition, and Regulatory/AO Incident Reporting Workflow and Timelines, among others. Its One-Time issuance is thereafter kept current by IRP Periodic Review and Revision.
 
 #### RS-4.1.2: IRP Review and Approval
 
@@ -1869,9 +1869,9 @@ It is authored once the determinations it consolidates exist and depends on them
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries IR-8a.9 and IR-8b of the outcome's mapping, and distribution is named beside approval because it is the half more often left undone: an approved plan filed where only its author can reach it has satisfied the review requirement and none of the operational purpose behind it.
+**Supplemental Guidance:** This activity carries IR-8a.9 and IR-8b of the outcome's mapping. Distribution is named beside approval because it is the half more often left undone, since an approved plan filed where only its author can reach it has satisfied the review requirement and none of the operational purpose behind it.
 
-Approval fixes both the roles who approve the plan and the frequency at which they must do so again, and that frequency is the cadence IRP Periodic Review and Revision then runs on rather than a separate schedule chosen there.
+Approval fixes both the roles who approve the plan and the frequency at which they must do so again. That frequency is the cadence IRP Periodic Review and Revision then runs on, rather than a separate schedule chosen there.
 
 #### RS-4.1.3: IRP Periodic Review and Revision
 
@@ -1893,7 +1893,7 @@ Approval fixes both the roles who approve the plan and the frequency at which th
 
 **Supplemental Guidance:** This activity carries IR-8c of the outcome's mapping and supersedes the One-Time issuance produced by IRP Development and Authoring.
 
-The annual cadence is a floor rather than the operative trigger, because this plan is unusual in having two standing sources of change aimed at it: Exercise Findings and Plan Update Tracking and Improvement Implementation Tracking both raise items against named plan sections, and a cycle that waits for the annual review to absorb them leaves the plan wrong for up to a year on precisely the points an exercise or a real incident just proved wrong.
+The annual cadence is a floor rather than the operative trigger, because this plan is unusual in having two standing sources of change aimed at it. Exercise Findings and Plan Update Tracking and Improvement Implementation Tracking both raise items against named plan sections. A cycle that waits for the annual review to absorb them leaves the plan wrong for up to a year, on precisely the points an exercise or a real incident just proved wrong.
 
 A change to the response team's membership or to a reporting deadline is the other trigger worth stating, since both are consulted mid-incident by a person reading the plan rather than by a system that could be reconfigured after the fact.
 

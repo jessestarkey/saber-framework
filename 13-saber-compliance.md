@@ -42,9 +42,9 @@ Regulatory and Framework Compliance answers the questions an external party asks
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** The basis matters as much as the instrument, since a framework the program has voluntarily aligned with and a clause flowed down through its prime contract call for different responses to the same unmet requirement, which is the distinction AI/ML Regulatory Mapping's Regulatory/Framework Requirement Mapping and Gap Analysis records for its own population.
+**Supplemental Guidance:** The basis matters as much as the instrument. A framework the program has voluntarily aligned with and a clause flowed down through its prime contract call for different responses to the same unmet requirement, which is the distinction AI/ML Regulatory Mapping's Regulatory/Framework Requirement Mapping and Gap Analysis records for its own population.
 
-The instruments most often missed arrive by flow-down rather than by statute, so the contract file and the subcontract terms the Third-Party and Supply Chain Governance capability's Contract Security Requirements maintains are read alongside the published sources. Sector-specific obligations attach to what a program holds rather than to what it is: controlled unclassified information, export-controlled technical data, and personal information each pick up a distinct set, and recording which holding triggers which instrument is what lets the inventory be re-derived when the holdings change rather than rebuilt.
+The instruments most often missed arrive by flow-down rather than by statute. Thus, the contract file and the subcontract terms that the Third-Party and Supply Chain Governance capability's Contract Security Requirements maintains are read alongside the published sources. Sector-specific obligations attach to what a program holds rather than to what it is. For example, controlled unclassified information, export-controlled technical data, and personal information each pick up a distinct set. Recording which holding triggers which instrument lets the inventory be re-derived when the holdings change rather than rebuilt.
 
 #### CO-1.1.2: Requirement-to-Control Mapping and Gap Analysis
 
@@ -64,11 +64,11 @@ The instruments most often missed arrive by flow-down rather than by statute, so
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** Decompose to the requirement rather than to a framework's top-level domain or practice family, since a crosswalk drawn at that altitude is unfalsifiable and will be read as coverage by everyone who did not draw it. Map to the outcome and to the control identifier the Authorization Management capability's Security Controls Traceability Matrix (SCTM) already carries rather than restating implementations here, which keeps one account of what is built and makes this register a view over it instead of a second description of it.
+**Supplemental Guidance:** Decompose to the requirement rather than to a framework's top-level domain or practice family. A crosswalk drawn at that altitude is unfalsifiable, and everyone who did not draw it will read it as coverage. Map to the outcome and to the control identifier that the Authorization Management capability's Security Controls Traceability Matrix (SCTM) already carries rather than restating implementations here, which keeps one account of what is built and makes this register a view over it instead of a second description of it.
 
-The combined register absorbs the AI-specific rows AI/ML Regulatory Mapping's Control-to-Requirement Traceability Maintenance feeds into it, an arrangement that outcome states from its side; carry the source instrument on every row so the two populations stay separable inside one register.
+The combined register absorbs the AI-specific rows that AI/ML Regulatory Mapping's Control-to-Requirement Traceability Maintenance feeds into it, and that outcome states this arrangement from its side. Carry the source instrument on every row so the two populations stay separable inside one register.
 
-A gap routes to the outcome that would close it rather than being carried as a compliance item nobody can build, and a gap with no owning outcome at all belongs on the Risk domain's Plan of Action and Milestones (POA&M) alongside the rest of the program's committed work.
+A gap routes to the outcome that would close it rather than being carried as a compliance item nobody can build. A gap with no owning outcome at all belongs on the Risk domain's Plan of Action and Milestones (POA&M) alongside the rest of the program's committed work.
 
 #### CO-1.1.3: Regulatory Landscape Monitoring and Update Process
 
@@ -88,9 +88,9 @@ A gap routes to the outcome that would close it rather than being carried as a c
 
 **Time Estimation:** Immediate (less than one sprint)
 
-**Supplemental Guidance:** An identically named activity sits under the AI/ML Governance capability's AI/ML Regulatory Mapping for the AI-specific instruments and states this relationship from its own side: run the two as one watch with two subject lists rather than as independent functions, since the person who notices a new acquisition rule is usually the person who notices a new AI directive.
+**Supplemental Guidance:** An identically named activity sits under the AI/ML Governance capability's AI/ML Regulatory Mapping for the AI-specific instruments, and it states this relationship from its own side. Run the two as one watch with two subject lists rather than as independent functions, since the person who notices a new acquisition rule is usually the person who notices a new AI directive.
 
-The trigger that produces the most missed obligations is contractual rather than published, a modification adding a clause the program was not previously subject to, so the watch covers the contract file and not only the register and the standards bodies. Where a revision changes what an existing requirement demands rather than adding a new one, the re-run is a diff against the current register rather than a fresh decomposition, which is what keeps a quarterly cadence affordable.
+The trigger that produces the most missed obligations is contractual rather than published, namely a modification adding a clause the program was not previously subject to. Thus, the watch covers the contract file and not only the register and the standards bodies. Where a revision changes what an existing requirement demands rather than adding a new one, the re-run is a diff against the current register rather than a fresh decomposition. That is what keeps a quarterly cadence affordable.
 
 ### CO-1.2: Automated Technical Control Compliance Monitoring
 
@@ -136,9 +136,9 @@ The trigger that produces the most missed obligations is contractual rather than
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the currency and availability dimensions of the outcome's CA-7(6) (partial) mapping, and it is tagged Automate because it ingests results in the format each scanner already emits, replacing a periodic manual collection that otherwise arrives as checklists of differing vintage.
+**Supplemental Guidance:** This activity carries the currency and availability dimensions of the outcome's CA-7(6) (partial) mapping. It is tagged Automate because it ingests results in the format each scanner already emits, replacing a periodic manual collection that otherwise arrives as checklists of differing vintage.
 
-Ingest the machine-readable output rather than a report rendered from it, since the report is a view someone chose the columns of and the raw result carries the rule identifiers a later comparison depends on. The record worth holding is the asset that has not reported inside its expected window rather than only the assets that reported non-compliant, because a scanner that silently stopped covering a subnet produces a clean view instead of an empty one.
+Ingest the machine-readable output rather than a report rendered from it, since the report is a view whose columns someone chose, while the raw result carries the rule identifiers a later comparison depends on. The record worth holding is the asset that has not reported inside its expected window, not only the assets that reported non-compliant. A scanner that silently stopped covering a subnet produces a clean view instead of an empty one.
 
 #### CO-1.2.2: Compliance Drift Detection and Alerting
 
@@ -158,11 +158,11 @@ Ingest the machine-readable output rather than a report rendered from it, since 
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the accuracy dimension of the outcome's CA-7(6) (partial) mapping and is tagged Automate as a pipeline-integrated comparison that replaces reading successive checklists side by side.
+**Supplemental Guidance:** This activity carries the accuracy dimension of the outcome's CA-7(6) (partial) mapping. It is tagged Automate as a pipeline-integrated comparison that replaces reading successive checklists side by side.
 
-Alert on the transition rather than on the standing state, since a surface carrying two hundred long-accepted deviations generates two hundred alerts a day under a state-based rule and nobody reads the two hundred and first, which is the one that changed. Route the alert to the owner of the asset rather than to the compliance function, because the drift is closed by whoever can change the configuration and a queue held centrally becomes a backlog rather than a fix.
+Alert on the transition rather than on the standing state. Under a state-based rule, a surface carrying two hundred long-accepted deviations generates two hundred alerts a day, and nobody reads the two hundred and first, which is the one that changed. Route the alert to the owner of the asset rather than to the compliance function, because the drift is closed by whoever can change the configuration, and a queue held centrally becomes a backlog rather than a fix.
 
-The Cyber-Physical System (OT/ICS) case ends at the alert, OT Baseline Configuration Drift Detection notifying an operator with no automated correction following, which is the exception the outcome records.
+The Cyber-Physical System (OT/ICS) case ends at the alert, since OT Baseline Configuration Drift Detection notifies an operator with no automated correction following. This is the exception the outcome records.
 
 #### CO-1.2.3: Non-Compliant Finding Remediation Tracking
 
@@ -182,11 +182,11 @@ The Cyber-Physical System (OT/ICS) case ends at the alert, OT Baseline Configura
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** Nothing built here is a second plan of action, the position every remediation tracker in this pillar has been given: the Risk domain's Plan of Action and Milestones (POA&M) holds the corrective action, the milestone, and the closure verification, and the Application domain's STIG Risk Tracking holds the application-layer register that binds into it, so what this activity adds is the equivalent binding for the surfaces that register does not cover.
+**Supplemental Guidance:** Nothing built here is a second plan of action, which is the position every remediation tracker in this pillar has been given. The Risk domain's Plan of Action and Milestones (POA&M) holds the corrective action, the milestone, and the closure verification. The Application domain's STIG Risk Tracking holds the application-layer register that binds into it. Thus, what this activity adds is the equivalent binding for the surfaces that register does not cover.
 
-A finding closed by a configuration change and one closed by an approved deviation are both closed and are not the same thing, so the disposition records which, and a deviation is granted through Policy and Awareness's Policy Exception Management rather than by the person who owns the asset.
+A finding closed by a configuration change and one closed by an approved deviation are both closed, but they are not the same thing, so the disposition records which one applies. A deviation is granted through Policy and Awareness's Policy Exception Management rather than by the person who owns the asset.
 
-An OT finding ordinarily disposes as a tracked deviation with a compensating control rather than as a fix, the change window for a control-system device being a plant outage, and recording it that way keeps the view honest instead of permanently red.
+An OT finding ordinarily disposes as a tracked deviation with a compensating control rather than as a fix, because the change window for a control-system device is a plant outage. Recording it that way keeps the view honest instead of permanently red.
 
 ### CO-1.3: Compliance Evidence Collection and Retention
 
@@ -230,9 +230,9 @@ An OT finding ordinarily disposes as a tracked deviation with a compensating con
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** An identically named activity sits under the Response domain's Evidence Preservation and Forensic Capabilities, and the two are unrelated: that one captures volatile and non-volatile artifacts off a compromised system before remediation, and this one receives compliance artifacts from the pipelines that already produce them, which is what the heading's qualifier distinguishes.
+**Supplemental Guidance:** An identically named activity sits under the Response domain's Evidence Preservation and Forensic Capabilities, and the two are unrelated. That one captures volatile and non-volatile artifacts off a compromised system before remediation. This one receives compliance artifacts from the pipelines that already produce them, which is what the heading's qualifier distinguishes.
 
-Receive rather than re-collect wherever a pillar already has a feed, since the Application domain's Compliance Evidence Collection Automation emits a tagged, current set through its Evidence Export Pipeline and gathering the same artifacts a second time here produces two copies with two timestamps and no way to tell which was authoritative. Artifacts captured at production time are what demonstrate that a control operated across the period assessed, whereas a set regenerated the week before an assessment demonstrates only that the tool still runs, which is not the question that was asked.
+Receive rather than re-collect wherever a pillar already has a feed. For example, the Application domain's Compliance Evidence Collection Automation emits a tagged, current set through its Evidence Export Pipeline. Gathering the same artifacts a second time here produces two copies with two timestamps and no way to tell which was authoritative. Artifacts captured at production time demonstrate that a control operated across the period assessed. However, a set regenerated the week before an assessment demonstrates only that the tool still runs, which is not the question that was asked.
 
 Control-system evidence has no feed to receive and is entered by hand, the exception the outcome records.
 
@@ -254,9 +254,9 @@ Control-system evidence has no feed to receive and is entered by hand, the excep
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SI-12 (partial) mapping. Retention is set from the longest applicable obligation rather than from the assessment cycle, since a contract clause or a records schedule routinely outlives the authorization the evidence was gathered for, and the sibling Regulatory Compliance Mapping's combined register is where that obligation is read from.
+**Supplemental Guidance:** This activity carries the outcome's SI-12 (partial) mapping. Retention is set from the longest applicable obligation rather than from the assessment cycle, since a contract clause or a records schedule routinely outlives the authorization the evidence was gathered for. The sibling Regulatory Compliance Mapping's combined register is where that obligation is read from.
 
-Evidence that can be edited after the fact is worth what its weakest write permission allows, so the store is append-only for artifacts and versioned for the records that legitimately change, a POA&M item's status history among them. Disposition at end of period is a deliberate action with a record rather than an expiry the platform performs silently, because an artifact that quietly vanished and an artifact that was never collected are indistinguishable to the next assessor.
+Evidence that can be edited after the fact is only worth what its weakest write permission allows, so the store is append-only for artifacts and versioned for the records that legitimately change, such as a POA&M item's status history. Disposition at end of period is a deliberate action with a record rather than an expiry the platform performs silently, because to the next assessor, an artifact that quietly vanished and an artifact that was never collected are indistinguishable.
 
 #### CO-1.3.3: Evidence Completeness/Quality Validation
 
@@ -276,9 +276,9 @@ Evidence that can be edited after the fact is worth what its weakest write permi
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** A control with no artifact and a control with a stale artifact are different findings and are reported separately, the first being a collection gap and the second a cadence problem, which is the distinction the Application domain's Evidence Freshness/Staleness Tracking draws for its own feed and this activity applies across all of them.
+**Supplemental Guidance:** A control with no artifact and a control with a stale artifact are different findings, and they are reported separately. The first is a collection gap and the second is a cadence problem. The Application domain's Evidence Freshness/Staleness Tracking draws this distinction for its own feed, and this activity applies it across all of them.
 
-The quality half is human, which is why Control Type is Process rather than Technical: an automated check can confirm that a screenshot exists and cannot confirm that it shows the setting the control requires, and a repository full of correctly tagged, substantively useless artifacts is the characteristic failure of a well-automated feed. Run the check ahead of the cycle the sibling Continuous Monitoring Program capability's Control Assessment Scheduling sets rather than during it, since a gap the assessor finds is a finding and the same gap found a quarter earlier is a task.
+The quality half is human, which is why Control Type is Process rather than Technical. An automated check can confirm that a screenshot exists but cannot confirm that it shows the setting the control requires. Thus, a repository full of correctly tagged, substantively useless artifacts is the characteristic failure of a well-automated feed. Run the check ahead of the cycle that the sibling Continuous Monitoring Program capability's Control Assessment Scheduling sets rather than during it, since a gap the assessor finds is a finding, while the same gap found a quarter earlier is a task.
 
 #### CO-1.3.4: Compliance Posture Dashboard
 
@@ -298,11 +298,11 @@ The quality half is human, which is why Control Type is Process rather than Tech
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's PM-6 (partial) mapping and is the activity the reservations recorded by the Governance domain's Security Governance and Steering Committee and the Risk domain's Risk Register and Tracking were written for, the bracket tag the heading carried being dropped now that Cross-Cutting Discipline records the designation.
+**Supplemental Guidance:** This activity carries the outcome's PM-6 (partial) mapping. It is the activity that the reservations recorded by the Governance domain's Security Governance and Steering Committee and the Risk domain's Risk Register and Tracking were written for.
 
-It feeds rather than duplicates Security Program Metrics/Posture Dashboard for Leadership Reporting, which aggregates this control-level view with the Risk domain's Enterprise Risk Posture Dashboard on the aggregation reasoning that activity records; POA&M aging appears in both by design, here against the control it answers and there as a program total.
+It feeds rather than duplicates Security Program Metrics/Posture Dashboard for Leadership Reporting, which aggregates this control-level view with the Risk domain's Enterprise Risk Posture Dashboard on the aggregation reasoning that activity records. POA&M aging appears in both by design, here against the control it answers and there as a program total.
 
-The panel that changes behavior is control status read against evidence age rather than a count of open findings, because a control reported satisfied on evidence eleven months old is the row an assessor opens first. Audit findings are read from the Audit Management capability's Internal Audit Program and External Audit Coordination rather than re-tracked here.
+The panel that changes behavior is control status read against evidence age rather than a count of open findings. A control reported satisfied on evidence eleven months old is the row an assessor opens first. Audit findings are read from the Audit Management capability's Internal Audit Program and External Audit Coordination rather than re-tracked here.
 
 ## CO-2: Continuous Monitoring Program
 
@@ -362,7 +362,7 @@ flowchart TB
 
 **Supplemental Guidance:** This activity carries the strategy, metric, and frequency elements of the outcome's CA-7 (partial) and PM-31 (partial) mappings and the whole of its CA-1 (partial) claim.
 
-Choose a metric because a decision changes when it moves, since a plan naming forty metrics nobody acts on is indistinguishable at assessment time from one naming four that drive the cadence. Tier the assessment frequencies by how fast a control's implementation actually decays rather than spreading the tailored set evenly across a calendar, because an access control reviewed annually and a firewall ruleset reviewed annually are not carrying the same risk between reviews. Write the frequencies so a dependent outcome can order against them without interpretation, the sibling Automated Technical Control Compliance Monitoring's scheduling activity and the sibling Control Assessment Scheduling's calendar both being built from what is fixed here.
+Choose a metric because a decision changes when it moves. At assessment time, a plan naming forty metrics nobody acts on is indistinguishable from one naming four that drive the cadence. Tier the assessment frequencies by how fast a control's implementation actually decays rather than spreading the tailored set evenly across a calendar, because an access control reviewed annually and a firewall ruleset reviewed annually do not carry the same risk between reviews. Write the frequencies so a dependent outcome can order against them without interpretation. Both the sibling Automated Technical Control Compliance Monitoring's scheduling activity and the sibling Control Assessment Scheduling's calendar are built from what is fixed here.
 
 #### CO-2.1.2: ConMon Review and Approval
 
@@ -382,9 +382,9 @@ Choose a metric because a decision changes when it moves, since a plan naming fo
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** Approval is what makes a frequency binding rather than aspirational, which is the same thing the Risk domain's Security Assessment Plan Review and Approval buys for the assessment plan's scope.
+**Supplemental Guidance:** Approval is what makes a frequency binding rather than aspirational. The Risk domain's Security Assessment Plan Review and Approval buys the same thing for the assessment plan's scope.
 
-The conversation worth having before approval is the one about a cadence the program cannot resource: an AO who agrees in advance to a quarterly check on a control family the program wanted monthly has made a decision, whereas a monthly cadence quietly performed twice a year is a finding waiting for someone to compare the plan against the record. Approval also fixes the cadence the sibling revision activity runs on rather than leaving that cadence to be chosen there, the arrangement every plan-type deliverable in this framework uses.
+The conversation worth having before approval is the one about a cadence the program cannot resource. An AO who agrees in advance to a quarterly check on a control family the program wanted monthly has made a decision. However, a monthly cadence quietly performed twice a year is a finding waiting for someone to compare the plan against the record. Approval also fixes the cadence the sibling revision activity runs on rather than leaving that cadence to be chosen there, which is the arrangement every plan-type deliverable in this framework uses.
 
 #### CO-2.1.3: ConMon Periodic Review and Revision
 
@@ -404,9 +404,9 @@ The conversation worth having before approval is the one about a cadence the pro
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's CA-7(3) (partial) mapping, the trend analysis being run over the program's continuous monitoring results as a whole rather than over the application-layer finding population the Application domain's STIG Risk Tracking holds the enhancement for.
+**Supplemental Guidance:** This activity carries the outcome's CA-7(3) (partial) mapping. Here, the trend analysis runs over the program's continuous monitoring results as a whole rather than over the application-layer finding population for which the Application domain's STIG Risk Tracking holds the enhancement.
 
-Revise downward as readily as upward: a control family with four consecutive clean cycles is evidence that the frequency can be relaxed, and a plan that only ever adds cadence becomes one the program stops keeping. The most useful input is the finding the program learned about from somewhere other than its own monitoring, an audit, an incident, or a vendor notification, since that is direct empirical evidence that a metric or an activity type is missing rather than that a frequency is wrong.
+Revise downward as readily as upward. A control family with four consecutive clean cycles is evidence that the frequency can be relaxed, and a plan that only ever adds cadence becomes one the program stops keeping. The most useful input is the finding the program learned about from somewhere other than its own monitoring, such as an audit, an incident, or a vendor notification. That is direct empirical evidence that a metric or an activity type is missing rather than that a frequency is wrong.
 
 ### CO-2.2: Control Assessment Scheduling
 
@@ -450,11 +450,11 @@ Revise downward as readily as upward: a control family with four consecutive cle
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** Draw the control list from the Authorization Management capability's Security Controls Traceability Matrix (SCTM) rather than restating the tailored set here, the reason the Risk domain's Security Assessment Plan Development and Authoring records for its own list: a calendar built from a second copy eventually schedules a control the AO retailored out and skips one the AO added.
+**Supplemental Guidance:** Draw the control list from the Authorization Management capability's Security Controls Traceability Matrix (SCTM) rather than restating the tailored set here. The Risk domain's Security Assessment Plan Development and Authoring records the same reason for its own list. A calendar built from a second copy eventually schedules a control the AO retailored out and skips one the AO added.
 
-Tier by how quickly a control's implementation decays and by what its failure costs rather than distributing families evenly, since a tier structure that places everything on an annual cycle has restated the ConMon's frequency instead of producing a schedule.
+Tier by how quickly a control's implementation decays and by what its failure costs rather than distributing families evenly. A tier structure that places everything on an annual cycle has restated the ConMon's frequency instead of producing a schedule.
 
-The plan each scheduled cycle runs against is Security Assessment Plan's, whose revision activity already records that this outcome sets which controls a given cycle covers, so what is produced here is the sequence and the dates rather than the procedures.
+Each scheduled cycle runs against the Security Assessment Plan, whose revision activity already records that this outcome sets which controls a given cycle covers. Thus, what is produced here is the sequence and the dates rather than the procedures.
 
 #### CO-2.2.2: Assessor Assignment and Coordination
 
@@ -474,9 +474,9 @@ The plan each scheduled cycle runs against is Security Assessment Plan's, whose 
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's CA-2 (partial), CA-2(1) (full), CA-2(3) (full), and CA-7(1) (full) mappings in full. Independence is a property of the reporting line rather than of the employer: an assessor who reports to the system owner whose controls they are assessing is not independent however the contract is written, and stating that test in the assignment record is what prevents the question from being reopened during the assessment.
+**Supplemental Guidance:** This activity carries the outcome's CA-2 (partial), CA-2(1) (full), CA-2(3) (full), and CA-7(1) (full) mappings in full. Independence is a property of the reporting line rather than of the employer. An assessor who reports to the system owner whose controls they are assessing is not independent however the contract is written. Stating that test in the assignment record prevents the question from being reopened during the assessment.
 
-Settle the acceptance requirements for leveraged external results in advance, naming what a cloud provider's authorization package or a shared-service provider's assessment must contain and how recent it must be, because the decision to inherit a control assessment made under schedule pressure is the one that later has to be defended; the inherited and common controls the SCTM records are where the enhancement applies.
+Settle the acceptance requirements for leveraged external results in advance. Name what a cloud provider's authorization package or a shared-service provider's assessment must contain and how recent it must be, because a decision to inherit a control assessment made under schedule pressure is the one that later has to be defended. The enhancement applies to the inherited and common controls the SCTM records.
 
 Where an independent assessor is engaged, the assessment plan is authored with them rather than handed to them, which the Risk domain's Security Assessment Plan Development and Authoring records from its side.
 
@@ -498,9 +498,9 @@ Where an independent assessor is engaged, the assessment plan is authored with t
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** The row worth surfacing is the control whose last determination has aged past its tier's interval, because on any view that carries a determination without the date it was reached, that control reads exactly like one assessed last week and found satisfied.
+**Supplemental Guidance:** The row worth surfacing is the control whose last determination has aged past its tier's interval. On any view that carries a determination without the date it was reached, that control reads exactly like one assessed last week and found satisfied.
 
-It surfaces through the sibling Compliance Evidence Collection and Retention's Compliance Posture Dashboard, whose control status against evidence age panel is built for this comparison, rather than through a tracker of its own. The determinations themselves are documented and delivered through the Risk domain's Security Assessment Report (SAR); what is reported here is whether the cycle ran, which is a different question and the one an AO asks first when a package arrives thin.
+It surfaces through the sibling Compliance Evidence Collection and Retention's Compliance Posture Dashboard rather than through a tracker of its own, since that dashboard's control status against evidence age panel is built for this comparison. The determinations themselves are documented and delivered through the Risk domain's Security Assessment Report (SAR). What is reported here is whether the cycle ran. That is a different question, and it is the one an AO asks first when a package arrives thin.
 
 ### CO-2.3: Annual Security Review
 
@@ -545,9 +545,9 @@ It surfaces through the sibling Compliance Evidence Collection and Retention's C
 
 **Supplemental Guidance:** This activity carries the selection half of the outcome's CA-2(2) (full) mapping and defines the actions its CA-7(5) (full) mapping employs.
 
-The standing procedures come from the Risk domain's Security Assessment Plan rather than being written fresh here, and what is settled at this activity is which of that plan's procedures the annual cycle runs and which specialized forms it adds, with any procedure defect the cycle exposes fed back through that plan's revision activity instead of held as a parallel methodology.
+The standing procedures come from the Risk domain's Security Assessment Plan rather than being written fresh here. What this activity settles is which of that plan's procedures the annual cycle runs and which specialized forms it adds. Any procedure defect the cycle exposes is fed back through that plan's revision activity instead of held as a parallel methodology.
 
-Scope the cycle across the whole boundary and state the omissions explicitly where a surface genuinely cannot be assessed in the window, because an unstated omission reads in the resulting determination as coverage. Choose the specialized forms against what the program's threat picture actually says rather than including all of them, since a review that commits to insider threat assessment and malicious user testing in the same window as the full control set is one that will drop something without deciding to.
+Scope the cycle across the whole boundary, and state the omissions explicitly where a surface genuinely cannot be assessed in the window. An unstated omission reads as coverage in the resulting determination. Choose the specialized forms against what the program's threat picture actually says rather than including all of them, since a review that commits to insider threat assessment and malicious user testing in the same window as the full control set will drop something without deciding to.
 
 #### CO-2.3.2: Annual Review Execution and Findings Documentation
 
@@ -567,11 +567,11 @@ Scope the cycle across the whole boundary and state the omissions explicitly whe
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the assess-the-controls element of the outcome's CA-2 (partial) mapping, the execution half of its CA-2(2) (full) mapping, and the performing half of its CA-7(5) (full) mapping, the actions themselves having been defined in the sibling scope activity.
+**Supplemental Guidance:** This activity carries the assess-the-controls element of the outcome's CA-2 (partial) mapping, the execution half of its CA-2(2) (full) mapping, and the performing half of its CA-7(5) (full) mapping. The actions themselves were defined in the sibling scope activity.
 
-The consistency determination is the finding only a whole-boundary cycle produces, one control implemented three different ways in three enclaves with each implementation locally satisfied, and it is reached by comparing implementations across the estate rather than by assessing each in isolation. Record a determination for every control the scope placed in the cycle, the satisfied ones included, on the reasoning the Risk domain's SAR Development and Authoring records: a record listing only failures cannot demonstrate coverage.
+The consistency determination is the finding only a whole-boundary cycle produces, such as one control implemented three different ways in three enclaves with each implementation locally satisfied. It is reached by comparing implementations across the estate rather than by assessing each in isolation. Record a determination for every control the scope placed in the cycle, including the satisfied ones. The Risk domain's SAR Development and Authoring records the reasoning, namely that a record listing only failures cannot demonstrate coverage.
 
-The Recurring cost is rated High because the assessment labor itself, whether bought as a services engagement or staffed internally, is ordinarily the program's largest recurring compliance expenditure, the contracting and coordination overhead around it sitting with the sibling capability's Assessor Assignment and Coordination.
+The Recurring cost is rated High because the assessment labor itself is ordinarily the program's largest recurring compliance expenditure, whether bought as a services engagement or staffed internally. The contracting and coordination overhead around it sits with the sibling capability's Assessor Assignment and Coordination.
 
 #### CO-2.3.3: Annual Review Findings Integration into Risk Register/POA&M
 
@@ -591,9 +591,9 @@ The Recurring cost is rated High because the assessment labor itself, whether bo
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** Nothing here is a second plan of action or a second register, the position every finding-integration activity in this pillar has been given: the Risk domain's Plan of Action and Milestones (POA&M) holds the corrective action and the milestone and the Risk domain's Risk Register and Tracking holds the carried exposure, and both already name this outcome as a finding source from their own side.
+**Supplemental Guidance:** Nothing here is a second plan of action or a second register, which is the position every finding-integration activity in this pillar has been given. The Risk domain's Plan of Action and Milestones (POA&M) holds the corrective action and the milestone, and the Risk domain's Risk Register and Tracking holds the carried exposure. Both already name this outcome as a finding source from their own side.
 
-The condition this activity exists to prevent is the weakness with neither an item nor an acceptance, which is the mapping POA&M Item Creation and Tracking describes as running in both directions and the one an assessor reconstructs first from a prior cycle's findings. An exposure the program decides to carry rather than remediate is accepted through the Risk domain's Risk Acceptance Process's authority tiers rather than by the review team, so that it inherits an expiration date instead of becoming permanent by inattention.
+This activity exists to prevent a weakness with neither an item nor an acceptance. POA&M Item Creation and Tracking describes this mapping as running in both directions, and it is the one an assessor reconstructs first from a prior cycle's findings. An exposure the program decides to carry rather than remediate is accepted through the authority tiers of the Risk domain's Risk Acceptance Process rather than by the review team. That way it inherits an expiration date instead of becoming permanent by inattention.
 
 ## CO-3: Audit Management
 
@@ -638,11 +638,11 @@ Audit Management is how the program handles being examined, whether it arranged 
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the implement-a-process element of the outcome's PM-14 (full) mapping. Independence is a property of the reporting line rather than of the auditor's employer, the same test the sibling capability's Assessor Assignment and Coordination states for assessors, and it bites harder here because the processes most worth auditing are the security organization's own: an ISSM auditing the plans the ISSM wrote has performed a self-review under another name.
+**Supplemental Guidance:** This activity carries the implement-a-process element of the outcome's PM-14 (full) mapping. Independence is a property of the reporting line rather than of the auditor's employer, which is the same test the sibling capability's Assessor Assignment and Coordination states for assessors. The test bites harder here because the processes most worth auditing are the security organization's own. For example, an ISSM auditing the plans the ISSM wrote has performed a self-review under another name.
 
-Enumerate the in-scope population by naming the plans and procedures rather than by describing a category, since a scope written as all program processes audits whichever ones the auditor can get records for, and record which position owns each so a finding has somewhere to go.
+Enumerate the in-scope population by naming the plans and procedures rather than by describing a category. A scope written as all program processes audits whichever ones the auditor can get records for. Record which position owns each plan or procedure so a finding has somewhere to go.
 
-State the finding criteria in advance, because the argument worth avoiding mid-engagement is whether a documented step nobody performs is a finding or an outdated document, and the answer is that it is one of the two and the charter should say which evidence settles it.
+State the finding criteria in advance. The argument worth avoiding mid-engagement is whether a documented step nobody performs is a finding or an outdated document. The answer is that it is one of the two, and the charter should say which evidence settles it.
 
 #### CO-3.1.2: Audit Schedule/Cadence and Execution
 
@@ -662,11 +662,11 @@ State the finding criteria in advance, because the argument worth avoiding mid-e
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the developed-and-maintained and continue-to-be-executed determinations of the outcome's PM-14 (full) mapping and its review-for-consistency element, the latter performed by reading each plan in scope against the Risk domain's Risk Assessment Methodology and Risk Appetite and Tolerance Definition and against Risk-Based Remediation Prioritization's ordering rather than against the auditor's own sense of what matters.
+**Supplemental Guidance:** This activity carries the developed-and-maintained and continue-to-be-executed determinations of the outcome's PM-14 (full) mapping and its review-for-consistency element. The review reads each plan in scope against the Risk domain's Risk Assessment Methodology and Risk Appetite and Tolerance Definition and against Risk-Based Remediation Prioritization's ordering. It does not read them against the auditor's own sense of what matters.
 
-The record is what makes an audit an audit: a process that leaves no artifact behind cannot be shown to have run, and a finding that it produces none is more useful than an interview in which everyone agrees it does. Interview the people who perform the process rather than the ones who own it, since the divergence being looked for is almost always between what the owner believes happens and what the performer has quietly found workable.
+The record is what makes an audit an audit. A process that leaves no artifact behind cannot be shown to have run, and a finding that it produces none is more useful than an interview in which everyone agrees it does. Interview the people who perform the process rather than the ones who own it, since the divergence being looked for is almost always between what the owner believes happens and what the performer has quietly found workable.
 
-Schedule against risk instead of rotating evenly, because a program that audits everything once every three years audits nothing usefully, and the processes worth reaching first are the ones whose failure would go unnoticed until an incident.
+Schedule against risk instead of rotating evenly, because a program that audits everything once every three years audits nothing usefully. The processes worth reaching first are the ones whose failure would go unnoticed until an incident.
 
 #### CO-3.1.3: Audit Findings Tracking and Remediation Verification
 
@@ -686,11 +686,11 @@ Schedule against risk instead of rotating evenly, because a program that audits 
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** Nothing built here is a second plan of action, the position every finding-tracking activity in this pillar has been given: the Risk domain's Plan of Action and Milestones (POA&M) holds the corrective action and the milestone, its Risk Register and Tracking holds an exposure the program decides to carry rather than close, and the findings surface for reading through the sibling Compliance Evidence Collection and Retention's Compliance Posture Dashboard, which already reads audit findings from this outcome rather than re-tracking them.
+**Supplemental Guidance:** Nothing built here is a second plan of action, which is the position every finding-tracking activity in this pillar has been given. The Risk domain's Plan of Action and Milestones (POA&M) holds the corrective action and the milestone. Its Risk Register and Tracking holds an exposure the program decides to carry rather than close. The findings surface for reading through the sibling Compliance Evidence Collection and Retention's Compliance Posture Dashboard, which already reads audit findings from this outcome rather than re-tracking them.
 
-Verification by re-examination is the whole value of the activity, since a process finding is closed by people changing what they do and an owner who has updated the document has changed the description rather than the practice. A divergence the program decides to keep is resolved by amending the document through Policy and Awareness's Policy Lifecycle Management or by granting a bounded deviation through its Policy Exception Management, and the residual that deviation leaves is accepted through the Risk domain's Risk Acceptance Process so that it inherits an expiration date rather than becoming permanent by inattention.
+Verification by re-examination is the whole value of the activity. A process finding is closed by people changing what they do, and an owner who has updated the document has changed the description rather than the practice. A divergence the program decides to keep is resolved in one of two ways, namely by amending the document through Policy and Awareness's Policy Lifecycle Management or by granting a bounded deviation through its Policy Exception Management. The residual that deviation leaves is accepted through the Risk domain's Risk Acceptance Process so that it inherits an expiration date rather than becoming permanent by inattention.
 
-Closing a finding by quietly rewriting the standard to match current practice is the failure mode to design against, which is why an amendment runs through the policy owner and not through the audit report.
+The failure mode to design against is closing a finding by quietly rewriting the standard to match current practice. That is why an amendment runs through the policy owner and not through the audit report.
 
 #### CO-3.1.4: Internal Audit Charter Periodic Review and Revision
 
@@ -710,11 +710,11 @@ Closing a finding by quietly rewriting the standard to match current practice is
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries no independent control claim of its own. PM-14 has no enhancements in SP 800-53 Rev 5, and the whole of its clause set, the process being developed, maintained, and continuing to be executed, and reviewed for consistency with the risk management strategy, is already discharged above by the sibling Internal Audit Charter and Scope Definition and Audit Schedule/Cadence and Execution activities; neither PM-1 nor CA-1 is available to carry a review-and-update claim here either, both having been declined at the outcome level on the ground that the charter is not the kind of document either control's policy tier reaches.
+**Supplemental Guidance:** This activity carries no independent control claim of its own. PM-14 has no enhancements in SP 800-53 Rev 5. Its whole clause set, namely the process being developed, maintained, continuing to be executed, and reviewed for consistency with the risk management strategy, is already discharged above by the sibling Internal Audit Charter and Scope Definition and Audit Schedule/Cadence and Execution activities. Neither PM-1 nor CA-1 is available to carry a review-and-update claim here either. Both were declined at the outcome level, since the charter is not the kind of document either control's policy tier reaches.
 
-What this activity closes instead is a reflexivity gap the outcome's own Description names: a plan approved once and never reopened is indistinguishable at rest from one the program runs to the letter, and until this activity existed that was true of the charter governing the audit function itself, the one document in this capability that audited every other process without ever being audited against its own currency.
+Instead, this activity closes a reflexivity gap that the outcome's own Description names. A plan approved once and never reopened is indistinguishable at rest from one the program runs to the letter. Without this activity, that would be true of the charter governing the audit function itself. The charter is the one document in this capability that audits every other process, and nothing else audits it against its own currency.
 
-Revisit the independence and reporting-line arrangement first, since a program that grows or reorganizes around the audit function is the one most likely to quietly compromise the arrangement Internal Audit Charter and Scope Definition established without anyone deciding to. Feed a revision into the schedule and finding-criteria content those sibling activities consume rather than letting the updated charter stand as an isolated document nobody re-reads.
+Revisit the independence and reporting-line arrangement first. A program that grows or reorganizes around the audit function is the one most likely to quietly compromise the arrangement Internal Audit Charter and Scope Definition established without anyone deciding to. Feed a revision into the schedule and finding-criteria content those sibling activities consume, rather than letting the updated charter stand as an isolated document nobody re-reads.
 
 ### CO-3.2: External Audit Coordination
 
@@ -755,9 +755,9 @@ Revisit the independence and reporting-line arrangement first, since a program t
 
 **Time Estimation:** Immediate (less than one sprint)
 
-**Supplemental Guidance:** Recording the authority is what makes the rest of the response answerable, since the scope a requesting body is entitled to reach is settled by the instrument it audits under, a statute, a contract clause the sibling Regulatory Compliance Mapping's register already carries, or an interconnection agreement held by the Authorization Management capability's System Interconnection Agreements (ISA/MOU/MOA), and a request exceeding that instrument is negotiated before it is answered rather than after.
+**Supplemental Guidance:** Recording the authority is what makes the rest of the response answerable. The scope a requesting body is entitled to reach is settled by the instrument it audits under. That instrument may be a statute, a contract clause the sibling Regulatory Compliance Mapping's register already carries, or an interconnection agreement held by the Authorization Management capability's System Interconnection Agreements (ISA/MOU/MOA). A request exceeding that instrument is negotiated before it is answered rather than after.
 
-Route intake to a named position rather than to an inbox, because an audit notice that arrives at a program manager, a contracts officer, and an ISSM simultaneously produces three partial responses and no record of which one the auditor received. Triage on arrival is worth the small effort it costs: an engagement scoped to a single control family and one scoped to the whole boundary need different amounts of the program's calendar, and that difference is negotiable only at the beginning.
+Route intake to a named position rather than to an inbox, because an audit notice that arrives at a program manager, a contracts officer, and an ISSM simultaneously produces three partial responses and no record of which one the auditor received. Triage on arrival is worth the small effort it costs. An engagement scoped to a single control family and one scoped to the whole boundary need different amounts of the program's calendar, and that difference is negotiable only at the beginning.
 
 #### CO-3.2.2: Audit Evidence Packaging and Response Coordination
 
@@ -777,11 +777,11 @@ Route intake to a named position rather than to an inbox, because an audit notic
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** Assemble from the sibling Compliance Evidence Collection and Retention's repository rather than asking each artifact's author for a fresh copy, on the reasoning the Authorization Management capability's Authorization Package Artifact Inventory and Collection records for its own package: a set gathered a second time produces two versions with two dates and no way to say which one the auditor was shown.
+**Supplemental Guidance:** Assemble from the sibling Compliance Evidence Collection and Retention's repository rather than asking each artifact's author for a fresh copy. The Authorization Management capability's Authorization Package Artifact Inventory and Collection records the same reasoning for its own package. A set gathered a second time produces two versions with two dates and no way to say which one the auditor was shown.
 
-The releasability review is the step that cannot be skipped under deadline pressure, because an artifact correct for internal use may carry markings, third-party proprietary content, or aggregation sensitivity that changes what it is once it leaves the program, and an aggregate response is routinely more sensitive than any single document inside it. Keep the furnished record complete enough to reproduce the response later, since the auditor's finding will be written against what they received and a program holding only its current artifacts cannot reconstruct that.
+The releasability review is the step that cannot be skipped under deadline pressure. An artifact correct for internal use may carry markings, third-party proprietary content, or aggregation sensitivity that changes what it is once it leaves the program. Additionally, an aggregate response is routinely more sensitive than any single document inside it. Keep the furnished record complete enough to reproduce the response later. The auditor's finding will be written against what they received, and a program holding only its current artifacts cannot reconstruct that.
 
-Evidence held in the isolated enclave is extracted and reviewed by hand rather than pulled from the repository over a connection that does not exist, which is the exception the outcome records, and the extraction has to be planned into the response window rather than discovered inside it.
+Evidence held in the isolated enclave is extracted and reviewed by hand rather than pulled from the repository over a connection that does not exist. This is the exception the outcome records, and the extraction has to be planned into the response window rather than discovered inside it.
 
 #### CO-3.2.3: External Audit Findings Tracking and Closure
 
@@ -801,11 +801,11 @@ Evidence held in the isolated enclave is extracted and reviewed by hand rather t
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** An external finding enters the same machinery as every other, an item on the Risk domain's Plan of Action and Milestones (POA&M) where the program intends to remediate and an entry on its Risk Register and Tracking where it intends to carry the exposure, with acceptance running through the Risk domain's Risk Acceptance Process rather than being decided by whoever coordinated the response.
+**Supplemental Guidance:** An external finding enters the same machinery as every other finding. It becomes an item on the Risk domain's Plan of Action and Milestones (POA&M) where the program intends to remediate, and an entry on its Risk Register and Tracking where it intends to carry the exposure. Acceptance runs through the Risk domain's Risk Acceptance Process rather than being decided by whoever coordinated the response.
 
-The closure that counts is the auditor's, which is the difference between this activity and its internal counterpart: a finding the program considers fixed and the auditor has not retired stays open on the record the next engagement starts from, and reappears there as a repeat finding, which most external bodies weight far more heavily than the original. Answer a finding the program disputes through the requesting body's own reconsideration path and record the dispute as the disposition, since a finding neither closed nor contested defaults to accepted.
+The closure that counts is the auditor's, which is the difference between this activity and its internal counterpart. A finding the program considers fixed but the auditor has not retired stays open on the record the next engagement starts from. It then reappears there as a repeat finding, which most external bodies weight far more heavily than the original. Answer a finding the program disputes through the requesting body's own reconsideration path, and record the dispute as the disposition, since a finding neither closed nor contested defaults to accepted.
 
-Carry the source instrument on each item so the population stays separable inside the shared registers, the arrangement the sibling capability's Requirement-to-Control Mapping and Gap Analysis uses for the same reason.
+Carry the source instrument on each item so the population stays separable inside the shared registers. The sibling capability's Requirement-to-Control Mapping and Gap Analysis uses the same arrangement for the same reason.
 
 ## CO-4: Privacy Compliance
 
@@ -856,11 +856,11 @@ Privacy Compliance is the layer at which the program settles what it is permitte
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's PT-1 (full) policy and procedures clause and the substance of its PM-18 (full) mapping, establishes the register the PM-5(1) (full) claim rests on, and states the instruction content that AT-3(5) (full) requires of the personnel the next activity names.
+**Supplemental Guidance:** This activity carries the outcome's PT-1 (full) policy and procedures clause and the substance of its PM-18 (full) mapping. It also establishes the register the PM-5(1) (full) claim rests on, and it states the instruction content that AT-3(5) (full) requires of the personnel the next activity names.
 
-Write the procedures alongside the policy rather than after it, because a privacy policy stating that collection must be authorized and minimized, with nothing saying who decides and against what, is the document most reliably cited in a finding and least reliably followed. Draft with counsel and the mission owners rather than inside the security organization, since almost every clause constrains what the mission may collect rather than how a system is engineered, and a privacy policy the mission reads as advisory is one the mission will route around.
+Write the procedures alongside the policy rather than after it. A privacy policy stating that collection must be authorized and minimized, with nothing saying who decides and against what, is the document most reliably cited in a finding and least reliably followed. Draft with counsel and the mission owners rather than inside the security organization, since almost every clause constrains what the mission may collect rather than how a system is engineered, and the mission will route around a privacy policy it reads as advisory.
 
-The document sits outside the family hierarchy Security Policy Framework issues, which is why that outcome declined PT-1 entirely, but it is versioned, approved, and republished through Policy Lifecycle Management like every other program policy, and a bounded departure from it is granted through Policy Exception Management rather than by informal agreement.
+The document sits outside the family hierarchy that Security Policy Framework issues, which is why that outcome declined PT-1 entirely. However, it is versioned, approved, and republished through Policy Lifecycle Management like every other program policy. A bounded departure from it is granted through Policy Exception Management rather than by informal agreement.
 
 #### CO-4.1.2: Privacy Roles and Responsibilities Definition
 
@@ -880,11 +880,11 @@ The document sits outside the family hierarchy Security Policy Framework issues,
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's PM-19 (full) mapping, the designation clause of its PT-1 (full) mapping, the roles clause of its PM-18 (full) mapping, and the personnel determination behind AT-3(5) (full). Authority and resources are the operative words in PM-19 and the ones an appointment most often lacks: an official who cannot question a mission owner's collection, or who holds the title alongside a full engineering workload, produces a privacy position on paper and none in practice.
+**Supplemental Guidance:** This activity carries the outcome's PM-19 (full) mapping, the designation clause of its PT-1 (full) mapping, the roles clause of its PM-18 (full) mapping, and the personnel determination behind AT-3(5) (full). Authority and resources are the operative words in PM-19, and they are the ones an appointment most often lacks. An official who cannot question a mission owner's collection, or who holds the title alongside a full engineering workload, produces a privacy position on paper and none in practice.
 
-Data stewards are where the program layer actually reaches the system layer, and binding one to each system on the personally identifiable information inventory is what makes an assessment answerable by somebody other than the privacy official. Bind to positions rather than to individuals and reconcile against Security Governance Structure's Role Assignment and RACI/Responsibility-Matrix Documentation rather than keeping a second matrix, on the reasoning that outcome records; where the designation is issued as a formal letter, it is filed in ISSO/ISSM Appointment Letters' register.
+Data stewards are where the program layer actually reaches the system layer. Binding one to each system on the personally identifiable information inventory makes an assessment answerable by somebody other than the privacy official. Bind to positions rather than to individuals, and reconcile against Security Governance Structure's Role Assignment and RACI/Responsibility-Matrix Documentation rather than keeping a second matrix, on the reasoning that outcome records. Where the designation is issued as a formal letter, it is filed in ISSO/ISSM Appointment Letters' register.
 
-The recurring cost figure is the staffing commitment rather than tooling, and it is the line most often deleted in favor of collateral duty, which is the decision that makes the rest of this capability nominal.
+The recurring cost figure is the staffing commitment rather than tooling. It is the line most often deleted in favor of collateral duty, and that decision makes the rest of this capability nominal.
 
 #### CO-4.1.3: PII Accuracy and Correction Request Handling
 
@@ -904,11 +904,11 @@ The recurring cost figure is the staffing commitment rather than tooling, and it
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's PM-22 (full) mapping. Read the systems to notify from the personally identifiable information inventory the charter activity establishes rather than reconstructing a recipient list at request time, since the inventory is already the record of everywhere a given data element is known to live.
+**Supplemental Guidance:** This activity carries the outcome's PM-22 (full) mapping. Read the systems to notify from the personally identifiable information inventory that the charter activity establishes rather than reconstructing a recipient list at request time, since the inventory is already the record of everywhere a given data element is known to live.
 
-Route a correction the data steward disputes, or one that touches a system outside the steward's own authority to change, to the privacy official named under Privacy Roles and Responsibilities Definition for adjudication, on the same designated-authority reasoning that outcome applies to every other privacy determination it does not resolve at the system level. Log the request, the disposition, and the systems notified even where the request is declined, since a correction process with no record of its own declines is indistinguishable from one that grants every request without review.
+Route a correction the data steward disputes, or one that touches a system outside the steward's own authority to change, to the privacy official named under Privacy Roles and Responsibilities Definition for adjudication. This follows the same designated-authority reasoning that outcome applies to every other privacy determination it does not resolve at the system level. Log the request, the disposition, and the systems notified even where the request is declined. A correction process with no record of its own declines is indistinguishable from one that grants every request without review.
 
-This activity does not reopen the sibling Privacy Impact Assessments (PIA) outcome's determinations of authority, purpose, or retention; correcting a value the program is authorized to hold is a different act from assessing whether the program should hold it at all, and a correction request that surfaces a question about the latter is routed to that outcome's PIA Trigger Criteria and Intake Process instead of resolved here.
+This activity does not reopen the sibling Privacy Impact Assessments (PIA) outcome's determinations of authority, purpose, or retention. Correcting a value the program is authorized to hold is a different act from assessing whether the program should hold it at all. Thus, a correction request that surfaces a question about the latter is routed to that outcome's PIA Trigger Criteria and Intake Process instead of resolved here.
 
 #### CO-4.1.4: Privacy Program Periodic Review
 
@@ -930,7 +930,7 @@ This activity does not reopen the sibling Privacy Impact Assessments (PIA) outco
 
 **Supplemental Guidance:** This activity carries the review and update clauses of the outcome's PT-1 (full) and PM-18 (full) mappings and the defined-frequency update element of its PM-5(1) (full) mapping.
 
-The finding worth designing the review around is a system sitting on the inventory whose assessment is older than the processing it now performs, which routes to the sibling PIA Periodic Review/Reassessment on System Change rather than being corrected inside this review. The boundary against the sibling capability's Internal Audit Program is the one that outcome states from its side: an audit asks whether the privacy procedures written here are the procedures people follow, and this review asks whether they are still the right ones, and the two fail independently.
+The finding worth designing the review around is a system on the inventory whose assessment is older than the processing it now performs. That finding routes to the sibling PIA Periodic Review/Reassessment on System Change rather than being corrected inside this review. The boundary against the sibling capability's Internal Audit Program is the one that outcome states from its side. An audit asks whether the privacy procedures written here are the procedures people follow, while this review asks whether they are still the right ones, and the two fail independently.
 
 A gap the review cannot close by reassignment, most often an unfunded steward position, goes to the Risk domain's Risk Register and Tracking rather than being left open in the inventory, and an exposure the program elects to carry is accepted through its Risk Acceptance Process so that it inherits an expiration date.
 
@@ -977,11 +977,11 @@ A gap the review cannot close by reassignment, most often an unfunded steward po
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the trigger element of the outcome's RA-8 (partial) mapping and is what populates the register the sibling Privacy Program Management holds under PM-5(1) (full).
+**Supplemental Guidance:** This activity carries the trigger element of the outcome's RA-8 (partial) mapping. It is also what populates the register that the sibling Privacy Program Management holds under PM-5(1) (full).
 
-Write the trigger against the collection and not only against the system, because the collection that goes unassessed is almost always one added to a system already fielded and already assessed: a new field on a form, a new feed from a partner, a new log recording who did what. Wire it into paths teams already travel rather than relying on self-report, since the Application domain's Application Intake and Onboarding and the Artificial Intelligence domain's AI Use Case Intake and Onboarding both already collect a declared data profile, and the Device and Infrastructure domain's Asset Lifecycle Change Control performs a pre-change impact analysis that surfaces exactly this kind of change.
+Write the trigger against the collection and not only against the system. The collection that goes unassessed is almost always one added to a system already fielded and already assessed, such as a new field on a form, a new feed from a partner, or a new log recording who did what. Wire the trigger into paths teams already travel rather than relying on self-report, since the Application domain's Application Intake and Onboarding and the Artificial Intelligence domain's AI Use Case Intake and Onboarding both already collect a declared data profile. Additionally, the Device and Infrastructure domain's Asset Lifecycle Change Control performs a pre-change impact analysis that surfaces exactly this kind of change.
 
-A use case arriving from the ML path routes to Privacy Requirements Definition instead, which is the population boundary the outcome records, and an intake that quietly absorbs it produces two assessments of one system that will disagree within a year.
+A use case arriving from the ML path routes to Privacy Requirements Definition instead, which is the population boundary the outcome records. An intake that quietly absorbs it produces two assessments of one system that will disagree within a year.
 
 #### CO-4.2.2: PIA Execution and Documentation
 
@@ -1001,11 +1001,11 @@ A use case arriving from the ML path routes to Privacy Requirements Definition i
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's PT-2 (partial) and PT-3 (partial) mappings and the substance of its RA-8 (partial) mapping. Before is the whole of the control's value, since an assessment run after fielding documents a decision rather than informing one, and every mitigation it identifies then arrives as a change request competing against a delivery schedule it will lose to. Get the authority finding in writing from counsel rather than inferring it from the fact that the program already holds the data, because possession is the weakest evidence of permission and the inference is the one an inquiry tests first.
+**Supplemental Guidance:** This activity carries the outcome's PT-2 (partial) and PT-3 (partial) mappings and the substance of its RA-8 (partial) mapping. Running the assessment before fielding is the whole of the control's value, since an assessment run after fielding documents a decision rather than informing one. Every mitigation it identifies then arrives as a change request competing against a delivery schedule it will lose to. Get the authority finding in writing from counsel rather than inferring it from the fact that the program already holds the data, because possession is the weakest evidence of permission, and that inference is the one an inquiry tests first.
 
-Retention periods and minimization limits are read from the Data domain's Data Management Plan (DMP) and Data Minimization Requirement Definition rather than decided here, and a system needing a value neither supplies is a finding against those outcomes instead of a local exception.
+Retention periods and minimization limits are read from the Data domain's Data Management Plan (DMP) and Data Minimization Requirement Definition rather than decided here. A system needing a value neither supplies is a finding against those outcomes instead of a local exception.
 
-A risk the assessment identifies and the program elects not to mitigate is accepted through the Risk domain's Risk Acceptance Process so that it inherits an expiration date, and one it intends to mitigate opens an item on its Plan of Action and Milestones (POA&M) rather than remaining a paragraph in an assessment nobody reopens.
+A risk the assessment identifies and the program elects not to mitigate is accepted through the Risk domain's Risk Acceptance Process so that it inherits an expiration date. A risk the program intends to mitigate opens an item on its Plan of Action and Milestones (POA&M) rather than remaining a paragraph in an assessment nobody reopens.
 
 #### CO-4.2.3: PIA Periodic Review/Reassessment on System Change
 
@@ -1025,8 +1025,8 @@ A risk the assessment identifies and the program elects not to mitigate is accep
 
 **Time Estimation:** Immediate (less than one sprint)
 
-**Supplemental Guidance:** This activity carries PT-3d, the monitoring of changes in the processing of personally identifiable information, together with the update dimension of the outcome's RA-8 (partial) mapping.
+**Supplemental Guidance:** This activity carries PT-3d, which is the monitoring of changes in the processing of personally identifiable information. It also carries the update dimension of the outcome's RA-8 (partial) mapping.
 
-The change that invalidates an assessment rarely announces itself as a privacy change: a new recipient is agreed as a data-sharing decision, a longer retention is taken as a storage decision, and a new field is added as a product decision, none of which reaches the privacy official by any route the program has not deliberately built. The most reliable single source of those triggers is the Authorization Management capability's Security Impact Analysis (SIA), performed before a change is implemented, which is the connection the Authorization Management capability's SSP Periodic Review and Revision makes for the same reason, and a program that wires the two has assessments staying current without anyone auditing them for currency.
+The change that invalidates an assessment rarely announces itself as a privacy change. A new recipient is agreed as a data-sharing decision, a longer retention is taken as a storage decision, and a new field is added as a product decision. None of these reaches the privacy official by any route the program has not deliberately built. The most reliable single source of those triggers is the Authorization Management capability's Security Impact Analysis (SIA), performed before a change is implemented, which is the connection the Authorization Management capability's SSP Periodic Review and Revision makes for the same reason. A program that wires the two keeps its assessments current without anyone auditing them for currency.
 
-A change of purpose that no longer fits the original authority is not an update, and treating it as one is the failure this activity exists to prevent: it returns through the sibling PIA Trigger Criteria and Intake Process as a new determination rather than being amended into an assessment whose finding no longer supports it.
+A change of purpose that no longer fits the original authority is not an update, and treating it as one is the failure this activity exists to prevent. Instead, it returns through the sibling PIA Trigger Criteria and Intake Process as a new determination rather than being amended into an assessment whose finding no longer supports it.

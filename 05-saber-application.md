@@ -113,7 +113,7 @@ Planning, Requirements, and Design covers the work that has to be finished befor
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** Keeping each gap discrete and separately owned is what makes the register usable downstream: a single entry reading "application security is immature" cannot be sequenced, costed, or closed, whereas an entry naming one missing capability can be.
+**Supplemental Guidance:** Keeping each gap discrete and separately owned is what makes the register usable downstream. A single entry reading "application security is immature" cannot be sequenced, costed, or closed, whereas an entry naming one missing capability can be.
 
 #### AP-1.1.3: Capability Roadmap and Prioritization
 
@@ -133,7 +133,7 @@ Planning, Requirements, and Design covers the work that has to be finished befor
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** Dependency order constrains the ranking as much as impact does, because several application security capabilities are worthless out of sequence: finding-triage workflow before any scanner produces findings, or build-gate thresholds before a build pipeline exists.
+**Supplemental Guidance:** Dependency order constrains the ranking as much as impact does, because several application security capabilities are worthless out of sequence. For example, a finding-triage workflow is worthless before any scanner produces findings, and build-gate thresholds are worthless before a build pipeline exists.
 
 Where the program has populated the metadata schema across its tailored outcomes, this roadmap is the Application domain's own input to the sequencing and phasing decisions the Security Implementation Plan makes rather than a competing artifact.
 
@@ -155,9 +155,9 @@ Where the program has populated the metadata schema across its tailored outcomes
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the resource determination and budget line item dimensions of the outcome's SA-2 (partial) mapping, and it is the outcome's only Level 1 activity because the control requires a discrete, identifiable security line item rather than security funding absorbed into general engineering.
+**Supplemental Guidance:** This activity carries the resource determination and budget line item dimensions of the outcome's SA-2 (partial) mapping. It is the outcome's only Level 1 activity because the control requires a discrete, identifiable security line item rather than security funding absorbed into general engineering.
 
-Its Cost rating reflects the planning work itself, not the funding it allocates: the cost of the capabilities being funded is carried by the activities that build them. The annual cadence follows the program's budget cycle, so the roadmap has to be current before the submission window rather than after it.
+Its Cost rating reflects the planning work itself, not the funding it allocates, since the cost of the capabilities being funded is carried by the activities that build them. The annual cadence follows the program's budget cycle, so the roadmap has to be current before the submission window rather than after it.
 
 ### AP-1.2: Application Intake and Onboarding
 
@@ -199,7 +199,7 @@ Its Cost rating reflects the planning work itself, not the funding it allocates:
 
 **Supplemental Guidance:** This activity carries the roles-and-responsibilities dimension of the outcome's SA-3 (partial) mapping, since naming an accountable owner and sponsor is where the security roles the control requires the program to define are filled for a specific project.
 
-A single path is the substance of the deliverable: a program with several informal ways to start a project has, in practice, no way to know a project started, and the requirements and threat-modeling obligations, or their vendor-product counterparts, that follow attach only to the teams that happened to ask. Recording whether the submission is a build or the deployment of a self-hosted third-party or COTS product is what lets Routing and Handoff to Downstream Security Work send each down its correct downstream path, rather than defaulting every submission toward requirements definition and threat modeling regardless of whether the program is writing any code at all.
+A single path is the substance of the deliverable. A program with several informal ways to start a project has, in practice, no way to know a project started. As a result, the requirements and threat-modeling obligations that follow, or their vendor-product counterparts, attach only to the teams that happened to ask. Recording whether the submission is a build or the deployment of a self-hosted third-party or COTS product lets Routing and Handoff to Downstream Security Work send each down its correct downstream path. Otherwise, every submission defaults toward requirements definition and threat modeling regardless of whether the program is writing any code at all.
 
 The record opened here is provisional and holds only what is known before design begins, deliberately far short of the authoritative inventory entry Application Registration and Inventory Logging creates at fielding.
 
@@ -221,9 +221,9 @@ The record opened here is provisional and holds only what is known before design
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** RA-2 is deliberately not claimed: categorizing the system and its information types at the impact level is the Manage pillar's Security Categorization, and what is collected here is a requesting team's expectation rather than a categorization issued against the program's information-type definitions, the same basis on which the Data domain's Data Discovery, Labeling, and Classification declines the control. RA-3 is deliberately not claimed either, because an unverified declaration made before a design exists is not a risk assessment in that control's sense; assessment at release granularity is held by Deployment Risk Threshold Evaluation and the model-side equivalent by the Artificial Intelligence domain, and claiming a self-reported questionnaire alongside them would blur a distinction the framework keeps clean.
+**Supplemental Guidance:** RA-2 is deliberately not claimed, since categorizing the system and its information types at the impact level is the Manage pillar's Security Categorization. What is collected here is a requesting team's expectation rather than a categorization issued against the program's information-type definitions. That is the same basis on which the Data domain's Data Discovery, Labeling, and Classification declines the control. RA-3 is deliberately not claimed either, because an unverified declaration made before a design exists is not a risk assessment in that control's sense. Assessment at release granularity is held by Deployment Risk Threshold Evaluation, and the model-side equivalent is held by the Artificial Intelligence domain. Claiming a self-reported questionnaire alongside them would blur a distinction the framework keeps clean.
 
-Marking the answers unverified on the record is what keeps a convenient early guess from being read months later as an authoritative classification. This activity is Level 2 rather than Level 1 because it carries no control claim of its own and its consumer, Application Threat Modeling's Risk-Based Threat Modeling Scoping and Triage, is itself Level 2: the mandatory floor is that a threat model exists and is reviewed at the design-review gate, which holds whatever a team reported at intake, so the questionnaire improves how well that effort is aimed rather than whether it happens at all.
+Marking the answers unverified on the record keeps a convenient early guess from being read months later as an authoritative classification. This activity is Level 2 rather than Level 1 because it carries no control claim of its own, and its consumer, Application Threat Modeling's Risk-Based Threat Modeling Scoping and Triage, is itself Level 2. The mandatory floor is that a threat model exists and is reviewed at the design-review gate, which holds whatever a team reported at intake. Thus, the questionnaire improves how well that effort is aimed rather than whether it happens at all.
 
 #### AP-1.2.3: Intake Review and Onboarding Approval
 
@@ -243,9 +243,9 @@ Marking the answers unverified on the record is what keeps a convenient early gu
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the risk-management-integration dimension of the outcome's SA-3 (partial) mapping, being the first point at which the program's risk management process engages a specific project rather than the development process in general.
+**Supplemental Guidance:** This activity carries the risk-management-integration dimension of the outcome's SA-3 (partial) mapping. It is the first point at which the program's risk management process engages a specific project rather than the development process in general.
 
-Review turnaround is the design constraint that decides whether the front door is used: a decision returned in days is a step teams take, and one that takes weeks is an obstacle teams route around by starting work and asking afterward, which is the exact failure this outcome exists to prevent. Approval here admits a project into the lifecycle and is not an authorization decision, which remains the AO's under the authorization process the introduction's Relationship to RMF section describes.
+Review turnaround is the design constraint that decides whether the front door is used. A decision returned in days is a step teams take, while one that takes weeks is an obstacle teams route around by starting work and asking afterward, which is the exact failure this outcome exists to prevent. Approval here admits a project into the lifecycle and is not an authorization decision, which remains the AO's under the authorization process the introduction's Relationship to RMF section describes.
 
 #### AP-1.2.4: Routing and Handoff to Downstream Security Work
 
@@ -265,9 +265,9 @@ Review turnaround is the design constraint that decides whether the front door i
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries no control claim of its own, being the mechanical consequence of the approval decision rather than an independently control-bearing action, and it is Level 1 because a handoff that does not fire leaves the mandatory downstream outcomes attached to nothing. It is tagged Automate for the tool-driven creation of the linked items, which replaces a notification someone has to remember to send and an expectation that a team will open its own security work: an intake form that ends in an email is indistinguishable, a month later, from no intake at all. Carrying the questionnaire answers forward with the tracked items is what makes them usable by Risk-Based Threat Modeling Scoping and Triage without the receiving reviewer having to go find the intake record.
+**Supplemental Guidance:** This activity carries no control claim of its own, since it is the mechanical consequence of the approval decision rather than an independently control-bearing action. It is Level 1 because a handoff that does not fire leaves the mandatory downstream outcomes attached to nothing. It is tagged Automate for the tool-driven creation of the linked items, which replaces a notification someone has to remember to send and an expectation that a team will open its own security work. After all, an intake form that ends in an email is indistinguishable, a month later, from no intake at all. Carrying the questionnaire answers forward with the tracked items makes them usable by Risk-Based Threat Modeling Scoping and Triage without the receiving reviewer having to go find the intake record.
 
-The branch on the posture recorded at Intake Request Submission and Initial Project Registration exists because Security Requirements Definition assumes a team is designing or writing the software and has no control-derived requirement to trace when the "project" is instead standing up a vendor-supplied product the program did not write. For that posture, the question of whether the vendor itself can be trusted is Governance's Vendor Security Risk Assessment's, the question of what trust boundaries and data flows the program's own integration work creates around the product is Application Threat Modeling's COTS/Third-Party Integration Boundary Threat Modeling, and the question of how the deployed instance is configured and kept patched is Secure Application Baselines' (Baseline Configuration Standards) and Vulnerability and Patch Management's (Configuration Policy Orchestration), both in this domain; routing there instead of to requirements definition is a correction to where the work already lives, not a new mechanism, so this activity's only added responsibility is recognizing the posture and opening the tracked items against the right destinations.
+The branch on the posture recorded at Intake Request Submission and Initial Project Registration exists because Security Requirements Definition assumes a team is designing or writing the software. That outcome has no control-derived requirement to trace when the "project" is instead standing up a vendor-supplied product the program did not write. For that posture, whether the vendor itself can be trusted is a question for Governance's Vendor Security Risk Assessment. The trust boundaries and data flows the program's own integration work creates around the product belong to Application Threat Modeling's COTS/Third-Party Integration Boundary Threat Modeling. How the deployed instance is configured and kept patched belongs to Baseline Configuration Standards under Secure Application Baselines and to Configuration Policy Orchestration under Vulnerability and Patch Management, both in this domain. Routing there instead of to requirements definition corrects where the work already lives rather than adding a new mechanism. Thus, this activity's only added responsibility is recognizing the posture and opening the tracked items against the right destinations.
 
 ### AP-1.3: Security Requirements Definition
 
@@ -310,7 +310,7 @@ The branch on the posture recorded at Intake Request Submission and Initial Proj
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This mapping runs in the opposite direction from the Control Mapping Methodology's outcome-level mapping and at a finer grain: the introduction's Control Mapping Methodology maps controls to leaf outcomes for the PMO ISSE, while this activity maps controls to numbered requirements for the engineers who build the application.
+**Supplemental Guidance:** This mapping runs in the opposite direction from the Control Mapping Methodology's outcome-level mapping, and at a finer grain. The introduction's Control Mapping Methodology maps controls to leaf outcomes for the PMO ISSE, while this activity maps controls to numbered requirements for the engineers who build the application.
 
 It records design intent and is not the program's Security Controls Traceability Matrix, which remains the evidentiary record maintained alongside the SSP. The event-driven cadence is triggered by a change to the tailored baseline or to the application's control allocation, not by a calendar.
 
@@ -334,9 +334,9 @@ It records design intent and is not the program's Security Controls Traceability
 
 **Supplemental Guidance:** Testability is the acceptance criterion for a requirement written here. "The application shall encrypt data at rest" cannot be failed by a test, whereas a requirement naming the algorithm, the key length, the key source, and the data classes in scope can be.
 
-Requirements in this set are written to consume the identity, cryptographic, and logging services the other Protect pillar domains provide rather than to have each application build its own, so an authentication requirement should name integration with the program's identity platform instead of specifying a local credential store. The set is derived from OWASP ASVS at the verification level the program selects rather than authored from a blank page, since the standard already enumerates the authentication, authorization, session management, input validation, output encoding, logging, and cryptographic requirement classes this activity has to cover, and a locally invented list is discovered to be incomplete at test time rather than at drafting time.
+Requirements in this set are written to consume the identity, cryptographic, and logging services the other Protect pillar domains provide rather than having each application build its own. For example, an authentication requirement should name integration with the program's identity platform instead of specifying a local credential store. The set is derived from OWASP ASVS at the verification level the program selects rather than authored from a blank page. The standard already enumerates the authentication, authorization, session management, input validation, output encoding, logging, and cryptographic requirement classes this activity has to cover. A locally invented list, on the other hand, is discovered to be incomplete at test time rather than at drafting time.
 
-The logging requirements are drawn from the Operate pillar's Web Application Activities Logging, whose event set (authorization denials, privilege changes made inside the application, and the state-changing transactions themselves) is the one an investigation actually asks for, so the application's logging requirement points at that outcome rather than reinventing an event list per application.
+The logging requirements are drawn from the Operate pillar's Web Application Activities Logging, whose event set is the one an investigation actually asks for. That set covers authorization denials, privilege changes made inside the application, and the state-changing transactions themselves. Thus, the application's logging requirement points at that outcome rather than reinventing an event list per application.
 
 #### AP-1.3.3: Requirements Validation Against Threat Model
 
@@ -356,7 +356,7 @@ The logging requirements are drawn from the Operate pillar's Web Application Act
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity is the consuming half of the dependency on Application Threat Modeling: it takes that outcome's accepted findings as input and produces requirement changes as output, without taking ownership of the models themselves.
+**Supplemental Guidance:** This activity is the consuming half of the dependency on Application Threat Modeling. It takes that outcome's accepted findings as input and produces requirement changes as output, without taking ownership of the models themselves.
 
 Validation is what catches the requirements a control-derived set will never contain, since the tailored baseline describes obligations the program owes while a threat model describes what an adversary would actually attempt against this specific design. It re-runs whenever a threat model is revised, which is why the cadence is event-driven rather than tied to the requirements drafting effort.
 
@@ -425,7 +425,7 @@ Validation is what catches the requirements a control-derived set will never con
 
 **Supplemental Guidance:** This activity carries both the SA-15 (partial) mapping, for the documented process and the completeness standard a model must meet, and the SA-15(8) (partial) mapping, for the reuse requirement.
 
-Which methodology is chosen matters far less than that one is chosen and applied consistently, since models built under different methods cannot be compared to each other or reviewed against a common standard. The completeness standard is the substantive half of the deliverable: naming the trust boundaries, data flows, external entities, and assumptions a model must document is what keeps the design-review gate from being satisfied by a diagram with no analysis behind it.
+Which methodology is chosen matters far less than that one is chosen and applied consistently, since models built under different methods cannot be compared to each other or reviewed against a common standard. The completeness standard is the substantive half of the deliverable. Naming the trust boundaries, data flows, external entities, and assumptions a model must document keeps the design-review gate from being satisfied by a diagram with no analysis behind it.
 
 #### AP-1.4.2: Threat Modeling Tool Selection and Deployment
 
@@ -445,9 +445,9 @@ Which methodology is chosen matters far less than that one is chosen and applied
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** The model repository is the part of the tooling decision with lasting consequence, because it is what makes prior models retrievable for the reuse the methodology requires and what lets an assessor see coverage across the application portfolio rather than one model at a time. Tool selection favors platforms that ship pre-built templates for common architecture patterns, web applications, APIs, and microservices among them, since a team modeling a familiar pattern from a template starts from prior institutional knowledge rather than a blank page.
+**Supplemental Guidance:** The model repository is the part of the tooling decision with lasting consequence. It makes prior models retrievable for the reuse the methodology requires, and it lets an assessor see coverage across the application portfolio rather than one model at a time. Tool selection favors platforms that ship pre-built templates for common architecture patterns, such as web applications, APIs, and microservices. A team modeling a familiar pattern from a template starts from prior institutional knowledge rather than a blank page.
 
-Storing completed models as versioned, structured artifacts rather than static diagrams is what makes them machine-readable: Threat Model Staleness Check's Architecture-Change-to-Threat-Model Diffing depends on a model of record it can diff against, and a model that exists only as an image in a document cannot serve that purpose. This is Level 2 rather than Level 1 because the mandatory obligation is that threat models exist and are reviewed at the design gate, which a documented template can satisfy, while dedicated tooling makes the practice scale.
+Storing completed models as versioned, structured artifacts rather than static diagrams makes them machine-readable. Threat Model Staleness Check's Architecture-Change-to-Threat-Model Diffing depends on a model of record it can diff against, and a model that exists only as an image in a document cannot serve that purpose. This is Level 2 rather than Level 1 because the mandatory obligation is that threat models exist and are reviewed at the design gate. A documented template can satisfy that obligation, while dedicated tooling makes the practice scale.
 
 #### AP-1.4.3: Risk-Based Threat Modeling Scoping and Triage
 
@@ -467,9 +467,9 @@ Storing completed models as versioned, structured artifacts rather than static d
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SA-15 (partial) mapping as the part of the documented process governing how rigorously it is applied to a given project. The mandatory floor set by Threat Model Creation at Design-Review Gate does not vary: every new application and every trust-boundary-affecting change still requires a completed, reviewed model.
+**Supplemental Guidance:** This activity carries the outcome's SA-15 (partial) mapping as the part of the documented process governing how rigorously it is applied to a given project. However, the mandatory floor set by Threat Model Creation at Design-Review Gate does not vary, since every new application and every trust-boundary-affecting change still requires a completed, reviewed model.
 
-What triage varies is how that requirement is met, sizing the review checkpoint, a self-service session a trained champion facilitates versus a security-engineering-led deep dive, to the risk the project actually carries, so a low-classification internal tool with no external exposure does not consume the same review bandwidth as a system handling the program's most sensitive data or exposed across an external boundary. The assessment runs at project initiation, ahead of the design work Threat Modeling Methodology Standardization's process governs, and its output determines which review path Threat Model Creation at Design-Review Gate routes the project through.
+What triage varies is how that requirement is met. Specifically, it sizes the review checkpoint to the risk the project actually carries, choosing between a self-service session a trained champion facilitates and a security-engineering-led deep dive. As a result, a low-classification internal tool with no external exposure does not consume the same review bandwidth as a system handling the program's most sensitive data or exposed across an external boundary. The assessment runs at project initiation, ahead of the design work Threat Modeling Methodology Standardization's process governs. Its output determines which review path Threat Model Creation at Design-Review Gate routes the project through.
 
 #### AP-1.4.4: Threat Model Creation at Design-Review Gate
 
@@ -489,7 +489,7 @@ What triage varies is how that requirement is met, sizing the review checkpoint,
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the threat modeling half of the outcome's SA-11(2) (partial) mapping and is the one place the practice becomes non-optional. The gate is a design review conducted by people, not a pipeline check, which is why it carries no Automate discipline: the later Development and Continuous Integration capability owns the automated gates, and none of them can evaluate a design that has not been written down yet.
+**Supplemental Guidance:** This activity carries the threat modeling half of the outcome's SA-11(2) (partial) mapping and is the one place the practice becomes non-optional. The gate is a design review conducted by people, not a pipeline check, which is why it carries no Automate discipline. The later Development and Continuous Integration capability owns the automated gates, and none of them can evaluate a design that has not been written down yet.
 
 Scoping the trigger to trust boundary, authentication, and data flow changes rather than to every change keeps the gate proportionate, since a change that touches none of those three does not alter the model's conclusions.
 
@@ -511,11 +511,11 @@ Scoping the trigger to trust boundary, authentication, and data flow changes rat
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SA-11(2) (partial) mapping for its second object of reasoning, the assembled solution the program fields rather than the vendor product's own internal design. It is deliberately narrower than Threat Model Creation at Design-Review Gate, which requires a completed model as a condition of passing design review for software the program writes; a COTS deployment has no design review to condition, so intake routing triggers this activity instead, and it is Level 2 rather than Level 1 because the mandatory floor for that population remains the vendor-trust and configuration-baseline obligations Vendor Security Risk Assessment and Secure Application Baselines already carry.
+**Supplemental Guidance:** This activity carries the outcome's SA-11(2) (partial) mapping for its second object of reasoning, namely the assembled solution the program fields rather than the vendor product's own internal design. It is deliberately narrower than Threat Model Creation at Design-Review Gate, which requires a completed model as a condition of passing design review for software the program writes. A COTS deployment has no design review to condition, so intake routing triggers this activity instead. It is Level 2 rather than Level 1 because the mandatory floor for that population remains the vendor-trust and configuration-baseline obligations Vendor Security Risk Assessment and Secure Application Baselines already carry.
 
 Findings this activity accepts are converted the same way as any other model's, through Threat-Model-Finding-to-Backlog Conversion. A finding that implicates the product's own behavior rather than the program's integration of it is a vendor-trust question referred back to Governance's Vendor Security Risk Assessment rather than one this activity can remediate directly.
 
-This is the only activity under this outcome that reaches Self-Hosted Third-Party Application (COTS); the outcome's Affected Components is the union across its activities, and the outcome's other seven activities remain scoped to First-Party/Custom Application Code.
+This is the only activity under this outcome that reaches Self-Hosted Third-Party Application (COTS). The outcome's Affected Components is the union across its activities, and the outcome's other seven activities remain scoped to First-Party/Custom Application Code.
 
 #### AP-1.4.6: Automated/AI-Assisted Threat Model Generation
 
@@ -535,9 +535,9 @@ This is the only activity under this outcome that reaches Self-Hosted Third-Part
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** The human acceptance step is what keeps this activity from undermining the gate it feeds: a generated draft is an input that saves a team the blank-page effort, never the reviewed model that Threat Model Creation at Design-Review Gate requires, and it does not satisfy SA-11(2) on its own. Generation quality is bounded by the quality of the architecture artifacts it reads, so a program whose design documentation is thin will see little benefit until that is fixed.
+**Supplemental Guidance:** The human acceptance step keeps this activity from undermining the gate it feeds. A generated draft is an input that saves a team the blank-page effort, never the reviewed model that Threat Model Creation at Design-Review Gate requires, and it does not satisfy SA-11(2) on its own. Generation quality is bounded by the quality of the architecture artifacts it reads, so a program whose design documentation is thin will see little benefit until that is fixed.
 
-Applicability is narrower than the outcome's Deployment Type suggests: an air-gapped program needs an accredited model hosted inside the enclave, and where none is available this activity is deferred while the outcome's other activities proceed unaffected.
+Applicability is narrower than the outcome's Deployment Type suggests. An air-gapped program needs an accredited model hosted inside the enclave, and where none is available this activity is deferred while the outcome's other activities proceed unaffected.
 
 #### AP-1.4.7: Threat-Model-Finding-to-Backlog Conversion
 
@@ -557,7 +557,7 @@ Applicability is narrower than the outcome's Deployment Type suggests: an air-ga
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the tracking dimension of the outcome's SA-15(2) (partial) mapping and is what separates threat modeling as a practice from threat modeling as an exercise, since an unconverted finding is indistinguishable from a finding nobody had.
+**Supplemental Guidance:** This activity carries the tracking dimension of the outcome's SA-15(2) (partial) mapping. It is what separates threat modeling as a practice from threat modeling as an exercise, since an unconverted finding is indistinguishable from a finding nobody had.
 
 Findings that call for a change in what the application must do, rather than in how it is built, are also routed to Security Requirements Definition, where they are reconciled against the requirements baseline through Requirements Validation Against Threat Model.
 
@@ -579,9 +579,9 @@ Findings that call for a change in what the application must do, rather than in 
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** The Recurring cost is rated High because what recurs is the allocated champion time on every development team rather than the coordination overhead of running the program, and a standing fraction of an engineer across each team is a budgeted staffing commitment the program renews every year. The program exists to make the design-review gate survivable at scale, since a security engineering team small enough to be affordable cannot sit in every design review a multi-team program holds, and a gate that cannot be staffed is a gate that gets waived.
+**Supplemental Guidance:** The Recurring cost is rated High because what recurs is the allocated champion time on every development team rather than the coordination overhead of running the program. A standing fraction of an engineer across each team is a budgeted staffing commitment the program renews every year. The program exists to make the design-review gate survivable at scale. A security engineering team small enough to be affordable cannot sit in every design review a multi-team program holds, and a gate that cannot be staffed is a gate that gets waived.
 
-Escalation criteria are the part to get right: the champion's authority should stop at designs introducing new trust boundaries, new external interfaces, or new handling of the program's most sensitive data, which stay with security engineering. Champion designation is a defined role with allocated time rather than a title added to an existing workload, and the role-based training that qualifies a champion is delivered through the Manage pillar's training program rather than duplicated here.
+Escalation criteria are the part to get right. The champion's authority should stop at designs introducing new trust boundaries, new external interfaces, or new handling of the program's most sensitive data, which stay with security engineering. Champion designation is a defined role with allocated time rather than a title added to an existing workload. The role-based training that qualifies a champion is delivered through the Manage pillar's training program rather than duplicated here.
 
 ## AP-2: Development and Continuous Integration
 
@@ -647,7 +647,7 @@ Development and Continuous Integration is where the decisions of the preceding s
 
 **Supplemental Guidance:** A suggested remediation is a draft the developer stays accountable for, and accepting one without understanding it trades an unreviewed flaw for an unreviewed fix.
 
-Applicability is narrower than the outcome's Deployment Type suggests: an assistant backed by a vendor-hosted model cannot reach an air-gapped enclave, so a program operating there either stands up an accredited in-enclave deployment or defers this activity while the outcome's others proceed. It is Level 3 because the mandatory static analysis obligation is met in the pipeline by SAST.
+Applicability is narrower than the outcome's Deployment Type suggests. An assistant backed by a vendor-hosted model cannot reach an air-gapped enclave, so a program operating there either stands up an accredited in-enclave deployment or defers this activity while the outcome's others proceed. It is Level 3 because the mandatory static analysis obligation is met in the pipeline by SAST.
 
 #### AP-2.1.3: Developer Real-Time Finding Triage Workflow
 
@@ -712,7 +712,7 @@ Applicability is narrower than the outcome's Deployment Type suggests: an assist
 
 **Supplemental Guidance:** This activity carries the standards dimension of the outcome's SA-15 (partial) mapping. A standard assembled by adopting an industry coding guide wholesale is one nobody reads, so the substantive work is selecting the subset that applies to the program's actual languages and frameworks and stating each item concretely enough that a reviewer or a rule can decide compliance against it.
 
-The annual review is driven by the period's findings rather than by the calendar alone, since a flaw class recurring across teams is a missing standard entry, and the standard is the only place where fixing it once fixes it everywhere. It is not tagged Automate because the deliverable is the written standard, with enforcement held by the SAST ruleset and the review criteria downstream.
+The annual review is driven by the period's findings rather than by the calendar alone, since a flaw class recurring across teams is a missing standard entry, and the standard is the only place where fixing it once fixes it everywhere. It is not tagged Automate because the deliverable is the written standard, while enforcement is held by the SAST ruleset and the review criteria downstream.
 
 #### AP-2.2.2: Approved Component and Paved-Road Template Catalog
 
@@ -734,7 +734,7 @@ The annual review is driven by the period's findings rather than by the calendar
 
 **Supplemental Guidance:** This activity carries the tools dimension of the outcome's SA-15 (partial) mapping, the catalog being where the program records which components and configurations its development process is standardized on. It is tagged Automate as a named automation-engineering practice, since scaffolding a service from a template replaces the manual reimplementation of the same security plumbing on every project, which is where most defaults are quietly gotten wrong.
 
-The catalog decays faster than the standard does, which is why the cadence is quarterly and why an entry that has fallen behind its upstream is worse than no entry at all: a team that adopted it inherits a vulnerability it never chose. Cryptographic primitives are drawn from the program's approved algorithms and key management arrangements rather than selected per project, so the catalog points at those rather than restating them. It is Level 2 because the mandatory obligation is that the standard exist and be followed, which a team can satisfy without a template to start from.
+The catalog decays faster than the standard does, which is why the cadence is quarterly. It is also why an entry that has fallen behind its upstream is worse than no entry at all, since a team that adopted it inherits a vulnerability it never chose. Cryptographic primitives are drawn from the program's approved algorithms and key management arrangements rather than selected per project, so the catalog points at those rather than restating them. It is Level 2 because the mandatory obligation is that the standard exist and be followed, which a team can satisfy without a template to start from.
 
 #### AP-2.2.3: Compiler and Linker Hardening Flag Enforcement
 
@@ -754,9 +754,9 @@ The catalog decays faster than the standard does, which is why the cadence is qu
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SI-16 (partial) mapping and the tool-configuration dimension of its SA-15 (partial) mapping. Verifying the produced binary rather than the build script is what makes the check real, because a setting declared in a top-level configuration is routinely dropped by a vendored subproject, an optimized release path, or a toolchain upgrade, and only reading the resulting binary's headers reports that.
+**Supplemental Guidance:** This activity carries the outcome's SI-16 (partial) mapping and the tool-configuration dimension of its SA-15 (partial) mapping. Verifying the produced binary rather than the build script is what makes the check real. A setting declared in a top-level configuration is routinely dropped by a vendored subproject, an optimized release path, or a toolchain upgrade, and only reading the resulting binary's headers reports that.
 
-Where the program builds in a memory-safe language the applicable settings are narrower but not empty, since the runtime, its native extensions, and any linked system library still pass through a compiler the program controls. A target that cannot accept a setting is recorded as a deviation with its reason under the same waiver discipline Hardening Exception and Waiver Tracking applies to the container benchmark rather than silently dropped from the check. It is tagged Automate because the verification and the resulting build failure follow without a human inspecting each artifact.
+Where the program builds in a memory-safe language, the applicable settings are narrower but not empty. The runtime, its native extensions, and any linked system library still pass through a compiler the program controls. A target that cannot accept a setting is recorded as a deviation with its reason rather than silently dropped from the check, under the same waiver discipline Hardening Exception and Waiver Tracking applies to the container benchmark. It is tagged Automate because the verification and the resulting build failure follow without a human inspecting each artifact.
 
 #### AP-2.2.4: Error Handling and Message Disclosure
 
@@ -776,7 +776,7 @@ Where the program builds in a memory-safe language the applicable settings are n
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SI-11 (full) mapping. Stack traces, query fragments, internal hostnames, and the difference between an unknown user and a wrong password are the disclosures to design out, since each tells an attacker something about the system that the legitimate user never needed. The detail is not discarded: it goes to the application's logs under the Detection domain's Application/API Logging, where it serves the people investigating the error.
+**Supplemental Guidance:** This activity carries the outcome's SI-11 (full) mapping. Stack traces, query fragments, internal hostnames, and the difference between an unknown user and a wrong password are the disclosures to design out, since each tells an attacker something about the system that the legitimate user never needed. However, the detail is not discarded. Instead, it goes to the application's logs under the Detection domain's Application/API Logging, where it serves the people investigating the error.
 
 ### AP-2.3: SAST
 
@@ -817,7 +817,7 @@ Where the program builds in a memory-safe language the applicable settings are n
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SA-11(1) and SA-15(7) (partial) mappings, since the scan the pipeline runs is what produces the documented analysis both citations rest on. Publishing findings into the pipeline result rather than a separate console is a deliberate choice: a finding a developer has to log into another tool to see is a finding that waits until someone else notices it.
+**Supplemental Guidance:** This activity carries the outcome's SA-11(1) and SA-15(7) (partial) mappings, since the scan the pipeline runs is what produces the documented analysis both citations rest on. Publishing findings into the pipeline result rather than a separate console is a deliberate choice. A finding a developer has to log into another tool to see is a finding that waits until someone else notices it.
 
 #### AP-2.3.2: Rule/Ruleset Tuning and False-Positive Baseline
 
@@ -859,7 +859,7 @@ It is not tagged Automate because tuning a ruleset and adjudicating false positi
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** The threshold is a documented risk decision the PMO ISSE owns, not a tool default, and it should be recorded alongside the program's other gate criteria so an assessor can see what the pipeline was configured to allow through. Tightening the threshold over time is expected: a program that gates on critical findings at the outset and never lowers the bar has converted a maturing control into a fixed one.
+**Supplemental Guidance:** The threshold is a documented risk decision the PMO ISSE owns, not a tool default, and it should be recorded alongside the program's other gate criteria so an assessor can see what the pipeline was configured to allow through. Tightening the threshold over time is expected. A program that gates on critical findings at the outset and never lowers the bar has converted a maturing control into a fixed one.
 
 It is tagged Automate because the gate blocks the build without a human deciding each time, which is the enforcement step tuning alone does not provide.
 
@@ -923,11 +923,11 @@ It is tagged Automate because the gate blocks the build without a human deciding
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** Rewriting history is remediation theater on its own: a clone taken before the rewrite still holds the secret, and so does any mirror, fork, or backup, which is why rotation through the Identity domain's secrets machinery is the remediating action and history cleanup is optional hygiene on top of it.
+**Supplemental Guidance:** Rewriting history is remediation theater on its own. A clone taken before the rewrite still holds the secret, and so does any mirror, fork, or backup. Therefore, rotation through the Identity domain's secrets machinery is the remediating action, and history cleanup is optional hygiene on top of it.
 
-It is tagged Automate for the tool-driven sweep across the full history, which replaces a manual review no team would ever complete. The cadence is event-driven rather than one-time because the sweep has real triggers after the initial backfill: a newly onboarded repository, whether a vendor import, a program migration, or an acquired codebase, arrives carrying history the program has never scanned; a force push or history rewrite can reintroduce commits nobody reviewed; and a new release of the scanner's detector patterns makes a previously clean sweep incomplete for the credential formats those patterns added.
+It is tagged Automate for the tool-driven sweep across the full history, which replaces a manual review no team would ever complete. The cadence is event-driven rather than one-time because the sweep has real triggers after the initial backfill. First, a newly onboarded repository, whether a vendor import, a program migration, or an acquired codebase, arrives carrying history the program has never scanned. Second, a force push or history rewrite can reintroduce commits nobody reviewed. Third, a new release of the scanner's detector patterns makes a previously clean sweep incomplete for the credential formats those patterns added.
 
-Effort and duration are set by the remediation half rather than by the scan, since tracing each historical secret to a current owner and coordinating its rotation across a mature codebase is where the work is and the sweep itself finishes in an afternoon.
+Effort and duration are set by the remediation half rather than by the scan. Tracing each historical secret to a current owner and coordinating its rotation across a mature codebase is where the work is, while the sweep itself finishes in an afternoon.
 
 #### AP-2.4.3: Pre-Commit Hook Enforcement
 
@@ -947,7 +947,7 @@ Effort and duration are set by the remediation half rather than by the scan, sin
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** A pre-commit hook is a convenience control and not a boundary, because a developer can bypass it and any hook distribution mechanism depends on the workstation honoring it, which is why the mandatory obligation sits with the pipeline integration and this activity is Level 2.
+**Supplemental Guidance:** A pre-commit hook is a convenience control and not a boundary, because a developer can bypass it and any hook distribution mechanism depends on the workstation honoring it. That is why the mandatory obligation sits with the pipeline integration and why this activity is Level 2.
 
 Its value is that it prevents the exposure rather than detecting it, sparing the rotation that a secret reaching the server always requires. The enforceable form of the same prevention is the sibling Server-Side Push Protection, which applies the check where the developer cannot decline it.
 
@@ -969,9 +969,9 @@ Its value is that it prevents the exposure rather than detecting it, sparing the
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's IA-5(7) (partial) mapping at the only point where prevention and enforcement coincide: the pre-commit hook prevents without enforcing because the workstation may decline it, and the pipeline scan enforces without preventing because by the time it runs the credential is already in server-side history and the objects have been replicated to every clone and mirror the platform serves. Rejecting the push is what removes the rotation obligation entirely rather than merely raising it promptly, which is the whole difference between this activity and the merge-request gate.
+**Supplemental Guidance:** This activity carries the outcome's IA-5(7) (partial) mapping at the only point where prevention and enforcement coincide. The pre-commit hook prevents without enforcing, because the workstation may decline it. The pipeline scan enforces without preventing, because by the time it runs the credential is already in server-side history and the objects have been replicated to every clone and mirror the platform serves. Rejecting the push removes the rotation obligation entirely rather than merely raising it promptly, which is the whole difference between this activity and the merge-request gate.
 
-The bypass path is the design decision that determines whether this stays a boundary: a per-push override any developer can exercise reduces it to the pre-commit hook with extra latency, so an override is restricted to named approvers, recorded with its justification, and treated as a disclosure requiring rotation unless the match is adjudicated a false positive. Detection patterns are the same set the pipeline scanner uses, maintained once rather than diverging into two rule sets that disagree about what a credential looks like. It is tagged Automate because the platform refuses the push without a human deciding each time.
+The bypass path is the design decision that determines whether this stays a boundary. A per-push override any developer can exercise reduces it to the pre-commit hook with extra latency. Therefore, an override is restricted to named approvers, recorded with its justification, and treated as a disclosure requiring rotation unless the match is adjudicated a false positive. Detection patterns are the same set the pipeline scanner uses, maintained once rather than diverging into two rule sets that disagree about what a credential looks like. It is tagged Automate because the platform refuses the push without a human deciding each time.
 
 ### AP-2.5: Container Scanning
 
@@ -1012,7 +1012,7 @@ The bypass path is the design decision that determines whether this stays a boun
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's RA-5 (partial) mapping. Scanning inherited layers rather than only the application layer is what makes the result meaningful, since most of an image's vulnerable surface arrives from the base image the program did not write, which is the same surface Base Image Lineage Report tracks over time.
+**Supplemental Guidance:** This activity carries the outcome's RA-5 (partial) mapping. Scanning inherited layers rather than only the application layer is what makes the result meaningful, since most of an image's vulnerable surface arrives from the base image the program did not write. That is the same surface Base Image Lineage Report tracks over time.
 
 #### AP-2.5.2: Scan-Gate Threshold Enforcement
 
@@ -1034,7 +1034,7 @@ The bypass path is the design decision that determines whether this stays a boun
 
 **Supplemental Guidance:** Blocking the push to the trusted registry matters more than failing the build, because the registry is what downstream deployment draws from and an image that never lands there cannot be deployed by mistake.
 
-Where a vulnerability has no available fix, the acceptance is dispositioned through the Exception and Risk Acceptance Workflow (Vulnerability and Patch Management) rather than through a lowered threshold, so that the gate stays a statement of the program's standard rather than of its current worst image. Accepting a vulnerability is a risk decision under RA-7 and not a configuration deviation, which is why it does not route to the waiver record Hardening Exception and Waiver Tracking maintains for departures from the hardening benchmark.
+Where a vulnerability has no available fix, the acceptance is dispositioned through the Exception and Risk Acceptance Workflow under Vulnerability and Patch Management rather than through a lowered threshold. That way the gate stays a statement of the program's standard rather than of its current worst image. Accepting a vulnerability is a risk decision under RA-7 and not a configuration deviation. Thus, it does not route to the waiver record Hardening Exception and Waiver Tracking maintains for departures from the hardening benchmark.
 
 ### AP-2.6: Malware Scanning
 
@@ -1078,9 +1078,9 @@ Where a vulnerability has no available fix, the acceptance is dispositioned thro
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SI-3 (partial) mapping. The preventive controls are the install-script suppression and the quarantine window rather than the scan, because a malicious lifecycle hook executes on the build runner during resolution and a scan that fires as the package is fetched or cached has already run after the code it was looking for: the resolver is therefore configured to refuse lifecycle scripts, through npm ci --ignore-scripts, wheel-only pip resolution, and the equivalent setting in whichever other ecosystems the program builds in, and the internal proxy holds a version published inside the cooldown window until it has aged past the interval in which most typosquatted and account-takeover packages are withdrawn.
+**Supplemental Guidance:** This activity carries the outcome's SI-3 (partial) mapping. The preventive controls are the install-script suppression and the quarantine window rather than the scan. A malicious lifecycle hook executes on the build runner during resolution, so a scan that fires as the package is fetched or cached has already run after the code it was looking for. Therefore, the resolver is configured to refuse lifecycle scripts through npm ci --ignore-scripts, wheel-only pip resolution, and the equivalent setting in whichever other ecosystems the program builds in. In addition, the internal proxy holds a version published inside the cooldown window until it has aged past the interval in which most typosquatted and account-takeover packages are withdrawn.
 
-That proxy, the cooldown interval, and its exception path are built and owned by Trusted Internal Package Repository rather than defined a second time here, and this activity consumes them as the resolution path its scanning sits behind. Signature and behavioral scanning sits on top of that as detection rather than as the mechanism that stops anything, catching the trojanized binary and the poisoned payload that survives both preventive controls, which is also part of why Ephemeral/Isolated Build Environments treats the runner as untrusted after every job.
+That proxy, the cooldown interval, and its exception path are built and owned by Trusted Internal Package Repository rather than defined a second time here, and this activity consumes them as the resolution path its scanning sits behind. Signature and behavioral scanning sits on top of that as detection rather than as the mechanism that stops anything. It catches the trojanized binary and the poisoned payload that survive both preventive controls, which is also part of why Ephemeral/Isolated Build Environments treats the runner as untrusted after every job.
 
 #### AP-2.6.2: Quarantine and Alerting Workflow
 
@@ -1100,9 +1100,9 @@ That proxy, the cooldown interval, and its exception path are built and owned by
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the response dimension of the outcome's SI-3 (partial) mapping, since SI-3 requires action on detection and not detection alone, and it carries the outcome's SI-3(10) (partial) mapping for the analysis and incident-response dimension the enhancement names. Blocking the push to the trusted registry matters as much as failing the build, because the registry is what downstream deployment draws from and an artifact that never lands there cannot be deployed by mistake, the same enforcement Container Scanning's Scan-Gate Threshold Enforcement applies to vulnerability findings.
+**Supplemental Guidance:** This activity carries the response dimension of the outcome's SI-3 (partial) mapping, since SI-3 requires action on detection and not detection alone. It also carries the outcome's SI-3(10) (partial) mapping for the analysis and incident-response dimension the enhancement names. Blocking the push to the trusted registry matters as much as failing the build, because the registry is what downstream deployment draws from and an artifact that never lands there cannot be deployed by mistake. This is the same enforcement Container Scanning's Scan-Gate Threshold Enforcement applies to vulnerability findings.
 
-Quarantine rather than deletion preserves the sample the incident response process needs to determine what else consumed the same package, and the alert is routed into the Operate pillar's incident handling rather than resolved inside the pipeline, because a malicious dependency in the build system is an incident and not a failed test. It is tagged Automate for the automatic isolation and notification that follow detection without a human deciding each time; the disposition that follows is human work owned by the incident process.
+Quarantine rather than deletion preserves the sample the incident response process needs to determine what else consumed the same package. The alert is routed into the Operate pillar's incident handling rather than resolved inside the pipeline, because a malicious dependency in the build system is an incident and not a failed test. It is tagged Automate for the automatic isolation and notification that follow detection without a human deciding each time. The disposition that follows is human work owned by the incident process.
 
 ### AP-2.7: Trusted Internal Package Repository
 
@@ -1146,9 +1146,9 @@ Quarantine rather than deletion preserves the sample the incident response proce
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SR-3 (partial) and SR-4(3) (partial) mappings. Exclusive resolution is the property worth engineering for and the one most often left half-built, because a proxy that a developer can route around with a local configuration file or an environment variable is a cache rather than a control; the build runner's ecosystem configuration is therefore supplied by the runner image rather than by the repository, which is one more reason Ephemeral/Isolated Build Environments rebuilds it for every job.
+**Supplemental Guidance:** This activity carries the outcome's SR-3 (partial) and SR-4(3) (partial) mappings. Exclusive resolution is the property worth engineering for and the one most often left half-built, because a proxy that a developer can route around with a local configuration file or an environment variable is a cache rather than a control. Therefore, the build runner's ecosystem configuration is supplied by the runner image rather than by the repository, which is one more reason Ephemeral/Isolated Build Environments rebuilds it for every job.
 
-The permitted upstream list is a documented decision rather than a tool default, since the difference between one curated index and every mirror a package manager will accept is the entire value of the proxy. Ecosystem coverage is where programs come up short, as a proxy standing in front of the primary language while a second ecosystem's builds still reach the public internet leaves the ingress path open at its least-watched point. It is tagged Automate because resolution is enforced by the build environment's configuration rather than by asking developers to point at the right index.
+The permitted upstream list is a documented decision rather than a tool default, since the difference between one curated index and every mirror a package manager will accept is the entire value of the proxy. Ecosystem coverage is where programs come up short. A proxy standing in front of the primary language while a second ecosystem's builds still reach the public internet leaves the ingress path open at its least-watched point. It is tagged Automate because resolution is enforced by the build environment's configuration rather than by asking developers to point at the right index.
 
 #### AP-2.7.2: Internal Namespace Reservation and Public Fallback Prohibition
 
@@ -1168,9 +1168,9 @@ The permitted upstream list is a documented decision rather than a tool default,
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** Dependency confusion is a resolution-order defect rather than a scanning gap, which is why no scanning outcome in this capability can close it: the resolver is offered the same package name from an internal source and a public one, most default configurations prefer the higher version number, and an attacker who learns an internal package name needs only to publish that name publicly at a higher version. Failing closed is the required behavior, because a fallback that silently succeeds is indistinguishable from a correct resolution until the malicious code has already run on the build runner.
+**Supplemental Guidance:** Dependency confusion is a resolution-order defect rather than a scanning gap, which is why no scanning outcome in this capability can close it. The resolver is offered the same package name from an internal source and a public one, and most default configurations prefer the higher version number. As a result, an attacker who learns an internal package name needs only to publish that name publicly at a higher version. Failing closed is the required behavior, because a fallback that silently succeeds is indistinguishable from a correct resolution until the malicious code has already run on the build runner.
 
-The internal names have to be treated as sensitive in their own right, since they leak through published SBOMs, error messages, and committed lockfiles, and a program that relies on the names being unguessable has a secret rather than a control. It is tagged Automate because the prohibition is enforced by the proxy's resolution behavior on every build.
+The internal names have to be treated as sensitive in their own right, since they leak through published SBOMs, error messages, and committed lockfiles. A program that relies on the names being unguessable has a secret rather than a control. It is tagged Automate because the prohibition is enforced by the proxy's resolution behavior on every build.
 
 #### AP-2.7.3: Newly Published Version Quarantine Window
 
@@ -1190,11 +1190,11 @@ The internal names have to be treated as sensitive in their own right, since the
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity defines and operates the quarantine mechanism Malware Scanning's Artifact/Dependency Malware Scanning Integration relies on as one of its preventive controls, and the two are implemented once here rather than separately. The interval it holds versions for is the publication-to-adoption threshold Dependency Review's Component Provenance Admissibility Criteria sets, applied at the proxy to every upstream version rather than only to the components that reach a review, so the number is decided there and configured here.
+**Supplemental Guidance:** This activity defines and operates the quarantine mechanism Malware Scanning's Artifact/Dependency Malware Scanning Integration relies on as one of its preventive controls, and the two are implemented once here rather than separately. The interval it holds versions for is the publication-to-adoption threshold Dependency Review's Component Provenance Admissibility Criteria sets. Here it is applied at the proxy to every upstream version rather than only to the components that reach a review, so the number is decided there and configured here.
 
-The window works on the empirical observation that most typosquatted and account-takeover packages are reported and withdrawn within days of publication, so the cost of the control is release latency and the benefit is that the program is never the first consumer of a malicious version. An exception path has to exist and be recorded, because an actively exploited vulnerability whose fix was published this morning is exactly the case where waiting out the window is the wrong answer, and a program with no sanctioned exception shortens the interval permanently instead.
+The window works on the empirical observation that most typosquatted and account-takeover packages are reported and withdrawn within days of publication. Thus, the cost of the control is release latency, and the benefit is that the program is never the first consumer of a malicious version. An exception path has to exist and be recorded, because an actively exploited vulnerability whose fix was published this morning is exactly the case where waiting out the window is the wrong answer. A program with no sanctioned exception shortens the interval permanently instead.
 
-It is Level 2 because the mandatory obligations are the controlled ingress path and the namespace protection, with the cooldown a timing control layered on top of them, and it is tagged Automate because the hold is applied by the proxy on publication date without a human reviewing each version.
+It is Level 2 because the mandatory obligations are the controlled ingress path and the namespace protection, with the cooldown a timing control layered on top of them. It is tagged Automate because the hold is applied by the proxy on publication date without a human reviewing each version.
 
 ### AP-2.8: Dependency Review
 
@@ -1256,9 +1256,9 @@ It is Level 2 because the mandatory obligations are the controlled ingress path 
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries part of the outcome's SR-3 (partial) mapping jointly with the sibling Component Provenance Admissibility Criteria, the two together forming the acceptance policy the automated review then applies. The split between them is a split of owners rather than of subject matter: license acceptance is a legal and mission-suitability judgment made with program counsel, whereas what a component's origin must demonstrate is a security determination the PMO ISSE reaches, and folding both into one decision hands each to whichever party happened to write it. The annual cadence follows the counsel review rather than any technical trigger, since a license set changes when the program's distribution posture or contract terms change and not when a dependency does.
+**Supplemental Guidance:** This activity carries part of the outcome's SR-3 (partial) mapping jointly with the sibling Component Provenance Admissibility Criteria, and the two together form the acceptance policy the automated review then applies. The split between them is a split of owners rather than of subject matter. License acceptance is a legal and mission-suitability judgment made with program counsel, whereas what a component's origin must demonstrate is a security determination the PMO ISSE reaches. Folding both into one decision hands each to whichever party happened to write it. The annual cadence follows the counsel review rather than any technical trigger, since a license set changes when the program's distribution posture or contract terms change and not when a dependency does.
 
-The categories worth naming explicitly are the ones a reviewer will otherwise decide alone under release pressure: strong copyleft in a distributed artifact, licenses whose terms depend on whether the software is conveyed or merely operated, dual-licensed components whose permissive option carries conditions, and components published with no license statement at all, which is the refusal case most often mistaken for a permissive one. It is not tagged Automate because the deliverable is the policy decision itself, following the same separation the framework draws elsewhere between defining compliance criteria and the tool-driven evaluation of them; enforcement runs through Automated Dependency Review Integration.
+The categories worth naming explicitly are the ones a reviewer will otherwise decide alone under release pressure. These include strong copyleft in a distributed artifact, licenses whose terms depend on whether the software is conveyed or merely operated, and dual-licensed components whose permissive option carries conditions. They also include components published with no license statement at all, which is the refusal case most often mistaken for a permissive one. It is not tagged Automate because the deliverable is the policy decision itself, following the same separation the framework draws elsewhere between defining compliance criteria and the tool-driven evaluation of them. Enforcement runs through Automated Dependency Review Integration.
 
 #### AP-2.8.3: Component Provenance Admissibility Criteria
 
@@ -1278,11 +1278,11 @@ The categories worth naming explicitly are the ones a reviewer will otherwise de
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the other part of the outcome's SR-3 (partial) mapping, jointly with the sibling License Acceptance Policy Definition, and it is the half the PMO ISSE owns. Criteria are stated as thresholds so the gate can decide without a reviewer arbitrating each case, and the set worth fixing is small and defensible: a signed release or a build provenance attestation resolvable to the declared publisher, a minimum open-source health score such as an OpenSSF Scorecard floor or an equivalent maintenance signal the program can compute, a minimum maintainer count so a package with a bus factor of one is recognized as the single-account takeover target it is, a minimum repository age and release history so a project created weeks ago is not admitted on its README alone, and a minimum interval between a version's publication and the program's adoption of it.
+**Supplemental Guidance:** This activity carries the other part of the outcome's SR-3 (partial) mapping, jointly with the sibling License Acceptance Policy Definition, and it is the half the PMO ISSE owns. Criteria are stated as thresholds so the gate can decide without a reviewer arbitrating each case, and the set worth fixing is small and defensible. First, the component needs a signed release or a build provenance attestation resolvable to the declared publisher. Second, it has to meet a minimum open-source health score, such as an OpenSSF Scorecard floor or an equivalent maintenance signal the program can compute. Third, it needs a minimum number of maintainers, so a package with a bus factor of one is recognized as the single-account takeover target it is. Fourth, it needs a minimum repository age and release history, so a project created weeks ago is not admitted on its README alone. Fifth, a minimum interval has to pass between a version's publication and the program's adoption of it.
 
-Each threshold needs a recorded number and a recorded exception path, because a criterion with neither is a preference, and the exception is what keeps an urgently needed fix from being blocked by the same rule that keeps a freshly published typosquat out. The publication-to-adoption interval is the criterion most easily confused with an existing mechanism and is deliberately distinct from it: Trusted Internal Package Repository's Newly Published Version Quarantine Window holds every upstream version at the proxy for the cooldown regardless of what any policy says about the component, while the interval recorded here is the admissibility rule that window happens to enforce one dimension of, which is why the number is set once and the proxy is configured to it rather than the two being maintained separately.
+Each threshold needs a recorded number and a recorded exception path, because a criterion with neither is a preference. The exception is what keeps an urgently needed fix from being blocked by the same rule that keeps a freshly published typosquat out. The publication-to-adoption interval is the criterion most easily confused with an existing mechanism, and it is deliberately distinct from it. Trusted Internal Package Repository's Newly Published Version Quarantine Window holds every upstream version at the proxy for the cooldown regardless of what any policy says about the component. The interval recorded here, on the other hand, is the admissibility rule that window happens to enforce one dimension of. That is why the number is set once and the proxy is configured to it, rather than the two being maintained separately.
 
-The criteria govern what a component's declared origin must satisfy and not what the program's own build produced, the provenance record for that being owned by SBOM Generation and Enrichment and Build Provenance and Attestation (SLSA). The cadence is semi-annual rather than annual because the signals these thresholds rest on, scorecard tooling, attestation formats, and ecosystem publishing practice, move faster than a license set does. It is not tagged Automate because the deliverable is the criteria themselves, with their per-dependency evaluation running through Automated Dependency Review Integration.
+The criteria govern what a component's declared origin must satisfy and not what the program's own build produced, since the provenance record for that is owned by SBOM Generation and Enrichment and Build Provenance and Attestation (SLSA). The cadence is semi-annual rather than annual because the signals these thresholds rest on move faster than a license set does. Those signals include scorecard tooling, attestation formats, and ecosystem publishing practice. It is not tagged Automate because the deliverable is the criteria themselves, with their per-dependency evaluation running through Automated Dependency Review Integration.
 
 ### AP-2.9: External Runtime Service and Client-Side Code Governance
 
@@ -1326,7 +1326,7 @@ The criteria govern what a component's declared origin must satisfy and not what
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SA-9 (partial) and SA-9(5) (partial) mappings. The data classes transmitted are the field that turns the record into something the program can act on, because an analytics or error-reporting integration typically sends far more than the team that added it believes, and a stack trace, a request URL, or a session payload carrying program content leaves the boundary under a dependency nobody classified. Recording the call's purpose alongside it is what makes retirement possible, since an external dependency added for a feature that was later removed keeps its credential and its egress path indefinitely.
+**Supplemental Guidance:** This activity carries the outcome's SA-9 (partial) and SA-9(5) (partial) mappings. The data classes transmitted are the field that turns the record into something the program can act on, because an analytics or error-reporting integration typically sends far more than the team that added it believes. A stack trace, a request URL, or a session payload carrying program content leaves the boundary under a dependency nobody classified. Recording the call's purpose alongside it is what makes retirement possible, since an external dependency added for a feature that was later removed keeps its credential and its egress path indefinitely.
 
 The entry is reconciled against the network egress the Network and Environment domain permits, so a service in this inventory with no corresponding allowed destination, or an allowed destination with no entry here, is a finding in one direction or the other. It is not tagged Automate because the deliverable is the recorded governance decision, with the credential handling and the egress enforcement owned elsewhere.
 
@@ -1348,11 +1348,11 @@ The entry is reconciled against the network egress the Network and Environment d
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SI-7 (partial) mapping. The attack it exists for is a supply chain compromise the program has no other visibility into: an externally hosted script is fetched by each user's browser directly from a third party, so a modification there executes with the application's own origin and privileges, is never seen by any scanner the program runs, and appears in no build, no image, and no bill of materials.
+**Supplemental Guidance:** This activity carries the outcome's SI-7 (partial) mapping. The attack it exists for is a supply chain compromise the program has no other visibility into. An externally hosted script is fetched by each user's browser directly from a third party. As a result, a modification there executes with the application's own origin and privileges, is never seen by any scanner the program runs, and appears in no build, no image, and no bill of materials.
 
-Self-hosting the script is strictly stronger than pinning it, because it moves the dependency into the artifact the program builds, scans, and signs, and pinning is the fallback where the provider's model makes self-hosting impractical. A pinned digest also fixes the version, which means an unmaintained pin becomes a stale dependency, so the pin is refreshed under the same review a dependency upgrade receives rather than left to age; a tag whose provider will not publish stable versioned URLs is a governance decision to accept or refuse rather than a technical constraint to work around.
+Self-hosting the script is strictly stronger than pinning it, because it moves the dependency into the artifact the program builds, scans, and signs. Pinning is the fallback where the provider's model makes self-hosting impractical. A pinned digest also fixes the version, which means an unmaintained pin becomes a stale dependency, so the pin is refreshed under the same review a dependency upgrade receives rather than left to age. A tag whose provider will not publish stable versioned URLs is a governance decision to accept or refuse rather than a technical constraint to work around.
 
-It is Level 2 because a program whose application serves no externally hosted client-side code satisfies the outcome through the inventory alone and records that architectural fact, and it is tagged Automate because the release check and the browser-side refusal both execute without a reviewer inspecting each page.
+It is Level 2 because a program whose application serves no externally hosted client-side code satisfies the outcome through the inventory alone and records that architectural fact. It is tagged Automate because the release check and the browser-side refusal both execute without a reviewer inspecting each page.
 
 ### AP-2.10: Adversarial Code Review
 
@@ -1415,7 +1415,7 @@ The record a review produces should state what was attempted and found sound as 
 
 **Supplemental Guidance:** This activity defines the specified code the outcome's SA-11(4) (full) mapping applies to, and its quality determines whether the practice is a control or a formality.
 
-Authentication and authorization logic, cryptographic operations, deserialization and parsing of untrusted input, changes that cross a trust boundary the threat model names, and anything touching the program's most sensitive data classes are the durable qualifying categories; the criteria should be checkable from the change itself rather than requiring a judgment call about whether the reviewer has time. Criteria are revisited annually and whenever a threat model revision introduces a new trust boundary.
+The durable qualifying categories are authentication and authorization logic, cryptographic operations, deserialization and parsing of untrusted input, changes that cross a trust boundary the threat model names, and anything touching the program's most sensitive data classes. The criteria should be checkable from the change itself rather than requiring a judgment call about whether the reviewer has time. Criteria are revisited annually and whenever a threat model revision introduces a new trust boundary.
 
 #### AP-2.10.3: AI-Assisted Adversarial Analysis Generation
 
@@ -1435,11 +1435,11 @@ Authentication and authorization logic, cryptographic operations, deserializatio
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries no independent control citation, since the outcome's SA-11(4) (full) claim rests on the three human activities and a generated analysis strengthens the review's quality without being a manual review. It differs from AI-Powered Code Security Assistant Deployment (IDE Security Tools) in scope and timing rather than in technology: that assistant reacts to a single edit as it is typed, while this agent reasons across a complete change set with the threat model and the surrounding architecture as context, which is the analysis a per-edit assistant is structurally unable to produce.
+**Supplemental Guidance:** This activity carries no independent control citation, since the outcome's SA-11(4) (full) claim rests on the three human activities and a generated analysis strengthens the review's quality without being a manual review. It differs from AI-Powered Code Security Assistant Deployment under IDE Security Tools in scope and timing rather than in technology. That assistant reacts to a single edit as it is typed, while this agent reasons across a complete change set with the threat model and the surrounding architecture as context. That is the analysis a per-edit assistant is structurally unable to produce.
 
-The failure mode to design against is a reviewer who reads the generated analysis and signs, so the review record should capture what the reviewer attempted independently, and a review whose findings are entirely the agent's has not been performed. Its value is coverage more than depth: because the marginal cost per change is near zero, the program can extend adversarial attention to changes falling below the human review threshold without lengthening the reviewer queue, which is the same staffing argument Security Champion Program for Threat Modeling rests on.
+The failure mode to design against is a reviewer who reads the generated analysis and signs. Therefore, the review record should capture what the reviewer attempted independently, and a review whose findings are entirely the agent's has not been performed. Its value is coverage more than depth. Because the marginal cost per change is near zero, the program can extend adversarial attention to changes falling below the human review threshold without lengthening the reviewer queue, which is the same staffing argument Security Champion Program for Threat Modeling rests on.
 
-Applicability is narrower than the outcome's Deployment Type suggests, since submitting program source to a model requires an accredited in-enclave deployment in an air-gapped environment and may be limited by the program's data handling rules regardless of environment; where neither condition can be met the activity is deferred while the outcome's other three proceed unaffected. It is Level 3 because the mandatory manual review obligation is fully met without it.
+Applicability is narrower than the outcome's Deployment Type suggests. Submitting program source to a model requires an accredited in-enclave deployment in an air-gapped environment, and it may be limited by the program's data handling rules regardless of environment. Where neither condition can be met, the activity is deferred while the outcome's other three proceed unaffected. It is Level 3 because the mandatory manual review obligation is fully met without it.
 
 #### AP-2.10.4: Findings Tracking and Remediation
 
@@ -1459,7 +1459,7 @@ Applicability is narrower than the outcome's Deployment Type suggests, since sub
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the flaw-tracking dimension of the outcome's SA-11(4) (full) mapping and mirrors the conversion discipline Threat-Model-Finding-to-Backlog Conversion applies in the Planning, Requirements, and Design capability, for the same reason: a finding that lives only in a review document is indistinguishable from a finding nobody had.
+**Supplemental Guidance:** This activity carries the flaw-tracking dimension of the outcome's SA-11(4) (full) mapping. It mirrors the conversion discipline Threat-Model-Finding-to-Backlog Conversion applies in the Planning, Requirements, and Design capability for the same reason, namely that a finding that lives only in a review document is indistinguishable from a finding nobody had.
 
 Re-review closure is what distinguishes this from ordinary defect tracking, because an adversarial finding is usually a reasoning error and a plausible-looking fix can leave the underlying assumption intact.
 
@@ -1525,7 +1525,7 @@ Format choice should follow whatever the program's consumers and the Government 
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** Enrichment is what converts the bill of materials from a compliance deliverable into an operational one, because the question a program actually asks of an SBOM is whether a newly published vulnerability affects anything it has fielded, and that question needs correlation rather than a component list.
+**Supplemental Guidance:** Enrichment is what converts the bill of materials from a compliance deliverable into an operational one. The question a program actually asks of an SBOM is whether a newly published vulnerability affects anything it has fielded, and that question needs correlation rather than a component list.
 
 Re-correlating stored SBOMs as new vulnerability data is published is the part that carries lasting value, since a component judged clean at build time does not stay clean. It is Level 2 because the mandatory obligation is that an accurate bill of materials exists, which generation alone satisfies.
 
@@ -1547,9 +1547,9 @@ Re-correlating stored SBOMs as new vulnerability data is published is the part t
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries no independent control claim beyond the outcome's, on the reasoning the sibling enrichment records: it interprets vulnerability data rather than establishing a scanning mechanism, so RA-5 is not reopened here either. What it exists for is keeping re-correlation usable, because an enriched bill of materials re-queried against each day's new advisories produces a finding volume set by the program's component count rather than by its actual exposure, and with no durable record of which matches were assessed as not exploitable the same determination is made again every cycle until the team stops reading the output.
+**Supplemental Guidance:** This activity carries no independent control claim beyond the outcome's, on the reasoning the sibling enrichment records. It interprets vulnerability data rather than establishing a scanning mechanism, so RA-5 is not reopened here either. What it exists for is keeping re-correlation usable. An enriched bill of materials re-queried against each day's new advisories produces a finding volume set by the program's component count rather than by its actual exposure. With no durable record of which matches were assessed as not exploitable, the same determination is made again every cycle until the team stops reading the output.
 
-A statement says which status applies to a specific vulnerability in a specific product version and, where the status is not affected, gives the justification: the vulnerable component is not present in the built artifact, the affected code path is not reachable from any entry point, it is not executed in the shipped configuration, or a control the program can name already mitigates it. Format follows what the program's consumers and the Government customer can ingest, on the same reasoning that governs the bill of materials format itself, with CSAF and the CycloneDX profile both carrying the required semantics.
+A statement says which status applies to a specific vulnerability in a specific product version and, where the status is not affected, gives the justification. The justification is that the vulnerable component is not present in the built artifact, the affected code path is not reachable from any entry point, it is not executed in the shipped configuration, or a control the program can name already mitigates it. Format follows what the program's consumers and the Government customer can ingest, on the same reasoning that governs the bill of materials format itself, with CSAF and the CycloneDX profile both carrying the required semantics.
 
 A not-affected justification rests on a configuration and a call graph a later release can change, so each statement is bound to an artifact digest and re-decided rather than inherited by the next build. It is not tagged Automate because the determination is a reachability and configuration judgment, with only its emission and distribution riding the machinery the sibling activities already build.
 
@@ -1615,9 +1615,9 @@ Retention needs to outlast the artifact's deployment, because the question an SB
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SR-3 and SR-4(4) (partial) mappings. Completeness validation is the substantive check: an SBOM listing a supplier's top-level components without their transitive dependencies conceals exactly the layer where third-party risk usually sits, and it should be rejected rather than filed.
+**Supplemental Guidance:** This activity carries the outcome's SR-3 and SR-4(4) (partial) mappings. Completeness validation is the substantive check. An SBOM listing a supplier's top-level components without their transitive dependencies conceals exactly the layer where third-party risk usually sits, and it should be rejected rather than filed.
 
-It is tagged Automate for the tool-driven format and completeness validation that replaces manual inspection of a document format no reviewer can meaningfully read by eye, and it is event-driven because intake runs on delivery of a product or product update.
+It is tagged Automate for the tool-driven format and completeness validation, which replaces manual inspection of a document format no reviewer can meaningfully read by eye. It is event-driven because intake runs on delivery of a product or product update.
 
 #### AP-2.12.2: Vendor SBOM Vulnerability Correlation
 
@@ -1659,9 +1659,9 @@ Correlation is re-run against stored vendor SBOMs as new vulnerability data is p
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries part of the outcome's SR-3 (partial) mapping, extending the defined intake process from the composition record to the supplier's exploitability assertions about it, which arrive on their own cadence and are revised as the supplier learns more. A supplier statement is an assertion and not evidence, which is why it is attributed rather than absorbed: the program remains accountable for the risk decision, and a suppressed finding carrying the supplier's name, justification, and statement date can be revisited when the supplier turns out to be wrong, where one merged into the correlation output as a clean result cannot.
+**Supplemental Guidance:** This activity carries part of the outcome's SR-3 (partial) mapping. It extends the defined intake process from the composition record to the supplier's exploitability assertions about it, which arrive on their own cadence and are revised as the supplier learns more. A supplier statement is an assertion and not evidence, which is why it is attributed rather than absorbed. The program remains accountable for the risk decision. A suppressed finding carrying the supplier's name, justification, and statement date can be revisited when the supplier turns out to be wrong, whereas one merged into the correlation output as a clean result cannot.
 
-Statements that do not resolve to a fielded version are the common failure and the reason validation precedes application, since a status published against a release the program does not run suppresses nothing and a status published against a version range means nothing until the program's own version is pinned inside it. Where a supplier publishes no statements at all, the program's position is the correlation output unmodified, which is the correct default and worth stating so that silence is not read as agreement.
+Statements that do not resolve to a fielded version are the common failure and the reason validation precedes application. A status published against a release the program does not run suppresses nothing, and a status published against a version range means nothing until the program's own version is pinned inside it. Where a supplier publishes no statements at all, the program's position is the correlation output unmodified. That is the correct default, and it is worth stating so that silence is not read as agreement.
 
 It is tagged Automate because the ingestion, validation, and application to the correlation output run as tooling over machine-readable statements no analyst could reconcile by hand.
 
@@ -1705,9 +1705,9 @@ It is tagged Automate because the ingestion, validation, and application to the 
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** A signing key reachable by the same automation that builds the image reduces the signature to a statement that the build system ran, which is why the key needs protection independent of the pipeline that uses it and short-lived or workload-bound signing identities are preferred over a long-lived key held in CI configuration. Key revocation and rotation planning belongs here and not after an incident, because a compromised signing key invalidates the trust in every artifact signed with it and the program needs a rebuilt-and-resigned path defined in advance.
+**Supplemental Guidance:** A signing key reachable by the same automation that builds the image reduces the signature to a statement that the build system ran. Therefore, the key needs protection independent of the pipeline that uses it, and short-lived or workload-bound signing identities are preferred over a long-lived key held in CI configuration. Key revocation and rotation planning belongs here and not after an incident, because a compromised signing key invalidates the trust in every artifact signed with it and the program needs a rebuilt-and-resigned path defined in advance.
 
-Keyless, transparency-log-based signing of the Sigstore kind is the arrangement that most often fails this decision late: it depends on a reachable OIDC issuer for the short-lived certificate, Fulcio in that implementation, and on a public transparency log, Rekor in that implementation, and a disconnected enclave has neither unless the program deploys both inside the boundary, so an air-gapped posture chooses in advance between that in-enclave deployment and a fallback to traditional key-based signing with local key custody, and records which it chose in the KMP.
+Keyless, transparency-log-based signing of the Sigstore kind is the arrangement that most often fails this decision late. It depends on a reachable OIDC issuer for the short-lived certificate, which is Fulcio in that implementation, and on a public transparency log, which is Rekor in that implementation. A disconnected enclave has neither unless the program deploys both inside the boundary. Thus, an air-gapped posture chooses in advance between that in-enclave deployment and a fallback to traditional key-based signing with local key custody, and records which it chose in the KMP.
 
 #### AP-2.13.2: Automated Image Signing in Build Pipeline
 
@@ -1942,7 +1942,7 @@ It is not tagged Automate because rule tuning and deviation adjudication are jud
 
 **Supplemental Guidance:** This activity carries the outcome's CM-6 (partial) mapping, supplying the identification, documentation, and approval of deviations the base control requires. An expiration date is what separates a waiver from a silent baseline change, because a deviation accepted once and never revisited becomes the program's real configuration standard without anyone deciding that it should.
 
-The record's scope is configuration-benchmark deviations and nothing else, and stating that boundary here is what keeps it from eroding: a vulnerability the program accepts because no fix exists is a risk response under RA-7 rather than a departure from a configuration setting, so it is dispositioned through the Exception and Risk Acceptance Workflow (Vulnerability and Patch Management), which is where Scan-Gate Threshold Enforcement, DAST's Finding Triage and Remediation SLA, and every other finding acceptance in this domain route. Two registers each holding half of the program's accepted risk is the failure the split prevents, since neither one can then answer what the program has agreed to live with.
+The record's scope is configuration-benchmark deviations and nothing else, and stating that boundary here keeps it from eroding. A vulnerability the program accepts because no fix exists is a risk response under RA-7 rather than a departure from a configuration setting. Thus, it is dispositioned through the Exception and Risk Acceptance Workflow under Vulnerability and Patch Management, which is where Scan-Gate Threshold Enforcement, DAST's Finding Triage and Remediation SLA, and every other finding acceptance in this domain route. Two registers each holding half of the program's accepted risk is the failure the split prevents, since neither one can then answer what the program has agreed to live with.
 
 ### AP-2.17: Network Policy Verification
 
@@ -2069,7 +2069,7 @@ It is Level 2 because the mandatory obligation is met by the default-deny valida
 
 **Supplemental Guidance:** This activity carries the outcome's CM-3(4) (partial) mapping and the approval-blocking dimension of CM-3(1). A notification without a blocking approval requirement is a log entry, so the review has to be a required check on the merge rather than a message the reviewer may read later.
 
-Where the volume of flagged changes makes a dedicated security reviewer impractical, first-line review falls to a designated reviewer holding security context for the affected path rather than to whoever is next in the general review rotation, with escalation reserved for changes that relax a gate rather than adjust one. The champion role Security Champion Program for Threat Modeling establishes is scoped to threat modeling and does not by itself qualify someone to triage a sensitive-path change, so a program intending to use its champions here defines that broader scope and the training behind it rather than assuming it.
+Where the volume of flagged changes makes a dedicated security reviewer impractical, first-line review falls to a designated reviewer holding security context for the affected path rather than to whoever is next in the general review rotation, with escalation reserved for changes that relax a gate rather than adjust one. The champion role Security Champion Program for Threat Modeling establishes is scoped to threat modeling and does not by itself qualify someone to triage a sensitive-path change. Thus, a program intending to use its champions here defines that broader scope and the training behind it rather than assuming it.
 
 ### AP-2.19: Policy-as-Code Evaluation
 
@@ -2157,7 +2157,7 @@ Testing a rule against inputs it should reject as well as inputs it should permi
 
 **Supplemental Guidance:** This activity carries the outcome's CM-3(1) (partial) mapping, both the prohibition and the recorded approval path the enhancement describes.
 
-An exception is scoped to a named artifact or workload and carries an expiration, because the alternative a team under schedule pressure will otherwise reach for is a permanent relaxation of the rule itself, which converts one accepted risk into a standing one. It is tagged Automate for the blocking enforcement the engine performs; the adjudication of an exception request is human work performed within that recorded path.
+An exception is scoped to a named artifact or workload and carries an expiration, because the alternative a team under schedule pressure will otherwise reach for is a permanent relaxation of the rule itself, which converts one accepted risk into a standing one. It is tagged Automate for the blocking enforcement the engine performs, while the adjudication of an exception request is human work performed within that recorded path.
 
 ### AP-2.20: Threat Model Staleness Check
 
@@ -2221,7 +2221,7 @@ The change categories checked here are deliberately the same three the design-re
 
 **Supplemental Guidance:** The age-based trigger exists to catch what the diff cannot, since an architecture can be overtaken by a changed threat picture without a single line of its own code moving. Both the divergence threshold and the maximum model age are documented program decisions recorded with the threat modeling methodology rather than tool defaults.
 
-It is tagged Automate for the automatic evaluation and item creation; the re-review it opens is human work performed under Application Threat Modeling.
+It is tagged Automate for the automatic evaluation and item creation, while the re-review it opens is human work performed under Application Threat Modeling.
 
 ### AP-2.21: Ephemeral/Isolated Build Environments
 
@@ -2398,7 +2398,7 @@ Administrative access to the CI platform is privileged access in the fullest sen
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the outcome's CM-14 and SA-10 (partial) mappings. It draws on the signing identity and key protection Signing Key Management and Infrastructure established rather than standing up a second signing arrangement, and the same warning applies with more force here: a key the CI system itself can use to sign a pipeline definition defeats the purpose of verifying one.
+**Supplemental Guidance:** This activity carries the outcome's CM-14 and SA-10 (partial) mappings. It draws on the signing identity and key protection Signing Key Management and Infrastructure established rather than standing up a second signing arrangement. The same warning applies with more force here, since a key the CI system itself can use to sign a pipeline definition defeats the purpose of verifying one.
 
 It is Level 2 because the mandatory obligation for controlling pipeline changes is met by the reviewed merge path and the sensitive-path review gate, while signing raises the assurance that what executes is what was reviewed.
 
@@ -2530,7 +2530,7 @@ Expectations are expressed as policy against the specific source repository and 
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the outcome's IA-5(6) (partial) mapping and is what the least-privilege scoping in Least-Privilege CI/Build Infrastructure Access actually issues at runtime, so the two are designed together: a tightly scoped identity backed by a permanent token still leaves the token, and a short-lived token attached to an over-scoped identity still reaches everything.
+**Supplemental Guidance:** This activity carries the outcome's IA-5(6) (partial) mapping and is what the least-privilege scoping in Least-Privilege CI/Build Infrastructure Access actually issues at runtime. Thus, the two are designed together, because a tightly scoped identity backed by a permanent token still leaves the token, and a short-lived token attached to an over-scoped identity still reaches everything.
 
 Federation with the identity platform is preferred over vault-issued tokens where the target supports it, because it removes the bootstrap secret entirely rather than reducing it to one.
 
@@ -2552,7 +2552,7 @@ Federation with the identity platform is preferred over vault-issued tokens wher
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's IA-5(7) (partial) mapping and connects to the vault NPE Credential Vault Integration established rather than standing up a CI-specific store. The CI platform's own secret variable feature is the alternative worth rejecting explicitly: it is better than a plaintext file and still leaves a long-lived secret held by the build system, visible to anyone who can edit a pipeline to print it.
+**Supplemental Guidance:** This activity carries the outcome's IA-5(7) (partial) mapping and connects to the vault NPE Credential Vault Integration established rather than standing up a CI-specific store. The CI platform's own secret variable feature is the alternative worth rejecting explicitly, since it is better than a plaintext file but still leaves a long-lived secret held by the build system, visible to anyone who can edit a pipeline to print it.
 
 Masking secrets in build logs is a necessary complement and not a substitute, since a masked value that a job base64-encodes before printing is no longer masked. It is not tagged Automate because the deliverable is the integration path itself rather than a scan or gate replacing manual review.
 
@@ -2601,9 +2601,9 @@ Testing and Continuous Delivery begins where the build ends, with a finished art
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the control dimension of the outcome's SA-3(2) (partial) mapping, since the reliable way to control live data in a preproduction environment is to remove the need for it. Referential integrity across tables and services is what decides whether the masked set gets used or quietly abandoned, because a dataset that breaks the application's own joins sends the team straight back to a production copy, and the failure is silent since nobody records why they stopped using it.
+**Supplemental Guidance:** This activity carries the control dimension of the outcome's SA-3(2) (partial) mapping, since the reliable way to control live data in a preproduction environment is to remove the need for it. Referential integrity across tables and services is what decides whether the masked set gets used or quietly abandoned. A dataset that breaks the application's own joins sends the team straight back to a production copy, and the failure is silent since nobody records why they stopped using it.
 
-Masking has to be irreversible in practice as well as in intent: a format-preserving transform applied to a small or low-entropy field, a postal code, a date of birth, a status flag, is re-identifiable by anyone holding the same reference data, so those fields are generated rather than transformed. Where a defect can only be reproduced against production data the correct path is the sibling approval workflow rather than an exception to masking, and the pipeline that produces the masked set runs on a schedule so the data does not drift so far from the production schema that it stops exercising current code. It is tagged Automate because the generation runs as a pipeline over the source data rather than as an extract someone prepares by hand.
+Masking has to be irreversible in practice as well as in intent. A format-preserving transform applied to a small or low-entropy field, such as a postal code, a date of birth, or a status flag, is re-identifiable by anyone holding the same reference data, so those fields are generated rather than transformed. Where a defect can only be reproduced against production data, the correct path is the sibling approval workflow rather than an exception to masking. The pipeline that produces the masked set runs on a schedule so the data does not drift so far from the production schema that it stops exercising current code. It is tagged Automate because the generation runs as a pipeline over the source data rather than as an extract someone prepares by hand.
 
 #### AP-3.1.2: Live Data Use Approval and Preproduction Handling Workflow
 
@@ -2623,9 +2623,9 @@ Masking has to be irreversible in practice as well as in intent: a format-preser
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the approve-and-document dimension of the outcome's SA-3(2) (partial) mapping. The expiration is the field that makes the record a control rather than a formality, because live data placed in a test environment for a single reproduction is otherwise still there years later, replicated into every snapshot, backup, and refreshed clone of that environment, and no one ever decided it should be.
+**Supplemental Guidance:** This activity carries the approve-and-document dimension of the outcome's SA-3(2) (partial) mapping. The expiration is the field that makes the record a control rather than a formality, because live data placed in a test environment for a single reproduction is otherwise still there years later. By then it has been replicated into every snapshot, backup, and refreshed clone of that environment, and no one ever decided it should be.
 
-Approval is conditioned on the receiving environment rather than on the request, which means the environment's access model, encryption, logging, and network exposure are stated in the record and are what the approver is actually approving; where they fall short of the source system's, the answer is a masked extract instead. Disposal is verified rather than asserted, following the position Audit Finding Remediation and Rotation takes toward exposed credentials, since the copies that matter are the derived ones the requester did not make. A refusal is a legitimate outcome and should be recorded as such, because a workflow that has never declined a request is a logging mechanism rather than an approval.
+Approval is conditioned on the receiving environment rather than on the request. In other words, the environment's access model, encryption, logging, and network exposure are stated in the record and are what the approver is actually approving, and where they fall short of the source system's, the answer is a masked extract instead. Disposal is verified rather than asserted, following the position Audit Finding Remediation and Rotation takes toward exposed credentials, since the copies that matter are the derived ones the requester did not make. A refusal is a legitimate outcome and should be recorded as such, because a workflow that has never declined a request is a logging mechanism rather than an approval.
 
 ### AP-3.2: DAST
 
@@ -2669,7 +2669,7 @@ Approval is conditioned on the receiving environment rather than on the request,
 
 **Supplemental Guidance:** This activity carries the outcome's SA-11(8) and RA-5 (partial) mappings, since the scan run against a deployed instance is what both citations rest on.
 
-Scan duration is the constraint that decides whether the integration survives contact with the pipeline, because a full crawl and attack of a large application does not fit inside a normal deployment window; the workable pattern is a bounded scan on every build and a full scan on a scheduled cadence, rather than a choice between an unusable pipeline and no scan at all.
+Scan duration is the constraint that decides whether the integration survives contact with the pipeline, because a full crawl and attack of a large application does not fit inside a normal deployment window. The workable pattern is a bounded scan on every build and a full scan on a scheduled cadence, rather than a choice between an unusable pipeline and no scan at all.
 
 #### AP-3.2.2: Interactive Application Security Testing (IAST) Instrumentation
 
@@ -2689,9 +2689,9 @@ Scan duration is the constraint that decides whether the integration survives co
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SA-11(9) (partial) mapping, the enhancement SP 800-53 Rev 5 writes specifically for interactive application security testing, and it carries part of the outcome's SA-11(8) (partial) mapping as well, since the analysis runs against instrumented code executing under real input rather than against responses observed from outside, which is the dynamic code analysis the earlier enhancement names. It answers the standing objection to each of its two neighbors from opposite directions: a static finding asserts that untrusted input can reach a dangerous sink and instrumentation observes whether it did, while a black-box scan is bounded by what the crawler reached and instrumentation reports which paths the same traffic exercised and which it never touched, a coverage measurement neither tool produces alone. SA-11(1) is not reopened, static analysis being SAST's claim and the instrumentation here observing execution rather than reading source.
+**Supplemental Guidance:** This activity carries the outcome's SA-11(9) (partial) mapping, the enhancement SP 800-53 Rev 5 writes specifically for interactive application security testing. It also carries part of the outcome's SA-11(8) (partial) mapping, since the analysis runs against instrumented code executing under real input rather than against responses observed from outside, which is the dynamic code analysis the earlier enhancement names. It answers the standing objection to each of its two neighbors from opposite directions. A static finding asserts that untrusted input can reach a dangerous sink, and instrumentation observes whether it did. A black-box scan is bounded by what the crawler reached, while instrumentation reports which paths the same traffic exercised and which it never touched, a coverage measurement neither tool produces alone. SA-11(1) is not reopened, since static analysis is SAST's claim and the instrumentation here observes execution rather than reading source.
 
-The agent belongs in the test environment's build and never in the artifact promoted for release, the same separation Fuzz Testing Tool Integration draws for its coverage-instrumented build, and it is worth stating because an agent left in a fielded release is both a performance cost and an in-process attack surface the certification gate never evaluated. It is distinct in purpose from Operations and Continuous Monitoring's Runtime Application Self-Protection (RASP), where similar instrumentation is deployed to the fielded application to refuse requests rather than to a test target to produce findings.
+The agent belongs in the test environment's build and never in the artifact promoted for release, which is the same separation Fuzz Testing Tool Integration draws for its coverage-instrumented build. It is worth stating because an agent left in a fielded release is both a performance cost and an in-process attack surface the certification gate never evaluated. It is distinct in purpose from Operations and Continuous Monitoring's Runtime Application Self-Protection (RASP), where similar instrumentation is deployed to the fielded application to refuse requests rather than to a test target to produce findings.
 
 Runtime support is the practical constraint on adoption, since the agent depends on a language runtime the vendor instruments, and a program whose stack is unsupported records that fact rather than leaving the activity open. It is Level 3 because the mandatory dynamic testing obligation is met by the outcome's pipeline-integrated scan, and it rises to Level 1 wherever the tailored baseline includes SA-11(9), since the instrumentation is then the control rather than an improvement on it. It is tagged Automate because the agent reports continuously alongside that scan without a separate review step.
 
@@ -2713,7 +2713,7 @@ Runtime support is the practical constraint on adoption, since the agent depends
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** An unauthenticated scan of an application whose function sits almost entirely behind a login returns a clean result about the small part of it an attacker was never going to bother with. Session handling is where this configuration fails silently: a scanner that loses its session partway through a crawl keeps reporting results, and the lost coverage is invisible unless the program verifies that authenticated views were actually reached.
+**Supplemental Guidance:** An unauthenticated scan of an application whose function sits almost entirely behind a login returns a clean result about the small part of it an attacker was never going to bother with. Session handling is where this configuration fails silently, because a scanner that loses its session partway through a crawl keeps reporting results, and the lost coverage is invisible unless the program verifies that authenticated views were actually reached.
 
 Scan accounts are non-person entities issued through the Identity domain's credential machinery and scoped to the test environment, since a scanner holding a production credential is an attack path of its own. It is not tagged Automate because the deliverable is the scanner's configuration rather than a scan or gate that displaces manual review, and the cadence is event-driven because the configuration is revised when the application's authentication flows or roles change.
 
@@ -2737,7 +2737,7 @@ Scan accounts are non-person entities issued through the Identity domain's crede
 
 **Supplemental Guidance:** The timeframes set here are the application-testing instance of the schedule the Vulnerability and Patch Management Plan (VPMP) already establishes rather than a competing clock, so the program adopts those tiers and documents only the deviations its release cadence requires.
 
-Triage is not a maturity step the program grows into: dynamic scanners report reflected content, error-page differences, and version banners that are not vulnerabilities, and a queue nobody trusts gets worked at the speed of a queue nobody trusts. A confirmed finding that cannot be corrected within its tier is dispositioned through the Exception and Risk Acceptance Workflow (Vulnerability and Patch Management) rather than left to age.
+Triage is not a maturity step the program grows into. Dynamic scanners report reflected content, error-page differences, and version banners that are not vulnerabilities, and a queue nobody trusts gets worked at the speed of a queue nobody trusts. A confirmed finding that cannot be corrected within its tier is dispositioned through the Exception and Risk Acceptance Workflow under Vulnerability and Patch Management rather than left to age.
 
 ### AP-3.3: Application Security and Development (ASD) STIG Compliance
 
@@ -2777,7 +2777,7 @@ Triage is not a maturity step the program grows into: dynamic scanners report re
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the settings-establishment and deviation-documentation dimensions of the outcome's CM-6 (partial) mapping. Mapping to a named implementation rather than to an assertion of compliance is what lets the checklist survive assessment, because "the application validates input" is not evidence while a reference to the numbered requirement Control-to-Requirement Traceability Mapping already maintains is; the mapping should reconcile against that requirement set rather than standing up a parallel one.
+**Supplemental Guidance:** This activity carries the settings-establishment and deviation-documentation dimensions of the outcome's CM-6 (partial) mapping. Mapping to a named implementation rather than to an assertion of compliance is what lets the checklist survive assessment, because "the application validates input" is not evidence while a reference to the numbered requirement Control-to-Requirement Traceability Mapping already maintains is. Thus, the mapping should reconcile against that requirement set rather than standing up a parallel one.
 
 Requirements that do not apply are dispositioned here with a written rationale rather than left blank, since an unanswered item and a justified not-applicable one look identical in a scan result and entirely different to an assessor. The cadence is event-driven because a new STIG release or a change to the application's architecture is what triggers a remapping, not a calendar.
 
@@ -2799,9 +2799,9 @@ Requirements that do not apply are dispositioned here with a written rationale r
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's CM-6(1) (partial) mapping. The Level of Effort is High because DISA publishes no SCAP content for the ASD STIG, so there is no benchmark to hand a compliance scanner: each automatable requirement becomes a check the program writes against its own stack and maintains across STIG releases, which is a build rather than a configuration.
+**Supplemental Guidance:** This activity carries the outcome's CM-6(1) (partial) mapping. The Level of Effort is High because DISA publishes no SCAP content for the ASD STIG, so there is no benchmark to hand a compliance scanner. Instead, each automatable requirement becomes a check the program writes against its own stack and maintains across STIG releases, which is a build rather than a configuration.
 
-The machine-readable format matters as much as the evaluation, because the same output has to serve the gate, the finding register Operations and Continuous Monitoring keeps, and the Manage pillar's technical compliance aggregation, and a result that exists only as a rendered report is retyped into each of them with a transcription error at every hop. Manual-review items do not disappear because the evaluation is automated: they are dispositioned through the checklist mapping, and a program that counts them as passing because the tool could not evaluate them has automated a false result rather than a control.
+The machine-readable format matters as much as the evaluation, because the same output has to serve the gate, the finding register Operations and Continuous Monitoring keeps, and the Manage pillar's technical compliance aggregation. A result that exists only as a rendered report is retyped into each of them with a transcription error at every hop. Manual-review items do not disappear because the evaluation is automated, since they are dispositioned through the checklist mapping. A program that counts them as passing because the tool could not evaluate them has automated a false result rather than a control.
 
 #### AP-3.3.3: STIG Finding Remediation Within CD Gate
 
@@ -2821,9 +2821,9 @@ The machine-readable format matters as much as the evaluation, because the same 
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** Halting the promotion matters more than recording the failure, because deployment is the last point at which an open finding is cheaper to fix than to carry: an artifact that reaches production takes its findings into the ATO package and into the register STIG Risk Tracking maintains, where the same defect becomes a POA&M item with a milestone instead of a build that gets corrected. The threshold is a documented risk decision the PMO ISSE owns rather than a tool default, and it belongs alongside the program's other gate criteria so an assessor can see what the pipeline was configured to allow through.
+**Supplemental Guidance:** Halting the promotion matters more than recording the failure, because deployment is the last point at which an open finding is cheaper to fix than to carry. An artifact that reaches production takes its findings into the ATO package and into the register STIG Risk Tracking maintains, where the same defect becomes a POA&M item with a milestone instead of a build that gets corrected. The threshold is a documented risk decision the PMO ISSE owns rather than a tool default, and it belongs alongside the program's other gate criteria so an assessor can see what the pipeline was configured to allow through.
 
-An accepted deviation is recorded with its justification, approving authority, compensating control, and expiration in the deviation record ASD STIG Checklist Mapping to Application Controls maintains, under the same waiver discipline Hardening Exception and Waiver Tracking applies to the container benchmark, rather than accommodated by lowering the threshold. A STIG finding is a departure from a configuration benchmark, which is what keeps it on that path; a vulnerability or test finding the program decides to field with is a risk acceptance instead and routes to the Exception and Risk Acceptance Workflow (Vulnerability and Patch Management) like every other finding acceptance in this domain. It is tagged Automate because the gate refuses the promotion without a human deciding each time.
+An accepted deviation is recorded with its justification, approving authority, compensating control, and expiration in the deviation record ASD STIG Checklist Mapping to Application Controls maintains, rather than accommodated by lowering the threshold. This follows the same waiver discipline Hardening Exception and Waiver Tracking applies to the container benchmark. A STIG finding is a departure from a configuration benchmark, which is what keeps it on that path. On the other hand, a vulnerability or test finding the program decides to field with is a risk acceptance instead, and it routes to the Exception and Risk Acceptance Workflow under Vulnerability and Patch Management like every other finding acceptance in this domain. It is tagged Automate because the gate refuses the promotion without a human deciding each time.
 
 ### AP-3.4: API Security Testing
 
@@ -2866,9 +2866,9 @@ An accepted deviation is recorded with its justification, approving authority, c
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SA-11(6) (partial) mapping. Divergence from the contract is the finding worth chasing rather than a documentation defect, because an endpoint that accepts a parameter the schema does not declare, returns a field it does not document, or answers without appearing in the schema at all is an interface nobody reviewed, and the contract is the only artifact that makes its absence noticeable. Generating cases from the definition is also what keeps coverage current, since an API that gains an operation without gaining a test is the ordinary way test coverage decays.
+**Supplemental Guidance:** This activity carries the outcome's SA-11(6) (partial) mapping. Divergence from the contract is the finding worth chasing rather than a documentation defect. An endpoint that accepts a parameter the schema does not declare, returns a field it does not document, or answers without appearing in the schema at all is an interface nobody reviewed, and the contract is the only artifact that makes its absence noticeable. Generating cases from the definition is also what keeps coverage current, since an API that gains an operation without gaining a test is the ordinary way test coverage decays.
 
-Scope is not limited to OpenAPI even though the tooling assumes it, and a program fielding a GraphQL endpoint or a gRPC service owes test classes an OpenAPI-driven generator will never emit. GraphQL needs checks on whether introspection is exposed in the fielded configuration, whether query depth, complexity, and alias batching are bounded so that one request cannot cost the server a denial of service, whether authorization is enforced at the field rather than only at the entry resolver, and whether batched mutations can be composed into an operation the API would refuse if it were sent alone. gRPC needs a check on whether server reflection is exposed, and it has no schema-driven scanner coverage at all until the proto descriptor is supplied to the tooling, which is what turns its methods from opaque HTTP/2 paths into an enumerable operation set the way an OpenAPI document already does.
+Scope is not limited to OpenAPI even though the tooling assumes it, and a program fielding a GraphQL endpoint or a gRPC service owes test classes an OpenAPI-driven generator will never emit. GraphQL needs checks on whether introspection is exposed in the fielded configuration, and whether query depth, complexity, and alias batching are bounded so that one request cannot cost the server a denial of service. It also needs checks on whether authorization is enforced at the field rather than only at the entry resolver, and whether batched mutations can be composed into an operation the API would refuse if it were sent alone. gRPC needs a check on whether server reflection is exposed. It has no schema-driven scanner coverage at all until the proto descriptor is supplied to the tooling, which is what turns its methods from opaque HTTP/2 paths into an enumerable operation set the way an OpenAPI document already does.
 
 #### AP-3.4.2: Authentication/Authorization Abuse Testing
 
@@ -2910,7 +2910,7 @@ The cases are therefore designed from the application's authorization model and 
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SI-10 and SI-10(6) (partial) mappings and tests the application's own validation rather than the edge filter in front of it, which is why the payloads are sent to the application directly and not through the Web Application Firewall: a payload the WAF absorbs says nothing about whether the application would have executed it, and the WAF is a compensating layer rather than the control under test.
+**Supplemental Guidance:** This activity carries the outcome's SI-10 and SI-10(6) (partial) mappings and tests the application's own validation rather than the edge filter in front of it. That is why the payloads are sent to the application directly and not through the Web Application Firewall, since a payload the WAF absorbs says nothing about whether the application would have executed it, and the WAF is a compensating layer rather than the control under test.
 
 Rate limiting is tested for engagement and for behavior on engagement, since a limiter that returns a distinguishable error, discloses its threshold, or counts per connection instead of per identity is only partly a limiter. Volume testing runs against a test environment on a schedule the program controls, because an uncoordinated throughput test against a shared environment is indistinguishable from the denial of service it is checking for.
 
@@ -2932,11 +2932,11 @@ Rate limiting is tested for engagement and for behavior on engagement, since a l
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SA-11(2) (partial) mapping for the enhancement's vulnerability analysis dimension, which no other outcome in the framework holds for conventional application software, and it is the only point in this capability where a threat model produces a test rather than a backlog item. The flaws it reaches share the property that puts them beyond every other tool here: each individual request is well-formed, correctly authenticated, and authorized for the identity sending it, so a pattern-driven scanner, a schema-driven harness, and a fuzzer sending malformed input all find nothing, and what is defective is the sequence, the timing, or an assumption the code never states.
+**Supplemental Guidance:** This activity carries the outcome's SA-11(2) (partial) mapping for the enhancement's vulnerability analysis dimension, which no other outcome in the framework holds for conventional application software, and it is the only point in this capability where a threat model produces a test rather than a backlog item. The flaws it reaches share the property that puts them beyond every other tool here, namely that each individual request is well-formed, correctly authenticated, and authorized for the identity sending it. As a result, a pattern-driven scanner, a schema-driven harness, and a fuzzer sending malformed input all find nothing, because what is defective is the sequence, the timing, or an assumption the code never states.
 
-The recurring cases generalize across applications and are worth naming for that reason: a step skipped by requesting the one after it directly, a state transition performed twice concurrently so a balance, quota, or approval is consumed once and counted twice, an approval replayed after the condition it approved has changed, and a client-supplied value the server recomputes nowhere.
+The recurring cases generalize across applications and are worth naming for that reason. They include a step skipped by requesting the one after it directly, and a state transition performed twice concurrently so a balance, quota, or approval is consumed once and counted twice. They also include an approval replayed after the condition it approved has changed, and a client-supplied value the server recomputes nowhere.
 
-Its relationship to Penetration Testing is coverage rather than duplication, since an annual engagement samples this class opportunistically inside a fixed budget while these cases are designed once from the program's own models and re-run whenever the workflow changes, which is why the cadence is event-driven rather than annual. It is not tagged Automate for the reason the framework excludes human-led analysis generally, the design of each case being the work even where a harness replays it, and it is Level 2 because the enhancement it carries lies outside the Moderate reference baseline, though a program whose baseline includes that enhancement treats the activity as mandatory, since no sibling activity discharges the testing obligation.
+Its relationship to Penetration Testing is coverage rather than duplication. An annual engagement samples this class opportunistically inside a fixed budget, while these cases are designed once from the program's own models and re-run whenever the workflow changes, which is why the cadence is event-driven rather than annual. It is not tagged Automate for the reason the framework excludes human-led analysis generally, since the design of each case is the work even where a harness replays it. It is Level 2 because the enhancement it carries lies outside the Moderate reference baseline, though a program whose baseline includes that enhancement treats the activity as mandatory, since no sibling activity discharges the testing obligation.
 
 ### AP-3.5: Penetration Testing
 
@@ -2980,9 +2980,9 @@ Its relationship to Penetration Testing is coverage rather than duplication, sin
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the frequency and target dimensions of the outcome's CA-8 (full) mapping and the independence requirement of its CA-8(1) (partial) mapping. The rules of engagement decide whether the result is worth what it costs: a scope that excludes production, forbids the credential theft a real adversary would attempt, and rules out the third-party integrations the application depends on has measured a system the program does not operate.
+**Supplemental Guidance:** This activity carries the frequency and target dimensions of the outcome's CA-8 (full) mapping and the independence requirement of its CA-8(1) (partial) mapping. The rules of engagement decide whether the result is worth what it costs. A scope that excludes production, forbids the credential theft a real adversary would attempt, and rules out the third-party integrations the application depends on has measured a system the program does not operate.
 
-The annual cadence is a floor rather than the plan, since a release that changes the authentication model or exposes a new external interface has already invalidated the last test's conclusions about that surface. It is not tagged Automate for the reason the framework excludes human-led assessment work generally, the deliverable being a scoped engagement rather than a tool-driven check.
+The annual cadence is a floor rather than the plan, since a release that changes the authentication model or exposes a new external interface has already invalidated the last test's conclusions about that surface. It is not tagged Automate for the reason the framework excludes human-led assessment work generally, because the deliverable is a scoped engagement rather than a tool-driven check.
 
 #### AP-3.5.2: Findings Remediation Tracking and Validation
 
@@ -3002,7 +3002,7 @@ The annual cadence is a floor rather than the plan, since a release that changes
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the corrective-action dimension of the outcome's CA-8 (full) mapping, the control being satisfied by what the program does with the result rather than by having commissioned the test. A finding that cannot be closed within the program's remediation timeframes becomes a POA&M item through the Manage pillar rather than aging inside a test report, and the tracked item is where those two records are joined.
+**Supplemental Guidance:** This activity carries the corrective-action dimension of the outcome's CA-8 (full) mapping, since the control is satisfied by what the program does with the result rather than by having commissioned the test. A finding that cannot be closed within the program's remediation timeframes becomes a POA&M item through the Manage pillar rather than aging inside a test report, and the tracked item is where those two records are joined.
 
 A penetration test finding usually names one exploited instance of a pattern, so the tracking should record whether the program fixed the instance or the pattern, because fixing only the instance leaves the next engagement to find the same weakness at a different endpoint.
 
@@ -3026,7 +3026,7 @@ A penetration test finding usually names one exploited instance of a pattern, so
 
 **Supplemental Guidance:** Retest by the original tester is worth its coordination cost because the person who found the path knows which of its preconditions the fix had to remove, and a fix that blocks the exact request sent during the test while leaving the underlying weakness reachable by a variant is the usual result when closure rests on code review alone.
 
-The failed attempt is the evidence: a closure record stating that a finding was remediated, without stating what was retried and what happened, is an assertion rather than a verification. Where a finding is closed by compensating control instead of by fix, the retest establishes what that control actually blocks, which is the input the risk acceptance decision needs.
+The failed attempt is the evidence, because a closure record stating that a finding was remediated, without stating what was retried and what happened, is an assertion rather than a verification. Where a finding is closed by compensating control instead of by fix, the retest establishes what that control actually blocks, which is the input the risk acceptance decision needs.
 
 ### AP-3.6: Fuzz Testing
 
@@ -3066,7 +3066,7 @@ The failed attempt is the evidence: a closure record stating that a finding was 
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SA-11(8) (partial) mapping. Harness quality rather than fuzzer choice decides whether a campaign finds anything: a harness that reaches its target only through a validating wrapper is fuzzing the wrapper, and a corpus of hand-written examples explores a fraction of the input space a corpus drawn from real traffic reaches immediately.
+**Supplemental Guidance:** This activity carries the outcome's SA-11(8) (partial) mapping. Harness quality rather than fuzzer choice decides whether a campaign finds anything. A harness that reaches its target only through a validating wrapper is fuzzing the wrapper, and a corpus of hand-written examples explores a fraction of the input space a corpus drawn from real traffic reaches immediately.
 
 Coverage instrumentation is what makes a run converge instead of wander, which is why the fuzzed build is compiled with it and is never the artifact that ships. Continuous operation matters because yield is a function of machine time, and a campaign cut short by a pipeline timeout has sampled the shallow input space and concluded nothing from it.
 
@@ -3225,9 +3225,9 @@ The report is the evidence artifact an assessor asks for when the control questi
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SI-7(6) and CM-14 (partial) mappings. The release manifest is the control rather than the hashing, because a digest re-computed at deploy and compared against a value the deployment process itself supplied proves only that the file was read twice; the manifest has to be produced by the build, signed, and stored where the deployment path cannot rewrite it.
+**Supplemental Guidance:** This activity carries the outcome's SI-7(6) and CM-14 (partial) mappings. The release manifest is the control rather than the hashing, because a digest re-computed at deploy and compared against a value the deployment process itself supplied proves only that the file was read twice. Therefore, the manifest has to be produced by the build, signed, and stored where the deployment path cannot rewrite it.
 
-Air-gapped delivery makes this the highest-value check in the capability, since the bundle crosses a transfer boundary and physical media between the two points and the manifest is the only evidence that what arrived is what left. It is also where the check is easiest to render meaningless, because the integrity manifest usually crosses on the same media as the bundle it describes, and anyone who could alter one could alter the other: the verification says something only if the verifying key or trust anchor reached the receiving enclave by an independent path established in advance rather than travelling alongside what it authenticates.
+Air-gapped delivery makes this the highest-value check in the capability, since the bundle crosses a transfer boundary and physical media between the two points and the manifest is the only evidence that what arrived is what left. It is also where the check is easiest to render meaningless, because the integrity manifest usually crosses on the same media as the bundle it describes, and anyone who could alter one could alter the other. Thus, the verification says something only if the verifying key or trust anchor reached the receiving enclave by an independent path established in advance rather than travelling alongside what it authenticates.
 
 #### AP-4.2.2: Artifact Bundle Tamper Detection and Blocking
 
@@ -3247,7 +3247,7 @@ Air-gapped delivery makes this the highest-value check in the capability, since 
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** A bundle integrity failure is not a build defect and should not be dispositioned as one. The benign explanations (a rebuilt artifact, a hand-patched manifest, an out-of-band configuration edit) are themselves control failures worth knowing about, and the malicious explanation is an adversary holding write access to the release path.
+**Supplemental Guidance:** A bundle integrity failure is not a build defect and should not be dispositioned as one. The benign explanations, such as a rebuilt artifact, a hand-patched manifest, or an out-of-band configuration edit, are themselves control failures worth knowing about, and the malicious explanation is an adversary holding write access to the release path.
 
 Treating a mismatch as flaky and retrying is precisely the response this activity exists to prevent, which is why the block is unconditional and the disposition runs through incident response rather than through the release gate's own override workflow.
 
@@ -3315,9 +3315,9 @@ The destination is the program's own log pipeline rather than a second bespoke s
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's AC-5 and CM-5(4) (partial) mappings. The comparison has to resolve to the person rather than to the account, since an engineer holding a second identity, a bot account acting on their behalf, or a machine identity they control all satisfy an account-level check while satisfying none of the control's intent, which is why it runs against the identities the Identity domain's account records already reconcile to a single person.
+**Supplemental Guidance:** This activity carries the outcome's AC-5 and CM-5(4) (partial) mappings. The comparison has to resolve to the person rather than to the account, since an engineer holding a second identity, a bot account acting on their behalf, or a machine identity they control all satisfy an account-level check while satisfying none of the control's intent. That is why it runs against the identities the Identity domain's account records already reconcile to a single person.
 
-That resolution is also why the Level of Effort is Moderate rather than Low: commit authorship is a self-asserted string and is frequently a bot or a noreply address, so turning it into a person is an integration with another system's account records rather than a setting enabled on a protected branch. A program small enough that some changes have no eligible second approver documents that condition and its compensating review arrangement rather than disabling the check, because the exception is a staffing fact the AO should see rather than a configuration setting.
+That resolution is also why the Level of Effort is Moderate rather than Low. Commit authorship is a self-asserted string and is frequently a bot or a noreply address, so turning it into a person is an integration with another system's account records rather than a setting enabled on a protected branch. A program small enough that some changes have no eligible second approver documents that condition and its compensating review arrangement rather than disabling the check, because the exception is a staffing fact the AO should see rather than a configuration setting.
 
 ### AP-4.4: Runtime Security Baseline
 
@@ -3361,7 +3361,7 @@ That resolution is also why the Level of Effort is Moderate rather than Low: com
 
 **Supplemental Guidance:** The baseline is worth writing only at the level a check can evaluate, so each entry states a setting and its required value rather than an intent such as running with least privilege, which no gate can act on and no assessor can dispute.
 
-It is derived from the standards the program has already adopted, the hosting platform's application baseline, the container benchmark, and the applicable ASD STIG requirements, and adds only the settings specific to this application that none of those name, since duplicating the ones they do name creates two records that drift apart. The cadence is event-driven because a baseline changes when the application's architecture, hosting platform, or adopted standard changes rather than on a calendar.
+It is derived from the standards the program has already adopted, namely the hosting platform's application baseline, the container benchmark, and the applicable ASD STIG requirements. It adds only the settings specific to this application that none of those name, since duplicating the ones they do name creates two records that drift apart. The cadence is event-driven because a baseline changes when the application's architecture, hosting platform, or adopted standard changes rather than on a calendar.
 
 #### AP-4.4.2: Pre-Deployment Baseline Conformance Check
 
@@ -3447,7 +3447,7 @@ The weights encode program judgment, favoring exploitability and reachability ov
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's RA-7 (partial) mapping. A composite score alone is not a sufficient gate condition, since a release can stay under an aggregate threshold while carrying a finding no program would knowingly field, so the gate also holds a short list of individually disqualifying conditions (an unremediated critical on an externally reachable path, an unsigned artifact, a failed integrity check) that block regardless of score.
+**Supplemental Guidance:** This activity carries the outcome's RA-7 (partial) mapping. A composite score alone is not a sufficient gate condition, since a release can stay under an aggregate threshold while carrying a finding no program would knowingly field. Thus, the gate also holds a short list of individually disqualifying conditions that block regardless of score, such as an unremediated critical on an externally reachable path, an unsigned artifact, or a failed integrity check.
 
 The decision, its inputs, and the score at the moment of promotion are recorded with the release, because the certification claim is about what was known then and the same query run a month later will not reproduce it.
 
@@ -3518,7 +3518,7 @@ Acceptances expire and are re-decided rather than inherited by the next release,
 
 **Supplemental Guidance:** This activity carries the outcome's CP-10(4) (partial) mapping and is tagged Automate because the reversal executes on one instruction rather than through a sequence of manual steps. A program that discovers during an incident that reverting means rerunning a deployment pipeline has a deployment process rather than a rollback capability, which is the same distinction the Artificial Intelligence domain's Model Version Rollback Capability draws for a model.
 
-The rollback unit is the deployment as a set rather than the container image alone, since a reverted image paired with the current configuration, schema migration, or environment overlay produces a composition nobody certified, and a database migration that cannot be reversed is the constraint that decides how far back the path actually reaches. Verifying the target against the current gate rather than against the gate it originally passed is what keeps the path honest, because a release certified nine months ago carries findings the program's present threshold would refuse, and knowingly fielding it is a risk acceptance recorded through Risk Acceptance and Exception Workflow for Threshold Overrides rather than an unremarked side effect of an emergency.
+The rollback unit is the deployment as a set rather than the container image alone, since a reverted image paired with the current configuration, schema migration, or environment overlay produces a composition nobody certified. A database migration that cannot be reversed is the constraint that decides how far back the path actually reaches. Verifying the target against the current gate rather than against the gate it originally passed keeps the path honest, because a release certified nine months ago carries findings the program's present threshold would refuse. Knowingly fielding it is a risk acceptance recorded through Risk Acceptance and Exception Workflow for Threshold Overrides rather than an unremarked side effect of an emergency.
 
 The retention depth that makes a target available at all is set by Registry Hygiene Report, and a stated recovery time nothing ever exercises is an intention, which is the argument the Artificial Intelligence domain's readiness check makes for drilling it.
 
@@ -3542,9 +3542,9 @@ The retention depth that makes a target available at all is set by Registry Hygi
 
 **Supplemental Guidance:** Security signals have to be named in the promotion criteria explicitly, because a progressive rollout configured only on latency and error rate advances a release that is authorizing requests it should be refusing, which produces no errors and no latency and looks exactly like a healthy stage.
 
-The stages are worth designing rather than accepting as a platform default, on the reasoning Patch Testing, Staged Rollout, and Rollback records for its rings: a first stage drawn from whoever is least likely to complain is the least representative population available, and a stage too small to produce a statistically meaningful signal advances on no evidence at all. The abort has to reach the same place the sibling rollback path reaches, so the two share one mechanism rather than the rollout tooling holding a private reversal that skips the target verification.
+The stages are worth designing rather than accepting as a platform default, on the reasoning Patch Testing, Staged Rollout, and Rollback records for its rings. A first stage drawn from whoever is least likely to complain is the least representative population available, and a stage too small to produce a statistically meaningful signal advances on no evidence at all. The abort has to reach the same place the sibling rollback path reaches, so the two share one mechanism rather than the rollout tooling holding a private reversal that skips the target verification.
 
-It is Level 2 because the mandatory obligation is that a reversal exists and is exercisable, which the sibling activity satisfies, and progressive exposure bounds the damage before anyone has to use it, and it is tagged Automate because the abort fires on the signal without waiting for an operator to interpret a dashboard.
+It is Level 2 because the mandatory obligation is that a reversal exists and is exercisable, which the sibling activity satisfies, while progressive exposure bounds the damage before anyone has to use it. It is tagged Automate because the abort fires on the signal without waiting for an operator to interpret a dashboard.
 
 #### AP-4.6.3: Security-Relevant Feature Flag Change Control
 
@@ -3564,9 +3564,9 @@ It is Level 2 because the mandatory obligation is that a reversal exists and is 
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's CM-5 (partial) and CM-5(1) (partial) mappings. The classification is the part that has to be done deliberately, since a flag's name rarely reveals what it gates and the security-relevant set is broader than teams expect: anything switching an authorization check, an input validation path, a cryptographic mode, an audit or logging emission, a rate limit, or a debug and diagnostic surface belongs in it, and the surest way to build the list is from the same threat models and the same runtime baseline settings the program has already written down.
+**Supplemental Guidance:** This activity carries the outcome's CM-5 (partial) and CM-5(1) (partial) mappings. The classification is the part that has to be done deliberately, since a flag's name rarely reveals what it gates and the security-relevant set is broader than teams expect. Anything switching an authorization check, an input validation path, a cryptographic mode, an audit or logging emission, a rate limit, or a debug and diagnostic surface belongs in it. The surest way to build the list is from the same threat models and the same runtime baseline settings the program has already written down.
 
-Flags are also a configuration surface that accumulates, so a stale flag left permanently enabled is an untested code path fielded by default, and an expiry review that retires it is what keeps the classified set small enough to govern. The change record matters as much as the restriction, because the question asked after an incident is what the application was doing at a given moment, and a flag platform whose current state is visible but whose history is not cannot answer it; the record is retained on the same terms as the approval evidence Approver and Reviewer Audit Log keeps rather than at the flag platform's default.
+Flags are also a configuration surface that accumulates, so a stale flag left permanently enabled is an untested code path fielded by default, and an expiry review that retires it is what keeps the classified set small enough to govern. The change record matters as much as the restriction, because the question asked after an incident is what the application was doing at a given moment, and a flag platform whose current state is visible but whose history is not cannot answer it. Thus, the record is retained on the same terms as the approval evidence Approver and Reviewer Audit Log keeps rather than at the flag platform's default.
 
 A program that fields no runtime flag mechanism satisfies this activity by recording that architectural fact rather than leaving it open. It is tagged Automate because the platform enforces the restriction and writes the record on every change without a reviewer inspecting each one.
 
@@ -3701,7 +3701,7 @@ Entries reference the threat model finding that produced them rather than restat
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's CA-7(4) (partial) mapping. Movement is the reportable quantity rather than count: a register holding the same twelve risks for two years and one that closed nine and opened nine look identical as a total and describe opposite programs.
+**Supplemental Guidance:** This activity carries the outcome's CA-7(4) (partial) mapping. Movement is the reportable quantity rather than count, because a register holding the same twelve risks for two years and one that closed nine and opened nine look identical as a total and describe opposite programs.
 
 Escalation needs a defined trigger written down in advance, since a risk that only escalates when someone feels strongly about it escalates according to who is in the room. The quarterly cadence suits a population that changes on design decisions rather than on scan results, and an escalation-worthy item does not wait for it.
 
@@ -3744,7 +3744,7 @@ Escalation needs a defined trigger written down in advance, since a risk that on
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's CA-5 (partial) mapping. The linkage is the substance of the activity rather than the register: a finding that appears in the scan result and nowhere in the plan of action is the failure this exists to make impossible, and it is the ordinary result of two systems maintained by two people.
+**Supplemental Guidance:** This activity carries the outcome's CA-5 (partial) mapping. The linkage is the substance of the activity rather than the register. A finding that appears in the scan result and nowhere in the plan of action is the failure this exists to make impossible, and it is the ordinary result of two systems maintained by two people.
 
 Populate the register from the machine-readable evaluation output rather than by transcription, since a hand-kept register is accurate on the day it is built and diverges from the next scan onward. A finding closed by a code change and a finding closed by an accepted deviation are both closed and are not the same thing, so the register records which, because an assessor asked how many findings were fixed is asking about the first.
 
@@ -3766,7 +3766,7 @@ Populate the register from the machine-readable evaluation output rather than by
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's CA-7(3) (partial) mapping, the reported trend being useful precisely because it answers whether the program's application-layer implementations and its checking cadence are keeping up rather than only how many items are open. Age is the field that carries the signal, since a stable count of open findings conceals whether the same items are being carried indefinitely or a steady flow is being worked and replaced.
+**Supplemental Guidance:** This activity carries the outcome's CA-7(3) (partial) mapping. The reported trend is useful precisely because it answers whether the program's application-layer implementations and its checking cadence are keeping up, rather than only how many items are open. Age is the field that carries the signal, since a stable count of open findings conceals whether the same items are being carried indefinitely or a steady flow is being worked and replaced.
 
 Escalation goes to the ISSM as well as the PMO ISSE because a milestone slip on an ATO condition is a change in the program's authorization posture, not an engineering scheduling matter.
 
@@ -3834,7 +3834,7 @@ Where the platform supports an admission controller that enforces the registry a
 
 **Supplemental Guidance:** The deploying identity is the field that determines what happens next, because the same alert means a broken pipeline configuration when it names a build service account and something else entirely when it names a person with cluster access.
 
-The alert routes into the Operate pillar's incident handling rather than into a build queue: an untrusted image running in a fielded environment has already bypassed every build-time control the program relies on, and treating it as a pipeline defect defers the only question worth asking, which is what else that path was used for. Suppressing repeat alerts for a known-benign source is a request to add that source to the approved list, decided and recorded there rather than in the alerting rule.
+The alert routes into the Operate pillar's incident handling rather than into a build queue. An untrusted image running in a fielded environment has already bypassed every build-time control the program relies on, and treating it as a pipeline defect defers the only question worth asking, which is what else that path was used for. Suppressing repeat alerts for a known-benign source is a request to add that source to the approved list, decided and recorded there rather than in the alerting rule.
 
 ### AP-5.4: Registry Hygiene Report
 
@@ -3964,7 +3964,7 @@ Collection reads the platform's own API rather than the pipeline's record of wha
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's CM-8(3) (partial) mapping. Three drift classes deserve different handling and are worth separating in the finding: a version running that was never authorized, an authorized version running somewhere it was not authorized to run, and an authorized deployment that has silently disappeared. The first is a potential incident and routes to incident handling, the second is a configuration failure that routes to the owning team, and the third is an availability question the program may already know about.
+**Supplemental Guidance:** This activity carries the outcome's CM-8(3) (partial) mapping. Three drift classes deserve different handling and are worth separating in the finding. These are a version running that was never authorized, an authorized version running somewhere it was not authorized to run, and an authorized deployment that has silently disappeared. The first is a potential incident and routes to incident handling, the second is a configuration failure that routes to the owning team, and the third is an availability question the program may already know about.
 
 The disposition that must never be available is closing a drift finding by updating the authorized record to match what was found, which converts a drift detector into an inventory refresher and produces a permanently clean report.
 
@@ -4010,11 +4010,11 @@ The disposition that must never be available is closing a drift finding by updat
 
 **Time Estimation:** Long-term (6+ months)
 
-**Supplemental Guidance:** This activity carries the outcome's RA-5(6) and RA-5(10) mappings. Normalization is where the build succeeds or fails, and the hard part is component identity: without a common identifier such as a package URL, a CPE, or an image digest, the same vulnerable library reported by the dependency scanner, the image scanner, and the SBOM tooling stays three findings, and a count that triples when a tool is added measures tool coverage rather than risk. Scan results are stored per run and appended rather than overwritten, because the trend comparison the outcome claims requires the prior run to still exist.
+**Supplemental Guidance:** This activity carries the outcome's RA-5(6) and RA-5(10) mappings. Normalization is where the build succeeds or fails, and the hard part is component identity. Without a common identifier such as a package URL, a CPE, or an image digest, the same vulnerable library reported by the dependency scanner, the image scanner, and the SBOM tooling stays three findings. A count that triples when a tool is added measures tool coverage rather than risk. Scan results are stored per run and appended rather than overwritten, because the trend comparison the outcome claims requires the prior run to still exist.
 
-A tool that cannot emit machine-readable output cannot participate at all, the same constraint the release gate's scoring model imposes upstream, which makes it a tool-selection requirement rather than a problem to be solved here. The expected format for that output is SARIF, the OASIS interchange standard already supported by most SAST, DAST, IaC, and secrets-scanning tools, so onboarding a new tool is ordinarily a matter of enabling its existing SARIF output rather than building a bespoke translator; a tool with no SARIF support is onboarded by mapping its native output onto SARIF's result object rather than by extending this outcome's schema to match the tool. The dependency dimension is not re-specified here: it already arrives normalized as the CycloneDX bill of materials SBOM Generation and Enrichment produces and the VEX statements Vulnerability Exploitability eXchange (VEX) Statement Production issues, and this activity ingests those documents directly rather than asking the dependency scanners to also emit SARIF.
+A tool that cannot emit machine-readable output cannot participate at all, which is the same constraint the release gate's scoring model imposes upstream and makes it a tool-selection requirement rather than a problem to be solved here. The expected format for that output is SARIF, the OASIS interchange standard already supported by most SAST, DAST, IaC, and secrets-scanning tools. Thus, onboarding a new tool is ordinarily a matter of enabling its existing SARIF output rather than building a bespoke translator. A tool with no SARIF support is onboarded by mapping its native output onto SARIF's result object rather than by extending this outcome's schema to match the tool. The dependency dimension is not re-specified here, since it already arrives normalized as the CycloneDX bill of materials SBOM Generation and Enrichment produces and the VEX statements Vulnerability Exploitability eXchange (VEX) Statement Production issues. This activity ingests those documents directly rather than asking the dependency scanners to also emit SARIF.
 
-The component-identity resolution and the cross-source correlation built on top of it are what put this beyond a typical Moderate-term, High-effort integration: every producing tool has to be onboarded to a common schema, every component identifier has to be reconciled across ecosystems that name the same library differently, and the correlation logic has to be validated against known-duplicate cases before anyone will trust a count, which is a multi-team build against a moving set of sources rather than a connector. It is Automate rather than Visualize because this is the ingestion and correlation pipeline underneath the views its sibling activities present, and it produces no view of its own.
+The component-identity resolution and the cross-source correlation built on top of it are what put this beyond a typical Moderate-term, High-effort integration. Every producing tool has to be onboarded to a common schema, and every component identifier has to be reconciled across ecosystems that name the same library differently. In addition, the correlation logic has to be validated against known-duplicate cases before anyone will trust a count, which makes this a multi-team build against a moving set of sources rather than a connector. It is Automate rather than Visualize because this is the ingestion and correlation pipeline underneath the views its sibling activities present, and it produces no view of its own.
 
 #### AP-5.6.2: Unified Risk Scoring and Prioritization View
 
@@ -4036,9 +4036,9 @@ The component-identity resolution and the cross-source correlation built on top 
 
 **Supplemental Guidance:** The weighting reuses the model Risk Scoring Model Definition documents for the release gate rather than introducing a second one, because a program with two risk scores that disagree has neither, and the difference between the two uses is what the score is computed over and when, not how a finding is weighed.
 
-Ranking has to be actionable to be worth building, which means the top of the list resolves to a component, an owner, and a fix rather than to a severity band; a view whose first screen is a set of counts sends every reader back to the tool that produced them. Criticality is read from the application records Application Registration and Inventory Logging maintains rather than estimated here.
+Ranking has to be actionable to be worth building, which means the top of the list resolves to a component, an owner, and a fix rather than to a severity band. A view whose first screen is a set of counts sends every reader back to the tool that produced them. Criticality is read from the application records Application Registration and Inventory Logging maintains rather than estimated here.
 
-Two of the four ranking inputs are weaker than the view will make them look, and the limitation is worth recording rather than discovering. Exploitability ranking depends on externally published feeds, CISA KEV and EPSS among them, which are network-published and reach an isolated enclave only through an in-enclave mirror whose refresh cadence the program has to document, since a stale mirror silently ranks a newly weaponized vulnerability as ordinary. Reachability depends on call-graph or runtime instrumentation this domain does not currently establish anywhere, so until it does, reachability is an analyst judgment recorded against a finding rather than a computed property, and the view should present it as such rather than implying a precision it does not have.
+Two of the four ranking inputs are weaker than the view will make them look, and the limitation is worth recording rather than discovering. Exploitability ranking depends on externally published feeds, such as CISA KEV and EPSS, which are network-published and reach an isolated enclave only through an in-enclave mirror whose refresh cadence the program has to document, since a stale mirror silently ranks a newly weaponized vulnerability as ordinary. Reachability depends on call-graph or runtime instrumentation this domain does not currently establish anywhere. Until it does, reachability is an analyst judgment recorded against a finding rather than a computed property, and the view should present it as such rather than implying a precision it does not have.
 
 #### AP-5.6.3: Dashboard Access and Stakeholder Reporting
 
@@ -4058,7 +4058,7 @@ Two of the four ranking inputs are weaker than the view will make them look, and
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's CA-7 (partial) mapping, the reporting element of the base control being what turns an available view into a delivered status. Audiences need genuinely different cuts, a development team wanting its own components with fixes attached and the AO wanting the portfolio's aging and trend, and serving both from one screen produces a screen neither reads.
+**Supplemental Guidance:** This activity carries the outcome's CA-7 (partial) mapping, since the reporting element of the base control is what turns an available view into a delivered status. Audiences need genuinely different cuts. A development team wants its own components with fixes attached while the AO wants the portfolio's aging and trend, and serving both from one screen produces a screen neither reads.
 
 Access is scoped rather than open, because a complete, current, ranked list of what is exploitable in a fielded system is a targeting document, and the same aggregation that makes it useful to the program makes it useful to anyone else who reaches it. The recurring report is generated from the store rather than assembled by hand, so the figures briefed and the figures displayed have one source.
 
@@ -4104,7 +4104,7 @@ Access is scoped rather than open, because a complete, current, ranked list of w
 
 **Supplemental Guidance:** This activity carries both of the outcome's mappings. Discovery works by observation rather than interrogation, because an endpoint that answers only its own callers, is reachable only from inside the mesh, or responds only to an undocumented header will never appear in a crawl and will appear in traffic the first time it is used. Superseded API versions are the most common finding and the easiest to wave through, and they are also where the weakest authorization logic in the application usually lives, since the reason the version was replaced is frequently the reason it should not still be answering. A route seen once and never again is still a finding, as an endpoint used annually is exposed continuously.
 
-Route-level observation is the mechanism's limit for two interface styles a program may field, and the gap is silent rather than obvious: a GraphQL endpoint presents to a gateway or a service mesh as a single route, so route-level discovery reports one endpoint and none of the operation surface behind it, and a gRPC service presents as HTTP/2 paths the observer cannot reconcile against anything without the proto descriptor. The correction in both cases is operation-level parsing rather than a second discovery mechanism: read the GraphQL operation name from the request body, and resolve the gRPC method from the :path pseudo-header against the program's proto registry, so the inventory holds operations rather than one entry standing in for hundreds.
+Route-level observation is the mechanism's limit for two interface styles a program may field, and the gap is silent rather than obvious. A GraphQL endpoint presents to a gateway or a service mesh as a single route, so route-level discovery reports one endpoint and none of the operation surface behind it. A gRPC service presents as HTTP/2 paths the observer cannot reconcile against anything without the proto descriptor. The correction in both cases is operation-level parsing rather than a second discovery mechanism. Specifically, the program reads the GraphQL operation name from the request body and resolves the gRPC method from the :path pseudo-header against the program's proto registry, so the inventory holds operations rather than one entry standing in for hundreds.
 
 #### AP-5.7.2: API Inventory Enrichment
 
@@ -4124,9 +4124,9 @@ Route-level observation is the mechanism's limit for two interface styles a prog
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** These three fields are recorded because each answers a different question asked under time pressure: who to call, what was exposed, and whether it was exposed to anyone at all. Classification comes from the Data domain's assignment and ownership from the taxonomy Resource Tagging and Ownership Strategy defines, so the API record points at those rather than restating them.
+**Supplemental Guidance:** These three fields are recorded because each answers a different question asked under time pressure, namely who to call, what was exposed, and whether it was exposed to anyone at all. Classification comes from the Data domain's assignment and ownership from the taxonomy Resource Tagging and Ownership Strategy defines, so the API record points at those rather than restating them.
 
-An API whose authentication method is recorded as unknown is not an API with no authentication, it is an API nobody has looked at, and the two are worth distinguishing in the record because the second is a task and the first is a finding. The cadence is event-driven because these values change when ownership moves, when the data handled changes, or when the authentication method is altered, none of which follows a calendar.
+An API whose authentication method is recorded as unknown is not an API with no authentication but an API nobody has looked at. The two are worth distinguishing in the record because the second is a task and the first is a finding. The cadence is event-driven because these values change when ownership moves, when the data handled changes, or when the authentication method is altered, none of which follows a calendar.
 
 ### AP-5.8: Secrets Management Audit
 
@@ -4190,7 +4190,7 @@ The surfaces worth enumerating are the ones deployment adds rather than the ones
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** Deleting the exposed copy is not remediation, since the credential's value was disclosed the moment it was written somewhere unvaulted and every clone, image layer, backup, and log of that environment still holds it; rotation is the remediating action and cleanup is hygiene on top of it, the same position Historical Repository Scan and Remediation takes toward rewritten commit history.
+**Supplemental Guidance:** Deleting the exposed copy is not remediation, since the credential's value was disclosed the moment it was written somewhere unvaulted and every clone, image layer, backup, and log of that environment still holds it. Rotation is the remediating action and cleanup is hygiene on top of it, which is the same position Historical Repository Scan and Remediation takes toward rewritten commit history.
 
 The rotation itself runs through the Identity domain's vault machinery, so what this activity owns is the disposition and the verification that the consuming workload still functions once the credential changes, which is the step programs skip and then learn about during a release. Retiring an idle credential needs that same verification, because "nothing is calling it" is a statement about the observation window rather than about the credential.
 
@@ -4233,7 +4233,7 @@ The rotation itself runs through the Identity domain's vault machinery, so what 
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SI-7(17) (partial) mapping, and it rises to Level 1 wherever the tailored baseline includes the enhancement, since the instrumentation is then the control rather than an improvement on it. Coverage verification is the half that decays, because an agent injected through a runtime environment variable or a base image layer is silently absent from any workload deployed a different way, and the resulting gap looks identical to an application nobody attacked; the deployment record is therefore reconciled against the running inventory Deployment Inventory Report collects rather than against what the pipeline believes it deployed.
+**Supplemental Guidance:** This activity carries the outcome's SI-7(17) (partial) mapping, and it rises to Level 1 wherever the tailored baseline includes the enhancement, since the instrumentation is then the control rather than an improvement on it. Coverage verification is the half that decays, because an agent injected through a runtime environment variable or a base image layer is silently absent from any workload deployed a different way, and the resulting gap looks identical to an application nobody attacked. Therefore, the deployment record is reconciled against the running inventory Deployment Inventory Report collects rather than against what the pipeline believes it deployed.
 
 Instrumentation is bound to the runtime and not to the program's intent, so an application on an unsupported language runtime records that fact and relies on the edge and host layers rather than leaving the activity open indefinitely. The agent runs inside the application's own trust boundary with the ability to halt a request, which makes it a component whose supply chain, update path, and failure mode belong under the same scrutiny as any other dependency, and its fail-open or fail-closed behavior is an availability decision the program makes deliberately rather than inherits. It is tagged Automate because the evaluation and the enforcement run on every request without a person examining any of them.
 
@@ -4255,9 +4255,9 @@ Instrumentation is bound to the runtime and not to the program's intent, so an a
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** Deploying in report-only mode first and promoting detection classes to blocking as each proves itself is the only sequence that survives production, on the same observe-then-enforce reasoning the Network and Environment domain's Web Application Firewall records under its API Gateway Runtime Policy Enforcement activity: an agent switched straight to blocking against an application nobody profiled refuses legitimate requests, and the resulting outage teaches the program to leave it off. The classes worth blocking first are the ones where a detection is close to unambiguous, a deserialization of an unexpected type, a query whose structure was altered by parameter content, or a file path resolving outside its intended root, while classes that depend on threshold or reputation belong in reporting.
+**Supplemental Guidance:** Deploying in report-only mode first and promoting detection classes to blocking as each proves itself is the only sequence that survives production. This follows the same observe-then-enforce reasoning the Network and Environment domain's Web Application Firewall records under its API Gateway Runtime Policy Enforcement activity. An agent switched straight to blocking against an application nobody profiled refuses legitimate requests, and the resulting outage teaches the program to leave it off. The classes worth blocking first are the ones where a detection is close to unambiguous, such as a deserialization of an unexpected type, a query whose structure was altered by parameter content, or a file path resolving outside its intended root. Classes that depend on threshold or reputation belong in reporting.
 
-A blocked request is a security event and not only a rejected one, so the policy states where the event is routed as well as what it does to the request, and a blocking decision made in the agent but recorded nowhere is a control with no evidence behind it. The policy is a documented risk decision the PMO ISSE owns and belongs with the program's other gate and baseline criteria, so an assessor can see what the fielded application was configured to refuse; it rises to Level 1 with its sibling wherever the tailored baseline includes SI-7(17).
+A blocked request is a security event and not only a rejected one, so the policy states where the event is routed as well as what it does to the request, and a blocking decision made in the agent but recorded nowhere is a control with no evidence behind it. The policy is a documented risk decision the PMO ISSE owns and belongs with the program's other gate and baseline criteria, so an assessor can see what the fielded application was configured to refuse. It rises to Level 1 with its sibling wherever the tailored baseline includes SI-7(17).
 
 ### AP-5.10: Vulnerability Disclosure Program
 
@@ -4386,7 +4386,7 @@ Credit costs the program nothing and is most of what a researcher is working for
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the outcome's CA-7(6) (partial) mapping. Collecting at production time is the whole distinction between this and an evidence drill: an artifact regenerated the week before an assessment demonstrates that the tool still runs, not that the control operated across the period being assessed, and the second is what was asked.
+**Supplemental Guidance:** This activity carries the outcome's CA-7(6) (partial) mapping. Collecting at production time is the whole distinction between this and an evidence drill. An artifact regenerated the week before an assessment demonstrates that the tool still runs, not that the control operated across the period being assessed, and the second is what was asked.
 
 Tags are derived from the NIST Control Mapping values the outline's outcomes already carry rather than assigned by hand per artifact, which keeps one statement of what supports what and makes a mapping change propagate instead of being re-entered. Artifacts are stored immutably with their generating context, since an evidence record that can be edited after the fact is worth exactly what its weakest write permission allows.
 
@@ -4430,9 +4430,9 @@ Validity windows are read from each producing activity's own ConMon Activity val
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** The export exists because the SABER is not the traceability artifact and is not becoming one: this pipeline hands design-intent mappings and the artifacts behind them to the record that carries implementation statements and control status, and the boundary is what keeps the outline architectural. OSCAL is where the format decision earns its keep, since a structured control-oriented export is consumable by the traceability artifact, the SSP tooling, and an assessor's own tools without a transcription step at each hop.
+**Supplemental Guidance:** The export exists because the SABER is not the traceability artifact and is not becoming one. Instead, this pipeline hands design-intent mappings and the artifacts behind them to the record that carries implementation statements and control status, and the boundary is what keeps the outline architectural. OSCAL is where the format decision earns its keep, since a structured control-oriented export is consumable by the traceability artifact, the SSP tooling, and an assessor's own tools without a transcription step at each hop.
 
-The flow is one-way: a correction belongs in the system that produced the artifact and re-exports from there, because an evidence set edited downstream and an evidence set exported upstream will disagree, and the disagreement will be found during an assessment.
+The flow is one-way, so a correction belongs in the system that produced the artifact and re-exports from there. An evidence set edited downstream and an evidence set exported upstream will disagree, and the disagreement will be found during an assessment.
 
 ### AP-5.12: Fielded Dependency Vulnerability Monitoring
 
@@ -4475,7 +4475,7 @@ The flow is one-way: a correction belongs in the system that produced the artifa
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the outcome's RA-5 (partial) mapping. The resolved set is the one to scan rather than the declared one, for the same reason the Artificial Intelligence domain's AI Dependency Vulnerability Scanning scans the resolved set of a training environment: a manifest names a handful of direct dependencies and resolves to a much larger transitive graph, most of which a developer never directly chose. Findings feed the Unified Vulnerability Dashboard's aggregation alongside every other scanning outcome in the domain, and route to Dependency Patch Timeframe Policy for a remediation clock rather than to Dependency Review, which governs admission of a new or changed dependency rather than remediation of one already running.
+**Supplemental Guidance:** This activity carries the outcome's RA-5 (partial) mapping. The resolved set is the one to scan rather than the declared one, for the same reason the Artificial Intelligence domain's AI Dependency Vulnerability Scanning scans the resolved set of a training environment. A manifest names a handful of direct dependencies and resolves to a much larger transitive graph, most of which a developer never directly chose. Findings feed the Unified Vulnerability Dashboard's aggregation alongside every other scanning outcome in the domain. They route to Dependency Patch Timeframe Policy for a remediation clock rather than to Dependency Review, which governs admission of a new or changed dependency rather than remediation of one already running.
 
 #### AP-5.12.2: Dependency Patch Timeframe Policy
 
@@ -4495,7 +4495,7 @@ The flow is one-way: a correction belongs in the system that produced the artifa
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SI-2 (partial) mapping, setting the organization-defined time period Continuous Dependency Vulnerability Rescanning's findings are measured against. It is the fielded-application-dependency counterpart to Patch/Vulnerability Remediation SLA Policy (Vulnerability and Patch Management, Device and Infrastructure) and to the Artificial Intelligence domain's own Dependency Update/Patch Policy Enforcement, each setting the same kind of severity-tiered clock for the population its own domain owns.
+**Supplemental Guidance:** This activity carries the outcome's SI-2 (partial) mapping, setting the organization-defined time period Continuous Dependency Vulnerability Rescanning's findings are measured against. It is the fielded-application-dependency counterpart to Patch/Vulnerability Remediation SLA Policy under Device and Infrastructure's Vulnerability and Patch Management and to the Artificial Intelligence domain's own Dependency Update/Patch Policy Enforcement, each setting the same kind of severity-tiered clock for the population its own domain owns.
 
 ## AP-6: Application Security Planning
 
@@ -4538,7 +4538,7 @@ Application Security Planning consolidates the secure-development determinations
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity is where the determinations produced across Planning, Requirements, and Design; Development and Continuous Integration; Certification to Field; and Operations and Continuous Monitoring are captured, including Non-Functional Security Requirements Definition, Secure Coding Standard Definition, Approved Component and Paved-Road Template Catalog, and Risk Scoring Model Definition among others; it is authored once those determinations exist and depends on them rather than defining them from scratch. It carries no independent NIST Control Mapping claim of its own, the outcome's SA-15 (partial) periodic-review claim resting on ASP Periodic Review and Revision instead. Its One-Time issuance is thereafter kept current by ASP Periodic Review and Revision.
+**Supplemental Guidance:** This activity is where the determinations produced across Planning, Requirements, and Design, Development and Continuous Integration, Certification to Field, and Operations and Continuous Monitoring are captured. These include Non-Functional Security Requirements Definition, Secure Coding Standard Definition, Approved Component and Paved-Road Template Catalog, and Risk Scoring Model Definition, among others. It is authored once those determinations exist and depends on them rather than defining them from scratch. It carries no independent NIST Control Mapping claim of its own, since the outcome's SA-15 (partial) periodic-review claim rests on ASP Periodic Review and Revision instead. Its One-Time issuance is thereafter kept current by ASP Periodic Review and Revision.
 
 #### AP-6.1.2: ASP Review and Approval
 
@@ -4558,7 +4558,7 @@ Application Security Planning consolidates the secure-development determinations
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries no independent NIST Control Mapping claim beyond the outcome's. Approval matters here for the same reason it does for the sibling Device and Infrastructure domain's Configuration Management Plan: an approved ASP describes the program's coding standards, approved components, and release risk thresholds in one place, and is therefore a document whose distribution and modification rights are worth fixing deliberately at approval rather than left implicit.
+**Supplemental Guidance:** This activity carries no independent NIST Control Mapping claim beyond the outcome's. Approval matters here for the same reason it does for the sibling Device and Infrastructure domain's Configuration Management Plan. An approved ASP describes the program's coding standards, approved components, and release risk thresholds in one place, and is therefore a document whose distribution and modification rights are worth fixing deliberately at approval rather than left implicit.
 
 #### AP-6.1.3: ASP Periodic Review and Revision
 
@@ -4578,5 +4578,5 @@ Application Security Planning consolidates the secure-development determinations
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SA-15 (partial) periodic-review claim: reviewing the complete documented development process, standards, and tools as one package on a fixed cadence is what consolidating them into a single plan makes possible, a review no individual originating outcome performs on its own determination alone. It supersedes the One-Time issuance produced by ASP Development and Authoring, keeping the plan current as the determinations it consolidates across the domain's capabilities change over time.
+**Supplemental Guidance:** This activity carries the outcome's SA-15 (partial) periodic-review claim. Reviewing the complete documented development process, standards, and tools as one package on a fixed cadence is what consolidating them into a single plan makes possible, and no individual originating outcome performs that review on its own determination alone. It supersedes the One-Time issuance produced by ASP Development and Authoring, keeping the plan current as the determinations it consolidates across the domain's capabilities change over time.
 

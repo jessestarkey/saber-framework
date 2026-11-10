@@ -48,11 +48,11 @@ Every other part of this domain applies a rule to a piece of data, and none of t
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the outcome's CM-12, CM-12(1), and AC-16(1) mappings, and it is tagged Automate because the scanner assigns labels at a scale and cadence no manual review of a file estate reaches.
+**Supplemental Guidance:** This activity carries the outcome's CM-12, CM-12(1), and AC-16(1) mappings. It is tagged Automate because the scanner assigns labels at a scale and cadence that no manual review of a file estate reaches.
 
-The first full pass is the expensive one and its findings are usually wrong at the margins, so the pattern that survives is to run it in report-only mode, tune the detection patterns against what it returns, and only then let it write labels, since a store mislabeled at scale is harder to recover from than one not yet labeled.
+The first full pass is the expensive one, and its findings are usually wrong at the margins. Thus, the pattern that survives is to run it in report-only mode, tune the detection patterns against what it returns, and only then let it write labels, since a store mislabeled at scale is harder to recover from than one not yet labeled.
 
-Where a store's owner is unknown the label cannot be adjudicated, which makes the ownership records the Device and Infrastructure domain maintains a practical prerequisite rather than an unrelated concern.
+Where a store's owner is unknown, the label cannot be adjudicated. As a result, the ownership records the Device and Infrastructure domain maintains are a practical prerequisite rather than an unrelated concern.
 
 #### DA-1.1.2: Database Classification and Integration
 
@@ -74,7 +74,7 @@ Where a store's owner is unknown the label cannot be adjudicated, which makes th
 
 **Supplemental Guidance:** This activity carries the outcome's AC-16 (partial) mapping for structured data, where the attribute attaches to a column definition rather than to a file.
 
-It is Level 2 because the mandatory discovery floor is met by the sibling activity, while the value here is granularity: a table classified as a whole forces the strictest column's handling onto every column in it, which is what drives users toward the unmanaged extracts this capability then has to find.
+It is Level 2 because the sibling activity meets the mandatory discovery floor, while the value here is granularity. A table classified as a whole forces the strictest column's handling onto every column in it, which drives users toward the unmanaged extracts this capability then has to find.
 
 The integration half is what makes the activity worth doing, since a label held only inside a database engine is invisible to the DLP, rights-management, and access-policy tooling that needs to act on it.
 
@@ -123,9 +123,9 @@ The integration half is what makes the activity worth doing, since a label held 
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's AC-16(10) and AC-16(7) mappings, the naming of an authoritative source per attribute being what makes consistent interpretation achievable rather than aspirational.
+**Supplemental Guidance:** This activity carries the outcome's AC-16(10) and AC-16(7) mappings. Naming an authoritative source per attribute is what makes consistent interpretation achievable rather than aspirational.
 
-Attributes are worth constraining to those the program can actually populate and keep current: a schema that admits a citizenship or program-access attribute no system maintains produces policies that evaluate against stale values and fail in the permissive direction.
+Attributes are worth constraining to those the program can actually populate and keep current. A schema that admits a citizenship or program-access attribute no system maintains produces policies that evaluate against stale values and fail in the permissive direction.
 
 The schema is versioned and its change process stated here because a policy set written against one vocabulary cannot be reasoned about after the vocabulary shifts underneath it.
 
@@ -147,9 +147,9 @@ The schema is versioned and its change process stated here because a policy set 
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the outcome's AC-24 (partial) mapping. Availability and latency are the design constraints that decide whether the deployment holds, because an engine consulted on every data read becomes a dependency of every application that consults it, and the failure behavior has to be chosen deliberately: failing closed denies access during an engine outage, failing open makes the outage indistinguishable from an unprotected system.
+**Supplemental Guidance:** This activity carries the outcome's AC-24 (partial) mapping. Availability and latency are the design constraints that decide whether the deployment holds, because an engine consulted on every data read becomes a dependency of every application that consults it. The failure behavior also has to be chosen deliberately, because failing closed denies access during an engine outage, while failing open makes the outage indistinguishable from an unprotected system.
 
-Decision logging is configured at deployment rather than added later, since an ABAC deployment whose decisions are not recorded cannot answer why a specific access was permitted, which is the first question an assessor or an incident asks.
+Decision logging is configured at deployment rather than added later. An ABAC deployment whose decisions are not recorded cannot answer why a specific access was permitted, which is the first question an assessor or an incident asks.
 
 #### DA-1.2.3: Policy Enforcement Point Integration at Data and Application Access Paths
 
@@ -169,11 +169,11 @@ Decision logging is configured at deployment rather than added later, since an A
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the outcome's AC-3(13) and AC-24(1) mappings and is tagged Automate because enforcement is executed by the integrated component on every request rather than by a reviewer approving access.
+**Supplemental Guidance:** This activity carries the outcome's AC-3(13) and AC-24(1) mappings. It is tagged Automate because the integrated component executes enforcement on every request rather than a reviewer approving access.
 
-Coverage is the whole control here: a single path that reaches the data without consulting the decision point, typically a service account holding direct database credentials or a reporting tool connected outside the application tier, makes the policy advisory for anyone who finds it, which is why enumerating the access paths precedes integrating them.
+Coverage is the whole control here, because a single path that reaches the data without consulting the decision point makes the policy advisory for anyone who finds it. Typically, that path is a service account holding direct database credentials or a reporting tool connected outside the application tier, which is why enumerating the access paths precedes integrating them.
 
-Application and data enforcement points are integrated as one effort rather than sequentially, since the paths cross, and an application-only deployment moves determined access to the data tier rather than preventing it.
+Application and data enforcement points are integrated as one effort rather than sequentially, since the paths cross. An application-only deployment moves determined access to the data tier rather than preventing it.
 
 #### DA-1.2.4: Classification-to-Attribute Mapping and Policy Testing
 
@@ -193,9 +193,9 @@ Application and data enforcement points are integrated as one effort rather than
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity is tagged Automate for the policy-as-code test suite that runs against a policy change rather than for the mapping decision itself, and it is event-driven because the trigger is a change to the policy set, the schema, or the classification scheme rather than a calendar.
+**Supplemental Guidance:** This activity is tagged Automate for the policy-as-code test suite that runs against a policy change rather than for the mapping decision itself. It is event-driven because the trigger is a change to the policy set, the schema, or the classification scheme rather than a calendar.
 
-Deny cases are the ones worth writing first: a policy set is typically validated by confirming that authorized users still work, which passes just as readily when the policy grants everyone access.
+Deny cases are the ones worth writing first. A policy set is typically validated by confirming that authorized users still work, and that check passes just as readily when the policy grants everyone access.
 
 Testing runs against the deployed decision point rather than a local evaluator, because the discrepancy that matters is between the policy as written and the attributes the engine can actually resolve at request time.
 
@@ -217,9 +217,9 @@ Testing runs against the deployed decision point rather than a local evaluator, 
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity contributes to the outcome's AC-3(13) (partial) mapping. The authoritative records are the clearance and access records the PSO maintains, the Special Security Officer for sensitive compartmented information and the program's security officer for a special access program, and the SABER consumes them rather than managing them, personnel security being outside its scope. It is Level 2 because AC-3(13) sits outside the system baselines, but it is mandatory wherever the program holds sensitive compartmented information or special access program data, since compartment separation is the requirement those authorities impose.
+**Supplemental Guidance:** This activity contributes to the outcome's AC-3(13) (partial) mapping. The authoritative records are the clearance and access records the PSO maintains. Here, the PSO is the Special Security Officer for sensitive compartmented information and the program's security officer for a special access program. The SABER consumes these records rather than managing them, since personnel security is outside its scope. It is Level 2 because AC-3(13) sits outside the system baselines. However, it is mandatory wherever the program holds sensitive compartmented information or special access program data, since compartment separation is the requirement those authorities impose.
 
-Withdrawal latency is the measure that matters: a read-in revoked in the access record but still present as an attribute for a day is a day of access the program can no longer justify, so the integration is event-driven from the source rather than synchronized on a schedule.
+Withdrawal latency is the measure that matters. A read-in revoked in the access record but still present as an attribute for a day is a day of access the program can no longer justify. Therefore, the integration is event-driven from the source rather than synchronized on a schedule.
 
 #### DA-1.2.6: Compartment Separation and Flow Enforcement
 
@@ -239,9 +239,9 @@ Withdrawal latency is the measure that matters: a read-in revoked in the access 
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the outcome's AC-3(3) (partial) and AC-4(1) (partial) mappings, and it is tagged Automate because the rule is enforced by the decision and enforcement points on every request rather than by a reviewer. Movement between classification levels is not handled here: it goes through the Network and Environment domain's Cross Domain Solution (CDS) Transfer Procedures, and this activity's job inside one classification level is to keep compartments and programs apart. It is Level 2 because AC-3(3) and AC-4(1) sit outside the system baselines, but it is mandatory wherever the program holds sensitive compartmented information or special access program data, since compartment separation is the requirement those authorities impose.
+**Supplemental Guidance:** This activity carries the outcome's AC-3(3) (partial) and AC-4(1) (partial) mappings. It is tagged Automate because the decision and enforcement points enforce the rule on every request rather than a reviewer. Movement between classification levels is not handled here, since it goes through the Network and Environment domain's Cross Domain Solution (CDS) Transfer Procedures, while this activity's job inside one classification level is to keep compartments and programs apart. It is Level 2 because AC-3(3) and AC-4(1) sit outside the system baselines. However, it is mandatory wherever the program holds sensitive compartmented information or special access program data, since compartment separation is the requirement those authorities impose.
 
-Aggregation is the case a per-object rule misses, a set of individually releasable items that together reveal compartmented information, and where the program's classification guidance identifies such combinations they are written into the policy rather than left to the judgment of whoever assembles the set.
+Aggregation is the case a per-object rule misses, namely a set of individually releasable items that together reveal compartmented information. Where the program's classification guidance identifies such combinations, they are written into the policy rather than left to the judgment of whoever assembles the set.
 
 ### DA-1.3: Data Provenance and Lineage Verification
 
@@ -287,11 +287,11 @@ Aggregation is the case a per-object rule misses, a set of individually releasab
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SR-4 (partial) mapping and is tagged Automate for the enforced rejection at the ingestion path rather than for maintaining the register.
+**Supplemental Guidance:** This activity carries the outcome's SR-4 (partial) mapping. It is tagged Automate for the enforced rejection at the ingestion path rather than for maintaining the register.
 
-The register earns its keep by making an unexpected feed visible: data arriving through a path nobody registered is the normal shape of both an unmanaged integration and a deliberate injection, and the two are indistinguishable until someone asks who owns the source.
+The register earns its keep by making an unexpected feed visible. Data arriving through a path nobody registered is the normal shape of both an unmanaged integration and a deliberate injection, and the two are indistinguishable until someone asks who owns the source.
 
-The Artificial Intelligence domain's Training Data Source Validation and Trust Boundary Definition consumes this register and decides which of the registered origins an ML pipeline will additionally accept, which is a narrowing of this activity's output rather than a second copy of it.
+The Artificial Intelligence domain's Training Data Source Validation and Trust Boundary Definition consumes this register and decides which registered origins an ML pipeline will additionally accept. That decision narrows this activity's output rather than making a second copy of it.
 
 #### DA-1.3.2: Provenance Metadata Capture and Immutable Logging
 
@@ -311,11 +311,11 @@ The Artificial Intelligence domain's Training Data Source Validation and Trust B
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SR-4(2) (partial) mapping and is tagged Automate because the metadata is emitted by the pipeline as a property of processing rather than recorded by an operator.
+**Supplemental Guidance:** This activity carries the outcome's SR-4(2) (partial) mapping. It is tagged Automate because the pipeline emits the metadata as a property of processing rather than an operator recording it.
 
-Immutability is the substance of the activity rather than a storage preference: a provenance record the transforming pipeline can rewrite proves only what that pipeline currently asserts, which is worth nothing precisely in the case where the pipeline is what was compromised.
+Immutability is the substance of the activity rather than a storage preference. A provenance record the transforming pipeline can rewrite proves only what that pipeline currently asserts, which is worth nothing in precisely the case where the pipeline is what was compromised.
 
-Retention of these records follows the DMP's disposition schedule, and the schedule for them is set long, since provenance is consulted during an investigation into something discovered much later than it happened.
+Retention of these records follows the DMP's disposition schedule, and the schedule for them is set long. Provenance is consulted during an investigation into something discovered much later than it happened.
 
 #### DA-1.3.3: Provenance Verification at Consumption/Use Points
 
@@ -335,9 +335,9 @@ Retention of these records follows the DMP's disposition schedule, and the sched
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SR-4(3) (partial) mapping and is tagged Automate for the check executed in the consumption path. It is what converts the preceding two activities from documentation into a control, on the reasoning that a custody record nothing ever reads constrains nobody.
+**Supplemental Guidance:** This activity carries the outcome's SR-4(3) (partial) mapping and is tagged Automate for the check executed in the consumption path. It is what converts the preceding two activities from documentation into a control, since a custody record nothing ever reads constrains nobody.
 
-Whether an unverifiable record blocks or flags is a decision taken per consumption point and recorded in the DMP, since blocking an operational feed on a provenance gap has an availability cost that a training pipeline reading a historical corpus does not carry.
+Whether an unverifiable record blocks or flags is decided per consumption point and recorded in the DMP. Blocking an operational feed on a provenance gap has an availability cost that a training pipeline reading a historical corpus does not carry.
 
 ### DA-1.4: Database and Storage Threat Detection
 
@@ -380,9 +380,9 @@ Whether an unverifiable record blocks or flags is a decision taken per consumpti
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SI-4 and SI-4(2) mappings and is tagged Automate because detection runs as a continuous property of the service rather than as a review someone performs against query logs.
+**Supplemental Guidance:** This activity carries the outcome's SI-4 and SI-4(2) mappings. It is tagged Automate because detection runs as a continuous property of the service rather than as a review someone performs against query logs.
 
-The self-managed half is where coverage is actually lost, since a native service enabled with a checkbox on every managed instance leaves the legacy database on a virtual machine, which is frequently the one holding the oldest and most sensitive data, watched by nothing.
+The self-managed half is where coverage is actually lost, since a native service enabled with a checkbox on every managed instance leaves the legacy database on a virtual machine watched by nothing, even though that database is frequently the one holding the oldest and most sensitive data.
 
 Enabling detection is separate from routing its findings, and the findings are forwarded to the program's central monitoring so that a data-service alert is correlatable with the identity and network events surrounding it.
 
@@ -406,7 +406,7 @@ Enabling detection is separate from routing its findings, and the findings are f
 
 **Supplemental Guidance:** This activity carries the outcome's SI-4(5) (partial) mapping and is tagged Automate for the rule-driven alerting rather than for the tuning decision behind it.
 
-Default rule sets are written for a generic tenant and alert on the wrong things in both directions, which is why a baseline period precedes enforcement of any volume-based threshold: the analytics workload that legitimately reads whole tables nightly will otherwise generate the alert that trains everyone to ignore this source.
+Default rule sets are written for a generic tenant and alert on the wrong things in both directions. This is why a baseline period precedes enforcement of any volume-based threshold, since otherwise the analytics workload that legitimately reads whole tables nightly will generate the alert that trains everyone to ignore this source.
 
 Thresholds go in the DMP rather than staying in the tool's configuration so that the program can state what it considers anomalous without an assessor having to read a vendor console.
 
@@ -428,7 +428,7 @@ Thresholds go in the DMP rather than staying in the tool's configuration so that
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** The workflow's value is in naming the data owner as a participant, because the question that decides most data-service findings, whether this account had a business reason to read this data, is one no security analyst can answer alone.
+**Supplemental Guidance:** The workflow's value is in naming the data owner as a participant. The question that decides most data-service findings, namely whether this account had a business reason to read this data, is one no security analyst can answer alone.
 
 Evidence is collected at triage rather than at escalation, since the query text and session context that make a finding interpretable age out of the platform's own logs on the vendor's retention schedule rather than the program's.
 
@@ -476,7 +476,7 @@ Escalation hands the confirmed finding to the Operate pillar's incident response
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** Rules written against classification labels age better than rules written against content patterns, because a label survives reformatting, compression, and being pasted into a new document in a way a regular expression matching a program identifier does not; pattern rules remain necessary for the unlabeled residue the discovery sweep has not reached.
+**Supplemental Guidance:** Rules written against classification labels age better than rules written against content patterns, because a label survives reformatting, compression, and being pasted into a new document in a way a regular expression matching a program identifier does not. However, pattern rules remain necessary for the unlabeled residue the discovery sweep has not reached.
 
 The exception process deserves as much attention as the rules, since a program with no sanctioned path to send a legitimately releasable file trains its users to find an unmonitored one.
 
@@ -502,9 +502,9 @@ Rules for the program's own controlled markings and nicknames are the ones a ven
 
 **Supplemental Guidance:** This activity carries the outcome's AC-2(12) (partial) mapping and is tagged Automate for the scoring engine, which replaces a review of access logs nobody performs at this volume.
 
-Its distinction from the Operate pillar's enterprise behavioral layer is the subject rather than the technique: this scoring is over access to the program's classified data holdings and is consumed by the data owners who can adjudicate it, while the enterprise layer correlates a wider set of workforce signals and is consumed by the insider threat program.
+Its distinction from the Operate pillar's enterprise behavioral layer is the subject rather than the technique. This scoring covers access to the program's classified data holdings and is consumed by the data owners who can adjudicate it, while the enterprise layer correlates a wider set of workforce signals and is consumed by the insider threat program.
 
-Monitoring individuals is a policy decision before it is a tooling decision, so the scope, the retention of the behavioral record, and who may see an individual's score are settled with the PSO and program counsel and recorded in the DMP rather than configured to a vendor default.
+Monitoring individuals is a policy decision before it is a tooling decision. Thus, the scope, the retention of the behavioral record, and who may see an individual's score are settled with the PSO and program counsel and recorded in the DMP rather than configured to a vendor default.
 
 #### DA-1.5.3: Monitoring and Response Configuration
 
@@ -528,7 +528,7 @@ Monitoring individuals is a policy decision before it is a tooling decision, so 
 
 Enforcement is introduced in monitor mode and promoted to block per rule once its false-positive rate is known, since a rule that blocks a routine business workflow on its first day generates an exception that outlives the rule.
 
-The endpoint peripheral path is configured against the same policy as the network paths but enforced by the endpoint agent, which is what preserves coverage for a device off the program network, and it complements rather than duplicates the device-class restriction the Device and Infrastructure domain's Device Control enforces.
+The endpoint peripheral path is configured against the same policy as the network paths but enforced by the endpoint agent, which preserves coverage for a device off the program network. It complements rather than duplicates the device-class restriction the Device and Infrastructure domain's Device Control enforces.
 
 #### DA-1.5.4: Data Security Posture Dashboard
 
@@ -548,9 +548,9 @@ The endpoint peripheral path is configured against the same policy as the networ
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries no independent control citation, presenting what the capability's other outcomes produce rather than establishing a mechanism of its own, and it is Level 2 for the same reason.
+**Supplemental Guidance:** This activity carries no independent control citation, since it presents what the capability's other outcomes produce rather than establishing a mechanism of its own. It is Level 2 for the same reason.
 
-Classification coverage is the figure worth putting first, since it is the denominator every other number on the view depends on: a low DLP incident count against forty percent label coverage reports the state of the scanner rather than the state of the data.
+Classification coverage is the figure worth putting first, since it is the denominator every other number on the view depends on. For example, a low DLP incident count against forty percent label coverage reports the state of the scanner rather than the state of the data.
 
 The encryption compliance figures are drawn from the Data Encryption capability's compliance monitoring rather than recomputed here.
 
@@ -594,7 +594,7 @@ The encryption compliance figures are drawn from the Data Encryption capability'
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** Scoping this narrowly is what makes the outcome survive: applying persistent rights to everything produces a support burden and a user population that routes around it, whereas applying it to the small set of documents that are genuinely released outside the program's control keeps the protection where the risk is. The offline access window is set here rather than left to the tool's default, because it is simultaneously the usability parameter and the revocation gap.
+**Supplemental Guidance:** Scoping this narrowly is what makes the outcome survive. Applying persistent rights to everything produces a support burden and a user population that routes around it, whereas applying it to the small set of documents genuinely released outside the program's control keeps the protection where the risk is. The offline access window is set here rather than left to the tool's default, because it is both the usability parameter and the revocation gap.
 
 #### DA-1.6.2: Persistent Access Control/Encryption Binding
 
@@ -614,9 +614,9 @@ The encryption compliance figures are drawn from the Data Encryption capability'
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the outcome's AC-3(9) and SC-28(1) mappings and is tagged Automate because protection is applied by the service on the classification label rather than by an author choosing to apply it, which is the difference between a control and an option.
+**Supplemental Guidance:** This activity carries the outcome's AC-3(9) and SC-28(1) mappings. It is tagged Automate because the service applies protection on the classification label rather than an author choosing to apply it, which is the difference between a control and an option.
 
-File-format coverage is the constraint to establish before committing to the approach, since rights binding is strong for office and PDF formats and thin to absent for the engineering, imagery, and archive formats a technical program actually exchanges.
+File-format coverage is the constraint to establish before committing to the approach. Rights binding is strong for office and PDF formats but thin to absent for the engineering, imagery, and archive formats a technical program actually exchanges.
 
 Keys for the rights service are managed under the KMP alongside the program's other key material rather than as a separate arrangement owned by the DRM product.
 
@@ -638,9 +638,9 @@ Keys for the rights service are managed under the KMP alongside the program's ot
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's AC-3(8) (partial) mapping, the revocation triggered by a change in a subject's or object's attributes being the enhancement's exact subject.
+**Supplemental Guidance:** This activity carries the outcome's AC-3(8) (partial) mapping, since revocation triggered by a change in a subject's or object's attributes is the enhancement's exact subject.
 
-It is exercised rather than assumed because revocation is the feature nobody uses until the day it matters, and the failure modes are quiet: a file cached with a valid offline license stays readable until that license expires regardless of the revocation, and a copy opened by an account that has since been deprovisioned reveals nothing about whether the revocation itself works.
+It is exercised rather than assumed because revocation is the feature nobody uses until the day it matters, and its failure modes are quiet. For example, a file cached with a valid offline license stays readable until that license expires, regardless of the revocation. Similarly, a copy opened by an account that has since been deprovisioned reveals nothing about whether the revocation itself works.
 
 Expiration is worth configuring even where revocation exists, since a rights set that lapses on a date does not depend on anyone remembering to withdraw it.
 
@@ -686,15 +686,15 @@ Expiration is worth configuring even where revocation exists, since a rights set
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SI-19 (partial), SI-19(4) (partial), and SI-19(3) (partial) mappings. SI-19 and SI-19(4) are disjoint by artifact class from the identical enhancement numbers Training Data Privacy Controls and Inference-Time PII Handling apply against a training corpus and an inference input respectively; none of the three activities' claims substitutes for another, since each transforms a different dataset for a different purpose and none reads the others' output.
+**Supplemental Guidance:** This activity carries the outcome's SI-19 (partial), SI-19(4) (partial), and SI-19(3) (partial) mappings. SI-19 and SI-19(4) are disjoint by artifact class from the identical enhancement numbers that Training Data Privacy Controls and Inference-Time PII Handling apply against a training corpus and an inference input respectively. None of the three activities' claims substitutes for another, since each transforms a different dataset for a different purpose and none reads the others' output.
 
-SI-19(3) is carried here rather than by a separate activity because the release act, documenting the basis on which a de-identified dataset is disclosed outside the program's control, is inseparable in practice from the technique decision that makes the disclosure defensible; a program that applies a technique and then releases without recording why that technique and its parameters were judged sufficient for this specific disclosure has performed the transformation without the control.
+SI-19(3) is carried here rather than by a separate activity because the release act is inseparable in practice from the technique decision that makes the disclosure defensible. That release act means documenting the basis on which a de-identified dataset is disclosed outside the program's control. A program that applies a technique and then releases without recording why that technique and its parameters were judged sufficient for this specific disclosure has performed the transformation without the control.
 
 It is Level 2 as written and rises to Level 1 for any program whose tailored baseline includes SI-19(3) because it releases de-identified datasets outside its own control, since the technique decision is then a precondition of release rather than an improvement on it.
 
-Parameters, including which technique applies to which classification and the utility floor the released dataset has to meet, are drawn from the DMP the way the Artificial Intelligence domain's Data Engineering activities draw theirs from Privacy Requirements Definition's baseline, and a release proceeding on parameters set ad hoc rather than recorded in the DMP is the same failure this outcome's sibling activity exists to catch.
+Parameters are drawn from the DMP, including which technique applies to which classification and the utility floor the released dataset has to meet. This mirrors how the Artificial Intelligence domain's Data Engineering activities draw theirs from Privacy Requirements Definition's baseline. A release proceeding on parameters set ad hoc rather than recorded in the DMP is the same failure this outcome's sibling activity exists to catch.
 
-Structured fields degrade far more predictably under masking and generalization than free text, imagery, or geospatial detail does, and a release candidate carrying any of the latter is where a technically correct field-level transformation still leaves a re-identification path, which is exactly what the sibling testing activity exists to catch before release rather than after it.
+Structured fields degrade far more predictably under masking and generalization than free text, imagery, or geospatial detail does. A release candidate carrying any of the latter is where a technically correct field-level transformation still leaves a re-identification path. Catching that path before release rather than after it is exactly what the sibling testing activity exists to do.
 
 #### DA-1.7.2: Motivated-Intruder Re-Identification Testing
 
@@ -714,17 +714,17 @@ Structured fields degrade far more predictably under masking and generalization 
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SI-19(8) (partial) mapping, disjoint from the Artificial Intelligence domain's Privacy-Attack Testing, which holds the enhancement for the identical motivated-intruder mechanism run against a trained model's weights; the split is by subject rather than by technique, a released dataset here against a model's memorized parameters there, and the two claims are tracked together as what closes SI-19(8)'s coverage across everything this framework's programs disclose outside their own control, neither independently sufficient for the enhancement's full scope.
+**Supplemental Guidance:** This activity carries the outcome's SI-19(8) (partial) mapping. It is disjoint from the Artificial Intelligence domain's Privacy-Attack Testing, which holds the enhancement for the identical motivated-intruder mechanism run against a trained model's weights. The split is by subject rather than by technique, namely a released dataset here and a model's memorized parameters there. The two claims are tracked together as what closes SI-19(8)'s coverage across everything this framework's programs disclose outside their own control, though neither is independently sufficient for the enhancement's full scope.
 
 It is Level 2 as written and rises to Level 1 for any program whose tailored baseline includes SI-19(8) for dataset release specifically, mirroring the sibling technique-application activity's rationale.
 
-The test uses the auxiliary information a real intruder could plausibly obtain, public records, prior breach corpora, and other released datasets the program does not control, rather than information only the program holds, since testing against an unrealistically weak intruder returns a pass that does not survive contact with an actual recipient of the released data.
+The test uses the auxiliary information a real intruder could plausibly obtain, such as public records, prior breach corpora, and other released datasets the program does not control. It does not rely on information only the program holds, since testing against an unrealistically weak intruder returns a pass that does not survive contact with an actual recipient of the released data.
 
-It is not tagged Automate, the judgment involved in selecting plausible auxiliary sources and linkage strategies for a specific dataset being an analyst's determination rather than a parameterized job, the same reasoning that excludes penetration testing and red teaming from the tag elsewhere in the framework.
+It is not tagged Automate, because selecting plausible auxiliary sources and linkage strategies for a specific dataset is an analyst's determination rather than a parameterized job. The same reasoning excludes penetration testing and red teaming from the tag elsewhere in the framework.
 
-A successful re-identification is a release-blocking finding rather than an advisory one: the dataset is returned to the technique-application activity for a stronger parameter set or a narrower release scope, and the finding and its resolution are recorded against the DMP alongside the release basis SI-19(3) requires.
+A successful re-identification is a release-blocking finding rather than an advisory one, so the dataset is returned to the technique-application activity for a stronger parameter set or a narrower release scope. The finding and its resolution are recorded against the DMP alongside the release basis SI-19(3) requires.
 
-Results are read independently of Privacy-Attack Testing's membership-inference and inversion findings, since a released dataset and a trained model fail differently and a weakness in one is not evidence about the other, though a program releasing both a dataset and a model derived from the same corpus benefits from running both suites before either is disclosed.
+Results are read independently of Privacy-Attack Testing's membership-inference and inversion findings. A released dataset and a trained model fail differently, and a weakness in one is not evidence about the other. Having said that, a program releasing both a dataset and a model derived from the same corpus benefits from running both suites before either is disclosed.
 
 #### DA-1.7.3: Publicly Accessible Content Review
 
@@ -744,7 +744,7 @@ Results are read independently of Privacy-Attack Testing's membership-inference 
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's AC-22 (full) mapping. Many classified programs publish nothing and tailor this activity out, which is the right disposition when it is true, but a program with any public presence, a recruiting page or a released dataset, needs the review, and the release review this outcome already performs for datasets is the natural place for it.
+**Supplemental Guidance:** This activity carries the outcome's AC-22 (full) mapping. Many classified programs publish nothing and tailor this activity out, which is the right disposition when it is true. However, a program with any public presence, such as a recruiting page or a released dataset, needs the review, and the release review this outcome already performs for datasets is the natural place for it.
 
 ### DA-1.8: Media Protection Policy and Procedures
 
@@ -798,7 +798,7 @@ Results are read independently of Privacy-Attack Testing's membership-inference 
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's MP-3 (partial) mapping. Marking conventions are drawn from the program's security classification guide and the governing marking requirements rather than invented here, and the work is applying them to media types the guide does not enumerate, which is where an unlabeled drive full of exported data comes from.
+**Supplemental Guidance:** This activity carries the outcome's MP-3 (partial) mapping. Marking conventions are drawn from the program's security classification guide and the governing marking requirements rather than invented here. The work is applying them to media types the guide does not enumerate, which is where an unlabeled drive full of exported data comes from.
 
 The exemption for controlled areas is stated explicitly rather than assumed, since an unmarked article inside the area becomes an unmarked article outside it the first time someone carries it out.
 
@@ -820,9 +820,9 @@ The exemption for controlled areas is stated explicitly rather than assumed, sin
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's MP-2, MP-4, MP-5, MP-5(3), and MP-7 mappings, the custodian enhancement applying wherever media moves outside a controlled area under a person rather than a courier service.
+**Supplemental Guidance:** This activity carries the outcome's MP-2, MP-4, MP-5, MP-5(3), and MP-7 mappings. The custodian enhancement applies wherever media moves outside a controlled area under a person rather than a courier service.
 
-The procedure is what the Device and Infrastructure domain's Device Control enforces technically, and writing them against each other matters: an allowlist of registered devices with no procedure for issuing them produces standing exceptions, and a procedure with no technical restriction produces personally owned drives.
+The procedure is what the Device and Infrastructure domain's Device Control enforces technically, and writing the two against each other matters. An allowlist of registered devices with no procedure for issuing them produces standing exceptions, while a procedure with no technical restriction produces personally owned drives.
 
 Media used to bridge into an air-gapped or OT environment is the case to write explicitly, since it is the one where the media is knowingly carried across a boundary every other control exists to maintain.
 
@@ -844,11 +844,11 @@ Media used to bridge into an air-gapped or OT environment is the case to write e
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's MP-6, MP-6(1), MP-6(2), and SI-12(3) mappings. The method is chosen from the media type and the classification together rather than from either alone, and for high-classification media the answer is ordinarily destruction rather than sanitization, because clearing a device relies on the device honestly reporting what it overwrote and flash translation layers reallocate blocks the command never reaches.
+**Supplemental Guidance:** This activity carries the outcome's MP-6, MP-6(1), MP-6(2), and SI-12(3) mappings. The method is chosen from the media type and the classification together rather than from either alone. For high-classification media, the answer is ordinarily destruction rather than sanitization, because clearing a device relies on the device honestly reporting what it overwrote, and flash translation layers reallocate blocks the command never reaches.
 
-The verification and the signed record are the substance of MP-6(1): a sanitization nobody witnessed and nothing recorded is indistinguishable from a drive that went into a bin.
+The verification and the signed record are the substance of MP-6(1). A sanitization nobody witnessed and nothing recorded is indistinguishable from a drive that went into a bin.
 
-Equipment used for degaussing or destruction is tested on a defined cadence under MP-6(2), since it fails silently and the failure is only observable on media already believed destroyed. Where that equipment also performs downgrading, the same test cadence carries the sibling Media Downgrading Procedures activity's MP-8(2) claim rather than a second, separately scheduled test.
+Equipment used for degaussing or destruction is tested on a defined cadence under MP-6(2). It fails silently, and the failure is only observable on media already believed destroyed. Where that equipment also performs downgrading, the same test cadence carries the sibling Media Downgrading Procedures activity's MP-8(2) claim rather than a second, separately scheduled test.
 
 #### DA-1.8.4: Media Downgrading Procedures
 
@@ -868,15 +868,15 @@ Equipment used for degaussing or destruction is tested on a defined cadence unde
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's MP-8, MP-8(1), MP-8(2), MP-8(3), and MP-8(4) mappings. Downgrading is a distinct action from the disposal or reuse-generally sanitization Media Sanitization and Destruction Procedures governs: that activity ends media's usable life inside its current classification, while this one moves media to a lower classification or sensitivity level and returns it to service there, which is the ordinary shape of a transfer between a SAP-unique enclave and a collateral SECRET environment or between a classified enclave and an unclassified or CUI-designated one on a multi-enclave program.
+**Supplemental Guidance:** This activity carries the outcome's MP-8, MP-8(1), MP-8(2), MP-8(3), and MP-8(4) mappings. Downgrading is a distinct action from the disposal or reuse-generally sanitization that Media Sanitization and Destruction Procedures governs. That activity ends media's usable life inside its current classification, while this one moves media to a lower classification or sensitivity level and returns it to service there. This is the ordinary shape of a transfer between a SAP-unique enclave and a collateral SECRET environment, or between a classified enclave and an unclassified or CUI-designated one on a multi-enclave program.
 
 MP-8(1) is carried by the same documentation requirement as the base claim, since the process, methods, and tools are recorded as one artifact rather than two.
 
-MP-8(2) is claimed jointly with the equipment testing Media Sanitization and Destruction Procedures already performs under MP-6(2) rather than as an independent second claim, on the reasoning that a program's degaussing and wipe equipment is ordinarily the same equipment whether the action taken is destruction or downgrading; where a program fields dedicated downgrading-only equipment, the test cadence is extended to cover it explicitly rather than assumed to be covered.
+MP-8(2) is claimed jointly with the equipment testing Media Sanitization and Destruction Procedures already performs under MP-6(2), rather than as an independent second claim. The reasoning is that a program's degaussing and wipe equipment is ordinarily the same equipment whether the action taken is destruction or downgrading. Where a program fields dedicated downgrading-only equipment, the test cadence is extended to cover it explicitly rather than assumed to be covered.
 
-MP-8(4) is claimed partial for the classified-information case, the usual driver on a multi-enclave classified program, and MP-8(3) for the controlled unclassified information case an IL5 environment meets when media leaves it for release or reuse at a lower designation; the same procedure serves both, which is why neither is claimed in full.
+MP-8(4) is claimed partial for the classified-information case, which is the usual driver on a multi-enclave classified program. MP-8(3) is claimed for the controlled unclassified information case an IL5 environment meets when media leaves it for release or reuse at a lower designation. The same procedure serves both, which is why neither is claimed in full.
 
-The approval and verification discipline mirrors MP-6(1)'s rather than reinventing one, because a downgrading action that fails is functionally a disclosure of the higher classification's content into the lower environment, the same failure mode sanitization guards against, only crossing a boundary rather than ending at a bin.
+The approval and verification discipline mirrors MP-6(1)'s rather than reinventing one. A downgrading action that fails is functionally a disclosure of the higher classification's content into the lower environment. This is the same failure mode sanitization guards against, only crossing a boundary rather than ending at a bin.
 
 ### DA-1.9: Data Management Plan (DMP)
 
@@ -919,7 +919,7 @@ The approval and verification discipline mirrors MP-6(1)'s rather than reinventi
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity is authored once the determinations it consolidates exist and depends on them rather than defining them from scratch, which makes its sequencing worth stating: a DMP written before the discovery sweep reports what the program actually holds documents an intended data estate rather than the real one. Its One-Time issuance is thereafter kept current by DMP Periodic Review and Revision.
+**Supplemental Guidance:** This activity is authored once the determinations it consolidates exist, and it depends on them rather than defining them from scratch. Its sequencing is therefore worth stating, because a DMP written before the discovery sweep reports what the program actually holds documents an intended data estate rather than the real one. After its One-Time issuance, DMP Periodic Review and Revision keeps it current.
 
 #### DA-1.9.2: Data Retention and Disposition Schedule Definition
 
@@ -939,9 +939,9 @@ The approval and verification discipline mirrors MP-6(1)'s rather than reinventi
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SI-12 (partial) mapping. The schedule states a disposition action and not only a period, and the action names the sanitization method Media Sanitization and Destruction Procedures defines rather than saying delete, since the two mean different things for a classified holding.
+**Supplemental Guidance:** This activity carries the outcome's SI-12 (partial) mapping. The schedule states a disposition action and not only a period. That action names the sanitization method Media Sanitization and Destruction Procedures defines rather than saying delete, since the two mean different things for a classified holding.
 
-Provenance and audit records are scheduled deliberately long and inference and telemetry records deliberately short, and both are decisions with a cost: the first is storage, the second is the investigation that finds the retention window closed before the question was asked.
+Provenance and audit records are scheduled deliberately long, and inference and telemetry records deliberately short. Both are decisions with a cost, since the first costs storage, while the second costs the investigation that finds the retention window closed before the question was asked.
 
 #### DA-1.9.3: Data Minimization Requirement Definition
 
@@ -961,7 +961,7 @@ Provenance and audit records are scheduled deliberately long and inference and t
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SI-12(1) and SI-12(2) mappings and is the framework's single holder of the data minimization determination, which the Artificial Intelligence domain's Privacy Requirements Definition names and defers to rather than issuing a competing one.
+**Supplemental Guidance:** This activity carries the outcome's SI-12(1) and SI-12(2) mappings and is the framework's single holder of the data minimization determination. The Artificial Intelligence domain's Privacy Requirements Definition names this determination and defers to it rather than issuing a competing one.
 
 Test and training copies are where minimization is most often lost, since a production extract copied into a lower environment carries the full record set into a place with weaker access control and a longer effective retention.
 
@@ -985,7 +985,7 @@ The requirement is stated as what may be collected and kept for a purpose rather
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** The data owners are stakeholders in this review in a way they are not for most plan-type deliverables, since the retention, minimization, and rights-protection determinations the plan carries constrain what their programs may keep and share.
+**Supplemental Guidance:** The data owners are stakeholders in this review in a way they are not for most plan-type deliverables. The retention, minimization, and rights-protection determinations the plan carries constrain what their programs may keep and share.
 
 #### DA-1.9.5: DMP Periodic Review and Revision
 
@@ -1005,7 +1005,7 @@ The requirement is stated as what may be collected and kept for a purpose rather
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity supersedes the One-Time issuance produced by DMP Development and Authoring, keeping the plan current as the determinations it consolidates across the domain's capabilities change. A new data source, a new classification tier, or a change in the enforcement tooling is a revision trigger in its own right rather than something held until the annual review.
+**Supplemental Guidance:** This activity supersedes the One-Time issuance produced by DMP Development and Authoring, and it keeps the plan current as the determinations it consolidates across the domain's capabilities change. A new data source, a new classification tier, or a change in the enforcement tooling is a revision trigger in its own right rather than something held until the annual review.
 
 ## DA-2: Data Encryption
 
@@ -1051,11 +1051,11 @@ Every other control in this domain decides who may reach a record, while encrypt
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** The mapping is worth writing as a small number of tiers rather than one rule per marking, since a policy carrying a distinct algorithm and key tier for every label the program uses produces exceptions faster than it produces coverage.
+**Supplemental Guidance:** The mapping is worth writing as a small number of tiers rather than one rule per marking. A policy carrying a distinct algorithm and key tier for every label the program uses produces exceptions faster than it produces coverage.
 
 The key tier each row names is taken from the sibling Encryption Key Ownership and Control decision rather than chosen here, which keeps one answer to who holds the key instead of two.
 
-What the mapping deliberately does not state is any right, expiration, or revocation condition, those being Data Rights Management (DRM)'s, and the heading annotation records that boundary permanently rather than as a note for whoever writes this description.
+What the mapping deliberately does not state is any right, expiration, or revocation condition, since those belong to Data Rights Management (DRM).
 
 #### DA-2.1.2: Document/Field-Level Encryption Enforcement at Creation/Ingestion
 
@@ -1075,9 +1075,9 @@ What the mapping deliberately does not state is any right, expiration, or revoca
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SC-28(1) (partial) mapping and is tagged Automate because the platform applies the protection from the label rather than an author choosing to apply it, which is the difference between a control and an option.
+**Supplemental Guidance:** This activity carries the outcome's SC-28(1) (partial) mapping. It is tagged Automate because the platform applies the protection from the label rather than an author choosing to apply it, which is the difference between a control and an option.
 
-Field-level encryption inside a database is the half that constrains the application rather than the platform, since an encrypted column cannot be indexed, joined, or range-queried the way a plaintext one can, so the columns chosen for it are settled with the application owners before the policy is enabled rather than discovered during an outage.
+Field-level encryption inside a database is the half that constrains the application rather than the platform. An encrypted column cannot be indexed, joined, or range-queried the way a plaintext one can. Therefore, the columns chosen for it are settled with the application owners before the policy is enabled rather than discovered during an outage.
 
 Relabeling is the trigger most often missed, because an item downgraded or upgraded after creation keeps whatever protection it was given at creation unless the change itself re-invokes the policy.
 
@@ -1099,9 +1099,9 @@ Relabeling is the trigger most often missed, because an item downgraded or upgra
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity is what converts the mapping from a statement into a measurement, and it is tagged Automate for the tool-driven inspection that replaces any per-store manual check.
+**Supplemental Guidance:** This activity is what converts the mapping from a statement into a measurement. It is tagged Automate for the tool-driven inspection that replaces any per-store manual check.
 
-Its findings divide into two populations worth reporting separately: items predating the policy, which are a remediation backlog, and items created after it, which are an enforcement failure and a defect in the sibling activity rather than in the estate.
+Its findings divide into two populations worth reporting separately. Items predating the policy are a remediation backlog, while items created after it are an enforcement failure, which is a defect in the sibling activity rather than in the estate.
 
 Scanning content in place requires the scanner to read what it inspects, so its own access is scoped and logged like any other privileged read of the program's classified holdings.
 
@@ -1146,7 +1146,7 @@ Scanning content in place requires the scanner to read what it inspects, so its 
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** The exception path determines whether the policy holds, because there is always one appliance or vendor-supplied service that cannot negotiate the minimum, and a policy with no bounded way to record that case is quietly amended by whoever needs to keep the service running.
+**Supplemental Guidance:** The exception path determines whether the policy holds, because there is always one appliance or vendor-supplied service that cannot negotiate the minimum. A policy with no bounded way to record that case is quietly amended by whoever needs to keep the service running.
 
 Setting the floor above what the platform's default profile offers is the normal outcome rather than an aggressive one, since cloud and appliance defaults are chosen for interoperability with old clients rather than for a program's threat model.
 
@@ -1170,9 +1170,9 @@ The annual review carries an event-driven trigger on any change to the approved 
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries part of the outcome's SC-8(1) (partial) mapping, a session encrypted under a certificate no client will validate being an encrypted session nobody has reason to trust.
+**Supplemental Guidance:** This activity carries part of the outcome's SC-8(1) (partial) mapping. A session encrypted under a certificate no client will validate is an encrypted session nobody has reason to trust.
 
-Renewal, binding, and revocation of these certificates are Cryptographic Management's Automated Certificate Renewal and Certificate Lifecycle and Revocation rather than this activity's, which is why it is not tagged Automate: what is delivered here is coverage across the data-service estate, and the machinery keeping that coverage current is built once for the program.
+Renewal, binding, and revocation of these certificates belong to Cryptographic Management's Automated Certificate Renewal and Certificate Lifecycle and Revocation rather than to this activity. This is why it is not tagged Automate, since what is delivered here is coverage across the data-service estate, while the machinery keeping that coverage current is built once for the program.
 
 Self-signed certificates left in place on internal data services are the residue to look for, since they satisfy a configuration check for TLS while training every client that connects to them to skip validation.
 
@@ -1194,9 +1194,9 @@ Self-signed certificates left in place on internal data services are the residue
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SC-8 (partial) mapping and is tagged Automate for the enforcement the service executes on every connection rather than for the policy decision behind it.
+**Supplemental Guidance:** This activity carries the outcome's SC-8 (partial) mapping. It is tagged Automate for the enforcement the service executes on every connection rather than for the policy decision behind it.
 
-Detection precedes blocking in practice, because turning off plaintext acceptance on a shared database is the change most likely to break an unrelated system nobody knew was connected, and the connection log names that system before the outage does.
+Detection precedes blocking in practice, because turning off plaintext acceptance on a shared database is the change most likely to break an unrelated system nobody knew was connected. The connection log names that system before the outage does.
 
 A service that accepts TLS but permits a downgrade is in scope here as much as one accepting plaintext, since an attacker on the path selects the weaker option and the client will not object.
 
@@ -1243,9 +1243,9 @@ A service that accepts TLS but permits a downgrade is in scope here as much as o
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries part of the outcome's SC-8 and SC-8(1) (partial) mappings. The transfers that resist migration are the scheduled, scripted ones nobody currently owns, where the credential sits embedded in a job definition written years earlier, and finding the owner is the work rather than changing the protocol.
+**Supplemental Guidance:** This activity carries part of the outcome's SC-8 and SC-8(1) (partial) mappings. The transfers that resist migration are the scheduled, scripted ones nobody currently owns, where the credential sits embedded in a job definition written years earlier. Here, finding the owner is the work rather than changing the protocol.
 
-It is not tagged Automate because moving a transfer path onto an encrypted protocol is engineering coordinated with the system owner rather than a tool-driven gate, matching the allocation Insecure Services and Protocols Disabling uses for the same kind of work.
+It is not tagged Automate because moving a transfer path onto an encrypted protocol is engineering coordinated with the system owner rather than a tool-driven gate. This matches the allocation Insecure Services and Protocols Disabling uses for the same kind of work.
 
 #### DA-2.3.2: SSH/RDP Hardening for Remote Management Access
 
@@ -1265,7 +1265,7 @@ It is not tagged Automate because moving a transfer path onto an encrypted proto
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's AC-17(2) (partial) mapping. The hardened settings belong in the host baseline the Device and Infrastructure domain's Baseline Configuration Standards maintains rather than being applied host by host, so that drift is caught by the mechanism already watching that baseline instead of by a separate sweep fielded here.
+**Supplemental Guidance:** This activity carries the outcome's AC-17(2) (partial) mapping. The hardened settings belong in the host baseline the Device and Infrastructure domain's Baseline Configuration Standards maintains rather than being applied host by host. That way, drift is caught by the mechanism already watching that baseline instead of by a separate sweep fielded here.
 
 Password authentication over SSH is the setting worth naming explicitly, because disabling it is what makes the key management the Network and Environment domain's Remote Access Key Management performs load-bearing rather than optional.
 
@@ -1287,11 +1287,11 @@ Password authentication over SSH is the setting worth naming explicitly, because
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's AU-12 (partial) mapping and is tagged Automate because the records are emitted by the transfer service rather than compiled by an operator.
+**Supplemental Guidance:** This activity carries the outcome's AU-12 (partial) mapping. It is tagged Automate because the transfer service emits the records rather than an operator compiling them.
 
 The destination field is what makes the log usable in an exfiltration investigation, and it is also the field most transfer services omit by default in favor of recording only that a session occurred.
 
-These records are an input to the sibling capability's Data Loss Prevention (DLP) and Monitoring rather than a second detection stack: what is built here is the record, and whether a given transfer was anomalous is answered there.
+These records are an input to the sibling capability's Data Loss Prevention (DLP) and Monitoring rather than a second detection stack. What is built here is the record, while whether a given transfer was anomalous is answered there.
 
 ### DA-2.4: Default Data at Rest Encryption
 
@@ -1335,11 +1335,11 @@ These records are an input to the sibling capability's Data Loss Prevention (DLP
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SC-28 and SC-28(1) (partial) mappings. It is not tagged Automate because the deliverable is encryption configuration and its scope rather than a check displacing manual review, the allocation the Artificial Intelligence domain's Model Artifact Encryption at Rest used for the same kind of work.
+**Supplemental Guidance:** This activity carries the outcome's SC-28 and SC-28(1) (partial) mappings. It is not tagged Automate because the deliverable is encryption configuration and its scope rather than a check displacing manual review. This matches the allocation the Artificial Intelligence domain's Model Artifact Encryption at Rest used for the same kind of work.
 
-Backups, snapshots, replicas, and temporary and swap volumes are the copies that fall outside a default set on the primary resource, and each of them is a full copy of the data sitting on storage the original's setting never reached.
+Backups, snapshots, replicas, and temporary and swap volumes are the copies that fall outside a default set on the primary resource. Each of them is a full copy of the data sitting on storage the original's setting never reached.
 
-The key each service encrypts under is drawn from the tier the sibling Encryption Key Ownership and Control assigns rather than left at the platform default, which is where that outcome's decision takes physical effect.
+The key each service encrypts under is drawn from the tier the sibling Encryption Key Ownership and Control assigns rather than left at the platform default. This is where that outcome's decision takes physical effect.
 
 #### DA-2.4.2: Confidential Computing and Column Level Encryption
 
@@ -1359,11 +1359,11 @@ The key each service encrypts under is drawn from the tier the sibling Encryptio
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SC-39(1) (partial) mapping for its hardware-isolated execution half, the column-level half sitting under the outcome's SC-28(1) claim.
+**Supplemental Guidance:** This activity carries the outcome's SC-39(1) (partial) mapping for its hardware-isolated execution half, while the column-level half sits under the outcome's SC-28(1) claim.
 
-Its applicability is narrower than the outcome's Deployment Type: confidential computing exists only where the platform and the processor generation offer it, which in practice means particular cloud instance families and particular on-premises hardware, and it is unavailable in most isolated enclaves running older equipment.
+Its applicability is narrower than the outcome's Deployment Type. Confidential computing exists only where the platform and the processor generation offer it, which in practice means particular cloud instance families and particular on-premises hardware. It is unavailable in most isolated enclaves running older equipment.
 
-The two halves answer the same question about different adversaries, the enclave removing the platform operator's view of memory and column encryption removing the database administrator's view of a field, and both carry a performance and functionality cost worth measuring against the real workload before committing.
+The two halves answer the same question about different adversaries, since the enclave removes the platform operator's view of memory, and column encryption removes the database administrator's view of a field. Both carry a performance and functionality cost worth measuring against the real workload before committing.
 
 Attestation is what makes the enclave a control rather than a claim, since a workload that never verifies it is running inside the hardware it expects gains nothing from that hardware being present.
 
@@ -1389,7 +1389,7 @@ Attestation is what makes the enclave a control rather than a claim, since a wor
 
 Its results are the encryption compliance figures the sibling capability's Data Security Posture Dashboard presents rather than a second view assembled here.
 
-The wrong key tier is as much a finding as no encryption at all, because a resource holding data the classification mapping assigns to a customer-managed key while running on a platform-managed one is compliant with the setting and not with the policy, and only a check reading both catches it.
+The wrong key tier is as much a finding as no encryption at all. A resource may hold data the classification mapping assigns to a customer-managed key while running on a platform-managed one. That resource is compliant with the setting and not with the policy, and only a check reading both catches it.
 
 ### DA-2.5: Encryption Key Ownership and Control
 
@@ -1432,9 +1432,9 @@ The wrong key tier is as much a finding as no encryption at all, because a resou
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SC-12 (partial) mapping. The decision is a trade rather than a maximum: customer-managed keys remove the platform operator's ability to decrypt and give the program a unilateral destruction path, and they buy that with an availability dependency on the program's own key infrastructure and with a set of managed services that will not work with them at all.
+**Supplemental Guidance:** This activity carries the outcome's SC-12 (partial) mapping. The decision is a trade rather than a maximum. Customer-managed keys remove the platform operator's ability to decrypt and give the program a unilateral destruction path, but they buy that with an availability dependency on the program's own key infrastructure and with a set of managed services that will not work with them at all.
 
-Which services those are is established before the requirement is written rather than after, since a blanket customer-managed-key requirement a needed platform service cannot honor produces a standing exception on the day it takes effect.
+Which services those are is established before the requirement is written rather than after. A blanket customer-managed-key requirement that a needed platform service cannot honor produces a standing exception on the day it takes effect.
 
 #### DA-2.5.2: Data Classification-to-Key-Ownership-Tier Mapping
 
@@ -1454,9 +1454,9 @@ Which services those are is established before the requirement is written rather
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** Expressing the requirement by classification tier rather than by named system is what lets it survive, because a system list is stale by the next resource provisioned while a tier mapping is evaluated against a label Data Discovery, Labeling, and Classification already assigns.
+**Supplemental Guidance:** Expressing the requirement by classification tier rather than by named system is what lets it survive. A system list is stale by the next resource provisioned, while a tier mapping is evaluated against a label Data Discovery, Labeling, and Classification already assigns.
 
-This mapping is the input Encryption Compliance Monitoring and Enforcement reads when it reports a resource encrypted under the wrong tier, which is why it is published as data a check can consume rather than as prose in the plan alone.
+This mapping is the input Encryption Compliance Monitoring and Enforcement reads when it reports a resource encrypted under the wrong tier. This is why it is published as data a check can consume rather than as prose in the plan alone.
 
 A tier with no classification assigned to it is worth removing, since an unused ownership tier accumulates the resources whose data class nobody wanted to decide.
 
@@ -1505,9 +1505,9 @@ Encryption is only as trustworthy as the module that performs it, the key it run
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries part of the outcome's SC-13 (full) mapping. A validation certificate covers a specific module version in a specific operational configuration, so a product that ships with a validated module but runs it outside FIPS mode, or that has been patched past the validated version, is not validated in the sense an assessor means, and the inventory is more useful when it records that operating state alongside the certificate number.
+**Supplemental Guidance:** This activity carries part of the outcome's SC-13 (full) mapping. A validation certificate covers a specific module version in a specific operational configuration, so a product that ships with a validated module but runs it outside FIPS mode, or that has been patched past the validated version, is not validated in the sense an assessor means. The inventory is more useful when it records that operating state alongside the certificate number.
 
-Validations also lapse on their own schedule as modules move to the historical list, which is why the annual review carries an event-driven trigger on any change to a module's validation status rather than waiting for the next cycle.
+Validations also lapse on their own schedule as modules move to the historical list. This is why the annual review carries an event-driven trigger on any change to a module's validation status rather than waiting for the next cycle.
 
 #### DA-3.1.2: Approved Cryptographic Algorithm/Protocol Baseline Enforcement
 
@@ -1527,11 +1527,11 @@ Validations also lapse on their own schedule as modules move to the historical l
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the substance of the outcome's SC-13 (full) mapping and is the authoritative baseline the rest of the framework cites rather than a restatement of vendor guidance.
+**Supplemental Guidance:** This activity carries the substance of the outcome's SC-13 (full) mapping. It is the authoritative baseline the rest of the framework cites rather than a restatement of vendor guidance.
 
-Writing the baseline by cryptographic use rather than as one estate-wide algorithm list is what keeps it applicable, since the key-wrapping algorithm a key management service supports and the cipher suites a web tier can negotiate are not the same decision.
+Writing the baseline by cryptographic use rather than as one estate-wide algorithm list is what keeps it applicable. The key-wrapping algorithm a key management service supports and the cipher suites a web tier can negotiate are not the same decision.
 
-It is not tagged Automate because what is produced is the baseline and its configuration, with the tool-driven inspection that measures conformance to it belonging to the sibling Non-Compliant Cryptographic Usage Detection and Remediation.
+It is not tagged Automate because what is produced is the baseline and its configuration. The tool-driven inspection that measures conformance to it belongs to the sibling Non-Compliant Cryptographic Usage Detection and Remediation.
 
 #### DA-3.1.3: Non-Compliant Cryptographic Usage Detection and Remediation
 
@@ -1551,9 +1551,9 @@ It is not tagged Automate because what is produced is the baseline and its confi
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity is what turns the baseline from a published statement into a measured one, and it is tagged Automate for the tool-driven inspection that replaces a per-service manual configuration review.
+**Supplemental Guidance:** This activity is what turns the baseline from a published statement into a measured one. It is tagged Automate for the tool-driven inspection that replaces a per-service manual configuration review.
 
-Its highest-yield findings are rarely the services someone configured deliberately: they are the vendor appliance, the embedded library, and the internal test endpoint that were never in anyone's scope, which is why the scan runs against the estate rather than against a maintained list of in-scope systems.
+Its highest-yield findings are rarely the services someone configured deliberately. Instead, they are the vendor appliance, the embedded library, and the internal test endpoint that were never in anyone's scope, which is why the scan runs against the estate rather than against a maintained list of in-scope systems.
 
 Findings it cannot remediate become the exception population the baseline's exception path governs, and that population is also the starting inventory the sibling Post-Quantum Cryptography Readiness works from.
 
@@ -1575,9 +1575,9 @@ Findings it cannot remediate become the exception population the baseline's exce
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity contributes to the outcome's SC-13 (full) mapping: the control requires the type of cryptography each use demands, and for classified information national policy, CNSSP 15 among it, makes that NSA-approved cryptography, which FIPS 140-3 validation alone does not satisfy. The sibling activities still govern controlled unclassified information, an IL5 enclave's data among it, where validated commercial modules are the requirement.
+**Supplemental Guidance:** This activity contributes to the outcome's SC-13 (full) mapping. The control requires the type of cryptography each use demands. For classified information, national policy such as CNSSP 15 makes that NSA-approved cryptography, which FIPS 140-3 validation alone does not satisfy. The sibling activities still govern controlled unclassified information, including an IL5 enclave's data, where validated commercial modules are the requirement.
 
-A CSfC solution is approved only as built to its capability package, so a deviation in layering, component selection, or key management is a change requiring approval rather than an implementation choice. Keying material for Type 1 products comes through NSA's key management infrastructure under the Key Management Plan (KMP) rather than from the program's own key infrastructure.
+A CSfC solution is approved only as built to its capability package. Thus, a deviation in layering, component selection, or key management is a change requiring approval rather than an implementation choice. Keying material for Type 1 products comes through NSA's key management infrastructure under the Key Management Plan (KMP) rather than from the program's own key infrastructure.
 
 ### DA-3.2: Post-Quantum Cryptography Readiness
 
@@ -1619,9 +1619,9 @@ A CSfC solution is approved only as built to its capability package, so a deviat
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This inventory answers a different question from FIPS 140-Validated Module Selection and Inventory (FIPS 140 / Approved Cryptographic Module Baseline) and should not be merged into it: that one records which modules the program may use, while this one records where quantum-vulnerable algorithms are actually in use and what depends on them.
+**Supplemental Guidance:** This inventory answers a different question from FIPS 140-Validated Module Selection and Inventory (FIPS 140 / Approved Cryptographic Module Baseline) and should not be merged into it. That one records which modules the program may use, while this one records where quantum-vulnerable algorithms are actually in use and what depends on them.
 
-The confidentiality lifetime recorded against each entry is what makes the inventory a prioritization tool rather than a list, since data whose sensitivity expires in months is not the harvest-now-decrypt-later target that data classified for decades is.
+The confidentiality lifetime recorded against each entry is what makes the inventory a prioritization tool rather than a list. Data whose sensitivity expires in months is not the harvest-now-decrypt-later target that data classified for decades is.
 
 Third-party and vendor-embedded cryptography belongs in scope even though the program cannot change it, because those entries become the vendor engagements the transition plan has to open earliest.
 
@@ -1643,11 +1643,11 @@ Third-party and vendor-embedded cryptography belongs in scope even though the pr
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** Most of the plan's content is dependency management rather than cryptography, because a program rarely gets to choose when its hardware security modules, identity platform, and certificate authorities will support the new algorithms, and the sequence has to follow what those suppliers deliver.
+**Supplemental Guidance:** Most of the plan's content is dependency management rather than cryptography. A program rarely gets to choose when its hardware security modules, identity platform, and certificate authorities will support the new algorithms, so the sequence has to follow what those suppliers deliver.
 
-Hybrid and dual-algorithm modes are worth planning for explicitly as the interoperability bridge between transitioned and untransitioned components, along with the size and performance effects the new signature and key encapsulation algorithms bring to certificates, handshakes, and constrained links.
+Hybrid and dual-algorithm modes are worth planning for explicitly as the interoperability bridge between transitioned and untransitioned components. The size and performance effects the new signature and key encapsulation algorithms bring to certificates, handshakes, and constrained links are worth planning for as well.
 
-Symmetric cryptography and hashing move on a simpler path, generally a key-length and digest-size increase the approved baseline can carry directly, so separating that work from the public-key migration keeps the plan from stalling on its hardest part.
+Symmetric cryptography and hashing move on a simpler path, generally a key-length and digest-size increase the approved baseline can carry directly. Separating that work from the public-key migration keeps the plan from stalling on its hardest part.
 
 #### DA-3.2.3: Crypto-Agility Design Requirements
 
@@ -1667,9 +1667,9 @@ Symmetric cryptography and hashing move on a simpler path, generally a key-lengt
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** Agility is cheap when it is a design requirement and expensive when it is a retrofit, which is why this requirement is levied through the program's design reviews and acquisition language rather than raised as a finding against systems already built.
+**Supplemental Guidance:** Agility is cheap when it is a design requirement and expensive when it is a retrofit. This is why the requirement is levied through the program's design reviews and acquisition language rather than raised as a finding against systems already built.
 
-The properties worth naming concretely are negotiated rather than fixed algorithm identifiers, certificate and trust-anchor stores that can hold more than one chain at a time, protocol implementations that tolerate larger keys and signatures, and no assumption anywhere that a key or signature fits a fixed-width field.
+Four properties are worth naming concretely. First, algorithm identifiers are negotiated rather than fixed. Second, certificate and trust-anchor stores can hold more than one chain at a time. Third, protocol implementations tolerate larger keys and signatures. Fourth, nothing anywhere assumes that a key or signature fits a fixed-width field.
 
 This requirement outlives the post-quantum transition that motivates it, since the next algorithm deprecation will use the same path.
 
@@ -1714,9 +1714,9 @@ This requirement outlives the post-quantum transition that motivates it, since t
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SC-12 (partial) mapping. Availability is the design constraint that decides the deployment rather than an operational afterthought, because a key management service every workload calls on every read is a dependency whose outage is indistinguishable from a total data outage, and the regional or enclave-level redundancy that prevents it is far cheaper to build in than to add later.
+**Supplemental Guidance:** This activity carries the outcome's SC-12 (partial) mapping. Availability is the design constraint that decides the deployment rather than an operational afterthought. A key management service that every workload calls on every read is a dependency whose outage is indistinguishable from a total data outage, and the regional or enclave-level redundancy that prevents it is far cheaper to build in than to add later.
 
-Programs spanning multiple environments should settle early whether a single service serves all of them or each environment runs its own with a documented boundary, since an air-gapped enclave cannot reach an external key service at all and will otherwise acquire an undocumented second key management practice by necessity.
+Programs spanning multiple environments should settle early whether a single service serves all of them or each environment runs its own with a documented boundary. An air-gapped enclave cannot reach an external key service at all, and it will otherwise acquire an undocumented second key management practice by necessity.
 
 #### DA-3.3.2: Vault Service Tier Selection
 
@@ -1736,9 +1736,9 @@ Programs spanning multiple environments should settle early whether a single ser
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** Tier is the decision with the longest tail in this outcome, because the hardware protection level, the availability guarantee, and the per-operation throughput ceiling are all fixed by it, and migrating key material between tiers after the fact is a re-encryption exercise across every resource holding a key from the old one.
+**Supplemental Guidance:** Tier is the decision with the longest tail in this outcome, because it fixes the hardware protection level, the availability guarantee, and the per-operation throughput ceiling. Migrating key material between tiers after the fact is a re-encryption exercise across every resource holding a key from the old one.
 
-Its recurring cost is rated High to reflect that dedicated and hardware-backed tiers are priced as standing capacity rather than per use, a cost the program pays continuously and should size against the protection level the FIPS 140 / Approved Cryptographic Module Baseline requires rather than against current transaction volume.
+Its recurring cost is rated High because dedicated and hardware-backed tiers are priced as standing capacity rather than per use. The program pays this cost continuously, and it should size the tier against the protection level the FIPS 140 / Approved Cryptographic Module Baseline requires rather than against current transaction volume.
 
 Where that required protection level implies a dedicated hardware module, the tier decision made here is what commits the program to the sibling HSM and Hardware Root-of-Trust Management.
 
@@ -1784,9 +1784,9 @@ Where that required protection level implies a dedicated hardware module, the ti
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SC-28(3) (full) and SC-12(6) (partial) mappings. The provisioning ceremony is the part most often underestimated: it is a scheduled, witnessed event with named role holders, split administrative credentials, and a written record, and redoing it after the fact because the roles were assigned informally means re-keying whatever the module has already protected.
+**Supplemental Guidance:** This activity carries the outcome's SC-28(3) (full) and SC-12(6) (partial) mappings. The provisioning ceremony is the part most often underestimated, since it is a scheduled, witnessed event with named role holders, split administrative credentials, and a written record. Redoing it after the fact because the roles were assigned informally means re-keying whatever the module has already protected.
 
-Backup and disaster recovery for the module deserve a decision at the same time, since a module whose key material cannot be cloned to a peer is a single point of total data loss, while one whose backup can be restored anywhere weakens the physical control the outcome claims, and the balance between those belongs in the KMP alongside the escrow arrangements the sibling Key Lifecycle Automation defines.
+Backup and disaster recovery for the module deserve a decision at the same time. A module whose key material cannot be cloned to a peer is a single point of total data loss. On the other hand, a module whose backup can be restored anywhere weakens the physical control the outcome claims. The balance between those belongs in the KMP alongside the escrow arrangements the sibling Key Lifecycle Automation defines.
 
 #### DA-3.4.2: Hardware Root-of-Trust Key Generation and Attestation
 
@@ -1806,9 +1806,9 @@ Backup and disaster recovery for the module deserve a decision at the same time,
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SC-12(2) and SC-12(3) (partial) mappings. Attestation is what separates a key that is hardware-protected from a key that is merely asserted to be, and without it the program has a configuration setting where it believes it has a control, the same distinction the Data Encryption capability's Confidential Computing and Column Level Encryption draws for enclave workloads.
+**Supplemental Guidance:** This activity carries the outcome's SC-12(2) and SC-12(3) (partial) mappings. Attestation is what separates a key that is hardware-protected from a key that is merely asserted to be. Without it, the program has a configuration setting where it believes it has a control, which is the same distinction the Data Encryption capability's Confidential Computing and Column Level Encryption draws for enclave workloads.
 
-Non-exportability is a property set at key creation and cannot be added afterward, so a key generated exportable for convenience during integration stays exportable for its whole life unless it is regenerated, which makes the creation-time attribute worth verifying rather than assuming.
+Non-exportability is a property set at key creation and cannot be added afterward. A key generated exportable for convenience during integration stays exportable for its whole life unless it is regenerated, which makes the creation-time attribute worth verifying rather than assuming.
 
 The algorithms and key lengths generated here are the ones the sibling FIPS 140 / Approved Cryptographic Module Baseline permits rather than the module's defaults.
 
@@ -1830,11 +1830,11 @@ The algorithms and key lengths generated here are the ones the sibling FIPS 140 
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's IA-7 (partial) mapping, the module authenticating its operators and verifying the role each is entitled to assume being precisely what that control requires.
+**Supplemental Guidance:** This activity carries the outcome's IA-7 (partial) mapping, since the module authenticating its operators and verifying the role each is entitled to assume is precisely what that control requires.
 
-Quorum, or M-of-N, authorization for destructive and configuration-changing operations is the mechanism worth insisting on, because a module whose administrative role one person can exercise alone reintroduces at the hardware layer exactly the concentration the sibling Key Access Separation of Duties exists to remove, and the split credentials that quorum depends on are established during the provisioning ceremony rather than added later.
+Quorum, or M-of-N, authorization for destructive and configuration-changing operations is the mechanism worth insisting on. A module whose administrative role one person can exercise alone reintroduces, at the hardware layer, exactly the concentration the sibling Key Access Separation of Duties exists to remove. The split credentials that quorum depends on are established during the provisioning ceremony rather than added later.
 
-The module's log is exported rather than read in place because an HSM's internal log has finite capacity and no independent retention, and once forwarded it becomes an input to the sibling Key Access Monitoring rather than a second detection surface maintained here.
+The module's log is exported rather than read in place because an HSM's internal log has finite capacity and no independent retention. Once forwarded, it becomes an input to the sibling Key Access Monitoring rather than a second detection surface maintained here.
 
 ### DA-3.5: Key Lifecycle Automation
 
@@ -1877,11 +1877,11 @@ The module's log is exported rather than read in place because an HSM's internal
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries part of the outcome's SC-12 (partial) mapping and is tagged Automate because the rotation is executed by the key service on a schedule rather than performed by an operator who has to remember it.
+**Supplemental Guidance:** This activity carries part of the outcome's SC-12 (partial) mapping. It is tagged Automate because the key service executes the rotation on a schedule rather than an operator who has to remember it.
 
-Rotation is only safe where the consumers of a key follow it, so the prior condition is that applications resolve a key by its identifier rather than by a pinned version, and data encrypted under a superseded version stays decryptable until it is re-encrypted; a rotation policy enabled without checking both produces an outage on the first cycle rather than on the first incident.
+Rotation is only safe where the consumers of a key follow it. Thus, the prior condition is that applications resolve a key by its identifier rather than by a pinned version, and that data encrypted under a superseded version stays decryptable until it is re-encrypted. A rotation policy enabled without checking both produces an outage on the first cycle rather than on the first incident.
 
-Rotation cadence and re-encryption of existing data are separate decisions worth recording separately, since rotating the key that wraps a data key is fast while re-encrypting the data itself is a bulk operation that has to be scheduled.
+Rotation cadence and re-encryption of existing data are separate decisions worth recording separately. Rotating the key that wraps a data key is fast, while re-encrypting the data itself is a bulk operation that has to be scheduled.
 
 #### DA-3.5.2: Key Hierarchy and BYOK
 
@@ -1901,9 +1901,9 @@ Rotation cadence and re-encryption of existing data are separate decisions worth
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries part of the outcome's SC-12 (partial) mapping. A hierarchy is what makes rotation affordable, because rotating a key-encryption key re-wraps a small number of data keys while rotating a data-encryption key directly touches everything it ever encrypted, and a flat key structure forecloses that difference permanently.
+**Supplemental Guidance:** This activity carries part of the outcome's SC-12 (partial) mapping. A hierarchy is what makes rotation affordable, because rotating a key-encryption key re-wraps a small number of data keys, while rotating a data-encryption key directly touches everything it ever encrypted. A flat key structure forecloses that difference permanently.
 
-The bring-your-own-key path carries a real obligation of its own: the program becomes responsible for generating that material securely, transporting it under an approved wrapping key, and retaining a copy, and a program that imports key material without a tested recovery path has taken on the availability risk of customer-managed keys without the recovery half that offsets it.
+The bring-your-own-key path carries a real obligation of its own. The program becomes responsible for generating that material securely, transporting it under an approved wrapping key, and retaining a copy. A program that imports key material without a tested recovery path has taken on the availability risk of customer-managed keys without the recovery half that offsets it.
 
 #### DA-3.5.3: CMK Provisioning and Configuration
 
@@ -1923,11 +1923,11 @@ The bring-your-own-key path carries a real obligation of its own: the program be
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity is the implementation the Data Encryption capability's Encryption Key Ownership and Control names by name: that outcome decides which data classes require program-held keys, and this one provisions those keys and binds resources to them.
+**Supplemental Guidance:** This activity is the implementation the Data Encryption capability's Encryption Key Ownership and Control names by name. That outcome decides which data classes require program-held keys, and this one provisions those keys and binds resources to them.
 
-Its results are what the Encryption Compliance Monitoring and Enforcement activity reads when it reports a resource encrypted under the wrong key ownership tier, so the key naming and tagging scheme used here is chosen to be machine-readable by that check rather than for operator convenience.
+Its results are what the Encryption Compliance Monitoring and Enforcement activity reads when it reports a resource encrypted under the wrong key ownership tier. Therefore, the key naming and tagging scheme used here is chosen to be machine-readable by that check rather than for operator convenience.
 
-Granularity is the decision to make deliberately, since one key per data class is auditable and one key per resource is precise, and the cost, rotation burden, and blast radius of a compromised or destroyed key all move with that choice.
+Granularity is the decision to make deliberately, since one key per data class is auditable and one key per resource is precise. The cost, rotation burden, and blast radius of a compromised or destroyed key all move with that choice.
 
 #### DA-3.5.4: Key Escrow and Recovery Procedures
 
@@ -1947,9 +1947,9 @@ Granularity is the decision to make deliberately, since one key per data class i
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SC-12(1) (full) mapping. Escrow is the control most likely to be documented and never exercised, and an untested recovery procedure has the same value as no procedure on the day it is needed, which is why the annual cadence is a rehearsal against real escrowed material rather than a re-read of the document.
+**Supplemental Guidance:** This activity carries the outcome's SC-12(1) (full) mapping. Escrow is the control most likely to be documented and never exercised, and an untested recovery procedure has the same value as no procedure on the day it is needed. This is why the annual cadence is a rehearsal against real escrowed material rather than a re-read of the document.
 
-Escrow also runs directly against the reason customer-managed keys were adopted, since key material a second party can recover is key material a second party can use, and the resolution is in the authorization conditions rather than in the storage: recovery requiring multiple named authorities under the separation the sibling Key Access Separation of Duties enforces preserves the property the escrow would otherwise give away.
+Escrow also runs directly against the reason customer-managed keys were adopted, since key material a second party can recover is key material a second party can use. The resolution lies in the authorization conditions rather than in the storage. Specifically, recovery requiring multiple named authorities under the separation the sibling Key Access Separation of Duties enforces preserves the property the escrow would otherwise give away.
 
 The Operate pillar's Backup Encryption Key Lifecycle Management draws its arrangements from these procedures rather than defining a parallel escrow for backup keys.
 
@@ -1993,9 +1993,9 @@ The Operate pillar's Backup Encryption Key Lifecycle Management draws its arrang
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's AC-5 (partial) mapping. The separation has to survive the platform's own escape hatches, since a subscription or tenant owner who can rewrite the key service's access policy holds every role at once regardless of what the role assignments say, and closing that path is usually the substantive work rather than defining the roles.
+**Supplemental Guidance:** This activity carries the outcome's AC-5 (partial) mapping. The separation has to survive the platform's own escape hatches, since a subscription or tenant owner who can rewrite the key service's access policy holds every role at once, regardless of what the role assignments say. Closing that path is usually the substantive work rather than defining the roles.
 
-A program too small to staff three distinct roles records that condition and its compensating arrangement rather than collapsing the roles silently, the same disposition the Application domain's Separation-of-Duties Validation takes for a change with no eligible second approver, because the exception is a staffing fact the AO should see.
+A program too small to staff three distinct roles records that condition and its compensating arrangement rather than collapsing the roles silently. This is the same disposition the Application domain's Separation-of-Duties Validation takes for a change with no eligible second approver, because the exception is a staffing fact the AO should see.
 
 #### DA-3.6.2: Key Access Monitoring
 
@@ -2015,9 +2015,9 @@ A program too small to staff three distinct roles records that condition and its
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's AC-6(9) (partial) mapping. Key use is high-volume and mostly uninteresting, so the alerting is written against changes in pattern and against the small set of operations that are rare by nature rather than against the operation count, and the operations worth naming individually are the ones that are irreversible or that would precede exfiltration.
+**Supplemental Guidance:** This activity carries the outcome's AC-6(9) (partial) mapping. Key use is high-volume and mostly uninteresting, so the alerting is written against changes in pattern and against the small set of operations that are rare by nature, rather than against the operation count. The operations worth naming individually are the ones that are irreversible or that would precede exfiltration.
 
-The records land in the program's central log store and are correlated by the Operate pillar rather than in a monitoring stack built here, and they include the module-level records the sibling HSM Access Control and Audit Logging forwards so administrative action taken at the hardware layer is visible alongside action taken through the service.
+The records land in the program's central log store and are correlated by the Operate pillar rather than in a monitoring stack built here. They include the module-level records the sibling HSM Access Control and Audit Logging forwards, so administrative action taken at the hardware layer is visible alongside action taken through the service.
 
 ### DA-3.7: Certificate Policies and Integration
 
@@ -2059,9 +2059,9 @@ The records land in the program's central log store and are correlated by the Op
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the issuance half of the outcome's SC-17 (partial) mapping. Certificate profiles are where the security properties actually live, since the validity period, key usage extensions, subject alternative name constraints, and permitted algorithms are all set there, and a program with one permissive profile serving every purpose has no meaningful issuance policy no matter how well its authorities are protected.
+**Supplemental Guidance:** This activity carries the issuance half of the outcome's SC-17 (partial) mapping. Certificate profiles are where the security properties actually live, since the validity period, key usage extensions, subject alternative name constraints, and permitted algorithms are all set there. A program with one permissive profile serving every purpose has no meaningful issuance policy, no matter how well its authorities are protected.
 
-Short validity periods are the design choice that makes the sibling Certificate Lifecycle and Revocation's job smaller, because a certificate that expires in weeks limits the damage of a compromise the revocation infrastructure never learns about, and they are only practical once the sibling Automated Certificate Renewal is running.
+Short validity periods are the design choice that makes the sibling Certificate Lifecycle and Revocation's job smaller. A certificate that expires in weeks limits the damage of a compromise the revocation infrastructure never learns about. However, short validity periods are only practical once the sibling Automated Certificate Renewal is running.
 
 #### DA-3.7.2: Certificate Authorities Integration
 
@@ -2081,9 +2081,9 @@ Short validity periods are the design choice that makes the sibling Certificate 
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the certificate-authority half of the outcome's SC-17 (partial) mapping. The purpose-to-authority assignment is worth settling explicitly rather than by habit, since internal service certificates, externally presented endpoints, code signing, and person-entity credentials each have a different correct answer, and the enterprise PKI the program's person credentials come from through the Identity domain's External PKI Trust and Sponsorship is generally not the authority that should be issuing short-lived workload certificates.
+**Supplemental Guidance:** This activity carries the certificate-authority half of the outcome's SC-17 (partial) mapping. The purpose-to-authority assignment is worth settling explicitly rather than by habit, since internal service certificates, externally presented endpoints, code signing, and person-entity credentials each have a different correct answer. For example, the enterprise PKI the program's person credentials come from through the Identity domain's External PKI Trust and Sponsorship is generally not the authority that should be issuing short-lived workload certificates.
 
-An offline or hardware-protected root with online issuing authorities beneath it is the arrangement worth building, because a root whose key is reachable from a running service is a root whose compromise invalidates every certificate the program has issued.
+An offline or hardware-protected root with online issuing authorities beneath it is the arrangement worth building. A root whose key is reachable from a running service is a root whose compromise invalidates every certificate the program has issued.
 
 ### DA-3.8: Automated Certificate Renewal
 
@@ -2126,9 +2126,9 @@ An offline or hardware-protected root with online issuing authorities beneath it
 
 **Supplemental Guidance:** This activity is tagged Automate for the renewal the certificate service executes on schedule in place of an operator tracking expiry dates.
 
-The renewal lead time is set as a multiple of the certificate's validity period rather than as a fixed number of days, so that a certificate valid for weeks is not renewed on the same schedule as one valid for a year, and it is set wide enough that a failed renewal has room for several retries before expiry becomes an outage.
+The renewal lead time is set as a multiple of the certificate's validity period rather than as a fixed number of days, so that a certificate valid for weeks is not renewed on the same schedule as one valid for a year. The lead time is also set wide enough that a failed renewal has room for several retries before expiry becomes an outage.
 
-Certificates the program does not issue itself, and certificates on appliances that accept no renewal agent, are the residual population this activity cannot reach, and they are handed to the sibling Certificate Lifecycle and Revocation's monitoring rather than left assumed covered.
+Certificates the program does not issue itself, and certificates on appliances that accept no renewal agent, are the residual population this activity cannot reach. They are handed to the sibling Certificate Lifecycle and Revocation's monitoring rather than left assumed covered.
 
 #### DA-3.8.2: Automatic Certificate Binding
 
@@ -2148,7 +2148,7 @@ Certificates the program does not issue itself, and certificates on appliances t
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity is tagged Automate for the rebinding and reload the platform performs on renewal, and it is separated from the renewal itself because the two fail independently: the classic certificate outage is a certificate that renewed correctly and was never rebound, leaving the expired copy in the service's memory while the valid one sits unread on disk.
+**Supplemental Guidance:** This activity is tagged Automate for the rebinding and reload the platform performs on renewal. It is separated from the renewal itself because the two fail independently. The classic certificate outage is a certificate that renewed correctly and was never rebound, which leaves the expired copy in the service's memory while the valid one sits unread on disk.
 
 Verification belongs to this activity rather than to monitoring, meaning the binding is confirmed by observing what the endpoint actually presents after a reload rather than by the renewal job reporting success.
 
@@ -2195,7 +2195,7 @@ Services that cannot reload without dropping connections are the ones to identif
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries part of the outcome's SC-17 (partial) mapping. Monitoring runs against what endpoints actually present rather than against the issuing service's records, because the certificates that cause outages and findings are disproportionately the ones the program did not issue: self-signed certificates left on internal data services, vendor-supplied appliance certificates, and certificates a team obtained directly from a public authority.
+**Supplemental Guidance:** This activity carries part of the outcome's SC-17 (partial) mapping. Monitoring runs against what endpoints actually present rather than against the issuing service's records. The certificates that cause outages and findings are disproportionately the ones the program did not issue, such as self-signed certificates left on internal data services, vendor-supplied appliance certificates, and certificates a team obtained directly from a public authority.
 
 Unexpected issuance is worth alerting on independently of expiry, since a certificate issued for a program hostname by an authority the program did not authorize is a finding of a different kind entirely.
 
@@ -2219,7 +2219,7 @@ Unexpected issuance is worth alerting on independently of expiry, since a certif
 
 **Supplemental Guidance:** This activity is tagged Visualize for the estate view it presents to the certificate owners and the security organization. Recorded ownership is the field that determines whether the dashboard produces action, since an expiry alert routed to a distribution list nobody reads has the same effect as no alert, and ownership is also the field most likely to be stale after a reorganization.
 
-The unmanaged population, meaning certificates observed on endpoints that the issuing service has no record of, is the most useful single number the view can carry, because it measures the gap between what the program manages and what it actually runs on.
+The unmanaged population is the most useful single number the view can carry. It counts certificates observed on endpoints that the issuing service has no record of, and so it measures the gap between what the program manages and what it actually runs on.
 
 #### DA-3.9.3: Revocation Procedures
 
@@ -2239,11 +2239,11 @@ The unmanaged population, meaning certificates observed on endpoints that the is
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the substance of the outcome's SC-17 (partial) mapping. Publication latency is the number that decides whether revocation is a control or a record, since a relying party caching a certificate revocation list for a day will accept a revoked certificate for that day, and the procedures state the maximum acceptable interval rather than leaving it at the responder's default.
+**Supplemental Guidance:** This activity carries the substance of the outcome's SC-17 (partial) mapping. Publication latency is the number that decides whether revocation is a control or a record. A relying party caching a certificate revocation list for a day will accept a revoked certificate for that day, so the procedures state the maximum acceptable interval rather than leaving it at the responder's default.
 
-The procedure is exercised on decommissioning and role change as well as on compromise, because a program that only revokes during incidents accumulates valid certificates for systems that no longer exist, and those are the credentials an incident later uses.
+The procedure is exercised on decommissioning and role change as well as on compromise. A program that only revokes during incidents accumulates valid certificates for systems that no longer exist, and those are the credentials an incident later uses.
 
-Revocation is coordinated with the sibling Automated Certificate Renewal so that a revoked certificate is replaced rather than simply withdrawn, and with the Operate pillar's incident response where the revocation is part of a containment action.
+Revocation is coordinated with the sibling Automated Certificate Renewal so that a revoked certificate is replaced rather than simply withdrawn. It is also coordinated with the Operate pillar's incident response where the revocation is part of a containment action.
 
 ### DA-3.10: Secrets Vault Access Controls
 
@@ -2286,9 +2286,9 @@ Revocation is coordinated with the sibling Automated Certificate Renewal so that
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's AC-6(1) (partial) mapping. The distinction that matters most is between managing a secret and reading it, because the two are commonly bundled into a single administrative permission and an operator who needs to rotate a credential rarely needs to see its value.
+**Supplemental Guidance:** This activity carries the outcome's AC-6(1) (partial) mapping. The distinction that matters most is between managing a secret and reading it, because the two are commonly bundled into a single administrative permission, yet an operator who needs to rotate a credential rarely needs to see its value.
 
-Scope granularity is decided at the same time as the vault layout, since a policy can only be as precise as the boundaries the vault offers, and a single vault holding every secret in the program forces every policy to be written at that vault's granularity; separate vaults per environment and per trust boundary are what make the policy expressible.
+Scope granularity is decided at the same time as the vault layout, since a policy can only be as precise as the boundaries the vault offers. A single vault holding every secret in the program forces every policy to be written at that vault's granularity. Separate vaults per environment and per trust boundary are what make the policy expressible.
 
 Where the same permission also grants a key operation, the duty separations the sibling Key Access Separation of Duties defines take precedence over convenience.
 
@@ -2310,9 +2310,9 @@ Where the same permission also grants a key operation, the duty separations the 
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity consumes rather than rebuilds the Identity domain's mechanisms: the native workload identity a workload presents is established by Cloud Workload Identities and the time-bounded elevation a human obtains is Just in Time Access's, and what is delivered here is the vault-side configuration that will accept the first and require the second.
+**Supplemental Guidance:** This activity consumes rather than rebuilds the Identity domain's mechanisms. The native workload identity a workload presents is established by Cloud Workload Identities, and the time-bounded elevation a human obtains comes from Just in Time Access. What is delivered here is the vault-side configuration that will accept the first and require the second.
 
-It closes the bootstrapping problem the vault otherwise creates, where the credential used to reach the vault is itself a stored secret with nowhere protected to live, which is the same condition Native/Local Credential Elimination works to remove elsewhere in the estate.
+It closes the bootstrapping problem the vault otherwise creates, where the credential used to reach the vault is itself a stored secret with nowhere protected to live. This is the same condition Native/Local Credential Elimination works to remove elsewhere in the estate.
 
 Standing human access to a production vault is the assignment to eliminate first, since it is both the most valuable target and the one least often exercised.
 
@@ -2357,7 +2357,7 @@ Standing human access to a production vault is the assignment to eliminate first
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SC-7(21) (partial) mapping. Private name resolution is the part that silently fails, because a client resolving the vault's hostname to its public address will route around the private endpoint while every firewall rule reads as correct, so the private DNS integration is verified from an actual client rather than assumed from the endpoint's provisioning state.
+**Supplemental Guidance:** This activity carries the outcome's SC-7(21) (partial) mapping. Private name resolution is the part that silently fails, because a client resolving the vault's hostname to its public address will route around the private endpoint while every firewall rule reads as correct. Thus, the private DNS integration is verified from an actual client rather than assumed from the endpoint's provisioning state.
 
 Platform service exemptions in the vault firewall deserve individual scrutiny, since a broad trusted-services allowance is frequently wide enough to admit any tenant of that platform rather than only the program's own instances of it.
 
@@ -2379,11 +2379,11 @@ Platform service exemptions in the vault firewall deserve individual scrutiny, s
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** A private endpoint added while the public one stays enabled changes nothing about the vault's exposure, which is why this is a separate activity with its own verification rather than a step inside the previous one.
+**Supplemental Guidance:** A private endpoint added while the public one stays enabled changes nothing about the vault's exposure. This is why this activity stands on its own, with its own verification, rather than as a step inside the previous one.
 
-The administrative and break-glass path is established over the private network before the public path is disabled, since the operator who needs to re-enable it will otherwise be locked out by the same change, and that path is recorded in the KMP alongside the emergency access arrangements the Identity domain governs.
+The administrative and break-glass path is established over the private network before the public path is disabled, since otherwise the operator who needs to re-enable it will be locked out by the same change. That path is recorded in the KMP alongside the emergency access arrangements the Identity domain governs.
 
-Sequencing matters more than difficulty here: the setting itself is a single toggle, and every complication comes from a client or pipeline nobody knew was reaching the vault from outside.
+Sequencing matters more than difficulty here. The setting itself is a single toggle, and every complication comes from a client or pipeline nobody knew was reaching the vault from outside.
 
 ### DA-3.12: Secrets Vault Protection and Monitoring
 
@@ -2425,11 +2425,11 @@ Sequencing matters more than difficulty here: the setting itself is a single tog
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** Purge protection is the setting that carries the control weight rather than soft delete, because soft delete alone can be reversed by the same identity that performed the deletion and therefore stops an accident rather than an adversary.
+**Supplemental Guidance:** Purge protection is the setting that carries the control weight rather than soft delete. Soft delete alone can be reversed by the same identity that performed the deletion, and therefore it stops an accident rather than an adversary.
 
-It is also generally irreversible once enabled, which is the point and also the reason it is enabled deliberately with the recovery window chosen up front: a window long enough to survive a weekend and a holiday is the practical floor, and the deleted material stays billable and, in a soft-deleted state, name-reserved for that period.
+It is also generally irreversible once enabled, which is the point. That is also the reason it is enabled deliberately, with the recovery window chosen up front. A window long enough to survive a weekend and a holiday is the practical floor, and the deleted material stays billable for that period and, in a soft-deleted state, name-reserved.
 
-This activity carries no NIST control claim of its own, for the reasons recorded in the outcome's guidance, and it is nonetheless Level 1 because losing the program's key material is an unrecoverable event rather than a finding.
+This activity carries no NIST control claim of its own, for the reasons the outcome's Declined entry records, and it is nonetheless Level 1 because losing the program's key material is an unrecoverable event rather than a finding.
 
 #### DA-3.12.2: Secrets Vault Monitoring and Threat Detection
 
@@ -2449,9 +2449,9 @@ This activity carries no NIST control claim of its own, for the reasons recorded
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SI-4 (partial) mapping. Its heading annotation is permanent and marks a real division of labor rather than a scoping note: what is watched here is the vault as a system, meaning who authenticated to it, what changed in its configuration, and whether anything attempted to delete or exfiltrate its contents, while whether a given non-person entity is consuming and rotating its secrets as intended is Secrets Continuous Monitoring's (Secrets and Credentials Protection).
+**Supplemental Guidance:** This activity carries the outcome's SI-4 (partial) mapping, and it marks a real division of labor. What is watched here is the vault as a system, namely who authenticated to it, what changed in its configuration, and whether anything attempted to delete or exfiltrate its contents. On the other hand, whether a given non-person entity is consuming and rotating its secrets as intended belongs to Secrets Continuous Monitoring under Secrets and Credentials Protection.
 
-The event worth alerting on above all others is an identity enumerating or reading many secrets in a short interval, since that is the shape of a credential-harvesting run and it is otherwise indistinguishable from ordinary use at the level of any single request.
+The event worth alerting on above all others is an identity enumerating or reading many secrets in a short interval. That is the shape of a credential-harvesting run, and it is otherwise indistinguishable from ordinary use at the level of any single request.
 
 Alerts are correlated in the Operate pillar's monitoring rather than in a detection stack built here, and they are correlated alongside the key-operation records the sibling Key Access Monitoring produces.
 
@@ -2492,7 +2492,7 @@ Alerts are correlated in the Operate pillar's monitoring rather than in a detect
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity captures determinations made both inside this capability and in the sibling Data Encryption capability, including Approved Cryptographic Algorithm/Protocol Baseline Enforcement, Vault Service Tier Selection, Key Escrow and Recovery Procedures, and Customer-Managed-Key Adoption Decision and Requirements Definition among others; it is authored once those determinations exist and depends on them rather than deciding them itself.
+**Supplemental Guidance:** This activity captures determinations made both inside this capability and in the sibling Data Encryption capability. These include Approved Cryptographic Algorithm/Protocol Baseline Enforcement, Vault Service Tier Selection, Key Escrow and Recovery Procedures, and Customer-Managed-Key Adoption Decision and Requirements Definition, among others. It is authored once those determinations exist and depends on them rather than deciding them itself.
 
 Its One-Time issuance is thereafter kept current by KMP Periodic Review and Revision.
 
@@ -2532,4 +2532,4 @@ Its One-Time issuance is thereafter kept current by KMP Periodic Review and Revi
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity supersedes the One-Time issuance produced by KMP Development and Authoring, keeping the plan current as the determinations it consolidates change. Its annual cadence carries an event-driven trigger on any change to the approved algorithm baseline or to a post-quantum transition milestone, since an algorithm deprecated centrally has to reach the plan before it can reach the services enforcing it.
+**Supplemental Guidance:** This activity supersedes the One-Time issuance produced by KMP Development and Authoring, and it keeps the plan current as the determinations it consolidates change. Its annual cadence carries an event-driven trigger on any change to the approved algorithm baseline or to a post-quantum transition milestone. An algorithm deprecated centrally has to reach the plan before it can reach the services enforcing it.

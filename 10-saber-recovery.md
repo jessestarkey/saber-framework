@@ -44,9 +44,9 @@ A backup nobody scheduled, nobody verified, and nobody noticed had stopped runni
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the scoping dimension of the outcome's CP-9 (partial) mapping. System documentation is the element the control names explicitly and the one programs most reliably omit, and the omission is only discovered when a rebuilt system has to be reconfigured from memory because the diagrams, baselines, and security documentation lived on the file share that was lost with it.
+**Supplemental Guidance:** This activity carries the scoping dimension of the outcome's CP-9 (partial) mapping. System documentation is the element the control names explicitly, and it is the one programs most reliably omit, and the omission usually surfaces only when a rebuilt system has to be reconfigured from memory, because the diagrams, baselines, and security documentation lived on the file share that was lost with it.
 
-Frequency is derived from each tier's recovery point objective rather than chosen from the backup platform's default schedule menu, because a nightly job is a decision about how much work the program is willing to redo and should be made as one; where that objective is not yet fixed, this activity states the frequency it needs and Recovery Readiness confirms or revises it rather than the two settling on different numbers.
+Frequency is derived from each tier's recovery point objective rather than chosen from the backup platform's default schedule menu. A nightly job is a decision about how much work the program is willing to redo, and it should be made as one. Where that objective is not yet fixed, this activity states the frequency it needs and Recovery Readiness confirms or revises it, so the two do not settle on different numbers.
 
 #### RC-1.1.2: Coverage Gap Analysis across Supported, Unsupported, and OT/Legacy Backup Workstreams
 
@@ -66,9 +66,9 @@ Frequency is derived from each tier's recovery point objective rather than chose
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** The space between the three workstreams is where assets are lost, and the loss is structural rather than careless: a service the platform will not enroll and nobody wrote a job for is absent from both workstreams' own status views and looks fine from either one. This analysis is deliberately performed at the strategy level rather than inside any workstream, since no workstream can report on what it was never asked to cover.
+**Supplemental Guidance:** The space between the three workstreams is where assets are lost, and the loss is structural rather than careless. For example, a service the platform will not enroll and nobody wrote a job for is absent from both workstreams' own status views, so it looks fine from either one. This analysis is deliberately performed at the strategy level rather than inside any workstream, since no workstream can report on what it was never asked to cover.
 
-It is distinct from the continuous reconciliation the sibling Backup Compliance and Coverage Monitoring outcome runs, which compares the inventory against resources holding a policy; this one asks the prior question of whether a mechanism capable of protecting the asset exists anywhere in the program.
+It is distinct from the continuous reconciliation the sibling Backup Compliance and Coverage Monitoring outcome runs, which compares the inventory against resources holding a policy. Instead, this analysis asks the prior question of whether a mechanism capable of protecting the asset exists anywhere in the program.
 
 #### RC-1.1.3: Backup Coverage Strategy Periodic Review and Update
 
@@ -88,7 +88,7 @@ It is distinct from the continuous reconciliation the sibling Backup Compliance 
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** The annual cadence is a floor and the change triggers are what actually keep the baseline true, since a new system reaching production without a coverage decision is the ordinary failure and it does not wait for a review date. Reissuing matters as much as revising: a coverage baseline updated in place and never announced leaves the policy standard and the three workstreams building against the version they last read.
+**Supplemental Guidance:** The annual cadence is a floor, and the change triggers are what actually keep the baseline true. A new system reaching production without a coverage decision is the ordinary failure, and it does not wait for a review date. Reissuing matters as much as revising, since a coverage baseline updated in place and never announced leaves the policy standard and the three workstreams building against the version they last read.
 
 ### RC-1.2: Automated Backup for Supported Services
 
@@ -130,7 +130,7 @@ It is distinct from the continuous reconciliation the sibling Backup Compliance 
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the core of the outcome's CP-9 (partial) mapping and is the capability's first Automate instance, resolving the discipline tag both this heading and the outcome heading previously carried. Deploying the jobs as code rather than through the console is what makes the second environment match the first, and the environment nobody remembered to configure by hand is reliably the disaster recovery region or the newly created enclave.
+**Supplemental Guidance:** This activity carries the core of the outcome's CP-9 (partial) mapping and is the capability's first Automate instance. Deploying the jobs as code rather than through the console is what makes the second environment match the first. The environment nobody remembered to configure by hand is reliably the disaster recovery region or the newly created enclave.
 
 Job definitions are versioned alongside the policy standard they implement, so a change to a tier's frequency propagates rather than being re-entered per environment.
 
@@ -152,9 +152,9 @@ Job definitions are versioned alongside the policy standard they implement, so a
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** Consistency is the parameter that decides whether a copy is usable and the one most often left at its default, since a crash-consistent snapshot of a running database restores an artifact that has to be repaired before it can be read, and the repair is discovered during the recovery rather than before it.
+**Supplemental Guidance:** Consistency is the parameter that decides whether a copy is usable, and it is the one most often left at its default. A crash-consistent snapshot of a running database restores an artifact that has to be repaired before it can be read, and that repair is discovered during the recovery rather than before it.
 
-Retention length is where the recurring cost of this capability actually lives, which is why it is set per tier from the coverage baseline rather than uniformly, and where the program's records-management schedule imposes a longer floor, that floor is read from the Data domain's DMP rather than restated here.
+Retention length is where the recurring cost of this capability actually lives, which is why it is set per tier from the coverage baseline rather than uniformly. Where the program's records-management schedule imposes a longer floor, that floor is read from the Data domain's DMP rather than restated here.
 
 Scope also means what is deliberately excluded, since capturing scratch volumes, caches, and replicas inflates every subsequent restore without adding anything recoverable.
 
@@ -199,7 +199,7 @@ Scope also means what is deliberately excluded, since capturing scratch volumes,
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** A vendor's own retained copy held inside the vendor's own tenant shares a failure domain with the thing it protects and is not a backup against tenant deletion, account compromise, or the vendor itself, which is why the routing half of this activity matters more than the enabling half. Retention offered natively is usually shorter than the program's standard and is frequently not configurable, so the export lands where the program's own retention applies.
+**Supplemental Guidance:** A vendor's own retained copy held inside the vendor's own tenant shares a failure domain with the thing it protects. As a result, it is not a backup against tenant deletion, account compromise, or the vendor itself, which is why the routing half of this activity matters more than the enabling half. Retention offered natively is usually shorter than the program's standard and is frequently not configurable, so the export lands where the program's own retention applies.
 
 Where a service offers export only through an interactive administrative action, it belongs in the custom path instead, since a backup that depends on someone remembering to click is a manual procedure with a backup-shaped name.
 
@@ -221,7 +221,7 @@ Where a service offers export only through an interactive administrative action,
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** Custom jobs are the least durable component in this capability and fail in the way that is hardest to notice, breaking on a vendor API version change or a rotated credential and continuing to exit cleanly while writing nothing, which is why the emitted signal reports what was actually produced rather than that the job ran. Each job carries a named owner rather than inheriting the backup team's, because the person who understands what the exported object means is the one who can tell whether it is complete.
+**Supplemental Guidance:** Custom jobs are the least durable component in this capability, and they fail in the way that is hardest to notice. They break on a vendor API version change or a rotated credential yet continue to exit cleanly while writing nothing, which is why the emitted signal reports what was actually produced rather than that the job ran. Each job carries a named owner rather than inheriting the backup team's, because the person who understands what the exported object means is the one who can tell whether it is complete.
 
 The output is validated for size and structure at write time, since a zero-byte export and a successful one are the same event to a scheduler.
 
@@ -266,9 +266,9 @@ The output is validated for size and structure at write time, since a zero-byte 
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** An active upload or poll against a controller is how a program discovers which of its PLCs stops responding under unexpected traffic, and discovering it during a backup is no better than discovering it during a scan, so the capture is taken from the engineering workstation's own copy or performed within an agreed window rather than opportunistically.
+**Supplemental Guidance:** An active upload or poll against a controller is how a program discovers which of its PLCs stops responding under unexpected traffic. Discovering it during a backup is no better than discovering it during a scan. Therefore, the capture is taken from the engineering workstation's own copy or performed within an agreed window rather than opportunistically.
 
-The workstation matters as much as the controller it programs, because the source project that compiled the running logic frequently exists in exactly one place, and a controller's uploaded binary is not equivalent to it: the symbols, comments, and structure an engineer needs to make a change are lost in the compiled form.
+The workstation matters as much as the controller it programs, because the source project that compiled the running logic frequently exists in exactly one place. A controller's uploaded binary is not equivalent to that project, since the symbols, comments, and structure an engineer needs to make a change are lost in the compiled form.
 
 The cadence is event-driven on configuration or firmware change rather than calendar-based, since these configurations are stable for long periods and every change to one is significant.
 
@@ -290,9 +290,9 @@ The cadence is event-driven on configuration or firmware change rather than cale
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's CM-2(3) (partial) mapping. The most recent capture is the wrong default precisely when it is needed, since the change that broke the process is the change that was captured, and an archive holding one version is a copy rather than a rollback capability.
+**Supplemental Guidance:** This activity carries the outcome's CM-2(3) (partial) mapping. The most recent capture is the wrong default precisely when it is needed, since the change that broke the process is the change that was captured. In other words, an archive holding one version is a copy rather than a rollback capability.
 
-How many versions are kept is set from how far back a fault might plausibly have been introduced rather than from what storage happens to allow, which for a slowly changing controller estate is a small number of versions spanning a long period.
+How many versions are kept is set from how far back a fault might plausibly have been introduced, not from what storage happens to allow. For a slowly changing controller estate, that is usually a small number of versions spanning a long period.
 
 Each version records what changed and who made it, because a list of dated binaries with no narrative forces an engineer to diff compiled logic under time pressure to find the one that was good.
 
@@ -314,9 +314,9 @@ Each version records what changed and who made it, because a list of dated binar
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** Reloading a controller mid-process can do more damage than the fault being repaired, so the authority to permit it belongs with the people accountable for the physical process rather than with the team holding the archive, which is the same allocation the Response domain's Human-in-the-Loop Containment makes for containment actions and the Identity domain's Credential Rotation via Maintenance Windows makes for credential changes.
+**Supplemental Guidance:** Reloading a controller mid-process can do more damage than the fault being repaired. Thus, the authority to permit it belongs with the people accountable for the physical process rather than with the team holding the archive. This is the same allocation the Response domain's Human-in-the-Loop Containment makes for containment actions and the Identity domain's Credential Rotation via Maintenance Windows makes for credential changes.
 
-The agreement is written once and revisited when the process, the equipment, or the operating schedule changes, and it names the emergency path explicitly, because an agreement that only describes the planned case leaves the unplanned one to be negotiated during an outage.
+The agreement is written once and revisited when the process, the equipment, or the operating schedule changes. It names the emergency path explicitly, because an agreement that only describes the planned case leaves the unplanned one to be negotiated during an outage.
 
 This activity is the reason the outcome's control-system deployment carries an operations dependency the other two execution workstreams do not have.
 
@@ -360,7 +360,7 @@ This activity is the reason the outcome's control-system deployment carries an o
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the core of the outcome's CP-9 (partial) mapping and resolves the discipline tag its heading previously carried, the binding replacing a manual enrollment step that scales with the estate and is skipped exactly when the estate is growing fastest. Binding by rule rather than by explicit resource list is what makes the mechanism survive growth, and the unmatched-resource report is the part that makes it trustworthy, since a rule set that silently covers ninety percent looks identical from the console to one that covers everything.
+**Supplemental Guidance:** This activity carries the core of the outcome's CP-9 (partial) mapping. The binding replaces a manual enrollment step that scales with the estate and is skipped exactly when the estate is growing fastest. Binding by rule rather than by explicit resource list is what makes the mechanism survive growth, while the unmatched-resource report is the part that makes it trustworthy, since a rule set that silently covers ninety percent looks identical from the console to one that covers everything.
 
 Assignment is enforced continuously rather than at creation only, because a resource whose tags change after provisioning changes tier without anything else happening.
 
@@ -382,9 +382,9 @@ Assignment is enforced continuously rather than at creation only, because a reso
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** Keep the tier count small enough that an engineer can hold the distinctions in mind, since three policies people can tell apart produce better placement than eleven that require a lookup, and a proliferation of near-identical tiers is usually a sign that exceptions are being granted as new policies.
+**Supplemental Guidance:** Keep the tier count small enough that an engineer can hold the distinctions in mind, since three policies people can tell apart produce better placement than eleven that require a lookup. Additionally, a proliferation of near-identical tiers is usually a sign that exceptions are being granted as new policies.
 
-The standard states what each tier guarantees rather than what a platform happens to offer, so that a service which cannot meet its tier surfaces as a gap for the coverage strategy to disposition instead of quietly redefining the tier downward.
+The standard states what each tier guarantees rather than what a platform happens to offer. As a result, a service that cannot meet its tier surfaces as a gap for the coverage strategy to disposition instead of quietly redefining the tier downward.
 
 ### RC-1.6: Backup Health and Operations Monitoring
 
@@ -428,7 +428,7 @@ The standard states what each tier guarantees rather than what a platform happen
 
 **Supplemental Guidance:** The missing signal is the case naive monitoring never catches, because a console that lists failures and shows none is indistinguishable from one whose collector stopped, and age of last successful run is the single field that makes both states visible.
 
-OT captures are the exception this outcome's deployment scope depends on: their signal is a record of the last successful export written by the engineering path rather than a job status the backup platform emits, so it is ingested deliberately, and a program that omits it is monitoring two of its three workstreams.
+OT captures are the exception this outcome's deployment scope depends on. Their signal is a record of the last successful export written by the engineering path rather than a job status the backup platform emits, so it is ingested deliberately. A program that omits it is monitoring two of its three workstreams.
 
 Duration is worth collecting alongside outcome, since a job whose runtime has doubled is usually the first observable sign that it will soon stop completing inside its window.
 
@@ -450,9 +450,9 @@ Duration is worth collecting alongside outcome, since a job whose runtime has do
 
 **Time Estimation:** Immediate (less than one sprint)
 
-**Supplemental Guidance:** Alerting uniformly across tiers is how a program teaches its engineers to ignore backup alerts, and the usual working shape is an immediate page for the top tier against a daily digest for everything below it. The owner is resolved through the ownership taxonomy rather than a shared distribution list, since a notice delivered to everyone is acted on by no one.
+**Supplemental Guidance:** Alerting uniformly across tiers is how a program teaches its engineers to ignore backup alerts. The usual working shape is an immediate page for the top tier against a daily digest for everything below it. The owner is resolved through the ownership taxonomy rather than a shared distribution list, since a notice delivered to everyone is acted on by no one.
 
-Escalation needs a stated interval and a named recipient, because the failure worth escalating is the one nobody has looked at, and that is precisely the one no further notification of the same kind will fix.
+Escalation needs a stated interval and a named recipient, because the failure worth escalating is the one nobody has looked at, which is precisely the one no further notification of the same kind will fix.
 
 #### RC-1.6.3: Backup Integrity/Restorability Verification
 
@@ -472,11 +472,11 @@ Escalation needs a stated interval and a named recipient, because the failure wo
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's CP-9(1) (full) mapping and resolves the discipline tag its heading previously carried, the verification being a tool-driven pass across the whole copy population that no manual review could ever cover. Silent corruption is the failure this exists to catch, and it is invisible to job monitoring by construction, since the job that wrote a corrupt copy completed successfully.
+**Supplemental Guidance:** This activity carries the outcome's CP-9(1) (full) mapping. The verification is a tool-driven pass across the whole copy population that no manual review could ever cover. Silent corruption is the failure this exists to catch, and it is invisible to job monitoring by construction, since the job that wrote a corrupt copy completed successfully.
 
-What is established here is that the copy is readable, catalogued, and internally consistent, which is a narrower claim than restorability in the operational sense: whether the system can actually be brought back from it is proven by Recovery Readiness's Backup Recovery Testing under CP-9(2), and the two are kept separate because this one runs continuously against everything while that one runs occasionally against a sample.
+What is established here is that the copy is readable, catalogued, and internally consistent, which is a narrower claim than restorability in the operational sense. Whether the system can actually be brought back from the copy is proven by Recovery Readiness's Backup Recovery Testing under CP-9(2). The two are kept separate because this one runs continuously against everything, while that one runs occasionally against a sample.
 
-A monthly cycle suits a population verified continuously in part by platforms that check each copy as it is written, and where the platform does that, the cycle covers the older copies it does not revisit.
+A monthly cycle suits a population that is verified continuously in part by platforms that check each copy as it is written. Where the platform does that, the cycle covers the older copies it does not revisit.
 
 #### RC-1.6.4: Backup/DR Posture Dashboard
 
@@ -496,11 +496,11 @@ A monthly cycle suits a population verified continuously in part by platforms th
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's CA-7 (partial) mapping and resolves the discipline tag its heading previously carried. The view reports rather than determines: the recovery time and recovery point objectives it measures against are Recovery Readiness's, the results proving whether they are achievable come from that capability's testing, and the coverage-gap figures come from the sibling Backup Compliance and Coverage Monitoring, so a number that moves here traces to an owner elsewhere.
+**Supplemental Guidance:** This activity carries the outcome's CA-7 (partial) mapping. The view reports rather than determines. Specifically, the recovery time and recovery point objectives it measures against are Recovery Readiness's, and the results proving whether they are achievable come from that capability's testing. The coverage-gap figures come from the sibling Backup Compliance and Coverage Monitoring, so a number that moves here traces to an owner elsewhere.
 
 Keying the whole view to criticality tier is what makes it readable, since an aggregate success rate of ninety-eight percent conceals whether the two percent is a lab environment or the mission system.
 
-Access is scoped rather than open, on the reasoning the Application domain's Dashboard Access and Stakeholder Reporting recorded, a current and accurate map of what the program cannot recover being at least as useful to an adversary as to the program. It is Level 2 because the mandatory floor is that failures are detected and acted on, which the monitoring and alerting activities satisfy without any view at all.
+Access is scoped rather than open, on the reasoning the Application domain's Dashboard Access and Stakeholder Reporting recorded. A current and accurate map of what the program cannot recover is at least as useful to an adversary as it is to the program. It is Level 2 because the mandatory floor is that failures are detected and acted on, which the monitoring and alerting activities satisfy without any view at all.
 
 ### RC-1.7: Backup Compliance and Coverage Monitoring
 
@@ -540,9 +540,9 @@ Access is scoped rather than open, on the reasoning the Application domain's Das
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** Divergence almost always arrives as a local override made for a defensible reason and never reverted, usually to shorten retention during a storage squeeze or to suspend a job during a migration, so the report names the override's author and date and gives the exception process something concrete to act on. Retention shortened below the disposition schedule the Data domain's DMP sets is a records-management finding as much as a recovery one and is routed to both.
+**Supplemental Guidance:** Divergence almost always arrives as a local override made for a defensible reason and never reverted, usually one that shortens retention during a storage squeeze or suspends a job during a migration. Therefore, the report names the override's author and date, which gives the exception process something concrete to act on. Retention shortened below the disposition schedule the Data domain's DMP sets is a records-management finding as much as a recovery one, and it is routed to both.
 
-Reporting by failed tier rather than by count keeps the output actionable, since a hundred divergences in a development tier and one in the mission tier are not the same finding and should not appear as a number that averages them.
+Reporting by failed tier rather than by count keeps the output actionable, since a hundred divergences in a development tier and one in the mission tier are not the same finding, and they should not appear as a number that averages them.
 
 #### RC-1.7.2: Backup Coverage Gap Identification and Remediation
 
@@ -562,9 +562,9 @@ Reporting by failed tier rather than by count keeps the output actionable, since
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** Three dispositions and no fourth is the whole discipline of this activity, because the state it exists to prevent is an item that stays open across reconciliation cycles while everyone assumes somebody else owns it. The reconciliation inherits the inventory's blind spots and cannot exceed them, which is why an unmanaged asset is escalated to the owning discovery outcome rather than absorbed as a backup finding nobody can close.
+**Supplemental Guidance:** Three dispositions and no fourth is the whole discipline of this activity. The state it exists to prevent is an item that stays open across reconciliation cycles while everyone assumes somebody else owns it. The reconciliation inherits the inventory's blind spots and cannot exceed them. That is why an unmanaged asset is escalated to the owning discovery outcome rather than absorbed as a backup finding nobody can close.
 
-A monthly cadence matches the rate at which resources are created in an active environment and is short enough that a gap is found before its first restore is needed, which is the only deadline that matters.
+A monthly cadence matches the rate at which resources are created in an active environment while staying short enough that a gap is found before its first restore is needed, which is the only deadline that matters.
 
 ## RC-2: Backup Data Protection
 
@@ -611,11 +611,11 @@ An adversary who reaches the backup platform does not have to defeat the recover
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's AC-6(1) (partial) mapping. The separation that does the work is between the backup administrator and the administrator of the system being backed up, because an adversary holding both has no obstacle left: the account that encrypts the production database is then also the account that removes the copy of it.
+**Supplemental Guidance:** This activity carries the outcome's AC-6(1) (partial) mapping. The separation that does the work is between the backup administrator and the administrator of the system being backed up. An adversary holding both has no obstacle left, because the account that encrypts the production database is then also the account that removes the copy of it.
 
-Backup platforms are unusually prone to a local administrative account created during installation and never retired, and an account that survives the identity platform's own outage is exactly the one an adversary prefers, so enumerating and removing those is part of this activity rather than an afterthought to it.
+Backup platforms are unusually prone to a local administrative account created during installation and never retired, and an account that survives the identity platform's own outage is exactly the one an adversary prefers. Thus, enumerating and removing those accounts is part of this activity rather than an afterthought to it.
 
-Elevation into the destructive roles runs through the Identity domain's Just in Time Access rather than through standing membership, which is the relationship the heading annotation records.
+Elevation into the destructive roles runs through the Identity domain's Just in Time Access rather than through standing membership.
 
 #### RC-2.1.2: Destructive Backup Operation Protection
 
@@ -635,11 +635,11 @@ Elevation into the destructive roles runs through the Identity domain's Just in 
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's CP-9(7) (full) mapping, and the dual-authorization and step-up mechanisms its heading previously carried as a parenthetical now sit in the Description. The set of protected operations is worth enumerating rather than left to the platform's default, since the action that empties a program's recovery position is rarely a deletion: it is a retention period edited down to a day, after which the copies remove themselves and nothing destructive ever appears in a log.
+**Supplemental Guidance:** This activity carries the outcome's CP-9(7) (full) mapping. The set of protected operations is worth enumerating rather than leaving to the platform's default. The action that empties a program's recovery position is rarely a deletion. Instead, it is a retention period edited down to a day, after which the copies remove themselves and nothing destructive ever appears in a log.
 
-The second authorizer has to be someone who could refuse, which means an approver from outside the backup team wherever the platform allows one, and a denied request is recorded as carefully as an approved one because a rejected deletion is a detection signal.
+The second authorizer has to be someone who could refuse, which means an approver from outside the backup team wherever the platform allows one. A denied request is recorded as carefully as an approved one, because a rejected deletion is a detection signal.
 
-Where the platform offers no native dual authorization, the compensating arrangement is that the destructive permission is not held standing at all and is elevated into under the Identity domain's Just in Time Access with an approver in the path.
+Where the platform offers no native dual authorization, the compensating arrangement is that the destructive permission is not held standing at all. Instead, it is elevated into under the Identity domain's Just in Time Access with an approver in the path.
 
 ### RC-2.2: Backup Data Encryption
 
@@ -682,9 +682,9 @@ Where the platform offers no native dual authorization, the compensating arrange
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the disclosure-prevention half of the outcome's CP-9(8) (full) mapping. Encryption performed by the backup platform under a key the platform manages for itself defends against a stolen disk and against very little else, which is why the customer-managed-key decision the Data domain's Encryption Key Ownership and Control already made is applied here rather than taken again.
+**Supplemental Guidance:** This activity carries the disclosure-prevention half of the outcome's CP-9(8) (full) mapping. Encryption performed by the backup platform under a key the platform manages for itself defends against a stolen disk and against very little else. That is why the customer-managed-key decision the Data domain's Encryption Key Ownership and Control already made is applied here rather than taken again.
 
-The unsupported workstream is where this is most often missed, since a native export or a purpose-written job frequently writes its output in the clear and relies on the destination store, leaving a copy staged on a jump host or a working share that was never covered at all.
+The unsupported workstream is where this is most often missed. A native export or a purpose-written job frequently writes its output in the clear and relies on the destination store. That leaves a copy staged on a jump host or a working share that was never covered at all.
 
 Verify the property against the stored copy rather than against the job definition, because a platform reporting encryption enabled may still hold older copies written before it was.
 
@@ -706,11 +706,11 @@ Verify the property against the stored copy rather than against the job definiti
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the key-material half of the outcome's CP-9(8) (full) mapping and opens no SC-12 claim of its own, drawing generation, rotation, distribution, and destruction from the Data domain's Key Lifecycle Automation and its escrow arrangements from that outcome's Key Escrow and Recovery Procedures, which names this activity by name as a consumer rather than a parallel escrow.
+**Supplemental Guidance:** This activity carries the key-material half of the outcome's CP-9(8) (full) mapping and opens no SC-12 claim of its own. It draws generation, rotation, distribution, and destruction from the Data domain's Key Lifecycle Automation. It draws its escrow arrangements from that outcome's Key Escrow and Recovery Procedures, which names this activity as a consumer rather than a parallel escrow.
 
-What is specific to backups is the distance between a key's rotation cadence and the retention of the data it protects: a copy kept for seven years has to stay decryptable across every rotation of its key for those seven years, which makes key destruction the single operation most capable of quietly voiding a program's whole recovery position.
+What is specific to backups is the distance between a key's rotation cadence and the retention of the data it protects. For example, a copy kept for seven years has to stay decryptable across every rotation of its key for those seven years. This makes key destruction the single operation most capable of quietly voiding a program's whole recovery position.
 
-The recovery direction deserves a test of its own, since a program whose key material is reachable only from the system it is trying to restore holds an encrypted archive rather than a backup, and that is sharpest in an air-gapped enclave where the key service and the backup store commonly sit inside the same boundary as everything they protect.
+The recovery direction deserves a test of its own. A program whose key material is reachable only from the system it is trying to restore holds an encrypted archive rather than a backup, and that risk is sharpest in an air-gapped enclave, where the key service and the backup store commonly sit inside the same boundary as everything they protect.
 
 ### RC-2.3: Backup Immutability and Redundancy
 
@@ -756,9 +756,9 @@ The recovery direction deserves a test of its own, since a program whose key mat
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's CP-9 (partial) mapping. The governance-versus-compliance distinction is the whole substance of the configuration rather than a vendor detail, on the reasoning the Detection domain's Audit Log Integrity Protection records for the audit repository: a lock a sufficiently privileged account can shorten is a policy, and the account that matters is the one the adversary already holds.
+**Supplemental Guidance:** This activity carries the outcome's CP-9 (partial) mapping. The governance-versus-compliance distinction is the whole substance of the configuration rather than a vendor detail. The reasoning is the same one the Detection domain's Audit Log Integrity Protection records for the audit repository. A lock that a sufficiently privileged account can shorten is a policy, and the account that matters is the one the adversary already holds.
 
-The cost of immutability arrives later rather than at configuration time, since a locked copy cannot be removed to reclaim storage, to satisfy a records-disposition request, or to undo a mistaken write, which makes the lock period a decision to take with the Data domain's DMP open rather than set to the longest value the platform offers.
+The cost of immutability arrives later rather than at configuration time, since a locked copy cannot be removed to reclaim storage, to satisfy a records-disposition request, or to undo a mistaken write. Therefore, the lock period is a decision to take with the Data domain's DMP open rather than set to the longest value the platform offers.
 
 Prove the property by attempting a deletion with a privileged account against a test scope rather than by reading the configuration back, because the setting and the effective permission disagree more often than anyone expects.
 
@@ -780,11 +780,11 @@ Prove the property by attempting a deletion with a privileged account against a 
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the outcome's CP-9(3) (full) and CP-9(5) (full) mappings, placement satisfying the first and transfer timing the second. Separation is a question about shared failure domains rather than about distance, and a second availability zone inside one region, a second rack in one building, and a second subscription under one tenant and one set of administrative credentials each fail it for a different reason; the credential case is the one that catches programs whose physical separation is genuinely adequate.
+**Supplemental Guidance:** This activity carries the outcome's CP-9(3) (full) and CP-9(5) (full) mappings, with placement satisfying the first and transfer timing the second. Separation is a question about shared failure domains rather than about distance. A second availability zone inside one region, a second rack in one building, and a second subscription under one tenant and one set of administrative credentials each fail it for a different reason. The credential case is the one that catches programs whose physical separation is genuinely adequate.
 
-Egress and secondary-storage charges are where this activity's recurring cost sits, and a program that meets them unprepared usually responds by quietly narrowing what replicates, so the scope stays fixed against the coverage baseline's tiers rather than against the bill.
+Egress and secondary-storage charges are where this activity's recurring cost sits. A program that meets them unprepared usually responds by quietly narrowing what replicates, so the scope stays fixed against the coverage baseline's tiers rather than against the bill.
 
-Applicability is narrowest in an air-gapped enclave, where the secondary copy travels as offline media under the Data domain's Media Protection Policy and Procedures on a rotation schedule and the achievable recovery point is bounded by that rotation rather than by a transfer rate, which is the exception the outcome's Deployment Type records.
+Applicability is narrowest in an air-gapped enclave, where the secondary copy travels as offline media under the Data domain's Media Protection Policy and Procedures on a rotation schedule. There, the achievable recovery point is bounded by that rotation rather than by a transfer rate, which is the exception the outcome's Deployment Type records.
 
 ## RC-3: Recovery Readiness
 
@@ -829,13 +829,13 @@ A copy is not a recovery, and the distance between the two is measured in hours 
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's CP-2(3) (full) and CP-9 (partial) mappings. Objectives are set per tier rather than per system, both because a per-system figure is unmaintainable across an estate that changes weekly and because the tier is the unit the backup policy standard and the failover design already work in.
+**Supplemental Guidance:** This activity carries the outcome's CP-2(3) (full) and CP-9 (partial) mappings. Objectives are set per tier rather than per system for two reasons. First, a per-system figure is unmaintainable across an estate that changes weekly. Second, the tier is the unit the backup policy standard and the failover design already work in.
 
 Deriving the figures from consequence rather than from current capability is the discipline that makes them useful, since an objective read off what the platform delivers today is a description of the status quo that no engineering decision can ever fail.
 
-Where the enterprise BIA has not yet reached a mission process, state the objective this activity needs together with the assumption behind it and let the BIA confirm or revise it on arrival, so the program carries one figure under review instead of two that disagree.
+Where the enterprise BIA has not yet reached a mission process, state the objective this activity needs together with the assumption behind it. Then let the BIA confirm or revise it on arrival, so the program carries one figure under review instead of two that disagree.
 
-A requested objective of zero on either axis is a request for a continuously replicated standby and is priced as one, because an RTO approaching zero is satisfied by architecture rather than by backups.
+A requested objective of zero on either axis is a request for a continuously replicated standby, and it is priced as one, because an RTO approaching zero is satisfied by architecture rather than by backups.
 
 #### RC-3.1.2: RTO/RPO Validation against Actual Recovery Test Results
 
@@ -855,11 +855,11 @@ A requested objective of zero on either axis is a request for a continuously rep
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the verification side of the outcome's CP-2(3) (full) mapping, and it is what keeps the published figures from becoming a statement of preference that every design document cites and no test has ever met. Two dispositions and no third is the whole of the discipline: invest until the measured result meets the objective, or lower the objective and accept the resulting exposure through the Manage pillar's risk capabilities.
+**Supplemental Guidance:** This activity carries the verification side of the outcome's CP-2(3) (full) mapping. It keeps the published figures from becoming a statement of preference that every design document cites and no test has ever met. Two dispositions and no third is the whole of the discipline. Either invest until the measured result meets the objective, or lower the objective and accept the resulting exposure through the Manage pillar's risk capabilities.
 
 A gap that has been measured, recorded, and left unowned is worse than one nobody looked for, since it leaves the program holding a document that promises recovery in four hours beside evidence that it took nineteen.
 
-The measurements come from Backup Recovery Testing and Disaster Recovery Capabilities rather than being taken again here, and a revised figure propagates back to the frequencies and transfer windows the two preceding capabilities set and to the age-of-last-good-copy comparison their Backup/DR Posture Dashboard renders.
+The measurements come from Backup Recovery Testing and Disaster Recovery Capabilities rather than being taken again here. A revised figure propagates back to the frequencies and transfer windows the two preceding capabilities set. It also propagates to the age-of-last-good-copy comparison their Backup/DR Posture Dashboard renders.
 
 ### RC-3.2: Backup Recovery Testing
 
@@ -905,9 +905,9 @@ The measurements come from Backup Recovery Testing and Disaster Recovery Capabil
 
 **Supplemental Guidance:** This activity carries the scoping and cadence dimension of the outcome's CP-4 (partial) mapping. Sampling design is what decides whether the test schedule means anything, because a sample chosen for convenience converges on the same well-understood database every quarter and leaves the SaaS export and the controller archive untested for years.
 
-The success criterion is stated in advance and in the units the objectives use, elapsed time to service and data actually lost, since a test with no stated criterion is passed by any restoration that eventually finishes.
+The success criterion is stated in advance and in the units the objectives use, namely elapsed time to service and data actually lost. A test with no stated criterion is passed by any restoration that eventually finishes.
 
-Scope the test to include the prerequisites rather than the copy alone: a restoration that cannot proceed without the identity platform, the key management service, or the network path that the same disruption would have taken down is not a tested recovery path, and that dependency is better discovered on a schedule than during the event.
+Scope the test to include the prerequisites rather than the copy alone, since a restoration that cannot proceed without the identity platform, the key management service, or the network path that the same disruption would have taken down is not a tested recovery path. That dependency is better discovered on a schedule than during the event.
 
 #### RC-3.2.2: Recovery Procedure Validation
 
@@ -929,9 +929,9 @@ Scope the test to include the prerequisites rather than the copy alone: a restor
 
 **Supplemental Guidance:** This activity carries the outcome's CP-9(2) (full) mapping and the execution half of its CP-4 (partial) mapping. Who performs the restoration is part of the test rather than a staffing detail, because a procedure exercised by its own author demonstrates the author's memory, and the person available at three in the morning is rarely that author.
 
-Restore into an isolated environment rather than over the running system, both so a failed test damages nothing and so the recovered copy can be compared against the original before anything is trusted.
+Restore into an isolated environment rather than over the running system, so that a failed test damages nothing and the recovered copy can be compared against the original before anything is trusted.
 
-Results are handed to RTO/RPO Validation against Actual Recovery Test Results as measurements rather than as assurances, and the control-system population is the exception the outcome's Deployment Type records, its restorations performed on spare hardware or inside an agreed maintenance window under the sibling capability's operations agreement.
+Results are handed to RTO/RPO Validation against Actual Recovery Test Results as measurements rather than as assurances. The control-system population is the exception the outcome's Deployment Type records. Its restorations are performed on spare hardware or inside an agreed maintenance window under the sibling capability's operations agreement.
 
 ### RC-3.3: Disaster Recovery Capabilities
 
@@ -977,11 +977,11 @@ Results are handed to RTO/RPO Validation against Actual Recovery Test Results as
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the outcome's CP-4 (partial), CP-4(1) (full), and CP-4(2) (full) mappings and the demonstration clause of its CP-9(6) (full) mapping. Failback is the half most often cut for time and the half that most often fails, because the changes made at the secondary while the mission ran there have to return to the primary and nothing was designed to move in that direction.
+**Supplemental Guidance:** This activity carries the outcome's CP-4 (partial), CP-4(1) (full), and CP-4(2) (full) mappings and the demonstration clause of its CP-9(6) (full) mapping. Failback is the half most often cut for time and the half that most often fails. The changes made at the secondary while the mission ran there have to return to the primary, and nothing was designed to move in that direction.
 
-Running the exercise from the alternate site with the people who would actually staff it, rather than driving the failover from the primary console, is precisely what CP-4(2) asks for, and it is where the mundane obstacles surface: the badge that does not open the door, the workstation image that has no mission application on it, the license bound to a hostname that no longer exists.
+CP-4(2) asks precisely for the exercise to run from the alternate site with the people who would actually staff it, rather than driving the failover from the primary console. That is also where the mundane obstacles surface, such as the badge that does not open the door, the workstation image with no mission application on it, and the license bound to a hostname that no longer exists.
 
-Bring the owners of the plans a real event would run alongside into the exercise, including incident response and the external service providers the failover depends on, which is the coordination CP-4(1) requires and the mirror of the invitation the Response domain's functional exercise extends in the opposite direction.
+Bring the owners of the plans a real event would run alongside into the exercise, including incident response and the external service providers the failover depends on. This is the coordination CP-4(1) requires, and it mirrors the invitation the Response domain's functional exercise extends in the opposite direction.
 
 A control-system segment is exercised in simulator or discussion form rather than by live failover, the same limit that domain places on its own functional exercise and that the sibling capability's operations agreement places on OT restorations.
 
@@ -1003,11 +1003,11 @@ A control-system segment is exercised in simulator or discussion form rather tha
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries one of the outcome's two locally-held CP-4 (partial) slices, the discussion-based method, distinct from Full-Scale Disaster Recovery/Failover Exercise's full-scale system-and-site method and from the sibling Backup Recovery Testing's component-level restoration method; all three are tracked jointly on the reasoning the outcome's NIST Control Mapping CP-4 (partial) sub-bullet states. Its purpose is the graduated, cheap-to-expensive exercise pattern NIST SP 800-84 describes and that the Response domain already applies to the IRP through Incident Response Plan Testing and Exercises' Tabletop Exercise Planning and Facilitation: a discussion-based rehearsal run often and at low cost ahead of, and between cycles of, the full-scale exercise's expensive annual run.
+**Supplemental Guidance:** This activity carries one of the outcome's two locally-held CP-4 (partial) slices, namely the discussion-based method. It is distinct from Full-Scale Disaster Recovery/Failover Exercise's full-scale system-and-site method and from the sibling Backup Recovery Testing's component-level restoration method. All three are tracked jointly on the reasoning the outcome's NIST Control Mapping CP-4 (partial) sub-bullet states. Its purpose is the graduated, cheap-to-expensive exercise pattern NIST SP 800-84 describes, which the Response domain already applies to the IRP through Incident Response Plan Testing and Exercises' Tabletop Exercise Planning and Facilitation. Here it means a discussion-based rehearsal run often and at low cost, both ahead of and between cycles of the full-scale exercise's expensive annual run.
 
-The scenario is worked against the CP itself rather than against any one system, testing who holds the authority to declare activation, the order in which systems and sites are brought back, and the handoffs and communication paths between the roles that would carry each step, all of which a full-scale exercise also tests but only once a year and only after the harder mechanical failures have already consumed the room's attention.
+The scenario is worked against the CP itself rather than against any one system. It tests who holds the authority to declare activation, the order in which systems and sites are brought back, and the handoffs and communication paths between the roles that would carry each step. A full-scale exercise also tests all of these, but only once a year and only after the harder mechanical failures have already consumed the room's attention.
 
-CP-4(1) is not claimed here, Full-Scale Disaster Recovery/Failover Exercise already holding it in full for coordinating testing with the owners of related plans; inviting those owners into this activity's scenario is good practice but is not a second claim on an enhancement already fully held. A control-system segment is walked through in discussion form on the same basis the full-scale exercise reserves for it, which for this activity is not an exception but the whole of its method.
+CP-4(1) is not claimed here, because Full-Scale Disaster Recovery/Failover Exercise already holds it in full for coordinating testing with the owners of related plans. Inviting those owners into this activity's scenario is good practice, but it is not a second claim on an enhancement already fully held. A control-system segment is walked through in discussion form on the same basis the full-scale exercise reserves for it. For this activity, that is not an exception but the whole of its method.
 
 #### RC-3.3.3: DR Exercise Findings Remediation and Plan Update
 
@@ -1027,11 +1027,11 @@ CP-4(1) is not claimed here, Full-Scale Disaster Recovery/Failover Exercise alre
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the review-and-corrective-action clause of the outcome's CP-4 (partial) mapping, which obliges the program not merely to test but to review the results and initiate corrective action, and an exercise report filed without owned items satisfies the first half of that obligation and none of the second.
+**Supplemental Guidance:** This activity carries the review-and-corrective-action clause of the outcome's CP-4 (partial) mapping. That clause obliges the program not merely to test but to review the results and initiate corrective action. An exercise report filed without owned items satisfies the first half of that obligation and none of the second.
 
-The Response domain runs a structurally similar loop in Exercise Findings and Plan Update Tracking, and the two are kept apart because they run over different exercises, feed different plans, and are closed by different owners; merging them would put recovery defects in front of a response team with no authority to fix them.
+The Response domain runs a structurally similar loop in Exercise Findings and Plan Update Tracking. The two are kept apart because they run over different exercises, feed different plans, and are closed by different owners. Merging them would put recovery defects in front of a response team with no authority to fix them.
 
-Findings route by what they change rather than all into the CP: a missed objective goes to RTO/RPO Validation against Actual Recovery Test Results, a site or circuit deficiency to Alternate Site and Telecommunications Readiness, and a broken restoration step to Backup Recovery Testing's procedures. The cadence is event-driven on each exercise rather than annual, since the useful deadline is the next exercise and a finding that survives to meet itself again has become a program characteristic.
+Findings route by what they change rather than all into the CP. A missed objective goes to RTO/RPO Validation against Actual Recovery Test Results, a site or circuit deficiency to Alternate Site and Telecommunications Readiness, and a broken restoration step to Backup Recovery Testing's procedures. The cadence is event-driven on each exercise rather than annual, since the useful deadline is the next exercise. A finding that survives to meet itself again has become a program characteristic.
 
 ### RC-3.4: Alternate Site and Telecommunications Readiness
 
@@ -1094,11 +1094,11 @@ Findings route by what they change rather than all into the CP: a missed objecti
 
 **Supplemental Guidance:** This activity carries the outcome's CP-6, CP-6(1), CP-6(2), CP-6(3), CP-7, CP-7(1), CP-7(2), CP-7(3), and CP-7(4) mappings and the processing and environmental portion of its CP-2(2) mapping. Separation is a shared-failure-domain question rather than a mileage figure, and the domains that matter are the power grid, the flood plain, the carrier's regional footprint, the cloud provider's control plane, and the administrative credentials that reach both sites.
 
-How ready the site is kept is the decision the whole activity turns on, because a cold site cannot meet a short recovery time objective and pairing one with an aggressive figure is the most common internal contradiction in a contingency plan; where the two disagree, one of them is wrong and the disagreement belongs in front of the AO rather than in the plan.
+How ready the site is kept is the decision the whole activity turns on. A cold site cannot meet a short recovery time objective, and pairing one with an aggressive figure is the most common internal contradiction in a contingency plan. Where the two disagree, one of them is wrong and the disagreement belongs in front of the AO rather than in the plan.
 
 The accessibility analysis is about people as much as equipment, since the event that closes the primary facility often closes the roads to the alternate at the same time, and the mitigation is usually a staffing arrangement rather than an engineering one.
 
-Preparation for use extends to the things nobody inventories: workstation images carrying the mission applications, licenses not bound to primary-site hostnames, and credentials that resolve when the primary identity platform is the thing that is down.
+Preparation for use extends to the things nobody inventories. These include workstation images carrying the mission applications, licenses not bound to primary-site hostnames, and credentials that resolve when the primary identity platform is the thing that is down.
 
 #### RC-3.4.2: Alternate Telecommunications Service Agreement and Redundancy
 
@@ -1118,13 +1118,13 @@ Preparation for use extends to the things nobody inventories: workstation images
 
 **Time Estimation:** Long-term (6+ months)
 
-**Supplemental Guidance:** This activity carries the outcome's CP-8, CP-8(1), CP-8(2), CP-8(3), CP-8(4), and CP-8(5) mappings and the telecommunications portion of its CP-2(2) mapping. Diversity purchased is not diversity delivered, and the finding waiting in most programs is that two contracted carriers resell capacity on one fiber, or that both circuits enter the building through a single conduit, so the separation is verified against circuit path and facility records rather than against the order form and is re-verified after any provider merger or grooming change.
+**Supplemental Guidance:** This activity carries the outcome's CP-8, CP-8(1), CP-8(2), CP-8(3), CP-8(4), and CP-8(5) mappings and the telecommunications portion of its CP-2(2) mapping. Diversity purchased is not diversity delivered, and the finding waiting in most programs is that two contracted carriers resell capacity on one fiber, or that both circuits enter the building through a single conduit. Therefore, the separation is verified against circuit path and facility records rather than against the order form, and it is re-verified after any provider merger or grooming change.
 
 Priority-of-service provisions have to exist in the contract before the event rather than be requested during it, and a program eligible for a national priority telecommunications assignment enrolls in advance, since the queue forms exactly when the service is needed.
 
-The failover test is what separates a redundant path from a second invoice: an alternate circuit never carrying production traffic is untested at the routing, the firewall policy, and the bandwidth at once.
+The failover test is what separates a redundant path from a second invoice, because an alternate circuit that never carries production traffic is untested at the routing, the firewall policy, and the bandwidth all at once.
 
-In an air-gapped enclave the obligation applies to the transport between the primary and alternate facilities rather than to a commercial carrier service, and where no such transport exists the alternate path is physical movement of media under the Data domain's Media Protection Policy and Procedures, with the achievable recovery point bounded by that courier schedule.
+In an air-gapped enclave, the obligation applies to the transport between the primary and alternate facilities rather than to a commercial carrier service. Where no such transport exists, the alternate path is physical movement of media under the Data domain's Media Protection Policy and Procedures, with the achievable recovery point bounded by that courier schedule.
 
 ### RC-3.5: Manual/Fail-Safe Operational Fallback Readiness
 
@@ -1170,11 +1170,11 @@ In an air-gapped enclave the obligation applies to the transport between the pri
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the documentation half of the outcome's CP-2(5) (full) mapping. Reconciliation on return is the step most often omitted and the one that decides whether the outage leaves a data-integrity problem behind it, because a week of hand-recorded transactions that never rejoin the system of record is a reconstruction project rather than a recovery.
+**Supplemental Guidance:** This activity carries the documentation half of the outcome's CP-2(5) (full) mapping. Reconciliation on return is the step most often omitted, and it decides whether the outage leaves a data-integrity problem behind it. A week of hand-recorded transactions that never rejoin the system of record is a reconstruction project rather than a recovery.
 
 Each procedure states how long its mode can be sustained, since staffing a manual process for one shift and for three weeks are different commitments and only the first is usually what anyone imagined.
 
-The procedure is authored by the people who perform the work rather than by a continuity team writing about them, and it is held in a form reachable while the systems are down: a procedure that exists only in the wiki the outage took offline does not exist. Where the process is a physical one, the degraded mode is defined jointly with the operations authority, on the same allocation the sibling capability's OT Backup Restoration Coordination with Plant Operations makes.
+The procedure is authored by the people who perform the work rather than by a continuity team writing about them. It is held in a form reachable while the systems are down, since a procedure that exists only in the wiki the outage took offline does not exist. Where the process is a physical one, the degraded mode is defined jointly with the operations authority, on the same allocation the sibling capability's OT Backup Restoration Coordination with Plant Operations makes.
 
 #### RC-3.5.2: Fail-Safe/Degraded-Mode Operational Training and Drills
 
@@ -1194,9 +1194,9 @@ The procedure is authored by the people who perform the work rather than by a co
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's CP-3 (full) and CP-3(1) (full) mappings. The timing element is the part programs quietly drop: training is owed within a defined period of someone assuming the role, not at whenever the annual cycle next comes around, and a contingency role filled in March by a person trained in the following January is unfilled for ten months.
+**Supplemental Guidance:** This activity carries the outcome's CP-3 (full) and CP-3(1) (full) mappings. The timing element is the part programs quietly drop, since training is owed within a defined period of someone assuming the role, not whenever the annual cycle next comes around. A contingency role filled in March by a person trained the following January is unfilled for ten months.
 
-The drill is what distinguishes this from a briefing, and its scenarios are drawn from the disruptions the program has actually seen or credibly faces rather than from the ones easiest to stage. Training content is reviewed after each drill and after any real activation, so that what is taught tracks what the procedure now says.
+The drill is what distinguishes this from a briefing. Its scenarios are drawn from the disruptions the program has actually seen or credibly faces rather than from the ones easiest to stage. Training content is reviewed after each drill and after any real activation, so that what is taught tracks what the procedure now says.
 
 In a control-system environment the drill runs under the operations authority inside an agreed window or on a simulator, the same constraint the domain applies to live containment and to OT restoration.
 
@@ -1218,11 +1218,11 @@ In a control-system environment the drill runs under the operations authority in
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the activation half of the outcome's CP-2(5) (full) mapping. Criteria are written as conditions someone can observe, an outage exceeding a stated duration or a system returning results that fail a stated sanity check, rather than as judgments about severity, because a threshold expressed as a judgment is argued about during the event it was meant to resolve.
+**Supplemental Guidance:** This activity carries the activation half of the outcome's CP-2(5) (full) mapping. Criteria are written as conditions someone can observe rather than as judgments about severity. For example, a criterion might be an outage exceeding a stated duration, or a system returning results that fail a stated sanity check. A threshold expressed as a judgment is argued about during the event it was meant to resolve.
 
-Naming the authority to return to normal operations matters more than naming the authority to leave it: the decision to resume automated processing on a system that has just been restored carries the risk of re-entering the fault, and it is the decision most likely to be made by default when the pressure to look recovered is highest.
+Naming the authority to return to normal operations matters more than naming the authority to leave it. The decision to resume automated processing on a system that has just been restored carries the risk of re-entering the fault, and it is also the decision most likely to be made by default when the pressure to look recovered is highest.
 
-Where the trigger is a security incident, this activity states which of the Response domain's severity levels invoke a fallback rather than defining a second declaration path beside that domain's, and where the process is a physical one, the authority sits with the operations authority accountable for it, the allocation Human-in-the-Loop Containment and OT Backup Restoration Coordination with Plant Operations both record.
+Where the trigger is a security incident, this activity states which of the Response domain's severity levels invoke a fallback rather than defining a second declaration path beside that domain's. Where the process is a physical one, the authority sits with the operations authority accountable for it. That is the allocation Human-in-the-Loop Containment and OT Backup Restoration Coordination with Plant Operations both record.
 
 ## RC-4: Contingency Planning
 
@@ -1274,11 +1274,11 @@ A determination nobody can find during an outage was not really made. The three 
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the plan-development clauses of the outcome's CP-2 (full) mapping, CP-2a.1, CP-2a.2, CP-2a.4, and CP-2a.5 together with CP-2c and CP-2h, and its CP-2(1), CP-2(6), CP-2(7), CP-2(8), CP-7(6), and CP-10 (full) mappings, plus the procedures half of its CP-1 (partial) mapping. CP-2a.3 and CP-2a.6 are carried by the sibling Contingency Roster and Contact Information and Contingency Information Sharing and Disclosure Procedures activities rather than by this one. Marking, storage, and access restriction appear in the Description rather than being assumed because CP-2h is an obligation in its own right and this is a document worth obtaining: it names where the standby sits, how long the mission can run degraded, which assets are critical, and which systems come back first.
+**Supplemental Guidance:** This activity carries the plan-development clauses of the outcome's CP-2 (full) mapping, namely CP-2a.1, CP-2a.2, CP-2a.4, and CP-2a.5 together with CP-2c and CP-2h. It also carries the outcome's CP-2(1), CP-2(6), CP-2(7), CP-2(8), CP-7(6), and CP-10 (full) mappings, plus the procedures half of its CP-1 (partial) mapping. CP-2a.3 and CP-2a.6 are carried by the sibling Contingency Roster and Contact Information and Contingency Information Sharing and Disclosure Procedures activities rather than by this one. Marking, storage, and access restriction appear in the Description rather than being assumed, because CP-2h is an obligation in its own right. This is a document worth obtaining, since it names where the standby sits, how long the mission can run degraded, which assets are critical, and which systems come back first.
 
-Coordination under CP-2(1) happens while the plan is being written rather than after it is issued, and the elements to bring in are the ones whose own plans a real event would activate alongside this one, the incident response plan owner, the organization's continuity of operations and occupant emergency plans, the alternate site operator, the plant operations authority for any control-system segment, and the external service providers CP-2(7) covers.
+Coordination under CP-2(1) happens while the plan is being written rather than after it is issued. The elements to bring in are the ones whose own plans a real event would activate alongside this one. These are the incident response plan owner, the organization's continuity of operations and occupant emergency plans, the alternate site operator, the plant operations authority for any control-system segment, and the external service providers CP-2(7) covers.
 
-The restoration priority and sequence that CP-10 turns on is the element most often left implicit, and it is a mission decision rather than an engineering one: settle the order with the mission owners in advance, since every owner believes their system is first and that argument is unwinnable while the outage is running. The One-Time issuance produced here is thereafter kept current by CP Periodic Review and Revision.
+The restoration priority and sequence that CP-10 turns on is the element most often left implicit, and it is a mission decision rather than an engineering one. Settle the order with the mission owners in advance, since every owner believes their system is first and that argument is unwinnable while the outage is running. The One-Time issuance produced here is thereafter kept current by CP Periodic Review and Revision.
 
 #### RC-4.1.2: CP Review and Approval
 
@@ -1300,9 +1300,9 @@ The restoration priority and sequence that CP-10 turns on is the element most of
 
 **Supplemental Guidance:** This activity carries CP-2a.7 and CP-2b of the outcome's mapping and the dissemination clause of its CP-1 (partial) mapping. Distribution shares the activity with approval because the two fail separately, and programs that would never skip the approval routinely stop there.
 
-The CP's distribution list also reaches further than most: the alternate site operator, the telecommunications provider, and the plant operations authority all hold roles in it, and each needs the portion naming them, extracted and marked appropriately rather than withheld because the whole document cannot be released to them.
+The CP's distribution list also reaches further than most. The alternate site operator, the telecommunications provider, and the plant operations authority all hold roles in it, and each needs the portion naming them, extracted and marked appropriately rather than withheld because the whole document cannot be released to them.
 
-Copies have to be reachable while the systems are down, the same constraint Manual Operational Procedure Documentation records for its procedures and the one an intranet-only distribution quietly fails. Approval also fixes the review frequency CP-2d requires, and CP Periodic Review and Revision runs on that cadence rather than choosing one of its own.
+Copies have to be reachable while the systems are down. This is the same constraint Manual Operational Procedure Documentation records for its procedures, and it is the one an intranet-only distribution quietly fails. Approval also fixes the review frequency CP-2d requires, and CP Periodic Review and Revision runs on that cadence rather than choosing one of its own.
 
 #### RC-4.1.3: CP Periodic Review and Revision
 
@@ -1324,9 +1324,9 @@ Copies have to be reachable while the systems are down, the same constraint Manu
 
 **Supplemental Guidance:** This activity carries CP-2d through CP-2g of the outcome's mapping and the review clause of its CP-1 (partial) mapping, and it supersedes the One-Time issuance CP Development and Authoring produced. CP-2f is the clause most often dropped, since a plan revised without telling the holders of the previous version leaves stale copies in circulation at exactly the sites and providers least able to notice that a newer one exists.
 
-CP-2g routes what was learned back into contingency testing and training rather than only into the plan text, so a finding that a procedure could not be followed belongs in Recovery Testing Strategy's next sample and in the scenarios Fail-Safe/Degraded-Mode Operational Training and Drills runs, not only in a revised paragraph.
+CP-2g routes what was learned back into contingency testing and training rather than only into the plan text. Thus, a finding that a procedure could not be followed belongs in Recovery Testing Strategy's next sample and in the scenarios Fail-Safe/Degraded-Mode Operational Training and Drills runs, not only in a revised paragraph.
 
-Annual review is the floor and is rarely what actually triggers a revision: DR Exercise Findings Remediation and Plan Update, RTO/RPO Validation against Actual Recovery Test Results, and the procedure defects Recovery Procedure Validation raises all aim tracked items at named plan sections, and a system that has just entered the coverage baseline carries no restoration priority until someone revises the plan to give it one.
+Annual review is the floor and is rarely what actually triggers a revision. DR Exercise Findings Remediation and Plan Update, RTO/RPO Validation against Actual Recovery Test Results, and the procedure defects Recovery Procedure Validation raises all aim tracked items at named plan sections. Additionally, a system that has just entered the coverage baseline carries no restoration priority until someone revises the plan to give it one.
 
 #### RC-4.1.4: Contingency Roster and Contact Information
 
@@ -1346,7 +1346,7 @@ Annual review is the floor and is rarely what actually triggers a revision: DR E
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the CP-2a.3 clause of the outcome's CP-2 (full) mapping, a determination no sibling outcome in this domain was positioned to make: Fail-Safe/Degraded-Mode Operational Training and Drills trains people who hold a contingency role and Fallback Trigger Criteria and Activation Authority Definition names the role authorized to declare and end a fallback, but neither activity names who actually fills either role, which is the gap this one closes.
+**Supplemental Guidance:** This activity carries the CP-2a.3 clause of the outcome's CP-2 (full) mapping, a determination no sibling outcome in this domain was positioned to make. Fail-Safe/Degraded-Mode Operational Training and Drills trains people who hold a contingency role, and Fallback Trigger Criteria and Activation Authority Definition names the role authorized to declare and end a fallback. However, neither activity names who actually fills either role, which is the gap this one closes.
 
 Contact information is kept reachable the same way Manual Operational Procedure Documentation's procedures are, since a roster that resolves only through the identity platform a disruption may have just taken down is a roster the program does not actually have.
 
@@ -1370,8 +1370,8 @@ Name a backup for every role the roster carries, the same single-point-of-failur
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the CP-2a.6 clause of the outcome's CP-2 (full) mapping, made with program counsel and the PSO on the same reasoning the Response domain's Compliance and Legal Requirements activity records for evidence disclosure: what may be told to an external party is a classification and legal determination before it is a communications one.
+**Supplemental Guidance:** This activity carries the CP-2a.6 clause of the outcome's CP-2 (full) mapping. The determination is made with program counsel and the PSO, on the same reasoning the Response domain's Compliance and Legal Requirements activity records for evidence disclosure. What may be told to an external party is a classification and legal determination before it is a communications one.
 
-It is distinct from the coordination CP-2(1), CP-2(6), and CP-2(7) already claim under CP Development and Authoring, which negotiate the agreements and coordinate the plan's own development with related plan owners and providers; what this activity adds is the disclosure boundary for the plan's content and for disruption-specific information once an event is underway, not the existence of the relationship itself.
+It is distinct from the coordination CP-2(1), CP-2(6), and CP-2(7) already claim under CP Development and Authoring, which negotiate the agreements and coordinate the plan's own development with related plan owners and providers. What this activity adds is the disclosure boundary for the plan's content and for disruption-specific information once an event is underway. It does not address the existence of the relationship itself.
 
-Where the disruption is also a reportable security incident, this activity states which of the Response domain's external notification procedures governs rather than creating a second disclosure path beside the IRP's, the same deference Fallback Trigger Criteria and Activation Authority Definition records for a security-triggered fallback.
+Where the disruption is also a reportable security incident, this activity states which of the Response domain's external notification procedures governs rather than creating a second disclosure path beside the IRP's. This is the same deference Fallback Trigger Criteria and Activation Authority Definition records for a security-triggered fallback.

@@ -51,11 +51,11 @@ Before any baseline, monitoring, or protective control can be applied to an asse
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This record is the authoritative inventory that carries the outcome's CM-8 (partial) and CM-8(1) (partial) obligations and that downstream Device and Infrastructure capabilities read from; CM-8(1) lands here because the record is written and cleared as assets are installed, changed, and removed rather than rebuilt from a later discovery pass. Asset Discovery feeds it newly found assets, and Passive Discovery-to-Inventory Reconciliation (OT/Legacy Passive Protocol-Aware Discovery) reconciles OT and legacy assets into this same record rather than a separate one.
+**Supplemental Guidance:** This record is the authoritative inventory that carries the outcome's CM-8 (partial) and CM-8(1) (partial) obligations, and downstream Device and Infrastructure capabilities read from it. CM-8(1) lands here because the record is written and cleared as assets are installed, changed, and removed, rather than rebuilt from a later discovery pass. Asset Discovery feeds it newly found assets. Passive Discovery-to-Inventory Reconciliation (OT/Legacy Passive Protocol-Aware Discovery) reconciles OT and legacy assets into this same record rather than a separate one.
 
-It is not tagged Automate because it is the inventory record itself rather than a discovery or enforcement mechanism; the automation that keeps it current lives in Asset Discovery and the passive-discovery activities that feed it.
+It is not tagged Automate because it is the inventory record itself rather than a discovery or enforcement mechanism, while the automation that keeps it current lives in Asset Discovery and the passive-discovery activities that feed it.
 
-Level of Effort is High rather than Moderate because a single authoritative record spanning cloud, on-premises, and platform-service estates is a build across multiple systems and owning teams, commonly requiring a CMDB or asset-inventory platform and custom integration to each source of record, which is a materially heavier undertaking than the reporting layer its Asset Inventory Dashboard sibling adds on top of it.
+Level of Effort is High rather than Moderate because a single authoritative record spanning cloud, on-premises, and platform-service estates is a build across multiple systems and owning teams. It commonly requires a CMDB or asset-inventory platform and custom integration to each source of record. That is a materially heavier undertaking than the reporting layer its Asset Inventory Dashboard sibling adds on top of it.
 
 #### DI-1.1.2: Asset Discovery
 
@@ -75,11 +75,11 @@ Level of Effort is High rather than Moderate because a single authoritative reco
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** Active scanning, agent reporting, and provider-API discovery are the automated discovery the outcome's CM-8(3) (partial) mapping rests on, hence the Automate tag; the unmanaged and unauthorized devices they surface flow into Asset Inventory Record.
+**Supplemental Guidance:** Active scanning, agent reporting, and provider-API discovery are the automated discovery the outcome's CM-8(3) (partial) mapping rests on, hence the Automate tag. The unmanaged and unauthorized devices they surface flow into Asset Inventory Record.
 
-The same mechanisms carry the outcome's CM-8(2) (partial) mapping, since running continuously against the whole reachable estate is what keeps the inventory's currency, completeness, and accuracy a property of the tooling rather than of how recently someone last audited it by hand.
+The same mechanisms carry the outcome's CM-8(2) (partial) mapping. Because they run continuously against the whole reachable estate, the inventory's currency, completeness, and accuracy become a property of the tooling rather than of how recently someone last audited it by hand.
 
-Network scanning alone is insufficient for a cloud or hybrid estate and should not be planned as though it were: a managed platform service has no scannable host, a serverless function has no persistent address, and a container or autoscaled instance can be created and destroyed between two passes of any scan interval short enough to be operationally tolerable, so the provider's own resource-inventory API and its resource-creation event stream are the only mechanisms that see those asset classes at all. Its reliance on active probing is precisely why OT and legacy assets, which cannot safely tolerate it, are covered instead by OT/Legacy Passive Protocol-Aware Discovery.
+Network scanning alone is insufficient for a cloud or hybrid estate and should not be planned as though it were. A managed platform service has no scannable host, and a serverless function has no persistent address. A container or autoscaled instance can be created and destroyed between two passes of any scan interval short enough to be operationally tolerable. Thus, the provider's own resource-inventory API and its resource-creation event stream are the only mechanisms that see those asset classes at all. This reliance on active probing is precisely why OT and legacy assets, which cannot safely tolerate it, are covered instead by OT/Legacy Passive Protocol-Aware Discovery.
 
 #### DI-1.1.3: Unsanctioned Cloud Account and Landing-Zone Bypass Detection
 
@@ -99,13 +99,13 @@ Network scanning alone is insufficient for a cloud or hybrid estate and should n
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the cloud slice of the outcome's CM-8(3) (partial) mapping and is the cloud analogue of the rogue-device detection the program already performs for physical hardware through Unapproved Service Detection (Unapproved Service Usage Monitoring and Alerting, Configuration Policy Orchestration) and Rogue Device Detection and Quarantine (Network Access Control (NAC/802.1X), Network and Environment): an account nobody enrolled is an unauthorized component in exactly CM-8(3)'s sense, and it is invisible to Asset Discovery precisely because that activity queries the accounts the program knows about.
+**Supplemental Guidance:** This activity carries the cloud slice of the outcome's CM-8(3) (partial) mapping. It is the cloud analogue of the rogue-device detection the program already performs for physical hardware through Unapproved Service Detection (Unapproved Service Usage Monitoring and Alerting, Configuration Policy Orchestration) and Rogue Device Detection and Quarantine (Network Access Control (NAC/802.1X), Network and Environment). An account nobody enrolled is an unauthorized component in exactly CM-8(3)'s sense. It is also invisible to Asset Discovery, precisely because that activity queries the accounts the program knows about.
 
 It is tagged Automate because the detection is a tool-driven reconciliation of the cloud provider's organization, tenant, or billing hierarchy against the enrolled-account register, replacing a manual account census.
 
-The authoritative list it reconciles against is the set of accounts, subscriptions, and projects Cloud Landing Zones (Secure Configurations, Baseline Configuration Standards) governs, which is why an unsanctioned account is defined here as one outside that scaffolding rather than one merely absent from a spreadsheet; the organization-level or billing-level view the reconciliation depends on has to be secured early, because a subscription created outside the program's tenant entirely is reachable only through procurement and expense records rather than through any API.
+The authoritative list it reconciles against is the set of accounts, subscriptions, and projects Cloud Landing Zones (Secure Configurations, Baseline Configuration Standards) governs. That is why an unsanctioned account is defined here as one outside that scaffolding rather than one merely absent from a spreadsheet. The organization-level or billing-level view the reconciliation depends on has to be secured early. A subscription created outside the program's tenant entirely is reachable only through procurement and expense records rather than through any API.
 
-Findings are dispositioned by bringing the account under landing-zone governance and enrolling its resources into Asset Inventory Record, or, where the footprint should never have existed, by driving it into Secure Decommissioning Procedures (Resource Decommissioning Governance, Asset Lifecycle).
+Findings are dispositioned by bringing the account under landing-zone governance and enrolling its resources into Asset Inventory Record. Where the footprint should never have existed, the account is instead driven into Secure Decommissioning Procedures (Resource Decommissioning Governance, Asset Lifecycle).
 
 #### DI-1.1.4: Asset Inventory Dashboard
 
@@ -125,11 +125,11 @@ Findings are dispositioned by bringing the account under landing-zone governance
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** It is tagged Visualize as a dashboard that surfaces inventory posture in a consumable form, drawing on the assets recorded by Asset Inventory Record, the unmanaged devices flagged by Asset Discovery, and the OT coverage proven by Discovery Coverage Validation Across OT Segments/Conduits rather than computing any of that itself.
+**Supplemental Guidance:** It is tagged Visualize as a dashboard that surfaces inventory posture in a consumable form. It draws on the assets recorded by Asset Inventory Record, the unmanaged devices flagged by Asset Discovery, and the OT coverage proven by Discovery Coverage Validation Across OT Segments/Conduits rather than computing any of that itself.
 
 It is Level 2 because the underlying inventory and discovery obligations are mandatory while the consolidated visualization strengthens rather than establishes ATO posture.
 
-Because it queries records those activities already produce and stands up no collection of its own, its effort, cost, and calendar time sit a tier below Asset Inventory Record's, matching the reporting-layer estimates the configuration-compliance dashboards in Configuration Policy Orchestration carry.
+It queries records those activities already produce and stands up no collection of its own. As a result, its effort, cost, and calendar time sit a tier below Asset Inventory Record's, matching the reporting-layer estimates the configuration-compliance dashboards in Configuration Policy Orchestration carry.
 
 #### DI-1.1.5: Software License and Usage Restriction Tracking
 
@@ -149,7 +149,7 @@ Because it queries records those activities already produce and stands up no col
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's CM-10 (full) mapping. It draws its software list from the asset inventory this outcome maintains rather than from a separate license register, since a license tracker that disagrees with the inventory is tracking a different estate. Open source software has license terms too, and the obligation they impose, attribution and source disclosure among them, is tracked here alongside commercial entitlements.
+**Supplemental Guidance:** This activity carries the outcome's CM-10 (full) mapping. It draws its software list from the asset inventory this outcome maintains rather than from a separate license register, since a license tracker that disagrees with the inventory is tracking a different estate. Open source software has license terms too. The obligations they impose, such as attribution and source disclosure, are tracked here alongside commercial entitlements.
 
 ### DI-1.2: OT/Legacy Passive Protocol-Aware Discovery
 
@@ -190,11 +190,11 @@ Because it queries records those activities already produce and stands up no col
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** Passivity is the entire point: the taps and sensors listen without transmitting, so discovery never introduces the traffic that could disrupt a fragile control system.
+**Supplemental Guidance:** Passivity is the entire point, since the taps and sensors listen without transmitting, so discovery never introduces the traffic that could disrupt a fragile control system.
 
-This deployment is the sensing substrate that Industrial Protocol-Aware Asset Fingerprinting analyzes, and its coverage is what Discovery Coverage Validation Across OT Segments/Conduits later proves complete, with new sensors placed as OT segments and conduits are added or discovered.
+This deployment is the sensing substrate that Industrial Protocol-Aware Asset Fingerprinting analyzes. Its coverage is what Discovery Coverage Validation Across OT Segments/Conduits later proves complete, with new sensors placed as OT segments and conduits are added or discovered.
 
-One-time cost is High rather than Moderate because achieving that coverage means acquiring the protocol-aware monitoring platform and fielding physical tap or SPAN infrastructure at every OT segment and conduit, cabling and rack space included, which is a significant new line item requiring budget approval rather than a modest tool purchase.
+One-time cost is High rather than Moderate because achieving that coverage means acquiring the protocol-aware monitoring platform and fielding physical tap or SPAN infrastructure at every OT segment and conduit, cabling and rack space included. That is a significant new line item requiring budget approval rather than a modest tool purchase.
 
 #### DI-1.2.2: Industrial Protocol-Aware Asset Fingerprinting
 
@@ -214,11 +214,11 @@ One-time cost is High rather than Moderate because achieving that coverage means
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** It is tagged Automate because protocol parsing and pattern-based fingerprinting are performed by the platform, standing in for the manual, probe-based identification that would be unsafe on OT assets; the device records it produces feed Passive Discovery-to-Inventory Reconciliation.
+**Supplemental Guidance:** It is tagged Automate because the platform performs protocol parsing and pattern-based fingerprinting, standing in for the manual, probe-based identification that would be unsafe on OT assets. The device records it produces feed Passive Discovery-to-Inventory Reconciliation.
 
-How much a fingerprint actually recovers is protocol-dependent and should not be planned for uniformly: EtherNet/IP carries a CIP Identity Object that a listener can read vendor, product code, and firmware revision from directly, whereas Modbus carries no device identity beyond an IP address and unit ID and exposes no firmware attribute at all without an active query this passive-only design forbids, with DNP3 falling between the two.
+How much a fingerprint actually recovers depends on the protocol and should not be planned for uniformly. EtherNet/IP carries a CIP Identity Object from which a listener can read vendor, product code, and firmware revision directly. Modbus, on the other hand, carries no device identity beyond an IP address and unit ID. It exposes no firmware attribute at all without an active query, which this passive-only design forbids. DNP3 falls between the two.
 
-Where passive observation cannot establish a device's firmware revision, that attribute is sourced instead from the program's engineering records and vendor maintenance data, or from a safe, selective active-query mode explicitly authorized by OT engineering for the device models that tolerate it, rather than being left blank: Firmware Version and Patch-Level Baseline Tracking (Secure OT/Legacy Device Baselines) and OT Baseline Configuration Drift Detection both depend on the attribute downstream, so an unpopulated firmware field silently disables their comparison rather than merely thinning the record.
+Where passive observation cannot establish a device's firmware revision, that attribute is not left blank. Instead, it is sourced from the program's engineering records and vendor maintenance data, or from a safe, selective active-query mode that OT engineering explicitly authorizes for the device models that tolerate it. Firmware Version and Patch-Level Baseline Tracking (Secure OT/Legacy Device Baselines) and OT Baseline Configuration Drift Detection both depend on the attribute downstream. Thus, an unpopulated firmware field silently disables their comparison rather than merely thinning the record.
 
 Recurring cost is Moderate because protocol-aware OT monitoring platforms typically carry an ongoing subscription distinct from their initial deployment.
 
@@ -240,7 +240,7 @@ Recurring cost is Moderate because protocol-aware OT monitoring platforms typica
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity is where the outcome's CM-8 (partial) and CM-8(3) (partial) contributions land in the shared inventory: matching fingerprinted assets to Asset Inventory Record records satisfies the OT share of the component inventory, and flagging observed-but-unrecorded devices as unmanaged is the OT-side unauthorized-component detection. Automated matching and flagging stand in for the manual cross-referencing of discovered devices against the inventory of record, hence the Automate tag.
+**Supplemental Guidance:** This activity is where the outcome's CM-8 (partial) and CM-8(3) (partial) contributions land in the shared inventory. Matching fingerprinted assets to Asset Inventory Record records satisfies the OT share of the component inventory. Flagging observed-but-unrecorded devices as unmanaged is the OT-side unauthorized-component detection. Automated matching and flagging stand in for the manual cross-referencing of discovered devices against the inventory of record, hence the Automate tag.
 
 #### DI-1.2.4: Discovery Coverage Validation Across OT Segments/Conduits
 
@@ -260,7 +260,7 @@ Recurring cost is Moderate because protocol-aware OT monitoring platforms typica
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** The Automate tag reflects a tool-driven check that compares the OT topology of record against observed sensor telemetry and flags unmonitored segments, replacing the manual, segment-by-segment audit that would otherwise be needed to prove coverage; the gaps it surfaces drive additional Passive Sensor/Tap Deployment. Establishing the ground-truth topology it validates against remains OT-engineering work, but the coverage comparison itself is the automated assurance this activity delivers.
+**Supplemental Guidance:** The Automate tag reflects a tool-driven check that compares the OT topology of record against observed sensor telemetry and flags unmonitored segments. It replaces the manual, segment-by-segment audit that would otherwise be needed to prove coverage, and the gaps it surfaces drive additional Passive Sensor/Tap Deployment. Establishing the ground-truth topology it validates against remains OT-engineering work. However, the coverage comparison itself is the automated assurance this activity delivers.
 
 ### DI-1.3: Resource Tagging and Ownership Strategy
 
@@ -300,7 +300,7 @@ Recurring cost is Moderate because protocol-aware OT monitoring platforms typica
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity organizes the same inventory the sibling discovery outcomes populate; it supports the outcome's CM-8(4) accountability mapping by giving owners and tags a coherent grouping to attach to, but does not itself carry that obligation, which is why it is Level 2 while the Tagging Framework and Tagging Enforcement that establish and sustain the accountability information are mandatory. The organizing scheme is revisited as environments, business units, and system boundaries change.
+**Supplemental Guidance:** This activity organizes the same inventory the sibling discovery outcomes populate. It supports the outcome's CM-8(4) accountability mapping by giving owners and tags a coherent grouping to attach to, but it does not itself carry that obligation. That is why it is Level 2, while the Tagging Framework and Tagging Enforcement that establish and sustain the accountability information are mandatory. The organizing scheme is revisited as environments, business units, and system boundaries change.
 
 #### DI-1.3.2: Tagging Framework
 
@@ -320,11 +320,11 @@ Recurring cost is Moderate because protocol-aware OT monitoring platforms typica
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity defines the owner tag that carries the outcome's CM-8(4) accountability-information obligation, alongside the environment, data-classification, mission-impact criticality, system-boundary, and end-of-life and end-of-support date tags that give downstream controls their asset context; Tagging Enforcement then keeps those tags applied and current.
+**Supplemental Guidance:** This activity defines the owner tag that carries the outcome's CM-8(4) accountability-information obligation. Alongside it sit the environment, data-classification, mission-impact criticality, system-boundary, and end-of-life and end-of-support date tags that give downstream controls their asset context. Tagging Enforcement then keeps those tags applied and current.
 
-The criticality tier is required rather than optional because it is the only place the program records, per asset, how much a compromise of that asset would cost the mission, and several downstream controls read it: it is the declared source of the asset-criticality input in Risk-Based Prioritization Criteria (Vulnerability and Patch Management), so a tier assigned loosely here quietly mis-ranks every vulnerability finding on that asset. Define the tier values against the program's own mission-impact language rather than inventing a parallel scale, so a tag value and a categorization statement mean the same thing.
+The criticality tier is required rather than optional because it is the only place the program records, per asset, how much a compromise of that asset would cost the mission. Several downstream controls read it. Specifically, it is the declared source of the asset-criticality input in Risk-Based Prioritization Criteria (Vulnerability and Patch Management), so a tier assigned loosely here quietly mis-ranks every vulnerability finding on that asset. Define the tier values against the program's own mission-impact language rather than inventing a parallel scale, so a tag value and a categorization statement mean the same thing.
 
-The end-of-life and end-of-support dates are required on the same reasoning: they are the only per-asset record of when the vendor stops shipping security fixes for that hardware model, operating-system release, or platform version, and they are the input End-of-Life and End-of-Support Refresh Planning (Resource Decommissioning Governance, Asset Lifecycle) forecasts against, so an asset left with the field blank is invisible to that forecast rather than merely under-described.
+The end-of-life and end-of-support dates are required for the same reason. They are the only per-asset record of when the vendor stops shipping security fixes for that hardware model, operating-system release, or platform version. They are also the input End-of-Life and End-of-Support Refresh Planning (Resource Decommissioning Governance, Asset Lifecycle) forecasts against, so an asset with the field left blank is invisible to that forecast rather than merely under-described.
 
 Record the two dates separately where the vendor publishes them separately, since a product that has stopped being sold is a different problem from one that has stopped receiving patches. The taxonomy is revised as classification schemes and required-tag needs evolve.
 
@@ -346,11 +346,11 @@ Record the two dates separately where the vendor publishes them separately, sinc
 
 **Time Estimation:** Long-term (6+ months)
 
-**Supplemental Guidance:** The Automate tag reflects tool-driven tag validation and enforcement standing in for the manual auditing of tag presence and currency; this is what keeps the CM-8(4) accountability information the Tagging Framework defines from decaying, sustaining the outcome's full satisfaction of that enhancement over time.
+**Supplemental Guidance:** The Automate tag reflects tool-driven tag validation and enforcement standing in for the manual auditing of tag presence and currency. This is what keeps the CM-8(4) accountability information the Tagging Framework defines from decaying, sustaining the outcome's full satisfaction of that enhancement over time.
 
-Time Estimation is Long-term despite the moderate engineering effort because the calendar cost here is organizational rather than technical: enforcement has to be negotiated with every asset-owning team, the existing estate has to be back-tagged before a blocking policy can be turned on without halting legitimate deployments, and the policy is normally rolled out in audit mode first and only then to enforcement, which is a governance change measured in quarters rather than a configuration task.
+Time Estimation is Long-term despite the moderate engineering effort, because the calendar cost here is organizational rather than technical. Enforcement has to be negotiated with every asset-owning team. The existing estate has to be back-tagged before a blocking policy can be turned on without halting legitimate deployments. The policy is also normally rolled out in audit mode first and only then to enforcement, which is a governance change measured in quarters rather than a configuration task.
 
-In cloud environments this is typically native tag policy applied as policy-as-code that blocks or flags non-compliant resources; the OT and legacy assets that cannot carry such tags are the exception, and for them ownership and classification metadata is maintained on the inventory record reconciled by OT/Legacy Passive Protocol-Aware Discovery rather than enforced on the device.
+In cloud environments this is typically native tag policy applied as policy-as-code that blocks or flags non-compliant resources. The OT and legacy assets that cannot carry such tags are the exception. For them, ownership and classification metadata is maintained on the inventory record reconciled by OT/Legacy Passive Protocol-Aware Discovery rather than enforced on the device.
 
 ### DI-1.4: Security Team Visibility
 
@@ -391,7 +391,7 @@ In cloud environments this is typically native tag policy applied as policy-as-c
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity is where the outcome's AC-6(1) (partial) mapping lands, authorizing the security organization's access to the security-relevant inventory, discovery, and tagging information while relying on the Identity domain's access-management and RBAC machinery to enforce the grants rather than defining its own. Least-privilege scoping keeps read and audit access sufficient for monitoring the inventory without conferring administrative control over the tooling, and access is reviewed and re-granted as security-organization roles change.
+**Supplemental Guidance:** This activity is where the outcome's AC-6(1) (partial) mapping lands. It authorizes the security organization's access to the security-relevant inventory, discovery, and tagging information, while relying on the Identity domain's access-management and RBAC machinery to enforce the grants rather than defining its own. Least-privilege scoping keeps read and audit access sufficient for monitoring the inventory without conferring administrative control over the tooling. Access is reviewed and re-granted as security-organization roles change.
 
 #### DI-1.4.2: Operational Security Integration
 
@@ -411,7 +411,7 @@ In cloud environments this is typically native tag policy applied as policy-as-c
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity is the organizational and process interface between Asset Management and the Operate pillar; it does not define its own control but ensures the inventory and tagging data this capability produces reaches the SOC monitoring, vulnerability-management, and incident-response workflows that own their controls in the Operate pillar. It is the integration half of the outcome that AC-6(1) does not reach, which is why the outcome's AC-6(1) mapping is marked partial, and it is Level 2 because the integration strengthens security operations rather than being independently required for ATO the way the access authorization is.
+**Supplemental Guidance:** This activity is the organizational and process interface between Asset Management and the Operate pillar. It does not define its own control. Instead, it ensures the inventory and tagging data this capability produces reaches the SOC monitoring, vulnerability-management, and incident-response workflows that own their controls in the Operate pillar. It is the integration half of the outcome that AC-6(1) does not reach, which is why the outcome's AC-6(1) mapping is marked partial. It is Level 2 because the integration strengthens security operations rather than being independently required for ATO the way the access authorization is.
 
 ## DI-2: Asset Lifecycle
 
@@ -455,9 +455,9 @@ Asset Lifecycle governs an asset from the moment it is provisioned, through ever
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity is where the outcome's CM-6(1) (partial) mapping actually lands, and is tagged Automate because tool-driven provisioning templates and guardrails apply the secure baseline automatically at creation, replacing the manual post-provisioning hardening that would otherwise be required on every new resource.
+**Supplemental Guidance:** This activity is where the outcome's CM-6(1) (partial) mapping actually lands. It is tagged Automate because tool-driven provisioning templates and guardrails apply the secure baseline automatically at creation, replacing the manual post-provisioning hardening that would otherwise be required on every new resource.
 
-The secure defaults it enforces are the design decision documented in the CMP; the continuous verification that those settings do not drift after provisioning is owned by Compute Configuration Monitoring, Storage Configuration Monitoring, and Platform Services and Application Configuration Monitoring (Configuration Policy Orchestration) rather than here.
+The secure defaults it enforces are the design decision documented in the CMP. The continuous verification that those settings do not drift after provisioning is owned by Compute Configuration Monitoring, Storage Configuration Monitoring, and Platform Services and Application Configuration Monitoring (Configuration Policy Orchestration) rather than here.
 
 #### DI-2.1.2: Provisioning Approval Workflows
 
@@ -477,7 +477,7 @@ The secure defaults it enforces are the design decision documented in the CMP; t
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries no independent control citation; it is the human approval gate that confirms Secure-By-Default Provisioning's CM-6(1) secure baseline before a resource is deployed, in the same way Agent Identity Registration (AI Agent Identities, Identity domain) is a governed-provisioning step that relies on the controls around it rather than citing one itself. It is event-driven and Level 2 because the approval is exercised per provisioning request and strengthens the provisioning gate rather than establishing the secure baseline the mandatory Secure-By-Default Provisioning activity provides.
+**Supplemental Guidance:** This activity carries no independent control citation. It is the human approval gate that confirms Secure-By-Default Provisioning's CM-6(1) secure baseline before a resource is deployed. In the same way, Agent Identity Registration (AI Agent Identities, Identity domain) is a governed-provisioning step that relies on the controls around it rather than citing one itself. It is event-driven and Level 2 because the approval is exercised per provisioning request. It strengthens the provisioning gate rather than establishing the secure baseline that the mandatory Secure-By-Default Provisioning activity provides.
 
 ### DI-2.2: Asset Lifecycle Change Control
 
@@ -521,7 +521,7 @@ The secure defaults it enforces are the design decision documented in the CMP; t
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This is where the outcome's CM-3 (partial) base obligation lands: the review, approval, and documentation process that governs changes to provisioned assets, distinct from the coordination and standing oversight the Configuration Control Board holds. It also consumes the impact analysis Change Risk Assessment produces as an input to the approval decision, and is event-driven because approvals are exercised per change request rather than on a fixed cadence.
+**Supplemental Guidance:** This is where the outcome's CM-3 (partial) base obligation lands, namely the review, approval, and documentation process that governs changes to provisioned assets. That process is distinct from the coordination and standing oversight the Configuration Control Board holds. It also consumes the impact analysis Change Risk Assessment produces as an input to the approval decision. It is event-driven because approvals are exercised per change request rather than on a fixed cadence.
 
 #### DI-2.2.2: Change Risk Assessment
 
@@ -541,9 +541,9 @@ The secure defaults it enforces are the design decision documented in the CMP; t
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** The outcome's CM-4 (partial) mapping is the impact analysis performed before a change is implemented, scoped to the program's compute, storage, and platform-service assets and disjoint from the Artificial Intelligence domain's System Prompt Governance, which performs the same analysis over the system prompt as its own asset class; this activity's output is the risk input Change Approval Workflow weighs when approving or disapproving a change, and the asset-level input the Authorization Management capability's Security Impact Analysis (SIA) judges against the authorization as a whole. It is not tagged Automate because the impact analysis is an analytical determination rather than a tool-driven scan or gate, even where dependency-mapping tooling assists it.
+**Supplemental Guidance:** The outcome's CM-4 (partial) mapping is the impact analysis performed before a change is implemented. It is scoped to the program's compute, storage, and platform-service assets and is disjoint from the Artificial Intelligence domain's System Prompt Governance, which performs the same analysis over the system prompt as its own asset class. This activity's output is the risk input Change Approval Workflow weighs when approving or disapproving a change. It is also the asset-level input the Authorization Management capability's Security Impact Analysis (SIA) judges against the authorization as a whole. It is not tagged Automate because the impact analysis is an analytical determination rather than a tool-driven scan or gate, even where dependency-mapping tooling assists it.
 
-Its analysis is a prediction of what a change will do; Pre-Implementation Change Testing and Validation is where that prediction is checked against an actual execution of the change, which is why the CM-4(1) test-environment enhancement sits there rather than here.
+Its analysis is a prediction of what a change will do. Pre-Implementation Change Testing and Validation is where that prediction is checked against an actual execution of the change, which is why the CM-4(1) test-environment enhancement sits there rather than here.
 
 #### DI-2.2.3: Pre-Implementation Change Testing and Validation
 
@@ -563,17 +563,17 @@ Its analysis is a prediction of what a change will do; Pre-Implementation Change
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the whole of the outcome's CM-3(2) (full) mapping and its CM-4(1) (partial) mapping: testing, validating, and documenting a change before the implementation is finalized is CM-3(2) verbatim, and doing so in a separate environment is what CM-4(1) names.
+**Supplemental Guidance:** This activity carries the whole of the outcome's CM-3(2) (full) mapping and its CM-4(1) (partial) mapping. Testing, validating, and documenting a change before the implementation is finalized is CM-3(2) verbatim, and doing so in a separate environment is what CM-4(1) names.
 
-It is the empirical counterpart to Change Risk Assessment's analytical impact determination and the mirror image of Post-Change Configuration Validation, which checks conformance after the change has already reached production; a program that runs only the latter has no mechanism by which a bad change is stopped rather than merely detected.
+It is the empirical counterpart to Change Risk Assessment's analytical impact determination. It is also the mirror image of Post-Change Configuration Validation, which checks conformance after the change has already reached production. A program that runs only the latter has no mechanism by which a bad change is stopped rather than merely detected.
 
-What determines whether the test is worth anything is the fidelity of the environment it runs in, so the staging environment's baseline, patch level, integrations, and security-control configuration are held to the same definitions Baseline Configuration Standards maintains for production rather than allowed to diverge into a convenient approximation.
+The fidelity of the environment the test runs in determines whether the test is worth anything. Therefore, the staging environment's baseline, patch level, integrations, and security-control configuration are held to the same definitions Baseline Configuration Standards maintains for production rather than allowed to diverge into a convenient approximation.
 
-Where a change cannot be meaningfully tested outside production, which is the ordinary case for a singleton platform service or a hardware-dependent configuration, that is recorded as a documented exception in the change record with the compensating verification actually performed, rather than left as a silently skipped step.
+Sometimes a change cannot be meaningfully tested outside production, which is the ordinary case for a singleton platform service or a hardware-dependent configuration. In that case, record it as a documented exception in the change record with the compensating verification actually performed, rather than leaving it as a silently skipped step.
 
-The estimates are the heaviest in this outcome because the deliverable is a maintained non-production environment rather than a workflow: standing one up representative enough to be predictive is an infrastructure build, and keeping it in step with production is an ongoing cost the sibling process activities do not carry.
+The estimates are the heaviest in this outcome because the deliverable is a maintained non-production environment rather than a workflow. Standing one up representative enough to be predictive is an infrastructure build. Keeping it in step with production is an ongoing cost the sibling process activities do not carry.
 
-Security patches and updates do not run through this path: they are tested through Patch Testing, Staged Rollout, and Rollback (Vulnerability and Patch Management, Configuration Policy Orchestration), which handles the volume and cadence of flaw remediation through pilot rings rather than through a per-change staging exercise.
+Security patches and updates do not run through this path. Instead, they are tested through Patch Testing, Staged Rollout, and Rollback (Vulnerability and Patch Management, Configuration Policy Orchestration), which handles the volume and cadence of flaw remediation through pilot rings rather than through a per-change staging exercise.
 
 #### DI-2.2.4: Post-Change Configuration Validation
 
@@ -593,9 +593,9 @@ Security patches and updates do not run through this path: they are tested throu
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity contributes to the outcome's CM-3 (partial) mapping, supplying the documented evidence that a change was implemented as approved which closes out the change record; it deliberately does not carry the outcome's CM-3(2) mapping, which belongs to Pre-Implementation Change Testing and Validation, because this check runs on an asset the change has already reached and so cannot satisfy an enhancement whose requirement is that testing precede finalization.
+**Supplemental Guidance:** This activity contributes to the outcome's CM-3 (partial) mapping. It supplies the documented evidence that a change was implemented as approved, which closes out the change record. It deliberately does not carry the outcome's CM-3(2) mapping, which belongs to Pre-Implementation Change Testing and Validation. This check runs on an asset the change has already reached, so it cannot satisfy an enhancement whose requirement is that testing precede finalization.
 
-It is tagged Automate because tool-driven post-change configuration and compliance validation replaces the manual verification that a change applied correctly and did not drift the asset off its secure baseline; the baseline it validates against is the one Secure-By-Default Provisioning establishes and the Baseline Configuration Standards capability maintains.
+It is tagged Automate because tool-driven post-change configuration and compliance validation replaces the manual verification that a change applied correctly and did not drift the asset off its secure baseline. The baseline it validates against is the one Secure-By-Default Provisioning establishes and the Baseline Configuration Standards capability maintains.
 
 #### DI-2.2.5: Emergency Change Process
 
@@ -615,7 +615,7 @@ It is tagged Automate because tool-driven post-change configuration and complian
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This is the emergency variant of configuration change control, carrying part of the outcome's CM-3 (partial) obligation. It cites the CM-3 base rather than an enhancement because SP 800-53 Rev 5 provides no CM-3 enhancement specific to expedited or after-the-fact emergency changes; the base control's change-control intent, applied with retrospective rather than prior review, is the most precise available citation. The Configuration Control Board's out-of-cycle path is how an emergency change reaches the board's own coordination and oversight clause without waiting on the standing cadence.
+**Supplemental Guidance:** This is the emergency variant of configuration change control, carrying part of the outcome's CM-3 (partial) obligation. It cites the CM-3 base rather than an enhancement because SP 800-53 Rev 5 provides no CM-3 enhancement specific to expedited or after-the-fact emergency changes. The base control's change-control intent, applied with retrospective rather than prior review, is the most precise available citation. The Configuration Control Board's out-of-cycle path is how an emergency change reaches the board's own coordination and oversight clause without waiting on the standing cadence.
 
 The retrospective review it requires reuses the same Change Approval Workflow and Change Risk Assessment steps applied after implementation rather than before.
 
@@ -661,11 +661,11 @@ The retrospective review it requires reuses the same Change Approval Workflow an
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** The outcome's MP-6 (partial) and MP-6(1) (partial) mappings land here: the sanitization action and the review/approve/track/document/verify governance around it.
+**Supplemental Guidance:** The outcome's MP-6 (partial) and MP-6(1) (partial) mappings land here, the first covering the sanitization action and the second the review/approve/track/document/verify governance around it.
 
-This activity is scoped to the logical teardown of compute, storage, and platform-service resources; the reclamation of the retired resource's identities, keys, and network access is executed through the Identity domain's deprovisioning controls, which is why the MP-6 mappings are partial rather than full.
+This activity is scoped to the logical teardown of compute, storage, and platform-service resources. The reclamation of the retired resource's identities, keys, and network access is executed through the Identity domain's deprovisioning controls, which is why the MP-6 mappings are partial rather than full.
 
-It is not tagged Automate because the deliverable is the governed procedure itself rather than a tool-driven enforcement mechanism, even where crypto-erase or automated deprovisioning tooling carries out the sanitization the procedure requires, and it is event-driven because sanitization and reclamation are exercised per retirement rather than on a fixed cadence.
+It is not tagged Automate because the deliverable is the governed procedure itself rather than a tool-driven enforcement mechanism. That holds even where crypto-erase or automated deprovisioning tooling carries out the sanitization the procedure requires. It is event-driven because sanitization and reclamation are exercised per retirement rather than on a fixed cadence.
 
 #### DI-2.3.2: Orphaned Resource Detection
 
@@ -685,11 +685,11 @@ It is not tagged Automate because the deliverable is the governed procedure itse
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity's tool-driven scanning of the inventory for unowned, purposeless, or long-idle resources delivers the outcome's independent CM-8 (partial) mapping, and earns the Automate tag because it replaces the manual audit that would otherwise be needed to find them; the resources it surfaces are recorded and were authorized, distinguishing this detection from the discovery outcomes' CM-8(3) hunt for unrecorded or unauthorized components.
+**Supplemental Guidance:** This activity's tool-driven scanning of the inventory for unowned, purposeless, or long-idle resources delivers the outcome's independent CM-8 (partial) mapping. It earns the Automate tag because it replaces the manual audit that would otherwise be needed to find them. The resources it surfaces are recorded and were authorized, which distinguishes this detection from the discovery outcomes' CM-8(3) hunt for unrecorded or unauthorized components.
 
-Findings are dispositioned by reconciling the resource back to an accountable owner, drawing on the ownership metadata Resource Tagging and Ownership Strategy maintains, or by driving it into Secure Decommissioning Procedures for retirement, closing the loop between detection and decommissioning.
+Findings are dispositioned in one of two ways. The resource is either reconciled back to an accountable owner, drawing on the ownership metadata Resource Tagging and Ownership Strategy maintains, or driven into Secure Decommissioning Procedures for retirement. Either way, the loop between detection and decommissioning is closed.
 
-It is Level 2 because the mandatory inventory obligation is already met by Asset Management, while clearing recorded resources that have outlived their purpose strengthens accountability and reduces attack surface rather than independently gating ATO.
+It is Level 2 because Asset Management already meets the mandatory inventory obligation, while clearing recorded resources that have outlived their purpose strengthens accountability and reduces attack surface rather than independently gating ATO.
 
 #### DI-2.3.3: End-of-Life and End-of-Support Refresh Planning
 
@@ -711,15 +711,15 @@ It is Level 2 because the mandatory inventory obligation is already met by Asset
 
 **Supplemental Guidance:** This activity carries the outcome's SA-22 (partial) mapping and is the framework's only claim on that control.
 
-Its input is the vendor end-of-life and end-of-support date the Tagging Framework (Resource Tagging and Ownership Strategy, Asset Management) requires on every asset, so the forecast is a query against the inventory rather than an annual manual survey, and an asset whose date was never populated is the failure mode to watch for rather than a merely incomplete record.
+Its input is the vendor end-of-life and end-of-support date the Tagging Framework (Resource Tagging and Ownership Strategy, Asset Management) requires on every asset. Thus, the forecast is a query against the inventory rather than an annual manual survey. An asset whose date was never populated is the failure mode to watch for, rather than a merely incomplete record.
 
-The lead time the forecast triggers on is set from how long a refresh actually takes for that asset class rather than from the date itself, since replacing a fielded server, an OT controller, or a platform version the program's applications are written against is a procurement and engineering cycle measured in quarters, and a notice that arrives the month support ends is a notice of a fait accompli.
+The lead time the forecast triggers on is set from how long a refresh actually takes for that asset class rather than from the date itself. Replacing a fielded server, an OT controller, or a platform version the program's applications are written against is a procurement and engineering cycle measured in quarters. A notice that arrives the month support ends is a notice of a fait accompli.
 
-Where a component genuinely must remain in service unsupported, the documented justification and approval this activity produces is what SA-22 requires in place of replacement, and it names the specific offsetting controls applied under Unpatchable/Legacy Asset Compensating Controls (Configuration Policy Orchestration) rather than asserting that the risk is accepted in the abstract.
+Sometimes a component genuinely must remain in service unsupported. In that case, the documented justification and approval this activity produces is what SA-22 requires in place of replacement. That record names the specific offsetting controls applied under Unpatchable/Legacy Asset Compensating Controls (Configuration Policy Orchestration) rather than asserting that the risk is accepted in the abstract.
 
-That makes the two the forward and reverse halves of the same problem: this activity is the forecasting and justification layer that should keep assets from arriving at an unsupported state unplanned, and that outcome is the reactive compensating-control response for the ones that arrive there anyway.
+That makes the two the forward and reverse halves of the same problem. This activity is the forecasting and justification layer that should keep assets from arriving at an unsupported state unplanned. That outcome is the reactive compensating-control response for the ones that arrive there anyway.
 
-It is not tagged Automate because the deliverable is the refresh decision and its justification record rather than the query that surfaces the candidates, and it is event-driven because a disposition is raised per asset as its support date approaches rather than on a fixed cadence.
+It is not tagged Automate because the deliverable is the refresh decision and its justification record rather than the query that surfaces the candidates. It is event-driven because a disposition is raised per asset as its support date approaches rather than on a fixed cadence.
 
 Recurring cost is Moderate because the refresh work the forecast triggers is a standing budget line rather than a one-time build, which is the entire reason the forecast has to run early enough to reach a funding cycle.
 
@@ -791,7 +791,7 @@ It applies to the OT and legacy asset class as well as to the IT estate, which i
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's MA-2 (partial) mapping. Sanitization of removed media follows the Data domain's Media Protection Policy and Procedures, and in classified environments failed storage media typically never leaves at all, the program destroying it locally rather than returning it under warranty. Maintenance that changes a configuration is a change like any other and is flagged by the Governance domain's Security Impact Analysis (SIA), whose Post-Change Control Verification performs the check this activity requires.
+**Supplemental Guidance:** This activity carries the outcome's MA-2 (partial) mapping. Sanitization of removed media follows the Data domain's Media Protection Policy and Procedures. In classified environments, failed storage media typically never leaves at all, since the program destroys it locally rather than returning it under warranty. Maintenance that changes a configuration is a change like any other and is flagged by the Governance domain's Security Impact Analysis (SIA), whose Post-Change Control Verification performs the check this activity requires.
 
 #### DI-2.4.3: Support Agreements and Spare Parts
 
@@ -831,7 +831,7 @@ It applies to the OT and legacy asset class as well as to the IT estate, which i
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's MA-3 (full), MA-3(1) (partial), MA-3(2) (partial), and MA-3(3) (full) mappings. A diagnostic laptop is the most likely thing to cross a classified boundary in both directions, which is why the exit check matters as much as the entry inspection. The OT and legacy population's entry inspection stays with the Identity domain's Maintenance Tool and Diagnostic Equipment Inspection; the approved list and the exit check here cover OT tools as well.
+**Supplemental Guidance:** This activity carries the outcome's MA-3 (full), MA-3(1) (partial), MA-3(2) (partial), and MA-3(3) (full) mappings. A diagnostic laptop is the most likely thing to cross a classified boundary in both directions, which is why the exit check matters as much as the entry inspection. The OT and legacy population's entry inspection stays with the Identity domain's Maintenance Tool and Diagnostic Equipment Inspection. However, the approved list and the exit check here cover OT tools as well.
 
 ## DI-3: Baseline Configuration Standards
 
@@ -879,7 +879,7 @@ Baseline Configuration Standards defines what a secure configuration actually lo
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity, together with Configuration Frameworks, establishes the framework basis that carries the outcome's CM-2 (partial) mapping; it sets the architectural intent Cloud Landing Zones and Infrastructure-as-Code (IaC) Templates then encode and that every downstream baseline conforms to. It is event-driven because the reference architecture is revised as the program's technology stack and approved patterns evolve rather than on a fixed cadence.
+**Supplemental Guidance:** This activity, together with Configuration Frameworks, establishes the framework basis that carries the outcome's CM-2 (partial) mapping. It sets the architectural intent that Cloud Landing Zones and Infrastructure-as-Code (IaC) Templates then encode and that every downstream baseline conforms to. It is event-driven because the reference architecture is revised as the program's technology stack and approved patterns evolve rather than on a fixed cadence.
 
 #### DI-3.1.2: Configuration Frameworks
 
@@ -901,7 +901,7 @@ Baseline Configuration Standards defines what a secure configuration actually lo
 
 **Supplemental Guidance:** This activity carries the outcome's CM-2 (partial) mapping alongside Architecture Frameworks, providing the hardening-standard source Secure Compute Baselines and the sibling baseline outcomes each apply to their own asset class.
 
-It is not tagged Automate because selecting and tailoring the framework is a definition activity; the automated application and scanning of these settings live downstream in Secure Resource Provisioning and Configuration Policy Orchestration. It is event-driven because new benchmark and STIG versions are adopted as they are released rather than on a fixed calendar.
+It is not tagged Automate because selecting and tailoring the framework is a definition activity, while the automated application and scanning of these settings live downstream in Secure Resource Provisioning and Configuration Policy Orchestration. It is event-driven because new benchmark and STIG versions are adopted as they are released rather than on a fixed calendar.
 
 #### DI-3.1.3: Cloud Landing Zones
 
@@ -921,9 +921,9 @@ It is not tagged Automate because selecting and tailoring the framework is a def
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** Tagged Automate because the landing zone's guardrails are policy-as-code that continuously constrains and enforces the security boundary new resources land in, rather than a one-time manual configuration; these are the landing-zone guardrails Secure-By-Default Provisioning applies at resource creation.
+**Supplemental Guidance:** It is tagged Automate because the landing zone's guardrails are policy-as-code that continuously constrains and enforces the security boundary new resources land in, rather than a one-time manual configuration. These are the landing-zone guardrails Secure-By-Default Provisioning applies at resource creation.
 
-This activity is cloud-only, which is why the outcome's Deployment Type is broader than this single activity: the reference architecture, configuration frameworks, and IaC templates it sits alongside also cover on-premises, hybrid, and air-gapped deployments.
+This activity is cloud-only, which is why the outcome's Deployment Type is broader than this single activity. The reference architecture, configuration frameworks, and IaC templates it sits alongside also cover on-premises, hybrid, and air-gapped deployments.
 
 #### DI-3.1.4: Infrastructure-as-Code (IaC) Templates
 
@@ -943,13 +943,13 @@ This activity is cloud-only, which is why the outcome's Deployment Type is broad
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** Tagged Automate because infrastructure-as-code is a named automation-engineering practice that replaces manual, click-through infrastructure builds with repeatable, version-controlled definitions.
+**Supplemental Guidance:** It is tagged Automate because infrastructure-as-code is a named automation-engineering practice that replaces manual, click-through infrastructure builds with repeatable, version-controlled definitions.
 
-These are the IaC modules Secure-By-Default Provisioning consumes to bake secure defaults into every new resource at creation; this activity builds the mechanism, while the concrete golden images and baselines that ride on it are produced by Secure Compute Baselines and its sibling outcomes.
+These are the IaC modules Secure-By-Default Provisioning consumes to bake secure defaults into every new resource at creation. This activity builds the mechanism, while Secure Compute Baselines and its sibling outcomes produce the concrete golden images and baselines that ride on it.
 
-This activity carries the outcome's CM-2(2) (partial) mapping: holding the baseline in a version-controlled repository is what makes its currency, accuracy, and ready availability automatic rather than a matter of whether anyone remembered to update a document, and the same property is what the four IT-asset-class baseline siblings in this capability inherit instead of claiming the enhancement separately.
+This activity carries the outcome's CM-2(2) (partial) mapping. Holding the baseline in a version-controlled repository makes its currency, accuracy, and ready availability automatic rather than a matter of whether anyone remembered to update a document. The four IT-asset-class baseline siblings in this capability inherit that same property instead of claiming the enhancement separately.
 
-Realizing that claim means treating the repository as the authoritative baseline rather than one representation of it, so an out-of-band change is an exception to be reconciled back into the templates rather than a new de facto baseline.
+Realizing that claim means treating the repository as the authoritative baseline rather than one representation of it. Thus, an out-of-band change is an exception to be reconciled back into the templates rather than a new de facto baseline.
 
 #### DI-3.1.5: Fail-Secure State Definition
 
@@ -969,7 +969,7 @@ Realizing that claim means treating the repository as the authoritative baseline
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SC-24 (full) mapping. It is Level 2 because SC-24 is drawn into the High baseline only; where the program's baseline is High, the activity is mandatory. Failing secure and failing safe can conflict, a security gateway that fails closed can stop a control system that has to keep running, and where they do the OT case is resolved with the Recovery domain's Manual/Fail-Safe Operational Fallback Readiness rather than by defaulting to the security answer.
+**Supplemental Guidance:** This activity carries the outcome's SC-24 (full) mapping. It is Level 2 because SC-24 is drawn into the High baseline only, and where the program's baseline is High, the activity is mandatory. Failing secure and failing safe can conflict, since a security gateway that fails closed can stop a control system that has to keep running. Where they do conflict, the OT case is resolved with the Recovery domain's Manual/Fail-Safe Operational Fallback Readiness rather than by defaulting to the security answer.
 
 ### DI-3.2: Secure Compute Baselines
 
@@ -1018,7 +1018,7 @@ Realizing that claim means treating the repository as the authoritative baseline
 
 **Supplemental Guidance:** This activity delivers a hardened, least-functionality baseline for the virtual desktop form factor, contributing to the outcome's CM-2 (partial) and CM-7 (partial) mappings.
 
-It is not tagged Automate because the deliverable is the baseline image definition itself, a configuration artifact; the automated application of this image at provisioning is owned by Secure-By-Default Provisioning and the automated drift scanning against it by Configuration Policy Orchestration. It is event-driven because the image is re-baselined as framework versions, approved software, and security patches change.
+It is not tagged Automate because the deliverable is the baseline image definition itself, a configuration artifact. Secure-By-Default Provisioning owns the automated application of this image at provisioning, and Configuration Policy Orchestration owns the automated drift scanning against it. It is event-driven because the image is re-baselined as framework versions, approved software, and security patches change.
 
 #### DI-3.2.2: Virtual Machine Golden Images
 
@@ -1058,11 +1058,11 @@ It is not tagged Automate because the deliverable is the baseline image definiti
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** These base images contribute to the outcome's CM-2 (partial) and CM-7 (partial) mappings for the container form factor; a minimal base image stripped of unnecessary packages, shells, and services is least functionality applied at the image layer.
+**Supplemental Guidance:** These base images contribute to the outcome's CM-2 (partial) and CM-7 (partial) mappings for the container form factor. A minimal base image stripped of unnecessary packages, shells, and services is least functionality applied at the image layer.
 
-The build-time image scanning that gates images is owned elsewhere (the Application domain's pipeline security and Configuration Policy Orchestration's compliance scanning) rather than by this baseline-definition activity.
+The build-time image scanning that gates images is owned elsewhere rather than by this baseline-definition activity, namely by the Application domain's pipeline security and Configuration Policy Orchestration's compliance scanning.
 
-Provenance is likewise not established here: the assurance that an image running in the environment is the one this activity defined comes from the Application domain's Image Signing outcome (Development and Continuous Integration), whose Automated Image Signing in Build Pipeline binds a signature to every image the pipeline produces and whose Signature Verification Enforcement at Deploy refuses any image that is unsigned, invalidly signed, or signed by an unrecognized identity, so a hardened base image is only as trustworthy as that signing chain makes it.
+Provenance is likewise not established here. The assurance that an image running in the environment is the one this activity defined comes from the Application domain's Image Signing outcome (Development and Continuous Integration). Its Automated Image Signing in Build Pipeline binds a signature to every image the pipeline produces. Its Signature Verification Enforcement at Deploy refuses any image that is unsigned, invalidly signed, or signed by an unrecognized identity. As a result, a hardened base image is only as trustworthy as that signing chain makes it.
 
 That inheritance is specific to the container form factor and does not extend to this outcome's Virtual Desktop Golden Image and Virtual Machine Golden Images activities, which have no equivalent Application-domain signing and verification path to draw on.
 
@@ -1084,11 +1084,11 @@ That inheritance is specific to the container form factor and does not extend to
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This baseline contributes to the outcome's CM-2 (partial) and CM-7 (partial) mappings for the orchestration platform: a hardened control-plane, node, Pod Security, network-policy, and RBAC configuration that constrains the cluster to only necessary functions.
+**Supplemental Guidance:** This baseline contributes to the outcome's CM-2 (partial) and CM-7 (partial) mappings for the orchestration platform. It is a hardened control-plane, node, Pod Security, network-policy, and RBAC configuration that constrains the cluster to only necessary functions.
 
-It is not tagged Automate because the deliverable is the baseline definition; the admission-controller and policy-engine enforcement that applies it at runtime belongs to the Application domain's Policy-as-Code Evaluation outcome (Development and Continuous Integration), whose Admission/Policy-as-Code Engine Deployment places the engine in the cluster admission path, whose Policy Rule Authoring and Version Control expresses rules such as the Pod Security Standards and default network policies named here as version-controlled policy, and whose Policy Violation Blocking and Exception Workflow decides how a violation blocks and how an exception is granted.
+It is not tagged Automate because the deliverable is the baseline definition. The admission-controller and policy-engine enforcement that applies it at runtime belongs to the Application domain's Policy-as-Code Evaluation outcome (Development and Continuous Integration). Within that outcome, Admission/Policy-as-Code Engine Deployment places the engine in the cluster admission path. Policy Rule Authoring and Version Control expresses rules such as the Pod Security Standards and default network policies named here as version-controlled policy. Policy Violation Blocking and Exception Workflow decides how a violation blocks and how an exception is granted.
 
-This outcome fixes what the cluster's baseline is; that outcome is where it is enforced against a workload at admission time.
+This outcome fixes what the cluster's baseline is, while that outcome is where it is enforced against a workload at admission time.
 
 #### DI-3.2.5: Baseboard Management Controller (BMC) Hardening
 
@@ -1110,15 +1110,15 @@ This outcome fixes what the cluster's baseline is; that outcome is where it is e
 
 **Supplemental Guidance:** This activity carries the outcome's CM-6 (partial) and IA-5 (partial) mappings and contributes to its CM-2 (partial) mapping as the baseline for the hardware management plane.
 
-It is scoped narrowly on purpose, to a surface the rest of this domain's controls cannot see: a management controller runs its own processor, network stack, and web service below and independent of the host operating system, stays powered whenever the chassis has power, and can mount virtual media and reset or reimage the host, so an EPP agent, a UEM policy, and a host firewall rule all sit above it and none of them constrain it.
+It is scoped narrowly on purpose, to a surface the rest of this domain's controls cannot see. A management controller runs its own processor, network stack, and web service below and independent of the host operating system. It stays powered whenever the chassis has power, and it can mount virtual media and reset or reimage the host. Thus, an EPP agent, a UEM policy, and a host firewall rule all sit above it, and none of them constrain it.
 
-That combination, remote and total control of a server reachable over the network, is why an unchanged vendor-default credential on a controller is a whole-host compromise rather than a hygiene finding, and why the credential replacement is called out here rather than folded into general hardening.
+That combination of remote and total control over a server reachable on the network is why an unchanged vendor-default credential on a controller is a whole-host compromise rather than a hygiene finding. It is also why the credential replacement is called out here rather than folded into general hardening.
 
-The network isolation this baseline requires is specified here but enforced elsewhere: placing the management plane on a boundary that production traffic cannot cross is done through High-Risk Workload Isolation (Network Macro Segmentation, Network and Environment), whose own scope names administrative planes as a high-risk class, and this activity states the requirement and the interface binding rather than reproducing that segmentation machinery.
+The network isolation this baseline requires is specified here but enforced elsewhere. Placing the management plane on a boundary that production traffic cannot cross is done through High-Risk Workload Isolation (Network Macro Segmentation, Network and Environment), whose own scope names administrative planes as a high-risk class. This activity states the requirement and the interface binding rather than reproducing that segmentation machinery.
 
 Firmware for the controller itself is patched through Patching and Updates (Vulnerability and Patch Management, Configuration Policy Orchestration) alongside the host's other firmware rather than on a separate track.
 
-It is not tagged Automate because the deliverable is the baseline definition and its application to the controller, and it is event-driven because the baseline is revised as controller firmware versions, the vendor's own hardening guidance, and the adopted configuration framework change.
+It is not tagged Automate because the deliverable is the baseline definition and its application to the controller. It is event-driven because the baseline is revised as controller firmware versions, the vendor's own hardening guidance, and the adopted configuration framework change.
 
 It does not apply to cloud-hosted compute, where the provider owns the hardware and no management controller is exposed to the tenant, which is the Deployment Type exception recorded at the outcome level.
 
@@ -1164,7 +1164,7 @@ It does not apply to cloud-hosted compute, where the provider owns the hardware 
 
 **Supplemental Guidance:** This baseline contributes to the outcome's CM-2 (partial) mapping for the object- and file-storage service class.
 
-It is not tagged Automate because the deliverable is the baseline configuration definition itself; the automated application of these settings at provisioning is owned by Secure-By-Default Provisioning and the drift scanning against them by Configuration Policy Orchestration. Encryption of the objects and files the service holds is out of scope here and is owned by the Data domain's Default Data at Rest Encryption outcome. It is event-driven because the baseline is revised as the provider's storage-service features and the adopted configuration framework change.
+It is not tagged Automate because the deliverable is the baseline configuration definition itself. Secure-By-Default Provisioning owns the automated application of these settings at provisioning, and Configuration Policy Orchestration owns the drift scanning against them. Encryption of the objects and files the service holds is out of scope here and is owned by the Data domain's Default Data at Rest Encryption outcome. It is event-driven because the baseline is revised as the provider's storage-service features and the adopted configuration framework change.
 
 #### DI-3.3.2: Cloud Database Secure Baselines
 
@@ -1186,7 +1186,7 @@ It is not tagged Automate because the deliverable is the baseline configuration 
 
 **Supplemental Guidance:** This baseline contributes to the outcome's CM-2 (partial) mapping for the managed-database service class.
 
-It enables the database service's own native audit and diagnostic logging as a secure default; aggregation and analysis of those logs are owned by the Operate pillar rather than defined here, and encryption of the stored data, including transparent data encryption, belongs to the Data domain's Default Data at Rest Encryption outcome. It is event-driven because the baseline is revised as the managed-database offering's features and the adopted configuration framework change.
+It enables the database service's own native audit and diagnostic logging as a secure default. The Operate pillar owns aggregation and analysis of those logs rather than defining them here. Encryption of the stored data, including transparent data encryption, belongs to the Data domain's Default Data at Rest Encryption outcome. It is event-driven because the baseline is revised as the managed-database offering's features and the adopted configuration framework change.
 
 #### DI-3.3.3: On-Premises Storage Secure Baselines
 
@@ -1206,13 +1206,13 @@ It enables the database service's own native audit and diagnostic logging as a s
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This baseline contributes to the outcome's CM-2 (partial) mapping for the on-premises file and block storage class, and it exists because the exposure it governs has no cloud analogue to inherit from: a file share's permitted-host export list, its authentication requirements, and whether it still answers to a legacy protocol version are decisions made on the array and the file server rather than settings a provider defaults for the program.
+**Supplemental Guidance:** This baseline contributes to the outcome's CM-2 (partial) mapping for the on-premises file and block storage class. It exists because the exposure it governs has no cloud analogue to inherit from. A file share's permitted-host export list, its authentication requirements, and whether it still answers to a legacy protocol version are decisions made on the array and the file server. They are not settings a provider defaults for the program.
 
 Legacy protocol versions deserve explicit treatment rather than being folded into a general hardening statement, since an unauthenticated or downgraded share protocol left enabled for one application's benefit is reachable by everything else on the same segment.
 
-Encryption of the data these volumes hold is out of scope here and is owned by the Data domain's Default Data at Rest Encryption outcome; volume encryption is not a substitute for a correct export list, because an authorized-but-wrong reader is authenticated to the decrypted view.
+Encryption of the data these volumes hold is out of scope here and is owned by the Data domain's Default Data at Rest Encryption outcome. However, volume encryption is not a substitute for a correct export list, because an authorized-but-wrong reader is authenticated to the decrypted view.
 
-It is not tagged Automate because the deliverable is the baseline definition itself, with automated application owned by Secure-By-Default Provisioning and drift scanning by Configuration Policy Orchestration, and it is event-driven because the baseline is revised as array firmware, supported protocol versions, and the adopted configuration framework change.
+It is not tagged Automate because the deliverable is the baseline definition itself, with automated application owned by Secure-By-Default Provisioning and drift scanning by Configuration Policy Orchestration. It is event-driven because the baseline is revised as array firmware, supported protocol versions, and the adopted configuration framework change.
 
 #### DI-3.3.4: On-Premises Database Secure Baselines
 
@@ -1234,9 +1234,9 @@ It is not tagged Automate because the deliverable is the baseline definition its
 
 **Supplemental Guidance:** This baseline contributes to the outcome's CM-2 (partial) mapping for the self-hosted database class.
 
-Where a managed database service arrives with audit logging, network restriction, and account hygiene available as service-level switches, a self-hosted engine arrives with permissive defaults and a documented installation that nobody is obliged to depart from, so the baseline here has to state each of those decisions explicitly rather than assume a secure starting point.
+A managed database service arrives with audit logging, network restriction, and account hygiene available as service-level switches. A self-hosted engine, on the other hand, arrives with permissive defaults and a documented installation that nobody is obliged to depart from. Therefore, the baseline here has to state each of those decisions explicitly rather than assume a secure starting point.
 
-Native audit logging is the item most often deferred and most consequential to defer: the engine is the only vantage point from which a privileged query against sensitive tables is visible at all, and aggregation and analysis of those records is owned by the Operate pillar rather than defined here.
+Native audit logging is the item most often deferred and the most consequential to defer. The engine is the only vantage point from which a privileged query against sensitive tables is visible at all. Aggregation and analysis of those records is owned by the Operate pillar rather than defined here.
 
 Transparent data encryption and any other encryption of the stored data belongs to the Data domain's Default Data at Rest Encryption outcome and is deliberately not duplicated. It is event-driven because the baseline is revised as engine versions, the vendor's own security guidance, and the adopted configuration framework change.
 
@@ -1282,7 +1282,7 @@ Transparent data encryption and any other encryption of the stored data belongs 
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** These baselines contribute to the outcome's CM-2 (partial) and CM-7 (partial) mappings for the managed-platform-service class; disabling unnecessary service features and default public endpoints is least functionality applied at the platform-service layer. This activity is cloud-only, which is why the outcome's Deployment Type is broader than this single activity. It is event-driven because the baselines are revised as the provider's platform-service features and the adopted configuration framework change.
+**Supplemental Guidance:** These baselines contribute to the outcome's CM-2 (partial) and CM-7 (partial) mappings for the managed-platform-service class. Disabling unnecessary service features and default public endpoints is least functionality applied at the platform-service layer. This activity is cloud-only, which is why the outcome's Deployment Type is broader than this single activity. It is event-driven because the baselines are revised as the provider's platform-service features and the adopted configuration framework change.
 
 #### DI-3.4.2: Secure Application Baselines
 
@@ -1302,11 +1302,11 @@ Transparent data encryption and any other encryption of the stored data belongs 
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This baseline contributes to the outcome's CM-2 (partial) and CM-7 (partial) mappings for the application-hosting configuration surface: a hardened runtime, disabled default content, and restricted management interfaces are least functionality applied at the hosting layer.
+**Supplemental Guidance:** This baseline contributes to the outcome's CM-2 (partial) and CM-7 (partial) mappings for the application-hosting configuration surface. A hardened runtime, disabled default content, and restricted management interfaces are least functionality applied at the hosting layer.
 
-Its scope is the application's deployment and runtime configuration, not its code: SAST, dependency and container-image scanning, and the rest of the SDLC-focused controls are owned by the Application domain and are not repeated here.
+Its scope is the application's deployment and runtime configuration, not its code, since SAST, dependency and container-image scanning, and the rest of the SDLC-focused controls are owned by the Application domain and are not repeated here.
 
-This holds regardless of who wrote the application's code: a self-hosted third-party or COTS product the program deploys and operates has the same hosting-platform configuration surface as an application the program built, even though it has no program-owned code path for the Application domain's SDLC controls to govern at all.
+This holds regardless of who wrote the application's code. A self-hosted third-party or COTS product the program deploys and operates has the same hosting-platform configuration surface as an application the program built. That is true even though it has no program-owned code path for the Application domain's SDLC controls to govern at all.
 
 Unlike the cloud-only Cloud Platform Services Secure Baselines, this activity applies across on-premises, hybrid, and air-gapped application deployments as well, which is why the outcome-level Deployment Type spans all four environments. It is event-driven because the baseline is revised as runtime versions, the adopted configuration framework, and approved application-platform settings change.
 
@@ -1349,9 +1349,9 @@ Unlike the cloud-only Cloud Platform Services Secure Baselines, this activity ap
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity does for OT and legacy devices what Configuration Frameworks does for IT assets, carrying the outcome's CM-2 (partial) mapping for the OT and legacy devices that can be hardened directly; it is sourced from the device vendor rather than a generic industry benchmark because OT devices' safe configuration options are vendor- and model-specific in a way IT assets' are not, and applying a generic benchmark could disable functions the process depends on.
+**Supplemental Guidance:** This activity does for OT and legacy devices what Configuration Frameworks does for IT assets. It carries the outcome's CM-2 (partial) mapping for the OT and legacy devices that can be hardened directly. It is sourced from the device vendor rather than a generic industry benchmark because OT devices' safe configuration options are vendor- and model-specific in a way IT assets' are not. Applying a generic benchmark could disable functions the process depends on.
 
-It covers only the configurable subset of the asset class (the devices that can carry no vendor-hardenable configuration at all are handled by Compensating Control Baseline Definition instead), and it is event-driven because vendor hardening guides are adopted and revised as the vendor publishes new versions rather than on a fixed cadence.
+It covers only the configurable subset of the asset class. Devices that can carry no vendor-hardenable configuration at all are handled by Compensating Control Baseline Definition instead. It is event-driven because vendor hardening guides are adopted and revised as the vendor publishes new versions rather than on a fixed cadence.
 
 #### DI-3.5.2: Compensating Control Baseline Definition
 
@@ -1371,9 +1371,9 @@ It covers only the configurable subset of the asset class (the devices that can 
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's CM-2 (partial) mapping for the non-agentable devices that no vendor hardening guide reaches or that are too fragile or constrained to modify: the baseline still exists, but it is expressed as the required controls around the device rather than settings on it.
+**Supplemental Guidance:** This activity carries the outcome's CM-2 (partial) mapping for the non-agentable devices that no vendor hardening guide reaches or that are too fragile or constrained to modify. For these devices the baseline still exists, but it is expressed as the required controls around the device rather than settings on it.
 
-It draws on the compensating-control mechanisms other outcomes already implement, passive protocol-aware monitoring from OT/Legacy Passive Protocol-Aware Discovery (Asset Management) and network-based device identity verification and gateway-based credential proxying from OT/Legacy Device Identity Controls (Non-Person Entity Identity Protection), and formalizes them into a documented standard rather than re-defining those mechanisms; its deliverable is what the compensating-control baseline requires for a given device class, which is why the control type is Documentation.
+It draws on compensating-control mechanisms other outcomes already implement and formalizes them into a documented standard rather than re-defining them. Namely, it uses passive protocol-aware monitoring from OT/Legacy Passive Protocol-Aware Discovery (Asset Management), along with network-based device identity verification and gateway-based credential proxying from OT/Legacy Device Identity Controls (Non-Person Entity Identity Protection). Its deliverable is what the compensating-control baseline requires for a given device class, which is why the control type is Documentation.
 
 #### DI-3.5.3: Firmware Version and Patch-Level Baseline Tracking
 
@@ -1393,13 +1393,13 @@ It draws on the compensating-control mechanisms other outcomes already implement
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries part of the outcome's CM-2 (partial) mapping: the approved firmware and patch level is a configuration-baseline concern, which is why it maps to CM-2 rather than reopening CM-8.
+**Supplemental Guidance:** This activity carries part of the outcome's CM-2 (partial) mapping. The approved firmware and patch level is a configuration-baseline concern, which is why it maps to CM-2 rather than reopening CM-8.
 
-Component-existence inventory for the OT and legacy asset class is already carried jointly by Asset Management's discovery outcomes and by Resource Decommissioning Governance's Orphaned Resource Detection; this activity baselines the version each device should be at rather than tracking whether the device exists.
+Component-existence inventory for the OT and legacy asset class is already carried jointly by Asset Management's discovery outcomes and by Resource Decommissioning Governance's Orphaned Resource Detection. This activity baselines the version each device should be at rather than tracking whether the device exists.
 
-It owns knowing and documenting what the correct baseline version should be; actually applying firmware and patches to reach it is a separate vulnerability- and patch-management concern, owned specifically by the OT/ICS Vendor-Validated Patch Remediation activity of the Vulnerability and Patch Management outcome later in Configuration Policy Orchestration, which applies a vendor-validated update inside a coordinated maintenance window and treats the version documented here as the target it is applying toward.
+It owns knowing and documenting what the correct baseline version should be. Actually applying firmware and patches to reach it is a separate vulnerability- and patch-management concern. Specifically, it is owned by the OT/ICS Vendor-Validated Patch Remediation activity of the Vulnerability and Patch Management outcome later in Configuration Policy Orchestration. That activity applies a vendor-validated update inside a coordinated maintenance window and treats the version documented here as the target it is applying toward.
 
-Checking live devices against this documented baseline is in turn the OT Baseline Configuration Drift Detection outcome's passive drift monitoring, which is also how the program confirms a device actually reached the approved level after a window. It is event-driven because the approved baseline version is revised as vendors release new firmware and the program approves it.
+Checking live devices against this documented baseline is in turn the job of the OT Baseline Configuration Drift Detection outcome's passive drift monitoring. That monitoring is also how the program confirms a device actually reached the approved level after a window. It is event-driven because the approved baseline version is revised as vendors release new firmware and the program approves it.
 
 ## DI-4: Configuration Policy Orchestration
 
@@ -1451,13 +1451,13 @@ Configuration Policy Orchestration is where the static baselines that Baseline C
 
 **Supplemental Guidance:** This activity carries the outcome's AC-20 (partial) mapping and, where the determination lands on a conditional allowance, its AC-20(3) (partial) mapping.
 
-Its purpose is to force the determination to be made and recorded rather than to assume an answer: for the classified and program-controlled environments this framework is written for, the answer is almost always that personally-owned devices are prohibited from connecting to program systems and networks outright, and a prohibition that exists only as an unwritten assumption is one nobody can be held to, cannot be assessed against, and quietly erodes the first time an unclassified collaboration tool is stood up and someone asks whether a phone can reach it.
+Its purpose is to force the determination to be made and recorded rather than to assume an answer. For the classified and program-controlled environments this framework is written for, the answer is almost always that personally-owned devices are prohibited from connecting to program systems and networks outright. However, a prohibition that exists only as an unwritten assumption is one nobody can be held to and that cannot be assessed against. It also quietly erodes the first time an unclassified collaboration tool is stood up and someone asks whether a phone can reach it.
 
-Documenting the prohibition is what AC-20 actually asks for, since the control's subject is the terms and conditions under which external systems may be used, and "none are permitted" is a valid and assessable answer to that question where an undocumented silence is not.
+Documenting the prohibition is what AC-20 actually asks for, since the control's subject is the terms and conditions under which external systems may be used. In other words, "none are permitted" is a valid and assessable answer to that question, while an undocumented silence is not.
 
-Where the AO does permit a narrow exception, typically for an unclassified administrative or collaboration system rather than for anything holding program data, the exception is written with the same specificity as the prohibition it departs from: which systems, which data, which device conditions, and what happens when a device stops meeting them, which is the restricted-use posture AC-20(3) describes.
+Where the AO does permit a narrow exception, it is typically for an unclassified administrative or collaboration system rather than for anything holding program data. The exception is written with the same specificity as the prohibition it departs from. It states which systems, which data, which device conditions, and what happens when a device stops meeting them, which is the restricted-use posture AC-20(3) describes.
 
-Enforcement of either answer is not performed here; a prohibition is realized through the Identity domain's conditional-access requirement that a device be enrolled and compliant and through the Network and Environment domain's network-admission controls, and this activity supplies the determination those mechanisms are configured to carry out. It is a Documentation activity for that reason, and it is event-driven because the posture is revisited when the program's system inventory, classification footprint, or AO guidance changes rather than on a fixed cadence.
+Enforcement of either answer is not performed here. A prohibition is realized through the Identity domain's conditional-access requirement that a device be enrolled and compliant, and through the Network and Environment domain's network-admission controls. This activity supplies the determination those mechanisms are configured to carry out. It is a Documentation activity for that reason, and it is event-driven because the posture is revisited when the program's system inventory, classification footprint, or AO guidance changes rather than on a fixed cadence.
 
 #### DI-4.1.2: Unified Endpoint Management
 
@@ -1477,13 +1477,13 @@ Enforcement of either answer is not performed here; a prohibition is realized th
 
 **Time Estimation:** Long-term (6+ months)
 
-**Supplemental Guidance:** This platform is the management-and-application substrate the outcome's CM-6(1) (partial) mapping rests on: it continuously pushes and enforces the device configuration policy Compliance Policy Definitions specifies, standing in for manual, device-by-device configuration, which is why it is tagged Automate.
+**Supplemental Guidance:** This platform is the management-and-application substrate the outcome's CM-6(1) (partial) mapping rests on. It continuously pushes and enforces the device configuration policy Compliance Policy Definitions specifies, standing in for manual, device-by-device configuration, which is why it is tagged Automate.
 
-It also carries the outcome's AC-19 (partial) mapping alongside Compliance Remediation, enrollment being the mechanism by which a mobile device's configuration requirements and connection conditions are established and its connection authorized.
+It also carries the outcome's AC-19 (partial) mapping alongside Compliance Remediation, since enrollment is the mechanism by which a mobile device's configuration requirements and connection conditions are established and its connection authorized.
 
 Compliance state for the devices it enrolls is evaluated by Configuration Compliance Scanning and acted on by Compliance Remediation.
 
-The estimates here are the heaviest in the capability by design: standing up a UEM/MDM platform is a new platform adoption rather than configuration within an existing one, and enrolling every managed laptop, desktop, and mobile device touches every user in the program, which puts Level of Effort at Extensive and one-time cost at High as a budget-approved platform line item. Time Estimation is Long-term because enrollment proceeds in waves across user populations and device types rather than as a single cutover, and recurring cost is Moderate because UEM/MDM platforms typically carry an ongoing per-device subscription distinct from that initial deployment.
+The estimates here are the heaviest in the capability by design. Standing up a UEM/MDM platform is a new platform adoption rather than configuration within an existing one. Enrolling every managed laptop, desktop, and mobile device also touches every user in the program. That puts Level of Effort at Extensive and one-time cost at High as a budget-approved platform line item. Time Estimation is Long-term because enrollment proceeds in waves across user populations and device types rather than as a single cutover. Recurring cost is Moderate because UEM/MDM platforms typically carry an ongoing per-device subscription distinct from that initial deployment.
 
 #### DI-4.1.3: Compliance Policy Definitions
 
@@ -1503,11 +1503,11 @@ The estimates here are the heaviest in the capability by design: standing up a U
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** These definitions are the device-configuration baseline the outcome's CM-6(1) (partial) mapping enforces, derived from the end-user-device baselines Baseline Configuration Standards establishes and expressed as the concrete compliance rules the UEM platform checks.
+**Supplemental Guidance:** These definitions are the device-configuration baseline the outcome's CM-6(1) (partial) mapping enforces. They are derived from the end-user-device baselines Baseline Configuration Standards establishes and expressed as the concrete compliance rules the UEM platform checks.
 
-The disk-encryption criterion among them is also where the outcome's AC-19(5) (partial) mapping originates, the enhancement's full-device encryption requirement for mobile devices being stated here as a compliance rule and then evaluated continuously by Configuration Compliance Scanning.
+The disk-encryption criterion among them is also where the outcome's AC-19(5) (partial) mapping originates. The enhancement's full-device encryption requirement for mobile devices is stated here as a compliance rule and then evaluated continuously by Configuration Compliance Scanning.
 
-It is not tagged Automate because defining the compliance criteria is a definition activity; the automated evaluation and enforcement of those criteria live in Configuration Compliance Scanning and Compliance Remediation. It is event-driven because the policy is revised as approved OS versions, patch levels, and device-security requirements change.
+It is not tagged Automate because defining the compliance criteria is a definition activity, while the automated evaluation and enforcement of those criteria live in Configuration Compliance Scanning and Compliance Remediation. It is event-driven because the policy is revised as approved OS versions, patch levels, and device-security requirements change.
 
 #### DI-4.1.4: Configuration Compliance Scanning
 
@@ -1527,7 +1527,7 @@ It is not tagged Automate because defining the compliance criteria is a definiti
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity is the verification dimension of the outcome's CM-6(1) (partial) mapping and is tagged Automate because the UEM platform evaluates device compliance state automatically, replacing manual per-device inspection; the non-compliant devices it flags are what Compliance Remediation acts on.
+**Supplemental Guidance:** This activity is the verification dimension of the outcome's CM-6(1) (partial) mapping. It is tagged Automate because the UEM platform evaluates device compliance state automatically, replacing manual per-device inspection. The non-compliant devices it flags are what Compliance Remediation acts on.
 
 It carries the verification half of the outcome's AC-19(5) (partial) mapping as well, since the encryption requirement Compliance Policy Definitions states is only a claim until this scan confirms it holds on each enrolled device. Its check is against the compliance policy Compliance Policy Definitions maintains rather than a baseline it derives itself.
 
@@ -1549,11 +1549,11 @@ It carries the verification half of the outcome's AC-19(5) (partial) mapping as 
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the outcome's CM-6(2) (partial) mapping: responding to a device's drifted or unauthorized configuration by re-enforcing policy or cutting off access is precisely CM-6(2)'s respond-to-unauthorized-changes function, cited as an enhancement because it describes the automated response more precisely than the CM-6 base.
+**Supplemental Guidance:** This activity carries the outcome's CM-6(2) (partial) mapping. Responding to a device's drifted or unauthorized configuration by re-enforcing policy or cutting off access is precisely CM-6(2)'s respond-to-unauthorized-changes function. It is cited as an enhancement because it describes the automated response more precisely than the CM-6 base.
 
-It also carries the enforcement half of the outcome's AC-19 (partial) mapping alongside Unified Endpoint Management: quarantining or blocking a device that cannot be brought back into compliance is the condition on a mobile device's connection that the control requires be applied rather than merely stated.
+It also carries the enforcement half of the outcome's AC-19 (partial) mapping alongside Unified Endpoint Management. Quarantining or blocking a device that cannot be brought back into compliance is the condition on a mobile device's connection that the control requires be applied rather than merely stated.
 
-It is tagged Automate because remediation and conditional-access enforcement are driven by the UEM platform rather than manual intervention, acting on the non-compliant devices Configuration Compliance Scanning flags; the conditional-access blocking it invokes is enforced through the Identity domain's machinery rather than redefined here. The remediation thresholds and the actions taken at each are the policy decision documented in the CMP.
+It is tagged Automate because the UEM platform drives remediation and conditional-access enforcement rather than manual intervention, acting on the non-compliant devices Configuration Compliance Scanning flags. The conditional-access blocking it invokes is enforced through the Identity domain's machinery rather than redefined here. The remediation thresholds and the actions taken at each are the policy decision documented in the CMP.
 
 ### DI-4.2: Policy Service Restrictions
 
@@ -1595,9 +1595,9 @@ It is tagged Automate because remediation and conditional-access enforcement are
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This framework is the least-functionality policy the outcome's CM-7 (partial) mapping rests on, derived from the mission-essential service sets the Baseline Configuration Standards outcomes establish and expressed as the environment-wide standard for what may run on live assets.
+**Supplemental Guidance:** This framework is the least-functionality policy the outcome's CM-7 (partial) mapping rests on. It is derived from the mission-essential service sets the Baseline Configuration Standards outcomes establish and expressed as the environment-wide standard for what may run on live assets.
 
-It is not tagged Automate because defining the permitted-service policy is a definition activity; the automated review of live assets against it is owned by Unapproved Service Detection. It is event-driven because the permitted-service set is revised as approved services, protocols, and mission needs change.
+It is not tagged Automate because defining the permitted-service policy is a definition activity, while Unapproved Service Detection owns the automated review of live assets against it. It is event-driven because the permitted-service set is revised as approved services, protocols, and mission needs change.
 
 #### DI-4.2.2: Policy Scope and Enforcement
 
@@ -1617,7 +1617,7 @@ It is not tagged Automate because defining the permitted-service policy is a def
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity completes the outcome's CM-7 (partial) mapping by fixing where the permitted-service policy applies and through which enforcement mechanisms, so the policy is a bounded, enforceable standard rather than an abstract list. It defines the enforcement scope; the continuous review of live assets against that scope is carried by Unapproved Service Usage Monitoring and Alerting, and it is event-driven because scope and enforcement points are revised as the asset footprint and available enforcement mechanisms change.
+**Supplemental Guidance:** This activity completes the outcome's CM-7 (partial) mapping by fixing where the permitted-service policy applies and through which enforcement mechanisms. As a result, the policy is a bounded, enforceable standard rather than an abstract list. It defines the enforcement scope, while Unapproved Service Usage Monitoring and Alerting carries the continuous review of live assets against that scope. It is event-driven because scope and enforcement points are revised as the asset footprint and available enforcement mechanisms change.
 
 ### DI-4.3: Unapproved Service Usage Monitoring and Alerting
 
@@ -1659,7 +1659,7 @@ It is not tagged Automate because defining the permitted-service policy is a def
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity is the review-and-identify dimension of the outcome's CM-7(1) (partial) mapping and is tagged Automate because tool-driven service, port, and software scanning enumerates the live environment automatically, replacing manual host-by-host inspection; the out-of-policy services it flags are what Alert and Response Workflows acts on. Its check is against the permitted-service policy Policy Service Restrictions maintains rather than a standard it derives itself.
+**Supplemental Guidance:** This activity is the review-and-identify dimension of the outcome's CM-7(1) (partial) mapping. It is tagged Automate because tool-driven service, port, and software scanning enumerates the live environment automatically, replacing manual host-by-host inspection. The out-of-policy services it flags are what Alert and Response Workflows acts on. Its check is against the permitted-service policy Policy Service Restrictions maintains rather than a standard it derives itself.
 
 #### DI-4.3.2: Alert and Response Workflows
 
@@ -1679,9 +1679,9 @@ It is not tagged Automate because defining the permitted-service policy is a def
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the alerting-and-routing dimension of the outcome's CM-7(1) (partial) mapping, moving a detected unapproved service from a flagged finding to a routed, owned disposition; the terminal disable-or-remove action is executed by the responders and remediation content the workflow feeds rather than closed within this activity.
+**Supplemental Guidance:** This activity carries the alerting-and-routing dimension of the outcome's CM-7(1) (partial) mapping. It moves a detected unapproved service from a flagged finding to a routed, owned disposition. The terminal disable-or-remove action is executed by the responders and remediation content the workflow feeds rather than closed within this activity.
 
-It is tagged Automate because the alerting and routing are driven by the detection tooling and alert pipeline rather than manual triage, and the severity thresholds and disposition steps are the policy decision documented in the CMP.
+It is tagged Automate because the detection tooling and alert pipeline drive the alerting and routing rather than manual triage. The severity thresholds and disposition steps are the policy decision documented in the CMP.
 
 ### DI-4.4: Compute Configuration Monitoring
 
@@ -1722,7 +1722,7 @@ It is tagged Automate because the alerting and routing are driven by the detecti
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity is where the verify dimension of the outcome's CM-6(1) (partial) mapping concretely lands for compute assets, and is tagged Automate because tool-driven configuration scanning evaluates the live fleet against its baseline automatically, replacing manual host-by-host inspection; the drift it detects is surfaced for tracking by Compute Configuration Compliance Dashboard/Reporting. Its check is against the baseline Secure Compute Baselines (Baseline Configuration Standards) maintains rather than one it derives itself.
+**Supplemental Guidance:** This activity is where the verify dimension of the outcome's CM-6(1) (partial) mapping concretely lands for compute assets. It is tagged Automate because tool-driven configuration scanning evaluates the live fleet against its baseline automatically, replacing manual host-by-host inspection. The drift it detects is surfaced for tracking by Compute Configuration Compliance Dashboard/Reporting. Its check is against the baseline Secure Compute Baselines (Baseline Configuration Standards) maintains rather than one it derives itself.
 
 #### DI-4.4.2: Compute Configuration Compliance Dashboard/Reporting
 
@@ -1742,11 +1742,11 @@ It is tagged Automate because the alerting and routing are driven by the detecti
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity is tagged Visualize because it presents the compute-configuration compliance posture as a dashboard view rather than performing the scanning itself; it reports the drift Compute Baseline Drift Detection and Alerting produces.
+**Supplemental Guidance:** This activity is tagged Visualize because it presents the compute-configuration compliance posture as a dashboard view rather than performing the scanning itself, and it reports the drift Compute Baseline Drift Detection and Alerting produces.
 
 It is Level 2 because the mandatory verify obligation is met by that detection activity, while the dashboard strengthens posture visibility and remediation tracking rather than independently gating ATO.
 
-Level of Effort is Low, matching the storage and platform-service compliance dashboards in this capability: all three are a reporting view configured over findings a sibling detection activity already produces on a scanning platform the program has already stood up, with no new infrastructure of their own.
+Level of Effort is Low, matching the storage and platform-service compliance dashboards in this capability. All three are a reporting view configured over findings a sibling detection activity already produces, on a scanning platform the program has already stood up, with no new infrastructure of their own.
 
 ### DI-4.5: Storage Configuration Monitoring
 
@@ -1787,7 +1787,7 @@ Level of Effort is Low, matching the storage and platform-service compliance das
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity is where the verify dimension of the outcome's CM-6(1) (partial) mapping lands for storage and database services, and is tagged Automate because cloud-native configuration scanning evaluates each service against its baseline automatically, replacing manual per-service review; the drift it flags is surfaced by Storage Configuration Compliance Dashboard/Reporting. It checks against the baseline Secure Storage Baselines (Baseline Configuration Standards) maintains rather than one it derives, and its scope is the service's configuration surface rather than the encryption of the data it holds.
+**Supplemental Guidance:** This activity is where the verify dimension of the outcome's CM-6(1) (partial) mapping lands for storage and database services. It is tagged Automate because cloud-native configuration scanning evaluates each service against its baseline automatically, replacing manual per-service review. The drift it flags is surfaced by Storage Configuration Compliance Dashboard/Reporting. It checks against the baseline Secure Storage Baselines (Baseline Configuration Standards) maintains rather than one it derives. Its scope is the service's configuration surface rather than the encryption of the data it holds.
 
 #### DI-4.5.2: Storage Configuration Compliance Dashboard/Reporting
 
@@ -1807,7 +1807,7 @@ Level of Effort is Low, matching the storage and platform-service compliance das
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity is tagged Visualize because it presents storage- and database-configuration compliance as a dashboard view rather than performing the scanning; it reports the findings Storage Baseline Drift Detection and Alerting produces. It is Level 2 because the mandatory verify obligation is carried by that detection activity, while the dashboard strengthens exposure visibility and remediation tracking rather than gating ATO on its own.
+**Supplemental Guidance:** This activity is tagged Visualize because it presents storage- and database-configuration compliance as a dashboard view rather than performing the scanning. It reports the findings Storage Baseline Drift Detection and Alerting produces. It is Level 2 because that detection activity carries the mandatory verify obligation, while the dashboard strengthens exposure visibility and remediation tracking rather than gating ATO on its own.
 
 ### DI-4.6: Platform Services and Application Configuration Monitoring
 
@@ -1848,7 +1848,7 @@ Level of Effort is Low, matching the storage and platform-service compliance das
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity is where the verify dimension of the outcome's CM-6(1) (partial) mapping lands for platform services and application-hosting configuration, and is tagged Automate because configuration scanning evaluates each live service against its baseline automatically, replacing manual review; the drift it flags is surfaced by Platform/Application Configuration Compliance Dashboard/Reporting. It checks against the baseline Secure Platform Services and Application Baselines (Baseline Configuration Standards) maintains, scoped to the infrastructure- and runtime-configuration surface rather than application code.
+**Supplemental Guidance:** This activity is where the verify dimension of the outcome's CM-6(1) (partial) mapping lands for platform services and application-hosting configuration. It is tagged Automate because configuration scanning evaluates each live service against its baseline automatically, replacing manual review. The drift it flags is surfaced by Platform/Application Configuration Compliance Dashboard/Reporting. It checks against the baseline Secure Platform Services and Application Baselines (Baseline Configuration Standards) maintains, scoped to the infrastructure- and runtime-configuration surface rather than application code.
 
 #### DI-4.6.2: Platform/Application Configuration Compliance Dashboard/Reporting
 
@@ -1868,11 +1868,11 @@ Level of Effort is Low, matching the storage and platform-service compliance das
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity is tagged Visualize because it presents platform-service and application-hosting configuration compliance as a dashboard view rather than performing the scanning; it reports the drift Platform/Application Baseline Drift Detection and Alerting produces.
+**Supplemental Guidance:** This activity is tagged Visualize because it presents platform-service and application-hosting configuration compliance as a dashboard view rather than performing the scanning, and it reports the drift Platform/Application Baseline Drift Detection and Alerting produces.
 
 It is Level 2 because the mandatory verify obligation is met by that detection activity, while the dashboard strengthens posture visibility and remediation tracking rather than independently gating ATO.
 
-Its Low Level of Effort matches the compute and storage compliance dashboards in this capability, the three being the same reporting-layer build over findings their sibling detection activities already produce rather than three differently-sized efforts.
+Its Low Level of Effort matches the compute and storage compliance dashboards in this capability. All three are the same reporting-layer build over findings their sibling detection activities already produce, rather than three differently-sized efforts.
 
 ### DI-4.7: OT Baseline Configuration Drift Detection
 
@@ -1913,7 +1913,7 @@ Its Low Level of Effort matches the compute and storage compliance dashboards in
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the observe dimension of the outcome's CM-6 (partial) mapping, tagged Automate because the passive sensors capture device configuration state automatically rather than through the manual, device-by-device inspection that the fragility of OT and legacy equipment often forbids. It reuses the passive collection OT/Legacy Passive Protocol-Aware Discovery (Asset Management) stands up rather than redefining that mechanism, and it is strictly read-only: it never queries, probes, or writes to the devices, which is what keeps it safe for the non-agentable asset class.
+**Supplemental Guidance:** This activity carries the observe dimension of the outcome's CM-6 (partial) mapping. It is tagged Automate because the passive sensors capture device configuration state automatically, rather than through the manual, device-by-device inspection that the fragility of OT and legacy equipment often forbids. It reuses the passive collection OT/Legacy Passive Protocol-Aware Discovery (Asset Management) stands up rather than redefining that mechanism. It is also strictly read-only, never querying, probing, or writing to the devices, which is what keeps it safe for the non-agentable asset class.
 
 #### DI-4.7.2: Drift Alerting and Operator Notification
 
@@ -1933,9 +1933,9 @@ Its Low Level of Effort matches the compute and storage compliance dashboards in
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the verify dimension of the outcome's CM-6 (partial) mapping and is tagged Automate for the automated comparison and alert generation that replaces manual baseline review, not for any automated response: drift routes to a human operator who decides the disposition, and no configuration is ever pushed back to the device.
+**Supplemental Guidance:** This activity carries the verify dimension of the outcome's CM-6 (partial) mapping. It is tagged Automate for the automated comparison and alert generation that replaces manual baseline review, not for any automated response. Drift routes to a human operator who decides the disposition, and no configuration is ever pushed back to the device.
 
-It checks captured state against the baseline Secure OT/Legacy Device Baselines (Baseline Configuration Standards) maintains rather than one it derives, and the absence of the automated management-and-application response is exactly why the outcome claims CM-6 at the base rather than CM-6(1).
+It checks captured state against the baseline Secure OT/Legacy Device Baselines (Baseline Configuration Standards) maintains rather than one it derives. The absence of the automated management-and-application response is exactly why the outcome claims CM-6 at the base rather than CM-6(1).
 
 ### DI-4.8: Vulnerability and Patch Management
 
@@ -1986,11 +1986,11 @@ It checks captured state against the baseline Secure OT/Legacy Device Baselines 
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SI-2 (partial) and SI-2(3) (partial) mappings, split between them: it sets the organization-defined time period within which flaws must be corrected, which is the SI-2 base parameter, and in expressing that as severity-tiered benchmarks for corrective actions it satisfies SI-2(3), cited as the enhancement because establishing those benchmarks is more precise than the base's general remediation obligation.
+**Supplemental Guidance:** This activity carries the outcome's SI-2 (partial) and SI-2(3) (partial) mappings, split between them. It sets the organization-defined time period within which flaws must be corrected, which is the SI-2 base parameter. By expressing that period as severity-tiered benchmarks for corrective actions, it also satisfies SI-2(3). The enhancement is cited because establishing those benchmarks is more precise than the base's general remediation obligation.
 
-It is a definition activity, so it is not tagged Automate; the automated status tracking against these timeframes lives in Patch Compliance Tracking and Reporting.
+It is a definition activity, so it is not tagged Automate, while the automated status tracking against these timeframes lives in Patch Compliance Tracking and Reporting.
 
-The policy has to state that a vulnerability listed in the CISA Known Exploited Vulnerabilities catalog carries that catalog's own externally-set remediation due date and that the date supersedes whatever the internal severity tier would otherwise allow, the same relationship IAVM/Security Directive Intake and Compliance Tracking describes for IAVA, IAVB, and IAVT directives: in both cases the clock is set outside the program, and a severity-tier SLA that silently overrides it produces a finding that is compliant internally and overdue externally. It is event-driven because the remediation SLAs are revised as the program's risk tolerance and threat environment change.
+The policy has to state that a vulnerability listed in the CISA Known Exploited Vulnerabilities catalog carries that catalog's own externally-set remediation due date. That date supersedes whatever the internal severity tier would otherwise allow. IAVM/Security Directive Intake and Compliance Tracking describes the same relationship for IAVA, IAVB, and IAVT directives. In both cases the clock is set outside the program, and a severity-tier SLA that silently overrides it produces a finding that is compliant internally and overdue externally. It is event-driven because the remediation SLAs are revised as the program's risk tolerance and threat environment change.
 
 #### DI-4.8.2: Risk-Based Prioritization Criteria
 
@@ -2010,15 +2010,15 @@ The policy has to state that a vulnerability listed in the CISA Known Exploited 
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's RA-5 (partial) mapping, specifically the prioritization dimension RA-5 requires when it calls for legitimate vulnerabilities to be remediated in accordance with an organizational assessment of risk; it ranks the findings rather than producing them.
+**Supplemental Guidance:** This activity carries the outcome's RA-5 (partial) mapping. Specifically, it covers the prioritization dimension RA-5 requires when it calls for legitimate vulnerabilities to be remediated in accordance with an organizational assessment of risk. It ranks the findings rather than producing them.
 
 The scanning-and-monitoring dimension of RA-5 is owned by the Vulnerability Scanning activity (Endpoint Detection, Endpoint Security), whose output feeds these criteria, which is why RA-5 is claimed only in part here.
 
-Naming the inputs matters more than the ranking formula, because "severity" and "exploitability" left undefined resolve to whatever a scanner's default column happens to say. CVSS supplies severity, but the base score alone describes the vulnerability rather than the program's exposure to it, so the temporal and environmental metrics are what make a ranking specific to this system.
+Naming the inputs matters more than the ranking formula, because "severity" and "exploitability" left undefined resolve to whatever a scanner's default column happens to say. CVSS supplies severity. However, the base score alone describes the vulnerability rather than the program's exposure to it, so the temporal and environmental metrics are what make a ranking specific to this system.
 
-Exploitability is carried by two inputs that answer different questions: CISA KEV membership is the observed fact that a vulnerability is being exploited in the wild and is treated as an overriding trigger rather than one weighted factor, since a KEV entry also brings the externally-set remediation deadline recorded in Patch/Vulnerability Remediation SLA Policy, while EPSS supplies a probabilistic exploitation forecast for the far larger set of vulnerabilities KEV does not list.
+Exploitability is carried by two inputs that answer different questions. CISA KEV membership is the observed fact that a vulnerability is being exploited in the wild. It is treated as an overriding trigger rather than one weighted factor, since a KEV entry also brings the externally-set remediation deadline recorded in Patch/Vulnerability Remediation SLA Policy. EPSS, on the other hand, supplies a probabilistic exploitation forecast for the far larger set of vulnerabilities KEV does not list.
 
-Asset criticality is not judged case by case here either: it is read from the mission-impact criticality tag the Tagging Framework (Resource Tagging and Ownership Strategy, Asset Management) requires on every asset, which is what keeps the criticality input consistent across findings and auditable back to the inventory. It is a definition activity rather than an automated one, and it is event-driven because the prioritization criteria are revised as scoring systems and mission-impact judgments change.
+Asset criticality is not judged case by case here either. It is read from the mission-impact criticality tag the Tagging Framework (Resource Tagging and Ownership Strategy, Asset Management) requires on every asset. That keeps the criticality input consistent across findings and auditable back to the inventory. It is a definition activity rather than an automated one, and it is event-driven because the prioritization criteria are revised as scoring systems and mission-impact judgments change.
 
 #### DI-4.8.3: Patch Testing, Staged Rollout, and Rollback
 
@@ -2038,21 +2038,21 @@ Asset criticality is not judged case by case here either: it is read from the mi
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the test-before-install slice of the outcome's SI-2 (partial) mapping, the third of the control's three jointly-tracked dimensions, and its CM-2(3) (partial) mapping for the prior versions retained to roll back to.
+**Supplemental Guidance:** This activity carries the test-before-install slice of the outcome's SI-2 (partial) mapping, the third of the control's three jointly-tracked dimensions. It also carries the CM-2(3) (partial) mapping for the prior versions retained to roll back to.
 
-SI-2's base text requires that software and firmware updates related to flaw remediation be tested for effectiveness and potential side effects before installation, an obligation that is easy to leave unowned because it belongs to neither the policy that sets the deadline nor the mechanism that pushes the bits, and this activity is where it lands.
+SI-2's base text requires that software and firmware updates related to flaw remediation be tested for effectiveness and potential side effects before installation. That obligation is easy to leave unowned, because it belongs to neither the policy that sets the deadline nor the mechanism that pushes the bits, and this activity is where it lands.
 
-Staged rings are how that testing is done at fleet scale: rather than certifying every update in a lab, the first ring is a deliberately chosen population, representative of the estate's platforms and applications but small enough and non-critical enough that a regression there is recoverable, and the promotion criteria state what has to hold, and for how long, before the patch moves outward.
+Staged rings are how that testing is done at fleet scale, rather than certifying every update in a lab. The first ring is a deliberately chosen population that represents the estate's platforms and applications but is small and non-critical enough that a regression there is recoverable. The promotion criteria state what has to hold, and for how long, before the patch moves outward.
 
 The rings are worth designing rather than accepting as a tool default, since a pilot population drawn from whoever volunteered is usually the least representative group in the program.
 
-What makes the rollback half real is the retained prior version the CM-2(3) claim covers: a backout procedure is only executable if the previous image, package version, or configuration is still on hand, so the retention depth is set here alongside the procedure rather than left to whatever a repository happens not to have pruned.
+The retained prior version the CM-2(3) claim covers is what makes the rollback half real. A backout procedure is only executable if the previous image, package version, or configuration is still on hand. Thus, the retention depth is set here alongside the procedure rather than left to whatever a repository happens not to have pruned.
 
 Emergency and actively-exploited cases need a stated exception path, because a KEV-listed vulnerability under exploitation can justify compressing or skipping rings, and that decision should be a documented deviation rather than an informal one.
 
-This activity is distinct from Pre-Implementation Change Testing and Validation (Asset Lifecycle Change Control, Asset Lifecycle), which tests a discretionary change to a specific asset in a staging environment; patches arrive continuously and in volume, so they are proven in production rings against real workloads rather than through a per-change staging exercise.
+This activity is distinct from Pre-Implementation Change Testing and Validation (Asset Lifecycle Change Control, Asset Lifecycle), which tests a discretionary change to a specific asset in a staging environment. Patches arrive continuously and in volume. Therefore, they are proven in production rings against real workloads rather than through a per-change staging exercise.
 
-It is not tagged Automate because the deliverable is the ring design, promotion criteria, and backout procedure, with the mechanism that executes the staged deployment owned by its sibling Patching and Updates, and it is event-driven because the ring definitions and retention depth are revised as the estate and its platforms change.
+It is not tagged Automate because the deliverable is the ring design, promotion criteria, and backout procedure. The mechanism that executes the staged deployment is owned by its sibling Patching and Updates. It is event-driven because the ring definitions and retention depth are revised as the estate and its platforms change.
 
 #### DI-4.8.4: Patching and Updates
 
@@ -2072,21 +2072,21 @@ It is not tagged Automate because the deliverable is the ring design, promotion 
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** Deploying and applying patches is the correct dimension of flaw remediation, carrying part of the outcome's SI-2 (partial) mapping at the base as one of its three jointly-tracked dimensions: this outcome's policy and tracking activities own the identify, report, remediation-policy, and status-tracking dimensions (the SLA they set, the prioritization they apply, and the automated status they track), its sibling Patch Testing, Staged Rollout, and Rollback owns the test-before-install dimension SI-2(b) states, and this activity owns the mechanism that actually pushes and applies the patch or update to an endpoint, the three together satisfying SI-2's identify-test-report-and-correct obligation where none of them satisfies it alone.
+**Supplemental Guidance:** Deploying and applying patches is the correct dimension of flaw remediation. It carries part of the outcome's SI-2 (partial) mapping at the base as one of three jointly-tracked dimensions. First, this outcome's policy and tracking activities own the identify, report, remediation-policy, and status-tracking dimensions, namely the SLA they set, the prioritization they apply, and the automated status they track. Second, its sibling Patch Testing, Staged Rollout, and Rollback owns the test-before-install dimension SI-2(b) states. Third, this activity owns the mechanism that actually pushes and applies the patch or update to an endpoint. Together the three satisfy SI-2's identify-test-report-and-correct obligation, which none of them satisfies alone.
 
 Its sibling OT/ICS Vendor-Validated Patch Remediation carries this same correct dimension for the patchable OT and ICS devices this automated mechanism does not reach.
 
-It is cited at the SI-2 base rather than SI-2(5) because the deployment executes the staged, tested, and approved rollout rings that sibling designs, which is broader than SI-2(5)'s fully-automatic install, and it is marked partial for this correct slice.
+It is cited at the SI-2 base rather than SI-2(5) because the deployment executes the staged, tested, and approved rollout rings that sibling designs. That is broader than SI-2(5)'s fully-automatic install, and it is marked partial for this correct slice.
 
-Firmware is named explicitly in the Description rather than left implicit under "updates" because SI-2's own text covers software and firmware alike while patch-management practice routinely stops at the operating system: system firmware, TPM firmware, baseboard management controller firmware, and device and option-ROM firmware sit below the operating system, are not enumerated by an OS package manager, and are exactly where a persistent implant survives a reimage, so an SI-2 claim that silently excludes them overstates what the mechanism corrects.
+Firmware is named explicitly in the Description rather than left implicit under "updates." SI-2's own text covers software and firmware alike, while patch-management practice routinely stops at the operating system. System firmware, TPM firmware, baseboard management controller firmware, and device and option-ROM firmware sit below the operating system and are not enumerated by an OS package manager. They are also exactly where a persistent implant survives a reimage. Thus, an SI-2 claim that silently excludes them overstates what the mechanism corrects.
 
 The BMC's own hardened configuration, as distinct from its firmware level, is owned by Baseboard Management Controller (BMC) Hardening (Secure Compute Baselines, Baseline Configuration Standards).
 
-It applies patches within the remediation SLAs its sibling Patch/Vulnerability Remediation SLA Policy sets and documents in the VPMP, and it is tagged Automate because a patch-management mechanism deploys and applies updates across the fleet automatically, replacing manual per-host patching.
+It applies patches within the remediation SLAs its sibling Patch/Vulnerability Remediation SLA Policy sets and documents in the VPMP. It is tagged Automate because a patch-management mechanism deploys and applies updates across the fleet automatically, replacing manual per-host patching.
 
-Application updates are not limited to packages an OS package manager enumerates: a self-hosted third-party or COTS product's own vendor-issued upgrade or patch package is covered on the same terms, even where its update mechanism is the vendor's own installer rather than the OS-level tooling used for the rest of the fleet.
+Application updates are not limited to packages an OS package manager enumerates. A self-hosted third-party or COTS product's own vendor-issued upgrade or patch package is covered on the same terms, even where its update mechanism is the vendor's own installer rather than the OS-level tooling used for the rest of the fleet.
 
-In an air-gapped enclave it has no route to a vendor update service and runs instead against an internal patch repository supplied by a governed offline transfer, the outcome-level exception recorded above.
+In an air-gapped enclave it has no route to a vendor update service, so it runs instead against an internal patch repository supplied by a governed offline transfer, the outcome-level exception recorded above.
 
 #### DI-4.8.5: OT/ICS Vendor-Validated Patch Remediation
 
@@ -2106,19 +2106,19 @@ In an air-gapped enclave it has no route to a vendor update service and runs ins
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the correct dimension of the outcome's SI-2 (partial) mapping for the patchable OT and ICS asset class, extending to that population the slice its sibling Patching and Updates holds for the agentable IT fleet, and it is the reason Cyber-Physical System (OT/ICS) appears in this outcome's Deployment Type.
+**Supplemental Guidance:** This activity carries the correct dimension of the outcome's SI-2 (partial) mapping for the patchable OT and ICS asset class. It extends to that population the slice its sibling Patching and Updates holds for the agentable IT fleet. It is also the reason Cyber-Physical System (OT/ICS) appears in this outcome's Deployment Type.
 
-The population it exists for is the one the framework previously stranded: an HMI, an engineering workstation, a historian, or a controller whose vendor still ships updates is patchable, but it cannot be patched the way a server is, so before this activity existed it matched neither the automated push nor the unpatchable-asset compensating-control path.
+The population it serves has no other path. An HMI, an engineering workstation, a historian, or a controller whose vendor still ships updates is patchable, but it cannot be patched the way a server is. Without this activity, it would match neither the automated push nor the unpatchable-asset compensating-control path.
 
-Vendor validation is the substantive requirement and is stronger than the generic pre-install testing its sibling Patch Testing, Staged Rollout, and Rollback defines: an operating-system or application update applied to an ICS host can void the product vendor's support, break the vendor's own certified configuration, or interact with the control application in ways the platform vendor never tested, so the gate is the ICS product vendor's own approval of that update for that model, not the program's confidence that it installed cleanly.
+Vendor validation is the substantive requirement and is stronger than the generic pre-install testing its sibling Patch Testing, Staged Rollout, and Rollback defines. An operating-system or application update applied to an ICS host can void the product vendor's support or break the vendor's own certified configuration. It can also interact with the control application in ways the platform vendor never tested. Thus, the gate is the ICS product vendor's own approval of that update for that model, not the program's confidence that it installed cleanly.
 
-Scheduling reuses the vocabulary and mechanism the framework already establishes for this equipment rather than inventing a parallel one: the window is planned through Maintenance Window Scheduling and Change Coordination (OT/Legacy Scheduled Maintenance-Window Access, Privileged Access Management, Identity domain), which already coordinates windows with change management and with the device-credential rotation riding the same outage, so a patch application becomes one more item on a planned outage rather than a separate disruption to the operational process.
+Scheduling reuses the vocabulary and mechanism the framework already establishes for this equipment rather than inventing a parallel one. The window is planned through Maintenance Window Scheduling and Change Coordination (OT/Legacy Scheduled Maintenance-Window Access, Privileged Access Management, Identity domain). That activity already coordinates windows with change management and with the device-credential rotation riding the same outage. As a result, a patch application becomes one more item on a planned outage rather than a separate disruption to the operational process.
 
-The target version is the approved level Firmware Version and Patch-Level Baseline Tracking (Secure OT/Legacy Device Baselines, Baseline Configuration Standards) documents, and the post-application check that the device actually reached it runs through OT Baseline Configuration Drift Detection.
+The target version is the approved level Firmware Version and Patch-Level Baseline Tracking (Secure OT/Legacy Device Baselines, Baseline Configuration Standards) documents. The post-application check that the device actually reached it runs through OT Baseline Configuration Drift Detection.
 
-Where a vendor issues no fix, or the process cannot tolerate the outage the update requires, the device is unpatchable in practice and its disposition is Unpatchable/Legacy Asset Compensating Controls rather than an indefinitely deferred entry in this queue.
+A vendor may issue no fix, or the process may not tolerate the outage the update requires. In either case the device is unpatchable in practice, and its disposition is Unpatchable/Legacy Asset Compensating Controls rather than an indefinitely deferred entry in this queue.
 
-It is not tagged Automate because vendor validation, window coordination, and post-application process re-validation are human-led engineering and safety judgments, and Level of Effort is High because each application is a coordinated outage involving operations and safety stakeholders rather than a scheduled push.
+It is not tagged Automate because vendor validation, window coordination, and post-application process re-validation are human-led engineering and safety judgments. Level of Effort is High because each application is a coordinated outage involving operations and safety stakeholders rather than a scheduled push.
 
 #### DI-4.8.6: Patch Compliance Tracking and Reporting
 
@@ -2138,7 +2138,7 @@ It is not tagged Automate because vendor validation, window coordination, and po
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SI-2(2) (partial) mapping and is tagged Automate because it uses automated mechanisms to determine whether system components have applicable security-relevant updates installed, which is exactly what SI-2(2) names and what replaces manual, per-asset patch auditing. It consumes the findings the Vulnerability Scanning activity (Endpoint Detection, Endpoint Security) produces and measures them against the SLAs the Patch/Vulnerability Remediation SLA Policy sets, rather than performing the scan or the patch push itself.
+**Supplemental Guidance:** This activity carries the outcome's SI-2(2) (partial) mapping. It is tagged Automate because it uses automated mechanisms to determine whether system components have applicable security-relevant updates installed, which is exactly what SI-2(2) names and what replaces manual, per-asset patch auditing. It consumes the findings the Vulnerability Scanning activity (Endpoint Detection, Endpoint Security) produces and measures them against the SLAs the Patch/Vulnerability Remediation SLA Policy sets. It does not perform the scan or the patch push itself.
 
 #### DI-4.8.7: Exception and Risk Acceptance Workflow
 
@@ -2158,9 +2158,9 @@ It is not tagged Automate because vendor validation, window coordination, and po
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's RA-7 (partial) mapping: formally accepting the risk of an un-remediable flaw in accordance with organizational risk tolerance is a risk response, which is RA-7's scope, and RA-7 is cited at the base because it has no enhancements in SP 800-53 Rev 5.
+**Supplemental Guidance:** This activity carries the outcome's RA-7 (partial) mapping. Formally accepting the risk of an un-remediable flaw in accordance with organizational risk tolerance is a risk response, which is RA-7's scope. RA-7 is cited at the base because it has no enhancements in SP 800-53 Rev 5.
 
-It is the disposition path for flaws whose Patch/Vulnerability Remediation SLA Policy timeframe cannot be met, and it ties into the compensating-control content of Unpatchable/Legacy Asset Compensating Controls for the assets whose accepted risk is offset by controls around them rather than by a fix. It is event-driven because a risk-acceptance decision is raised per flaw or per asset as exceptions arise rather than on a fixed cadence.
+It is the disposition path for flaws whose Patch/Vulnerability Remediation SLA Policy timeframe cannot be met. It ties into the compensating-control content of Unpatchable/Legacy Asset Compensating Controls for the assets whose accepted risk is offset by controls around them rather than by a fix. It is event-driven because a risk-acceptance decision is raised per flaw or per asset as exceptions arise rather than on a fixed cadence.
 
 #### DI-4.8.8: IAVM/Security Directive Intake and Compliance Tracking
 
@@ -2180,11 +2180,11 @@ It is the disposition path for flaws whose Patch/Vulnerability Remediation SLA P
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SI-5 (partial) mapping, receiving security alerts, advisories, and directives from external organizations on an ongoing basis and implementing each directive within the time frame it establishes; it is partial because the internal generation and dissemination of the program's own alerts and advisories, and the notification of an issuing organization when compliance cannot be met, run through the Operate pillar's detection and response content rather than being performed here.
+**Supplemental Guidance:** This activity carries the outcome's SI-5 (partial) mapping. It receives security alerts, advisories, and directives from external organizations on an ongoing basis and implements each directive within the time frame it establishes. It is partial because two things run through the Operate pillar's detection and response content rather than being performed here. These are the internal generation and dissemination of the program's own alerts and advisories, and the notification of an issuing organization when compliance cannot be met.
 
-SI-5(1) is not claimed: the intake is a governed process performed by people rather than the automated broadcast mechanism the enhancement describes.
+SI-5(1) is not claimed, because the intake is a governed process performed by people rather than the automated broadcast mechanism the enhancement describes.
 
-It is the government-directive channel specifically, and it is deliberately distinct from Patch Compliance Tracking and Reporting, which measures scan-derived findings against the SLAs the VPMP sets under SI-2(2): a directive arrives with its own externally-imposed compliance date that supersedes the program's severity-tiered timeframes, and it may mandate a configuration change or a mitigation with no corresponding scan finding at all, so it cannot be tracked as one more entry in the standard queue.
+It is the government-directive channel specifically, and it is deliberately distinct from Patch Compliance Tracking and Reporting, which measures scan-derived findings against the SLAs the VPMP sets under SI-2(2). A directive arrives with its own externally-imposed compliance date that supersedes the program's severity-tiered timeframes. It may also mandate a configuration change or a mitigation with no corresponding scan finding at all, so it cannot be tracked as one more entry in the standard queue.
 
 Where a directive's date genuinely cannot be met, the deviation is dispositioned through Exception and Risk Acceptance Workflow and reported back to the issuing organization rather than silently absorbed. It is not tagged Automate because the applicability determination is an analyst judgment against the program's asset inventory, and it is event-driven because directives arrive on the issuing organization's schedule rather than the program's.
 
@@ -2230,7 +2230,7 @@ Where a directive's date genuinely cannot be met, the deviation is dispositioned
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity applies the Network and Environment domain's segmentation and isolation controls to the unpatchable asset rather than defining new ones, which is why the outcome claims no independent SC-7 boundary-protection citation for it: the zone, conduit, and micro-segmentation machinery it leans on is owned by the Network and Environment domain's own outcomes, and this activity is the act of placing an unpatchable asset behind that machinery as its primary compensating control.
+**Supplemental Guidance:** This activity applies the Network and Environment domain's segmentation and isolation controls to the unpatchable asset rather than defining new ones, which is why the outcome claims no independent SC-7 boundary-protection citation for it. The zone, conduit, and micro-segmentation machinery it leans on is owned by the Network and Environment domain's own outcomes. This activity is the act of placing an unpatchable asset behind that machinery as its primary compensating control.
 
 It is the mandatory floor of this outcome's response, since isolation applies to every unpatchable asset regardless of environment, and it is not tagged Automate because it is ongoing boundary enforcement rather than a pipeline-integrated gate that replaces a manual review step.
 
@@ -2252,9 +2252,9 @@ It is the mandatory floor of this outcome's response, since isolation applies to
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity applies the Network and Environment domain's WAF and IDPS controls to shield an unpatchable flaw at the network layer rather than defining new signature machinery, which is why the outcome claims no independent SI-3 or boundary-protection citation for it: the IPS and WAF apparatus it drives is owned by the Network and Environment domain's own outcomes, and this activity is the act of authoring and maintaining a virtual patch for a specific unfixable vulnerability on it.
+**Supplemental Guidance:** This activity applies the Network and Environment domain's WAF and IDPS controls to shield an unpatchable flaw at the network layer rather than defining new signature machinery. That is why the outcome claims no independent SI-3 or boundary-protection citation for it, since the IPS and WAF apparatus it drives is owned by the Network and Environment domain's own outcomes. This activity is the act of authoring and maintaining a virtual patch for a specific unfixable vulnerability on that apparatus.
 
-It is Level 2 rather than Level 1 because it is an additional shielding layer above the mandatory isolation floor Network Segmentation and Isolation Enforcement provides, and because its applicability is narrower than the outcome's Deployment Type: virtual patching requires a network chokepoint with an IPS or WAF in the traffic path, so it applies less to fully air-gapped assets and non-IP OT protocols where no such inspection point exists, an exception called out at the outcome level per the Deployment Type union rule. It is not tagged Automate because it is ongoing inherited network enforcement rather than a pipeline-integrated gate that replaces a manual review step.
+It is Level 2 rather than Level 1 because it is an additional shielding layer above the mandatory isolation floor Network Segmentation and Isolation Enforcement provides. Its applicability is also narrower than the outcome's Deployment Type. Virtual patching requires a network chokepoint with an IPS or WAF in the traffic path, so it applies less to fully air-gapped assets and non-IP OT protocols where no such inspection point exists. That exception is called out at the outcome level per the Deployment Type union rule. It is not tagged Automate because it is ongoing inherited network enforcement rather than a pipeline-integrated gate that replaces a manual review step.
 
 #### DI-4.9.3: Enhanced Monitoring for Unpatchable Assets
 
@@ -2274,9 +2274,9 @@ It is Level 2 rather than Level 1 because it is an additional shielding layer ab
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SI-4 (partial) mapping and is the compensating control this outcome owns outright rather than inherits: it elevates monitoring on an asset that cannot be fixed so that exploitation is caught in detection when it cannot be stopped by remediation.
+**Supplemental Guidance:** This activity carries the outcome's SI-4 (partial) mapping and is the compensating control this outcome owns outright rather than inherits. It elevates monitoring on an asset that cannot be fixed, so that exploitation is caught in detection when it cannot be stopped by remediation.
 
-It is not tagged Automate because, like the domain's other ongoing runtime monitoring, the heightened watch observes and alerts rather than taking an automated enforcement action or serving as a pipeline gate, and it leans on the Operate pillar's Detection apparatus to do so rather than standing up a separate monitoring stack. Unlike Virtual Patching, it applies across the outcome's full Deployment Type including air-gapped and OT environments, since an asset can be watched more closely wherever it runs.
+It is not tagged Automate because, like the domain's other ongoing runtime monitoring, the heightened watch observes and alerts rather than taking an automated enforcement action or serving as a pipeline gate. It leans on the Operate pillar's Detection apparatus to do so rather than standing up a separate monitoring stack. Unlike Virtual Patching, it applies across the outcome's full Deployment Type including air-gapped and OT environments, since an asset can be watched more closely wherever it runs.
 
 ## DI-5: Endpoint Security
 
@@ -2327,7 +2327,7 @@ Endpoint Security is the active defense layer that runs on the device itself. Wh
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's CM-7(2) (partial) mapping: rule-based blocking of high-risk execution vectors is program-execution prevention in accordance with rules of authorized and unauthorized behavior, cited at the enhancement level because CM-7(2) describes it more precisely than the CM-7 base.
+**Supplemental Guidance:** This activity carries the outcome's CM-7(2) (partial) mapping, since rule-based blocking of high-risk execution vectors is program-execution prevention in accordance with rules of authorized and unauthorized behavior. It is cited at the enhancement level because CM-7(2) describes it more precisely than the CM-7 base.
 
 With Application Control's CM-7(5) allowlisting, it fulfills the runtime program-execution-prevention forward reference Secure Compute Baselines defers here. It is not tagged Automate because it is ongoing on-device preventive enforcement rather than a pipeline-integrated gate that replaces a manual review step, and it complements the behavioral malicious-code protection the sibling Malicious Code Protection outcome provides without independently claiming SI-3.
 
@@ -2349,9 +2349,9 @@ With Application Control's CM-7(5) allowlisting, it fulfills the runtime program
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's MP-7 (partial) and SC-41 (partial) mappings, split by mechanism: restricting the use of removable and portable storage media is MP-7's media-use concern, while logically disabling or restricting peripheral device classes and I/O ports (USB, Bluetooth, and other portable I/O) is SC-41's port-and-I/O-device-access concern.
+**Supplemental Guidance:** This activity carries the outcome's MP-7 (partial) and SC-41 (partial) mappings, split by mechanism. Restricting the use of removable and portable storage media is MP-7's media-use concern, while logically disabling or restricting peripheral device classes and I/O ports such as USB, Bluetooth, and other portable I/O is SC-41's port-and-I/O-device-access concern.
 
-Both are cited at the base because neither control has an enhancement in SP 800-53 Rev 5 that better fits endpoint-enforced device control, and both are partial because this activity covers the logical, EPP-enforced slice rather than physical port removal or program-wide media handling. The permitted device classes and the exception process are the policy decision documented in the CMP.
+Both are cited at the base because neither control has an enhancement in SP 800-53 Rev 5 that better fits endpoint-enforced device control. Both are partial because this activity covers the logical, EPP-enforced slice rather than physical port removal or program-wide media handling. The permitted device classes and the exception process are the policy decision documented in the CMP.
 
 #### DI-5.1.3: Application Control
 
@@ -2371,13 +2371,13 @@ Both are cited at the base because neither control has an enhancement in SP 800-
 
 **Time Estimation:** Long-term (6+ months)
 
-**Supplemental Guidance:** This activity carries the outcome's CM-7(5) (partial) mapping: enforcing a deny-by-default, permit-by-exception software allowlist is exactly CM-7(5)'s authorized-software, allow-by-exception method, cited at the enhancement level rather than the CM-7 base.
+**Supplemental Guidance:** This activity carries the outcome's CM-7(5) (partial) mapping, cited at the enhancement level rather than the CM-7 base, because enforcing a deny-by-default, permit-by-exception software allowlist is exactly CM-7(5)'s authorized-software, allow-by-exception method.
 
 With Attack Surface Reduction's CM-7(2) rule-based prevention, it is the other half of the runtime program-execution-prevention and software-allowlisting forward reference that Secure Compute Baselines defers to this outcome.
 
 It is marked partial because the allowlist is enforced on the agentable endpoint and compute fleet, with the non-agentable OT and legacy asset class excluded, and the allowlist contents and exception process are documented in the CMP.
 
-Level of Effort is Extensive and Time Estimation Long-term because an accurate allowlist is an organization-wide process change rather than a configuration task: every business unit's software has to be discovered and adjudicated, the policy runs in audit mode long enough to find what a deny-by-default posture would have broken before it can be enforced, and an exception path has to be staffed for the life of the control, so the calendar cost is dominated by that adjudication rather than by deploying the mechanism.
+Level of Effort is Extensive and Time Estimation Long-term because an accurate allowlist is an organization-wide process change rather than a configuration task. Every business unit's software has to be discovered and adjudicated, and the policy runs in audit mode long enough to find what a deny-by-default posture would have broken before it can be enforced. An exception path also has to be staffed for the life of the control, so the calendar cost is dominated by that adjudication rather than by deploying the mechanism.
 
 #### DI-5.1.4: Collaborative Computing Device Control
 
@@ -2397,7 +2397,7 @@ Level of Effort is Extensive and Time Estimation Long-term because an accurate a
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SC-15 (full) mapping. In classified spaces the requirement is usually stricter than indication: endpoints are procured without cameras and microphones or have them disabled in firmware, since an indicator light protects nobody from a device that should not be there. What may enter a secure space physically is the PSO's decision, and this activity configures the endpoints to match it.
+**Supplemental Guidance:** This activity carries the outcome's SC-15 (full) mapping. In classified spaces the requirement is usually stricter than indication, since an indicator light protects nobody from a device that should not be there. Thus, endpoints are procured without cameras and microphones or have them disabled in firmware. What may enter a secure space physically is the PSO's decision, and this activity configures the endpoints to match it.
 
 ### DI-5.2: Malicious Code Protection
 
@@ -2439,11 +2439,11 @@ Level of Effort is Extensive and Time Estimation Long-term because an accurate a
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** The behavioral and heuristic detection engine is the core of the outcome's SI-3 mapping and the primary of its five SI-3 slices: where Ransomware-Protected Folders, Network Protection, and Web Protection each block one narrower malicious-code delivery or execution path and Container/Workload Runtime Protection (CWPP) carries the same runtime protection onto the container and cloud-workload form factors this engine's agent cannot be installed on, this activity is the general anti-malware engine that detects and blocks known and novel malicious code at execution across the fleet, the mandatory malicious-code-protection floor the other four layer above.
+**Supplemental Guidance:** The behavioral and heuristic detection engine is the core of the outcome's SI-3 mapping and the primary of its five SI-3 slices. Ransomware-Protected Folders, Network Protection, and Web Protection each block one narrower malicious-code delivery or execution path, while Container/Workload Runtime Protection (CWPP) carries the same runtime protection onto the container and cloud-workload form factors this engine's agent cannot be installed on. This activity, on the other hand, is the general anti-malware engine that detects and blocks known and novel malicious code at execution across the fleet. It is the mandatory malicious-code-protection floor the other four layer above.
 
 SI-3 is cited at the base and marked partial because none of its SP 800-53 Rev 5 enhancements describe the engine more precisely than the base's malicious-code-protection intent and because the five SI-3 activities share the control as distinct slices.
 
-It is Level 1 as that mandatory floor, and it is not tagged Automate because it is ongoing on-device runtime protection rather than a pipeline-integrated gate that replaces a manual review step; recurring cost is Moderate because the next-generation anti-malware engine typically carries an ongoing per-endpoint subscription.
+It is Level 1 as that mandatory floor, and it is not tagged Automate because it is ongoing on-device runtime protection rather than a pipeline-integrated gate that replaces a manual review step. Recurring cost is Moderate because the next-generation anti-malware engine typically carries an ongoing per-endpoint subscription.
 
 #### DI-5.2.2: Ransomware-Protected Folders
 
@@ -2463,7 +2463,7 @@ It is Level 1 as that mandatory floor, and it is not tagged Automate because it 
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries part of the outcome's SI-3 (partial) mapping: controlled folder access that permits only trusted processes to modify protected directories is a targeted malicious-code protection against ransomware, cited at the SI-3 base because none of its Rev 5 enhancements describe controlled folder access more precisely.
+**Supplemental Guidance:** This activity carries part of the outcome's SI-3 (partial) mapping, since controlled folder access that permits only trusted processes to modify protected directories is a targeted malicious-code protection against ransomware. It is cited at the SI-3 base because none of its Rev 5 enhancements describe controlled folder access more precisely.
 
 It is Level 2 because it is an additional protective layer above the mandatory malicious-code-protection floor rather than the anti-malware engine itself, and it is not tagged Automate because it is ongoing on-device preventive enforcement rather than a pipeline gate replacing manual review.
 
@@ -2485,9 +2485,9 @@ It is Level 2 because it is an additional protective layer above the mandatory m
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries part of the outcome's SI-3 (partial) mapping: host-level blocking of connections to known-malicious IP addresses and domains is malicious-code protection applied at the host's network entry and exit points, cutting off command-and-control and malicious-download paths on the device.
+**Supplemental Guidance:** This activity carries part of the outcome's SI-3 (partial) mapping. Host-level blocking of connections to known-malicious IP addresses and domains is malicious-code protection applied at the host's network entry and exit points, which cuts off command-and-control and malicious-download paths on the device.
 
-It deliberately claims no SC-7 citation because this is the endpoint's own on-device blocking rather than perimeter or internal boundary control, which the Network and Environment domain owns and this activity does not re-claim, consistent with the cross-pillar convention. It is Level 2 as a reputation-based layer above the mandatory anti-malware floor and complementary to the Network and Environment domain's perimeter filtering, and is not tagged Automate because it is ongoing runtime enforcement rather than a pipeline gate.
+It deliberately claims no SC-7 citation because this is the endpoint's own on-device blocking rather than perimeter or internal boundary control, which the Network and Environment domain owns and this activity does not re-claim, consistent with the cross-pillar convention. It is Level 2 as a reputation-based layer above the mandatory anti-malware floor and complementary to the Network and Environment domain's perimeter filtering. It is not tagged Automate because it is ongoing runtime enforcement rather than a pipeline gate.
 
 #### DI-5.2.4: Web Protection
 
@@ -2507,7 +2507,7 @@ It deliberately claims no SC-7 citation because this is the endpoint's own on-de
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries part of the outcome's SI-3 (partial) mapping and shares SI-3 with Network Protection as a distinct slice: where Network Protection blocks malicious IPs and domains at the connection layer, this activity blocks malicious and phishing URLs and unwanted web content at the browser layer, both preventing malicious-code delivery and credential harvesting from the web.
+**Supplemental Guidance:** This activity carries part of the outcome's SI-3 (partial) mapping and shares SI-3 with Network Protection as a distinct slice. Network Protection blocks malicious IPs and domains at the connection layer, while this activity blocks malicious and phishing URLs and unwanted web content at the browser layer. Both prevent malicious-code delivery and credential harvesting from the web.
 
 Like Network Protection it deliberately claims no SC-7 citation, since URL filtering on the endpoint is the device's own malicious-content protection rather than the Network and Environment domain's boundary protection. It is Level 2 as a layer above the mandatory anti-malware floor and is not tagged Automate because it is ongoing runtime enforcement rather than a pipeline gate.
 
@@ -2529,11 +2529,11 @@ Like Network Protection it deliberately claims no SC-7 citation, since URL filte
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries part of the outcome's SI-3 (partial) mapping as its container and cloud-workload slice: it is the same agent-and-sensor runtime protection model the rest of this outcome applies to the endpoint and compute fleet, extended to the compute form factors a conventional EPP agent cannot be installed on, and it is cited at the SI-3 base for the same reason its siblings are, none of the control's Rev 5 enhancements describing workload runtime protection more precisely than the base's malicious-code-protection intent.
+**Supplemental Guidance:** This activity carries part of the outcome's SI-3 (partial) mapping as its container and cloud-workload slice. It is the same agent-and-sensor runtime protection model the rest of this outcome applies to the endpoint and compute fleet, extended to the compute form factors a conventional EPP agent cannot be installed on. It is cited at the SI-3 base for the same reason its siblings are, since none of the control's Rev 5 enhancements describe workload runtime protection more precisely than the base's malicious-code-protection intent.
 
-It opens no CM-7-family claim for its image-immutability enforcement: blocking a binary that was not in the deployed image is the same deny-by-default allowlisting Application Control (Execution and Device Control) already claims under CM-7(5) (partial) for the fleet, realized here through the image as the allowlist rather than through a separately maintained one, so that claim is not reopened.
+It opens no CM-7-family claim for its image-immutability enforcement. Blocking a binary that was not in the deployed image is the same deny-by-default allowlisting Application Control (Execution and Device Control) already claims under CM-7(5) (partial) for the fleet, realized here through the image as the allowlist rather than through a separately maintained one, so that claim is not reopened.
 
-It likewise claims no RA-5, the vulnerability scanning of container images being owned pre-deployment by the Application domain's Container Image Vulnerability Scanning Integration and at runtime by Endpoint Detection's Vulnerability Scanning, whose findings this sensor's runtime view complements rather than reproduces. It is not tagged Automate, matching every other preventive activity in this outcome, because it is ongoing on-workload runtime enforcement rather than a pipeline-integrated gate that replaces a manual review step, and it is Level 2 because the mandatory malicious-code-protection floor is met by Behavioral Anti-Malware on the agentable fleet while this activity extends that protection to workloads that fleet's agent never reaches.
+It likewise claims no RA-5, because the vulnerability scanning of container images is owned pre-deployment by the Application domain's Container Image Vulnerability Scanning Integration and at runtime by Endpoint Detection's Vulnerability Scanning. This sensor's runtime view complements those findings rather than reproducing them. It is not tagged Automate, matching every other preventive activity in this outcome, because it is ongoing on-workload runtime enforcement rather than a pipeline-integrated gate that replaces a manual review step. It is Level 2 because Behavioral Anti-Malware meets the mandatory malicious-code-protection floor on the agentable fleet, while this activity extends that protection to workloads that fleet's agent never reaches.
 
 ### DI-5.3: Host Hardening and Integrity Protection
 
@@ -2576,9 +2576,9 @@ It likewise claims no RA-5, the vulnerability scanning of container images being
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** Memory-corruption exploit mitigations are this activity's slice of the outcome, carrying the SI-16 mapping: data execution prevention, address space layout randomization, and control-flow guard protect running process memory from unauthorized code execution, which is exactly SI-16's concern, and SI-16 is cited at the base because it has no enhancements in SP 800-53 Rev 5.
+**Supplemental Guidance:** Memory-corruption exploit mitigations are this activity's slice of the outcome, carrying the SI-16 mapping. Data execution prevention, address space layout randomization, and control-flow guard protect running process memory from unauthorized code execution, which is exactly SI-16's concern. SI-16 is cited at the base because it has no enhancements in SP 800-53 Rev 5.
 
-It is marked partial because these mitigations are enforced on the agentable endpoint and compute fleet, with the non-agentable OT and legacy asset class excluded and protected instead through Unpatchable/Legacy Asset Compensating Controls, and because it is the enforcement half of a control whose production half is held by the Application domain's Compiler and Linker Hardening Flag Enforcement: a binary built without position-independent code, relocation read-only, stack protectors, or control-flow instrumentation is one no host setting can retrofit these protections onto, so the two are tracked together. It is not tagged Automate because it is ongoing on-device preventive enforcement rather than a pipeline-integrated gate that replaces a manual review step, and it is Level 1 because memory protection is a baseline defensive floor rather than an optional hardening layer.
+It is marked partial for two reasons. First, these mitigations are enforced on the agentable endpoint and compute fleet, with the non-agentable OT and legacy asset class excluded and protected instead through Unpatchable/Legacy Asset Compensating Controls. Second, it is the enforcement half of a control whose production half is held by the Application domain's Compiler and Linker Hardening Flag Enforcement. No host setting can retrofit these protections onto a binary built without position-independent code, relocation read-only, stack protectors, or control-flow instrumentation, so the two are tracked together. It is not tagged Automate because it is ongoing on-device preventive enforcement rather than a pipeline-integrated gate that replaces a manual review step. It is Level 1 because memory protection is a baseline defensive floor rather than an optional hardening layer.
 
 #### DI-5.3.2: Tamper Protection
 
@@ -2598,9 +2598,9 @@ It is marked partial because these mitigations are enforced on the agentable end
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** Protecting the integrity of the security tooling itself is this activity's contribution, carrying the SI-7 mapping: preventing the EPP/EDR agent's processes, drivers, and configuration from being disabled, uninstalled, or altered by malware or an unauthorized user protects the integrity of the software that delivers every preventive and detective control this capability fields on the device.
+**Supplemental Guidance:** Protecting the integrity of the security tooling itself is this activity's contribution, carrying the SI-7 mapping. Preventing the EPP/EDR agent's processes, drivers, and configuration from being disabled, uninstalled, or altered by malware or an unauthorized user protects the software that delivers every preventive and detective control this capability fields on the device.
 
-SI-7 is cited at the base and marked partial because none of its SP 800-53 Rev 5 enhancements describe runtime self-protection of the security agent more precisely than the base's software-integrity intent, and because the claim is scoped to the EPP/EDR agent's own integrity rather than the program-wide software and firmware integrity SI-7 can span. It is not tagged Automate because it is ongoing on-device enforcement rather than a pipeline gate replacing a manual review step, and it is Level 1 because an agent that can be trivially disabled would leave the endpoint's other preventive controls unenforced.
+SI-7 is cited at the base and marked partial because none of its SP 800-53 Rev 5 enhancements describe runtime self-protection of the security agent more precisely than the base's software-integrity intent. The claim is also scoped to the EPP/EDR agent's own integrity rather than the program-wide software and firmware integrity SI-7 can span. It is not tagged Automate because it is ongoing on-device enforcement rather than a pipeline gate replacing a manual review step, and it is Level 1 because an agent that can be trivially disabled would leave the endpoint's other preventive controls unenforced.
 
 #### DI-5.3.3: Host Firewalls
 
@@ -2620,9 +2620,9 @@ SI-7 is cited at the base and marked partial because none of its SP 800-53 Rev 5
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** Host-based boundary enforcement is this activity's role, carrying the SC-7(12) mapping, cited deliberately at the enhancement level rather than the SC-7 base because Rev 5 wrote SC-7(12) specifically for host-based boundary mechanisms on servers, workstations, and mobile devices, which is exactly what an endpoint host firewall is.
+**Supplemental Guidance:** Host-based boundary enforcement is this activity's role, carrying the SC-7(12) mapping. It is cited deliberately at the enhancement level rather than the SC-7 base because Rev 5 wrote SC-7(12) specifically for host-based boundary mechanisms on servers, workstations, and mobile devices, which is exactly what an endpoint host firewall is.
 
-This is why Host Firewalls cites SC-7 where the sibling Malicious Code Protection outcome's Network Protection and Web Protection activities deliberately declined it: those two perform host-level reputation blocking as malicious-code protection, whereas this activity enforces a host boundary, and the host-based enhancement does not collide with the Network and Environment domain's own SC-7 base and perimeter-focused enhancements, which remain that domain's territory. It is marked partial for the host-enforced slice on the agentable fleet, is not tagged Automate because it is ongoing on-device boundary enforcement rather than a pipeline gate, and the permitted ports and services its default-deny ruleset allows are governed by the service restriction policy Policy Service Restrictions (Configuration Policy Orchestration) maintains and documented in the CMP.
+This is why Host Firewalls cites SC-7 where the sibling Malicious Code Protection outcome's Network Protection and Web Protection activities deliberately declined it. Those two perform host-level reputation blocking as malicious-code protection, whereas this activity enforces a host boundary. The host-based enhancement does not collide with the Network and Environment domain's own SC-7 base and perimeter-focused enhancements, which remain that domain's territory. It is marked partial for the host-enforced slice on the agentable fleet, and it is not tagged Automate because it is ongoing on-device boundary enforcement rather than a pipeline gate. The permitted ports and services its default-deny ruleset allows are governed by the service restriction policy Policy Service Restrictions (Configuration Policy Orchestration) maintains and documented in the CMP.
 
 #### DI-5.3.4: Security Function Isolation
 
@@ -2642,7 +2642,7 @@ This is why Host Firewalls cites SC-7 where the sibling Malicious Code Protectio
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SC-3 (full) mapping. It is Level 2 because SC-3 is drawn into the High baseline only; where the program's baseline is High, the activity is mandatory. Virtualization-based protection of credentials and kernel integrity is the usual mechanism on modern endpoints and servers, and it is the platform feature that makes the sibling Tamper Protection more than a setting an administrator-level attacker can turn off.
+**Supplemental Guidance:** This activity carries the outcome's SC-3 (full) mapping. It is Level 2 because SC-3 is drawn into the High baseline only, and where the program's baseline is High, the activity is mandatory. Virtualization-based protection of credentials and kernel integrity is the usual mechanism on modern endpoints and servers, and it is the platform feature that makes the sibling Tamper Protection more than a setting an administrator-level attacker can turn off.
 
 ### DI-5.4: Endpoint Detection
 
@@ -2694,15 +2694,15 @@ This is why Host Firewalls cites SC-7 where the sibling Malicious Code Protectio
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's RA-5 (partial) mapping for the scanning-and-monitoring dimension specifically: it is the mechanism that produces the vulnerability findings, cited at the base for that general scanning obligation.
+**Supplemental Guidance:** This activity carries the outcome's RA-5 (partial) mapping for the scanning-and-monitoring dimension specifically. It is the mechanism that produces the vulnerability findings, cited at the base for that general scanning obligation.
 
 Two enhancements are claimed alongside it rather than folded into the base, because each names a property of this scanner that a base-only citation would leave an assessor guessing about.
 
-RA-5(5) is the privileged access the scanner holds on the components it examines: authenticated scanning is what separates a credentialed view of installed packages, patch levels, and local misconfigurations from a network-visible guess, so an unauthenticated scan against the same fleet would produce a materially thinner finding set, and provisioning and protecting those scan credentials is part of building the activity rather than an afterthought.
+RA-5(5) is the privileged access the scanner holds on the components it examines. Authenticated scanning is what separates a credentialed view of installed packages, patch levels, and local misconfigurations from a network-visible guess, so an unauthenticated scan against the same fleet would produce a materially thinner finding set. Thus, provisioning and protecting those scan credentials is part of building the activity rather than an afterthought.
 
 RA-5(2) is keeping the vulnerability list the scanner checks for current, satisfied by a plugin and signature feed that updates continuously, since a scanner running a stale plugin set reports a clean fleet by omission. Both are marked partial for the endpoint and compute-host fleet this activity covers.
 
-It is the fulfillment of the forward reference that Risk-Based Prioritization Criteria (Vulnerability and Patch Management, Configuration Policy Orchestration) records in its own guidance, where that activity's RA-5 (partial) prioritization claim names this scanning activity as the owner of the scan whose output it consumes; the two together form a two-way partial split on the RA-5 base, this activity producing the findings and that activity ranking them. It is tagged Automate because the scanner runs on a schedule and continuously across the fleet, replacing manual per-host vulnerability inspection.
+It fulfills the forward reference that Risk-Based Prioritization Criteria (Vulnerability and Patch Management, Configuration Policy Orchestration) records in its own guidance, where that activity's RA-5 (partial) prioritization claim names this scanning activity as the owner of the scan whose output it consumes. The two together form a two-way partial split on the RA-5 base, with this activity producing the findings and that activity ranking them. It is tagged Automate because the scanner runs on a schedule and continuously across the fleet, replacing manual per-host vulnerability inspection.
 
 #### DI-5.4.2: Endpoint File Integrity Monitoring (FIM)
 
@@ -2724,7 +2724,7 @@ It is the fulfillment of the forward reference that Risk-Based Prioritization Cr
 
 **Supplemental Guidance:** This activity carries the outcome's SI-7(1) mapping, cited at the enhancement level because performing an integrity check on system files and alerting on unexpected changes is exactly what SI-7(1) describes, more precisely than the SI-7 base.
 
-It is scoped to detecting unauthorized or unexpected changes as a security-monitoring function and deliberately does not re-claim the governed IT change-management process that Asset Lifecycle Change Control (Asset Lifecycle) owns under CM-3: FIM surfaces changes that fall outside that authorized process rather than administering the process itself.
+It is scoped to detecting unauthorized or unexpected changes as a security-monitoring function. It deliberately does not re-claim the governed IT change-management process that Asset Lifecycle Change Control (Asset Lifecycle) owns under CM-3, since FIM surfaces changes that fall outside that authorized process rather than administering the process itself.
 
 Its SI-7(1) enhancement claim is also distinct from Host Hardening and Integrity Protection's Tamper Protection, which claims the SI-7 base for the EPP/EDR agent's own runtime self-protection, whereas this activity checks the integrity of the host's broader file, directory, and registry surface. It is not tagged Automate because, like the outcome's other ongoing on-device runtime monitoring, it is continuous detection rather than a pipeline-integrated gate that replaces a manual review step.
 
@@ -2746,11 +2746,11 @@ Its SI-7(1) enhancement claim is also distinct from Host Hardening and Integrity
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the outcome's RA-10 mapping: establishing and exercising a capability that searches endpoint telemetry for indicators of compromise and disrupts threats evading existing controls is precisely RA-10's scope, cited at the base because RA-10 has no enhancements in SP 800-53 Rev 5.
+**Supplemental Guidance:** This activity carries the outcome's RA-10 mapping, since establishing and exercising a capability that searches endpoint telemetry for indicators of compromise and disrupts threats evading existing controls is precisely RA-10's scope. It is cited at the base because RA-10 has no enhancements in SP 800-53 Rev 5.
 
 It is marked partial because the hunt here is scoped to endpoint telemetry, while a program-wide hunt capability also spans the network, data, and identity telemetry those pillars own.
 
-It is deliberately not tagged Automate because it is a human-led, hypothesis-driven analytical practice rather than a tool-driven scan or gate that replaces manual review, the same exclusion the framework applies to penetration testing and red teaming; the EDR tooling it draws on is instrumented by the outcome's other activities. It is Level 3 as a mature capability beyond the mandatory detection floor, and it is event-driven because hunts are launched in response to new threat intelligence, tradecraft, and hypotheses rather than on a fixed calendar.
+It is deliberately not tagged Automate because it is a human-led, hypothesis-driven analytical practice rather than a tool-driven scan or gate that replaces manual review, the same exclusion the framework applies to penetration testing and red teaming. The EDR tooling it draws on is instrumented by the outcome's other activities. It is Level 3 as a mature capability beyond the mandatory detection floor, and it is event-driven because hunts are launched in response to new threat intelligence, tradecraft, and hypotheses rather than on a fixed calendar.
 
 #### DI-5.4.4: Custom File Indicators
 
@@ -2772,7 +2772,7 @@ It is deliberately not tagged Automate because it is a human-led, hypothesis-dri
 
 **Supplemental Guidance:** This activity carries part of the outcome's SI-4(24) mapping, cited at the enhancement level rather than the SI-4 base because deploying and matching against defined IOCs is exactly what SI-4(24) describes, more precisely than the base's general system-monitoring intent.
 
-It shares SI-4(24) with Custom Network Indicators as a distinct slice, this activity carrying the file-based IOCs (hashes, YARA rules, and file attributes) and that activity carrying the network-based IOCs, mirroring how the Malicious Code Protection outcome splits SI-3 across activities by mechanism. It is not tagged Automate because defining and loading indicator content is a configuration and definition activity rather than a scan or gate, even though the EDR then matches against it continuously; the base system-monitoring dimension of SI-4 is claimed by the EDR sensor and mode activities (EDR Sensor Deployment and EDR Passive/Audit Mode).
+It shares SI-4(24) with Custom Network Indicators as a distinct slice, mirroring how the Malicious Code Protection outcome splits SI-3 across activities by mechanism. This activity carries the file-based IOCs, such as hashes, YARA rules, and file attributes, while that activity carries the network-based IOCs. It is not tagged Automate because defining and loading indicator content is a configuration and definition activity rather than a scan or gate, even though the EDR then matches against it continuously. The base system-monitoring dimension of SI-4 is claimed by the EDR sensor and mode activities, namely EDR Sensor Deployment and EDR Passive/Audit Mode.
 
 #### DI-5.4.5: Custom Network Indicators
 
@@ -2794,7 +2794,7 @@ It shares SI-4(24) with Custom Network Indicators as a distinct slice, this acti
 
 **Supplemental Guidance:** This activity carries the other half of the outcome's SI-4(24) mapping, the network-based IOCs, sharing the enhancement with Custom File Indicators as a distinct slice by mechanism.
 
-It is a detection-and-alert capability and is deliberately kept separate from Malicious Code Protection's Network Protection, which blocks connections to malicious IPs and domains as SI-3 malicious-code protection: where that activity prevents the connection on the device, this activity surfaces and alerts on adversary infrastructure the program specifically cares about, so the two claim different controls for different jobs. Like Custom File Indicators it is not tagged Automate because loading indicator content is a definition activity rather than a scan or gate, and it does not re-claim the SC-7 boundary protection the Network and Environment domain owns.
+It is a detection-and-alert capability and is deliberately kept separate from Malicious Code Protection's Network Protection, which blocks connections to malicious IPs and domains as SI-3 malicious-code protection. That activity prevents the connection on the device, while this activity surfaces and alerts on adversary infrastructure the program specifically cares about, so the two claim different controls for different jobs. Like Custom File Indicators, it is not tagged Automate because loading indicator content is a definition activity rather than a scan or gate, and it does not re-claim the SC-7 boundary protection the Network and Environment domain owns.
 
 #### DI-5.4.6: EDR Blocking/Enforcement Mode
 
@@ -2814,11 +2814,11 @@ It is a detection-and-alert capability and is deliberately kept separate from Ma
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** Automatic response to a detected threat is this activity's slice, carrying the outcome's SI-4(7) mapping: configuring the sensor to kill, quarantine, or block a malicious process the moment monitoring flags it is exactly the monitoring-driven automated response SI-4(7) describes, cited at the enhancement level rather than the SI-4 base because it is a response action rather than the observe-and-alert function.
+**Supplemental Guidance:** Automatic response to a detected threat is this activity's slice, carrying the outcome's SI-4(7) mapping. Configuring the sensor to kill, quarantine, or block a malicious process the moment monitoring flags it is exactly the monitoring-driven automated response SI-4(7) describes. It is cited at the enhancement level rather than the SI-4 base because it is a response action rather than the observe-and-alert function.
 
-It is deliberately distinct from the preventive tier's blocking, which stops known techniques by signature and rule before execution under the SI-3, CM-7-family, and related controls Malicious Code Protection and Execution and Device Control hold, and from Endpoint Response's analyst-driven containment: this is the detection sensor's own automated reaction to a suspicious event it surfaced.
+It is deliberately distinct from the preventive tier's blocking, which stops known techniques by signature and rule before execution under the SI-3, CM-7-family, and related controls Malicious Code Protection and Execution and Device Control hold. It is also distinct from Endpoint Response's analyst-driven containment, since this is the detection sensor's own automated reaction to a suspicious event it surfaced.
 
-It complements EDR Passive/Audit Mode, which carries the SI-4 base observe-and-alert dimension, and is Level 2 because automatic blocking is typically staged on after audit-mode tuning and carries operational risk that a base monitoring posture does not. It is tagged Automate because the sensor takes the containment action itself without an analyst in the loop, replacing manual per-alert response, and the block-mode scope and exclusions are the policy decision documented in the CMP.
+It complements EDR Passive/Audit Mode, which carries the SI-4 base observe-and-alert dimension. It is Level 2 because automatic blocking is typically staged on after audit-mode tuning and carries operational risk that a base monitoring posture does not. It is tagged Automate because the sensor takes the containment action itself without an analyst in the loop, replacing manual per-alert response, and the block-mode scope and exclusions are the policy decision documented in the CMP.
 
 #### DI-5.4.7: EDR Passive/Audit Mode
 
@@ -2838,15 +2838,15 @@ It complements EDR Passive/Audit Mode, which carries the SI-4 base observe-and-a
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** The observe, log, and alert operating dimension is this activity's slice of the outcome's SI-4 base, shared with EDR Sensor Deployment: where that activity establishes the monitoring coverage by enrolling the sensor across the fleet, this activity is the base's detect-and-alert function that watches endpoint activity and raises alerts on suspicious and malicious behavior.
+**Supplemental Guidance:** The observe, log, and alert operating dimension is this activity's slice of the outcome's SI-4 base, shared with EDR Sensor Deployment. That activity establishes the monitoring coverage by enrolling the sensor across the fleet, while this activity is the base's detect-and-alert function that watches endpoint activity and raises alerts on suspicious and malicious behavior.
 
 SI-4 is cited at the base for that coverage-and-operating share and marked partial because it carries only this operating-mode slice of the outcome's broader SI-4 family. Two enhancements land here alongside it.
 
-SI-4(2) is claimed for the automated near-real-time analysis the EDR platform performs on the process, file, and behavioral telemetry the sensor streams, the mechanism that turns raw endpoint events into a verdict without an analyst reading them, and it is a slice split by event class from the framework's other SI-4(2) holders: Identity Platform Threat Detection and Hardening's identity events, Third-Party Application and SaaS Access Governance's SaaS events, Database and Storage Threat Detection's data-service events, Industrial Protocol Filtering (DPI)'s OT protocol events, and the Operate pillar's Platform-Native Threat Detection for provider control-plane events.
+SI-4(2) is claimed for the automated near-real-time analysis the EDR platform performs on the process, file, and behavioral telemetry the sensor streams, which is the mechanism that turns raw endpoint events into a verdict without an analyst reading them. It is a slice split by event class from the framework's other SI-4(2) holders. These are Identity Platform Threat Detection and Hardening's identity events, Third-Party Application and SaaS Access Governance's SaaS events, Database and Storage Threat Detection's data-service events, Industrial Protocol Filtering (DPI)'s OT protocol events, and the Operate pillar's Platform-Native Threat Detection for provider control-plane events.
 
-SI-4(5) is claimed for the alert this mode raises to defined personnel when that analysis produces an indication of compromise, and it is the precise enhancement for this activity rather than a convenient one: it obliges an alert and stops there, imposing no response obligation, which is exactly what separates audit mode from the sibling EDR Blocking/Enforcement Mode's SI-4(7) automated termination. That is the same distinction the Network and Environment domain's OT/Legacy Passive Monitoring draws in holding SI-4(5) for its own human-in-the-loop path, and the two claims are disjoint by monitored surface, endpoint telemetry here and OT segment traffic there.
+SI-4(5) is claimed for the alert this mode raises to defined personnel when that analysis produces an indication of compromise. It is the precise enhancement for this activity rather than a convenient one, because it obliges an alert and stops there without imposing any response obligation. That is exactly what separates audit mode from the sibling EDR Blocking/Enforcement Mode's SI-4(7) automated termination. The Network and Environment domain's OT/Legacy Passive Monitoring draws the same distinction in holding SI-4(5) for its own human-in-the-loop path, and the two claims are disjoint by monitored surface, endpoint telemetry here and OT segment traffic there.
 
-This activity is the complementary counterpart to EDR Blocking/Enforcement Mode's SI-4(7) automated response, providing the non-blocking posture used for tuning, staged rollout, and environments where automatic blocking is too risky. It is Level 1 because continuous endpoint monitoring is the mandatory detection floor, and it is not tagged Automate because, like the outcome's other ongoing runtime monitoring, it observes and alerts rather than taking an automated enforcement action or serving as a pipeline gate.
+This activity is the complementary counterpart to EDR Blocking/Enforcement Mode's SI-4(7) automated response, providing the non-blocking posture used for tuning, staged rollout, and environments where automatic blocking is too risky. It is Level 1 because continuous endpoint monitoring is the mandatory detection floor. It is not tagged Automate because, like the outcome's other ongoing runtime monitoring, it observes and alerts rather than taking an automated enforcement action or serving as a pipeline gate.
 
 #### DI-5.4.8: EDR Sensor Deployment
 
@@ -2866,7 +2866,7 @@ This activity is the complementary counterpart to EDR Blocking/Enforcement Mode'
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** Establishing monitoring coverage across the fleet is this activity's contribution to the outcome's SI-4 base, which it shares with EDR Passive/Audit Mode: SI-4's base language explicitly includes deploying monitoring devices strategically across the system, and enrolling the sensor on every reachable endpoint and compute host is exactly that deploy-monitoring-coverage dimension, while EDR Passive/Audit Mode provides the observe-and-alert operating dimension of the same base.
+**Supplemental Guidance:** Establishing monitoring coverage across the fleet is this activity's contribution to the outcome's SI-4 base, which it shares with EDR Passive/Audit Mode. SI-4's base language explicitly includes deploying monitoring devices strategically across the system, and enrolling the sensor on every reachable endpoint and compute host is exactly that deploy-monitoring-coverage dimension. EDR Passive/Audit Mode provides the observe-and-alert operating dimension of the same base.
 
 It carries an independent citation rather than standing as an uncited prerequisite precisely because SI-4's deploy-monitoring-devices requirement is a distinct, control-bearing dimension the sensor rollout satisfies, unlike a pure governance step.
 
@@ -2874,7 +2874,7 @@ SI-4 is cited at the base and marked partial for this coverage slice, and togeth
 
 It is tagged Automate because the sensor is pushed and enrolled across the fleet through automated deployment tooling, replacing manual per-host installation.
 
-One-time cost is High rather than Moderate because this activity is where the EDR platform itself is acquired and stood up, not merely configured, which is a significant new line item requiring budget approval; recurring cost is Moderate because the platform then carries an ongoing per-endpoint subscription. Level of Effort stays Moderate despite that, since the rollout itself is a scoped, tool-driven push rather than the organization-wide adjudication that makes Execution and Device Control's Application Control expensive in labor.
+One-time cost is High rather than Moderate because this activity is where the EDR platform itself is acquired and stood up, not merely configured, which is a significant new line item requiring budget approval. Recurring cost is Moderate because the platform then carries an ongoing per-endpoint subscription. Level of Effort stays Moderate despite that, since the rollout itself is a scoped, tool-driven push rather than the organization-wide adjudication that makes Execution and Device Control's Application Control expensive in labor.
 
 #### DI-5.4.9: Unmanaged/Rogue Device Discovery
 
@@ -2894,11 +2894,11 @@ One-time cost is High rather than Moderate because this activity is where the ED
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity deliberately carries no independent NIST Control Mapping of its own. Its EDR-based detection of devices that lack an enrolled sensor is a coverage-gap signal, not a component-inventory or detection control in its own right: CM-8(3) is already claimed four ways, by Asset Inventory and Discovery and OT/Legacy Passive Protocol-Aware Discovery (Asset Management) as the jointly-tracked active and passive halves of device discovery, by Deployment Inventory Report (Application domain) as a third independent slice covering unauthorized application versions running on otherwise compliant hosts, and by Trusted Model Registry Source Validation (Artificial Intelligence domain) as a fourth subject-split slice covering models loaded from an unapproved source, and this activity feeds that existing detection process rather than adding a fifth claimant to it, mirroring how other supporting activities in this file (for example Provisioning Approval Workflows) contribute without an independent mapping.
+**Supplemental Guidance:** This activity deliberately carries no independent NIST Control Mapping of its own. Its EDR-based detection of devices that lack an enrolled sensor is a coverage-gap signal, not a component-inventory or detection control in its own right. CM-8(3) is already claimed four ways. Asset Inventory and Discovery and OT/Legacy Passive Protocol-Aware Discovery (Asset Management) hold the jointly-tracked active and passive halves of device discovery. Deployment Inventory Report (Application domain) holds a third independent slice covering unauthorized application versions running on otherwise compliant hosts. Trusted Model Registry Source Validation (Artificial Intelligence domain) holds a fourth subject-split slice covering models loaded from an unapproved source. This activity feeds that existing detection process rather than adding a fifth claimant to it, mirroring how other supporting activities such as Provisioning Approval Workflows contribute without an independent mapping.
 
 Its signal is distinct from Asset Management's active scanning and passive protocol-aware fingerprinting because it keys on EDR enrollment state rather than on the presence of the device itself, giving a second, agent-coverage-oriented view of the same unmanaged-device problem.
 
-Per the heading's annotation it complements the Network and Environment domain's NAC quarantine action, which it feeds but does not perform, so it claims neither Asset Management's CM-8(3) nor the Network and Environment domain's NAC control. It is tagged Automate because the EDR platform correlates enrollment state against observed network participants continuously, replacing manual coverage auditing, and it is Level 2 as a coverage-assurance layer above the mandatory primary discovery mechanisms.
+It complements the Network and Environment domain's NAC quarantine action, which it feeds but does not perform, so it claims neither Asset Management's CM-8(3) nor the Network and Environment domain's NAC control. It is tagged Automate because the EDR platform correlates enrollment state against observed network participants continuously, replacing manual coverage auditing, and it is Level 2 as a coverage-assurance layer above the mandatory primary discovery mechanisms.
 
 #### DI-5.4.10: Boot Integrity and Device Health Attestation
 
@@ -2918,11 +2918,11 @@ Per the heading's annotation it complements the Network and Environment domain's
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** Boot-time integrity is this activity's slice, carrying two SP 800-53 Rev 5 enhancements split by dimension: SI-7(9) for the measured-boot and TPM-backed attestation that verifies the integrity of the device's boot process, and SI-7(10) for the secure-boot enforcement that protects boot firmware integrity by permitting only trusted, signed boot components to execute.
+**Supplemental Guidance:** Boot-time integrity is this activity's slice, carrying two SP 800-53 Rev 5 enhancements split by dimension. SI-7(9) covers the measured-boot and TPM-backed attestation that verifies the integrity of the device's boot process. SI-7(10) covers the secure-boot enforcement that protects boot firmware integrity by permitting only trusted, signed boot components to execute.
 
 Both are cited at the enhancement level as separate scoped entries because this activity genuinely spans both the verification/attestation and firmware-protection dimensions, rather than forcing one onto scope it does not match, and both are marked partial for the TPM-capable, agentable fleet.
 
-These are kept distinct from the outcome's SI-7(1), carried by Endpoint File Integrity Monitoring for the host's file, directory, and registry surface, and from Host Hardening and Integrity Protection's Tamper Protection, which claims the SI-7 base for the security agent's own runtime self-protection: each is a different SI-7 concern at a different layer. It is Level 2 because hardware-root-of-trust attestation strengthens posture above the mandatory detection floor and depends on TPM-capable hardware, and it is not tagged Automate because it is device-level boot verification and enforcement rather than a pipeline-integrated gate that replaces a manual review step.
+These are kept distinct from the outcome's SI-7(1), carried by Endpoint File Integrity Monitoring for the host's file, directory, and registry surface, and from Host Hardening and Integrity Protection's Tamper Protection, which claims the SI-7 base for the security agent's own runtime self-protection. Each is a different SI-7 concern at a different layer. It is Level 2 because hardware-root-of-trust attestation strengthens posture above the mandatory detection floor and depends on TPM-capable hardware. It is not tagged Automate because it is device-level boot verification and enforcement rather than a pipeline-integrated gate that replaces a manual review step.
 
 ### DI-5.5: Endpoint Response
 
@@ -2967,11 +2967,11 @@ These are kept distinct from the outcome's SI-7(1), carried by Endpoint File Int
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the outcome's IR-4(4) mapping: correlating detections and telemetry across endpoint, network, identity, and cloud sources into a single incident view is exactly the incident-information correlation IR-4(4) describes, cited at the enhancement level rather than the IR-4 base and marked partial for the endpoint-anchored correlation slice.
+**Supplemental Guidance:** This activity carries the outcome's IR-4(4) mapping, since correlating detections and telemetry across endpoint, network, identity, and cloud sources into a single incident view is exactly the incident-information correlation IR-4(4) describes. It is cited at the enhancement level rather than the IR-4 base and marked partial for the endpoint-anchored correlation slice.
 
 It is the aggregation layer the outcome's other five response activities are triggered from, extending beyond single-source EDR without owning the response actions themselves.
 
-It deliberately claims no AU-6 citation, including AU-6(3): program-wide audit-record correlation is the Operate pillar's SIEM territory and is not re-claimed here. It is not tagged Automate because it is an ongoing correlation and aggregation layer rather than a pipeline-integrated gate or an automated-enforcement action, and it is Level 2 because cross-source XDR correlation strengthens posture above the mandatory single-source EDR detection floor.
+It deliberately claims no AU-6 citation, including AU-6(3), because program-wide audit-record correlation is the Operate pillar's SIEM territory and is not re-claimed here. It is not tagged Automate because it is an ongoing correlation and aggregation layer rather than a pipeline-integrated gate or an automated-enforcement action. It is Level 2 because cross-source XDR correlation strengthens posture above the mandatory single-source EDR detection floor.
 
 #### DI-5.5.2: Automated Investigation and Response
 
@@ -2991,9 +2991,9 @@ It deliberately claims no AU-6 citation, including AU-6(3): program-wide audit-r
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the outcome's IR-4(1) mapping: automation-driven triage that gathers context and takes or recommends remediation with minimal analyst involvement is precisely the automated support for the incident-handling process IR-4(1) describes, cited at the enhancement level rather than the IR-4 base and marked partial for the endpoint slice.
+**Supplemental Guidance:** This activity carries the outcome's IR-4(1) mapping, since automation-driven triage that gathers context and takes or recommends remediation with minimal analyst involvement is precisely the automated support for the incident-handling process IR-4(1) describes. It is cited at the enhancement level rather than the IR-4 base and marked partial for the endpoint slice.
 
-It draws on the correlated incident view Extended Detection and Response produces and drives the device, isolation, and file response mechanisms this outcome defines, but the program-wide orchestration that decides which automated actions are authorized in which conditions belongs to the Operate pillar's Response domain (its SOAR and approval-workflow content); the automated-response scope and approval boundaries applied on the endpoint are the policy decision documented in the CMP. It is tagged Automate because the platform performs the investigation and remediation itself with minimal analyst involvement, replacing manual per-alert triage, and it is Level 3 as an AI- and automation-driven capability beyond the mandatory detection-and-response floor.
+It draws on the correlated incident view Extended Detection and Response produces and drives the device, isolation, and file response mechanisms this outcome defines. However, the program-wide orchestration that decides which automated actions are authorized in which conditions belongs to the Operate pillar's Response domain, in its SOAR and approval-workflow content. The automated-response scope and approval boundaries applied on the endpoint are the policy decision documented in the CMP. It is tagged Automate because the platform performs the investigation and remediation itself with minimal analyst involvement, replacing manual per-alert triage, and it is Level 3 as an AI- and automation-driven capability beyond the mandatory detection-and-response floor.
 
 #### DI-5.5.3: Device Response
 
@@ -3013,11 +3013,11 @@ It draws on the correlated incident view Extended Detection and Response produce
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries part of the outcome's IR-4 base mapping for the device-level remediation slice: killing a malicious process, deleting a malicious registry key or dropped artifact, and running an approved remediation script are the containment and eradication actions taken on the device itself, cited at the IR-4 base because none of the control's Rev 5 enhancements describe general remote device remediation more precisely.
+**Supplemental Guidance:** This activity carries part of the outcome's IR-4 base mapping for the device-level remediation slice. Killing a malicious process, deleting a malicious registry key or dropped artifact, and running an approved remediation script are the containment and eradication actions taken on the device itself. They are cited at the IR-4 base because none of the control's Rev 5 enhancements describe general remote device remediation more precisely.
 
-It shares the IR-4 base with File Response as a distinct slice split by target: this activity owns the device-level actions while File Response owns the file-level ones, mirroring how Malicious Code Protection splits the SI-3 base by mechanism.
+It shares the IR-4 base with File Response as a distinct slice split by target, with this activity owning the device-level actions and File Response owning the file-level ones. This mirrors how Malicious Code Protection splits the SI-3 base by mechanism.
 
-It is deliberately distinct from Device Isolation, which network-quarantines the host under IR-4(5) rather than remediating on it, and it is Event-Driven and not tagged Automate because it is an analyst-invoked response action taken per incident rather than an always-on automated enforcement or a pipeline gate.
+It is deliberately distinct from Device Isolation, which network-quarantines the host under IR-4(5) rather than remediating on it. It is Event-Driven and not tagged Automate because it is an analyst-invoked response action taken per incident rather than an always-on automated enforcement or a pipeline gate.
 
 #### DI-5.5.4: Device Isolation
 
@@ -3037,11 +3037,11 @@ It is deliberately distinct from Device Isolation, which network-quarantines the
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's IR-4(5) mapping: the configurable capability to network-quarantine a compromised host, cutting off its lateral connectivity while preserving it and its management channel for investigation, is exactly the automatic-disabling capability IR-4(5) names, cited at the enhancement level rather than the IR-4 base and marked partial for the network-isolation slice.
+**Supplemental Guidance:** This activity carries the outcome's IR-4(5) mapping, since the configurable capability to network-quarantine a compromised host is exactly the automatic-disabling capability IR-4(5) names. It cuts off the host's lateral connectivity while preserving it and its management channel for investigation. It is cited at the enhancement level rather than the IR-4 base and marked partial for the network-isolation slice.
 
 It is distinct from Device Response, which remediates on the host under the IR-4 base rather than isolating it, and the isolation scope and release criteria are the policy decision documented in the CMP.
 
-It is tagged Automate because the mechanism can quarantine the host automatically on trigger, replacing manual network quarantine, while remaining invocable manually by an analyst; the Operate pillar's Response domain owns the orchestration and playbooks that decide when an automatic isolation fires. It is Level 2 because on-demand and automated host isolation strengthens containment posture above the mandatory response floor.
+It is tagged Automate because the mechanism can quarantine the host automatically on trigger, replacing manual network quarantine, while remaining invocable manually by an analyst. The Operate pillar's Response domain owns the orchestration and playbooks that decide when an automatic isolation fires. It is Level 2 because on-demand and automated host isolation strengthens containment posture above the mandatory response floor.
 
 #### DI-5.5.5: File Response
 
@@ -3061,11 +3061,11 @@ It is tagged Automate because the mechanism can quarantine the host automaticall
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries part of the outcome's IR-4 base mapping for the file-level response slice, sharing the IR-4 base with Device Response as a distinct slice split by target: where Device Response acts on the device (processes, registry keys, remediation scripts), this activity acts on malicious files, quarantining or deleting a confirmed-malicious file across the fleet and restoring it from quarantine on a false positive.
+**Supplemental Guidance:** This activity carries part of the outcome's IR-4 base mapping for the file-level response slice, sharing the IR-4 base with Device Response as a distinct slice split by target. Device Response acts on the device through processes, registry keys, and remediation scripts. This activity, on the other hand, acts on malicious files, quarantining or deleting a confirmed-malicious file across the fleet and restoring it from quarantine on a false positive.
 
 It is cited at the IR-4 base because malicious-file quarantine and restore is a per-incident response action rather than a more precise IR-4 enhancement's mechanism.
 
-It is the reactive-eradication counterpart to Malicious Code Protection's preventive blocking and deliberately does not re-claim that outcome's SI-3 mapping: SI-3 there is the block-before-execution layer, while this is the after-detection response action, so the two claim different controls for different jobs. It is Event-Driven and not tagged Automate because it is an analyst-invoked response action taken per incident rather than an automated enforcement or a pipeline gate.
+It is the reactive-eradication counterpart to Malicious Code Protection's preventive blocking and deliberately does not re-claim that outcome's SI-3 mapping. SI-3 there is the block-before-execution layer, while this is the after-detection response action, so the two claim different controls for different jobs. It is Event-Driven and not tagged Automate because it is an analyst-invoked response action taken per incident rather than an automated enforcement or a pipeline gate.
 
 #### DI-5.5.6: Live Response
 
@@ -3085,11 +3085,11 @@ It is the reactive-eradication counterpart to Malicious Code Protection's preven
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's IR-4(12) mapping: an interactive remote-shell session for real-time collection, examination, and remediation of malicious code and residual artifacts on the live device is precisely the forensic-analysis dimension IR-4(12) describes, cited at the enhancement level rather than the IR-4 base and marked partial for the on-device session slice.
+**Supplemental Guidance:** This activity carries the outcome's IR-4(12) mapping, since an interactive remote-shell session for real-time collection, examination, and remediation of malicious code and residual artifacts on the live device is precisely the forensic-analysis dimension IR-4(12) describes. It is cited at the enhancement level rather than the IR-4 base and marked partial for the on-device session slice.
 
-It is the endpoint mechanism the Operate pillar's Response domain uses for on-device evidence collection, named as such by that domain's Evidence Preservation and Forensic Capabilities outcome (Incident Detection, Analysis, and Investigation), which holds a second IR-4(12) (partial) slice disjoint by setting from this one: this activity owns the interactive session examining malicious code and residual artifacts on the live device, that outcome owns the offline examination of images, memory captures, and artifacts once they have been taken off the system, and the two are tracked jointly to demonstrate the enhancement in full.
+It is the endpoint mechanism the Operate pillar's Response domain uses for on-device evidence collection, named as such by that domain's Evidence Preservation and Forensic Capabilities outcome (Incident Detection, Analysis, and Investigation). That outcome holds a second IR-4(12) (partial) slice disjoint by setting from this one. This activity owns the interactive session examining malicious code and residual artifacts on the live device, while that outcome owns the offline examination of images, memory captures, and artifacts once they have been taken off the system. The two are tracked jointly to demonstrate the enhancement in full.
 
-The forensic-process and chain-of-custody territory around the evidence this session collects belongs to that outcome and is not claimed here. It is deliberately not tagged Automate because it is a human-led, interactive analyst session rather than a tool-driven scan, gate, or automated-enforcement action, the same exclusion the framework applies to threat hunting and penetration testing, and it is Level 3 as a mature, hands-on forensic capability beyond the mandatory response floor; session initiation is restricted to authenticated, authorized responders.
+The forensic-process and chain-of-custody territory around the evidence this session collects belongs to that outcome and is not claimed here. It is deliberately not tagged Automate because it is a human-led, interactive analyst session rather than a tool-driven scan, gate, or automated-enforcement action, the same exclusion the framework applies to threat hunting and penetration testing. It is Level 3 as a mature, hands-on forensic capability beyond the mandatory response floor, and session initiation is restricted to authenticated, authorized responders.
 
 ## DI-6: Configuration Management Planning
 
@@ -3135,7 +3135,7 @@ Configuration Management Planning consolidates the configuration-management dete
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity is where the determinations produced across Asset Lifecycle, Baseline Configuration Standards, Configuration Policy Orchestration, and Endpoint Security are captured, including Secure-By-Default Provisioning (Secure Resource Provisioning), Configuration Frameworks (Secure Configurations), Change Approval Workflow (Asset Lifecycle Change Control), Compliance Policy Definitions (Device Compliance), and Application Control (Execution and Device Control) among others; it is authored once those determinations exist and depends on them rather than defining them from scratch.
+**Supplemental Guidance:** This activity is where the determinations produced across Asset Lifecycle, Baseline Configuration Standards, Configuration Policy Orchestration, and Endpoint Security are captured. These include Secure-By-Default Provisioning (Secure Resource Provisioning), Configuration Frameworks (Secure Configurations), Change Approval Workflow (Asset Lifecycle Change Control), Compliance Policy Definitions (Device Compliance), and Application Control (Execution and Device Control), among others. It is authored once those determinations exist and depends on them rather than defining them from scratch.
 
 It carries the bulk of the outcome's CM-9 (full) mapping, so the plan has to state the configuration-management roles and responsibilities and how configuration items are identified and managed across the life cycle explicitly, not merely imply them through the determinations it consolidates. Its One-Time issuance is thereafter kept current by CMP Periodic Review and Revision.
 
@@ -3159,7 +3159,7 @@ It carries the bulk of the outcome's CM-9 (full) mapping, so the plan has to sta
 
 **Supplemental Guidance:** This activity carries the review-and-approval clause of the outcome's CM-9 (full) mapping.
 
-The same step is where the plan's handling is fixed, since an approved CMP describes the program's baselines, permitted services, and enforcement thresholds in one place and is therefore useful to an adversary: set its distribution list, storage location, and modification rights at approval so the control's requirement that the plan be protected from unauthorized disclosure and modification is discharged by an actual restriction rather than left as an aspiration in the document's front matter.
+The same step is where the plan's handling is fixed. An approved CMP describes the program's baselines, permitted services, and enforcement thresholds in one place and is therefore useful to an adversary. Thus, set its distribution list, storage location, and modification rights at approval, so the control's requirement that the plan be protected from unauthorized disclosure and modification is discharged by an actual restriction rather than left as an aspiration in the document's front matter.
 
 #### DI-6.1.3: CMP Periodic Review and Revision
 
@@ -3226,7 +3226,7 @@ Where Configuration Management Planning gathers the domain's configuration-manag
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity captures determinations that already exist rather than making them, drawing on Patch/Vulnerability Remediation SLA Policy, Risk-Based Prioritization Criteria, IAVM/Security Directive Intake and Compliance Tracking, and Exception and Risk Acceptance Workflow (Vulnerability and Patch Management) and on the compensating-control dispositions Unpatchable/Legacy Asset Compensating Controls establishes for assets no patch can reach; it is authored once those determinations are settled and depends on them. Its One-Time issuance is thereafter kept current by VPMP Periodic Review and Revision.
+**Supplemental Guidance:** This activity captures determinations that already exist rather than making them. It draws on Patch/Vulnerability Remediation SLA Policy, Risk-Based Prioritization Criteria, IAVM/Security Directive Intake and Compliance Tracking, and Exception and Risk Acceptance Workflow (Vulnerability and Patch Management), and on the compensating-control dispositions Unpatchable/Legacy Asset Compensating Controls establishes for assets no patch can reach. It is authored once those determinations are settled and depends on them. Its One-Time issuance is thereafter kept current by VPMP Periodic Review and Revision.
 
 #### DI-7.1.2: VPMP Review and Approval
 
@@ -3246,7 +3246,7 @@ Where Configuration Management Planning gathers the domain's configuration-manag
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** Approval matters more here than for a purely internal standard because the remediation timeframes the plan fixes are what an assessor measures every open finding against and what the risk-acceptance workflow grants exceptions from, so they must carry the accountable authority's signature rather than an engineering team's preference.
+**Supplemental Guidance:** Approval matters more here than for a purely internal standard, because the remediation timeframes the plan fixes are what an assessor measures every open finding against. They are also what the risk-acceptance workflow grants exceptions from, so they must carry the accountable authority's signature rather than an engineering team's preference.
 
 #### DI-7.1.3: VPMP Periodic Review and Revision
 
@@ -3266,5 +3266,5 @@ Where Configuration Management Planning gathers the domain's configuration-manag
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity supersedes the One-Time issuance produced by VPMP Development and Authoring, keeping the plan current as the determinations it consolidates change. Accumulated exceptions are a standing input to the review: a severity tier whose SLA is routinely risk-accepted rather than met is evidence the timeframe was set against an operational reality the program does not have, and the review is where that is corrected in the plan instead of absorbed case by case.
+**Supplemental Guidance:** This activity supersedes the One-Time issuance produced by VPMP Development and Authoring, keeping the plan current as the determinations it consolidates change. Accumulated exceptions are a standing input to the review. A severity tier whose SLA is routinely risk-accepted rather than met is evidence the timeframe was set against an operational reality the program does not have, and the review is where that is corrected in the plan instead of absorbed case by case.
 

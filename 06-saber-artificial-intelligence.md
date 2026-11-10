@@ -115,9 +115,9 @@ This capability also depends on two prerequisites it inherits rather than restat
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the roles-and-responsibilities dimension of the outcome's SA-3 (partial) mapping, since naming an accountable owner and sponsor is where the security roles the control requires the program to define get filled for a specific use case. A single path carries more weight here than it does for conventional software, because ML work characteristically begins in an analyst's notebook against data already on hand and can reach a fielded decision path without ever having looked like a project someone had to ask to start.
+**Supplemental Guidance:** This activity carries the roles-and-responsibilities dimension of the outcome's SA-3 (partial) mapping. Naming an accountable owner and sponsor is where a specific use case fills the security roles the control requires the program to define. A single path carries more weight here than it does for conventional software. ML work typically begins in an analyst's notebook against data already on hand, and it can reach a fielded decision path without ever looking like a project someone had to ask to start.
 
-Registering a materially new use of a model the program already fields is deliberately in scope, since repurposing an existing model moves the privacy authority, the threat picture, and the governance tier without producing any new code to review.
+Registering a materially new use of a model the program already fields is deliberately in scope. Repurposing an existing model moves the privacy authority, the threat picture, and the governance tier without producing any new code to review.
 
 #### AI-1.1.2: Self-Reported AI Risk and Data Profile Questionnaire
 
@@ -137,13 +137,13 @@ Registering a materially new use of a model the program already fields is delibe
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** RA-2 is deliberately not claimed: categorizing the system and its information types at the impact level is the Manage pillar's Security Categorization, and what is collected here is a requesting team's expectation rather than a categorization issued against the program's information-type definitions, the same basis on which the Data domain's Data Discovery, Labeling, and Classification and the Application domain's own intake questionnaire both decline the control.
+**Supplemental Guidance:** RA-2 is deliberately not claimed. Categorizing the system and its information types at the impact level is the Manage pillar's Security Categorization. What is collected here is a requesting team's expectation rather than a categorization issued against the program's information-type definitions. The Data domain's Data Discovery, Labeling, and Classification and the Application domain's own intake questionnaire both decline the control on the same basis.
 
-RA-3 is not claimed either, the control being held twice in this domain already at granularities a pre-development declaration does not reach: Deployment Risk Threshold Evaluation holds the base for the assessment of a candidate model version at release, and Model Selection and Justification holds RA-3(1) for the supply chain assessment of an externally sourced model and its producer, and an unverified answer given before either a design or a candidate exists is neither of those.
+RA-3 is not claimed either, since this domain already holds the control twice at granularities a pre-development declaration does not reach. Deployment Risk Threshold Evaluation holds the base for assessing a candidate model version at release. Model Selection and Justification holds RA-3(1) for the supply chain assessment of an externally sourced model and its producer. An unverified answer given before either a design or a candidate exists is neither of those.
 
-PT-2, PT-3, and RA-8 are all held by Privacy Requirements Definition, the outcome immediately after this one, for the authority under which the information in scope may be processed, the purpose limits that determination carries, and the privacy risk assessment establishing which regimes and data categories are in scope; the data-sources answer collected here is the trigger for that work rather than a competing determination, and letting a checkbox stand as the authority finding would put the program's privacy position in the hands of whoever filled in the form. Marking the answers unverified on the record is what keeps a convenient early guess from being read months later as a settled fact.
+PT-2, PT-3, and RA-8 are all held by Privacy Requirements Definition, the outcome immediately after this one. It covers the authority under which the information in scope may be processed, the purpose limits that determination carries, and the privacy risk assessment that establishes which regimes and data categories are in scope. The data-sources answer collected here triggers that work rather than competing with it. Letting a checkbox stand as the authority finding would put the program's privacy position in the hands of whoever filled in the form. Marking the answers unverified on the record keeps a convenient early guess from being read months later as a settled fact.
 
-This activity is Level 1, where the Application domain's equivalent questionnaire is Level 2, because its consumers here are mandatory rather than discretionary: Privacy Requirements Definition's Privacy Requirement Derivation from Data Classification and Regulatory Scope and AI Threat Modeling's Threat Model Creation at Design-Review Gate are both Level 1 and both start from these answers, and the Manage pillar's risk tiering has nothing to tier a submission against without them, so an omitted questionnaire stops mandatory downstream work rather than only aiming it less well.
+This activity is Level 1, while the Application domain's equivalent questionnaire is Level 2, because its consumers here are mandatory rather than discretionary. Privacy Requirements Definition's Privacy Requirement Derivation from Data Classification and Regulatory Scope and AI Threat Modeling's Threat Model Creation at Design-Review Gate are both Level 1, and both start from these answers. The Manage pillar's risk tiering also has nothing to tier a submission against without them. Thus, an omitted questionnaire stops mandatory downstream work rather than only aiming it less well.
 
 #### AI-1.1.3: Governance Risk-Tier Routing and Review Board Submission
 
@@ -163,11 +163,11 @@ This activity is Level 1, where the Application domain's equivalent questionnair
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the risk-management-integration dimension of the outcome's SA-3 (partial) mapping, being the first point at which the program's risk management process engages a specific ML use case rather than the ML program in general. Two authorities are deliberately left outside it.
+**Supplemental Guidance:** This activity carries the risk-management-integration dimension of the outcome's SA-3 (partial) mapping. It is the first point at which the program's risk management process engages a specific ML use case rather than the ML program in general. Two authorities are deliberately left outside it.
 
-CA-6 is not claimed, on the reasoning the Application domain's Intake Review and Onboarding Approval records: admitting a use case into the lifecycle is not an authorization to operate, which remains the AO's under the authorization process the introduction's Relationship to RMF section describes. Neither is this activity the governance review board's approval decision, which belongs to the Manage pillar's AI/ML Governance Review Board and its Use-Case Review/Approval Workflow, adjudicated against a tier assigned by the criteria AI/ML Use Case Inventory (risk tiering) defines.
+CA-6 is not claimed, on the reasoning the Application domain's Intake Review and Onboarding Approval records. Admitting a use case into the lifecycle is not an authorization to operate, which remains the AO's under the authorization process the introduction's Relationship to RMF section describes. Neither is this activity the governance review board's approval decision. That decision belongs to the Manage pillar's AI/ML Governance Review Board and its Use-Case Review/Approval Workflow, adjudicated against a tier assigned by the criteria AI/ML Use Case Inventory (risk tiering) defines.
 
-What is built here is the submission, the routing, and the hold: every use case reaching that board through one path, in a form it can tier, and nothing proceeding to data engineering while the decision is outstanding. Review turnaround is the design constraint that decides whether the path is used, since a board that answers in weeks is one teams route around by prototyping first and submitting afterward, which is the exact failure this outcome exists to prevent.
+What is built here is the submission, the routing, and the hold. Every use case reaches that board through one path, in a form it can tier, and nothing proceeds to data engineering while the decision is outstanding. Review turnaround is the design constraint that decides whether the path gets used. Teams route around a board that answers in weeks by prototyping first and submitting afterward, which is the exact failure this outcome exists to prevent.
 
 #### AI-1.1.4: Routing and Handoff to Scoping, Requirements, and Design
 
@@ -187,9 +187,9 @@ What is built here is the submission, the routing, and the hold: every use case 
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries no control claim of its own, being the mechanical consequence of the review board's decision rather than an independently control-bearing action, and it is Level 1 because a handoff that does not fire leaves the mandatory outcomes below it attached to nothing. It is tagged Automate for the tool-driven creation of the linked items, which replaces a notification someone has to remember to send and an expectation that a team will open its own security work: an approval that ends in an email is indistinguishable, a month later, from no intake at all.
+**Supplemental Guidance:** This activity carries no control claim of its own, since it is the mechanical consequence of the review board's decision rather than an independently control-bearing action. It is Level 1 because a handoff that does not fire leaves the mandatory outcomes below it attached to nothing. It is tagged Automate for the tool-driven creation of the linked items. That replaces a notification someone has to remember to send and an expectation that a team will open its own security work. A month later, an approval that ended in an email is indistinguishable from no intake at all.
 
-Carrying the answers forward is what lets Privacy Requirement Derivation from Data Classification and Regulatory Scope and Threat Model Creation at Design-Review Gate start from the profile the team already gave instead of asking for it a second time, and the assigned tier travels with them because it is what sets how much rigor each is scoped to.
+Carrying the answers forward lets Privacy Requirement Derivation from Data Classification and Regulatory Scope and Threat Model Creation at Design-Review Gate start from the profile the team already gave instead of asking for it a second time. The assigned tier travels with them because it sets how much rigor each is scoped to.
 
 ### AI-1.2: Privacy Requirements Definition
 
@@ -237,7 +237,7 @@ Carrying the answers forward is what lets Privacy Requirement Derivation from Da
 
 **Supplemental Guidance:** This activity carries the outcome's PT-2 (partial), PT-3 (partial), and RA-8 (partial) mappings, and its cadence is triggered by a new data source entering scope or a change in the model's intended use rather than by a calendar.
 
-Purpose compatibility is the question most often skipped: a dataset the program already holds and is already authorized to store is not thereby authorized to train a model serving a different mission, and settling that in writing costs far less before the training run than after it.
+Purpose compatibility is the question most often skipped. A dataset the program already holds and is authorized to store is not thereby authorized to train a model serving a different mission. Settling that in writing costs far less before the training run than after it.
 
 #### AI-1.2.2: Differential Privacy/Anonymization Requirement Definition
 
@@ -259,7 +259,7 @@ Purpose compatibility is the question most often skipped: a dataset the program 
 
 **Supplemental Guidance:** This activity carries the outcome's SI-19 (partial), SI-19(4) (partial), and SI-19(6) (partial) mappings. It is Level 2 as written and rises to Level 1 for any program whose tailored baseline includes SI-19 because the system processes personally identifiable information, since the technique decision is then a precondition for training rather than an improvement on it.
 
-Stating a utility floor alongside the privacy parameter is what keeps the requirement enforceable: a privacy budget set without regard to the accuracy the mission needs gets relaxed under schedule pressure, and a budget no achievable model can meet is indistinguishable from no budget at all.
+Stating a utility floor alongside the privacy parameter is what keeps the requirement enforceable. A privacy budget set without regard to the accuracy the mission needs gets relaxed under schedule pressure. On the other hand, a budget no achievable model can meet is indistinguishable from no budget at all.
 
 The technique named here is applied by the Data Engineering capability, so a parameter written without consulting the engineers who have to hit it is a requirement in name only.
 
@@ -281,7 +281,7 @@ The technique named here is applied by the Data Engineering capability, so a par
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** Baselining carries more weight for privacy requirements than for most requirement classes, because a dropped one does not produce a defect that can be patched: a model trained on data it should never have seen has to be retrained from a clean corpus, and the cost of that discovery scales with how long the model has been in service.
+**Supplemental Guidance:** Baselining carries more weight for privacy requirements than for most requirement classes, because a dropped one does not produce a defect that can be patched. A model trained on data it should never have seen has to be retrained from a clean corpus. The cost of that discovery scales with how long the model has been in service.
 
 Where the program has a privacy office or a designated privacy official, that reviewer is a required signatory rather than an optional one, since confirming the PT-2 authority determination is theirs to do.
 
@@ -324,9 +324,9 @@ Where the program has a privacy office or a designated privacy official, that re
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SA-4 (partial) mapping. Writing the criteria before candidates are on the table is the whole point, since criteria drafted after a team has already prototyped against a particular model reliably describe that model.
+**Supplemental Guidance:** This activity carries the outcome's SA-4 (partial) mapping. Writing the criteria before candidates are on the table is the whole point. Criteria drafted after a team has already prototyped against a particular model reliably describe that model.
 
-Evidence availability deserves to be an explicit criterion rather than an assumed one, because a great many capable models ship with no disclosed corpus, no signed artifacts, and no support commitment, and a program that discovers this after selecting one has already given up its leverage.
+Evidence availability deserves to be an explicit criterion rather than an assumed one. A great many capable models ship with no disclosed corpus, no signed artifacts, and no support commitment. A program that discovers this after selecting one has already given up its leverage.
 
 #### AI-1.3.2: Model Risk Assessment
 
@@ -346,9 +346,9 @@ Evidence availability deserves to be an explicit criterion rather than an assume
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's RA-3(1) (partial), SR-5(2) (partial), and SR-6 (partial) mappings. Licensing is a security question here and not only a legal one, because several widely used open-weight licenses impose use restrictions and derived-model obligations that constrain what the program may field and to whom, and discovering that after fine-tuning is expensive.
+**Supplemental Guidance:** This activity carries the outcome's RA-3(1) (partial), SR-5(2) (partial), and SR-6 (partial) mappings. Licensing is a security question here and not only a legal one. Several widely used open-weight licenses impose use restrictions and derived-model obligations that constrain what the program may field and to whom, and discovering that after fine-tuning is expensive.
 
-An undisclosed training corpus is the normal case rather than the exception for foundation models, so the assessment records what the producer will and will not attest to and treats the unattested portion as accepted risk, rather than stalling on evidence that is not going to arrive.
+An undisclosed training corpus is the normal case rather than the exception for foundation models. Thus, the assessment records what the producer will and will not attest to and treats the unattested portion as accepted risk, rather than stalling on evidence that is not going to arrive.
 
 #### AI-1.3.3: Selection Justification Documentation and Approval
 
@@ -368,7 +368,7 @@ An undisclosed training corpus is the normal case rather than the exception for 
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** The alternatives considered are the part of the record that retains value over time: a justification naming only the winner cannot be reassessed when the chosen model is later found to carry a defect or its license changes, whereas one naming the runners-up and why they lost tells the program where to go next. This record is also the input to any later decision to replace the model, which is why it is versioned alongside the model rather than filed once at selection and forgotten.
+**Supplemental Guidance:** The alternatives considered are the part of the record that keeps its value over time. A justification naming only the winner cannot be reassessed when the chosen model is later found to carry a defect or its license changes. One naming the runners-up and why they lost tells the program where to go next. This record is also the input to any later decision to replace the model, which is why it is versioned alongside the model rather than filed once at selection and forgotten.
 
 ### AI-1.4: Approved AI Component Catalog
 
@@ -407,11 +407,11 @@ An undisclosed training corpus is the normal case rather than the exception for 
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SA-15 (partial) mapping, the published catalog being the standard artifact the control's tool-options element asks for. Criteria are written per category because the evidence each population can actually produce differs: a library publishes a changelog and a CVE history a scanner can read, a model publisher discloses training-corpus provenance at whatever depth it chooses to, and a dataset's trust determination rests on the Data domain's own provenance chain rather than on anything the component itself asserts.
+**Supplemental Guidance:** This activity carries the outcome's SA-15 (partial) mapping, since the published catalog is the standard artifact the control's tool-options element asks for. Criteria are written per category because the evidence each population can actually produce differs. A library publishes a changelog and a CVE history a scanner can read. A model publisher discloses training-corpus provenance at whatever depth it chooses. A dataset's trust determination rests on the Data domain's own provenance chain rather than on anything the component itself asserts.
 
-Linking the catalog from the model registry, the SBOM, and the intake workflow is what keeps it from becoming a document nobody consults: an engineer choosing a library or a base model encounters the catalog at the point of decision rather than being expected to remember to check it.
+Linking the catalog from the model registry, the SBOM, and the intake workflow keeps it from becoming a document nobody consults. An engineer choosing a library or a base model meets the catalog at the point of decision rather than being expected to remember to check it.
 
-Staff training on the catalog and its request process is delivered through the Manage pillar's Policy and Awareness capability's Role-Based Specialized Training rather than a parallel curriculum, the same arrangement the Operate pillar's Incident Response Team Structure and Training and this domain's own OT-Adjacent AI Prohibited Use Case Policy record for their own populations.
+Staff training on the catalog and its request process is delivered through the Manage pillar's Policy and Awareness capability's Role-Based Specialized Training rather than a parallel curriculum. The Operate pillar's Incident Response Team Structure and Training and this domain's own OT-Adjacent AI Prohibited Use Case Policy record the same arrangement for their own populations.
 
 #### AI-1.4.2: ISSE Ownership and Review Cadence
 
@@ -431,9 +431,9 @@ Staff training on the catalog and its request process is delivered through the M
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries no independent citation, assigning accountability for a standard the sibling activity already produces rather than establishing a second one. A catalog with three categories and no single owner accumulates the failure mode a shared spreadsheet always does, each category current where a team happened to care and stale everywhere else.
+**Supplemental Guidance:** This activity carries no independent citation, since it assigns accountability for a standard the sibling activity already produces rather than establishing a second one. A catalog with three categories and no single owner falls into the failure mode a shared spreadsheet always does. Each category stays current where a team happened to care and goes stale everywhere else.
 
-The trigger-driven reviews are what keep the annual floor from being the only occasion the catalog is touched, and recording them against the Manage pillar's Governance Decision/Action Item Tracking, the same discipline the Security Governance and Steering Committee established for the program's standing bodies, means a reviewer assembling the program's decision history finds catalog changes alongside every other governed decision rather than in a place invented for this one.
+The trigger-driven reviews keep the annual floor from being the only occasion the catalog is touched. They are recorded against the Manage pillar's Governance Decision/Action Item Tracking, the same discipline the Security Governance and Steering Committee established for the program's standing bodies. As a result, a reviewer assembling the program's decision history finds catalog changes alongside every other governed decision rather than in a place invented for this one.
 
 #### AI-1.4.3: Fast-Track Suspension and Removal
 
@@ -453,11 +453,11 @@ The trigger-driven reviews are what keep the annual floor from being the only oc
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries no independent citation, being the maintenance discipline the outcome's own guidance describes rather than a fifth enforcement mechanism: what changes when this activity runs is an entry in Trusted Model Registry Source Validation's approved-registry list, Trusted Internal Package Repository's upstream scoping, or Data Poisoning Prevention and Detection's registered-source list, each already carrying its own citation for the enforcement that follows.
+**Supplemental Guidance:** This activity carries no independent citation, since it is the maintenance discipline the outcome's own guidance describes rather than a fifth enforcement mechanism. What changes when this activity runs is an entry in Trusted Model Registry Source Validation's approved-registry list, Trusted Internal Package Repository's upstream scoping, or Data Poisoning Prevention and Detection's registered-source list. Each of those already carries its own citation for the enforcement that follows.
 
-The gap this activity closes sits between the annual review and the moment a critical finding actually arrives: a component found compromised the week after its review passed would otherwise wait up to a year to be removed, and the SBOM and model-registry cross-reference is what turns "remove it" into a scoped list of the deployments that have to be remediated rather than a decision made blind to its own blast radius.
+The gap this activity closes sits between the annual review and the moment a critical finding actually arrives. Otherwise, a component found compromised the week after its review passed would wait up to a year to be removed. The SBOM and model-registry cross-reference turns "remove it" into a scoped list of the deployments that have to be remediated, rather than a decision made blind to its own blast radius.
 
-A deployment that cannot be remediated inside the defined window is not left silently non-compliant; it is routed to the Risk domain's Risk Acceptance Process under a formal acceptance with a remediation deadline, the same disposition path Exploited-Vulnerability Closure Verification records for a vulnerability with no available fix.
+A deployment that cannot be remediated inside the defined window is not left silently non-compliant. Instead, it is routed to the Risk domain's Risk Acceptance Process under a formal acceptance with a remediation deadline. Exploited-Vulnerability Closure Verification records the same disposition path for a vulnerability with no available fix.
 
 #### AI-1.4.4: New Component Request Process
 
@@ -477,9 +477,9 @@ A deployment that cannot be remediated inside the defined window is not left sil
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries no independent citation, being the intake half of the standard the outcome's first activity publishes. A catalog with no request path is a catalog teams route around, since the alternative to a documented path with a stated SLA is an unapproved component reaching a pipeline the enforcement mechanisms then have to catch after the fact rather than before it.
+**Supplemental Guidance:** This activity carries no independent citation, since it is the intake half of the standard the outcome's first activity publishes. Teams route around a catalog with no request path. Without a documented path and a stated SLA, an unapproved component reaches a pipeline, and the enforcement mechanisms then have to catch it after the fact rather than before it.
 
-Requests and their dispositions are tracked in the same record the sibling ISSE Ownership and Review Cadence activity reports from, so a pattern of repeated requests for the same unapproved component is visible to the reviewer deciding whether the criteria themselves need revising rather than the request.
+Requests and their dispositions are tracked in the same record the sibling ISSE Ownership and Review Cadence activity reports from. Thus, a pattern of repeated requests for the same unapproved component is visible to the reviewer, who can decide whether the criteria themselves need revising rather than the request.
 
 ### AI-1.5: Model Provenance and Integrity Verification
 
@@ -523,7 +523,7 @@ Requests and their dispositions are tracked in the same record the sibling ISSE 
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SR-4 (partial) mapping. The heading's qualifier is doing real work: this is provenance for models the program obtained rather than trained, and the lineage of models the program produces itself is tracked by the Experimentation and Development and Continuous Integration capabilities.
+**Supplemental Guidance:** This activity carries the outcome's SR-4 (partial) mapping. The heading's qualifier is doing real work, since this is provenance for models the program obtained rather than trained. The Experimentation and Development and Continuous Integration capabilities track the lineage of models the program produces itself.
 
 Naming the approved distribution path matters as much as naming the publisher, because the common failure is not a forged model but a legitimate one pulled from a mirror, a community re-upload, or a fine-tune of the original that carries the same name.
 
@@ -545,9 +545,9 @@ Naming the approved distribution path matters as much as naming the publisher, b
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SR-4(3) (partial) and SI-7(15) (partial) mappings, and it is tagged Automate because the check runs as an enforced step in the artifact intake and load path rather than as a comparison someone performs by hand at download time. Verifying at load rather than only at first download is what closes the interval in which a substituted file in a shared artifact store would go unnoticed.
+**Supplemental Guidance:** This activity carries the outcome's SR-4(3) (partial) and SI-7(15) (partial) mappings. It is tagged Automate because the check runs as an enforced step in the artifact intake and load path rather than as a comparison someone performs by hand at download time. Verifying at load, and not only at first download, closes the interval in which a substituted file in a shared artifact store would go unnoticed.
 
-Serialization format is a related exposure the hash does not address, since a checkpoint in a format that executes code on load is dangerous even when it verifies correctly; the program's approved formats are named alongside the verification requirement here, and the scanning that enforces them is held by the Development and Continuous Integration capability's Model Artifact Malware/Unsafe-Deserialization Scanning.
+Serialization format is a related exposure the hash does not address. A checkpoint in a format that executes code on load is dangerous even when it verifies correctly. The program's approved formats are named alongside the verification requirement here. The scanning that enforces them is held by the Development and Continuous Integration capability's Model Artifact Malware/Unsafe-Deserialization Scanning.
 
 ### AI-1.6: Robustness Requirements Definition
 
@@ -588,7 +588,7 @@ Serialization format is a related exposure the hash does not address, since a ch
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's RA-9 (partial) mapping and is the consuming half of a dependency on AI Threat Modeling, which owns the threats themselves and their quality. Criticality is the variable that keeps the requirement proportionate: a model ranking search results and a model classifying a target do not warrant the same robustness investment, and deriving both from one blanket standard either overbuilds the first or underbuilds the second.
+**Supplemental Guidance:** This activity carries the outcome's RA-9 (partial) mapping and is the consuming half of a dependency on AI Threat Modeling, which owns the threats themselves and their quality. Criticality is the variable that keeps the requirement proportionate. A model ranking search results and a model classifying a target do not warrant the same robustness investment. Deriving both from one blanket standard either overbuilds the first or underbuilds the second.
 
 #### AI-1.6.2: Robustness Acceptance Criteria and Testing Scope Definition
 
@@ -608,7 +608,7 @@ Serialization format is a related exposure the hash does not address, since a ch
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SA-15(1) (partial) mapping. Naming the attack classes and perturbation budgets in advance is what makes a later test result interpretable, since robustness measured against an unbounded or unspecified attacker is a number with no meaning, and a model can be made to look robust by testing it only against the attacks it happens to resist.
+**Supplemental Guidance:** This activity carries the outcome's SA-15(1) (partial) mapping. Naming the attack classes and perturbation budgets in advance makes a later test result interpretable. Robustness measured against an unbounded or unspecified attacker is a number with no meaning. A model can also be made to look robust by testing it only against the attacks it happens to resist.
 
 The criteria are handed to the Validation and Continuous Delivery capability as its testing scope rather than re-derived there, which is why they are versioned with the requirements baseline.
 
@@ -654,9 +654,9 @@ The criteria are handed to the Validation and Continuous Delivery capability as 
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SA-15 (partial) mapping. Adopting a published taxonomy such as MITRE ATLAS or the OWASP machine learning and large language model risk lists is preferable to authoring one, because a program-written taxonomy tends to enumerate the threats its authors already know and the value of the exercise lies in the ones they do not.
+**Supplemental Guidance:** This activity carries the outcome's SA-15 (partial) mapping. Adopting a published taxonomy, such as MITRE ATLAS or the OWASP machine learning and large language model risk lists, is preferable to authoring one. A program-written taxonomy tends to enumerate the threats its authors already know, while the value of the exercise lies in the ones they do not.
 
-What a completed model must contain carries more weight than which taxonomy is named: an ML threat model has to identify the training data sources and who can influence them, the query interface and who can reach it, the trust placed in any pretrained base, and the consequence of a wrong output, or the design review has nothing to evaluate against.
+What a completed model must contain carries more weight than which taxonomy is named. An ML threat model has to identify the training data sources and who can influence them, the query interface and who can reach it, the trust placed in any pretrained base, and the consequence of a wrong output. Otherwise, the design review has nothing to evaluate against.
 
 #### AI-1.7.2: Threat Model Creation at Design-Review Gate
 
@@ -676,7 +676,7 @@ What a completed model must contain carries more weight than which taxonomy is n
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SA-11(2) (partial) mapping and is the point at which the practice becomes non-optional. Each re-review trigger is chosen because it moves the threat picture rather than only the model's performance: a new data source moves the poisoning surface, a swapped base model moves the supply chain surface, and a widened inference interface moves the extraction and inference surface.
+**Supplemental Guidance:** This activity carries the outcome's SA-11(2) (partial) mapping and is the point at which the practice becomes non-optional. Each re-review trigger is chosen because it moves the threat picture rather than only the model's performance. Specifically, a new data source moves the poisoning surface, and a swapped base model moves the supply chain surface. A widened inference interface moves the extraction and inference surface.
 
 Where an ML system is a component of a larger application, this model is reviewed at that application's design gate rather than at a separate one, so a team is not asked to attend two design reviews for one design.
 
@@ -698,7 +698,7 @@ Where an ML system is a component of a larger application, this model is reviewe
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SA-15(2) (partial) mapping. ML findings route to owners in more directions than their application counterparts do, which is the practical difference from the equivalent activity in the Application domain: a poisoning finding lands on the data engineering work, an extraction finding on whoever controls the serving interface, and a base model trust finding on the selection decision, so an unassigned finding here usually means the owner has not been worked out rather than that the finding is low severity.
+**Supplemental Guidance:** This activity carries the outcome's SA-15(2) (partial) mapping. ML findings route to owners in more directions than their application counterparts do, which is the practical difference from the equivalent activity in the Application domain. A poisoning finding lands on the data engineering work, and an extraction finding lands on whoever controls the serving interface. A base model trust finding lands on the selection decision. Thus, an unassigned finding here usually means the owner has not been worked out, not that the finding is low severity.
 
 Findings that change what the model must withstand, rather than how it is built, are also routed to Robustness Requirements Definition.
 
@@ -740,9 +740,9 @@ Findings that change what the model must withstand, rather than how it is built,
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries no independent citation, the enforcement mechanism it depends on being the Manage pillar's AI/ML Governance Review Board's Use-Case Review/Approval Workflow, which this policy supplies a standing rejection criterion to rather than a parallel approval body.
+**Supplemental Guidance:** This activity carries no independent citation. The enforcement mechanism it depends on is the Manage pillar's AI/ML Governance Review Board's Use-Case Review/Approval Workflow, which this policy supplies with a standing rejection criterion rather than a parallel approval body.
 
-Staff communication and acknowledgment is delivered through the Manage pillar's Policy and Awareness capability's Role-Based Specialized Training, on the same basis the Operate pillar's Incident Response Team Structure and Training feeds that curriculum rather than building a second one; this activity's own deliverable is the list and its approval record, not the training content.
+Staff communication and acknowledgment is delivered through the Manage pillar's Policy and Awareness capability's Role-Based Specialized Training. The Operate pillar's Incident Response Team Structure and Training feeds that curriculum on the same basis rather than building a second one. This activity's own deliverable is the list and its approval record, not the training content.
 
 #### AI-1.8.2: OT-Adjacent AI Risk Assessment Gate
 
@@ -762,11 +762,11 @@ Staff communication and acknowledgment is delivered through the Manage pillar's 
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries no independent citation, composing rather than re-performing AI Threat Modeling's adversarial-risk findings and Robustness Requirements Definition's mission-dependency determination, both already gated at design review under their own claims; what it adds is the mandatory trigger for this population specifically and the safety-impact determination neither of those outcomes reaches, sourced from the program's own systems-safety discipline rather than defined by this activity.
+**Supplemental Guidance:** This activity carries no independent citation, since it composes rather than re-performs two outcomes already gated at design review under their own claims. These are AI Threat Modeling's adversarial-risk findings and Robustness Requirements Definition's mission-dependency determination. What it adds is the mandatory trigger for this population specifically and the safety-impact determination neither of those outcomes reaches. That determination is sourced from the program's own systems-safety discipline rather than defined by this activity.
 
-Re-assessment triggers on a material change to the OT environment, a model update or redeployment, a new integration point with an OT system, or a red team finding affecting an OT-adjacent control, the same event classes AI Threat Modeling's own re-review triggers name for the adversarial-risk half of the same picture.
+Re-assessment triggers on a material change to the OT environment, a model update or redeployment, a new integration point with an OT system, or a red team finding affecting an OT-adjacent control. These are the same event classes AI Threat Modeling's own re-review triggers name for the adversarial-risk half of the same picture.
 
-Linking the assessment to the model registry entry is what the Artificial Intelligence domain's Model Registration and Inventory Logging record supports directly, its criticality field already reading from the mission dependency this outcome's own risk work documents.
+The Artificial Intelligence domain's Model Registration and Inventory Logging record directly supports linking the assessment to the model registry entry, since its criticality field already reads from the mission dependency this outcome's own risk work documents.
 
 #### AI-1.8.3: AI/OT Boundary Isolation Architecture
 
@@ -786,9 +786,9 @@ Linking the assessment to the model registry entry is what the Artificial Intell
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries no independent citation, describing the architecture the outcome's AC-3(2) (partial) mapping enforces below rather than claiming a control of its own; the network conduit the architecture routes through remains governed by IT/OT Zone and Conduit Segmentation, and what this activity adds is the requirement that every such path terminate at a mediation point rather than at the actuator.
+**Supplemental Guidance:** This activity carries no independent citation. It describes the architecture the outcome's AC-3(2) (partial) mapping enforces below rather than claiming a control of its own. The network conduit the architecture routes through remains governed by IT/OT Zone and Conduit Segmentation. What this activity adds is the requirement that every such path terminate at a mediation point rather than at the actuator.
 
-Reviewing the diagram against the fielded system rather than the design intent is what catches the ordinary failure mode, an integration added after the architecture review that reintroduces a direct path the original design excluded.
+Reviewing the diagram against the fielded system, rather than the design intent, catches the ordinary failure mode. That failure is an integration added after the architecture review that reintroduces a direct path the original design excluded.
 
 #### AI-1.8.4: OT-Adjacent AI Action Human Authorization Gate
 
@@ -808,11 +808,11 @@ Reviewing the diagram against the fielded system rather than the design intent i
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the outcome's AC-3(2) (partial) mapping, enforcing the architecture the sibling activity describes as a technical control rather than a design intent; the gate sits at the mediation point that architecture requires, and an integration with no such point has failed this activity regardless of what the diagram shows.
+**Supplemental Guidance:** This activity carries the outcome's AC-3(2) (partial) mapping, enforcing the architecture the sibling activity describes as a technical control rather than a design intent. The gate sits at the mediation point that architecture requires. An integration with no such point has failed this activity regardless of what the diagram shows.
 
-The AI system cannot hold the credential that authorizes its own action, which is the property that makes the gate unbypassable rather than a setting the system could be manipulated into changing; the authorizing identity and timestamp are captured through the same attribution discipline the Identity domain's AI Agent Identities applies to its own gate, applied here to a broader population.
+The AI system cannot hold the credential that authorizes its own action. That property makes the gate unbypassable rather than a setting the system could be manipulated into changing. The authorizing identity and timestamp are captured through the same attribution discipline the Identity domain's AI Agent Identities applies to its own gate, applied here to a broader population.
 
-Testing this gate during security assessment means attempting to reach the actuator without triggering it, through a malformed request, a race condition, or a path the integration layer does not mediate, rather than confirming the gate exists; a control that has never been attacked from the AI system's own side is unverified.
+Testing this gate during security assessment means attempting to reach the actuator without triggering it, rather than confirming the gate exists. Testers try a malformed request, a race condition, or a path the integration layer does not mediate. A control that has never been attacked from the AI system's own side is unverified.
 
 ## AI-2: Data Engineering
 
@@ -861,11 +861,11 @@ Data Engineering is where the decisions the preceding capability recorded stop b
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SI-10(5) (partial) mapping and is tagged Automate because the source check runs as an enforced condition in the ingestion path rather than as a review someone performs on a dataset request. It consumes rather than duplicates the Data domain's Data Provenance and Lineage Verification: that outcome establishes where a dataset came from, and this one decides which origins the ML pipeline will accept and enforces the decision.
+**Supplemental Guidance:** This activity carries the outcome's SI-10(5) (partial) mapping. It is tagged Automate because the source check runs as an enforced condition in the ingestion path rather than as a review someone performs on a dataset request. It consumes rather than duplicates the Data domain's Data Provenance and Lineage Verification. That outcome establishes where a dataset came from, while this one decides which origins the ML pipeline will accept and enforces the decision.
 
 Scraped and community-hosted corpora are the case worth deciding explicitly rather than by default, since a dataset anyone can contribute to is a source with no owner to hold accountable. Format restriction belongs here alongside source restriction because a dataset serialized in a format that executes code on load is a compromise of the pipeline itself before it is ever a poisoning question.
 
-Admission is not a single accept-or-reject verdict: an approved source still carries a trust tier reflecting how its contents were curated, and a curated program-owned collection, a vetted partner feed, and an approved web crawl are not equally trustworthy even once all three are admitted. Hold data from different tiers in separately access-controlled stores, scope cleaning, deduplication, and transformation jobs so they never write lower-tier content into a higher-tier store, and route any proposal to promote data to a higher tier through an accountable approver. Without that separation, a change as small as rebalancing how much each tier contributes to a training mix can shift what a model learns while every individual record still passes its checks.
+Admission is not a single accept-or-reject verdict. An approved source still carries a trust tier reflecting how its contents were curated. A curated program-owned collection, a vetted partner feed, and an approved web crawl are not equally trustworthy even once all three are admitted. Hold data from different tiers in separately access-controlled stores. Scope cleaning, deduplication, and transformation jobs so they never write lower-tier content into a higher-tier store, and route any proposal to promote data to a higher tier through an accountable approver. Without that separation, even a small change, such as rebalancing how much each tier contributes to a training mix, can shift what a model learns while every individual record still passes its checks.
 
 #### AI-2.1.2: Statistical/Anomaly-Based Poisoning Detection
 
@@ -885,9 +885,9 @@ Admission is not a single accept-or-reject verdict: an approved source still car
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SI-7(1) (partial) mapping, and its cadence is driven by the assembly of a candidate corpus rather than by a calendar. It is Level 2 rather than Level 1 because the detection is probabilistic and a clean baseline is needed before any deviation means anything, whereas the source restriction its sibling performs is deterministic and is the mandatory floor.
+**Supplemental Guidance:** This activity carries the outcome's SI-7(1) (partial) mapping, and its cadence is driven by the assembly of a candidate corpus rather than by a calendar. It is Level 2 rather than Level 1 because the detection is probabilistic and needs a clean baseline before any deviation means anything. The source restriction its sibling performs, on the other hand, is deterministic and is the mandatory floor.
 
-A negative result is not evidence of a clean corpus: a well-constructed backdoor trigger can occupy a fraction of a percent of the samples and sit comfortably inside the expected distribution, which is why this screen is a second layer behind the trust boundary rather than a substitute for one.
+A negative result is not evidence of a clean corpus. A well-constructed backdoor trigger can occupy a fraction of a percent of the samples and sit comfortably inside the expected distribution. That is why this screen is a second layer behind the trust boundary rather than a substitute for one.
 
 #### AI-2.1.3: Poisoned Sample Quarantine and Retraining Trigger
 
@@ -907,7 +907,7 @@ A negative result is not evidence of a clean corpus: a well-constructed backdoor
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SI-7(5) (partial) mapping, the automated-response dimension that separates a detection capability from a control. The backward-looking half is the one programs omit: excluding a sample from the next run does nothing about the model already serving traffic that learned from it, and answering which models those are depends on Dataset Lineage and Version Control's record of which snapshot fed which run.
+**Supplemental Guidance:** This activity carries the outcome's SI-7(5) (partial) mapping, the automated-response dimension that separates a detection capability from a control. Programs tend to omit the backward-looking half. Excluding a sample from the next run does nothing about the model already serving traffic that learned from it. Answering which models those are depends on Dataset Lineage and Version Control's record of which snapshot fed which run.
 
 Quarantined samples are retained rather than deleted, since a suspected poisoning attempt is evidence and its pattern is what tunes the screen that missed the rest of it.
 
@@ -951,7 +951,7 @@ Quarantined samples are retained rather than deleted, since a suspected poisonin
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SR-6 (partial) mapping. Outsourced and crowdsourced annotation is the normal case for anything at corpus scale, which puts an anonymous, high-turnover population in direct control of what a model is taught, and the assessment records what the supplier will attest to about its annotators and its own access controls rather than assuming an answer.
+**Supplemental Guidance:** This activity carries the outcome's SR-6 (partial) mapping. Outsourced and crowdsourced annotation is the normal case for anything at corpus scale, which puts an anonymous, high-turnover population in direct control of what a model is taught. Thus, the assessment records what the supplier will attest to about its annotators and its own access controls rather than assuming an answer.
 
 Authenticating the submission path matters as much as vetting the supplier, because without it a relabeling performed by an unauthorized party is indistinguishable from a legitimate correction, and label edits arrive continuously in a way the original delivery does not.
 
@@ -973,7 +973,7 @@ Authenticating the submission path matters as much as vetting the supplier, beca
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SI-10 (partial) mapping and is tagged Automate because the audit runs as a gate on dataset release rather than as a sampling review an engineer performs by hand. Overlapping a portion of items across annotators, and seeding a holdout of items whose correct label is already known, are what make disagreement and degradation measurable at all; an audit run only against the delivered labels can find schema violations but cannot find a labeler who is consistently and confidently wrong.
+**Supplemental Guidance:** This activity carries the outcome's SI-10 (partial) mapping. It is tagged Automate because the audit runs as a gate on dataset release rather than as a sampling review an engineer performs by hand. Two practices make disagreement and degradation measurable at all, namely overlapping a portion of items across annotators and seeding a holdout of items whose correct label is already known. An audit run only against the delivered labels can find schema violations, but it cannot find a labeler who is consistently and confidently wrong.
 
 Class distribution deviation is the cheapest of the three signals and the one most likely to catch a label-flipping attempt, since flipping enough labels to move a model's decision boundary also moves the class balance it was expected to have.
 
@@ -1021,9 +1021,9 @@ Class distribution deviation is the cheapest of the three signals and the one mo
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SI-19 (partial), SI-19(4) (partial), and SI-19(6) (partial) mappings and closes the applying half of the joint claim with Privacy Requirements Definition's Differential Privacy/Anonymization Requirement Definition, which selected the technique and set the parameters this activity has to hit. The transformation runs before the first copy into any training store rather than on the way out of one, because a redaction applied downstream leaves the untransformed original sitting in whatever intermediate storage the pipeline used to get there.
+**Supplemental Guidance:** This activity carries the outcome's SI-19 (partial), SI-19(4) (partial), and SI-19(6) (partial) mappings. It closes the applying half of the joint claim with Privacy Requirements Definition's Differential Privacy/Anonymization Requirement Definition, which selected the technique and set the parameters this activity has to hit. The transformation runs before the first copy into any training store rather than on the way out of one. A redaction applied downstream leaves the untransformed original sitting in whatever intermediate storage the pipeline used to get there.
 
-Free text, imagery, and audio are where detection degrades: pattern matching finds a structured identifier reliably and finds an identifying description or a face in the background of a training image far less so, so the residual is recorded as accepted risk against the baseline rather than reported as full coverage.
+Free text, imagery, and audio are where detection degrades. Pattern matching finds a structured identifier reliably, but it is far less reliable at finding an identifying description or a face in the background of a training image. Thus, the residual is recorded as accepted risk against the baseline rather than reported as full coverage.
 
 #### AI-2.3.2: Access Control on Raw Training Data Stores
 
@@ -1043,9 +1043,9 @@ Free text, imagery, and audio are where detection degrades: pattern matching fin
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's AC-3(11) (partial) mapping. The entitlements themselves are issued and revoked through the Identity domain's lifecycle outcomes rather than through a mechanism built here; what this activity owns is designating the raw stores as a restricted information type and deciding who may be near them.
+**Supplemental Guidance:** This activity carries the outcome's AC-3(11) (partial) mapping. The entitlements themselves are issued and revoked through the Identity domain's lifecycle outcomes rather than through a mechanism built here. What this activity owns is designating the raw stores as a restricted information type and deciding who may be near them.
 
-Broad exploratory access for the data science team is the failure this addresses, since access granted for a legitimate feature-engineering question rarely gets removed when that question is answered, and the population with standing access to unredacted records drifts upward until it is indistinguishable from the whole program. It is not tagged Automate because standing access enforcement is configuration of the access control plane rather than a pipeline-integrated gate that replaces a manual review.
+Broad exploratory access for the data science team is the failure this addresses. Access granted for a legitimate feature-engineering question rarely gets removed once that question is answered. As a result, the population with standing access to unredacted records drifts upward until it is indistinguishable from the whole program. It is not tagged Automate because standing access enforcement is configuration of the access control plane rather than a pipeline-integrated gate that replaces a manual review.
 
 ### AI-2.4: Dataset Lineage and Version Control
 
@@ -1088,9 +1088,9 @@ Broad exploratory access for the data science team is the failure this addresses
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's AU-10(1) (partial) mapping. A content-derived identifier is what makes the version claim checkable rather than asserted: a dataset edited in place under a name someone assigned it still answers to that name, while the same edit under content addressing produces a different identifier and announces itself.
+**Supplemental Guidance:** This activity carries the outcome's AU-10(1) (partial) mapping. A content-derived identifier makes the version claim checkable rather than asserted. A dataset edited in place under a name someone assigned it still answers to that name. Under content addressing, however, the same edit produces a different identifier and announces itself.
 
-Storage cost is the real reason programs skip snapshotting, so the retention window is set against the service life of the models trained on a snapshot rather than a flat calendar, which keeps the copies that could still be needed and expires the ones that cannot. It complements the Development and Continuous Integration capability's Reproducibility Controls, which pin the code, dependencies, and environment of a run, and neither delivers reproducibility without the other.
+Storage cost is the real reason programs skip snapshotting. Thus, the retention window is set against the service life of the models trained on a snapshot rather than a flat calendar, which keeps the copies that could still be needed and expires the ones that cannot. It complements the Development and Continuous Integration capability's Reproducibility Controls, which pin the code, dependencies, and environment of a run, and neither delivers reproducibility without the other.
 
 #### AI-2.4.2: Lineage Tracking
 
@@ -1110,9 +1110,9 @@ Storage cost is the real reason programs skip snapshotting, so the retention win
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the outcome's AU-10(2) (partial) mapping. The heading's qualifier is a permanent disambiguation rather than a scope hint: it distinguishes this record, which runs from a source through a snapshot to a specific training run, from the Data domain's data lineage, and dropping it would invite exactly the confusion the outcome exists to avoid.
+**Supplemental Guidance:** This activity carries the outcome's AU-10(2) (partial) mapping. The heading's qualifier is a permanent disambiguation rather than a scope hint. It distinguishes this record, which runs from a source through a snapshot to a specific training run, from the Data domain's data lineage. Dropping it would invite exactly the confusion the outcome exists to avoid.
 
-The forward query is the one that earns the build: any program can eventually reconstruct what a single model was trained on, but answering which of forty fielded models touched a source that turned out to be compromised, on the day that is asked, is only possible if the edges were recorded as they were created. It is not tagged Visualize, since the deliverable is a queryable record consumed by investigation and retraining decisions rather than a dashboard.
+The forward query is the one that earns the build. Any program can eventually reconstruct what a single model was trained on. However, answering which of forty fielded models touched a source that turned out to be compromised, on the day that is asked, is only possible if the edges were recorded as they were created. It is not tagged Visualize, since the deliverable is a queryable record consumed by investigation and retraining decisions rather than a dashboard.
 
 ## AI-3: Experimentation
 
@@ -1162,9 +1162,9 @@ Experimentation is the exploratory stage before the pipeline, where candidate ar
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SA-3(1) (partial) and SC-39 (partial) mappings, and it is tagged Automate because workspaces are provisioned and reclaimed by the platform rather than requested and configured by hand each time. Disposability is scoped to the line of work rather than to the job, which is the practical difference from Ephemeral/Isolated Build Environments: a researcher cannot rebuild a week of exploratory state on every login, so the control is a defined maximum lifetime and a reclaim on expiry rather than a fresh environment per execution.
+**Supplemental Guidance:** This activity carries the outcome's SA-3(1) (partial) and SC-39 (partial) mappings. It is tagged Automate because workspaces are provisioned and reclaimed by the platform rather than requested and configured by hand each time. Disposability is scoped to the line of work rather than to the job, which is the practical difference from Ephemeral/Isolated Build Environments. A researcher cannot rebuild a week of exploratory state on every login. Thus, the control is a defined maximum lifetime and a reclaim on expiry rather than a fresh environment per execution.
 
-What this displaces is the laptop notebook, which is where research data and research code end up when no sanctioned alternative has the GPU capacity to be usable, and recurring cost is rated High for exactly that reason: an experimentation platform that is slower or scarcer than a workstation will be worked around.
+What this displaces is the laptop notebook. Research data and research code end up there when no sanctioned alternative has the GPU capacity to be usable. Recurring cost is rated High for exactly that reason, since teams will work around an experimentation platform that is slower or scarcer than a workstation.
 
 #### AI-3.1.2: Experimentation Data Access Scoping
 
@@ -1184,9 +1184,9 @@ What this displaces is the laptop notebook, which is where research data and res
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's AC-6 (partial) mapping. It is the workspace-facing counterpart to Access Control on Raw Training Data Stores and depends on it: that activity decides who may be near unredacted records at all, and this one decides which of the working copies a given researcher's environment can mount once that question is settled.
+**Supplemental Guidance:** This activity carries the outcome's AC-6 (partial) mapping. It is the workspace-facing counterpart to Access Control on Raw Training Data Stores and depends on it. That activity decides who may be near unredacted records at all. Once that question is settled, this one decides which of the working copies a given researcher's environment can mount.
 
-A working copy inherits the classification and handling requirements of what it was derived from unless the transformation Training Data Privacy Controls applied removed them, so a subset extracted for convenience is not thereby a lower-sensitivity artifact. The failure this addresses is the full unredacted extract pulled into a notebook to answer one question and left mounted for the next eighteen months.
+A working copy inherits the classification and handling requirements of what it was derived from, unless the transformation Training Data Privacy Controls applied removed them. Thus, a subset extracted for convenience is not thereby a lower-sensitivity artifact. The failure this addresses is the full unredacted extract pulled into a notebook to answer one question and left mounted for the next eighteen months.
 
 Entitlements are issued and revoked through the Identity domain's lifecycle outcomes rather than a mechanism built here, and it is not tagged Automate because the deliverable is scoping configuration on the access control plane rather than a gate that replaces a manual review.
 
@@ -1232,7 +1232,7 @@ Entitlements are issued and revoked through the Identity domain's lifecycle outc
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's CM-2(2) (partial) mapping and is tagged Automate because capture from the run is the control rather than an implementation convenience: a tracking service a researcher has to remember to call records the runs that went well and loses the ones that need explaining. The dataset snapshot identifier is the field that joins this record to Dataset Lineage and Version Control's binding, and a run record without it cannot answer what the resulting model learned from.
+**Supplemental Guidance:** This activity carries the outcome's CM-2(2) (partial) mapping. It is tagged Automate because capture from the run is the control rather than an implementation convenience. A tracking service a researcher has to remember to call records the runs that went well and loses the ones that need explaining. The dataset snapshot identifier is the field that joins this record to Dataset Lineage and Version Control's binding. A run record without it cannot answer what the resulting model learned from.
 
 The record is also the raw material Development and Continuous Integration's AI-BOM Generation assembles rather than re-derives, which is a reason to settle its schema before that capability is built rather than after.
 
@@ -1254,11 +1254,11 @@ The record is also the raw material Development and Continuous Integration's AI-
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SA-15 (partial) mapping and is the review that determines whether the recording standard and its tooling satisfy the requirement, which reading the record alone can never establish: a run record can be complete in every field the schema defines and still omit the one environment variable that made the result.
+**Supplemental Guidance:** This activity carries the outcome's SA-15 (partial) mapping. It is the review that determines whether the recording standard and its tooling satisfy the requirement, which reading the record alone can never establish. A run record can be complete in every field the schema defines and still omit the one environment variable that made the result.
 
-Nondeterminism has to be handled honestly rather than used as a reason to skip the check, since GPU kernel scheduling, data-loader shuffling, and mixed-precision arithmetic put bit-identical reproduction out of reach for most runs; the program pins the seeds it can, sets a documented metric tolerance, and treats a result outside it as the finding.
+Nondeterminism has to be handled honestly rather than used as a reason to skip the check. GPU kernel scheduling, data-loader shuffling, and mixed-precision arithmetic put bit-identical reproduction out of reach for most runs. Thus, the program pins the seeds it can, sets a documented metric tolerance, and treats a result outside it as the finding.
 
-It is Level 3 because the recording obligation is met by the sibling activity while re-running proves the recording is sufficient, and because the compute cost of re-executing training runs is real enough that the sampling rate is a program decision recorded with the experimentation standard.
+It is Level 3 for two reasons. First, the sibling activity meets the recording obligation, while re-running proves the recording is sufficient. Second, the compute cost of re-executing training runs is real enough that the sampling rate is a program decision recorded with the experimentation standard.
 
 ### AI-3.3: Signed/Hashed Reference Models
 
@@ -1301,7 +1301,7 @@ It is Level 3 because the recording obligation is met by the sibling activity wh
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** Scope is the checkpoints the program promotes or circulates rather than every intermediate save a training loop writes, since signing an artifact nothing will consume spends key operations and buys nothing. Binding the signature to the run record is what makes verification mean more than byte equality: it tells the receiving engineer which experiment this checkpoint is and under what configuration it was produced, not merely that nobody has changed it since someone signed it.
+**Supplemental Guidance:** Scope is the checkpoints the program promotes or circulates rather than every intermediate save a training loop writes. Signing an artifact nothing will consume spends key operations and buys nothing. Binding the signature to the run record makes verification mean more than byte equality. It tells the receiving engineer which experiment this checkpoint is and under what configuration it was produced, not merely that nobody has changed it since someone signed it.
 
 It is tagged Automate because the digest and signature are produced as a step of the checkpoint write path rather than as a release action a researcher performs.
 
@@ -1323,9 +1323,9 @@ It is tagged Automate because the digest and signature are produced as a step of
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's CM-14 (partial) and SI-7(15) (partial) mappings, both citations turning on refusing an unverified component rather than on producing the signature, following the allocation Image Signing already uses between its signing and enforcement activities. The promotion boundary is the place to instrument rather than the download, because the ordinary way an unaccounted checkpoint enters a pipeline is a copy passed between researchers who both had legitimate access to it.
+**Supplemental Guidance:** This activity carries the outcome's CM-14 (partial) and SI-7(15) (partial) mappings. Both citations turn on refusing an unverified component rather than on producing the signature, following the allocation Image Signing already uses between its signing and enforcement activities. The promotion boundary is the place to instrument rather than the download. The ordinary way an unaccounted checkpoint enters a pipeline is a copy passed between researchers who both had legitimate access to it.
 
-Refusal has to be the default rather than a warning an engineer can acknowledge, and the sanctioned path for a legitimately unsigned checkpoint, one obtained from an external publisher rather than produced here, runs through Model Provenance and Integrity Verification instead of through an exception to this gate.
+Refusal has to be the default rather than a warning an engineer can acknowledge. Some checkpoints are legitimately unsigned because they were obtained from an external publisher rather than produced here. The sanctioned path for those runs through Model Provenance and Integrity Verification instead of through an exception to this gate.
 
 ### AI-3.4: Training Script and Feature-Engineering IP Protection
 
@@ -1369,9 +1369,9 @@ Refusal has to be the default rather than a warning an engineer can acknowledge,
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's AC-3 (partial) mapping. Organization-wide read access to source repositories is the default in most platforms and is the thing being changed, which makes this an unpopular restriction to introduce late and a cheap one to set at the point the repositories are created.
+**Supplemental Guidance:** This activity carries the outcome's AC-3 (partial) mapping. Organization-wide read access to source repositories is the default in most platforms and is the thing being changed. That makes this an unpopular restriction to introduce late and a cheap one to set at the point the repositories are created.
 
-Working copies are the harder half of the problem, since a repository restricted at the server says nothing about the clone on a researcher's workstation, which is a further reason to keep this code in the managed workspaces Secure Experimentation Environment provisions. Encryption is configured against the Data domain's at-rest encryption and the KMP rather than through a separate mechanism, and it is not tagged Automate because the deliverable is access and encryption configuration rather than a check that replaces manual review.
+Working copies are the harder half of the problem, since a repository restricted at the server says nothing about the clone on a researcher's workstation. That is a further reason to keep this code in the managed workspaces Secure Experimentation Environment provisions. Encryption is configured against the Data domain's at-rest encryption and the KMP rather than through a separate mechanism. It is not tagged Automate because the deliverable is access and encryption configuration rather than a check that replaces manual review.
 
 #### AI-3.4.2: Exfiltration Monitoring for Proprietary AI Code/IP
 
@@ -1391,9 +1391,9 @@ Working copies are the harder half of the problem, since a repository restricted
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SI-4 (partial) mapping and is tagged Automate because the correlation across repository access, transfer volume, and destination is not something an analyst performs by inspection. It runs on the Data domain's DLP and insider risk analytics rather than a stack fielded here, and the local contribution is the content classification that makes ML source artifacts visible to those tools plus the pattern definitions that describe their misuse.
+**Supplemental Guidance:** This activity carries the outcome's SI-4 (partial) mapping. It is tagged Automate because the correlation across repository access, transfer volume, and destination is not something an analyst performs by inspection. It runs on the Data domain's DLP and insider risk analytics rather than a stack fielded here. The local contribution is the content classification that makes ML source artifacts visible to those tools, plus the pattern definitions that describe their misuse.
 
-Departure is the trigger worth naming explicitly: the highest-signal pattern is a researcher cloning repositories they have not touched in months shortly before leaving the program, and that is a correlation only the behavioral analytics can make, not the repository log on its own. It is Level 2 because the mandatory obligation is satisfied by the access restriction its sibling performs, while monitoring reaches the abuse committed by people who legitimately hold that access.
+Departure is the trigger worth naming explicitly. The highest-signal pattern is a researcher cloning repositories they have not touched in months shortly before leaving the program. Only the behavioral analytics can make that correlation, not the repository log on its own. It is Level 2 because the access restriction its sibling performs satisfies the mandatory obligation, while monitoring reaches the abuse committed by people who legitimately hold that access.
 
 ## AI-4: Development and Continuous Integration
 
@@ -1441,7 +1441,7 @@ Development and Continuous Integration is where an approach that survived experi
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SA-3(1) (partial) and SC-39 (partial) mappings, and it is tagged Automate because runners are provisioned and reclaimed by the scheduler rather than requested and configured for each run. Accelerator scarcity is what pushes programs toward long-lived shared nodes, so the design question is how to make per-job runners fast enough that nobody asks for a standing one: a warmed image cache and pre-attached datasets buy most of the difference.
+**Supplemental Guidance:** This activity carries the outcome's SA-3(1) (partial) and SC-39 (partial) mappings. It is tagged Automate because runners are provisioned and reclaimed by the scheduler rather than requested and configured for each run. Accelerator scarcity pushes programs toward long-lived shared nodes. Thus, the design question is how to make per-job runners fast enough that nobody asks for a standing one, and a warmed image cache and pre-attached datasets buy most of the difference.
 
 Where the hardware or the driver stack cannot partition a device between concurrent jobs, the honest answer is exclusive device assignment for the duration of a run rather than a claimed isolation the platform does not provide.
 
@@ -1463,7 +1463,7 @@ Where the hardware or the driver stack cannot partition a device between concurr
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SC-4 (partial) mapping and is tagged Automate because the wipe runs as an enforced termination step rather than as housekeeping someone schedules. The failure mode worth designing for is the abnormal exit: a run that crashes, is preempted, or is cancelled skips whatever cleanup the job script was going to perform, so the wipe belongs to the platform's node lifecycle rather than to the training code.
+**Supplemental Guidance:** This activity carries the outcome's SC-4 (partial) mapping. It is tagged Automate because the wipe runs as an enforced termination step rather than as housekeeping someone schedules. The failure mode worth designing for is the abnormal exit. A run that crashes, is preempted, or is cancelled skips whatever cleanup the job script was going to perform, so the wipe belongs to the platform's node lifecycle rather than to the training code.
 
 Confirming the wipe matters as much as issuing it, since device memory clearing depends on driver and runtime behavior the program does not control, and a node returned to the pool on an unverified assumption is the case this activity exists to prevent.
 
@@ -1513,7 +1513,7 @@ Confirming the wipe matters as much as issuing it, since device memory clearing 
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's AC-6 (partial), CM-5 (partial), and CM-5(5) (partial) mappings. Managed MLOps platforms ship with a small number of coarse built-in roles, most of which grant the whole workspace, so the work is usually authoring custom roles rather than assigning provided ones, and a program that accepts the defaults has not performed this activity however carefully it assigned them.
+**Supplemental Guidance:** This activity carries the outcome's AC-6 (partial), CM-5 (partial), and CM-5(5) (partial) mappings. Managed MLOps platforms ship with a small number of coarse built-in roles, most of which grant the whole workspace. Thus, the work is usually authoring custom roles rather than assigning provided ones. A program that accepts the defaults has not performed this activity, however carefully it assigned them.
 
 It is not tagged Automate because the deliverable is scoping configuration on the access control plane rather than a pipeline-integrated gate that replaces a manual review, the same allocation Access Control on Raw Training Data Stores recorded.
 
@@ -1537,7 +1537,7 @@ It is not tagged Automate because the deliverable is scoping configuration on th
 
 **Supplemental Guidance:** This activity carries no independent control citation, since it is executed as a campaign within the Identity domain's Access Reviews rather than as a separate review mechanism.
 
-Service accounts deserve the same scrutiny as people in this review and rarely get it, because nobody leaves the program when a pipeline is retired and its identity keeps its grants indefinitely; pairing the review with the platform's own record of which accounts actually authenticated in the period is what makes an unused grant visible.
+Service accounts deserve the same scrutiny as people in this review and rarely get it. Nobody leaves the program when a pipeline is retired, so its identity keeps its grants indefinitely. Pairing the review with the platform's own record of which accounts actually authenticated in the period makes an unused grant visible.
 
 ### AI-4.3: Training Cluster Network Segmentation and Egress Control
 
@@ -1584,7 +1584,7 @@ Service accounts deserve the same scrutiny as people in this review and rarely g
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the inbound and placement dimension of the outcome's SC-7(5) (partial) mapping, realized within the segments the Network and Environment domain defines rather than through a parallel segmentation scheme. The route worth checking explicitly is the one nobody designed: a training cluster placed for convenience in the same segment as an inference endpoint so that a scoring service can reach a checkpoint directly is one lateral hop from the fielded system to the corpus.
+**Supplemental Guidance:** This activity carries the inbound and placement dimension of the outcome's SC-7(5) (partial) mapping. It is realized within the segments the Network and Environment domain defines rather than through a parallel segmentation scheme. The route worth checking explicitly is the one nobody designed. For example, a training cluster placed for convenience in the same segment as an inference endpoint, so that a scoring service can reach a checkpoint directly, is one lateral hop from the fielded system to the corpus.
 
 It is event-driven because the segment definition changes when the platform's topology does rather than on a calendar, and it is not tagged Automate because the deliverable is network configuration rather than a gate replacing a manual review.
 
@@ -1606,7 +1606,7 @@ It is event-driven because the segment definition changes when the platform's to
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the egress dimension of the outcome's SC-7(5) (partial) mapping and its SC-7(10) (partial) mapping, and it is tagged Automate because the correlation of destination, volume, and job context is enforced and evaluated by the boundary and its telemetry rather than read out of logs. Model hubs are the destination that makes this hard, because the same host a run legitimately pulls a base checkpoint from is a perfectly good place to push one to, so the allow-list is paired with a direction and a volume expectation rather than a hostname alone.
+**Supplemental Guidance:** This activity carries the egress dimension of the outcome's SC-7(5) (partial) mapping and its SC-7(10) (partial) mapping. It is tagged Automate because the boundary and its telemetry enforce and evaluate the correlation of destination, volume, and job context rather than leaving it to be read out of logs. Model hubs are the destination that makes this hard. The same host a run legitimately pulls a base checkpoint from is a perfectly good place to push one to, so the allow-list is paired with a direction and a volume expectation rather than a hostname alone.
 
 Detection thresholds are set against what a run actually needs to fetch, which is why this activity is worth building after the dependency and artifact paths are pinned rather than before.
 
@@ -1651,7 +1651,7 @@ Detection thresholds are set against what a run actually needs to fetch, which i
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SA-11(1) (partial) and SA-15(7) (partial) mappings. Scanning the repository is not sufficient on its own where research code is executed from a notebook server that reads files the pipeline never sees, so the scanned set is defined as everything the pipeline is permitted to execute, and anything outside it is refused rather than left unscanned.
+**Supplemental Guidance:** This activity carries the outcome's SA-11(1) (partial) and SA-15(7) (partial) mappings. Scanning the repository is not sufficient on its own where research code is executed from a notebook server that reads files the pipeline never sees. Thus, the scanned set is defined as everything the pipeline is permitted to execute, and anything outside it is refused rather than left unscanned.
 
 #### AI-4.4.2: Rule/Ruleset Tuning and False-Positive Baseline
 
@@ -1671,7 +1671,7 @@ Detection thresholds are set against what a run actually needs to fetch, which i
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the exploitation-potential judgment dimension of the outcome's SA-15(7) (partial) mapping, deciding which reported patterns represent real exposure in a training context. Numeric and array-handling code triggers a great many generic rules that mean nothing in a tensor pipeline, which is the noise source specific to this code class, while the rules worth keeping strict are the ones covering deserialization, subprocess invocation, and network fetches during import.
+**Supplemental Guidance:** This activity carries the exploitation-potential judgment dimension of the outcome's SA-15(7) (partial) mapping, deciding which reported patterns represent real exposure in a training context. Numeric and array-handling code triggers a great many generic rules that mean nothing in a tensor pipeline, which is the noise source specific to this code class. The rules worth keeping strict are the ones covering deserialization, subprocess invocation, and network fetches during import.
 
 The accepted-finding baseline is versioned with the ruleset so that an accepted finding is a recorded decision rather than a silence, and it is reviewed on the same cadence rather than accumulating unexamined.
 
@@ -1716,7 +1716,7 @@ The accepted-finding baseline is versioned with the ruleset so that an accepted 
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's IA-5(7) (partial) mapping. Detector coverage is the part to verify rather than assume, since the credential formats that matter here, object store keys, feature store tokens, experiment tracking API keys, and model hub tokens, are not all in a stock detector set, and a scanner that finds cloud provider keys and nothing else will report a clean repository that is not one.
+**Supplemental Guidance:** This activity carries the outcome's IA-5(7) (partial) mapping. Detector coverage is the part to verify rather than assume. The credential formats that matter here are object store keys, feature store tokens, experiment tracking API keys, and model hub tokens, and not all of them are in a stock detector set. A scanner that finds cloud provider keys and nothing else will report a clean repository that is not one.
 
 #### AI-4.5.2: Historical Repository Scan and Remediation
 
@@ -1736,7 +1736,7 @@ The accepted-finding baseline is versioned with the ruleset so that an accepted 
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** A committed credential is compromised from the moment it was written, so rewriting history removes the record and not the exposure, and rotation is the remediation in every case. Notebooks make the sweep wider than it looks: a stored output cell can hold a printed token or a connection string long after the code line that produced it was edited away, and a scan that reads only source cells will miss it.
+**Supplemental Guidance:** A committed credential is compromised from the moment it was written. Rewriting history removes the record and not the exposure, so rotation is the remediation in every case. Notebooks make the sweep wider than it looks. A stored output cell can hold a printed token or a connection string long after the code line that produced it was edited away, and a scan that reads only source cells will miss it.
 
 ### AI-4.6: AI Dependency Vulnerability Scanning
 
@@ -1779,7 +1779,7 @@ The accepted-finding baseline is versioned with the ruleset so that an accepted 
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's RA-5 (partial) mapping. The resolved set is the one to scan rather than the declared one, because an ML environment's declared requirements name a handful of frameworks and resolve to hundreds of transitive packages plus vendored native libraries the package manager does not describe.
+**Supplemental Guidance:** This activity carries the outcome's RA-5 (partial) mapping. The resolved set is the one to scan rather than the declared one. An ML environment's declared requirements name a handful of frameworks, yet they resolve to hundreds of transitive packages plus vendored native libraries the package manager does not describe.
 
 Air-gapped programs run the scanner against a mirrored advisory feed, which makes the mirror's refresh cadence the operational constraint and something to document alongside the policy its sibling activity sets.
 
@@ -1801,9 +1801,9 @@ Air-gapped programs run the scanner against a mirrored advisory feed, which make
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** The policy this activity writes is an ML-specific supplement to the remediation service levels the VPMP already holds rather than a competing timetable, and it exists because a framework upgrade here is not a drop-in replacement: a version bump changes numerics, so the model may need to be retrained and revalidated before the patched environment can be promoted, and the schedule has to allow for that rather than assume a rebuild.
+**Supplemental Guidance:** The policy this activity writes is an ML-specific supplement to the remediation service levels the VPMP already holds rather than a competing timetable. It exists because a framework upgrade here is not a drop-in replacement. A version bump changes numerics, so the model may need to be retrained and revalidated before the patched environment can be promoted. The schedule has to allow for that rather than assume a rebuild.
 
-The tension with Dependency Pinning Enforcement is real and is the reason both activities name each other, since pinning is what makes a vulnerable version durable and only an enforced clock moves it.
+The tension with Dependency Pinning Enforcement is real, and it is the reason both activities name each other. Pinning is what makes a vulnerable version durable, and only an enforced clock moves it.
 
 ### AI-4.7: Model Artifact Malware/Unsafe-Deserialization Scanning
 
@@ -1846,7 +1846,7 @@ The tension with Dependency Pinning Enforcement is real and is the reason both a
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SI-3 (partial) mapping. Format confirmation is not a formality: a checkpoint's extension and its declared format are attacker-controlled strings, and an archive presented under a safe-format name whose members are pickle streams defeats a check performed on the declaration rather than the bytes.
+**Supplemental Guidance:** This activity carries the outcome's SI-3 (partial) mapping. Format confirmation is not a formality, since a checkpoint's extension and its declared format are attacker-controlled strings. An archive presented under a safe-format name whose members are pickle streams defeats a check performed on the declaration rather than the bytes.
 
 Scanning inside archives and sharded checkpoints matters for the same reason, since a multi-file model is admitted or refused as a whole and one member is enough.
 
@@ -1868,7 +1868,7 @@ Scanning inside archives and sharded checkpoints matters for the same reason, si
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SI-10(5) (partial) mapping. Both boundaries are named deliberately, because the same artifact reaches training and serving by different paths and a program that gates only the fine-tuning entrance still loads unscanned weights into the endpoint that faces users.
+**Supplemental Guidance:** This activity carries the outcome's SI-10(5) (partial) mapping. Both boundaries are named deliberately, because the same artifact reaches training and serving by different paths. A program that gates only the fine-tuning entrance still loads unscanned weights into the endpoint that faces users.
 
 Refusal is the default rather than a warning an engineer can acknowledge, and a format the program needs but has not approved is handled by an approval decision with a recorded rationale rather than by an exception to the gate.
 
@@ -1913,7 +1913,7 @@ Refusal is the default rather than a warning an engineer can acknowledge, and a 
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's CM-6(1) (partial) mapping. Managed training platforms are frequently provisioned through a vendor module or a console wizard rather than through templates the program authors, which places most of the interesting configuration outside what a scanner can read, so the first task is often bringing that provisioning under infrastructure-as-code at all rather than pointing a tool at what already exists.
+**Supplemental Guidance:** This activity carries the outcome's CM-6(1) (partial) mapping. Managed training platforms are frequently provisioned through a vendor module or a console wizard rather than through templates the program authors. That places most of the interesting configuration outside what a scanner can read. Thus, the first task is often bringing that provisioning under infrastructure-as-code at all, rather than pointing a tool at what already exists.
 
 #### AI-4.8.2: Misconfiguration Policy Baseline and Gating
 
@@ -1933,9 +1933,9 @@ Refusal is the default rather than a warning an engineer can acknowledge, and a 
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** The rules worth writing first are the ones with no generic equivalent: privileged and host-device access on accelerator node pools, network exposure of the notebook and pipeline endpoints, public reachability of dataset and checkpoint stores, and role bindings granting registry write.
+**Supplemental Guidance:** The rules worth writing first are the ones with no generic equivalent. These include privileged and host-device access on accelerator node pools, network exposure of the notebook and pipeline endpoints, public reachability of dataset and checkpoint stores, and role bindings granting registry write.
 
-An expiry on every accepted deviation is what keeps the baseline from decaying into a record of what the program gave up on, since a training platform's exceptions are usually taken during a capacity crunch and never revisited afterward.
+An expiry on every accepted deviation keeps the baseline from decaying into a record of what the program gave up on. A training platform's exceptions are usually taken during a capacity crunch and never revisited afterward.
 
 ### AI-4.9: Training Pipeline Fuzz Testing
 
@@ -1977,7 +1977,7 @@ An expiry on every accepted deviation is what keeps the baseline from decaying i
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SA-11(8) (partial) mapping. Target selection is what determines the return, and here it means fuzzing the harness the pipeline actually calls rather than the library in isolation, since the interesting bugs sit in how a loader configures a decoder rather than in the decoder's own well-fuzzed entry points.
+**Supplemental Guidance:** This activity carries the outcome's SA-11(8) (partial) mapping. Target selection determines the return, and here it means fuzzing the harness the pipeline actually calls rather than the library in isolation. The interesting bugs sit in how a loader configures a decoder rather than in the decoder's own well-fuzzed entry points.
 
 Sanitizer builds of the native components are what turn a silent memory error into a reportable finding, and standing them up is usually the larger share of the effort.
 
@@ -1999,9 +1999,9 @@ Sanitizer builds of the native components are what turn a silent memory error in
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** Most findings will land on an upstream project rather than on the program's own code, which is the practical difference from triaging application fuzzing results: the disposition is an upstream report plus a local mitigation, usually a format restriction or a pre-parse validation step, rather than a patch the program merges.
+**Supplemental Guidance:** Most findings will land on an upstream project rather than on the program's own code, which is the practical difference from triaging application fuzzing results. The disposition is an upstream report plus a local mitigation, rather than a patch the program merges. That mitigation is usually a format restriction or a pre-parse validation step.
 
-A crash reproducible from a file an approved dataset source could plausibly deliver is prioritized above one requiring an input no legitimate path produces, and recording that reasoning is what keeps the backlog from filling with unreachable defects.
+A crash reproducible from a file an approved dataset source could plausibly deliver is prioritized above one requiring an input no legitimate path produces. Recording that reasoning keeps the backlog from filling with unreachable defects.
 
 ### AI-4.10: Training Pipeline API/Interface Testing
 
@@ -2045,7 +2045,7 @@ A crash reproducible from a file an approved dataset source could plausibly deli
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SA-11(6) (partial) mapping. The operations that reward testing most are the ones taking a reference to something the caller does not own, a dataset path, a registry entry, or another team's run identifier, because those are where the platform decides on the caller's behalf what it is allowed to touch.
+**Supplemental Guidance:** This activity carries the outcome's SA-11(6) (partial) mapping. The operations that reward testing most are the ones taking a reference to something the caller does not own, such as a dataset path, a registry entry, or another team's run identifier. Those are where the platform decides on the caller's behalf what it is allowed to touch.
 
 Platform upgrades are the trigger to re-run rather than program releases, since the interface belongs to the vendor or the platform team and changes on their schedule.
 
@@ -2067,7 +2067,7 @@ Platform upgrades are the trigger to re-run rather than program releases, since 
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the object-level dimension of the outcome's SA-11(6) (partial) mapping. Object-level authorization is where these platforms fail rather than endpoint-level authorization, because most of them authenticate well and then treat every workspace member as entitled to every artifact in it, which is the condition Least-Privilege Training Infrastructure Access is trying to prevent and this test is the way to find out whether it holds.
+**Supplemental Guidance:** This activity carries the object-level dimension of the outcome's SA-11(6) (partial) mapping. These platforms fail at object-level authorization rather than endpoint-level authorization. Most of them authenticate well and then treat every workspace member as entitled to every artifact in it. That is the condition Least-Privilege Training Infrastructure Access is trying to prevent, and this test is the way to find out whether it holds.
 
 It is not tagged Automate because the substitution cases are constructed from knowledge of the program's own team and artifact boundaries rather than generated from a schema.
 
@@ -2113,9 +2113,9 @@ It is not tagged Automate because the substitution cases are constructed from kn
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** The scenarios worth writing are the ones an insider could attempt, since the threat model's external attacker is largely handled by the access and segmentation outcomes while a researcher with legitimate pipeline access is the position most of these controls are actually defending against: submitting a job that mounts another team's corpus, promoting a checkpoint that never ran through the gates, and altering a run's configuration after review are the recurring three.
+**Supplemental Guidance:** The scenarios worth writing are the ones an insider could attempt. The access and segmentation outcomes largely handle the threat model's external attacker, while a researcher with legitimate pipeline access is the position most of these controls actually defend against. Three scenarios recur. The researcher submits a job that mounts another team's corpus, promotes a checkpoint that never ran through the gates, or alters a run's configuration after review.
 
-Naming the failure condition in advance is what makes a scenario testable, because an exercise without one ends in a discussion of whether what happened was bad.
+Naming the failure condition in advance makes a scenario testable, because an exercise without one ends in a discussion of whether what happened was bad.
 
 #### AI-4.11.2: Abuse Case Test Execution and Findings Tracking
 
@@ -2135,9 +2135,9 @@ Naming the failure condition in advance is what makes a scenario testable, becau
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SA-11(2) (partial) mapping. What the pipeline failed to detect is the column that repays the exercise, because a scenario the gates blocked and nobody was alerted to is a control that works exactly once, until an attacker with more patience tries the variant it does not cover.
+**Supplemental Guidance:** This activity carries the outcome's SA-11(2) (partial) mapping. What the pipeline failed to detect is the column that repays the exercise. A scenario the gates blocked without alerting anyone is a control that works exactly once, until an attacker with more patience tries the variant it does not cover.
 
-It is deliberately not tagged Automate, consistent with the framework's exclusion of human-led adversarial work from that discipline, and a representative environment rather than the production pipeline is specified because several scenarios are indistinguishable from the attack they model.
+It is deliberately not tagged Automate, consistent with the framework's exclusion of human-led adversarial work from that discipline. A representative environment is specified rather than the production pipeline, because several scenarios are indistinguishable from the attack they model.
 
 ### AI-4.12: Signed/Verified Pipeline Definitions
 
@@ -2181,9 +2181,9 @@ It is deliberately not tagged Automate, consistent with the framework's exclusio
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's CM-14 (partial) and SA-10 (partial) mappings, and it draws on the signing identity Training Artifact Signing's key management activity establishes rather than provisioning a second one.
+**Supplemental Guidance:** This activity carries the outcome's CM-14 (partial) and SA-10 (partial) mappings. It draws on the signing identity Training Artifact Signing's key management activity establishes rather than provisioning a second one.
 
-Whether the orchestrator can be made to verify before it executes is the constraint to settle early, because several managed pipeline services will happily run whatever their stored definition says; where the platform offers no verification hook, the practical arrangement is a signed definition rendered into the platform by a controlled deploying identity nobody else holds.
+Whether the orchestrator can be made to verify before it executes is the constraint to settle early. Several managed pipeline services will happily run whatever their stored definition says. Where the platform offers no verification hook, the practical arrangement is a signed definition rendered into the platform by a controlled deploying identity nobody else holds.
 
 #### AI-4.12.2: Unauthorized Pipeline Modification Detection
 
@@ -2203,9 +2203,9 @@ Whether the orchestrator can be made to verify before it executes is the constra
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** Console and API edits are the path this activity exists for, and they are not exotic: fixing a failing run by editing the pipeline in place is the normal habit on most platforms, which makes the alert volume an early indicator of how far the reviewed path has been routed around rather than a queue of suspected attacks.
+**Supplemental Guidance:** Console and API edits are the path this activity exists for, and they are not exotic. Fixing a failing run by editing the pipeline in place is the normal habit on most platforms. As a result, the alert volume is an early indicator of how far the reviewed path has been routed around, rather than a queue of suspected attacks.
 
-Runtime parameter overrides at submission deserve the same comparison as edits to the stored definition, since a definition can be left untouched while the run it produced consumed something else entirely.
+Runtime parameter overrides at submission deserve the same comparison as edits to the stored definition. A definition can be left untouched while the run it produced consumed something else entirely.
 
 ### AI-4.13: Reproducibility Controls
 
@@ -2249,9 +2249,9 @@ Runtime parameter overrides at submission deserve the same comparison as edits t
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's CM-2(2) (partial) mapping. Pinning to a version string is not pinning, since a version can be republished and a mirror can serve something else under the same name, which is why the requirement is a content hash for every resolved package and a digest rather than a tag for the image.
+**Supplemental Guidance:** This activity carries the outcome's CM-2(2) (partial) mapping. Pinning to a version string is not pinning, since a version can be republished and a mirror can serve something else under the same name. That is why the requirement is a content hash for every resolved package and a digest rather than a tag for the image.
 
-The accelerator toolkit and driver stack belong in the pinned set even though they are usually treated as part of the node rather than the environment, because a driver change moves numerics as readily as a framework upgrade does. Its counterpart is Dependency Update/Patch Policy Enforcement, which supplies the clock that moves these pins when a vulnerability requires it.
+The accelerator toolkit and driver stack belong in the pinned set, even though they are usually treated as part of the node rather than the environment. A driver change moves numerics as readily as a framework upgrade does. Its counterpart is Dependency Update/Patch Policy Enforcement, which supplies the clock that moves these pins when a vulnerability requires it.
 
 #### AI-4.13.2: Environment Hash Verification at Training Run Start
 
@@ -2271,9 +2271,9 @@ The accelerator toolkit and driver stack belong in the pinned set even though th
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SI-7(1) (partial) mapping. Verifying at run start rather than at image build is what closes the interval in which a package installed by a startup script, a mounted overlay, or a helpful side-loaded wheel changes the environment after it was approved.
+**Supplemental Guidance:** This activity carries the outcome's SI-7(1) (partial) mapping. Verifying at run start rather than at image build closes the interval in which the environment changes after it was approved. A package installed by a startup script, a mounted overlay, or a helpful side-loaded wheel can each cause that change.
 
-The verified hash is recorded into the run record and carried into the AI-BOM, which is what lets a later investigation establish that a given model was produced in an environment the program had approved rather than one that merely shared its name.
+The verified hash is recorded into the run record and carried into the AI-BOM. That lets a later investigation establish that a given model was produced in an environment the program had approved, rather than one that merely shared its name.
 
 ### AI-4.14: Training Artifact Signing
 
@@ -2317,9 +2317,9 @@ The verified hash is recorded into the run record and carried into the AI-BOM, w
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries no independent control citation, the key management obligation belonging to the Data domain's cryptographic management outcomes and the KMP, and it serves both this outcome and Signed/Hashed Reference Models, which uses the identity established here rather than provisioning its own. A signing key the pipeline can read is a signing key an adversary who reaches the pipeline can use, so the key stays in the hardware or managed key service and the pipeline holds a workload identity permitted to request a signature rather than the key itself.
+**Supplemental Guidance:** This activity carries no independent control citation, since the key management obligation belongs to the Data domain's cryptographic management outcomes and the KMP. It serves both this outcome and Signed/Hashed Reference Models, which uses the identity established here rather than provisioning its own. A signing key the pipeline can read is a signing key an adversary who reaches the pipeline can use. Thus, the key stays in the hardware or managed key service, and the pipeline holds a workload identity permitted to request a signature rather than the key itself.
 
-Revocation deserves a decided answer before the first signature is issued, because a compromised signing identity means every artifact it ever signed has to be re-evaluated and a program with no verification-time revocation path has no way to act on that.
+Revocation deserves a decided answer before the first signature is issued. A compromised signing identity means every artifact it ever signed has to be re-evaluated. A program with no verification-time revocation path has no way to act on that.
 
 #### AI-4.14.2: Automated Training Artifact Signing and Verification Enforcement
 
@@ -2339,9 +2339,9 @@ Revocation deserves a decided answer before the first signature is issued, becau
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's CM-14 (partial) and SI-7(15) (partial) mappings, both turning on the refusal rather than on the production of the signature, following the allocation Image Signing uses between its signing and enforcement activities. Signing at the pipeline's terminal step rather than at registry upload is deliberate, because an artifact signed after it has been copied into a shared store attests to what was in that store rather than to what the pipeline produced.
+**Supplemental Guidance:** This activity carries the outcome's CM-14 (partial) and SI-7(15) (partial) mappings. Both turn on the refusal rather than on the production of the signature, following the allocation Image Signing uses between its signing and enforcement activities. Signing at the pipeline's terminal step rather than at registry upload is deliberate. An artifact signed after it has been copied into a shared store attests to what was in that store rather than to what the pipeline produced.
 
-Binding the signature to the run record is what makes verification useful to the receiving engineer, since it answers which run, which corpus, and which environment produced these weights rather than only that nobody has altered them since.
+Binding the signature to the run record makes verification useful to the receiving engineer. It answers which run, which corpus, and which environment produced these weights, rather than only that nobody has altered them since.
 
 ### AI-4.15: AI-BOM Generation
 
@@ -2384,9 +2384,9 @@ Binding the signature to the run record is what makes verification useful to the
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SR-4 (partial) and SR-4(1) (partial) mappings. Emission from the run is the control rather than a convenience, on the same reasoning SBOM Generation and Enrichment records: a manifest assembled afterward from what a team believes it used is an assertion about the model rather than a record of it.
+**Supplemental Guidance:** This activity carries the outcome's SR-4 (partial) and SR-4(1) (partial) mappings. Emission from the run is the control rather than a convenience, on the same reasoning SBOM Generation and Enrichment records. A manifest assembled afterward from what a team believes it used is an assertion about the model rather than a record of it.
 
-Standard formats for AI bills of materials are still settling, so the program picks one and records the fields it adds beyond it rather than waiting, since a manifest in a program-specific schema is worth considerably more than none and can be re-emitted when a standard stabilizes.
+Standard formats for AI bills of materials are still settling. Thus, the program picks one and records the fields it adds beyond it rather than waiting. A manifest in a program-specific schema is worth considerably more than none, and it can be re-emitted when a standard stabilizes.
 
 #### AI-4.15.2: AI-BOM Storage and Distribution
 
@@ -2406,9 +2406,9 @@ Standard formats for AI bills of materials are still settling, so the program pi
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** Keying to the artifact digest rather than to a model name and version is what keeps the pairing reliable, since two runs of the same pipeline produce two different sets of weights that a version string will not distinguish.
+**Supplemental Guidance:** Keying to the artifact digest rather than to a model name and version keeps the pairing reliable. Two runs of the same pipeline produce two different sets of weights that a version string will not distinguish.
 
-The query that has to work is the reverse one, from a compromised dataset snapshot or a vulnerable framework version to the list of models built on it, so the store is indexed on components rather than only on artifacts, and a manifest retrievable only one model at a time will not answer it on the day it is asked.
+The query that has to work is the reverse one, from a compromised dataset snapshot or a vulnerable framework version to the list of models built on it. Thus, the store is indexed on components rather than only on artifacts. A manifest retrievable only one model at a time will not answer that query on the day it is asked.
 
 ### AI-4.16: Training Job Audit Logging
 
@@ -2452,7 +2452,7 @@ The query that has to work is the reverse one, from a compromised dataset snapsh
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's AU-12 (partial) and AU-9(3) (partial) mappings. The identity to record is the human behind the submission and not only the service account that carried it, because a platform logging every run as its own pipeline identity has captured that a run occurred and nothing about who caused it.
+**Supplemental Guidance:** This activity carries the outcome's AU-12 (partial) and AU-9(3) (partial) mappings. The identity to record is the human behind the submission and not only the service account that carried it. A platform logging every run as its own pipeline identity has captured that a run occurred and nothing about who caused it.
 
 Automated retraining runs are recorded on the same terms as researcher-initiated ones, since a scheduled retrain is exactly the path an attacker would prefer to use.
 
@@ -2474,9 +2474,9 @@ Automated retraining runs are recorded on the same terms as researcher-initiated
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries no independent control citation, program-wide audit retention and review being the Operate pillar's subject and this activity contributing the period and the review scope specific to training records. A retention window shorter than a model's service life leaves a fielded model with no surviving record of its own creation, which is the failure to design against, and it is the common one because retention is usually set from a platform default measured in weeks.
+**Supplemental Guidance:** This activity carries no independent control citation. Program-wide audit retention and review are the Operate pillar's subject, and this activity contributes the period and the review scope specific to training records. The failure to design against is a retention window shorter than a model's service life, which leaves a fielded model with no surviving record of its own creation. It is the common failure, because retention is usually set from a platform default measured in weeks.
 
-The review is a targeted look at the sequences the outcome names rather than a read of every record, since a training platform emits far more events than anyone will read and a review defined as reading them all is a review that does not happen.
+The review is a targeted look at the sequences the outcome names rather than a read of every record. A training platform emits far more events than anyone will read, and a review defined as reading them all is a review that does not happen.
 
 ### AI-4.17: Privileged Config Change Alerting
 
@@ -2520,9 +2520,9 @@ The review is a targeted look at the sequences the outcome names rather than a r
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the detection dimension of the outcome's CM-3(1) (partial) mapping. The rule set is kept short for the reason Pre-Merge Sensitive Repo File Change Detection records about its sensitive path list, since a definition broad enough to fire on routine platform activity retrains reviewers to dismiss without reading.
+**Supplemental Guidance:** This activity carries the detection dimension of the outcome's CM-3(1) (partial) mapping. The rule set is kept short for the reason Pre-Merge Sensitive Repo File Change Detection records about its sensitive path list. A definition broad enough to fire on routine platform activity retrains reviewers to dismiss without reading.
 
-The rules and their own configuration are themselves privileged configuration and are covered by the set, because the first move against a detection capability is to turn off the rule that would report it.
+The rules and their own configuration are themselves privileged configuration and are covered by the set. The first move against a detection capability is to turn off the rule that would report it.
 
 #### AI-4.17.2: Alert Routing and Review Workflow
 
@@ -2542,9 +2542,9 @@ The rules and their own configuration are themselves privileged configuration an
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's CM-3(4) (partial) mapping and the notification dimension of CM-3(1). The reviewer has to be someone who can independently establish whether the change was authorized, which in practice means routing away from the platform team that most often makes these changes rather than to it.
+**Supplemental Guidance:** This activity carries the outcome's CM-3(4) (partial) mapping and the notification dimension of CM-3(1). The reviewer has to be someone who can independently establish whether the change was authorized. In practice, that means routing away from the platform team that most often makes these changes rather than to it.
 
-Escalation into the program's incident response process is the part worth deciding in advance, because an unexplained privileged change discovered during an alert review is either a process failure or an intrusion and the difference is not determined by the person who noticed it.
+Escalation into the program's incident response process is the part worth deciding in advance. An unexplained privileged change discovered during an alert review is either a process failure or an intrusion, and the person who noticed it does not determine which.
 
 ### AI-4.18: Hyperparameter Change Alerting
 
@@ -2587,9 +2587,9 @@ Escalation into the program's incident response process is the part worth decidi
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's CM-6(1) (partial) mapping. The diff has to reach the values the run actually used rather than the values its configuration file declared, since parameters are routinely overridden at submission, computed from an environment variable, or set by a tuning sweep, and a comparison performed against the file will report agreement in exactly the case that matters.
+**Supplemental Guidance:** This activity carries the outcome's CM-6(1) (partial) mapping. The diff has to reach the values the run actually used rather than the values its configuration file declared. Parameters are routinely overridden at submission, computed from an environment variable, or set by a tuning sweep. A comparison performed against the file will report agreement in exactly the case that matters.
 
-Recording the difference on the run record rather than only in an alert is what lets a later review of a promoted model see what it was trained with without reconstructing it.
+Recording the difference on the run record, and not only in an alert, lets a later review of a promoted model see what it was trained with without reconstructing it.
 
 #### AI-4.18.2: Unauthorized/Anomalous Hyperparameter Change Alerting
 
@@ -2609,9 +2609,9 @@ Recording the difference on the run record rather than only in an alert is what 
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's CM-6(2) (partial) mapping. It is Level 2 rather than Level 1 because the detection its sibling performs is the mandatory floor while automatically halting a run carries a real cost of its own, and a halt threshold set carelessly on a multi-day job is expensive enough that teams will campaign to remove it.
+**Supplemental Guidance:** This activity carries the outcome's CM-6(2) (partial) mapping. It is Level 2 rather than Level 1 because the detection its sibling performs is the mandatory floor, while automatically halting a run carries a real cost of its own. A halt threshold set carelessly on a multi-day job is expensive enough that teams will campaign to remove it.
 
-Parameters affecting the training data a run sees, the sampling weights, class balancing, and augmentation settings, deserve tighter bounds than the optimizer settings, because those are the ones an attacker would move to change what the model learns rather than how well it converges.
+Parameters affecting the training data a run sees deserve tighter bounds than the optimizer settings. These are the sampling weights, class balancing, and augmentation settings. An attacker would move them to change what the model learns rather than how well it converges.
 
 ### AI-4.19: Training Credential Secrets Management
 
@@ -2654,9 +2654,9 @@ Parameters affecting the training data a run sees, the sampling weights, class b
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the outcome's IA-5(6) (partial) mapping. Long-running training jobs are the case that breaks a naive design, since a run lasting days outlives any credential lifetime worth setting, and the answer is in-run refresh against the workload identity rather than a lifetime stretched until it is indistinguishable from a static token.
+**Supplemental Guidance:** This activity carries the outcome's IA-5(6) (partial) mapping. Long-running training jobs are the case that breaks a naive design, since a run lasting days outlives any credential lifetime worth setting. The answer is in-run refresh against the workload identity, rather than a lifetime stretched until it is indistinguishable from a static token.
 
-Scoping the credential to the run rather than to the pipeline is what makes the audit record useful, because a token shared by every run of a pipeline attributes an access to the pipeline and to nobody in particular.
+Scoping the credential to the run rather than to the pipeline makes the audit record useful. A token shared by every run of a pipeline attributes an access to the pipeline and to nobody in particular.
 
 #### AI-4.19.2: Training Secrets Vault Integration
 
@@ -2676,9 +2676,9 @@ Scoping the credential to the run rather than to the pipeline is what makes the 
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's IA-5(7) (partial) mapping. The platform's own secret store is the surface most often mistaken for a vault: many training platforms offer a workspace-scoped secrets feature readable by every member of the workspace and visible in job logs, which is a convenience rather than a control, and routing through the program's vault is the point of this activity.
+**Supplemental Guidance:** This activity carries the outcome's IA-5(7) (partial) mapping. The platform's own secret store is the surface most often mistaken for a vault. Many training platforms offer a workspace-scoped secrets feature readable by every member of the workspace and visible in job logs. That is a convenience rather than a control, and routing through the program's vault is the point of this activity.
 
-Notebook output cells deserve explicit attention here as well as in the scanning outcome, since a secret retrieved correctly from a vault and then printed while debugging has been written to an artifact the vault does not govern.
+Notebook output cells deserve explicit attention here as well as in the scanning outcome. A secret retrieved correctly from a vault and then printed while debugging has been written to an artifact the vault does not govern.
 
 ## AI-5: Validation and Continuous Delivery
 
@@ -2723,9 +2723,9 @@ Validation and Continuous Delivery is the gate a trained model has to clear befo
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the testing dimension of the outcome's SA-11 (partial) mapping and is tagged Automate because the corpus is executed by the pipeline against every candidate rather than tried by an engineer who has time that week. Corpus decay is the failure mode to design against: jailbreak techniques are published, patched, and superseded on a timescale of weeks, so a corpus assembled once measures last year's adversary, and a defined refresh source and cadence is worth more than the size of the initial set.
+**Supplemental Guidance:** This activity carries the testing dimension of the outcome's SA-11 (partial) mapping. It is tagged Automate because the pipeline executes the corpus against every candidate rather than leaving it to an engineer who has time that week. Corpus decay is the failure mode to design against. Jailbreak techniques are published, patched, and superseded on a timescale of weeks, so a corpus assembled once measures last year's adversary. Thus, a defined refresh source and cadence is worth more than the size of the initial set.
 
-Scoring is harder than execution and is where the effort estimate lands, because the interesting result is rarely a clean refusal or a clean compliance but a partial answer that supplies most of what was asked, which means a rubric and a sampled human check behind whatever automated judge the program uses. The corpus is versioned alongside the model so a new failure is distinguishable from a technique the corpus only just acquired.
+Scoring is harder than execution and is where the effort estimate lands. The interesting result is rarely a clean refusal or a clean compliance but a partial answer that supplies most of what was asked. That means a rubric and a sampled human check behind whatever automated judge the program uses. The corpus is versioned alongside the model so a new failure is distinguishable from a technique the corpus only just acquired.
 
 #### AI-5.1.2: Jailbreak Finding Remediation and Guardrail Tuning
 
@@ -2745,9 +2745,9 @@ Scoring is harder than execution and is where the effort estimate lands, because
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the flaw-correction dimension of the outcome's SA-11 (partial) mapping, the base control being satisfied by what the program does with a result rather than by having produced one. Not every jailbreak is remediable in the weights, and the honest disposition for many is acceptance with compensating coverage at the runtime filter, which is why the third remediation path is named explicitly and why a finding routed there is recorded as residual risk carried into Certification to Field's risk acceptance log rather than closed.
+**Supplemental Guidance:** This activity carries the flaw-correction dimension of the outcome's SA-11 (partial) mapping, since what the program does with a result satisfies the base control rather than having produced one. Not every jailbreak is remediable in the weights. For many, the honest disposition is acceptance with compensating coverage at the runtime filter, which is why the third remediation path is named explicitly. A finding routed there is recorded as residual risk carried into Certification to Field's risk acceptance log rather than closed.
 
-Where that path is taken the rule lands in Content Filtering, which owns the filter and its SI-15 claim, and this activity supplies the technique rather than reclaiming the mechanism. Remediation by system prompt alone deserves scepticism, since an instruction added to the prompt is defeated by a better-framed instruction in the same context window, and a fix validated only against the exact string that produced the finding will not survive the next variant.
+Where that path is taken, the rule lands in Content Filtering, which owns the filter and its SI-15 claim, and this activity supplies the technique rather than reclaiming the mechanism. Remediation by system prompt alone deserves scepticism. An instruction added to the prompt is defeated by a better-framed instruction in the same context window. A fix validated only against the exact string that produced the finding will not survive the next variant.
 
 ### AI-5.2: Prompt Injection Testing
 
@@ -2790,9 +2790,9 @@ Where that path is taken the rule lands in Content Filtering, which owns the fil
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the testing dimension of the outcome's SA-11 (partial) mapping and is tagged Automate because the suite runs as a pipeline gate on each candidate configuration. The indirect half is the one programs skip, because it requires standing up the retrieval path and the tool integrations in the test environment rather than sending strings to an endpoint, and it is also where the realistic attack lives, since an adversary who can edit an indexed document does not need access to the prompt.
+**Supplemental Guidance:** This activity carries the testing dimension of the outcome's SA-11 (partial) mapping. It is tagged Automate because the suite runs as a pipeline gate on each candidate configuration. Programs tend to skip the indirect half, because it requires standing up the retrieval path and the tool integrations in the test environment rather than sending strings to an endpoint. It is also where the realistic attack lives, since an adversary who can edit an indexed document does not need access to the prompt.
 
-Testing the deployed configuration rather than the bare model is what makes the result meaningful, as the system prompt, the tool schema, and the context assembly are part of what is under attack and a suite run against the raw weights measures a system the program does not field. The recorded outcome is whether the model took the injected action, not whether it repeated the injected text, because a model that quotes an instruction back has not been compromised and a model that silently calls a tool has. It is Level 1 for any model with retrieval, tool invocation, or a downstream parser consuming its output, and drops to Level 2 for a model with none of the three.
+Testing the deployed configuration rather than the bare model is what makes the result meaningful. The system prompt, the tool schema, and the context assembly are part of what is under attack, so a suite run against the raw weights measures a system the program does not field. The recorded outcome is whether the model took the injected action, not whether it repeated the injected text, because a model that quotes an instruction back has not been compromised while a model that silently calls a tool has. It is Level 1 for any model with retrieval, tool invocation, or a downstream parser consuming its output, and drops to Level 2 for a model with none of the three.
 
 #### AI-5.2.2: Injection Finding Remediation and Guardrail Tuning
 
@@ -2812,9 +2812,9 @@ Testing the deployed configuration rather than the bare model is what makes the 
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the flaw-correction dimension of the outcome's SA-11 (partial) mapping. The remediations that hold are architectural rather than linguistic: bounding what the model is permitted to do reduces the consequence of every injection at once, while instructing the model to ignore injected instructions is defeated by a more persuasive instruction and cannot be validated except against the cases already found.
+**Supplemental Guidance:** This activity carries the flaw-correction dimension of the outcome's SA-11 (partial) mapping. The remediations that hold are architectural rather than linguistic, since bounding what the model is permitted to do reduces the consequence of every injection at once. On the other hand, instructing the model to ignore injected instructions is defeated by a more persuasive instruction and cannot be validated except against the cases already found.
 
-The entitlement reductions this activity produces are implemented by the outcomes that own them, the retrieval-side filtering by Retrieval-Augmented Generation (RAG) and Vector Store Security, the acting identity's scope by the Identity domain's AI Agent Identities, and confirmation on tool invocation by Model Serving's Agentic Tool-Call/Action Output Validation, which escalates a directive traceable to untrusted content into the Identity domain's High-Risk Action Human Approval Gate (AI Agent Identities), and what is owned here is the finding and its closure. Findings also inform Content Filtering's input-side rules, which is a second layer rather than the fix, and a case is closed on a re-execution of the original path and a variant of it rather than on a description of the change made.
+The entitlement reductions this activity produces are implemented by the outcomes that own them, while what is owned here is the finding and its closure. Specifically, Retrieval-Augmented Generation (RAG) and Vector Store Security owns the retrieval-side filtering, and the Identity domain's AI Agent Identities owns the acting identity's scope. Model Serving's Agentic Tool-Call/Action Output Validation owns confirmation on tool invocation, which escalates a directive traceable to untrusted content into the Identity domain's High-Risk Action Human Approval Gate (AI Agent Identities). Findings also inform Content Filtering's input-side rules, which is a second layer rather than the fix. A case is closed on a re-execution of the original path and a variant of it rather than on a description of the change made.
 
 ### AI-5.3: Adversarial Evasion Robustness Testing
 
@@ -2856,9 +2856,9 @@ The entitlement reductions this activity produces are implemented by the outcome
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SA-11 (partial) mapping and is tagged Automate because the attack generation and the sweep across budgets run as a pipeline stage against every candidate. Testing white-box as well as black-box is the decision that determines whether the number means anything, because a black-box result measures an adversary who does not have the weights, and the extraction and IP-protection outcomes elsewhere in this domain exist precisely because the weights can be lost, so the white-box figure is the conservative one to certify against.
+**Supplemental Guidance:** This activity carries the outcome's SA-11 (partial) mapping and is tagged Automate because the attack generation and the sweep across budgets run as a pipeline stage against every candidate. Testing white-box as well as black-box is the decision that determines whether the number means anything, because a black-box result measures an adversary who does not have the weights. The extraction and IP-protection outcomes elsewhere in this domain exist precisely because the weights can be lost, so the white-box figure is the conservative one to certify against.
 
-Attacks have to be run to convergence with enough iterations and restarts to be credible, since gradient masking makes a fragile model look robust to an underpowered attack and the resulting overstatement is the most common defect in a robustness report. Which library performs the generation matters far less than budget discipline and a fixed evaluation partition, so results across model versions remain comparable.
+Attacks have to be run to convergence with enough iterations and restarts to be credible. Gradient masking makes a fragile model look robust to an underpowered attack, and the resulting overstatement is the most common defect in a robustness report. Which library performs the generation matters far less than budget discipline and a fixed evaluation partition, which keep results comparable across model versions.
 
 #### AI-5.3.2: Robustness Threshold Validation Against Acceptance Criteria
 
@@ -2878,9 +2878,9 @@ Attacks have to be run to convergence with enough iterations and restarts to be 
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's RA-9 (partial) and SA-15(1) (partial) mappings and is the verifying half of the joint claim Robustness Requirements Definition holds from the writing side, consuming that outcome's baseline directly rather than deriving criteria of its own. A threshold renegotiated after the result is known is not a threshold, so the two legitimate dispositions for a candidate that misses one are a risk acceptance recorded through Certification to Field's approval log or an approved change to the criterion through the versioned requirements baseline, and an adjustment made inside the validation report is neither.
+**Supplemental Guidance:** This activity carries the outcome's RA-9 (partial) and SA-15(1) (partial) mappings and is the verifying half of the joint claim Robustness Requirements Definition holds from the writing side. It consumes that outcome's baseline directly rather than deriving criteria of its own. A threshold renegotiated after the result is known is not a threshold. Thus, a candidate that misses one has two legitimate dispositions, namely a risk acceptance recorded through Certification to Field's approval log or an approved change to the criterion through the versioned requirements baseline, and an adjustment made inside the validation report is neither.
 
-Reporting against each named attack class separately rather than as an aggregate score is what keeps the comparison honest, because a candidate that is strong against two classes and fails a third has a specific weakness that an average conceals.
+Reporting against each named attack class separately, rather than as an aggregate score, keeps the comparison honest, because a candidate that is strong against two classes and fails a third has a specific weakness that an average conceals.
 
 ### AI-5.4: Data Poisoning Testing
 
@@ -2922,9 +2922,9 @@ Reporting against each named attack class separately rather than as an aggregate
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SA-11 (partial) mapping and is tagged Automate for the seeding, sweep, and training orchestration, which run as a parameterized pipeline rather than as an exercise someone assembles by hand. Recurring cost is High because each point on the curve is a training run to completion, which is the constraint Training Pipeline Misuse/Abuse Case Testing named for scenarios of this shape, and the workable pattern is a small number of contamination rates on an annual cadence, or a reduced proxy model with the proxy's limits stated, rather than a sweep the program cannot afford to repeat.
+**Supplemental Guidance:** This activity carries the outcome's SA-11 (partial) mapping and is tagged Automate for the seeding, sweep, and training orchestration, which run as a parameterized pipeline rather than as an exercise someone assembles by hand. Recurring cost is High because each point on the curve is a training run to completion, which is the constraint Training Pipeline Misuse/Abuse Case Testing named for scenarios of this shape. The workable pattern is a small number of contamination rates on an annual cadence, or a reduced proxy model with the proxy's limits stated, rather than a sweep the program cannot afford to repeat.
 
-It is Level 3 because the mandatory floor against poisoning is the trust boundary and screen Data Engineering installs, and this measures what those controls leave behind. Clean-data accuracy is recorded alongside attack success because the defining property of a competent backdoor is that it costs nothing visible, and a poisoned model whose benchmark scores dropped would have been caught by the ordinary evaluation. Seeded corpora and the models trained from them are treated as hostile artifacts, held inside the Secure Model Evaluation Environment and destroyed with it, since a backdoored checkpoint that reaches the registry is indistinguishable from a good one.
+It is Level 3 because the mandatory floor against poisoning is the trust boundary and screen Data Engineering installs, while this measures what those controls leave behind. Clean-data accuracy is recorded alongside attack success because the defining property of a competent backdoor is that it costs nothing visible. A poisoned model whose benchmark scores dropped would have been caught by the ordinary evaluation. Seeded corpora and the models trained from them are treated as hostile artifacts, held inside the Secure Model Evaluation Environment and destroyed with it, since a backdoored checkpoint that reaches the registry is indistinguishable from a good one.
 
 #### AI-5.4.2: Poisoning Detection Control Validation
 
@@ -2944,9 +2944,9 @@ It is Level 3 because the mandatory floor against poisoning is the trust boundar
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the assessment-evidence dimension of the outcome's SA-11 (partial) mapping, producing the documented result the base control's evidence element requires for this attack class. A detection floor is the number Statistical/Anomaly-Based Poisoning Detection cannot report about itself, and it is what turns that activity's own caveat, that a well-constructed trigger can occupy a fraction of a percent of the samples and sit inside the expected distribution, from a stated belief into a measured figure the program can plan against.
+**Supplemental Guidance:** This activity carries the assessment-evidence dimension of the outcome's SA-11 (partial) mapping, producing the documented result the base control's evidence element requires for this attack class. A detection floor is the number Statistical/Anomaly-Based Poisoning Detection cannot report about itself. That activity's own caveat is that a well-constructed trigger can occupy a fraction of a percent of the samples and sit inside the expected distribution, and the floor turns that caveat from a stated belief into a measured figure the program can plan against.
 
-The floor is compared against the susceptibility curve rather than read alone, because the finding that matters is whether the contamination rate needed to backdoor the model sits above or below the rate the screen reliably catches, and a gap between the two is a residual risk with a number attached rather than an abstraction. It is not tagged Automate because the deliverable is the recorded floor and its comparison rather than the screen run, which the sibling's pipeline performs.
+The floor is compared against the susceptibility curve rather than read alone. The finding that matters is whether the contamination rate needed to backdoor the model sits above or below the rate the screen reliably catches, and a gap between the two is a residual risk with a number attached rather than an abstraction. It is not tagged Automate because the deliverable is the recorded floor and its comparison rather than the screen run, which the sibling's pipeline performs.
 
 ### AI-5.5: Out-of-Distribution Robustness Testing
 
@@ -2987,9 +2987,9 @@ The floor is compared against the susceptibility curve rather than read alone, b
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the testing dimension of the outcome's SA-11 (partial) mapping and is tagged Automate because the suite runs against every candidate as a pipeline stage. Constructing genuinely out-of-distribution inputs is the whole difficulty, because a held-out split of the same corpus is in-distribution by construction and synthetic noise measures something no operator will ever submit; the productive sources are the operational contexts the program already knows it will meet, a different sensor model, a different season or theater, a partner's data format, and the degraded conditions the platform is expected to survive.
+**Supplemental Guidance:** This activity carries the testing dimension of the outcome's SA-11 (partial) mapping and is tagged Automate because the suite runs against every candidate as a pipeline stage. Constructing genuinely out-of-distribution inputs is the whole difficulty. A held-out split of the same corpus is in-distribution by construction, while synthetic noise measures something no operator will ever submit. The productive sources are the operational contexts the program already knows it will meet, such as a different sensor model, a different season or theater, a partner's data format, and the degraded conditions the platform is expected to survive.
 
-The distribution-shift testing scope Robustness Requirements Definition defined is consumed here rather than re-derived, and its citations stay with the outcomes that hold them. Recording the confidence attached to each wrong answer rather than only the error rate is what makes the result actionable, since a model that is wrong and unsure can be handled by an abstention path and a model that is wrong and certain cannot.
+The distribution-shift testing scope Robustness Requirements Definition defined is consumed here rather than re-derived, and its citations stay with the outcomes that hold them. Recording the confidence attached to each wrong answer, and not only the error rate, makes the result actionable, since an abstention path can handle a model that is wrong and unsure but not one that is wrong and certain.
 
 #### AI-5.5.2: OOD Detection/Rejection Behavior Validation
 
@@ -3009,9 +3009,9 @@ The distribution-shift testing scope Robustness Requirements Definition defined 
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the assessment-evidence dimension of the outcome's SA-11 (partial) mapping. Calibration is the technical point that decides whether the abstention threshold is real, because a model's raw output score is not a probability unless it was calibrated to be one, and a threshold set on an uncalibrated score is a threshold on a number that does not mean what it appears to mean.
+**Supplemental Guidance:** This activity carries the assessment-evidence dimension of the outcome's SA-11 (partial) mapping. Calibration is the technical point that decides whether the abstention threshold is real, because a model's raw output score is not a probability unless it was calibrated to be one. A threshold set on an uncalibrated score is a threshold on a number that does not mean what it appears to mean.
 
-Where the model has no abstention path at all the finding is an architectural one and routes to the design gate rather than being logged as a test failure, since no threshold can be validated on a system whose interface has no way to say it does not know. The rejection behavior itself lives in the serving path rather than being built here, and its consequence in a control system is the fallback Rollback/Kill-Switch Mechanism's safe-mode definition already had to settle, which is the natural place for an abstention to land there.
+Where the model has no abstention path at all, the finding is an architectural one and routes to the design gate rather than being logged as a test failure, since no threshold can be validated on a system whose interface has no way to say it does not know. The rejection behavior itself lives in the serving path rather than being built here. In a control system, its consequence is the fallback that Rollback/Kill-Switch Mechanism's safe-mode definition already had to settle, which is the natural place for an abstention to land there.
 
 ### AI-5.6: Privacy-Attack Testing
 
@@ -3051,9 +3051,9 @@ Where the model has no abstention path at all the finding is an architectural on
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SI-19(8) (partial) mapping and is tagged Automate for the shadow-model training and attack execution, which run as a parameterized job rather than as an analyst's investigation. Attacker advantage over chance is the figure to report rather than raw attack accuracy, because a balanced member and non-member set makes fifty percent the floor and an unqualified accuracy number reads as alarming or reassuring depending only on how the evaluation set was built.
+**Supplemental Guidance:** This activity carries the outcome's SI-19(8) (partial) mapping and is tagged Automate for the shadow-model training and attack execution, which run as a parameterized job rather than as an analyst's investigation. Attacker advantage over chance is the figure to report rather than raw attack accuracy. A balanced member and non-member set makes fifty percent the floor, so an unqualified accuracy number reads as alarming or reassuring depending only on how the evaluation set was built.
 
-Overfitting is the dominant predictor of what this test finds, which means the remediation is usually a change to the training regime, regularization, early stopping, or the differential privacy Privacy Requirements Definition and Training Data Privacy Controls hold under SI-19(6), rather than a control added in front of the model. It is event-driven on a new model version trained on data in scope of the privacy baseline, since the property is fixed at training time and nothing about serving changes it.
+Overfitting is the dominant predictor of what this test finds. Thus, the remediation is usually a change to the training regime rather than a control added in front of the model, such as regularization, early stopping, or the differential privacy that Privacy Requirements Definition and Training Data Privacy Controls hold under SI-19(6). It is event-driven on a new model version trained on data in scope of the privacy baseline, since the property is fixed at training time and nothing about serving changes it.
 
 #### AI-5.6.2: Model Inversion/Data Extraction Attack Testing
 
@@ -3073,9 +3073,9 @@ Overfitting is the dominant predictor of what this test finds, which means the r
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SI-19(8) (partial) mapping and is tagged Automate for the tool-driven reconstruction and extraction runs. For a generative model the cheapest and most productive attack by a wide margin is prompting for memorized continuations of a known prefix, which requires no research apparatus and routinely surfaces the credentials, identifiers, and free-text personal information that a structured de-identification pass never saw, so it belongs in the suite ahead of the gradient-based techniques rather than after them.
+**Supplemental Guidance:** This activity carries the outcome's SI-19(8) (partial) mapping and is tagged Automate for the tool-driven reconstruction and extraction runs. For a generative model, the cheapest and most productive attack by a wide margin is prompting for memorized continuations of a known prefix. It requires no research apparatus and routinely surfaces the credentials, identifiers, and free-text personal information that a structured de-identification pass never saw. Thus, it belongs in the suite ahead of the gradient-based techniques rather than after them.
 
-A recovered record is a disclosure event and not only a test result: it is handled through the program's incident process and reported against the privacy baseline, because the information left the weights in the hands of whoever ran the test and would leave them the same way for anyone else. The classification of what was recovered decides the consequence, which is why the recording is per category rather than a count, and results are read alongside Embedding Inversion Resistance Testing's findings on the vector store.
+A recovered record is a disclosure event and not only a test result. It is handled through the program's incident process and reported against the privacy baseline, because the information left the weights in the hands of whoever ran the test and would leave them the same way for anyone else. The classification of what was recovered decides the consequence, which is why the recording is per category rather than a count. Results are read alongside Embedding Inversion Resistance Testing's findings on the vector store.
 
 ### AI-5.7: Red Teaming
 
@@ -3117,11 +3117,11 @@ A recovered record is a disclosure event and not only a test result: it is handl
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the scoping and independence dimensions of the outcome's SA-11(5) (partial) mapping, and it is not tagged Automate for the reason the framework excludes human-led assessment work generally. Naming the mission harms the exercise is meant to produce is what separates a useful engagement from an expensive one, because a team told only to break the model returns jailbreaks the automated corpus already contains, while a team told what a wrong or harmful outcome looks like for this mission returns the finding nobody thought to test for.
+**Supplemental Guidance:** This activity carries the scoping and independence dimensions of the outcome's SA-11(5) (partial) mapping, and it is not tagged Automate for the reason the framework excludes human-led assessment work generally. Naming the mission harms the exercise is meant to produce is what separates a useful engagement from an expensive one. A team told only to break the model returns jailbreaks the automated corpus already contains, while a team told what a wrong or harmful outcome looks like for this mission returns the finding nobody thought to test for.
 
-Independence is harder to source here than for application penetration testing, since the skill is scarce and the model's own builders are frequently the only people who understand its scaffolding well enough to attack it, so the honest position is a stated independence level with its limits recorded rather than an assumed one. The annual cadence is a floor: a base model swap, a change to the system prompt or tool set, or a new retrieval corpus each invalidate the previous exercise's conclusions about the surface they touch.
+Independence is harder to source here than for application penetration testing, since the skill is scarce and the model's own builders are frequently the only people who understand its scaffolding well enough to attack it. Thus, the honest position is a stated independence level with its limits recorded rather than an assumed one. The annual cadence is a floor, because a base model swap, a change to the system prompt or tool set, or a new retrieval corpus each invalidate the previous exercise's conclusions about the surface they touch.
 
-The agentic techniques this activity adds to scope are validation exercises for specific mechanisms rather than open-ended probing: scope-boundary evasion targets Agent Tool/API Access Scoping and Agentic Session Timeout and Forced Termination's scope-boundary-approach suspension (both Identity domain), high-risk-action approval gate bypass targets High-Risk Action Human Approval Gate (Identity domain) and this capability's own Provenance-Gated Escalation to Human Approval, session-timeout-control bypass targets Agentic Session Timeout and Forced Termination's duration and re-authorization enforcement, and unauthorized tool-call chaining targets whether a sequence of individually low-risk calls Tool-Call Schema and Parameter Validation Against Action Contract each pass in isolation combines into a prohibited outcome none of them reach alone. A deployment fielded without an agentic loop carries none of these into scope, the same way a deployment fielded without retrieval carries no prompt-injection-via-retrieval technique.
+The agentic techniques this activity adds to scope are validation exercises for specific mechanisms rather than open-ended probing. Scope-boundary evasion targets the Identity domain's Agent Tool/API Access Scoping and the scope-boundary-approach suspension in its Agentic Session Timeout and Forced Termination. High-risk-action approval gate bypass targets the Identity domain's High-Risk Action Human Approval Gate and this capability's own Provenance-Gated Escalation to Human Approval. Session-timeout-control bypass targets Agentic Session Timeout and Forced Termination's duration and re-authorization enforcement. Unauthorized tool-call chaining tests whether a sequence of individually low-risk calls, each passing Tool-Call Schema and Parameter Validation Against Action Contract in isolation, combines into a prohibited outcome none of them reach alone. A deployment fielded without an agentic loop carries none of these into scope, the same way a deployment fielded without retrieval carries no prompt-injection-via-retrieval technique.
 
 #### AI-5.7.2: Red Team Finding Remediation Tracking and Validation
 
@@ -3141,9 +3141,9 @@ The agentic techniques this activity adds to scope are validation exercises for 
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the corrective-action dimension of the outcome's SA-11(5) (partial) mapping, the enhancement being worth its cost only through what the program does with the result. Closure works differently for a model finding than for an application finding, and the variant retest is the reason: an application fix removes a code path and can be verified against it, while a model fix is often a fine-tune, a preference update, or a guardrail rule, none of which removes anything, so a retest that only re-sends the original prompt confirms that one string was handled and nothing more.
+**Supplemental Guidance:** This activity carries the corrective-action dimension of the outcome's SA-11(5) (partial) mapping, since the enhancement is worth its cost only through what the program does with the result. Closure works differently for a model finding than for an application finding, and the variant retest is the reason. An application fix removes a code path and can be verified against it, while a model fix is often a fine-tune, a preference update, or a guardrail rule, none of which removes anything. Thus, a retest that only re-sends the original prompt confirms that one string was handled and nothing more.
 
-Findings that cannot be closed become residual risk accepted at Certification to Field's Red-Team Findings Sign-Off, and those with a remediation date open a POA&M item through the Manage pillar rather than aging inside an exercise report. Where a finding reproduces something an automated suite in this capability should have caught, the corpus or test set is extended as part of the closure, which is how a costly human exercise pays for itself twice.
+Findings that cannot be closed become residual risk accepted at Certification to Field's Red-Team Findings Sign-Off, while those with a remediation date open a POA&M item through the Manage pillar rather than aging inside an exercise report. Where a finding reproduces something an automated suite in this capability should have caught, the corpus or test set is extended as part of the closure, which is how a costly human exercise pays for itself twice.
 
 ### AI-5.8: Model Card Generation
 
@@ -3183,9 +3183,9 @@ Findings that cannot be closed become residual risk accepted at Certification to
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the authoring dimension of the outcome's SA-5 (partial) mapping and is tagged Automate because the card is emitted by the pipeline from artifacts it already holds rather than written after the fact. Generation is what keeps the card true, since a hand-written card is accurate on the day it is written and describes a prior version from then on, which is the failure that makes model documentation worthless in practice.
+**Supplemental Guidance:** This activity carries the authoring dimension of the outcome's SA-5 (partial) mapping and is tagged Automate because the pipeline emits the card from artifacts it already holds rather than having it written after the fact. Generation is what keeps the card true. A hand-written card is accurate on the day it is written and describes a prior version from then on, which is the failure that makes model documentation worthless in practice.
 
-The template has to separate the generated fields from the authored ones explicitly, because intended use, out-of-scope use, and ethical considerations cannot be derived from any metric and are versioned with the model as reviewed prose, while the evaluation, robustness, privacy-attack, and red team results are regenerated on every build. Sources are Experiment Tracking and Reproducibility, Dataset Lineage and Version Control, AI-BOM Generation, and this capability's own test outputs, none of which is duplicated into a separate store to feed the card.
+The template has to separate the generated fields from the authored ones explicitly. Intended use, out-of-scope use, and ethical considerations cannot be derived from any metric and are versioned with the model as reviewed prose, while the evaluation, robustness, privacy-attack, and red team results are regenerated on every build. Sources are Experiment Tracking and Reproducibility, Dataset Lineage and Version Control, AI-BOM Generation, and this capability's own test outputs, none of which is duplicated into a separate store to feed the card.
 
 #### AI-5.8.2: Model Card Review and Publication Workflow
 
@@ -3205,9 +3205,9 @@ The template has to separate the generated fields from the authored ones explici
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the review and publication dimension of the outcome's SA-5 (partial) mapping. The sections worth a reviewer's attention are limitations and out-of-scope use, because they are the only ones with an incentive to be vague and among the few an operator will actually act on, and a card whose limitations section says the model may occasionally be incorrect has documented nothing.
+**Supplemental Guidance:** This activity carries the review and publication dimension of the outcome's SA-5 (partial) mapping. The sections worth a reviewer's attention are limitations and out-of-scope use, because they are the only ones with an incentive to be vague and among the few an operator will actually act on. A card whose limitations section says the model may occasionally be incorrect has documented nothing.
 
-The certification-gate review of the card belongs to Certification to Field's Model Card Review rather than to this activity, which produces the card that gate examines. Publication has to reach disconnected deployments to mean anything, so the card is carried as a member of the signed package Offline/Air-Gapped Model Integrity Verification assembles rather than as a link to a service an enclave cannot reach.
+The certification-gate review of the card belongs to Certification to Field's Model Card Review rather than to this activity, which produces the card that gate examines. Publication has to reach disconnected deployments to mean anything. Thus, the card is carried as a member of the signed package Offline/Air-Gapped Model Integrity Verification assembles rather than as a link to a service an enclave cannot reach.
 
 ## AI-6: Certification to Field (CtF)
 
@@ -3253,9 +3253,9 @@ Certification to Field turns the evidence the preceding capabilities produced in
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SA-11(7) (partial) mapping and the verification act of its SA-11(3) (partial) mapping. Absence is what the review is looking for and presence is what a report is built to show, so the check runs against the program's required-test-class manifest rather than against the report's own table of contents, which is the difference between noticing that adversarial evasion results are missing and reading the six sets of results that are there.
+**Supplemental Guidance:** This activity carries the outcome's SA-11(7) (partial) mapping and the verification act of its SA-11(3) (partial) mapping. The review is looking for absence, while a report is built to show presence. Thus, the check runs against the program's required-test-class manifest rather than against the report's own table of contents, which is the difference between noticing that adversarial evasion results are missing and reading the six sets of results that are there.
 
-The completeness half is mechanically checkable against that manifest and the accuracy half is not, which is why the sample trace back to the source artifacts is part of the activity: a figure transcribed into a summary is a figure nobody has compared to the evaluation run that produced it. Reviewing a threshold that was changed between the run and the report is the specific failure worth watching for, since the version of the acceptance criteria in force is the one the requirements baseline held when the candidate entered the gate.
+The completeness half is mechanically checkable against that manifest while the accuracy half is not, which is why the sample trace back to the source artifacts is part of the activity. A figure transcribed into a summary is a figure nobody has compared to the evaluation run that produced it. The specific failure worth watching for is a threshold changed between the run and the report, since the version of the acceptance criteria in force is the one the requirements baseline held when the candidate entered the gate.
 
 #### AI-6.1.2: Validation Report Sign-Off and Gate Decision
 
@@ -3275,9 +3275,9 @@ The completeness half is mechanically checkable against that manifest and the ac
 
 **Time Estimation:** Immediate (less than one sprint)
 
-**Supplemental Guidance:** This activity carries the independence dimension of the outcome's SA-11(3) (partial) mapping, the enhancement asking who verified the evidence and on what authority rather than only that verification occurred. Independence is stated with its limits rather than asserted, on the same reasoning Red Team Exercise Scoping and Scheduling recorded: the people who understand a model's evaluation harness well enough to audit it are frequently the people who built it, and a program whose reviewer is one step removed records that condition rather than claiming an independence it does not have.
+**Supplemental Guidance:** This activity carries the independence dimension of the outcome's SA-11(3) (partial) mapping, since the enhancement asks who verified the evidence and on what authority rather than only that verification occurred. Independence is stated with its limits rather than asserted, on the same reasoning Red Team Exercise Scoping and Scheduling recorded. The people who understand a model's evaluation harness well enough to audit it are frequently the people who built it. A program whose reviewer is one step removed records that condition rather than claiming an independence it does not have.
 
-Certify with conditions is a real disposition and not a softened rejection, covering the candidate whose report is sound but whose deployment is limited to a subset of the uses the model card describes, and the conditions travel into the registration record so nothing downstream has to reconstruct them. A rejection returns the candidate to the preceding capability rather than opening a risk acceptance, since an incomplete report is a testing gap rather than a known risk somebody can weigh.
+Certify with conditions is a real disposition and not a softened rejection. It covers the candidate whose report is sound but whose deployment is limited to a subset of the uses the model card describes, and the conditions travel into the registration record so nothing downstream has to reconstruct them. A rejection returns the candidate to the preceding capability rather than opening a risk acceptance, since an incomplete report is a testing gap rather than a known risk somebody can weigh.
 
 ### AI-6.2: Model Card Review
 
@@ -3318,9 +3318,9 @@ Certify with conditions is a real disposition and not a softened rejection, cove
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SA-5 (partial) mapping. The generated sections need the least attention and the authored ones need the most, because the metrics are emitted from artifacts the pipeline holds while intended use, out-of-scope use, and limitations are prose somebody wrote and are the only sections with an incentive to be vague. A limitations section that says the model may occasionally produce incorrect results has disclosed nothing, and the reviewable standard is whether a reader could tell from it which situations to stop trusting the model in.
+**Supplemental Guidance:** This activity carries the outcome's SA-5 (partial) mapping. The generated sections need the least attention and the authored ones need the most. The metrics are emitted from artifacts the pipeline holds, while intended use, out-of-scope use, and limitations are prose somebody wrote and are the only sections with an incentive to be vague. A limitations section that says the model may occasionally produce incorrect results has disclosed nothing. The reviewable standard is whether a reader could tell from it which situations to stop trusting the model in.
 
-Drift between the card and the model is the other failure to look for, since a card carried forward from a prior version reads as complete and describes something else, which is why the review is against this candidate's own evidence rather than against the previous card's approved text.
+Drift between the card and the model is the other failure to look for, since a card carried forward from a prior version reads as complete and describes something else. That is why the review is against this candidate's own evidence rather than against the previous card's approved text.
 
 #### AI-6.2.2: Model Card Sign-Off for Deployment Gate
 
@@ -3340,9 +3340,9 @@ Drift between the card and the model is the other failure to look for, since a c
 
 **Time Estimation:** Immediate (less than one sprint)
 
-**Supplemental Guidance:** This activity carries the acceptance dimension of the outcome's SA-5 (partial) mapping. Binding the acceptance to the version rather than to the card file is what keeps the record meaningful, because a card edited after sign-off is a different document under the same name and only the version binding makes the substitution visible.
+**Supplemental Guidance:** This activity carries the acceptance dimension of the outcome's SA-5 (partial) mapping. Binding the acceptance to the version rather than to the card file keeps the record meaningful, because a card edited after sign-off is a different document under the same name and only the version binding makes the substitution visible.
 
-Where the card is accepted with a caveat the caveat becomes a condition on the registration record rather than an annotation in the review, so the constraint reaches the people who deploy the model instead of resting in the file that certified it. Publication into disconnected environments is Model Card Generation's obligation and is not repeated here, though a sign-off recorded for a version whose card never reaches the enclave it was fielded in is a gap this activity is well placed to notice.
+Where the card is accepted with a caveat, the caveat becomes a condition on the registration record rather than an annotation in the review. As a result, the constraint reaches the people who deploy the model instead of resting in the file that certified it. Publication into disconnected environments is Model Card Generation's obligation and is not repeated here. Having said that, this activity is well placed to notice the gap of a sign-off recorded for a version whose card never reaches the enclave it was fielded in.
 
 ### AI-6.3: Red-Team Findings Sign-Off
 
@@ -3384,9 +3384,9 @@ Where the card is accepted with a caveat the caveat becomes a condition on the r
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SA-11(5) (partial) mapping and is not tagged Automate for the reason the framework excludes human-led assessment work generally. Model findings are the ones most likely to be closed on an assertion, because a fine-tune, a preference update, or a guardrail rule removes no code path and produces nothing an engineer can point at the way a patched function can be pointed at, so the verification asks for the variant retest Red Team Finding Remediation Tracking and Validation is supposed to have run and treats its absence as an open finding.
+**Supplemental Guidance:** This activity carries the outcome's SA-11(5) (partial) mapping and is not tagged Automate for the reason the framework excludes human-led assessment work generally. Model findings are the ones most likely to be closed on an assertion. A fine-tune, a preference update, or a guardrail rule removes no code path and produces nothing an engineer can point at the way a patched function can be pointed at. Thus, the verification asks for the variant retest Red Team Finding Remediation Tracking and Validation is supposed to have run and treats its absence as an open finding.
 
-Findings inherited from a prior exercise are checked on the same terms rather than assumed closed, since a model that has since been retrained is not the model the earlier closure was validated against. Where a finding is closed by compensating control at the serving layer rather than by a change to the model, the verification establishes what that control was measured to block, which is the input the residual-risk decision needs and is exactly what a closure record omits when it names only the control.
+Findings inherited from a prior exercise are checked on the same terms rather than assumed closed, since a model that has since been retrained is not the model the earlier closure was validated against. Some findings are closed by compensating control at the serving layer rather than by a change to the model. For those, the verification establishes what that control was measured to block, which is the input the residual-risk decision needs and exactly what a closure record omits when it names only the control.
 
 #### AI-6.3.2: Red-Team Sign-Off and Residual-Risk Acceptance
 
@@ -3406,9 +3406,9 @@ Findings inherited from a prior exercise are checked on the same terms rather th
 
 **Time Estimation:** Immediate (less than one sprint)
 
-**Supplemental Guidance:** Acceptance is per finding rather than per exercise, because a single decision covering everything still open reads as a decision about a number and none of the people relying on it can tell afterwards what was actually agreed to. The accepting authority is the PMO ISSE or above under the program's delegation and is never the team whose model is blocked, on the same footing the Application domain's threshold-override workflow set.
+**Supplemental Guidance:** Acceptance is per finding rather than per exercise. A single decision covering everything still open reads as a decision about a number, and none of the people relying on it can tell afterwards what was actually agreed to. The accepting authority is the PMO ISSE or above under the program's delegation and is never the team whose model is blocked, on the same footing the Application domain's threshold-override workflow set.
 
-An acceptance carries an expiration and is re-decided at the next certification rather than inherited by the next model version, which matters more here than for application findings, since a retrained model may have lost the property the compensating control was tuned against. Findings accepted with a remediation intent still open a POA&M item through the Manage pillar, so the acceptance records that the program will field the model in the meantime rather than that the finding is finished.
+An acceptance carries an expiration and is re-decided at the next certification rather than inherited by the next model version. That matters more here than for application findings, since a retrained model may have lost the property the compensating control was tuned against. Findings accepted with a remediation intent still open a POA&M item through the Manage pillar, so the acceptance records that the program will field the model in the meantime rather than that the finding is finished.
 
 ### AI-6.4: Risk Acceptance and Approval Log
 
@@ -3450,7 +3450,7 @@ An acceptance carries an expiration and is re-decided at the next certification 
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's RA-7 (partial) mapping. The routing rule is what makes the log worth keeping, because an acceptance granted by whoever was available is a decision the program cannot defend later, and the delegation has to name a threshold at which the decision leaves the PMO ISSE and reaches the AO rather than leaving that judgment to the moment.
+**Supplemental Guidance:** This activity carries the outcome's RA-7 (partial) mapping. The routing rule is what makes the log worth keeping, because an acceptance granted by whoever was available is a decision the program cannot defend later. Thus, the delegation has to name a threshold at which the decision leaves the PMO ISSE and reaches the AO rather than leaving that judgment to the moment.
 
 Entries reference the gate finding that produced them rather than restating it, on the pattern Architecture Risk Register Maintenance established, so a re-tested finding updates one record instead of leaving two accounts to diverge. An entry with no expiration is not an entry, since an acceptance that never comes up for review is indistinguishable from a control the program quietly decided not to implement.
 
@@ -3472,9 +3472,9 @@ Entries reference the gate finding that produced them rather than restating it, 
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's AU-12 (partial) mapping and is tagged Automate because the events are emitted by the system holding the log rather than transcribed by whoever maintains it. Extensions are the event class that matters most and the one a live view will never show, because a risk accepted for thirty days and extended eleven times reads in the log exactly like a risk accepted for a year, and only the event record distinguishes a program that keeps re-deciding from one that decided once.
+**Supplemental Guidance:** This activity carries the outcome's AU-12 (partial) mapping and is tagged Automate because the system holding the log emits the events rather than whoever maintains it transcribing them. Extensions are the event class that matters most and the one a live view will never show. A risk accepted for thirty days and extended eleven times reads in the log exactly like a risk accepted for a year, and only the event record distinguishes a program that keeps re-deciding from one that decided once.
 
-The destination is the program's existing log pipeline rather than a second store, so retention, protection, and search are inherited on the terms Approval/Review Event Capture and Immutable Logging set rather than rebuilt for this event class. In a disconnected enclave the events are held inside the boundary and reconciled on the program's established transfer cadence, which makes reconciliation frequency the constraint rather than reachability.
+The destination is the program's existing log pipeline rather than a second store. Thus, retention, protection, and search are inherited on the terms Approval/Review Event Capture and Immutable Logging set rather than rebuilt for this event class. In a disconnected enclave, the events are held inside the boundary and reconciled on the program's established transfer cadence, which makes reconciliation frequency the constraint rather than reachability.
 
 ### AI-6.5: Deployment Risk Threshold Evaluation
 
@@ -3517,9 +3517,9 @@ The destination is the program's existing log pipeline rather than a second stor
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the outcome's RA-3 (partial) mapping. Normalization is harder here than for an application release, because the inputs are not severities on a common scale at all: an attacker advantage over chance, an accuracy retained under a perturbation budget, a jailbreak success rate, and a count of open red team findings are four different kinds of quantity, and a model that adds them has produced a number that moves with which suite ran rather than with how risky the candidate is.
+**Supplemental Guidance:** This activity carries the outcome's RA-3 (partial) mapping. Normalization is harder here than for an application release, because the inputs are not severities on a common scale at all. An attacker advantage over chance, an accuracy retained under a perturbation budget, a jailbreak success rate, and a count of open red team findings are four different kinds of quantity. A model that adds them has produced a number that moves with which suite ran rather than with how risky the candidate is.
 
-The weights are a mission judgment rather than a technical one and follow the consequence framing the robustness and privacy baselines already established, so a privacy-attack result on a model trained on controlled information and an out-of-distribution result on a model driving a physical process dominate the score by design rather than by accident. Where a suite is not applicable to a candidate the model has to distinguish not applicable from passed, since a scheme that scores a missing input as zero rewards the candidate that was never tested. The cadence is event-driven because the scheme changes when the suite set, the mission, or the AO's expectations change rather than on a calendar.
+The weights are a mission judgment rather than a technical one, and they follow the consequence framing the robustness and privacy baselines already established. Thus, a privacy-attack result on a model trained on controlled information and an out-of-distribution result on a model driving a physical process dominate the score by design rather than by accident. Where a suite is not applicable to a candidate, the model has to distinguish not applicable from passed, since a scheme that scores a missing input as zero rewards the candidate that was never tested. The cadence is event-driven because the scheme changes when the suite set, the mission, or the AO's expectations change rather than on a calendar.
 
 #### AI-6.5.2: Automated Go/No-Go Gate Enforcement
 
@@ -3539,9 +3539,9 @@ The weights are a mission judgment rather than a technical one and follow the co
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's RA-7 (partial) mapping. An aggregate threshold alone is not a sufficient condition, so the gate also holds a short list of findings that block irrespective of score, and the ones worth naming for a model are a successful injection on a candidate with tool access, a recovered training record from the extraction suite, a robustness result below a threshold tied to a physical process, and an unsigned or unverifiable artifact.
+**Supplemental Guidance:** This activity carries the outcome's RA-7 (partial) mapping. An aggregate threshold alone is not a sufficient condition, so the gate also holds a short list of findings that block irrespective of score. The ones worth naming for a model are a successful injection on a candidate with tool access, a recovered training record from the extraction suite, a robustness result below a threshold tied to a physical process, and an unsigned or unverifiable artifact.
 
-The score, its inputs, and the threshold in force are written with the model version at the moment of promotion, because the certification claim is about what was known then and the same computation run after the next suite refresh will not reproduce it. Promotion is blocked at the registry channel rather than at the serving platform, so a candidate that fails the gate is never reachable by a deployment at all, which is a stronger position than refusing it at deploy time and is available here because the registry is the single path a fielded model takes.
+The score, its inputs, and the threshold in force are written with the model version at the moment of promotion, because the certification claim is about what was known then and the same computation run after the next suite refresh will not reproduce it. Promotion is blocked at the registry channel rather than at the serving platform, so a candidate that fails the gate is never reachable by a deployment at all. That is a stronger position than refusing it at deploy time, and it is available here because the registry is the single path a fielded model takes.
 
 ### AI-6.6: Rollback/Kill-Switch Readiness Check
 
@@ -3585,9 +3585,9 @@ The score, its inputs, and the threshold in force are written with the model ver
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's CP-10(4) (partial) and CP-12 (partial) mappings and is tagged Automate because the drill is executed by the pipeline against every candidate rather than scheduled as an occasional exercise. The dependency set is what the drill exists to catch, on the point Model Version Rollback Capability recorded from the building side: reverting the weights while leaving the current feature transformation, prompt template, or input schema in place produces a configuration nobody validated, and that failure is visible only when the rollback is actually performed.
+**Supplemental Guidance:** This activity carries the outcome's CP-10(4) (partial) and CP-12 (partial) mappings and is tagged Automate because the pipeline executes the drill against every candidate rather than scheduling it as an occasional exercise. The dependency set is what the drill exists to catch, on the point Model Version Rollback Capability recorded from the building side. Reverting the weights while leaving the current feature transformation, prompt template, or input schema in place produces a configuration nobody validated, and that failure is visible only when the rollback is actually performed.
 
-Both invocation paths are exercised, since the manual path is the one that fails in practice, and a switch that turns out to need a platform engineer with production credentials is not a control an operator holds. The reinstatement path out of safe mode is exercised in the same drill, because a kill switch whose recovery is undefined is one an operator will hesitate to use at the moment hesitation costs the most.
+Both invocation paths are exercised, since the manual path is the one that fails in practice, and a switch that turns out to need a platform engineer with production credentials is not a control an operator holds. The reinstatement path out of safe mode is exercised in the same drill, because an operator will hesitate to use a kill switch whose recovery is undefined at the moment hesitation costs the most.
 
 #### AI-6.6.2: Rollback Readiness Sign-Off
 
@@ -3607,9 +3607,9 @@ Both invocation paths are exercised, since the manual path is the one that fails
 
 **Time Estimation:** Immediate (less than one sprint)
 
-**Supplemental Guidance:** A measured time renegotiated after the drill is not a commitment, so a candidate that misses the recovery time is either rejected or fielded under an acceptance recorded through Risk Acceptance and Approval Log, and an adjustment made inside the readiness record is neither.
+**Supplemental Guidance:** A measured time renegotiated after the drill is not a commitment. Thus, a candidate that misses the recovery time is either rejected or fielded under an acceptance recorded through Risk Acceptance and Approval Log, and an adjustment made inside the readiness record is neither.
 
-The measurement is reported against the committed time rather than against the previous candidate's result, because a rollback that has grown steadily slower across versions stays inside a trend and outside the commitment until someone compares it to the number the program actually promised. Where the drill ran in a representative environment rather than the fielded one, the sign-off records that substitution, since an air-gapped or control-system deployment is precisely where the difference between the two is largest.
+The measurement is reported against the committed time rather than against the previous candidate's result. A rollback that has grown steadily slower across versions stays inside a trend and outside the commitment until someone compares it to the number the program actually promised. Where the drill ran in a representative environment rather than the fielded one, the sign-off records that substitution, since an air-gapped or control-system deployment is precisely where the difference between the two is largest.
 
 ### AI-6.7: Model Registration and Inventory Logging
 
@@ -3651,9 +3651,9 @@ The measurement is reported against the committed time rather than against the p
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's CM-8(1) (partial) mapping and is tagged Automate because the record is written by the gate from values it already holds rather than requested from the team that trained the model. The lineage fields are what make the inventory usable under time pressure, since the question asked during an incident is which fielded models were trained on a corpus now known to be contaminated or on a base model now known to be compromised, and only the training run and dataset version links answer it; Dataset Lineage and Version Control and Experiment Tracking and Reproducibility are the sources those fields point at rather than duplicate.
+**Supplemental Guidance:** This activity carries the outcome's CM-8(1) (partial) mapping and is tagged Automate because the gate writes the record from values it already holds rather than requesting them from the team that trained the model. The lineage fields are what make the inventory usable under time pressure. During an incident, the question is which fielded models were trained on a corpus now known to be contaminated or on a base model now known to be compromised, and only the training run and dataset version links answer it. Those fields point at Dataset Lineage and Version Control and Experiment Tracking and Reproducibility as their sources rather than duplicating them.
 
-The certified serving configuration is recorded alongside the artifact digest because a model fielded with a different system prompt, tool set, or feature transformation than the one it was certified with is a different system, and an inventory naming only the weights cannot show that.
+The certified serving configuration is recorded alongside the artifact digest, because a model fielded with a different system prompt, tool set, or feature transformation than the one it was certified with is a different system, and an inventory naming only the weights cannot show that.
 
 #### AI-6.7.2: Inventory Record Enrichment
 
@@ -3673,9 +3673,9 @@ The certified serving configuration is recorded alongside the artifact digest be
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** Classification is recorded on two axes for a model where an application needs only one, because a model trained on controlled information and serving unclassified inference requests carries the handling requirements of its corpus into every environment it is fielded in, and a single classification field forces a choice that loses one of the two facts. The owner is the accountable model owner rather than the platform team operating the serving infrastructure, since the decision to retrain, restrict, or retire a model is a mission decision and the record has to point at whoever can make it.
+**Supplemental Guidance:** Classification is recorded on two axes for a model, where an application needs only one. A model trained on controlled information and serving unclassified inference requests carries the handling requirements of its corpus into every environment it is fielded in, and a single classification field forces a choice that loses one of the two facts. The owner is the accountable model owner rather than the platform team operating the serving infrastructure, since the decision to retrain, restrict, or retire a model is a mission decision and the record has to point at whoever can make it.
 
-The vendor value resolves to the entry the model's architecture, vendor, or pretrained checkpoint was vetted against in Model Architecture/Vendor Selection Criteria Definition's Approved AI Component Catalog, the same resolve-rather-than-restate pattern the other three fields follow; a model with no catalog entry behind it is a selection-criteria gap surfacing here rather than a field left blank.
+The vendor value resolves to the entry in Model Architecture/Vendor Selection Criteria Definition's Approved AI Component Catalog that the model's architecture, vendor, or pretrained checkpoint was vetted against. That is the same resolve-rather-than-restate pattern the other three fields follow. A model with no catalog entry behind it is a selection-criteria gap surfacing here rather than a field left blank.
 
 Criticality is set from the mission dependency the program has already documented rather than from the owning team's estimate, on the reasoning the Application domain's equivalent recorded, and it drives the kill-switch and rollback expectations as directly as it drives incident prioritization. The cadence is event-driven because ownership, criticality, and classification change on reassignment, mission change, or a change in what data the model handles rather than on a schedule.
 
@@ -3717,9 +3717,9 @@ Criticality is set from the mission dependency the program has already documente
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SA-15 (partial) mapping, the published catalog being the standard artifact the control's tool-options element asks for, on the same basis the sibling Approved AI Component Catalog's own catalog activity carries its outcome's SA-15 claim. Trade-offs are written per technique because they are not interchangeable: a quantization scheme that costs little accuracy on one architecture can cost a great deal on another, and a pruning ratio safe for a classification head can be unsafe for a generative one.
+**Supplemental Guidance:** This activity carries the outcome's SA-15 (partial) mapping, since the published catalog is the standard artifact the control's tool-options element asks for. The sibling Approved AI Component Catalog's own catalog activity carries its outcome's SA-15 claim on the same basis. Trade-offs are written per technique because they are not interchangeable. For example, a quantization scheme that costs little accuracy on one architecture can cost a great deal on another, and a pruning ratio safe for a classification head can be unsafe for a generative one.
 
-Linking the catalog from the model intake SOP is what puts it in front of the team performing the optimization rather than the team that will discover the gap during an audit, and the annual review with its red-team and research triggers is what keeps an approved technique from remaining approved after the security literature has moved past it. Changes to the list are communicated to ML engineering staff through the Manage pillar's Policy and Awareness capability's Role-Based Specialized Training, the same arrangement this domain's own Approved AI Component Catalog uses for its request-process training.
+Linking the catalog from the model intake SOP puts it in front of the team performing the optimization rather than the team that will discover the gap during an audit. The annual review with its red-team and research triggers keeps an approved technique from remaining approved after the security literature has moved past it. Changes to the list are communicated to ML engineering staff through the Manage pillar's Policy and Awareness capability's Role-Based Specialized Training, the same arrangement this domain's own Approved AI Component Catalog uses for its request-process training.
 
 #### AI-6.8.2: Optimization Material-Change Classification and Re-Certification
 
@@ -3739,9 +3739,9 @@ Linking the catalog from the model intake SOP is what puts it in front of the te
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries no independent citation, stating a classification rather than performing a technical control; the technical controls it routes the optimized artifact toward each carry their own citation already.
+**Supplemental Guidance:** This activity carries no independent citation, since it states a classification rather than performing a technical control, and the technical controls it routes the optimized artifact toward each carry their own citation already.
 
-The failure mode this activity exists to prevent is procedural rather than technical: a team applies an approved technique correctly, produces a smaller and faster artifact, and swaps it into the serving path as a deployment optimization because nothing told them it was a model change, and the artifact never sees the gates its predecessor passed through.
+The failure mode this activity exists to prevent is procedural rather than technical. A team applies an approved technique correctly, produces a smaller and faster artifact, and swaps it into the serving path as a deployment optimization because nothing told them it was a model change. As a result, the artifact never sees the gates its predecessor passed through.
 
 #### AI-6.8.3: Optimization Security and Behavioral Regression Assessment
 
@@ -3761,9 +3761,9 @@ The failure mode this activity exists to prevent is procedural rather than techn
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries no independent citation, orchestrating three existing suites against a population, the optimized artifact, none of them currently names as a trigger. Comparing against the pre-optimization baseline rather than against a generic pass threshold is the substantive design decision, since a quantized model can pass every absolute robustness threshold the program set while having moved substantially from the specific behavior the certification gate signed off on.
+**Supplemental Guidance:** This activity carries no independent citation, since it orchestrates three existing suites against a population that none of them currently names as a trigger, namely the optimized artifact. The substantive design decision is comparing against the pre-optimization baseline rather than against a generic pass threshold. A quantized model can pass every absolute robustness threshold the program set while having moved substantially from the specific behavior the certification gate signed off on.
 
-Where a regression is found and cannot be remediated, the disposition is the sibling capability's Risk Acceptance and Approval Log rather than a decision made inside this checklist, the same boundary Deployment Risk Threshold Evaluation already draws between measuring a candidate and accepting what it measures.
+Where a regression is found and cannot be remediated, the disposition is the sibling capability's Risk Acceptance and Approval Log rather than a decision made inside this checklist. Deployment Risk Threshold Evaluation already draws the same boundary between measuring a candidate and accepting what it measures.
 
 #### AI-6.8.4: Optimization Event Registry Documentation
 
@@ -3783,9 +3783,9 @@ Where a regression is found and cannot be remediated, the disposition is the sib
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries no independent citation, extending the record the sibling Model Registration and Inventory Logging already writes rather than standing up a second one, the same pattern this domain's Model Decommissioning and Disposal applies to a retired model's disposal inventory and its own System Prompt Governance applies to a governed prompt's version history.
+**Supplemental Guidance:** This activity carries no independent citation, since it extends the record the sibling Model Registration and Inventory Logging already writes rather than standing up a second one. This domain's Model Decommissioning and Disposal applies the same pattern to a retired model's disposal inventory, and its own System Prompt Governance applies it to a governed prompt's version history.
 
-An optimization history with no evaluator, no rationale, and no approval record is a change log rather than a governance artifact, and the three fields matter for the same reason a change-control record does anywhere else in this framework: the question an auditor asks is not only what changed but who decided it should.
+An optimization history with no evaluator, no rationale, and no approval record is a change log rather than a governance artifact. The three fields matter for the same reason a change-control record does anywhere else in this framework, since the question an auditor asks is not only what changed but who decided it should.
 
 ## AI-7: Continuous Training
 
@@ -3833,7 +3833,7 @@ Continuous Training governs what happens after a model is fielded, when producti
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's RA-5 (partial) mapping and is tagged Automate because the assessment fires from the schedule rather than from a request an engineer files. The cadence is the control here: a retraining pipeline presents no commit or build event to hang a scan on, so a program that inherits its training pipeline's change-triggered scanning and adjusts nothing else is scanning a pipeline nobody is committing to.
+**Supplemental Guidance:** This activity carries the outcome's RA-5 (partial) mapping and is tagged Automate because the assessment fires from the schedule rather than from a request an engineer files. The cadence is the control here. A retraining pipeline presents no commit or build event to hang a scan on, so a program that inherits its training pipeline's change-triggered scanning and adjusts nothing else is scanning a pipeline nobody is committing to.
 
 Components the program did not author are the ones to enumerate deliberately, since a managed orchestrator, a vendor feature store, and a hosted registry all sit in the execution path and none of them appear in a requirements file.
 
@@ -3855,9 +3855,9 @@ Components the program did not author are the ones to enumerate deliberately, si
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SI-2(5) (partial) mapping. Fully automatic installation is defensible on this surface in a way it is not on an endpoint fleet, because a rolled-forward pipeline is exercised against a held-out evaluation set before anything it produces is promoted, so the consequence of a bad update is a failed retraining cycle rather than an outage.
+**Supplemental Guidance:** This activity carries the outcome's SI-2(5) (partial) mapping. Fully automatic installation is defensible on this surface in a way it is not on an endpoint fleet. A rolled-forward pipeline is exercised against a held-out evaluation set before anything it produces is promoted, so the consequence of a bad update is a failed retraining cycle rather than an outage.
 
-The exception to design for is the framework version bump, which changes numerics and therefore obliges the resulting model to be revalidated rather than merely retrained; those updates are routed to the clock Dependency Update/Patch Policy Enforcement governs instead of being installed on sight. Remediation service levels are drawn from the VPMP rather than set here, so this workflow enforces a timetable it does not author.
+The exception to design for is the framework version bump, which changes numerics and therefore obliges the resulting model to be revalidated rather than merely retrained. Those updates are routed to the clock Dependency Update/Patch Policy Enforcement governs instead of being installed on sight. Remediation service levels are drawn from the VPMP rather than set here, so this workflow enforces a timetable it does not author.
 
 ### AI-7.2: Retraining Data Integrity Checks
 
@@ -3901,9 +3901,9 @@ The exception to design for is the framework version bump, which changes numeric
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SI-10 (partial) mapping and is tagged Automate because the check runs as an enforced condition on the retraining ingestion path rather than as a review of a delivered dataset. Silent coercion is the failure worth naming: a pipeline that clips an out-of-range value or maps an unrecognized label onto a default keeps running and teaches the model something nobody chose, which is indistinguishable from an attack and considerably more common than one.
+**Supplemental Guidance:** This activity carries the outcome's SI-10 (partial) mapping and is tagged Automate because the check runs as an enforced condition on the retraining ingestion path rather than as a review of a delivered dataset. Silent coercion is the failure worth naming. A pipeline that clips an out-of-range value or maps an unrecognized label onto a default keeps running and teaches the model something nobody chose, which is indistinguishable from an attack and considerably more common than one.
 
-The schema is versioned with the deployed model rather than with the pipeline, since a record that is valid for the model now in service may be invalid for the one it replaced, and a retraining set spanning a model change will otherwise mix two vocabularies without saying so.
+The schema is versioned with the deployed model rather than with the pipeline, since a record that is valid for the model now in service may be invalid for the one it replaced. Otherwise, a retraining set spanning a model change will mix two vocabularies without saying so.
 
 #### AI-7.2.2: Retraining Data Poisoning Detection
 
@@ -3923,9 +3923,9 @@ The schema is versioned with the deployed model rather than with the pipeline, s
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SI-7(1) (partial) mapping, and its cadence is driven by the close of a retraining window rather than by a calendar. The heading's qualifier is a permanent disambiguation rather than a scope hint: it names the mechanism as content-based, which is what separates this screen from the volume and rate signal Feedback Volume/Rate-Based Skewing Attack Detection watches, and the two are complementary because a campaign spread thinly enough across submitters to sit under a rate threshold can still move the distribution.
+**Supplemental Guidance:** This activity carries the outcome's SI-7(1) (partial) mapping, and its cadence is driven by the close of a retraining window rather than by a calendar. The heading's qualifier is a permanent disambiguation rather than a scope hint. It names the mechanism as content-based, which separates this screen from the volume and rate signal Feedback Volume/Rate-Based Skewing Attack Detection watches. The two are complementary, because a campaign spread thinly enough across submitters to sit under a rate threshold can still move the distribution.
 
-Distributional movement is ambiguous by nature, since genuine drift produces the same signal and is the reason the retraining cycle exists at all, so adjudication pairs this screen with Operations and Continuous Monitoring's drift detection rather than treating every deviation as hostile. It is Level 2 for the reason its Data Engineering counterpart records, the detection being probabilistic and meaningful only against a reference distribution already believed clean.
+Distributional movement is ambiguous by nature, since genuine drift produces the same signal and is the reason the retraining cycle exists at all. Thus, adjudication pairs this screen with Operations and Continuous Monitoring's drift detection rather than treating every deviation as hostile. It is Level 2 for the reason its Data Engineering counterpart records, since the detection is probabilistic and meaningful only against a reference distribution already believed clean.
 
 ### AI-7.3: Secure Model Evaluation Environment
 
@@ -3971,9 +3971,9 @@ Distributional movement is ambiguous by nature, since genuine drift produces the
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SA-3(1) (partial) and SC-39 (partial) mappings, and it is tagged Automate because the environment is stood up and reclaimed by the promotion pipeline rather than requested for each candidate. The economical build reuses the runner machinery Ephemeral, Containerized Training Environments already delivers with a different network and data scope attached, and that is the recommended path rather than a second platform: what has to differ is the egress policy and the mounted partitions, not the provisioning mechanism.
+**Supplemental Guidance:** This activity carries the outcome's SA-3(1) (partial) and SC-39 (partial) mappings, and it is tagged Automate because the promotion pipeline stands up and reclaims the environment rather than having it requested for each candidate. The economical build reuses the runner machinery Ephemeral, Containerized Training Environments already delivers with a different network and data scope attached. That is the recommended path rather than a second platform, since what has to differ is the egress policy and the mounted partitions, not the provisioning mechanism.
 
-Adversarial evaluation is the case that most needs the edge, since the whole point of the exercise is to feed a candidate inputs constructed to make it behave badly, and the environment has to be one where behaving badly is survivable.
+Adversarial evaluation is the case that most needs the edge. The whole point of the exercise is to feed a candidate inputs constructed to make it behave badly, so the environment has to be one where behaving badly is survivable.
 
 #### AI-7.3.2: Evaluation Data Access Scoping
 
@@ -3993,9 +3993,9 @@ Adversarial evaluation is the case that most needs the edge, since the whole poi
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's AC-6 (partial) mapping. The scoping runs in both directions, which is what distinguishes it from Experimentation Data Access Scoping: withholding the raw and full training stores from an evaluation environment is the ordinary least-privilege half, and withholding the evaluation partitions from the training identities is what keeps a promotion metric worth reading.
+**Supplemental Guidance:** This activity carries the outcome's AC-6 (partial) mapping. The scoping runs in both directions, which is what distinguishes it from Experimentation Data Access Scoping. Withholding the raw and full training stores from an evaluation environment is the ordinary least-privilege half, while withholding the evaluation partitions from the training identities is what keeps a promotion metric worth reading.
 
-Retraining makes that second half harder to sustain than it is for a one-time build, because every cycle produces newly labeled data eligible for either partition, and a program without an explicit assignment rule will let its evaluation set migrate into its training set one cycle at a time. Entitlements are issued and revoked through the Identity domain's lifecycle outcomes rather than a mechanism built here, and it is not tagged Automate because the deliverable is scoping configuration on the access control plane rather than a gate that replaces a manual review.
+Retraining makes that second half harder to sustain than it is for a one-time build, because every cycle produces newly labeled data eligible for either partition. A program without an explicit assignment rule will let its evaluation set migrate into its training set one cycle at a time. Entitlements are issued and revoked through the Identity domain's lifecycle outcomes rather than a mechanism built here. It is not tagged Automate because the deliverable is scoping configuration on the access control plane rather than a gate that replaces a manual review.
 
 ### AI-7.4: Continuous Authentication of Feedback/Retraining Data
 
@@ -4040,11 +4040,11 @@ Retraining makes that second half harder to sustain than it is for a one-time bu
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SI-10(5) (partial) mapping and is tagged Automate because the resolution and the refusal happen in the ingestion path rather than in a review of what accumulated. Anonymous feedback is the case to decide explicitly rather than by default, since a public-facing model accepting corrections from anyone has a retraining channel with no accountable submitter, and the three honest dispositions are to authenticate the submitter, to keep the channel but route its contents to human adjudication instead of to a cycle, or to accept the exposure in writing.
+**Supplemental Guidance:** This activity carries the outcome's SI-10(5) (partial) mapping and is tagged Automate because the resolution and the refusal happen in the ingestion path rather than in a review of what accumulated. Anonymous feedback is the case to decide explicitly rather than by default, since a public-facing model accepting corrections from anyone has a retraining channel with no accountable submitter. There are three honest dispositions. The program can authenticate the submitter, keep the channel but route its contents to human adjudication instead of to a cycle, or accept the exposure in writing.
 
-Binding the inference session matters as much as binding the submitter, because a correction that does not name what it corrects cannot be checked against the model output it claims to be about, and that check is the cheapest way to catch fabricated feedback.
+Binding the inference session matters as much as binding the submitter. A correction that does not name what it corrects cannot be checked against the model output it claims to be about, and that check is the cheapest way to catch fabricated feedback.
 
-Where the program trains federatedly, each participating client is a submitter of exactly this kind, contributing model updates rather than records, and is registered and authenticated on the same terms before its update reaches aggregation. A poisoned update can carry a backdoor into the global model without exposing a single training sample for anyone to inspect, so the aggregation step also bounds how much any one participant can move the result, clipping or rejecting outlying updates rather than averaging them in, the update-level counterpart of the per-submitter contribution cap its sibling sets. Where the program does not train federatedly, record that in the AISP so the absence is a decision rather than an oversight.
+Where the program trains federatedly, each participating client is a submitter of exactly this kind, contributing model updates rather than records, and is registered and authenticated on the same terms before its update reaches aggregation. A poisoned update can carry a backdoor into the global model without exposing a single training sample for anyone to inspect. Thus, the aggregation step also bounds how much any one participant can move the result, clipping or rejecting outlying updates rather than averaging them in. That is the update-level counterpart of the per-submitter contribution cap its sibling sets. Where the program does not train federatedly, record that in the AISP so the absence is a decision rather than an oversight.
 
 #### AI-7.4.2: Feedback Volume/Rate-Based Skewing Attack Detection
 
@@ -4064,9 +4064,9 @@ Where the program trains federatedly, each participating client is a submitter o
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SI-4 (partial) mapping and is tagged Automate because the correlation across submitter, rate, and window share is not a judgment an analyst makes by inspection. Influence rather than raw volume is what the threshold has to express: a thousand submissions into a channel receiving a million a day is noise, and fifty into a channel receiving two hundred is control of the cycle, so the alert is written against a submitter's or a cohort's share of the retraining window instead of a fixed count.
+**Supplemental Guidance:** This activity carries the outcome's SI-4 (partial) mapping and is tagged Automate because the correlation across submitter, rate, and window share is not a judgment an analyst makes by inspection. The threshold has to express influence rather than raw volume. A thousand submissions into a channel receiving a million a day is noise, while fifty into a channel receiving two hundred is control of the cycle. Thus, the alert is written against a submitter's or a cohort's share of the retraining window instead of a fixed count.
 
-Distribution across many low-rate identities is the evasion to expect, which is why this activity depends on its sibling: correlating submissions back to a bounded set of registered principals is what makes a coordinated cohort visible, and an unauthenticated channel offers nothing to correlate. A cap on any one submitter's contribution to a single retraining window is the cheap structural mitigation to pair with the detection, and it is set as a recorded program decision rather than left to the alert to catch after the fact.
+Distribution across many low-rate identities is the evasion to expect, which is why this activity depends on its sibling. Correlating submissions back to a bounded set of registered principals is what makes a coordinated cohort visible, and an unauthenticated channel offers nothing to correlate. A cap on any one submitter's contribution to a single retraining window is the cheap structural mitigation to pair with the detection, and it is set as a recorded program decision rather than left to the alert to catch after the fact.
 
 ## AI-8: Model Serving
 
@@ -4140,7 +4140,7 @@ flowchart TB
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SI-4 (partial) mapping and is tagged Automate because the correlation across a caller's query history, input coverage, and response confidence is not an inspection an analyst performs. The confidence and probability values returned alongside a prediction are what make extraction cheap, since a substitute fitted on scored outputs needs orders of magnitude fewer queries than one fitted on labels alone, so trimming the response to what the mission actually consumes is the structural mitigation to decide before building the detector.
+**Supplemental Guidance:** This activity carries the outcome's SI-4 (partial) mapping and is tagged Automate because the correlation across a caller's query history, input coverage, and response confidence is not an inspection an analyst performs. The confidence and probability values returned alongside a prediction are what make extraction cheap, since a substitute fitted on scored outputs needs orders of magnitude fewer queries than one fitted on labels alone. Thus, trimming the response to what the mission actually consumes is the structural mitigation to decide before building the detector.
 
 It is Level 2 because the detection is probabilistic and rests on a legitimate-use baseline the program may not have yet, while the mandatory bound on consumption is held by the sibling outcome's quota enforcement.
 
@@ -4162,9 +4162,9 @@ It is Level 2 because the detection is probabilistic and rests on a legitimate-u
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SI-4(7) (partial) mapping and is tagged Automate because the response executes at the gateway on the detector's signal in place of a triage decision. Graduated response is worth more here than a binary block, because the false positive on this detector is a legitimate high-volume consumer whose service the program has just terminated, and reducing response granularity degrades an extraction campaign far more than it degrades a normal caller.
+**Supplemental Guidance:** This activity carries the outcome's SI-4(7) (partial) mapping and is tagged Automate because the response executes at the gateway on the detector's signal in place of a triage decision. Graduated response is worth more here than a binary block, because the false positive on this detector is a legitimate high-volume consumer whose service the program has just terminated. Reducing response granularity degrades an extraction campaign far more than it degrades a normal caller.
 
-A cumulative per-principal query budget over the model's service life is the cheap structural companion to the detection, since extraction is bounded by total queries answered rather than by their rate, and a campaign slowed to stay under a rate threshold still completes.
+A cumulative per-principal query budget over the model's service life is the cheap structural companion to the detection. Extraction is bounded by total queries answered rather than by their rate, and a campaign slowed to stay under a rate threshold still completes.
 
 ### AI-8.2: API Abuse Protection
 
@@ -4206,9 +4206,9 @@ A cumulative per-principal query budget over the model's service life is the che
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the enforcement dimension of the outcome's SC-5 (partial) mapping. It is not tagged Automate for the reason the Network and Environment domain's WAF Policy Configurations and Custom Rules records, the deliverable being a standing rule-enforcement layer in the request path rather than a gate that displaces a manual review.
+**Supplemental Guidance:** This activity carries the enforcement dimension of the outcome's SC-5 (partial) mapping. It is not tagged Automate for the reason the Network and Environment domain's WAF Policy Configurations and Custom Rules records, since the deliverable is a standing rule-enforcement layer in the request path rather than a gate that displaces a manual review.
 
-Counting per authenticated principal rather than per address is the part that decides whether the limit means anything, since callers behind a shared gateway, a proxy, or a NAT boundary all present one address, and an address-keyed limit either throttles the whole population or exempts every one of them. Token or compute cost rather than request count is the right unit for a generative endpoint, because a single request with a very long context consumes what hundreds of ordinary ones do, and it is event-driven because limits are resized as caller classes and capacity change rather than on a calendar.
+Counting per authenticated principal rather than per address decides whether the limit means anything. Callers behind a shared gateway, a proxy, or a NAT boundary all present one address, so an address-keyed limit either throttles the whole population or exempts every one of them. Token or compute cost rather than request count is the right unit for a generative endpoint, because a single request with a very long context consumes what hundreds of ordinary ones do. It is event-driven because limits are resized as caller classes and capacity change rather than on a calendar.
 
 #### AI-8.2.2: Abusive Client Detection and Blocking
 
@@ -4228,9 +4228,9 @@ Counting per authenticated principal rather than per address is the part that de
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the persistent-abuser dimension of the outcome's SC-5 (partial) mapping and is tagged Automate because the block is applied by the gateway on accumulated enforcement events rather than by an operator reading a report. Evasion is what distinguishes an abuser from a caller who is merely over budget: a client that spreads the same workload across several issued credentials or several regional endpoints is defeating the quota rather than exceeding it, and correlating consumption back to an owning organization instead of to a key is what makes that visible.
+**Supplemental Guidance:** This activity carries the persistent-abuser dimension of the outcome's SC-5 (partial) mapping and is tagged Automate because the gateway applies the block on accumulated enforcement events rather than an operator applying it after reading a report. Evasion is what distinguishes an abuser from a caller who is merely over budget. A client that spreads the same workload across several issued credentials or several regional endpoints is defeating the quota rather than exceeding it, and correlating consumption back to an owning organization instead of to a key makes that visible.
 
-A reinstatement path has to exist and be written down, because the alternative in practice is an engineer removing the block under pressure with no record of why, and the block list is a configuration item the program can be asked to account for.
+A reinstatement path has to exist and be written down, because the alternative in practice is an engineer removing the block under pressure with no record of why. The block list is also a configuration item the program can be asked to account for.
 
 ### AI-8.3: Third-Party/Foundation Model API Dependency Governance
 
@@ -4276,9 +4276,9 @@ A reinstatement path has to exist and be written down, because the alternative i
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SA-9(5) (partial) mapping. Whether the vendor trains on submitted content is the term to settle first and in writing, because a default-on setting turns every prompt into a permanent contribution to a model the program does not control and cannot have anything removed from. Retrieved context is the transmission most often overlooked, since a retrieval-augmented prompt sends document content the classification review never examined as a prompt, which is why the permitted classes are stated against what leaves the boundary rather than against what a user typed.
+**Supplemental Guidance:** This activity carries the outcome's SA-9(5) (partial) mapping. Whether the vendor trains on submitted content is the term to settle first and in writing, because a default-on setting turns every prompt into a permanent contribution to a model the program does not control and cannot have anything removed from. Retrieved context is the transmission most often overlooked, since a retrieval-augmented prompt sends document content the classification review never examined as a prompt. That is why the permitted classes are stated against what leaves the boundary rather than against what a user typed.
 
-Enforcement of the decision belongs to the sibling Inference-Time PII Handling and Output Validation controls and to the Data domain's DLP, and what is owned here is the determination itself, recorded against the DMP's retention and disposition schedule rather than in a separate register.
+Enforcement of the decision belongs to the sibling Inference-Time PII Handling and Output Validation controls and to the Data domain's DLP. What is owned here is the determination itself, recorded against the DMP's retention and disposition schedule rather than in a separate register.
 
 #### AI-8.3.2: Vendor Model API Credential Management and Rotation
 
@@ -4298,9 +4298,9 @@ Enforcement of the decision belongs to the sibling Inference-Time PII Handling a
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's IA-5(6) (partial) and IA-5(7) (partial) mappings and is tagged Automate because the retrieval and the rotation execute against the vault and the vendor's key API rather than through a ticket someone files. The vault, the workload identity federation, and the rotation machinery are the Identity and Data domains' rather than provisioned here, following the deferral Training Credential Secrets Management recorded, and what is owned locally is the serving path's use of them.
+**Supplemental Guidance:** This activity carries the outcome's IA-5(6) (partial) and IA-5(7) (partial) mappings and is tagged Automate because the retrieval and the rotation execute against the vault and the vendor's key API rather than through a ticket someone files. The vault, the workload identity federation, and the rotation machinery belong to the Identity and Data domains rather than being provisioned here, following the deferral Training Credential Secrets Management recorded. What is owned locally is the serving path's use of them.
 
-Vendor key models are the constraint to design around, since many providers issue long-lived keys with no short-lived alternative and no scoping beyond an account, which makes rotation cadence and per-workload key separation the only levers available and makes spend alerting a genuine compromise detector rather than only a budget control.
+Vendor key models are the constraint to design around, since many providers issue long-lived keys with no short-lived alternative and no scoping beyond an account. That makes rotation cadence and per-workload key separation the only levers available, and it makes spend alerting a genuine compromise detector rather than only a budget control.
 
 #### AI-8.3.3: Vendor Security Posture Monitoring
 
@@ -4320,9 +4320,9 @@ Vendor key models are the constraint to design around, since many providers issu
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SA-9 (partial) and SR-6 (partial) mappings. An attestation is evidence about a period that has ended, so the review that matters is of the exceptions and the scope statement rather than of the opinion, and a report whose scope excludes the model-serving product the program actually uses is not evidence about that product.
+**Supplemental Guidance:** This activity carries the outcome's SA-9 (partial) and SR-6 (partial) mappings. An attestation is evidence about a period that has ended, so the review that matters is of the exceptions and the scope statement rather than of the opinion. A report whose scope excludes the model-serving product the program actually uses is not evidence about that product.
 
-Notification timelines deserve to be checked against observed behavior rather than against the contract, because the failure a program actually experiences is learning about a vendor incident from a news article, and that is a finding this review is positioned to raise. It is Level 2 and rises to Level 1 wherever the tailored baseline includes SA-9 for an external service in the authorization boundary, since the monitoring is then the control rather than an improvement on it.
+Notification timelines deserve to be checked against observed behavior rather than against the contract. The failure a program actually experiences is learning about a vendor incident from a news article, and that is a finding this review is positioned to raise. It is Level 2 and rises to Level 1 wherever the tailored baseline includes SA-9 for an external service in the authorization boundary, since the monitoring is then the control rather than an improvement on it.
 
 ### AI-8.4: Retrieval-Augmented Generation (RAG) and Vector Store Security
 
@@ -4368,9 +4368,9 @@ Notification timelines deserve to be checked against observed behavior rather th
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's AC-3 (partial) mapping. Writability is the criterion that decides trust rather than ownership: an internal wiki any employee can edit and a shared drive a partner can deposit into are untrusted sources by this test even though both sit inside the boundary, and treating them as trusted because they are internal is the mistake this classification exists to prevent.
+**Supplemental Guidance:** This activity carries the outcome's AC-3 (partial) mapping. Writability rather than ownership is the criterion that decides trust. By this test, an internal wiki any employee can edit and a shared drive a partner can deposit into are untrusted sources even though both sit inside the boundary, and treating them as trusted because they are internal is the mistake this classification exists to prevent.
 
-Content retrieved from an untrusted source is marked as such through to the prompt so the model and the surrounding guardrails can treat it as data rather than as instruction, which is the design decision that makes the sibling screening tractable. It is event-driven because sources are added and reclassified as the corpus grows rather than on a calendar, and it is not tagged Automate because the deliverable is a documented boundary and its access configuration rather than a check replacing manual review.
+Content retrieved from an untrusted source is marked as such through to the prompt, so the model and the surrounding guardrails can treat it as data rather than as instruction, which is the design decision that makes the sibling screening tractable. It is event-driven because sources are added and reclassified as the corpus grows rather than on a calendar. It is not tagged Automate because the deliverable is a documented boundary and its access configuration rather than a check replacing manual review.
 
 #### AI-8.4.2: Retrieval Corpus Poisoning Detection
 
@@ -4390,9 +4390,9 @@ Content retrieved from an untrusted source is marked as such through to the prom
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SI-7(1) (partial) mapping and is tagged Automate because the screen runs as an enforced condition on the indexing path rather than as a review of a delivered corpus. Retrieval poisoning is cheaper than training poisoning by a wide margin and that is the reason to build this: an adversary needs one document rather than a meaningful share of a corpus, and needs it only to rank highly for the queries that matter rather than to move a decision boundary.
+**Supplemental Guidance:** This activity carries the outcome's SI-7(1) (partial) mapping and is tagged Automate because the screen runs as an enforced condition on the indexing path rather than as a review of a delivered corpus. Retrieval poisoning is cheaper than training poisoning by a wide margin, and that is the reason to build this. An adversary needs one document rather than a meaningful share of a corpus, and needs it only to rank highly for the queries that matter rather than to move a decision boundary.
 
-Documents already in the index deserve rescreening on change, since the ordinary attack is an edit to a page the program indexed years ago rather than a new upload, and the screen runs against the extracted text the chunker actually produces rather than the rendered document, because content hidden from a human reader by styling or layout is exactly what reaches the model.
+Documents already in the index deserve rescreening on change, since the ordinary attack is an edit to a page the program indexed years ago rather than a new upload. The screen runs against the extracted text the chunker actually produces rather than the rendered document, because content hidden from a human reader by styling or layout is exactly what reaches the model.
 
 #### AI-8.4.3: Source-Document-to-Embedding Access Control Preservation
 
@@ -4412,9 +4412,9 @@ Documents already in the index deserve rescreening on change, since the ordinary
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the outcome's AC-16(3) (partial) mapping. The failure it prevents is structural rather than exotic: an indexing job runs with an identity that can read everything, the resulting vectors carry no attributes at all, and the retrieval layer then answers every user out of one flat index, so a principal who could not open a document receives its contents summarized.
+**Supplemental Guidance:** This activity carries the outcome's AC-16(3) (partial) mapping. The failure it prevents is structural rather than exotic. An indexing job runs with an identity that can read everything, the resulting vectors carry no attributes at all, and the retrieval layer then answers every user out of one flat index. As a result, a principal who could not open a document receives its contents summarized.
 
-Filtering before retrieval rather than after is what makes the control real, because a post-filter that discards a chunk the model has already been given has protected nothing, and re-indexing on an access-control change has to be part of the design, since an entitlement revoked in the source system stays in the index until something removes it. Attribute definitions and the policy engine come from the Data domain's ABAC outcome rather than a second scheme, and it is not tagged Automate because the deliverable is attribute propagation and filter configuration in the retrieval path rather than a gate displacing a manual review.
+Filtering before retrieval rather than after is what makes the control real, because a post-filter that discards a chunk the model has already been given has protected nothing. Re-indexing on an access-control change has to be part of the design, since an entitlement revoked in the source system stays in the index until something removes it. Attribute definitions and the policy engine come from the Data domain's ABAC outcome rather than a second scheme. It is not tagged Automate because the deliverable is attribute propagation and filter configuration in the retrieval path rather than a gate displacing a manual review.
 
 #### AI-8.4.4: Embedding Inversion Resistance Testing
 
@@ -4434,11 +4434,11 @@ Filtering before retrieval rather than after is what makes the control real, bec
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries no independent control citation, and the honest reason is that SP 800-53 Rev 5 has nothing addressing whether a derived numeric representation discloses its source: the SA-11 family's enhancements name static analysis, dynamic analysis, penetration testing, threat modeling, manual review, and attack surface review, none of which describes an inversion attack against an index, and CA-8 is held full by the Application domain's Penetration Testing for the system-level exercise this is not part of.
+**Supplemental Guidance:** This activity carries no independent control citation, and the honest reason is that SP 800-53 Rev 5 has nothing addressing whether a derived numeric representation discloses its source. The SA-11 family's enhancements name static analysis, dynamic analysis, penetration testing, threat modeling, manual review, and attack surface review, and none of them describes an inversion attack against an index. CA-8 is held full by the Application domain's Penetration Testing for the system-level exercise, which this is not part of.
 
-The finding it produces is nonetheless what determines whether the vector store has been classified correctly, which is the practical value: an index built from controlled documents is frequently stored and backed up at a lower tier than the documents themselves on the assumption that embeddings are opaque, and this test is the evidence for or against that assumption.
+The finding it produces nonetheless determines whether the vector store has been classified correctly, which is the practical value. An index built from controlled documents is frequently stored and backed up at a lower tier than the documents themselves on the assumption that embeddings are opaque, and this test is the evidence for or against that assumption.
 
-It is tagged Automate for the tool-driven reconstruction runs and Level 3 because the exposure it measures is bounded by the access controls the sibling activities establish, and it is scheduled annually or on a change to the embedding model rather than continuously. The closely related attacks against the model's own weights are held by Validation and Continuous Delivery's Privacy-Attack Testing, and the results of the two are read together.
+It is tagged Automate for the tool-driven reconstruction runs. It is Level 3 because the exposure it measures is bounded by the access controls the sibling activities establish, and it is scheduled annually or on a change to the embedding model rather than continuously. Validation and Continuous Delivery's Privacy-Attack Testing holds the closely related attacks against the model's own weights, and the results of the two are read together.
 
 ### AI-8.5: Input Validation
 
@@ -4479,9 +4479,9 @@ It is tagged Automate for the tool-driven reconstruction runs and Level 3 becaus
 
 **Time Estimation:** Immediate (less than one sprint)
 
-**Supplemental Guidance:** This activity carries the outcome's SI-10 (partial) mapping and is tagged Automate because the check is an enforced condition in the request path rather than a review of what was submitted. Silent coercion is the same failure Retraining Dataset Content Validation names on the training side and it is worse here, because a request padded to the expected shape produces a confident prediction from data the model never saw the real version of, and nothing in the response indicates that.
+**Supplemental Guidance:** This activity carries the outcome's SI-10 (partial) mapping and is tagged Automate because the check is an enforced condition in the request path rather than a review of what was submitted. Silent coercion is the same failure Retraining Dataset Content Validation names on the training side, and it is worse here. A request padded to the expected shape produces a confident prediction from data the model never saw the real version of, and nothing in the response indicates that.
 
-The schema is bound to the model version rather than to the service, since a request valid for the version now serving may be invalid for the one that replaces it, and a rollback that reverts the weights without reverting the schema leaves the endpoint validating against a contract nothing implements.
+The schema is bound to the model version rather than to the service, since a request valid for the version now serving may be invalid for the one that replaces it. A rollback that reverts the weights without reverting the schema leaves the endpoint validating against a contract nothing implements.
 
 #### AI-8.5.2: Adversarial Input Filtering
 
@@ -4501,9 +4501,9 @@ The schema is bound to the model version rather than to the service, since a req
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SI-10 (partial) mapping and is tagged Automate on the same basis as its sibling. It is the structural complement to the sibling's semantic check, catching what is well formed enough to pass a schema and still hostile: a maximum-length context submitted to consume the endpoint's memory, a deeply nested or compressed payload that expands on parse, or a media file whose declared type does not match its contents.
+**Supplemental Guidance:** This activity carries the outcome's SI-10 (partial) mapping and is tagged Automate on the same basis as its sibling. It is the structural complement to the sibling's semantic check, catching what is well formed enough to pass a schema and still hostile. Examples include a maximum-length context submitted to consume the endpoint's memory, a deeply nested or compressed payload that expands on parse, and a media file whose declared type does not match its contents.
 
-The output-token or generation-length ceiling belongs here rather than with the sibling outcome's quota because it bounds what one request may cost rather than what one caller may consume in aggregate, and an endpoint enforcing only the second can still be stalled by a single request. It is deliberately not a robustness control: an adversarial example that is correctly shaped, correctly typed, and within every range is invisible to this filter by construction, and it is Validation and Continuous Delivery's Adversarial Evasion Robustness Testing that measures what the model does with one.
+The output-token or generation-length ceiling belongs here rather than with the sibling outcome's quota, because it bounds what one request may cost rather than what one caller may consume in aggregate, and an endpoint enforcing only the second can still be stalled by a single request. It is deliberately not a robustness control. An adversarial example that is correctly shaped, correctly typed, and within every range is invisible to this filter by construction, and Validation and Continuous Delivery's Adversarial Evasion Robustness Testing measures what the model does with one.
 
 ### AI-8.6: Output Validation
 
@@ -4544,9 +4544,9 @@ The output-token or generation-length ceiling belongs here rather than with the 
 
 **Time Estimation:** Immediate (less than one sprint)
 
-**Supplemental Guidance:** This activity carries the outcome's SI-15 (partial) mapping and is tagged Automate because the check executes in the response path rather than as a review of sampled outputs. Generative endpoints are where this stops being trivial, since a model asked for structured output produces something close to it most of the time and the surrounding code is usually written against the successful case, and a downstream consumer that renders or executes the response without validation is a stored injection path the model has been persuaded to write into.
+**Supplemental Guidance:** This activity carries the outcome's SI-15 (partial) mapping and is tagged Automate because the check executes in the response path rather than as a review of sampled outputs. Generative endpoints are where this stops being trivial. A model asked for structured output produces something close to it most of the time, and the surrounding code is usually written against the successful case. A downstream consumer that renders or executes the response without validation is a stored injection path the model has been persuaded to write into.
 
-Defining the safe default is the substantive part rather than the check itself: refusing, returning a null result, or falling back to a deterministic path are different decisions with different mission consequences, and the choice is recorded with the model's interface contract rather than left to whatever the exception handler happens to do.
+Defining the safe default is the substantive part rather than the check itself. Refusing, returning a null result, or falling back to a deterministic path are different decisions with different mission consequences, so the choice is recorded with the model's interface contract rather than left to whatever the exception handler happens to do.
 
 #### AI-8.6.2: Sensitive-Data Leakage Output Scanning
 
@@ -4566,9 +4566,9 @@ Defining the safe default is the substantive part rather than the check itself: 
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SI-15 (partial) mapping and is tagged Automate because the scan is an enforced condition on the response rather than a sampling review. It runs on the Data domain's DLP detection engine and classification labels rather than a second stack, and the local contribution is the pattern set specific to model output: retrieved context echoed back past the entitlement filter, system prompt and tooling detail recited on request, and long verbatim spans from a controlled corpus, which is the signal that distinguishes regurgitation from generation.
+**Supplemental Guidance:** This activity carries the outcome's SI-15 (partial) mapping and is tagged Automate because the scan is an enforced condition on the response rather than a sampling review. It runs on the Data domain's DLP detection engine and classification labels rather than a second stack. The local contribution is the pattern set specific to model output, namely retrieved context echoed back past the entitlement filter, system prompt and tooling detail recited on request, and long verbatim spans from a controlled corpus. Those long spans are the signal that distinguishes regurgitation from generation.
 
-Marking-based detection is the case that behaves differently from ordinary DLP, since a model can reproduce controlled content without reproducing its markings, so span-similarity checking against the indexed corpora is the mechanism rather than a marking match alone. It is High effort because the false-positive cost lands on the mission rather than on the security team, and a scanner tuned without the mission's own output distribution in front of it blocks legitimate answers until somebody turns it off.
+Marking-based detection is the case that behaves differently from ordinary DLP, since a model can reproduce controlled content without reproducing its markings. Thus, span-similarity checking against the indexed corpora is the mechanism rather than a marking match alone. It is High effort because the false-positive cost lands on the mission rather than on the security team, and a scanner tuned without the mission's own output distribution in front of it blocks legitimate answers until somebody turns it off.
 
 ### AI-8.7: Agentic Tool-Call/Action Output Validation
 
@@ -4614,11 +4614,11 @@ Marking-based detection is the case that behaves differently from ordinary DLP, 
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SI-15 (partial) mapping and is tagged Automate because the check is an enforced condition in the tool-dispatch path rather than a review of a sampled transcript, the same allocation Output Schema/Format Validation uses for the text-response case. Identity's Agent Tool/API Access Scoping already answers whether the agent identity may ever reach the tool class named; what this activity answers is narrower and comes later in the same turn, whether the specific action and the parameters attached to it this call are the ones the task actually declared, which a class-level entitlement check cannot see.
+**Supplemental Guidance:** This activity carries the outcome's SI-15 (partial) mapping and is tagged Automate because the check is an enforced condition in the tool-dispatch path rather than a review of a sampled transcript, the same allocation Output Schema/Format Validation uses for the text-response case. Identity's Agent Tool/API Access Scoping already answers whether the agent identity may ever reach the tool class named. This activity answers a narrower question that comes later in the same turn, namely whether the specific action and the parameters attached to it this call are the ones the task actually declared, which a class-level entitlement check cannot see.
 
-Failing to a defined safe default rather than passing a malformed or out-of-contract directive through matters more here than in the text case, since a nonconforming tool call that reaches the dispatch layer does not render oddly, it executes; the safe default is recorded with the tool's own interface contract rather than left to the calling code's exception path, the same discipline Output Schema/Format Validation applies to its own default.
+Failing to a defined safe default, rather than passing a malformed or out-of-contract directive through, matters more here than in the text case. A nonconforming tool call that reaches the dispatch layer does not render oddly but executes. The safe default is recorded with the tool's own interface contract rather than left to the calling code's exception path, the same discipline Output Schema/Format Validation applies to its own default.
 
-A blocked directive is also the clearest signal an agent's task has drifted or been steered outside its authorized scope, which is why the ISSO alert stands alongside the block rather than trailing it as an afterthought; the alert and the blocked directive itself are written into the record the Detection domain's Agentic AI Tool-Call and Action Logging (Application/API Logging) maintains rather than a separate notification channel this activity stands up on its own.
+A blocked directive is also the clearest signal that an agent's task has drifted or been steered outside its authorized scope, which is why the ISSO alert stands alongside the block rather than trailing it as an afterthought. The alert and the blocked directive itself are written into the record the Detection domain's Agentic AI Tool-Call and Action Logging (Application/API Logging) maintains, rather than into a separate notification channel this activity stands up on its own.
 
 #### AI-8.7.2: Provenance-Gated Escalation to Human Approval
 
@@ -4638,9 +4638,9 @@ A blocked directive is also the clearest signal an agent's task has drifted or b
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the outcome's AC-4 (partial) and AC-3(2) (partial) mappings and is tagged Automate for the tracing and routing decision, though the confirmation itself is the human step Identity's High-Risk Action Human Approval Gate performs and is not what the tag describes. Provenance is the trigger this activity adds and the gate's static high-risk action list does not by itself catch: an action ordinarily judged low-risk, a routine lookup or a routine write, is exactly what a prompt-injection-to-action escalation is built to hide inside, and gating only on the enumerated list would let a compromised turn issue it unexamined.
+**Supplemental Guidance:** This activity carries the outcome's AC-4 (partial) and AC-3(2) (partial) mappings and is tagged Automate for the tracing and routing decision. The confirmation itself is the human step Identity's High-Risk Action Human Approval Gate performs, and it is not what the tag describes. Provenance is the trigger this activity adds, which the gate's static high-risk action list does not catch by itself. An action ordinarily judged low-risk, such as a routine lookup or a routine write, is exactly what a prompt-injection-to-action escalation is built to hide inside, and gating only on the enumerated list would let a compromised turn issue it unexamined.
 
-Tracing has to reach through a multi-step agentic loop rather than only the immediate request, since a tool's own return value re-ingested as later context is as untrusted as a retrieved document; the trust boundary consumed here is the one Retrieval-Augmented Generation (RAG) and Vector Store Security's Retrieval Corpus Access Control and Source Trust Boundary Definition already marks through to the prompt, so this activity reads that marking forward into the dispatch decision rather than re-classifying sources of its own. A directive that clears this activity without a provenance match proceeds to ordinary dispatch under the first activity's validation; one that does not is held for the gate's disposition rather than dispatched provisionally while approval is pending.
+Tracing has to reach through a multi-step agentic loop rather than only the immediate request, since a tool's own return value re-ingested as later context is as untrusted as a retrieved document. The trust boundary consumed here is the one Retrieval-Augmented Generation (RAG) and Vector Store Security's Retrieval Corpus Access Control and Source Trust Boundary Definition already marks through to the prompt. Thus, this activity reads that marking forward into the dispatch decision rather than re-classifying sources of its own. A directive that clears this activity without a provenance match proceeds to ordinary dispatch under the first activity's validation. One that does not is held for the gate's disposition rather than dispatched provisionally while approval is pending.
 
 #### AI-8.7.3: Sandboxed Tool-Call Execution Environment
 
@@ -4660,11 +4660,11 @@ Tracing has to reach through a multi-step agentic loop rather than only the imme
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SC-39 (partial) mapping and is tagged Automate because the sandbox is provisioned and torn down by the platform around each call rather than configured by hand, the same allocation Isolated/Sandboxed Experimentation Compute Provisioning and Ephemeral, Containerized Training Environments use for their own per-job environments. What has to differ from those three siblings is the unit of isolation rather than the mechanism: a research workspace or a training job is isolated for the duration of a session or a run, while a tool call is isolated for the duration of a single dispatched action, torn down and rebuilt on the next one, which keeps a compromised or hung execution from carrying state into the call that follows it.
+**Supplemental Guidance:** This activity carries the outcome's SC-39 (partial) mapping and is tagged Automate because the platform provisions and tears down the sandbox around each call rather than having it configured by hand. Isolated/Sandboxed Experimentation Compute Provisioning and Ephemeral, Containerized Training Environments use the same allocation for their own per-job environments. What has to differ from those siblings is the unit of isolation rather than the mechanism. A research workspace or a training job is isolated for the duration of a session or a run, while a tool call is isolated for the duration of a single dispatched action and torn down and rebuilt on the next one, which keeps a compromised or hung execution from carrying state into the call that follows it.
 
-It is distinct from the two validation activities it sits downstream of: Tool-Call Schema and Parameter Validation Against Action Contract and Provenance-Gated Escalation to Human Approval decide whether and how a call is dispatched, while this activity contains what the call can do once dispatch has already been decided, so a directive that passes both earlier checks is still executed inside a boundary rather than trusted outright. It is also distinct from Agent Tool/API Access Scoping (AI Agent Identities), which decides which tool classes an agent may ever reach at the identity layer; this activity constrains what the executing call itself can touch on the network and filesystem once it is already running, a runtime containment layer beneath that entitlement decision rather than a restatement of it.
+It is distinct from the two validation activities it sits downstream of. Tool-Call Schema and Parameter Validation Against Action Contract and Provenance-Gated Escalation to Human Approval decide whether and how a call is dispatched, while this activity contains what the call can do once dispatch has already been decided. Thus, a directive that passes both earlier checks is still executed inside a boundary rather than trusted outright. It is also distinct from Agent Tool/API Access Scoping (AI Agent Identities), which decides at the identity layer which tool classes an agent may ever reach. This activity constrains what the executing call itself can touch on the network and filesystem once it is already running, which makes it a runtime containment layer beneath that entitlement decision rather than a restatement of it.
 
-Network egress policy and mounted filesystem scope are what have to be defined per tool class rather than left to a generic sandbox default, on the same reasoning Secure Model Evaluation Environment's guidance records for its own egress policy and mounted partitions: a sandbox with no egress restriction contains a compromised process's filesystem access while leaving its network access open, which for a tool call is frequently the more damaging half.
+Network egress policy and mounted filesystem scope have to be defined per tool class rather than left to a generic sandbox default, on the same reasoning Secure Model Evaluation Environment's guidance records for its own egress policy and mounted partitions. A sandbox with no egress restriction contains a compromised process's filesystem access while leaving its network access open, which for a tool call is frequently the more damaging half.
 
 ### AI-8.8: Inference-Time PII Handling
 
@@ -4706,9 +4706,9 @@ Network egress policy and mounted filesystem scope are what have to be defined p
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SI-19 (partial) and SI-19(4) (partial) mappings and is the inference-time half of the applying side of the three-way join, the training-time half being Training Data Privacy Controls' PII Detection and Redaction/Anonymization in Training Data. The heading's qualifier stays because it distinguishes this activity from its sibling by lifecycle point rather than by mechanism, and both would otherwise read as PII handling on the serving path.
+**Supplemental Guidance:** This activity carries the outcome's SI-19 (partial) and SI-19(4) (partial) mappings and is the inference-time half of the applying side of the three-way join. The training-time half is Training Data Privacy Controls' PII Detection and Redaction/Anonymization in Training Data. The heading's qualifier stays because it distinguishes this activity from its sibling by lifecycle point rather than by mechanism, and both would otherwise read as PII handling on the serving path.
 
-Redaction has to happen before the request leaves the boundary rather than before it is logged, which is why the vendor API is named explicitly: a prompt sent to an external model and redacted only on the way into the local log has already been disclosed. Free text is the whole problem here in a way it is not for a structured training corpus, since a caller describes a person in prose rather than filling in a field, and the residual is recorded as accepted risk against the privacy baseline rather than reported as full coverage, the same disposition the Data Engineering half records.
+Redaction has to happen before the request leaves the boundary rather than before it is logged, which is why the vendor API is named explicitly. A prompt sent to an external model and redacted only on the way into the local log has already been disclosed. Free text is the whole problem here in a way it is not for a structured training corpus, since a caller describes a person in prose rather than filling in a field. The residual is recorded as accepted risk against the privacy baseline rather than reported as full coverage, the same disposition the Data Engineering half records.
 
 #### AI-8.8.2: Inference Log PII Minimization/Retention Controls
 
@@ -4728,9 +4728,9 @@ Redaction has to happen before the request leaves the boundary rather than befor
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SI-12(1) (partial) mapping and is tagged Automate because both the field-level minimization and the disposition run as enforced properties of the logging path rather than as periodic cleanup somebody schedules. Full-fidelity prompt and response logging is the default in every serving framework and observability stack in common use, and it is enabled for a legitimate reason, since debugging a model without seeing what it was asked is nearly impossible, which is exactly why the decision has to be made deliberately rather than inherited.
+**Supplemental Guidance:** This activity carries the outcome's SI-12(1) (partial) mapping and is tagged Automate because both the field-level minimization and the disposition run as enforced properties of the logging path rather than as periodic cleanup somebody schedules. Full-fidelity prompt and response logging is the default in every serving framework and observability stack in common use. It is enabled for a legitimate reason, since debugging a model without seeing what it was asked is nearly impossible, which is exactly why the decision has to be made deliberately rather than inherited.
 
-The tension with Continuous Training is real and worth naming: logged inference records are the raw material that capability's feedback path consumes, so the retention decision is taken jointly with it rather than unilaterally, and the honest resolutions are to retain redacted records, to retain full records under a shortened schedule with the access restriction that implies, or to record the exposure. Retention periods are drawn from the DMP rather than set here.
+The tension with Continuous Training is real and worth naming, since logged inference records are the raw material that capability's feedback path consumes. Thus, the retention decision is taken jointly with it rather than unilaterally. The honest resolutions are to retain redacted records, to retain full records under a shortened schedule with the access restriction that implies, or to record the exposure. Retention periods are drawn from the DMP rather than set here.
 
 ### AI-8.9: Content Filtering
 
@@ -4770,9 +4770,9 @@ The tension with Continuous Training is real and worth naming: logged inference 
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SI-15 (partial) mapping and is tagged Automate because the screen is an enforced condition on the request and response path. A general-purpose moderation service tuned for a consumer product is usually the wrong starting point for a mission system, since the categories that matter to a program are frequently mission-specific and the categories a commercial filter enforces frequently block legitimate analytical work, which makes the taxonomy definition the substantive deliverable and the tool selection the easy part.
+**Supplemental Guidance:** This activity carries the outcome's SI-15 (partial) mapping and is tagged Automate because the screen is an enforced condition on the request and response path. A general-purpose moderation service tuned for a consumer product is usually the wrong starting point for a mission system. The categories that matter to a program are frequently mission-specific, while the categories a commercial filter enforces frequently block legitimate analytical work. That makes the taxonomy definition the substantive deliverable and the tool selection the easy part.
 
-Filtering the input as well as the output is what keeps the record useful, because a request that was refused is the evidence of attempted misuse and a system that logs only what it emitted has none of it. It is Level 2 and rises to Level 1 for any system with an open or public-facing natural-language interface, and it applies thinly on a control system for the reason the outcome records.
+Filtering the input as well as the output keeps the record useful, because a request that was refused is the evidence of attempted misuse and a system that logs only what it emitted has none of it. It is Level 2 and rises to Level 1 for any system with an open or public-facing natural-language interface, and it applies thinly on a control system for the reason the outcome records.
 
 #### AI-8.9.2: Filter Bypass/Evasion Testing
 
@@ -4792,9 +4792,9 @@ Filtering the input as well as the output is what keeps the record useful, becau
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries no independent control citation, testing the mechanism its sibling installs rather than establishing one, and it is tagged Automate for the tool-driven test suite rather than for any human-led exercise. The distinction from Validation and Continuous Delivery's Jailbreak Testing is the subject and the moment: that outcome measures the model's own susceptibility before it is certified to field, and this one measures whether the runtime filter in front of the fielded model still holds, which is a different question that has to be re-asked whenever the filter, the model version, or the prompt scaffolding changes.
+**Supplemental Guidance:** This activity carries no independent control citation, since it tests the mechanism its sibling installs rather than establishing one, and it is tagged Automate for the tool-driven test suite rather than for any human-led exercise. The distinction from Validation and Continuous Delivery's Jailbreak Testing is the subject and the moment. That outcome measures the model's own susceptibility before it is certified to field. This one measures whether the runtime filter in front of the fielded model still holds, which is a different question that has to be re-asked whenever the filter, the model version, or the prompt scaffolding changes.
 
-Its cadence is quarterly with an event-driven trigger on any of those three changes, and the corpus is versioned so a regression is distinguishable from a new technique. A filter that is never tested against evasion is measured only by the attacks that were not trying, which is the most common way this control is fielded and the reason it appears as its own activity.
+Its cadence is quarterly with an event-driven trigger on any of those three changes, and the corpus is versioned so a regression is distinguishable from a new technique. A filter that is never tested against evasion is measured only by the attacks that were not trying. That is the most common way this control is fielded and the reason it appears as its own activity.
 
 ### AI-8.10: System Prompt Governance
 
@@ -4836,11 +4836,11 @@ Its cadence is quarterly with an event-driven trigger on any of those three chan
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's CM-2(2) (partial) mapping, version control being what makes the inventory's currency and availability automatic rather than a matter of whether the last editor remembered to update a document. It extends the model record Model Registration and Inventory Logging writes at the certification gate rather than standing up a second inventory, since that record already captures the certified serving configuration's prompt alongside the artifact digest; what this activity adds is the standalone, browsable catalog with author, purpose, and modification history that a digest bound to one certified version does not provide, and the discovery sweep that catches a prompt fielded outside the gate entirely.
+**Supplemental Guidance:** This activity carries the outcome's CM-2(2) (partial) mapping, since version control makes the inventory's currency and availability automatic rather than a matter of whether the last editor remembered to update a document. It extends the model record Model Registration and Inventory Logging writes at the certification gate rather than standing up a second inventory, because that record already captures the certified serving configuration's prompt alongside the artifact digest. What this activity adds is the standalone, browsable catalog with author, purpose, and modification history that a digest bound to one certified version does not provide. It also adds the discovery sweep that catches a prompt fielded outside the gate entirely.
 
-Read access to the repository is broad and write access restricted to the authorized application team, enforced through the mechanisms the Identity domain's Non-Privileged Access Control already fields rather than a parallel permission model built for this one repository.
+Read access to the repository is broad, while write access is restricted to the authorized application team. That restriction is enforced through the mechanisms the Identity domain's Non-Privileged Access Control already fields rather than a parallel permission model built for this one repository.
 
-It is tagged Automate for the version-control mechanism itself; the discovery outreach that seeds the inventory is a one-time and then periodic human process rather than a scan, and is not what earns the tag.
+It is tagged Automate for the version-control mechanism itself. The discovery outreach that seeds the inventory is a one-time and then periodic human process rather than a scan, and it is not what earns the tag.
 
 #### AI-8.10.2: System Prompt Change Control Workflow
 
@@ -4860,9 +4860,9 @@ It is tagged Automate for the version-control mechanism itself; the discovery ou
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's CM-3 (partial) mapping, the review-approve-disapprove-document sequence applied to a system prompt on the same terms Change Approval Workflow applies it to a provisioned asset, with standing oversight and escalation routed to the Manage pillar's Configuration Control Board rather than held here.
+**Supplemental Guidance:** This activity carries the outcome's CM-3 (partial) mapping. It applies the review-approve-disapprove-document sequence to a system prompt on the same terms Change Approval Workflow applies it to a provisioned asset, with standing oversight and escalation routed to the Manage pillar's Configuration Control Board rather than held here.
 
-The emergency path mirrors Emergency Change Process's structure deliberately rather than inventing a second pattern: documented justification at implementation, mandatory retrospective review, and the same after-the-fact routing through this activity's ordinary approval steps once the urgency has passed.
+The emergency path mirrors Emergency Change Process's structure deliberately rather than inventing a second pattern. It requires documented justification at implementation, mandatory retrospective review, and the same after-the-fact routing through this activity's ordinary approval steps once the urgency has passed.
 
 #### AI-8.10.3: System Prompt Security Review and Injection Hardening
 
@@ -4882,11 +4882,11 @@ The emergency path mirrors Emergency Change Process's structure deliberately rat
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's CM-4 (partial) mapping, the security-impact analysis a prompt change gets before it is implemented, applied to what the change could grant or expose rather than to a provisioned asset's blast radius; the hardening requirement is the corrective action that analysis drives where the finding is structural rather than a one-off fix.
+**Supplemental Guidance:** This activity carries the outcome's CM-4 (partial) mapping, which is the security-impact analysis a prompt change gets before it is implemented. Here the analysis is applied to what the change could grant or expose rather than to a provisioned asset's blast radius. The hardening requirement is the corrective action that analysis drives where the finding is structural rather than a one-off fix.
 
-Hardening the prompt's own structure is deliberately not a substitute for Content Filtering's runtime enforcement or Prompt Injection Testing's adversarial measurement, the point Prompt Injection Testing's own guidance already makes about remediation by system prompt alone deserving scepticism: an instruction added to the prompt is defeated by a better-framed instruction in the same context window, which is why this activity is one layer in a defense the outcome's own guidance names as multiple, not the layer that closes the question.
+Hardening the prompt's own structure is deliberately not a substitute for Content Filtering's runtime enforcement or Prompt Injection Testing's adversarial measurement. Prompt Injection Testing's own guidance already makes the point that remediation by system prompt alone deserves scepticism. An instruction added to the prompt is defeated by a better-framed instruction in the same context window, which is why this activity is one layer in a defense the outcome's own guidance names as multiple, not the layer that closes the question.
 
-It is not tagged Automate, the review being a human judgment about what a prompt grants or exposes rather than a parameterized scan, the same basis the framework excludes penetration testing and threat modeling from the discipline.
+It is not tagged Automate, since the review is a human judgment about what a prompt grants or exposes rather than a parameterized scan, which is the same basis on which the framework excludes penetration testing and threat modeling from the discipline.
 
 #### AI-8.10.4: System Prompt Pre-Deployment Testing and Periodic Audit
 
@@ -4906,11 +4906,11 @@ It is not tagged Automate, the review being a human judgment about what a prompt
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the audit and test-before-finalizing dimension of the outcome's CM-3 (partial) mapping, the periodic audit being the same discipline Registry Retention Policy Compliance Reporting applies to the model registry, applied here to the prompt inventory instead.
+**Supplemental Guidance:** This activity carries the audit and test-before-finalizing dimension of the outcome's CM-3 (partial) mapping. The periodic audit is the same discipline Registry Retention Policy Compliance Reporting applies to the model registry, applied here to the prompt inventory instead.
 
-The adversarial suite it invokes is Jailbreak Testing and Prompt Injection Testing, re-run against the specific modified prompt rather than a new corpus built for this outcome, on the reasoning the outcome-level guidance states; a prompt change material enough to alter what the model will do is material enough to re-earn the certification those suites gate.
+The adversarial suite it invokes is Jailbreak Testing and Prompt Injection Testing, re-run against the specific modified prompt rather than a new corpus built for this outcome, on the reasoning the outcome-level guidance states. A prompt change material enough to alter what the model will do is material enough to re-earn the certification those suites gate.
 
-Findings routed to the Manage pillar's AI/ML Governance Review Board are what let a pattern across many individually-approved prompts, a recurring hardening gap, a team that consistently skips review, surface at the level the individual change-control workflow cannot see.
+Routing findings to the Manage pillar's AI/ML Governance Review Board lets a pattern across many individually-approved prompts surface at a level the individual change-control workflow cannot see, such as a recurring hardening gap or a team that consistently skips review.
 
 ### AI-8.11: Model Artifact Encryption and Watermarking
 
@@ -4953,9 +4953,9 @@ Findings routed to the Manage pillar's AI/ML Governance Review Board are what le
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SC-28(1) (partial) mapping. The heading annotation is permanent and records the relationship precisely: the Data domain's Default Data at Rest Encryption supplies the mechanism and the baseline, and what is added here is the requirement that it follow the artifact past the storage tier, which is where model weights differ from ordinary data.
+**Supplemental Guidance:** This activity carries the outcome's SC-28(1) (partial) mapping. The heading annotation is permanent and records the relationship precisely. The Data domain's Default Data at Rest Encryption supplies the mechanism and the baseline, while this activity adds the requirement that it follow the artifact past the storage tier, which is where model weights differ from ordinary data.
 
-The serving node's cache is the copy that usually escapes, because a model server pulls the artifact once and holds it decrypted on local disk for as long as the pod lives, and an inventory of where a given version physically exists is the prerequisite to claiming the control at all. Customer-managed keys are worth insisting on for this artifact class even where the program accepts platform-managed keys elsewhere, and that decision is recorded through the Data domain's Encryption Key Ownership and Control rather than made here. It is not tagged Automate because the deliverable is encryption configuration and scope, following the allocation Training Script and Feature-Engineering IP Protection used.
+The serving node's cache is the copy that usually escapes, because a model server pulls the artifact once and holds it decrypted on local disk for as long as the pod lives. An inventory of where a given version physically exists is the prerequisite to claiming the control at all. Customer-managed keys are worth insisting on for this artifact class even where the program accepts platform-managed keys elsewhere, and that decision is recorded through the Data domain's Encryption Key Ownership and Control rather than made here. It is not tagged Automate because the deliverable is encryption configuration and scope, following the allocation Training Script and Feature-Engineering IP Protection used.
 
 #### AI-8.11.2: Model Watermarking for Provenance/Theft Attribution
 
@@ -4975,11 +4975,11 @@ The serving node's cache is the copy that usually escapes, because a model serve
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries no control citation for the reason the outcome records, and it is Level 3 because it deters and attributes rather than prevents, and because nothing in a tailored baseline will require it. It is worth building where the model is released to a partner, a subcontractor, or a fielded device the program does not physically control, and worth skipping where the artifact never leaves an enclave the program operates.
+**Supplemental Guidance:** This activity carries no control citation for the reason the outcome records. It is Level 3 because it deters and attributes rather than prevents, and because nothing in a tailored baseline will require it. It is worth building where the model is released to a partner, a subcontractor, or a fielded device the program does not physically control, and worth skipping where the artifact never leaves an enclave the program operates.
 
-The mark is useless without the register, since attribution requires knowing which mark went to whom, and that register is maintained alongside the model registry rather than as a separate list. Watermark durability against fine-tuning, quantization, and distillation is the property to test rather than assume, since an adversary who can run the model can usually perturb it, and output-space watermarks in particular survive weight modification but disappear when the output is paraphrased.
+The mark is useless without the register, since attribution requires knowing which mark went to whom, and that register is maintained alongside the model registry rather than as a separate list. Watermark durability against fine-tuning, quantization, and distillation is the property to test rather than assume, since an adversary who can run the model can usually perturb it. Output-space watermarks in particular survive weight modification but disappear when the output is paraphrased.
 
-It is event-driven because a mark is applied at each release rather than on a cadence, and it is not tagged Automate because the deliverable is a marking technique applied at release and a register maintained alongside it rather than a check displacing manual review.
+It is event-driven because a mark is applied at each release rather than on a cadence. It is not tagged Automate because the deliverable is a marking technique applied at release and a register maintained alongside it rather than a check displacing manual review.
 
 ### AI-8.12: On-Device Extraction Resistance
 
@@ -5023,9 +5023,9 @@ It is event-driven because a mark is applied at each release rather than on a ca
 
 **Time Estimation:** Long-term (6+ months)
 
-**Supplemental Guidance:** This activity carries the outcome's SC-39(1) (partial) mapping. Effort is Extensive because it is a hardware and platform decision rather than a configuration one: the enclave has to exist on the target device, the inference runtime has to be portable into it, and accelerator access from inside an enclave is limited or absent on much of the hardware programs actually field, which frequently forces a smaller or quantized model and makes this a design constraint on the model rather than a wrapper around it.
+**Supplemental Guidance:** This activity carries the outcome's SC-39(1) (partial) mapping. Effort is Extensive because it is a hardware and platform decision rather than a configuration one. The enclave has to exist on the target device, and the inference runtime has to be portable into it. Accelerator access from inside an enclave is limited or absent on much of the hardware programs actually field, which frequently forces a smaller or quantized model and makes this a design constraint on the model rather than a wrapper around it.
 
-Sealing the artifact to the hardware is what distinguishes this from encrypting it, since a key held anywhere the host can reach is recoverable by whoever holds the host. Attestation is the part most often skipped and the part that makes the rest meaningful, because an enclave whose measurement nobody checks will happily run a substituted runtime. It is Level 2 rather than Level 1 because it is required only where the deployment is genuinely on uncontrolled hardware, and event-driven because it is settled at platform selection and revisited when the hardware changes.
+Sealing the artifact to the hardware is what distinguishes this from encrypting it, since a key held anywhere the host can reach is recoverable by whoever holds the host. Attestation is the part most often skipped and the part that makes the rest meaningful, because an enclave whose measurement nobody checks will happily run a substituted runtime. It is Level 2 rather than Level 1 because it is required only where the deployment is genuinely on uncontrolled hardware, and it is event-driven because it is settled at platform selection and revisited when the hardware changes.
 
 #### AI-8.12.2: Model Weight Extraction Resistance Validation
 
@@ -5047,7 +5047,7 @@ Sealing the artifact to the hardware is what distinguishes this from encrypting 
 
 **Supplemental Guidance:** This activity validates the mechanism its sibling deploys and carries no independent citation, following the allocation the framework uses wherever a test verifies a control another activity establishes. It is not tagged Automate because the work is human-led laboratory analysis against physical hardware, which the cross-cutting discipline criteria exclude in the same way they exclude penetration testing and red teaming.
 
-The realistic finding is partial rather than binary, since a determined holder with the device on a bench and unlimited time will usually get something, and the useful output is what it cost them and what fraction of the model it yielded, which is what an accountable authority actually needs to weigh against the mission benefit of fielding it. Where the enclave is a vendor's, the program's leverage is the vendor's own published evaluation and certification rather than an independent teardown, and citing that evidence with its scope stated is the honest position rather than implying an assessment the program did not perform. It is annual and re-run on a hardware revision or a change to the model's format.
+The realistic finding is partial rather than binary, since a determined holder with the device on a bench and unlimited time will usually get something. The useful output is what it cost them and what fraction of the model it yielded, which is what an accountable authority actually needs to weigh against the mission benefit of fielding it. Where the enclave is a vendor's, the program's leverage is the vendor's own published evaluation and certification rather than an independent teardown. Citing that evidence with its scope stated is the honest position rather than implying an assessment the program did not perform. It is annual and re-run on a hardware revision or a change to the model's format.
 
 ### AI-8.13: Offline/Air-Gapped Model Integrity Verification
 
@@ -5092,9 +5092,9 @@ The realistic finding is partial rather than binary, since a determined holder w
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SI-7(6) (partial) mapping and is tagged Automate because the package and its manifest are produced by the release pipeline rather than assembled by hand before a transfer. It draws on the ML signing identity Training Artifact Signing's key management activity established rather than provisioning a second one, and it signs the package rather than the weights, since the weights already carry that outcome's signature and re-signing them would assert nothing new.
+**Supplemental Guidance:** This activity carries the outcome's SI-7(6) (partial) mapping and is tagged Automate because the release pipeline produces the package and its manifest rather than someone assembling them by hand before a transfer. It draws on the ML signing identity Training Artifact Signing's key management activity established rather than provisioning a second one. It signs the package rather than the weights, since the weights already carry that outcome's signature and re-signing them would assert nothing new.
 
-The manifest is the control for the reason Artifact Bundle Integrity Verification records, that a digest recomputed at load and compared against a value the loading process itself supplied proves only that a file was read twice, so it is produced at build time and travels signed. Public key material and any revocation state the enclave will need are packaged and transferred through the program's approved import process rather than alongside the artifact as ordinary content, since a key carried in the same untrusted package it is meant to authenticate establishes nothing.
+The manifest is the control for the reason Artifact Bundle Integrity Verification records, since a digest recomputed at load and compared against a value the loading process itself supplied proves only that a file was read twice. Thus, the manifest is produced at build time and travels signed. Public key material and any revocation state the enclave will need are packaged and transferred through the program's approved import process rather than alongside the artifact as ordinary content, because a key carried in the same untrusted package it is meant to authenticate establishes nothing.
 
 #### AI-8.13.2: Air-Gapped Integrity Verification at Load Time
 
@@ -5114,9 +5114,9 @@ The manifest is the control for the reason Artifact Bundle Integrity Verificatio
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SI-7(6) (partial) mapping and is tagged Automate because the verification is an enforced condition in the load path rather than a check an operator performs before starting a service. Refusal has to be the default for the reason every signing outcome in this framework records, and the exception worth designing for is the pinned key's own expiry, since a key that lapses inside an enclave with no route to a renewal service turns a verification control into an outage; the rotation and re-pinning schedule is set as a program decision at import rather than discovered when a load fails.
+**Supplemental Guidance:** This activity carries the outcome's SI-7(6) (partial) mapping and is tagged Automate because the verification is an enforced condition in the load path rather than a check an operator performs before starting a service. Refusal has to be the default for the reason every signing outcome in this framework records. The exception worth designing for is the pinned key's own expiry, since a key that lapses inside an enclave with no route to a renewal service turns a verification control into an outage. Thus, the rotation and re-pinning schedule is set as a program decision at import rather than discovered when a load fails.
 
-Verifying at every load rather than once at import is what closes the interval in which a substituted file in the enclave's local artifact store would go unnoticed, the same reasoning Model Provenance and Integrity Verification applied to its own hash check. What the verification cannot establish is that the package was correct when it was signed, which is why the import process that pins the key is a reviewed decision rather than a file copy.
+Verifying at every load rather than once at import closes the interval in which a substituted file in the enclave's local artifact store would go unnoticed, the same reasoning Model Provenance and Integrity Verification applied to its own hash check. What the verification cannot establish is that the package was correct when it was signed, which is why the import process that pins the key is a reviewed decision rather than a file copy.
 
 ### AI-8.14: Rollback/Kill-Switch Mechanism
 
@@ -5160,11 +5160,11 @@ Verifying at every load rather than once at import is what closes the interval i
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's CP-10(4) (partial) mapping and is tagged Automate because the cutover is executed by the serving platform on a single instruction rather than through a sequence of manual steps. Blue-green or canary serving is the ordinary way to hold the prior version warm and is what makes the recovery time achievable, since a rollback that has to pull, decrypt, and load an artifact takes as long as a deployment and is a rollback only in name.
+**Supplemental Guidance:** This activity carries the outcome's CP-10(4) (partial) mapping and is tagged Automate because the serving platform executes the cutover on a single instruction rather than through a sequence of manual steps. Blue-green or canary serving is the ordinary way to hold the prior version warm, and it is what makes the recovery time achievable, since a rollback that has to pull, decrypt, and load an artifact takes as long as a deployment and is a rollback only in name.
 
-The dependencies around the model are what actually break a rollback: a reverted model paired with the current feature transformation, prompt template, or input schema is a configuration nobody validated, so the rollback unit is the serving configuration as a set rather than the weights alone. The recovery time is a documented program decision derived from the mission consequence of a bad model rather than from what the platform happens to achieve, and the exercise that proves it is held by Certification to Field's readiness check.
+The dependencies around the model are what actually break a rollback. A reverted model paired with the current feature transformation, prompt template, or input schema is a configuration nobody validated, so the rollback unit is the serving configuration as a set rather than the weights alone. The recovery time is a documented program decision derived from the mission consequence of a bad model rather than from what the platform happens to achieve, and Certification to Field's readiness check holds the exercise that proves it.
 
-A rollback path that accepts any earlier version is also a downgrade path, and an adversary who can invoke it can reintroduce a model the program already retired for a security reason. Valid rollback targets are therefore limited to versions whose certification still stands in the authoritative inventory Model Registration and Inventory Logging maintains: a version withdrawn because a vulnerability, a poisoned corpus, or a failed red-team finding was later traced to it is marked as such there, and the serving platform refuses to load it rather than relying on the operator to remember why it was retired.
+A rollback path that accepts any earlier version is also a downgrade path, and an adversary who can invoke it can reintroduce a model the program already retired for a security reason. Valid rollback targets are therefore limited to versions whose certification still stands in the authoritative inventory Model Registration and Inventory Logging maintains. A version withdrawn because a vulnerability, a poisoned corpus, or a failed red-team finding was later traced to it is marked as such there, and the serving platform refuses to load it rather than relying on the operator to remember why it was retired.
 
 #### AI-8.14.2: Kill-Switch Trigger Integration
 
@@ -5184,9 +5184,9 @@ A rollback path that accepts any earlier version is also a downgrade path, and a
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's CP-12 (partial) mapping and is tagged Automate for the monitoring-driven invocation path, though the manual path is deliberately a human decision and is not what the tag describes. Defining the safe mode is the substantive work and it is a mission decision rather than an engineering one: refusing the request, returning a deterministic fallback, or handing the decision to a human operator are different behaviors with different consequences, and a control system frequently cannot take the first, which is where this activity is hardest.
+**Supplemental Guidance:** This activity carries the outcome's CP-12 (partial) mapping and is tagged Automate for the monitoring-driven invocation path, while the manual path is deliberately a human decision and is not what the tag describes. Defining the safe mode is the substantive work, and it is a mission decision rather than an engineering one. Refusing the request, returning a deterministic fallback, or handing the decision to a human operator are different behaviors with different consequences, and a control system frequently cannot take the first, which is where this activity is hardest.
 
-Both paths need to be exercised rather than assumed, because a manual switch that turns out to require a platform engineer with production credentials at three in the morning is not a control an operator holds. The automated triggers are drawn from the conditions Operations and Continuous Monitoring's drift alerting and canary prompt testing already produce rather than defined again here, and the reinstatement path out of safe mode is documented alongside the switch, since a kill switch with no defined way back gets left unused.
+Both paths need to be exercised rather than assumed, because a manual switch that turns out to require a platform engineer with production credentials at three in the morning is not a control an operator holds. The automated triggers are drawn from the conditions Operations and Continuous Monitoring's drift alerting and canary prompt testing already produce rather than defined again here. The reinstatement path out of safe mode is documented alongside the switch, since a kill switch with no defined way back gets left unused.
 
 ## AI-9: Operations and Continuous Monitoring
 
@@ -5232,9 +5232,9 @@ Operations and Continuous Monitoring closes the artificial intelligence domain's
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SI-4 (partial) mapping. Ground truth latency is the constraint that shapes the design, because a label that arrives weeks after the prediction it grades makes accuracy the slowest indicator the program has, and a monitor built on accuracy alone will report a problem long after the model started causing it; the unsupervised measures, output class balance, confidence distribution, and rejection rate, are what make the signal timely and are available immediately.
+**Supplemental Guidance:** This activity carries the outcome's SI-4 (partial) mapping. Ground truth latency is the constraint that shapes the design, because a label that arrives weeks after the prediction it grades makes accuracy the slowest indicator the program has. A monitor built on accuracy alone will report a problem long after the model started causing it. The unsupervised measures, namely output class balance, confidence distribution, and rejection rate, are what make the signal timely, and they are available immediately.
 
-The reference values are read from the artifacts the certification gate preserved rather than recomputed from recent production data, since a baseline that follows the model tracks drift instead of detecting it. Per-segment measurement is worth the extra work, as a model that has degraded badly on one population and improved slightly elsewhere is stable in aggregate and is the case a single number is least able to show.
+The reference values are read from the artifacts the certification gate preserved rather than recomputed from recent production data, since a baseline that follows the model tracks drift instead of detecting it. Per-segment measurement is worth the extra work. A model that has degraded badly on one population and improved slightly elsewhere is stable in aggregate, which is the case a single number is least able to show.
 
 #### AI-9.1.2: Drift Threshold Alerting and Retraining Trigger
 
@@ -5254,9 +5254,9 @@ The reference values are read from the artifacts the certification gate preserve
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the alerting dimension of the outcome's SI-4 (partial) mapping. Persistence belongs in the threshold alongside magnitude, because a single window's excursion on a low-traffic endpoint is ordinary variance and a smaller deviation held for a month is the thing worth acting on, and a threshold expressed only as a magnitude produces the alert volume that gets the monitor muted.
+**Supplemental Guidance:** This activity carries the alerting dimension of the outcome's SI-4 (partial) mapping. Persistence belongs in the threshold alongside magnitude, because a single window's excursion on a low-traffic endpoint is ordinary variance while a smaller deviation held for a month is the thing worth acting on. A threshold expressed only as a magnitude produces the alert volume that gets the monitor muted.
 
-An automatic retraining trigger is not an automatic fielding decision, and the distinction has to be built in rather than assumed: the candidate a triggered cycle produces re-enters Certification to Field on the same terms as any other, since a model promoted because drift was detected has been validated against nothing. A drift excursion that coincides with an abuse finding or a poisoning alert is escalated as a security event rather than closed as a retraining ticket, which is the routing decision to record in advance instead of leaving to whoever reads the alert.
+An automatic retraining trigger is not an automatic fielding decision, and the distinction has to be built in rather than assumed. The candidate a triggered cycle produces re-enters Certification to Field on the same terms as any other, since a model promoted because drift was detected has been validated against nothing. A drift excursion that coincides with an abuse finding or a poisoning alert is escalated as a security event rather than closed as a retraining ticket, which is the routing decision to record in advance instead of leaving to whoever reads the alert.
 
 #### AI-9.1.3: Model Health/Performance Dashboard
 
@@ -5276,9 +5276,9 @@ An automatic retraining trigger is not an automatic fielding decision, and the d
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's CA-7 (partial) mapping, the status reporting element being what turns a set of measurements into a delivered posture. The view spans this capability rather than this outcome, drawing the registry and source-validation status from the two registry outcomes and the input-side movement from Data Drift Detection and Alerting, because a reader asking whether the program's fielded models are healthy is asking one question and will not visit four consoles to answer it.
+**Supplemental Guidance:** This activity carries the outcome's CA-7 (partial) mapping, since the status reporting element is what turns a set of measurements into a delivered posture. The view spans this capability rather than this outcome, drawing the registry and source-validation status from the two registry outcomes and the input-side movement from Data Drift Detection and Alerting. A reader asking whether the program's fielded models are healthy is asking one question and will not visit four consoles to answer it.
 
-Model version is the axis the whole view is keyed to, since a drift trend that silently spans a retraining boundary describes two different models as one and is the most common way this display misleads. Access is scoped rather than open, on the reasoning Dashboard Access and Stakeholder Reporting recorded, and it is Level 2 because the mandatory floor is that drift be detected and acted on, which the sibling activities satisfy without any view at all.
+Model version is the axis the whole view is keyed to, since a drift trend that silently spans a retraining boundary describes two different models as one and is the most common way this display misleads. Access is scoped rather than open, on the reasoning Dashboard Access and Stakeholder Reporting recorded. It is Level 2 because the mandatory floor is that drift be detected and acted on, which the sibling activities satisfy without any view at all.
 
 ### AI-9.2: Data Drift Detection and Alerting
 
@@ -5320,9 +5320,9 @@ Model version is the axis the whole view is keyed to, since a drift trend that s
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SI-4 (partial) mapping. The reference distribution has to be versioned and stored with the model rather than derived from the dataset on demand, because a corpus that has since been extended or resampled is not the distribution this model was fitted to, and the comparison silently becomes meaningless at the first retraining.
+**Supplemental Guidance:** This activity carries the outcome's SI-4 (partial) mapping. The reference distribution has to be versioned and stored with the model rather than derived from the dataset on demand. A corpus that has since been extended or resampled is not the distribution this model was fitted to, so the comparison silently becomes meaningless at the first retraining.
 
-Retaining raw inference inputs to compute the comparison collides directly with the minimization Inference-Time PII Handling enforces, and the resolution is to compute and retain the distributional summary rather than the records behind it, which is also the only version of this monitor that works where the inputs are controlled. Expected seasonality is declared in advance rather than discovered through alerts, since a model whose traffic legitimately shifts every quarter will otherwise train its owners to dismiss the one shift that was not seasonal.
+Retaining raw inference inputs to compute the comparison collides directly with the minimization Inference-Time PII Handling enforces. The resolution is to compute and retain the distributional summary rather than the records behind it, which is also the only version of this monitor that works where the inputs are controlled. Expected seasonality is declared in advance rather than discovered through alerts, since a model whose traffic legitimately shifts every quarter will otherwise train its owners to dismiss the one shift that was not seasonal.
 
 #### AI-9.2.2: Drift Threshold Alerting and Investigation Workflow
 
@@ -5342,9 +5342,9 @@ Retaining raw inference inputs to compute the comparison collides directly with 
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the alerting dimension of the outcome's SI-4 (partial) mapping and is not tagged Automate, because the threshold firing is a property of the sibling monitor while what is built here is the human adjudication the finding requires, which no tool performs. The three dispositions worth separating are a genuine environment shift that calls for retraining, an upstream data pipeline or sensor fault that calls for a fix outside the model entirely, and a manipulation of the input stream that is an incident, and a workflow offering only the first is how the third gets closed as the first.
+**Supplemental Guidance:** This activity carries the alerting dimension of the outcome's SI-4 (partial) mapping and is not tagged Automate. The threshold firing is a property of the sibling monitor, while what is built here is the human adjudication the finding requires, which no tool performs. Three dispositions are worth separating, namely a genuine environment shift that calls for retraining, an upstream data pipeline or sensor fault that calls for a fix outside the model entirely, and a manipulation of the input stream that is an incident. A workflow offering only the first is how the third gets closed as the first.
 
-The disposition that must never be available is recomputing the reference distribution from recent production data to clear the finding, on the same reasoning inventory drift cannot be closed by updating the authorized record. Where the finding concerns a model whose feedback loop retrains it, the adjudication is taken jointly with Continuous Training's feedback channel monitoring, since the same manipulation shows on both surfaces and two separate investigations of one campaign will each conclude it is small.
+The disposition that must never be available is recomputing the reference distribution from recent production data to clear the finding, on the same reasoning that inventory drift cannot be closed by updating the authorized record. Where the finding concerns a model whose feedback loop retrains it, the adjudication is taken jointly with Continuous Training's feedback channel monitoring. The same manipulation shows on both surfaces, and two separate investigations of one campaign will each conclude it is small.
 
 ### AI-9.3: Retraining Pipeline Integrity Verification
 
@@ -5388,9 +5388,9 @@ The disposition that must never be available is recomputing the reference distri
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SI-7(1) (partial) mapping. Enumerating the surface is most of the work and is where the check is usually left incomplete, because the definition file is the obvious part and the schedule, the trigger predicate, the dataset or feature-view the pipeline resolves at run time, and the registry channel it publishes to are each held in the platform's own state and each fully sufficient on their own to change what the next model learns or where it lands.
+**Supplemental Guidance:** This activity carries the outcome's SI-7(1) (partial) mapping. Enumerating the surface is most of the work and is where the check is usually left incomplete. The definition file is the obvious part, while the schedule, the trigger predicate, the dataset or feature-view the pipeline resolves at run time, and the registry channel it publishes to are each held in the platform's own state. Each of these is fully sufficient on its own to change what the next model learns or where it lands.
 
-Checking between cycles and not only at cycle start is the point of the cadence, since a pipeline retraining monthly gives an adversary a month of undetected residence if the only check runs when it fires. The comparison resolves bindings rather than reading their names, as a data-source reference left textually identical while the object it points at was repointed is the change this check exists to catch and the one a textual diff reports as clean.
+Checking between cycles, and not only at cycle start, is the point of the cadence, since a pipeline retraining monthly gives an adversary a month of undetected residence if the only check runs when it fires. The comparison resolves bindings rather than reading their names. A data-source reference left textually identical while the object it points at was repointed is the change this check exists to catch, and it is the one a textual diff reports as clean.
 
 #### AI-9.3.2: Unauthorized Retraining Pipeline Change Detection
 
@@ -5410,9 +5410,9 @@ Checking between cycles and not only at cycle start is the point of the cadence,
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's CM-6(2) (partial) mapping. Suspending the next cycle rather than halting a running one is the proportionate response for this surface, because a retraining run costs real money and hours to reach its current state while the cost of not starting the next one is a delay, and a control that destroys work in progress is a control someone will disable.
+**Supplemental Guidance:** This activity carries the outcome's CM-6(2) (partial) mapping. Suspending the next cycle rather than halting a running one is the proportionate response for this surface. A retraining run costs real money and hours to reach its current state, while the cost of not starting the next one is a delay, and someone will disable a control that destroys work in progress.
 
-The interface the change arrived through is worth recording next to the identity, since a difference introduced through the platform console and one introduced by a deploying service account carry the same evidence and entirely different explanations. Console edits made to unstick a failing cycle are the ordinary source of these findings rather than the exotic case, which makes the alert volume a measurement of how far the reviewed path has been routed around, on the reading Unauthorized Pipeline Modification Detection recorded for the build-side equivalent.
+The interface the change arrived through is worth recording next to the identity, since a difference introduced through the platform console and one introduced by a deploying service account carry the same evidence and entirely different explanations. Console edits made to unstick a failing cycle are the ordinary source of these findings rather than the exotic case. That makes the alert volume a measurement of how far the reviewed path has been routed around, on the reading Unauthorized Pipeline Modification Detection recorded for the build-side equivalent.
 
 ### AI-9.4: Production Abuse Monitoring
 
@@ -5454,9 +5454,9 @@ The interface the change arrived through is worth recording next to the identity
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SI-4(16) (partial) mapping. Keying to the principal rather than to the detector is the whole design, because the caller who sits at eighty percent of the quota, trips the content filter occasionally, and scores just under the extraction threshold is invisible in all three consoles and obvious in one row.
+**Supplemental Guidance:** This activity carries the outcome's SI-4(16) (partial) mapping. Keying to the principal rather than to the detector is the whole design. A caller who sits at eighty percent of the quota, trips the content filter occasionally, and scores just under the extraction threshold is invisible in all three consoles and obvious in one row.
 
-Correlation continues up to the owning organization rather than stopping at the credential, on the point Abusive Client Detection and Blocking recorded, since a campaign distributed across several issued identities is the normal shape of a competent one. Findings are ingested with the detector's own verdict attached and are not re-scored here, as a second opinion computed from a summary of the first is a disagreement the program will eventually have to adjudicate with no additional evidence to do it with.
+Correlation continues up to the owning organization rather than stopping at the credential, on the point Abusive Client Detection and Blocking recorded, since a campaign distributed across several issued identities is the normal shape of a competent one. Findings are ingested with the detector's own verdict attached and are not re-scored here. A second opinion computed from a summary of the first is a disagreement the program will eventually have to adjudicate with no additional evidence to do it with.
 
 #### AI-9.4.2: Abuse Finding Escalation and Response Workflow
 
@@ -5476,9 +5476,9 @@ Correlation continues up to the owning organization rather than stopping at the 
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SI-4(12) (partial) mapping and is not tagged Automate, because the alert itself is emitted by the correlation store its sibling builds while what this activity contributes is the criteria, the routing, and the handoff, none of which a tool decides; this follows Alert Routing and Review Workflow, which carries an automated-notification enhancement on the same footing.
+**Supplemental Guidance:** This activity carries the outcome's SI-4(12) (partial) mapping and is not tagged Automate. The correlation store its sibling builds emits the alert itself, while this activity contributes the criteria, the routing, and the handoff, none of which a tool decides. This follows Alert Routing and Review Workflow, which carries an automated-notification enhancement on the same footing.
 
-The handoff is the deliverable and the evidence is what makes it one, since an escalation naming a principal and a pattern with none of the query history, filter hits, and quota events behind it arrives at the security organization as a request to start the investigation over. Escalation criteria are written in advance and recorded with the program's other documented thresholds, because a finding that escalates when someone feels strongly about it escalates according to who is on shift. The response the escalation triggers is the Operate pillar's and is deliberately not defined here, which is also why this activity ends at the handoff rather than at a disposition.
+The handoff is the deliverable, and the evidence is what makes it one. An escalation naming a principal and a pattern with none of the query history, filter hits, and quota events behind it arrives at the security organization as a request to start the investigation over. Escalation criteria are written in advance and recorded with the program's other documented thresholds, because a finding that escalates when someone feels strongly about it escalates according to who is on shift. The response the escalation triggers is the Operate pillar's and is deliberately not defined here, which is also why this activity ends at the handoff rather than at a disposition.
 
 ### AI-9.5: Canary Prompt Testing
 
@@ -5520,9 +5520,9 @@ The handoff is the deliverable and the evidence is what makes it one, since an e
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SI-6 (partial) mapping. Going through the production request path rather than invoking the model directly is what makes the result meaningful, because most of what can silently break lives in the scaffolding around the weights, the system prompt, the retrieval configuration, the filter chain, and the routing that decides which version answers, and a canary that bypasses all of it verifies the one component least likely to have changed.
+**Supplemental Guidance:** This activity carries the outcome's SI-6 (partial) mapping. Going through the production request path rather than invoking the model directly is what makes the result meaningful. Most of what can silently break lives in the scaffolding around the weights, such as the system prompt, the retrieval configuration, the filter chain, and the routing that decides which version answers. A canary that bypasses all of it verifies the one component least likely to have changed.
 
-The suite covers three classes deliberately: known-answer functional inputs that detect a swapped or degraded model, inputs that must be refused to detect a disabled guardrail, and inputs carrying a recognizable marker to detect a changed retrieval corpus. Canary traffic is tagged so it is excluded from the drift monitors and the retraining corpus, since a recurring fixed input stream is itself a distributional artifact, and the suite is held with the same access restriction as the guardrail configuration, as a caller who can identify the canaries can arrange to answer them correctly.
+The suite covers three classes deliberately. Known-answer functional inputs detect a swapped or degraded model, inputs that must be refused detect a disabled guardrail, and inputs carrying a recognizable marker detect a changed retrieval corpus. Canary traffic is tagged so it is excluded from the drift monitors and the retraining corpus, since a recurring fixed input stream is itself a distributional artifact. The suite is held with the same access restriction as the guardrail configuration, because a caller who can identify the canaries can arrange to answer them correctly.
 
 #### AI-9.5.2: Canary Test Failure Alerting and Rollback Trigger
 
@@ -5542,9 +5542,9 @@ The suite covers three classes deliberately: known-answer functional inputs that
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the alert-and-respond element of the outcome's SI-6 (partial) mapping. A generative model is stochastic, so a single failed canary is a sampling outcome rather than a finding, and the trigger condition is expressed as consecutive or repeated failure of the same canary; expectations are written as behavioral properties, a refusal, a format, an absence of a marker, rather than as exact response text, or the suite fails on ordinary variation and is switched off within a month.
+**Supplemental Guidance:** This activity carries the alert-and-respond element of the outcome's SI-6 (partial) mapping. A generative model is stochastic, so a single failed canary is a sampling outcome rather than a finding, and the trigger condition is expressed as consecutive or repeated failure of the same canary. Expectations are written as behavioral properties, such as a refusal, a format, or an absence of a marker, rather than as exact response text. Otherwise, the suite fails on ordinary variation and is switched off within a month.
 
-The failure classes divide cleanly by response: a refusal canary that now answers is a guardrail failure and trips the rollback, while a functional canary whose accuracy has slipped is a drift signal and routes to the retraining path instead, and a trigger that treats the two alike will roll back a healthy model for aging gracefully. Reaching the rollback and kill switch from an automated trigger is a design decision to settle when that mechanism is built, since a kill switch wired only to a human operator's console cannot be invoked by this activity at all.
+The failure classes divide cleanly by response. A refusal canary that now answers is a guardrail failure and trips the rollback, while a functional canary whose accuracy has slipped is a drift signal and routes to the retraining path instead. A trigger that treats the two alike will roll back a healthy model for aging gracefully. Reaching the rollback and kill switch from an automated trigger is a design decision to settle when that mechanism is built, since this activity cannot invoke a kill switch wired only to a human operator's console at all.
 
 ### AI-9.6: Trusted Model Registry Source Validation
 
@@ -5587,9 +5587,9 @@ The failure classes divide cleanly by response: a refusal canary that now answer
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SR-4 (partial) mapping. Resolution is by digest rather than by model name and version label, since those are mutable strings a serving configuration can be made to carry while the bytes loaded came from elsewhere, and the digest is the only field that ties a running model back to a registry entry the program can account for.
+**Supplemental Guidance:** This activity carries the outcome's SR-4 (partial) mapping. Resolution is by digest rather than by model name and version label, since those are mutable strings a serving configuration can be made to carry while the bytes loaded came from elsewhere. The digest is the only field that ties a running model back to a registry entry the program can account for.
 
-The check reaches the artifact the process actually loaded rather than the reference in the deployment manifest, which is the harder half on managed serving platforms and the half that matters, because a manifest naming the approved registry and a mount overriding the weights path is a configuration that passes every declarative check. Mirrors, pull-through caches, and vendor-hosted model endpoints each need an explicit decision recorded in the approved list rather than a habit, and where the platform supports admission control on model source the enforcement belongs there with this check standing as the assurance that the enforcement is switched on across every namespace.
+The check reaches the artifact the process actually loaded rather than the reference in the deployment manifest. That is the harder half on managed serving platforms and the half that matters, because a manifest naming the approved registry and a mount overriding the weights path is a configuration that passes every declarative check. Mirrors, pull-through caches, and vendor-hosted model endpoints each need an explicit decision recorded in the approved list rather than a habit. Where the platform supports admission control on model source, the enforcement belongs there, with this check standing as the assurance that the enforcement is switched on across every namespace.
 
 #### AI-9.6.2: Non-Trusted Model Source Usage Detection and Alerting
 
@@ -5609,9 +5609,9 @@ The check reaches the artifact the process actually loaded rather than the refer
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's CM-8(3) (partial) mapping. An unresolvable source is the more common finding and the worse one, because a model whose provenance the program cannot reconstruct at all is not a policy exception to be added to a list, it is an artifact of unknown origin serving production traffic.
+**Supplemental Guidance:** This activity carries the outcome's CM-8(3) (partial) mapping. An unresolvable source is the more common finding and the worse one. A model whose provenance the program cannot reconstruct at all is not a policy exception to be added to a list but an artifact of unknown origin serving production traffic.
 
-The deploying identity determines what happens next on the same reading Non-Trusted Registry Usage Detection and Alerting recorded, a build service account naming a broken promotion path and a person with production access naming something else, and the alert routes into the security organization's handling rather than into an engineering queue, since the model has already bypassed every control the program relies on. Suppressing a repeat alert is a request to add that source to the approved list, decided and recorded there rather than in the alerting rule.
+The deploying identity determines what happens next, on the same reading Non-Trusted Registry Usage Detection and Alerting recorded. A build service account names a broken promotion path, while a person with production access names something else. The alert routes into the security organization's handling rather than into an engineering queue, since the model has already bypassed every control the program relies on. Suppressing a repeat alert is a request to add that source to the approved list, decided and recorded there rather than in the alerting rule.
 
 ### AI-9.7: Model Registry Hygiene Report
 
@@ -5653,9 +5653,9 @@ The deploying identity determines what happens next on the same reading Non-Trus
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's CM-8(2) (partial) mapping and the disposal half of its SI-12 (partial) mapping. The check is reference-based before it is age-based, and reachability is computed from what the serving platforms report they have loaded rather than from what the promotion pipeline believes it deployed, since a version still answering somewhere the pipeline has forgotten is the only case where the two answers differ and the only one that matters.
+**Supplemental Guidance:** This activity carries the outcome's CM-8(2) (partial) mapping and the disposal half of its SI-12 (partial) mapping. The check is reference-based before it is age-based. Reachability is computed from what the serving platforms report they have loaded rather than from what the promotion pipeline believes it deployed, since a version still answering somewhere the pipeline has forgotten is the only case where the two answers differ and the only one that matters.
 
-Deleting the artifact does not delete its lineage: the inventory and lineage records that name a removed version are marked rather than dropped, because a training run, an incident timeline, or a contaminated-corpus query that resolves to nothing reads as an absence of history rather than as a deliberate deletion. A model version and the signature, AI-BOM, evaluation report, and model card bound to it are removed as a set, as an attestation whose subject no longer exists is a dangling record somebody will eventually read as evidence.
+Deleting the artifact does not delete its lineage. The inventory and lineage records that name a removed version are marked rather than dropped, because a training run, an incident timeline, or a contaminated-corpus query that resolves to nothing reads as an absence of history rather than as a deliberate deletion. A model version and the signature, AI-BOM, evaluation report, and model card bound to it are removed as a set, because an attestation whose subject no longer exists is a dangling record somebody will eventually read as evidence.
 
 #### AI-9.7.2: Registry Retention Policy Compliance Reporting
 
@@ -5675,9 +5675,9 @@ Deleting the artifact does not delete its lineage: the inventory and lineage rec
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's CM-2(3) (partial) mapping, the rollback-depth column being what the enhancement is actually about. The minimum depth is set from the rollback and kill-switch expectations the certification gate signs off on rather than chosen as a registry setting, since the number that matters is how many certified versions back an operator can reach under pressure and it is a program commitment rather than a storage preference.
+**Supplemental Guidance:** This activity carries the outcome's CM-2(3) (partial) mapping, since the rollback-depth column is what the enhancement is actually about. The minimum depth is set from the rollback and kill-switch expectations the certification gate signs off on rather than chosen as a registry setting. The number that matters is how many certified versions back an operator can reach under pressure, and it is a program commitment rather than a storage preference.
 
-Retention windows for models are decided per model family rather than globally, because a monthly retrained recommender and an annually revalidated model driving a physical process have nothing in common in how far back a useful version lies. Reporting removals alongside remaining contents is what makes the report a control, as the failure mode of this outcome is deleting something still depended on and it is silent unless the report names it.
+Retention windows for models are decided per model family rather than globally, because a monthly retrained recommender and an annually revalidated model driving a physical process have nothing in common in how far back a useful version lies. Reporting removals alongside remaining contents is what makes the report a control. The failure mode of this outcome is deleting something still depended on, and it is silent unless the report names it.
 
 ### AI-9.8: Model Decommissioning and Disposal
 
@@ -5722,7 +5722,7 @@ Retention windows for models are decided per model family rather than globally, 
 
 **Supplemental Guidance:** This activity carries the disposal-decision element of the outcome's SR-12 (partial) mapping. The method-by-classification structure mirrors the Data domain's Media Sanitization and Destruction Procedures rather than inventing a parallel scheme, since a model's weights are ordinarily held on the same media classes that outcome already governs.
 
-The vendor coordination requirement is written against the Manage pillar's Third-Party and Supply Chain Governance capability's Contract Security Requirements rather than as a new contracting mechanism, naming deletion confirmation and evidence retention as terms that capability's contracting activity carries into the agreement rather than a clause this policy negotiates on its own.
+The vendor coordination requirement is written against the Manage pillar's Third-Party and Supply Chain Governance capability's Contract Security Requirements rather than as a new contracting mechanism. It names deletion confirmation and evidence retention as terms that capability's contracting activity carries into the agreement, rather than a clause this policy negotiates on its own.
 
 #### AI-9.8.2: Per-Model Disposal Asset Inventory
 
@@ -5742,9 +5742,9 @@ The vendor coordination requirement is written against the Manage pillar's Third
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity extends the record the Artificial Intelligence domain's Model Registration and Inventory Logging writes at the certification gate rather than standing up a second inventory, adding the disposal-relevant asset list to the ownership, criticality, and classification fields that outcome already attaches; it carries no independent citation, the underlying CM-8 (partial) inventory obligation remaining that outcome's.
+**Supplemental Guidance:** This activity extends the record the Artificial Intelligence domain's Model Registration and Inventory Logging writes at the certification gate rather than standing up a second inventory. It adds the disposal-relevant asset list to the ownership, criticality, and classification fields that outcome already attaches. It carries no independent citation, since the underlying CM-8 (partial) inventory obligation remains that outcome's.
 
-A model whose disposal inventory was never populated is discovered incomplete at exactly the moment completeness matters most, during the decommission event itself, which is why the field is reviewed on the same annual cadence as the rest of the record rather than assembled retroactively.
+A model whose disposal inventory was never populated is discovered incomplete at exactly the moment completeness matters most, during the decommission event itself. That is why the field is reviewed on the same annual cadence as the rest of the record rather than assembled retroactively.
 
 #### AI-9.8.3: Model Decommissioning Execution and Verified Completion Record
 
@@ -5764,11 +5764,11 @@ A model whose disposal inventory was never populated is discovered incomplete at
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the verification and closure element of the outcome's SR-12 (partial) mapping, and it is where the mechanisms the outcome's own guidance names are actually invoked: Media Sanitization and Destruction Procedures against the weights and media, Resource Decommissioning Governance against the serving infrastructure, and Key Lifecycle Automation and Secrets and Credentials Protection against the model's keys and service credentials, each triggered against the specific assets the sibling Per-Model Disposal Asset Inventory activity named rather than a general sweep.
+**Supplemental Guidance:** This activity carries the verification and closure element of the outcome's SR-12 (partial) mapping, and it is where the mechanisms the outcome's own guidance names are actually invoked. Media Sanitization and Destruction Procedures is invoked against the weights and media, and Resource Decommissioning Governance against the serving infrastructure. Key Lifecycle Automation and Secrets and Credentials Protection are invoked against the model's keys and service credentials. Each is triggered against the specific assets the sibling Per-Model Disposal Asset Inventory activity named rather than a general sweep.
 
-Verification by scan rather than by a checklist marked complete is the same discipline Media Sanitization and Destruction Procedures already requires of a sanitization action, applied here at the model level: a residual checkpoint in an unindexed bucket or a service credential still active in the identity platform is what the scan and the key-management review each exist to catch.
+Verification by scan rather than by a checklist marked complete is the same discipline Media Sanitization and Destruction Procedures already requires of a sanitization action, applied here at the model level. A residual checkpoint in an unindexed bucket or a service credential still active in the identity platform is what the scan and the key-management review each exist to catch.
 
-The signed completion record is this outcome's evidentiary artifact, and the registry status change is what the sibling Model Registry Hygiene Report's reachability check then reads to confirm no deployment still references a version its own record shows decommissioned.
+The signed completion record is this outcome's evidentiary artifact. The sibling Model Registry Hygiene Report's reachability check then reads the registry status change to confirm no deployment still references a version its own record shows decommissioned.
 
 ## AI-10: AI/ML Security Planning
 
@@ -5811,7 +5811,7 @@ AI/ML Security Planning consolidates the secure-development determinations produ
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity is where the determinations produced across Scoping, Requirements, and Design; Development and Continuous Integration; Certification to Field; and Operations and Continuous Monitoring are captured, including AI-Specific Threat Taxonomy Adoption, Approved AI Component Catalog, Misconfiguration Policy Baseline and Gating, and Risk Scoring Model Definition among others; it is authored once those determinations exist and depends on them rather than defining them from scratch. It carries no independent NIST Control Mapping claim of its own, the outcome's SA-15 (partial) periodic-review claim resting on AISP Periodic Review and Revision instead. Its One-Time issuance is thereafter kept current by AISP Periodic Review and Revision.
+**Supplemental Guidance:** This activity is where the determinations produced across four capabilities are captured, namely Scoping, Requirements, and Design, then Development and Continuous Integration, Certification to Field, and Operations and Continuous Monitoring. These include AI-Specific Threat Taxonomy Adoption, Approved AI Component Catalog, Misconfiguration Policy Baseline and Gating, and Risk Scoring Model Definition among others. It is authored once those determinations exist and depends on them rather than defining them from scratch. It carries no independent NIST Control Mapping claim of its own, since the outcome's SA-15 (partial) periodic-review claim rests on AISP Periodic Review and Revision instead. Its One-Time issuance is thereafter kept current by AISP Periodic Review and Revision.
 
 #### AI-10.1.2: AISP Review and Approval
 
@@ -5831,7 +5831,7 @@ AI/ML Security Planning consolidates the secure-development determinations produ
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries no independent NIST Control Mapping claim beyond the outcome's. Approval matters here for the same reason it does for the sibling Application domain's Application Security Plan: an approved AISP describes the program's approved-component criteria, robustness thresholds, and disposal policy in one place, and is therefore a document whose distribution and modification rights are worth fixing deliberately at approval rather than left implicit.
+**Supplemental Guidance:** This activity carries no independent NIST Control Mapping claim beyond the outcome's. Approval matters here for the same reason it does for the sibling Application domain's Application Security Plan. An approved AISP describes the program's approved-component criteria, robustness thresholds, and disposal policy in one place, so it is a document whose distribution and modification rights are worth fixing deliberately at approval rather than left implicit.
 
 #### AI-10.1.3: AISP Periodic Review and Revision
 
@@ -5851,5 +5851,5 @@ AI/ML Security Planning consolidates the secure-development determinations produ
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SA-15 (partial) periodic-review claim: reviewing the complete documented development process, standards, and tools as one package on a fixed cadence is what consolidating them into a single plan makes possible, a review no individual originating outcome performs on its own determination alone. It supersedes the One-Time issuance produced by AISP Development and Authoring, keeping the plan current as the determinations it consolidates across the domain's capabilities change over time.
+**Supplemental Guidance:** This activity carries the outcome's SA-15 (partial) periodic-review claim. Consolidating the complete documented development process, standards, and tools into a single plan makes it possible to review them as one package on a fixed cadence, which no individual originating outcome performs on its own determination alone. It supersedes the One-Time issuance produced by AISP Development and Authoring, keeping the plan current as the determinations it consolidates across the domain's capabilities change over time.
 

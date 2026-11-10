@@ -52,7 +52,7 @@ Security Governance Structure is where the program's authority is constituted ra
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** The distinction that pays downstream is the one between a standard and a procedure: a standard states a mandatory value the program is assessed against, whereas a procedure states the steps a person follows, and programs that blur the two bury assessable requirements inside step lists no assessor reads.
+**Supplemental Guidance:** The distinction that pays off downstream is the one between a standard and a procedure. A standard states a mandatory value the program is assessed against, whereas a procedure states the steps a person follows. Programs that blur the two bury assessable requirements inside step lists no assessor reads.
 
 Machine-enforceable policy is out of scope here and belongs to Policy and Awareness's Policy-as-Code Implementation for Machine-Enforceable Policies Where Applicable, which encodes decisions this structure holds rather than restructuring it.
 
@@ -74,9 +74,9 @@ Machine-enforceable policy is out of scope here and belongs to Policy and Awaren
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity is what the outcome's family-level policy claims actually rest on, since a policy nobody has traced to a control family satisfies that family only by assertion. The mapping runs in the opposite direction from the framework's own NIST Control Mapping field: that field starts at an outcome and names the controls it addresses, while this one starts at the AO-tailored control set and asks which policy covers each family, so a family with no policy behind it surfaces as a gap rather than staying invisible.
+**Supplemental Guidance:** This activity is what the outcome's family-level policy claims actually rest on, since a policy nobody has traced to a control family satisfies that family only by assertion. The mapping runs in the opposite direction from the framework's own NIST Control Mapping field. That field starts at an outcome and names the controls it addresses. This one starts at the AO-tailored control set and asks which policy covers each family, so a family with no policy behind it surfaces as a gap rather than staying invisible.
 
-Its Event-Driven cadence is deliberate, the mapping being re-run when the AO retailors the control set or applies an overlay rather than on a calendar.
+Its Event-Driven cadence is deliberate, since the mapping is re-run when the AO retailors the control set or applies an overlay rather than on a calendar.
 
 #### GV-1.1.3: Policy Taxonomy and Scope/Applicability Definition
 
@@ -96,7 +96,7 @@ Its Event-Driven cadence is deliberate, the mapping being re-run when the AO ret
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** Applicability statements are where a program's least conventional environments are either covered or quietly lost: one written around the enterprise IT estate leaves the control-system enclave and the air-gapped enclave governed by nothing, which is why both populations are named explicitly rather than left to a general clause.
+**Supplemental Guidance:** Applicability statements are where a program's least conventional environments are either covered or quietly lost. A statement written around the enterprise IT estate leaves the control-system enclave and the air-gapped enclave governed by nothing. That is why both populations are named explicitly rather than left to a general clause.
 
 This activity is what makes the breadth recorded in the outcome's Deployment Type and Affected Components real rather than nominal.
 
@@ -138,7 +138,7 @@ This activity is what makes the breadth recorded in the outcome's Deployment Typ
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** A definition earns its place by saying what the role decides, not by restating its title: the question a program has to answer is which of the ISSM and the ISSE signs off on a design change, and no control text settles it.
+**Supplemental Guidance:** A definition earns its place by saying what the role decides, not by restating its title. For example, a program has to answer which of the ISSM and the ISSE signs off on a design change, and no control text settles it.
 
 Roles the PSO owns, personnel and physical security among them, are named here as interfaces so the boundary is explicit, but they are defined by the PSO rather than in this document.
 
@@ -160,7 +160,7 @@ Roles the PSO owns, personnel and physical security among them, are named here a
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** Bind to positions rather than to individuals wherever the program can, since a matrix built on names goes stale the first time someone changes jobs while one built on positions survives it, and the sibling ISSO/ISSM Appointment Letters is where the person currently filling a position is recorded.
+**Supplemental Guidance:** Bind to positions rather than to individuals wherever the program can. A matrix built on names goes stale the first time someone changes jobs, while one built on positions survives it. The sibling ISSO/ISSM Appointment Letters is where the person currently filling a position is recorded.
 
 A cell in which the same party is both responsible and accountable for a security decision is what an assessor looks for, and resolving it at authoring time costs far less than resolving it at assessment time.
 
@@ -182,9 +182,9 @@ A cell in which the same party is both responsible and accountable for a securit
 
 **Time Estimation:** Immediate (less than one sprint)
 
-**Supplemental Guidance:** The review's most useful finding is rarely a corrected name; it is an unowned activity, a responsibility that fell between two positions during a reorganization and stayed invisible until someone read the matrix against the current organization chart.
+**Supplemental Guidance:** The review's most useful finding is rarely a corrected name. Instead, it is an unowned activity, namely a responsibility that fell between two positions during a reorganization and stayed invisible until someone read the matrix against the current organization chart.
 
-A gap that cannot be closed by reassignment, typically because the position no longer exists and has not been refunded, goes to the Risk domain's risk register rather than being left open in the matrix.
+Some gaps cannot be closed by reassignment, typically because the position no longer exists and has not been refunded. Such a gap goes to the Risk domain's risk register rather than being left open in the matrix.
 
 ### GV-1.3: ISSO/ISSM Appointment Letters
 
@@ -222,7 +222,7 @@ A gap that cannot be closed by reassignment, typically because the position no l
 
 **Time Estimation:** Immediate (less than one sprint)
 
-**Supplemental Guidance:** Every letter inherits the template's defects, which makes this worth getting right once: a template that omits the covered boundary produces a file of letters unable to answer which system a given ISSO was appointed over, and that is the question an assessor actually asks.
+**Supplemental Guidance:** Every letter inherits the template's defects, which makes this worth getting right once. A template that omits the covered boundary produces a file of letters unable to answer which system a given ISSO was appointed over, and that is the question an assessor actually asks.
 
 The appointee's own signature line is not decorative, since a letter the appointee never signed records an intent rather than an acceptance.
 
@@ -246,7 +246,7 @@ The appointee's own signature line is not decorative, since a letter the appoint
 
 **Supplemental Guidance:** This activity carries the conferral half of the outcome's PM-2 (partial) mapping, and the register is what makes the appointments assessable as a set rather than as a drawer of individual documents.
 
-Reconcile it against the sibling Role Assignment and RACI/Responsibility-Matrix Documentation output rather than maintaining two independent lists of who holds what: the two disagreeing is the common failure, and the register governs on the question of who currently holds a role.
+Reconcile it against the sibling Role Assignment and RACI/Responsibility-Matrix Documentation output rather than maintaining two independent lists of who holds what. The two disagreeing is the common failure, and the register governs on the question of who currently holds a role.
 
 #### GV-1.3.3: Appointment Letter Renewal/Update on Personnel Change
 
@@ -266,7 +266,7 @@ Reconcile it against the sibling Role Assignment and RACI/Responsibility-Matrix 
 
 **Time Estimation:** Immediate (less than one sprint)
 
-**Supplemental Guidance:** Termination matters as much as issuance and is the half programs skip: a lapsed letter left in force means the register asserts an accountability nobody holds.
+**Supplemental Guidance:** Termination matters as much as issuance and is the half programs skip. A lapsed letter left in force means the register asserts an accountability nobody holds.
 
 That is why a departure is worth wiring to this activity through the same personnel trigger the Identity domain's Deprovisioning-on-Termination Automation runs on, rather than discovering it at the next periodic review. Where a role would otherwise sit vacant, issue an interim appointment instead of leaving the position unfilled on paper.
 
@@ -310,7 +310,7 @@ That is why a departure is worth wiring to this activity through the same person
 
 **Supplemental Guidance:** Membership is stated by position on the same reasoning the sibling responsibility matrix records for role assignment.
 
-The charter's most load-bearing clause is the one stating what the committee cannot decide: a body that appears to hold authority the AO actually retains will produce decisions that later have to be unwound, and naming the reserved authorities explicitly costs one paragraph.
+The charter's most load-bearing clause is the one stating what the committee cannot decide. A body that appears to hold authority the AO actually retains will produce decisions that later have to be unwound, while naming the reserved authorities explicitly costs one paragraph.
 
 #### GV-1.4.2: Meeting Cadence and Decision-Authority Definition
 
@@ -332,7 +332,7 @@ The charter's most load-bearing clause is the one stating what the committee can
 
 **Supplemental Guidance:** This activity carries the substance of the outcome's PM-29 (partial) mapping, since what makes a body a risk executive function rather than a status meeting is a defined authority to decide.
 
-Its thresholds align to the Risk domain's Tolerance-to-Acceptance-Authority Tier Alignment rather than establishing a second, competing set, and where the two would disagree the risk tolerance statement governs. An escalation path that works between meetings is what keeps the cadence from becoming the program's critical path.
+Its thresholds align to the Risk domain's Tolerance-to-Acceptance-Authority Tier Alignment rather than establishing a second, competing set. Where the two would disagree, the risk tolerance statement governs. An escalation path that works between meetings is what keeps the cadence from becoming the program's critical path.
 
 #### GV-1.4.3: Governance Decision/Action Item Tracking
 
@@ -352,9 +352,9 @@ Its thresholds align to the Risk domain's Tolerance-to-Acceptance-Authority Tier
 
 **Time Estimation:** Immediate (less than one sprint)
 
-**Supplemental Guidance:** A decision that was made but never written down is indistinguishable at assessment time from a decision that was never made, and this record is what lets an ISSE point at the authority behind an architecture choice years after the meeting.
+**Supplemental Guidance:** A decision that was made but never written down is indistinguishable at assessment time from a decision that was never made. This record is what lets an ISSE point at the authority behind an architecture choice years after the meeting.
 
-Items that resolve into accepted risk are handed to the Risk domain's Risk Acceptance Documentation and Expiration Tracking rather than carried in the committee's log indefinitely, so that an acceptance inherits an expiration date instead of becoming permanent by inattention.
+Items that resolve into accepted risk are handed to the Risk domain's Risk Acceptance Documentation and Expiration Tracking rather than carried in the committee's log indefinitely. As a result, an acceptance inherits an expiration date instead of becoming permanent by inattention.
 
 #### GV-1.4.4: Security Program Metrics/Posture Dashboard for Leadership Reporting
 
@@ -374,11 +374,11 @@ Items that resolve into accepted risk are handed to the Risk domain's Risk Accep
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** It is tagged Visualize as a dashboard that surfaces program posture in a consumable form, and it carries the outcome's PM-6 (partial) mapping, the measures of performance being what it develops, monitors, and reports.
+**Supplemental Guidance:** It is tagged Visualize as a dashboard that surfaces program posture in a consumable form. It carries the outcome's PM-6 (partial) mapping, since the measures of performance are what it develops, monitors, and reports.
 
-It aggregates rather than calculates: the Risk domain's Enterprise Risk Posture Dashboard, the Compliance domain's Compliance Posture Dashboard, and the sibling AI/ML Governance Review Board's AI/ML Governance Posture Report hold the register-level, control-level, and AI/ML-estate views, and reproducing their arithmetic here would give leadership two answers to the same question, which is the failure a decision-support view can least afford.
+It aggregates rather than calculates. The Risk domain's Enterprise Risk Posture Dashboard, the Compliance domain's Compliance Posture Dashboard, and the sibling AI/ML Governance Review Board's AI/ML Governance Posture Report hold the register-level, control-level, and AI/ML-estate views. Reproducing their arithmetic here would give leadership two answers to the same question, which is the failure a decision-support view can least afford.
 
-It is Level 2 because PM-6's reporting obligation can be met by a periodic written report, with the dashboard form strengthening the committee's ability to decide against current rather than quarter-old figures.
+It is Level 2 because PM-6's reporting obligation can be met by a periodic written report. The dashboard form strengthens the committee's ability to decide against current rather than quarter-old figures.
 
 ### GV-1.5: Configuration Control Board
 
@@ -418,9 +418,9 @@ It is Level 2 because PM-6's reporting obligation can be met by a periodic writt
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** Membership is stated by position rather than by name for the same reason the sibling Steering Committee's charter is, and should include the asset owners and technical leads whose changes the board reviews alongside the ISSM or ISSE, so the body has both the authority and the technical standing to adjudicate what it is shown.
+**Supplemental Guidance:** Membership is stated by position rather than by name for the same reason the sibling Steering Committee's charter is. It should include the asset owners and technical leads whose changes the board reviews alongside the ISSM or ISSE, so the body has both the authority and the technical standing to adjudicate what it is shown.
 
-The escalation threshold is the clause that keeps the board from either rubber-stamping a change with program-wide risk implications or, in the other direction, referring routine changes upward that it has clear authority to decide itself.
+The escalation threshold is the clause that keeps the board from rubber-stamping a change with program-wide risk implications. In the other direction, it also keeps the board from referring routine changes upward that it has clear authority to decide itself.
 
 #### GV-1.5.2: Meeting Cadence and Coordination Scope Definition
 
@@ -440,9 +440,9 @@ The escalation threshold is the clause that keeps the board from either rubber-s
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the substance of the outcome's CM-3 (partial) mapping, since the defined convening frequency is what the control's coordination clause names explicitly. A cadence set without regard to the volume of changes it has to clear becomes the bottleneck the emergency path then absorbs by default, which defeats the purpose of having a standard path at all.
+**Supplemental Guidance:** This activity carries the substance of the outcome's CM-3 (partial) mapping, since the defined convening frequency is what the control's coordination clause names explicitly. A cadence set without regard to the volume of changes it has to clear becomes a bottleneck. The emergency path then absorbs that load by default, which defeats the purpose of having a standard path at all.
 
-Naming which processes route through the board is what keeps the coordination real rather than nominal: a board that meets on schedule but that no asset-scoped process actually reports to is chartered in name only.
+Naming which processes route through the board is what keeps the coordination real rather than nominal. A board that meets on schedule but that no asset-scoped process actually reports to is chartered in name only.
 
 #### GV-1.5.3: Board Decision and Escalation Log
 
@@ -462,9 +462,9 @@ Naming which processes route through the board is what keeps the coordination re
 
 **Time Estimation:** Immediate (less than one sprint)
 
-**Supplemental Guidance:** This log is the board's own oversight record rather than a duplicate of either asset-scoped change log; what it shows is that the coordination clause is being exercised in fact, not only chartered on paper, which is the distinction an assessor is checking for when a CCB is named in a change-control narrative but nothing behind the name is producible.
+**Supplemental Guidance:** This log is the board's own oversight record rather than a duplicate of either asset-scoped change log. It shows that the coordination clause is being exercised in fact, not only chartered on paper. That is the distinction an assessor is checking for when a CCB is named in a change-control narrative but nothing behind the name is producible.
 
-It is Level 2 because the mandatory obligation is carried by the charter and cadence activities; this log strengthens the evidence behind them rather than gating ATO on its own.
+It is Level 2 because the mandatory obligation is carried by the charter and cadence activities. This log strengthens the evidence behind them rather than gating ATO on its own.
 
 ### GV-1.6: Zero Trust Maturity Assessment and Roadmap
 
@@ -503,9 +503,9 @@ It is Level 2 because the mandatory obligation is carried by the charter and cad
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** A rating sourced from the outcomes the program has actually implemented is defensible and one sourced from a workshop is not, so each pillar score should name the outcomes standing behind it.
+**Supplemental Guidance:** A rating sourced from the outcomes the program has actually implemented is defensible, while one sourced from a workshop is not. Therefore, each pillar score should name the outcomes standing behind it.
 
-Ratings covering the isolated enclaves are recorded with the scoped deviation the outcome's guidance describes rather than scored against a capability the environment structurally cannot host, which keeps a legitimate architectural constraint from reading as neglect.
+Ratings covering the isolated enclaves are recorded with the scoped deviation the outcome's guidance describes, rather than scored against a capability the environment structurally cannot host. This keeps a legitimate architectural constraint from reading as neglect.
 
 #### GV-1.6.2: Target-Level Gap Identification and Roadmap Development
 
@@ -525,7 +525,7 @@ Ratings covering the isolated enclaves are recorded with the scoped deviation th
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** Express each gap as a named Protect or Operate pillar outcome that is missing or only partly implemented rather than as a score to be raised, so that the roadmap entry and the issue-tracker story it becomes are the same unit of work.
+**Supplemental Guidance:** Express each gap as a named Protect or Operate pillar outcome that is missing or only partly implemented rather than as a score to be raised. That way, the roadmap entry and the issue-tracker story it becomes are the same unit of work.
 
 A gap whose closure requires funding the program does not hold goes to the Risk domain's risk register as recorded exposure with a review date, rather than sitting on the roadmap as perpetually unstarted.
 
@@ -547,7 +547,7 @@ A gap whose closure requires funding the program does not hold goes to the Risk 
 
 **Time Estimation:** Immediate (less than one sprint)
 
-**Supplemental Guidance:** Reassessment is what separates a roadmap from a one-time briefing slide: the target level itself moves as DoW guidance is revised, and a roadmap measured only against its original target will report success against a standard that no longer applies.
+**Supplemental Guidance:** Reassessment is what separates a roadmap from a one-time briefing slide. The target level itself moves as DoW guidance is revised, and a roadmap measured only against its original target will report success against a standard that no longer applies.
 
 Progress is reported to the sibling Security Governance and Steering Committee through its posture dashboard rather than through a separate reporting line into leadership.
 
@@ -594,7 +594,7 @@ Policy and Awareness puts the governance structure into circulation and keeps it
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** The template is what makes the workflow cheap to run: a drafting process that leaves structure to the author produces a policy set in which no two documents state their scope, their applicability, or their enforcement consequence the same way, and an assessor reads all of them.
+**Supplemental Guidance:** The template is what makes the workflow cheap to run. A drafting process that leaves structure to the author produces a policy set in which no two documents state their scope, their applicability, or their enforcement consequence the same way, and an assessor reads all of them.
 
 Draft against the tier definitions the sibling capability's Policy Framework Structure Definition fixes rather than deciding at authoring time whether a document is a policy, a standard, or a procedure.
 
@@ -616,9 +616,9 @@ Draft against the tier definitions the sibling capability's Policy Framework Str
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the review-and-update half of the outcome's PM-1 (partial) mapping, and it is the half an assessor tests directly by asking when a named policy was last reviewed and by whom.
+**Supplemental Guidance:** This activity carries the review-and-update half of the outcome's PM-1 (partial) mapping. It is the half an assessor tests directly by asking when a named policy was last reviewed and by whom.
 
-The event triggers matter more than the calendar: a boundary change, a re-categorization, an AO retailoring of the control set, or a serious incident each invalidate policy content faster than an annual cycle will catch it, so name those triggers explicitly rather than relying on the anniversary.
+The event triggers matter more than the calendar. A boundary change, a re-categorization, an AO retailoring of the control set, or a serious incident each invalidate policy content faster than an annual cycle will catch it. Therefore, name those triggers explicitly rather than relying on the anniversary.
 
 Approval runs to the authority the sibling capability's structure definition assigns to that tier rather than to whoever is available to sign.
 
@@ -642,9 +642,9 @@ Approval runs to the authority the sibling capability's structure definition ass
 
 **Supplemental Guidance:** Two versions of the same requirement in force at once is the failure this prevents, and it is more common than an absent policy because retirement is nobody's deliverable.
 
-Withdrawal has to reach the places users actually read, the shared drives and wiki pages a superseded copy tends to survive on, rather than only the authoritative repository.
+Withdrawal has to reach the places users actually read, such as the shared drives and wiki pages a superseded copy tends to survive on, rather than only the authoritative repository.
 
-Retaining the archived version is what later lets the program show which rule was in force on the date an event occurred, which is the question an investigation or an adverse action turns on.
+Retaining the archived version is what later lets the program show which rule was in force on the date an event occurred. That is the question an investigation or an adverse action turns on.
 
 #### GV-2.1.4: Policy Publication and Version Control
 
@@ -664,9 +664,9 @@ Retaining the archived version is what later lets the program show which rule wa
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the protection half of the outcome's PM-1 (partial) mapping, the control requiring the plan be protected from unauthorized disclosure and modification, which is a question of who may publish rather than of who may read.
+**Supplemental Guidance:** This activity carries the protection half of the outcome's PM-1 (partial) mapping. The control requires the plan be protected from unauthorized disclosure and modification, which is a question of who may publish rather than of who may read.
 
-Reachability is the design constraint an enterprise repository usually fails: a policy published only to a network an isolated enclave or a control-system operator cannot reach binds a population with no way to read it, so each enclave needs its own distribution path and a means of showing that the copy it holds is current.
+Reachability is the design constraint an enterprise repository usually fails. A policy published only to a network an isolated enclave or a control-system operator cannot reach binds a population with no way to read it. Thus, each enclave needs its own distribution path and a means of showing that the copy it holds is current.
 
 #### GV-2.1.5: Policy-as-Code Implementation for Machine-Enforceable Policies Where Applicable
 
@@ -688,11 +688,11 @@ Reachability is the design constraint an enterprise repository usually fails: a 
 
 **Supplemental Guidance:** Policy-as-code is a named automation-engineering practice, which is the basis for the Automate discipline here, and it carries no independent control citation for the reason the outcome's guidance sets out.
 
-The sibling capability's Policy Framework Structure Definition records the relationship from the other side, that this activity encodes decisions the policy structure holds rather than restructuring it, so every rule expressed here traces to an approved policy statement rather than originating in the codebase.
+The sibling capability's Policy Framework Structure Definition records the relationship from the other side, namely that this activity encodes decisions the policy structure holds rather than restructuring it. As a result, every rule expressed here traces to an approved policy statement rather than originating in the codebase.
 
-Only a minority of policy is machine-enforceable, and a program that tries to encode judgment-bearing prose produces rules nobody trusts and everybody overrides; scope it to statements with a checkable value.
+Only a minority of policy is machine-enforceable, and a program that tries to encode judgment-bearing prose produces rules nobody trusts and everybody overrides. Scope it to statements with a checkable value.
 
-Applicability is narrower than the outcome's Deployment Type suggests, since a fielded controller offers no policy engine to evaluate the rule, and the machine-enforceable slice of control-system policy is carried instead by the Network and Environment domain's IT/OT Zone and Conduit Segmentation (IEC 62443).
+Applicability is narrower than the outcome's Deployment Type suggests, since a fielded controller offers no policy engine to evaluate the rule. Instead, the machine-enforceable slice of control-system policy is carried by the Network and Environment domain's IT/OT Zone and Conduit Segmentation (IEC 62443).
 
 ### GV-2.2: Policy Exception Management
 
@@ -734,9 +734,9 @@ Applicability is narrower than the outcome's Deployment Type suggests, since a f
 
 **Supplemental Guidance:** Requiring a specific requirement rather than a general area is what keeps the register assessable, since an exception written against the hardening standard as a whole can never be checked for closure.
 
-The approval tiers align to the Risk domain's Tolerance-to-Acceptance-Authority Tier Alignment rather than establishing a competing ladder, and a request whose residual risk exceeds the tolerance that alignment sets goes to Risk Acceptance Process instead of being approved at a lower tier.
+The approval tiers align to the Risk domain's Tolerance-to-Acceptance-Authority Tier Alignment rather than establishing a competing ladder. A request whose residual risk exceeds the tolerance that alignment sets goes to Risk Acceptance Process instead of being approved at a lower tier.
 
-A duration is mandatory on every request: an exception granted with no expiry is a policy change made through the wrong instrument.
+A duration is mandatory on every request, because an exception granted with no expiry is a policy change made through the wrong instrument.
 
 #### GV-2.2.2: Exception Tracking and Expiration Enforcement
 
@@ -782,11 +782,11 @@ An exception renewed more than once is evidence that the requirement, the archit
 
 **Supplemental Guidance:** Cross-Cutting Discipline is None rather than Visualize because what is delivered is a reported determination rather than a view.
 
-Group the report by requirement rather than by requester, since five teams excepted from the same control is a statement about the control, not about the teams, and it is the one finding this report produces that nothing else in the program will.
+Group the report by requirement rather than by requester, since five teams excepted from the same control is a statement about the control, not about the teams. It is also the one finding this report produces that nothing else in the program will.
 
 Feed the aggregate into the sibling capability's Security Program Metrics/Posture Dashboard for Leadership Reporting rather than opening a second reporting line to leadership.
 
-It is Level 2 because the register and its expirations satisfy the mandatory obligation on their own, with the trend report improving the quality of the decisions made against them.
+It is Level 2 because the register and its expirations satisfy the mandatory obligation on their own. The trend report improves the quality of the decisions made against them.
 
 ### GV-2.3: Security Awareness and Training Program
 
@@ -834,7 +834,7 @@ It is Level 2 because the register and its expirations satisfy the mandatory obl
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's AT-2, AT-2(2), AT-2(3), and AT-2(4) claims, and the content dimensions those three enhancements name are what keep it from being an annual click-through.
+**Supplemental Guidance:** This activity carries the outcome's AT-2, AT-2(2), AT-2(3), and AT-2(4) claims. The content dimensions those three enhancements name are what keep it from being an annual click-through.
 
 Refresh the material on the program's cycle and after any incident whose cause a user could plausibly have recognized, since a curriculum that never changes teaches its audience that the obligation is ceremonial.
 
@@ -858,13 +858,13 @@ Delivery into an isolated enclave needs a locally hosted course rather than a li
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's AT-2(1) (full) mapping, previously declined and recorded as a gap.
+**Supplemental Guidance:** This activity carries the outcome's AT-2(1) (full) mapping.
 
-Cross-Cutting Discipline is recorded as None rather than Automate: a phishing-simulation platform may script and deliver the exercise, but what it delivers is a human-crafted pretext assessing human judgment rather than a tool-driven check replacing manual review, the same reasoning this framework applies elsewhere in declining to tag penetration testing and red teaming as Automate, and delivery through a tooled platform does not change the substance being assessed.
+Cross-Cutting Discipline is recorded as None rather than Automate. A phishing-simulation platform may script and deliver the exercise, but what it delivers is a human-crafted pretext assessing human judgment rather than a tool-driven check replacing manual review. This framework applies the same reasoning elsewhere in declining to tag penetration testing and red teaming as Automate, and delivery through a tooled platform does not change the substance being assessed.
 
-Results feed back into Baseline Security Awareness Training's curriculum and into Training Completion Tracking and Enforcement's individual record, so a person who repeatedly fails the exercise receives targeted refresher content rather than being counted alongside a population that passed.
+Results feed back into Baseline Security Awareness Training's curriculum and into Training Completion Tracking and Enforcement's individual record. As a result, a person who repeatedly fails the exercise receives targeted refresher content rather than being counted alongside a population that passed.
 
-It is Level 2 because the baseline literacy curriculum already satisfies AT-2's mandatory obligation on its own; the simulated exercise strengthens the program's evidence that the training actually changes behavior rather than gating ATO by itself.
+It is Level 2 because the baseline literacy curriculum already satisfies AT-2's mandatory obligation on its own. The simulated exercise strengthens the program's evidence that the training actually changes behavior rather than gating ATO by itself.
 
 #### GV-2.3.3: Role-Based Specialized Training
 
@@ -884,11 +884,11 @@ It is Level 2 because the baseline literacy curriculum already satisfies AT-2's 
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the outcome's AT-3 (full) mapping and is the general role-based obligation the Response domain's Incident Response Team Structure and Training defers to by name; specialized instruction other pillars build for their own populations is delivered as curricula under this activity rather than as parallel training programs with their own records.
+**Supplemental Guidance:** This activity carries the outcome's AT-3 (full) mapping and is the general role-based obligation the Response domain's Incident Response Team Structure and Training defers to by name. Specialized instruction other pillars build for their own populations is delivered as curricula under this activity rather than as parallel training programs with their own records.
 
-Before authorizing access is the operative timing, which means a curriculum has to exist before the role is filled rather than being assembled after the first cohort is already working.
+Before authorizing access is the operative timing. In other words, a curriculum has to exist before the role is filled rather than being assembled after the first cohort is already working.
 
-The populations easiest to miss are those whose reporting line sits outside the security organization, control-system operators and model developers in particular, and their instruction has to be written against the equipment and artifacts they actually touch rather than against enterprise systems.
+The populations easiest to miss are those whose reporting line sits outside the security organization, such as control-system operators and model developers. Their instruction has to be written against the equipment and artifacts they actually touch rather than against enterprise systems.
 
 #### GV-2.3.4: Training Completion Tracking and Enforcement
 
@@ -910,9 +910,9 @@ The populations easiest to miss are those whose reporting line sits outside the 
 
 **Supplemental Guidance:** This activity carries the outcome's AT-4 (full) mapping, whose obligation is documenting, monitoring, and retaining individual training activity rather than delivering the training itself.
 
-Reconciling against the access roster rather than against the roster the learning platform holds is what turns a record into an enforceable control, since the population that never enrolled is invisible in any report the platform can produce on its own.
+Reconciling against the access roster rather than against the roster the learning platform holds is what turns a record into an enforceable control. The population that never enrolled is invisible in any report the platform can produce on its own.
 
-The consequence for non-completion has to be stated in policy and then actually applied, which in practice means account suspension executed through the Identity domain's account lifecycle machinery rather than a reminder sequence with no terminus.
+The consequence for non-completion has to be stated in policy and then actually applied. In practice, that means account suspension executed through the Identity domain's account lifecycle machinery rather than a reminder sequence with no terminus.
 
 ### GV-2.4: Rules of Behavior and Acceptable Use Policy
 
@@ -955,9 +955,9 @@ The consequence for non-completion has to be stated in policy and then actually 
 
 **Supplemental Guidance:** This activity carries the establish-and-provide element of the outcome's PL-4 (full) mapping and the whole of its PL-4(1) claim.
 
-Write for the reader rather than for the assessor: a rules document a user cannot finish is one they will acknowledge without reading, which forfeits the acknowledgment's entire evidentiary value and is the most common defect in the artifact.
+Write for the reader rather than for the assessor. A user who cannot finish a rules document will acknowledge it without reading, which forfeits the acknowledgment's entire evidentiary value and is the most common defect in the artifact.
 
-Publication and versioning run through Policy Lifecycle Management's repository rather than a separate distribution, so that the exact version an individual acknowledged can be identified later.
+Publication and versioning run through Policy Lifecycle Management's repository rather than a separate distribution. That way, the exact version an individual acknowledged can be identified later.
 
 #### GV-2.4.2: User Acknowledgment Collection and Tracking
 
@@ -977,11 +977,11 @@ Publication and versioning run through Policy Lifecycle Management's repository 
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the acknowledgment and re-acknowledgment elements of the outcome's PL-4 (full) mapping, and before authorizing access is a sequencing requirement rather than a preference, which puts the acknowledgment inside the provisioning path the Identity domain's account lifecycle machinery runs instead of in a parallel process that catches up afterward.
+**Supplemental Guidance:** This activity carries the acknowledgment and re-acknowledgment elements of the outcome's PL-4 (full) mapping. Before authorizing access is a sequencing requirement rather than a preference. It puts the acknowledgment inside the provisioning path the Identity domain's account lifecycle machinery runs, instead of in a parallel process that catches up afterward.
 
 Record which version each individual acknowledged, since a re-acknowledgment obligation triggered by revision is unenforceable against a record that says only that the person once signed something.
 
-Populations onboarded outside the enterprise process, vendor engineers and control-system operators among them, are the ones this record most often misses.
+Populations onboarded outside the enterprise process, such as vendor engineers and control-system operators, are the ones this record most often misses.
 
 #### GV-2.4.3: Non-Acknowledgment/Violation Escalation Workflow
 
@@ -1001,11 +1001,11 @@ Populations onboarded outside the enterprise process, vendor engineers and contr
 
 **Time Estimation:** Immediate (less than one sprint)
 
-**Supplemental Guidance:** The workflow's boundary is the part worth fixing in writing: the security organization withholds or suspends access and refers the matter, while any personnel action or sanction runs through the PSO's own process, which is why the outcome declines PS-8.
+**Supplemental Guidance:** The workflow's boundary is the part worth fixing in writing. The security organization withholds or suspends access and refers the matter, while any personnel action or sanction runs through the PSO's own process. That is why the outcome declines PS-8.
 
-A violation indicating deliberate misuse rather than error is handed to the Operate pillar's User/Entity Behavior Analytics (UEBA) / Insider Threat Detection investigation workflow rather than resolved as an access-administration matter.
+A violation indicating deliberate misuse rather than error is handed to the Operate pillar's User/Entity Behavior Analytics (UEBA) / Insider Threat Detection investigation workflow. It is not resolved as an access-administration matter.
 
-Non-acknowledgment is the more common case and needs a terminus: a reminder sequence with no access consequence produces a standing population of unacknowledged users, which is the condition the outcome's PL-4 claim cannot survive.
+Non-acknowledgment is the more common case and needs a terminus. A reminder sequence with no access consequence produces a standing population of unacknowledged users, which is the condition the outcome's PL-4 claim cannot survive.
 
 ## GV-3: Third-Party and Supply Chain Governance
 
@@ -1051,11 +1051,11 @@ Most of what a program fields, it did not build, and every control in the Protec
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the assessment element of the outcome's SR-6 (partial) mapping. Accepting an independent audit report or a recognized certification in place of a completed questionnaire is worth building in deliberately, because a questionnaire the vendor's sales team answers from a template is the most common form this artifact takes and the least informative; naming which third-party attestations substitute for which sections is what keeps the process proportionate without making it ceremonial.
+**Supplemental Guidance:** This activity carries the assessment element of the outcome's SR-6 (partial) mapping. Accepting an independent audit report or a recognized certification in place of a completed questionnaire is worth building in deliberately. A questionnaire the vendor's sales team answers from a template is the most common form this artifact takes and the least informative. Naming which third-party attestations substitute for which sections is what keeps the process proportionate without making it ceremonial.
 
-Foreign ownership, control, or influence and the vendor's own subordinate suppliers are the two subjects an assessment most often omits and an AO most often asks about, and both belong in the question set from the first version rather than being added after the first finding.
+Foreign ownership, control, or influence and the vendor's own subordinate suppliers are the two subjects an assessment most often omits and an AO most often asks about. Both belong in the question set from the first version rather than being added after the first finding.
 
-What this activity owns for FOCI is narrower than it sounds: recording a vendor's disclosed FOCI status and the state of any DCSA-issued mitigation instrument (a Special Security Agreement, Board Resolution, Voting Trust, or Proxy Agreement) as a risk-tiering input, not the determination or mitigation itself, which is a facility-clearance process the PSO and DCSA own (the introduction's Scope section) rather than a technical risk assessment this outcome performs.
+What this activity owns for FOCI is narrower than it sounds. It records a vendor's disclosed FOCI status and the state of any DCSA-issued mitigation instrument, such as a Special Security Agreement, Board Resolution, Voting Trust, or Proxy Agreement, as a risk-tiering input. It does not own the determination or mitigation itself, which is a facility-clearance process the PSO and DCSA own, as the introduction's Scope section states, rather than a technical risk assessment this outcome performs.
 
 #### GV-3.1.2: Vendor Risk Tiering and Periodic Reassessment
 
@@ -1077,9 +1077,9 @@ What this activity owns for FOCI is narrower than it sounds: recording a vendor'
 
 **Supplemental Guidance:** This activity carries the recurring-review element of the outcome's SR-6 (partial) mapping and the prioritization element of its PM-30(1) (partial) mapping.
 
-Tiering by contract value is the failure mode worth naming, since the supplier with the smallest invoice is routinely the one with the widest access, and a tier model that produces that inversion will be ignored by the people it is meant to direct.
+Tiering by contract value is the failure mode worth naming, since the supplier with the smallest invoice is routinely the one with the widest access. A tier model that produces that inversion will be ignored by the people it is meant to direct.
 
-Reassessment on a tier's cadence rather than at contract renewal is the operative distinction: renewal cycles are set by procurement for reasons unrelated to risk, and a multi-year agreement otherwise means a vendor is assessed once and then trusted indefinitely.
+Reassessment on a tier's cadence rather than at contract renewal is the operative distinction. Renewal cycles are set by procurement for reasons unrelated to risk, and a multi-year agreement otherwise means a vendor is assessed once and then trusted indefinitely.
 
 #### GV-3.1.3: Vendor Assessment Findings Remediation Tracking
 
@@ -1101,7 +1101,7 @@ Reassessment on a tier's cadence rather than at contract renewal is the operativ
 
 **Supplemental Guidance:** This activity carries no independent control claim beyond the outcome's, on the reasoning the outcome records for CA-5 and PM-4.
 
-It has a terminus the other tracking registers in this framework do not: the program cannot remediate on a vendor's behalf, so an open finding resolves as a vendor fix, a compensating control the program builds around the product, an accepted risk carried through the Risk domain's Risk Acceptance Process, or a decision not to use the vendor, and a register whose items simply age is recording the fourth of those without anyone having chosen it.
+It has a terminus the other tracking registers in this framework do not, because the program cannot remediate on a vendor's behalf. An open finding resolves as a vendor fix, a compensating control the program builds around the product, an accepted risk carried through the Risk domain's Risk Acceptance Process, or a decision not to use the vendor. A register whose items simply age is recording the fourth of those without anyone having chosen it.
 
 Findings that recur across several vendors are the ones worth reading as a clause problem rather than a vendor problem, and they belong back in the sibling Contract Security Requirements clause library.
 
@@ -1123,11 +1123,11 @@ Findings that recur across several vendors are the ones worth reading as a claus
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries a further disjoint slice of the outcome's CM-8 (partial) mapping, the self-hosted third-party and vendor-hosted application population neither the Application domain's Application Registration and Inventory Logging, scoped by its own Affected Components to First-Party/Custom Application Code alone, nor Device and Infrastructure's Asset Inventory and Discovery, which registers the compute and platform assets an application runs on rather than the application itself, reaches. An application the program did not build is still an application the program cannot name, locate, or attribute to an owner, and that gap is what this activity closes for the vendor population the same way Application Registration and Inventory Logging closes it for the first-party one.
+**Supplemental Guidance:** This activity carries a further disjoint slice of the outcome's CM-8 (partial) mapping, namely the self-hosted third-party and vendor-hosted application population. The Application domain's Application Registration and Inventory Logging does not reach it, since its own Affected Components scope it to First-Party/Custom Application Code alone. Device and Infrastructure's Asset Inventory and Discovery does not reach it either, since it registers the compute and platform assets an application runs on rather than the application itself. An application the program did not build is still an application the program cannot name, locate, or attribute to an owner. This activity closes that gap for the vendor population the same way Application Registration and Inventory Logging closes it for the first-party one.
 
-Registration happens once, at the point the vendor assessment and risk tier the sibling Vendor Security Questionnaire/Assessment Process and Vendor Risk Tiering and Periodic Reassessment activities produce are recorded, rather than as a second onboarding step a team can independently skip; the record is a byproduct of the assessment being completed, the same relationship Application Registration in Authoritative Inventory holds to the certification gate that triggers it.
+Registration happens once, at the point the vendor assessment and risk tier are recorded, rather than as a second onboarding step a team can independently skip. The sibling Vendor Security Questionnaire/Assessment Process and Vendor Risk Tiering and Periodic Reassessment activities produce that assessment and tier. The record is a byproduct of the assessment being completed, the same relationship Application Registration in Authoritative Inventory holds to the certification gate that triggers it.
 
-The record links to, rather than restates, the vendor risk tier Vendor Risk Tiering and Periodic Reassessment already assigns, the composition record the Application domain's Vendor SBOM Intake already produces, and the contractual terms the sibling Standard Security Clause Library already fixes, so a change to any of the three is read from its own source rather than reconciled against a duplicate copy here.
+The record links to the vendor risk tier Vendor Risk Tiering and Periodic Reassessment already assigns, rather than restating it. It likewise links to the composition record the Application domain's Vendor SBOM Intake already produces and the contractual terms the sibling Standard Security Clause Library already fixes. As a result, a change to any of the three is read from its own source rather than reconciled against a duplicate copy here.
 
 ### GV-3.2: Contract Security Requirements
 
@@ -1172,9 +1172,9 @@ The record links to, rather than restates, the vendor risk tier Vendor Risk Tier
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SA-4 (partial), SA-9 (partial), SR-5 (partial), and SR-8 (full) mappings, and the clause it is most often missing is the right to assess: without it, the sibling Vendor Security Risk Assessment can request a questionnaire response and cannot compel one, and the audit-result notification half of SR-8 has no mechanism behind it.
+**Supplemental Guidance:** This activity carries the outcome's SA-4 (partial), SA-9 (partial), SR-5 (partial), and SR-8 (full) mappings. The clause it is most often missing is the right to assess. Without it, the sibling Vendor Security Risk Assessment can request a questionnaire response but cannot compel one, and the audit-result notification half of SR-8 has no mechanism behind it.
 
-Clause language is drafted with contracting and legal counsel rather than by the security organization alone, which is a sequencing constraint on the whole outcome and the reason its effort and duration exceed anything else in this capability.
+Clause language is drafted with contracting and legal counsel rather than by the security organization alone. That is a sequencing constraint on the whole outcome and the reason its effort and duration exceed anything else in this capability.
 
 Tier the library so that a clause set matches the acquisition rather than attaching every clause to every purchase, since a template that makes a commodity purchase uneconomic is the template a program routes around.
 
@@ -1198,9 +1198,9 @@ Tier the library so that a clause set matches the acquisition rather than attach
 
 **Supplemental Guidance:** This activity carries the outcome's SR-3(3) (full) mapping and the verification half of its SA-4 (partial) mapping.
 
-The sub-tier is where the obligation is actually lost, because a prime that accepted a clause has an incentive to accept it and no particular incentive to pass it on, and a program that has verified only the prime contract has verified the layer least likely to be the problem.
+The sub-tier is where the obligation is actually lost, because a prime that accepted a clause has an incentive to accept it and no particular incentive to pass it on. A program that has verified only the prime contract has verified the layer least likely to be the problem.
 
-Verifying before award is the point that matters: after award the only available remedy is a modification the supplier must agree to, which converts a security requirement into a negotiation the program has already lost leverage in.
+Verifying before award is the point that matters. After award, the only available remedy is a modification the supplier must agree to, which converts a security requirement into a negotiation the program has already lost leverage in.
 
 #### GV-3.2.3: Contract Security Compliance Monitoring
 
@@ -1222,9 +1222,9 @@ Verifying before award is the point that matters: after award the only available
 
 **Supplemental Guidance:** This activity carries the monitoring element of the outcome's SA-9 (partial) mapping and the performance half of its SR-8 (full) mapping.
 
-Its annual cadence covers the attestation and assessment-result collection only; a supplier compromise notification arriving under SR-8 is event-driven and is handled as an incident through the Operate pillar's Response domain rather than absorbed into a compliance review, which is the distinction most worth building into the intake path before the first notification arrives.
+Its annual cadence covers the attestation and assessment-result collection only. A supplier compromise notification arriving under SR-8 is event-driven and is handled as an incident through the Operate pillar's Response domain rather than absorbed into a compliance review. That distinction is the one most worth building into the intake path before the first notification arrives.
 
-Findings raised here are recorded against the vendor in the sibling Vendor Security Risk Assessment's remediation register rather than in a second register maintained by contracting, so that assessment history and contract performance resolve to one view of the supplier.
+Findings raised here are recorded against the vendor in the sibling Vendor Security Risk Assessment's remediation register rather than in a second register maintained by contracting. That way, assessment history and contract performance resolve to one view of the supplier.
 
 #### GV-3.2.4: CUI Protection Requirements for External Systems
 
@@ -1244,7 +1244,7 @@ Findings raised here are recorded against the vendor in the sibling Vendor Secur
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's PM-17 (full) mapping. For DoD contractors the requirement is set by DFARS clause 252.204-7012 and NIST SP 800-171, and verified through the assessment program the department operates. It is Level 2 because PM-17 is an organization-level control outside the system baselines, but a program sharing CUI with performers, which most IL5 programs do, treats it as mandatory, since the performer's system is where the CUI actually sits.
+**Supplemental Guidance:** This activity carries the outcome's PM-17 (full) mapping. For DoD contractors, the requirement is set by DFARS clause 252.204-7012 and NIST SP 800-171, and verified through the assessment program the department operates. It is Level 2 because PM-17 is an organization-level control outside the system baselines. However, a program sharing CUI with performers, which most IL5 programs do, treats it as mandatory, since the performer's system is where the CUI actually sits.
 
 ### GV-3.3: Supply Chain Risk Assessment and Dependency Mapping
 
@@ -1287,9 +1287,9 @@ Findings raised here are recorded against the vendor in the sibling Vendor Secur
 
 **Supplemental Guidance:** This activity carries the outcome's RA-3(1) (partial) mapping and the process-establishment element of its SR-3 (partial) mapping.
 
-Scope it against the acquisition population rather than the code population: the components a build pipeline already resolves are assessed by Dependency Review on every manifest change and need no second treatment here, whereas the appliance, the managed service, the engineering workstation, and the OT controller reach the program through a purchase order and are otherwise assessed by nobody.
+Scope it against the acquisition population rather than the code population. The components a build pipeline already resolves are assessed by Dependency Review on every manifest change and need no second treatment here. On the other hand, the appliance, the managed service, the engineering workstation, and the OT controller reach the program through a purchase order and are otherwise assessed by nobody.
 
-Assessment results are scored on the program's existing scale from the Risk domain's Risk Assessment Methodology rather than on a supply-chain-specific scale, so that a supply chain finding is comparable against the rest of the register when it competes for the same remediation budget.
+Assessment results are scored on the program's existing scale from the Risk domain's Risk Assessment Methodology rather than on a supply-chain-specific scale. As a result, a supply chain finding is comparable against the rest of the register when it competes for the same remediation budget.
 
 #### GV-3.3.2: Critical Component/Vendor Dependency Mapping
 
@@ -1311,7 +1311,7 @@ Assessment results are scored on the program's existing scale from the Risk doma
 
 **Supplemental Guidance:** This activity carries the outcome's PM-30(1) (partial) mapping and is the identification half tracked jointly with Vendor Risk Tiering and Periodic Reassessment.
 
-The mapping is worth at least one level below the direct supplier, because concentration usually appears there rather than at the prime: several independent vendors resolving to one upstream manufacturer, one certificate authority, or one cloud region is the pattern that looks like diversity on a vendor list and behaves like a single point of failure in an outage.
+The mapping is worth carrying at least one level below the direct supplier, because concentration usually appears there rather than at the prime. Several independent vendors resolving to one upstream manufacturer, one certificate authority, or one cloud region is the pattern that looks like diversity on a vendor list. In an outage, it behaves like a single point of failure.
 
 Where the program lacks visibility below the prime, the gap itself is the finding, and the clause that would close it belongs in the sibling Contract Security Requirements library.
 
@@ -1335,9 +1335,9 @@ Where the program lacks visibility below the prime, the gap itself is the findin
 
 **Supplemental Guidance:** This activity carries no independent control claim beyond the outcome's, on the reasoning the outcome records for CA-5 and PM-4.
 
-Supply chain findings resist closure more than most, because the treatments available are slow ones, qualifying a second source, migrating off a component, or renegotiating a term at renewal, and a register that only counts open items will show this population as permanently failing.
+Supply chain findings resist closure more than most, because the treatments available are slow ones. They include qualifying a second source, migrating off a component, or renegotiating a term at renewal, and a register that only counts open items will show this population as permanently failing.
 
-Recording the treatment path alongside the finding is what makes the difference legible to the AO, and a finding whose only honest treatment is acceptance is escalated to the Risk domain's Risk Acceptance Process rather than carried open indefinitely.
+Recording the treatment path alongside the finding is what makes the difference legible to the AO. A finding whose only honest treatment is acceptance is escalated to the Risk domain's Risk Acceptance Process rather than carried open indefinitely.
 
 ### GV-3.4: Hardware and Firmware Provenance Verification
 
@@ -1389,9 +1389,9 @@ Recording the treatment path alongside the finding is what makes the difference 
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the prevention element of the outcome's SR-11 (full) mapping and its SR-5 (partial) mapping, restricting the path a component can take into the program being the cheapest counterfeit control available.
+**Supplemental Guidance:** This activity carries the prevention element of the outcome's SR-11 (full) mapping and its SR-5 (partial) mapping. Restricting the path a component can take into the program is the cheapest counterfeit control available.
 
-The exception path is the part that has to exist rather than the part that has to be strict: end-of-life OT and legacy equipment is frequently obtainable only through secondary markets, and a sourcing rule with no sanctioned exception produces undocumented grey-market purchases instead of compliance.
+The exception path is the part that has to exist rather than the part that has to be strict. End-of-life OT and legacy equipment is frequently obtainable only through secondary markets, and a sourcing rule with no sanctioned exception produces undocumented grey-market purchases instead of compliance.
 
 An exception granted here is recorded through Policy and Awareness's Policy Exception Management and carries a heightened inspection requirement at receipt rather than standing on its own.
 
@@ -1413,11 +1413,11 @@ An exception granted here is recorded through Policy and Awareness's Policy Exce
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SR-10 (full), SR-11(2) (partial), and SR-11(1) (full) mappings together with the detection and reporting elements of SR-11 (full), and the SR-9 (partial) claim's receipt and in-service portion.
+**Supplemental Guidance:** This activity carries the outcome's SR-10 (full), SR-11(2) (partial), and SR-11(1) (full) mappings, together with the detection and reporting elements of SR-11 (full). It also carries the receipt and in-service portion of the SR-9 (partial) claim.
 
-Inspection has to happen before the component is placed into service and before its packaging is discarded, which makes it a receiving-dock process rather than an engineering one, and the personnel who perform it are frequently logistics staff rather than security staff, which is exactly why SR-11(1)'s training obligation is claimed by this outcome.
+Inspection has to happen before the component is placed into service and before its packaging is discarded, which makes it a receiving-dock process rather than an engineering one. The personnel who perform it are frequently logistics staff rather than security staff, which is exactly why SR-11(1)'s training obligation is claimed by this outcome.
 
-Indication-triggered inspection is the other half worth writing down: equipment returning from vendor service, from a repair depot, or from travel outside program control has left custody and is inspected on return whether or not anything looks wrong.
+Indication-triggered inspection is the other half worth writing down. Equipment returning from vendor service, from a repair depot, or from travel outside program control has left custody, so it is inspected on return whether or not anything looks wrong.
 
 A detected counterfeit is quarantined rather than returned to the seller as a first move, since returning it destroys the only evidence available to the incident and the reporting obligation both.
 
@@ -1439,13 +1439,13 @@ A detected counterfeit is quarantined rather than returned to the seller as a fi
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SR-11(3) (full) mapping, closing the gap the outcome previously recorded.
+**Supplemental Guidance:** This activity carries the outcome's SR-11(3) (full) mapping.
 
-Counterfeit and Tamper Detection at Receipt inspects a component only at the moments it changes custody, receipt or return from service, and this activity adds the standing scan of the fielded population the enhancement requires regardless of whether any such moment has occurred.
+Counterfeit and Tamper Detection at Receipt inspects a component only at the moments it changes custody, namely receipt or return from service. This activity adds the standing scan of the fielded population the enhancement requires, regardless of whether any such moment has occurred.
 
-SR-11(3) is not allocated to any SP 800-53B baseline, which is why Maturity Model is recorded as Level 2; a program carries this activity where its AO or a supply chain overlay requires it.
+SR-11(3) is not allocated to any SP 800-53B baseline, which is why Maturity Model is recorded as Level 2. A program carries this activity where its AO or a supply chain overlay requires it.
 
-Prioritize the annual rescan against equipment installed in physically less-controlled or higher-risk locations first, since a rescan program that reaches the whole fielded estate only once every several years satisfies the letter of a fixed frequency while defeating the enhancement's intent.
+Prioritize the annual rescan against equipment installed in physically less-controlled or higher-risk locations first. A rescan program that reaches the whole fielded estate only once every several years satisfies the letter of a fixed frequency while defeating the enhancement's intent.
 
 #### GV-3.4.4: Firmware Provenance and Integrity Verification
 
@@ -1467,13 +1467,13 @@ Prioritize the annual rescan against equipment installed in physically less-cont
 
 **Supplemental Guidance:** This activity carries the outcome's SI-7(15) (partial) and SR-4 (partial) mappings.
 
-Cross-Cutting Discipline is recorded as None because the verification is procedural wherever the device cannot enforce it: where the platform supports signed firmware and secure update, the activity is realized as an automated gate in the update path and is properly recorded as Automate at that point, but the OT and legacy population this outcome exists for largely cannot, and a manual hash check against a manufacturer-published value is the honest form the control takes there.
+Cross-Cutting Discipline is recorded as None because the verification is procedural wherever the device cannot enforce it. Where the platform supports signed firmware and secure update, the activity is realized as an automated gate in the update path and is properly recorded as Automate at that point. However, the OT and legacy population this outcome exists for largely cannot, and a manual hash check against a manufacturer-published value is the honest form the control takes there.
 
-The version and source record produced here is written into the same device inventory the Device and Infrastructure domain's Secure OT/Legacy Device Baselines tracks approved firmware levels in, rather than a second inventory maintained by this capability; that outcome establishes which version is approved and this one establishes that the bytes installed are the manufacturer's.
+The version and source record produced here is written into the same device inventory the Device and Infrastructure domain's Secure OT/Legacy Device Baselines tracks approved firmware levels in, rather than a second inventory maintained by this capability. That outcome establishes which version is approved, and this one establishes that the bytes installed are the manufacturer's.
 
-Boot-time verification of the running image is not claimed here, the Device and Infrastructure domain's Endpoint Detection holding SI-7(9) for the endpoint and compute fleet.
+Boot-time verification of the running image is not claimed here, since the Device and Infrastructure domain's Endpoint Detection holds SI-7(9) for the endpoint and compute fleet.
 
-Applicability is narrower than the outcome's Affected Components in one respect: Removable Media carries no firmware image for this activity to authenticate, and that sub-value is reached instead by the receipt inspection and disposal activities beside it.
+Applicability is narrower than the outcome's Affected Components in one respect. Removable Media carries no firmware image for this activity to authenticate, so that sub-value is reached instead by the receipt inspection and disposal activities beside it.
 
 #### GV-3.4.5: Component Disposal and Sanitization Verification
 
@@ -1493,11 +1493,11 @@ Applicability is narrower than the outcome's Affected Components in one respect:
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SR-12 (partial) mapping and closes the loop the sourcing, receipt, and in-service activities above open but do not themselves close: a component qualified at sourcing and inspected at receipt still leaves the program's custody eventually, and what happens to it then is this activity's subject rather than theirs.
+**Supplemental Guidance:** This activity carries the outcome's SR-12 (partial) mapping and closes the loop the sourcing, receipt, and in-service activities above open but do not themselves close. A component qualified at sourcing and inspected at receipt still leaves the program's custody eventually, and what happens to it then is this activity's subject rather than theirs.
 
-It is disjoint by subject from the Device and Infrastructure domain's Resource Decommissioning Governance, whose MP-6 (partial) claim wipes and reclaims the data a decommissioned compute, storage, or platform-service resource held; that outcome's own guidance records that its claim reaches data sanitization rather than the full physical-media-disposal breadth MP-6 also spans, and this activity is where that adjacent ground, the physical component's own disposition, is actually claimed.
+It is disjoint by subject from the Device and Infrastructure domain's Resource Decommissioning Governance, whose MP-6 (partial) claim wipes and reclaims the data a decommissioned compute, storage, or platform-service resource held. That outcome's own guidance records that its claim reaches data sanitization rather than the full physical-media-disposal breadth MP-6 also spans. This activity is where that adjacent ground, namely the physical component's own disposition, is actually claimed.
 
-Event-driven cadence follows from the trigger: disposal is performed per retirement or replacement event rather than on a fixed calendar, and it reaches the OT and legacy device population that Resource Decommissioning Governance's own Deployment Type excludes, that population retiring through vendor and physical processes its Secure Decommissioning Procedures and Orphaned Resource Detection activities do not reach.
+Event-driven cadence follows from the trigger, since disposal is performed per retirement or replacement event rather than on a fixed calendar. It also reaches the OT and legacy device population that Resource Decommissioning Governance's own Deployment Type excludes. That population retires through vendor and physical processes its Secure Decommissioning Procedures and Orphaned Resource Detection activities do not reach.
 
 ### GV-3.5: Supply Chain Risk Management Plan (SCRM)
 
@@ -1539,11 +1539,11 @@ Event-driven cadence follows from the trigger: disposal is performed per retirem
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the plan-development clause of the outcome's SR-2 (full) mapping, the whole of its SR-2(1) (full) mapping, and the protection clause SR-2c requires, which is why marking and storage are stated in the Description rather than assumed: a document naming the program's critical suppliers, its single-source dependencies, and the components it inspects most closely is a targeting aid for anyone who obtains it, and that is the exact concern SR-7's operations security subject describes.
+**Supplemental Guidance:** This activity carries the plan-development clause of the outcome's SR-2 (full) mapping, the whole of its SR-2(1) (full) mapping, and the protection clause SR-2c requires. That is why marking and storage are stated in the Description rather than assumed. A document naming the program's critical suppliers, its single-source dependencies, and the components it inspects most closely is a targeting aid for anyone who obtains it, which is the exact concern SR-7's operations security subject describes.
 
 It is authored once the determinations it consolidates exist and does not make them itself.
 
-The team named under SR-2(1) is a standing cross-functional group rather than a new organization, drawing the ISSE, contracting, procurement, logistics, and the engineering owners of the OT estate, and naming its members by position rather than by individual follows the same rule Security Governance Structure's Security Roles and Responsibilities applies to its responsibility matrix.
+The team named under SR-2(1) is a standing cross-functional group rather than a new organization, drawing the ISSE, contracting, procurement, logistics, and the engineering owners of the OT estate. Naming its members by position rather than by individual follows the same rule Security Governance Structure's Security Roles and Responsibilities applies to its responsibility matrix.
 
 #### GV-3.5.2: SCRM Review and Approval
 
@@ -1565,9 +1565,9 @@ The team named under SR-2(1) is a standing cross-functional group rather than a 
 
 **Supplemental Guidance:** Approval fixes the frequency at which the plan must be reviewed again, and that frequency is the cadence SCRM Periodic Review and Revision runs on rather than a separate schedule chosen there.
 
-Distribution matters more for this plan than for most, because the people whose behavior it governs sit largely outside the security organization: a receiving clerk who never received the inspection requirement will not perform it, and a contracting officer who never received the clause library will award without it.
+Distribution matters more for this plan than for most, because the people whose behavior it governs sit largely outside the security organization. A receiving clerk who never received the inspection requirement will not perform it, and a contracting officer who never received the clause library will award without it.
 
-Where the plan's supplier and dependency content is more sensitive than its procedural content, distribute a procedural extract to the operating elements and hold the full document to the approving authority and the SCRM team rather than restricting the whole plan to the point where nobody who needs it can read it.
+Where the plan's supplier and dependency content is more sensitive than its procedural content, distribute a procedural extract to the operating elements. Hold the full document to the approving authority and the SCRM team, rather than restricting the whole plan to the point where nobody who needs it can read it.
 
 #### GV-3.5.3: SCRM Periodic Review and Revision
 
@@ -1589,7 +1589,7 @@ Where the plan's supplier and dependency content is more sensitive than its proc
 
 **Supplemental Guidance:** This activity carries SR-2b of the outcome's mapping and supersedes the One-Time issuance SCRM Development and Authoring produces.
 
-The annual cadence is a floor, and the trigger that actually drives revision here is external rather than internal: a supplier acquisition, an ownership change, a public compromise, or a component reaching end of support all invalidate plan content without anything inside the program having changed, which is a pattern the framework's other plan-type deliverables do not share.
+The annual cadence is a floor, and the trigger that actually drives revision here is external rather than internal. A supplier acquisition, an ownership change, a public compromise, or a component reaching end of support all invalidate plan content without anything inside the program having changed. The framework's other plan-type deliverables do not share that pattern.
 
 Revisions are fed by the two sibling remediation registers and by the dependency mapping refresh, so a finding that could only be closed by changing the plan resolves here rather than staying open against an outcome that cannot close it.
 
@@ -1641,13 +1641,13 @@ An AI/ML system is settled as a mission decision well before it becomes an engin
 
 **Supplemental Guidance:** This activity carries the outcome's PM-5 (partial) mapping.
 
-Discovery rather than intake is what earns it: an intake path only ever sees the teams that used it, and the two populations it structurally cannot see are the commercial AI service reachable with a corporate card and an API key, and the model a vendor switched on inside a product the program bought for another reason and never re-reviewed.
+Discovery rather than intake is what earns it, because an intake path only ever sees the teams that used it. The two populations it structurally cannot see are the commercial AI service reachable with a corporate card and an API key, and the model a vendor switched on inside a product the program bought for another reason and never re-reviewed.
 
 Both are found through procurement and egress records rather than through engineering channels, which makes this the one activity in the capability whose sources sit outside the security and engineering organizations.
 
-The unit registered here is the use case rather than the artifact, so an entry persists across retraining and across model substitution, and it is linked to the model versions Model Registration and Inventory Logging writes rather than duplicating them.
+The unit registered here is the use case rather than the artifact, so an entry persists across retraining and across model substitution. It is linked to the model versions Model Registration and Inventory Logging writes rather than duplicating them.
 
-This activity is the sole basis for the outcome's Self-Hosted Third-Party Application (COTS) citation, the vendor-enabled model inside an already-owned product being visible to discovery and to nothing else in the capability.
+This activity is the sole basis for the outcome's Self-Hosted Third-Party Application (COTS) citation, since the vendor-enabled model inside an already-owned product is visible to discovery and to nothing else in the capability.
 
 #### GV-4.1.2: Risk Tiering Methodology and Criteria Definition
 
@@ -1667,13 +1667,13 @@ This activity is the sole basis for the outcome's Self-Hosted Third-Party Applic
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's RA-3 (partial) and PM-11 (partial) mappings, and a tier that does not resolve to a stated consequence is a label rather than a criterion, which is why the required review depth and control rigor are written into the criteria themselves.
+**Supplemental Guidance:** This activity carries the outcome's RA-3 (partial) and PM-11 (partial) mappings. A tier that does not resolve to a stated consequence is a label rather than a criterion, which is why the required review depth and control rigor are written into the criteria themselves.
 
-Tiering on model sophistication is the failure mode worth naming: a small regression model informing a targeting or safety decision outranks a large language model summarizing meeting notes, and a scheme that inverts those two will be overridden by the people it is meant to direct.
+Tiering on model sophistication is the failure mode worth naming. A small regression model informing a targeting or safety decision outranks a large language model summarizing meeting notes, and a scheme that inverts those two will be overridden by the people it is meant to direct.
 
 Autonomy and human oversight do more work than any other criterion, since the same model recommending an action and taking one are different risks with identical technical properties.
 
-The criteria consume the answers the Artificial Intelligence domain's Self-Reported AI Risk and Data Profile Questionnaire collects and adjudicate them against evidence rather than accepting them, which is what makes the assigned tier a determination rather than a restatement of what the requesting team declared.
+The criteria consume the answers the Artificial Intelligence domain's Self-Reported AI Risk and Data Profile Questionnaire collects and adjudicate them against evidence rather than accepting them. That is what makes the assigned tier a determination rather than a restatement of what the requesting team declared.
 
 #### GV-4.1.3: Inventory Periodic Review and Reassessment
 
@@ -1693,9 +1693,9 @@ The criteria consume the answers the Artificial Intelligence domain's Self-Repor
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the update elements of the outcome's PM-5 (partial) and RA-3 (partial) mappings. Repurposing is the change most likely to move a tier without producing anything a release process would notice, since a model already fielded for one decision and pointed at another has new data authority, a new consequence profile, and frequently a new user population while its weights and its code are untouched; the reassessment trigger is therefore written against purpose and data rather than against deployment.
+**Supplemental Guidance:** This activity carries the update elements of the outcome's PM-5 (partial) and RA-3 (partial) mappings. Repurposing is the change most likely to move a tier without producing anything a release process would notice. A model already fielded for one decision and pointed at another has new data authority, a new consequence profile, and frequently a new user population, while its weights and its code are untouched. Therefore, the reassessment trigger is written against purpose and data rather than against deployment.
 
-Closing out entries matters as much as opening them, because an inventory that only grows overstates the estate and dilutes the attention each entry receives, and retiring a use case is a governance act distinct from disposing of the artifacts behind it, which runs through the Artificial Intelligence domain's Model Decommissioning and Disposal.
+Closing out entries matters as much as opening them, because an inventory that only grows overstates the estate and dilutes the attention each entry receives. Retiring a use case is a governance act distinct from disposing of the artifacts behind it, which runs through the Artificial Intelligence domain's Model Decommissioning and Disposal.
 
 Where the program's tolerance thresholds are revised by the Risk domain's Risk Appetite and Tolerance Definition, the review is re-run against the new thresholds rather than waiting for the annual cycle.
 
@@ -1738,9 +1738,9 @@ Where a reassessment raises a use case's tier, the use case is routed back throu
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries no independent citation, drawing its content from the SADD rather than re-deriving it; the SADD's own architecture is authored at the whole-estate level, so this activity is an AI-scoped extract rather than a competing document, and it stays current by inheriting the SADD's own revision trigger rather than being reviewed on a separately invented schedule.
+**Supplemental Guidance:** This activity carries no independent citation, drawing its content from the SADD rather than re-deriving it. The SADD's own architecture is authored at the whole-estate level, so this activity is an AI-scoped extract rather than a competing document. It stays current by inheriting the SADD's own revision trigger rather than being reviewed on a separately invented schedule.
 
-The material-change triggers named in the Description are deliberately the same class of event the SADD's own periodic review responds to, applied at the AI-specific grain, so an architecture change significant enough to revise the SADD revises this baseline in the same pass rather than on its own delayed cycle.
+The material-change triggers named in the Description are deliberately the same class of event the SADD's own periodic review responds to, applied at the AI-specific grain. As a result, an architecture change significant enough to revise the SADD revises this baseline in the same pass rather than on its own delayed cycle.
 
 #### GV-4.2.2: MITRE ATLAS Program-Level Threat Ranking
 
@@ -1760,9 +1760,9 @@ The material-change triggers named in the Description are deliberately the same 
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the outcome's RA-3 (partial) mapping, performing the organization-tier assessment the outcome's own guidance describes. A category ranked from the architecture's exposure alone, without the per-model findings AI Threat Modeling and Red Teaming have already produced, double-counts what those outcomes already measured and misses what only their aggregate reveals, a category that scores low at every individual model and high once the same weakness is counted across the whole estate.
+**Supplemental Guidance:** This activity carries the outcome's RA-3 (partial) mapping, performing the organization-tier assessment the outcome's own guidance describes. A category ranked from the architecture's exposure alone, without the per-model findings AI Threat Modeling and Red Teaming have already produced, double-counts what those outcomes already measured. It also misses what only their aggregate reveals, such as a category that scores low at every individual model and high once the same weakness is counted across the whole estate.
 
-Rank by likelihood and impact rather than by finding count, since the category with the most individual findings is not necessarily the one that would do the most damage if realized, and a ranking that conflates the two produces a priority list nobody can defend under review.
+Rank by likelihood and impact rather than by finding count, since the category with the most individual findings is not necessarily the one that would do the most damage if realized. A ranking that conflates the two produces a priority list nobody can defend under review.
 
 #### GV-4.2.3: Assessment Review, Distribution, and Consumption
 
@@ -1782,11 +1782,11 @@ Rank by likelihood and impact rather than by finding count, since the category w
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries no independent citation, distributing rather than producing the assessment's findings. Its consumption by the sibling capability's Risk Appetite and Tolerance Definition is the same threat-picture trigger that outcome's own periodic review already names as a revision cause, so a revised ranking here reaches the tolerance bands without either outcome adding a new pathway.
+**Supplemental Guidance:** This activity carries no independent citation, distributing rather than producing the assessment's findings. Its consumption by the sibling capability's Risk Appetite and Tolerance Definition is the same threat-picture trigger that outcome's own periodic review already names as a revision cause. Thus, a revised ranking here reaches the tolerance bands without either outcome adding a new pathway.
 
-Delivery to AI Threat Modeling and Red Teaming is a priority weighting rather than a scope substitute: those outcomes still threat-model and test every model their own gates already require, and what this activity adds is which attack categories deserve the deepest attention in a given cycle, drawn from a program-wide picture neither of those per-model exercises can see from inside one design review.
+Delivery to AI Threat Modeling and Red Teaming is a priority weighting rather than a scope substitute. Those outcomes still threat-model and test every model their own gates already require. What this activity adds is which attack categories deserve the deepest attention in a given cycle, drawn from a program-wide picture neither of those per-model exercises can see from inside one design review.
 
-Linking into the AO's evidence package is what the Authorization Management capability's Authorization Package Compilation performs from its side, this activity supplying the artifact rather than performing the compilation itself.
+Linking into the AO's evidence package is what the Authorization Management capability's Authorization Package Compilation performs from its side. This activity supplies the artifact rather than performing the compilation itself.
 
 ### GV-4.3: Responsible AI Policy and Principles
 
@@ -1826,11 +1826,11 @@ Linking into the AO's evidence package is what the Authorization Management capa
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** A principle no design could fail is not a principle, and the test to apply while drafting is whether a reviewer holding the document could reject a specific proposal with it; a fairness commitment in particular needs a named affected population and a stated measure or it cannot be evaluated by anyone.
+**Supplemental Guidance:** A principle no design could fail is not a principle. The test to apply while drafting is whether a reviewer holding the document could reject a specific proposal with it. A fairness commitment in particular needs a named affected population and a stated measure, or it cannot be evaluated by anyone.
 
 It is Level 2 as written and rises to Level 1 for any program bound by a departmental responsible AI directive, where the policy is an obligation the program already carries rather than an improvement on its posture.
 
-Drafting draws mission owners, legal counsel, and the privacy function alongside the security organization, since most of these commitments constrain what the mission may do rather than how a system is built, and a policy written by the security organization alone will be read as advisory by the people whose choices it is meant to bound.
+Drafting draws mission owners, legal counsel, and the privacy function alongside the security organization, since most of these commitments constrain what the mission may do rather than how a system is built. A policy written by the security organization alone will be read as advisory by the people whose choices it is meant to bound.
 
 The document takes its place in the tier structure Security Policy Framework defines and is approved, versioned, and reviewed through Policy Lifecycle Management rather than through a workflow of its own.
 
@@ -1852,13 +1852,13 @@ The document takes its place in the tier structure Security Policy Framework def
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries no control claim of its own and is the reason the outcome carries none either, the enforcement being held entirely by the outcomes it names, each of which brings its own mapping.
+**Supplemental Guidance:** This activity carries no control claim of its own and is the reason the outcome carries none either. The enforcement is held entirely by the outcomes it names, each of which brings its own mapping.
 
-The direction of travel is what makes it useful: running principle to outcome exposes a commitment nothing implements, while running outcome to principle only confirms that the controls the program already built can be described in the policy's vocabulary.
+The direction of travel is what makes it useful. Running principle to outcome exposes a commitment nothing implements, while running outcome to principle only confirms that the controls the program already built can be described in the policy's vocabulary.
 
-Fairness is the principle most often left mapped to nothing, since the Artificial Intelligence domain's validation suites test robustness, jailbreak resistance, poisoning, and privacy leakage rather than disparate performance across populations, and a program in that position should record the gap in the sense the Control Mapping Methodology's gap identification step describes rather than mapping the principle to the nearest available test and calling it covered.
+Fairness is the principle most often left mapped to nothing. The Artificial Intelligence domain's validation suites test robustness, jailbreak resistance, poisoning, and privacy leakage rather than disparate performance across populations. A program in that position should record the gap in the sense the Control Mapping Methodology's gap identification step describes, rather than mapping the principle to the nearest available test and calling it covered.
 
-Its cadence is event-driven because the mapping is re-run when the policy is revised or a Artificial Intelligence domain outcome is added or retired, not on a calendar.
+Its cadence is event-driven because the mapping is re-run when the policy is revised or an Artificial Intelligence domain outcome is added or retired, not on a calendar.
 
 #### GV-4.3.3: Policy Publication and Awareness
 
@@ -1878,11 +1878,11 @@ Its cadence is event-driven because the mapping is re-run when the policy is rev
 
 **Time Estimation:** Immediate (less than one sprint)
 
-**Supplemental Guidance:** This activity carries no independent claim, publication running through Policy Lifecycle Management's Policy Publication and Version Control and instruction through Security Awareness and Training Program's Role-Based Specialized Training, both of which hold the corresponding mappings.
+**Supplemental Guidance:** This activity carries no independent claim. Publication runs through Policy Lifecycle Management's Policy Publication and Version Control, and instruction runs through Security Awareness and Training Program's Role-Based Specialized Training, both of which hold the corresponding mappings.
 
-The audience worth naming explicitly is the mission owner who proposes a use case rather than only the engineers who build one, because the decisions this policy actually constrains, whether to automate a judgment at all and whether a person will review the result, are taken before any engineering starts.
+The audience worth naming explicitly is the mission owner who proposes a use case, not only the engineers who build one. The decisions this policy actually constrains, such as whether to automate a judgment at all and whether a person will review the result, are taken before any engineering starts.
 
-A policy circulated only inside the security organization reaches the population least able to violate it, and in an isolated enclave it needs the locally hosted delivery path Baseline Security Awareness Training already establishes rather than a link to an enterprise platform the enclave cannot reach.
+A policy circulated only inside the security organization reaches the population least able to violate it. In an isolated enclave, it needs the locally hosted delivery path Baseline Security Awareness Training already establishes rather than a link to an enterprise platform the enclave cannot reach.
 
 ### GV-4.4: AI/ML Governance Review Board
 
@@ -1924,11 +1924,11 @@ A policy circulated only inside the security organization reaches the population
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** Membership is stated by position on the same reasoning Role Assignment and RACI/Responsibility-Matrix Documentation records, and the clause that decides whether the board works is the committed turnaround, since the Artificial Intelligence domain's Governance Risk-Tier Routing and Review Board Submission holds every use case out of data engineering until an answer is recorded and a board that answers in weeks is one teams route around by prototyping first and submitting afterward.
+**Supplemental Guidance:** Membership is stated by position on the same reasoning Role Assignment and RACI/Responsibility-Matrix Documentation records. The clause that decides whether the board works is the committed turnaround. The Artificial Intelligence domain's Governance Risk-Tier Routing and Review Board Submission holds every use case out of data engineering until an answer is recorded, and a board that answers in weeks is one teams route around by prototyping first and submitting afterward.
 
 Naming what the board cannot decide costs a paragraph and prevents decisions that later have to be unwound, which is the point Committee Charter and Membership Definition makes for the steering committee.
 
-It is Level 2 rather than Level 1 because a program too small to sustain a separate standing body discharges the function as a named recurring agenda item of the Security Governance and Steering Committee, drawing the mission, legal, and data science participants in for it; what is mandatory is the tier-gated decision below, not the existence of a second forum to take it in.
+It is Level 2 rather than Level 1 because a program too small to sustain a separate standing body discharges the function as a named recurring agenda item of the Security Governance and Steering Committee. That committee draws the mission, legal, and data science participants in for it. What is mandatory is the tier-gated decision below, not the existence of a second forum to take it in.
 
 #### GV-4.4.2: Use-Case Review/Approval Workflow
 
@@ -1948,11 +1948,11 @@ It is Level 2 rather than Level 1 because a program too small to sustain a separ
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's PM-11 (partial) mapping, the conditioned approval being where a mission process is revised until its protection needs are achievable.
+**Supplemental Guidance:** This activity carries the outcome's PM-11 (partial) mapping, since the conditioned approval is where a mission process is revised until its protection needs are achievable.
 
-Tiering the review depth is what keeps the board from becoming the bottleneck the Artificial Intelligence domain's submission activity warns about, since routing every use case through a full quorum guarantees that low-consequence work queues behind high-consequence work and teaches teams to avoid the queue.
+Tiering the review depth is what keeps the board from becoming the bottleneck the Artificial Intelligence domain's submission activity warns about. Routing every use case through a full quorum guarantees that low-consequence work queues behind high-consequence work and teaches teams to avoid the queue.
 
-Approval with conditions is the decision that does the most work and the one most often lost: a condition recorded in meeting minutes and nowhere else is not a condition, so each one is written into the intake record that the Artificial Intelligence domain's Routing and Handoff to Scoping, Requirements, and Design opens downstream work from, with a named owner attached.
+Approval with conditions is the decision that does the most work and the one most often lost. A condition recorded in meeting minutes and nowhere else is not a condition. Therefore, each one is written into the intake record that the Artificial Intelligence domain's Routing and Handoff to Scoping, Requirements, and Design opens downstream work from, with a named owner attached.
 
 A rejection needs a stated basis and a route back, because a board that only ever says no to a proposal it could have conditioned will stop receiving proposals.
 
@@ -1976,11 +1976,11 @@ A rejection needs a stated basis and a route back, because a board that only eve
 
 **Supplemental Guidance:** This activity carries no independent claim beyond the outcome's, and condition verification is what decides whether the board's decisions mean anything at all.
 
-The natural verification point is the Artificial Intelligence domain's Certification to Field capability, where the model card, the validation report, and the acceptance log are already being reviewed before a version is fielded, so a condition attached at approval is checked by a gate that exists rather than by a follow-up nobody owns.
+The natural verification point is the Artificial Intelligence domain's Certification to Field capability, where the model card, the validation report, and the acceptance log are already being reviewed before a version is fielded. As a result, a condition attached at approval is checked by a gate that exists rather than by a follow-up nobody owns.
 
-Escalation follows the pattern Governance Decision/Action Item Tracking sets for the steering committee, and a residual the board is asked to carry rather than resolve goes to the Risk domain's Risk Acceptance Process under its authority tiers instead of being accepted at the board's own table, which is the same boundary Policy Exception Management draws between granting a deviation and accepting the risk it leaves.
+Escalation follows the pattern Governance Decision/Action Item Tracking sets for the steering committee. A residual the board is asked to carry rather than resolve goes to the Risk domain's Risk Acceptance Process under its authority tiers instead of being accepted at the board's own table. That is the same boundary Policy Exception Management draws between granting a deviation and accepting the risk it leaves.
 
-A decision that was made but never recorded is indistinguishable at assessment time from one that was never made, and for this board the record is also the only evidence that a use case was reviewed before the work began rather than after.
+A decision that was made but never recorded is indistinguishable at assessment time from one that was never made. For this board, the record is also the only evidence that a use case was reviewed before the work began rather than after.
 
 #### GV-4.4.4: AI/ML Governance Posture Report
 
@@ -2000,15 +2000,15 @@ A decision that was made but never recorded is indistinguishable at assessment t
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's PM-6 (partial) mapping and is the activity the reservations recorded by the Governance domain's Security Governance and Steering Committee, the Risk domain's Risk Register and Tracking, and the Compliance domain's Compliance Evidence Collection and Retention were written for; the slice taken here is the AI/ML governance population's own measures of performance, disjoint from the leadership aggregation above it and from the Risk and Compliance domains' slices, and tracked with all three.
+**Supplemental Guidance:** This activity carries the outcome's PM-6 (partial) mapping. It is the activity that the reservations recorded by the Governance domain's Security Governance and Steering Committee, the Risk domain's Risk Register and Tracking, and the Compliance domain's Compliance Evidence Collection and Retention were written for. The slice taken here is the AI/ML governance population's own measures of performance. It is disjoint from the leadership aggregation above it and from the Risk and Compliance domains' slices, and it is tracked with all three.
 
-It is a maintained markdown record in the program's security repository rather than a live system, the same authoring pattern the SABER framework's own source documents use, exported to PDF on the committed cadence for delivery to the AO. Cross-Cutting Discipline is None rather than Visualize because what is delivered is a periodic reported determination rather than a queried view, the same distinction the sibling Periodic Authorization Status Reporting draws.
+It is a maintained markdown record in the program's security repository rather than a live system, the same authoring pattern the SABER framework's own source documents use. It is exported to PDF on the committed cadence for delivery to the AO. Cross-Cutting Discipline is None rather than Visualize because what is delivered is a periodic reported determination rather than a queried view, the same distinction the sibling Periodic Authorization Status Reporting draws.
 
-It is Level 2 rather than Level 1 because the program's per-domain gates, the Use Case Inventory's tiering, the board's own decisions, and the Regulatory Mapping's traceability, already carry whatever Level 1 obligation applies; this report aggregates and externally communicates state those gates already establish rather than closing a gap none of them otherwise leaves open.
+It is Level 2 rather than Level 1 because the program's per-domain gates already carry whatever Level 1 obligation applies. Those gates are the Use Case Inventory's tiering, the board's own decisions, and the Regulatory Mapping's traceability. This report aggregates and externally communicates state those gates already establish rather than closing a gap none of them otherwise leaves open.
 
 Feed the compiled state into the sibling Security Governance and Steering Committee's Security Program Metrics/Posture Dashboard for Leadership Reporting as the AI/ML slice of that view rather than opening a second reporting line to leadership.
 
-The per-model inventory drawn from Model Registration and Inventory Logging carries the fields a governance reader needs to identify and assess a model, its registry identifier, vendor, approved deployment environments, owner, criticality, and classification, and deliberately excludes the fields only an engineering or incident-response reader needs, the artifact digest, training run and dataset versions, and serving configuration, which stay in that activity's own technical record rather than being restated in a governance report; an AO who needs those reads the registry directly rather than through this summary. The organizational risk tier alongside each model's row is read from the sibling AI/ML Vendor/Model Risk Assessment rather than recomputed here, the same source that outcome's own findings draw from.
+The per-model inventory drawn from Model Registration and Inventory Logging carries the fields a governance reader needs to identify and assess a model. These are its registry identifier, vendor, approved deployment environments, owner, criticality, and classification. It deliberately excludes the fields only an engineering or incident-response reader needs, such as the artifact digest, training run and dataset versions, and serving configuration. Those stay in that activity's own technical record rather than being restated in a governance report, and an AO who needs them reads the registry directly rather than through this summary. The organizational risk tier alongside each model's row is read from the sibling AI/ML Vendor/Model Risk Assessment rather than recomputed here, the same source that outcome's own findings draw from.
 
 ### GV-4.5: AI/ML Regulatory Mapping (NIST AI RMF, DoD RAI)
 
@@ -2048,13 +2048,13 @@ The per-model inventory drawn from Model Registration and Inventory Logging carr
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** Establishing which instruments actually bind the program is the step most often skipped and the one that sizes everything after it, because a framework the program has voluntarily aligned with and a directive it is obligated by call for very different responses to the same unmet requirement, and recording the basis alongside the instrument is what lets a later reader tell them apart.
+**Supplemental Guidance:** Establishing which instruments actually bind the program is the step most often skipped and the one that sizes everything after it. A framework the program has voluntarily aligned with and a directive it is obligated by call for very different responses to the same unmet requirement. Recording the basis alongside the instrument is what lets a later reader tell them apart.
 
-Decompose to the requirement rather than to the function or the principle, since a mapping drawn at the level of a framework's top-level function is unfalsifiable and will be read as coverage by everyone who did not draw it.
+Decompose to the requirement rather than to the function or the principle. A mapping drawn at the level of a framework's top-level function is unfalsifiable and will be read as coverage by everyone who did not draw it.
 
-The gaps that recur are governance-side rather than technical, documented human oversight, evaluation of disparate performance across populations, and disclosure to the people an automated decision affects being the three an 800-53-derived baseline will never produce, and each belongs back in the outcome that would close it rather than being carried as a compliance item nobody can build.
+The gaps that recur are governance-side rather than technical. Specifically, documented human oversight, evaluation of disparate performance across populations, and disclosure to the people an automated decision affects are the three an 800-53-derived baseline will never produce. Each belongs back in the outcome that would close it rather than being carried as a compliance item nobody can build.
 
-These three are recorded as owned gaps rather than routed to a new technical or testing outcome, and the distinction is deliberate: SP 800-53 has no control whose subject is algorithmic fairness, explainability, or automated-decision disclosure, so mapping one to this framework's control-mapping methodology would be the same false precision this outcome's own guidance above declines for other subjects. The sibling Responsible AI Policy and Principles is where the program's commitment on each is stated, at the same uncontrolled policy tier and for the same reason, but a commitment is not the practice that verifies it, and no outcome anywhere in the framework tests for disparate performance across populations, implements explainability tooling, or builds the mechanism that discloses an automated decision to the person it affects; that is the gap this activity keeps open rather than one Responsible AI Policy and Principles already closes. The practical lever a program has today is the AI/ML Governance Review Board's conditioned-approval mechanism, requiring a bias evaluation or a disclosure statement as a named condition before a use case is fielded, the same mechanism Responsible AI Policy and Principles points to when it traces each commitment to the technical control that enforces it. A program with nothing behind that condition carries these three as permanently open gap items on this outcome's register rather than as a silent absence.
+These three are recorded as owned gaps rather than routed to a new technical or testing outcome, and the distinction is deliberate. SP 800-53 has no control whose subject is algorithmic fairness, explainability, or automated-decision disclosure. Mapping one to this framework's control-mapping methodology would be the same false precision this outcome's own guidance above declines for other subjects. The sibling Responsible AI Policy and Principles is where the program's commitment on each is stated, at the same uncontrolled policy tier and for the same reason. However, a commitment is not the practice that verifies it. No outcome anywhere in the framework tests for disparate performance across populations, implements explainability tooling, or builds the mechanism that discloses an automated decision to the person it affects. That is the gap this activity keeps open rather than one Responsible AI Policy and Principles already closes. The practical lever a program has today is the AI/ML Governance Review Board's conditioned-approval mechanism, which can require a bias evaluation or a disclosure statement as a named condition before a use case is fielded. It is the same mechanism Responsible AI Policy and Principles points to when it traces each commitment to the technical control that enforces it. A program with nothing behind that condition carries these three as permanently open gap items on this outcome's register rather than as a silent absence.
 
 Requirement rows produced here join the combined register the Compliance domain's Regulatory Compliance Mapping maintains rather than a second one kept by this capability.
 
@@ -2076,11 +2076,11 @@ Requirement rows produced here join the combined register the Compliance domain'
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** Bidirectionality is the entire value of the record, since a one-way crosswalk answers an auditor's question once and then silently decays as the outcomes underneath it are revised, which is the failure mode Policy-to-Control Mapping records for the policy set.
+**Supplemental Guidance:** Bidirectionality is the entire value of the record. A one-way crosswalk answers an auditor's question once and then silently decays as the outcomes underneath it are revised, which is the failure mode Policy-to-Control Mapping records for the policy set.
 
-The record lives with the program's existing traceability tooling rather than in a document maintained by this capability, and where the program authors its System Security Plan in OSCAL through Authorization Management's SSP Machine-Readable Authoring/Maintenance, the AI framework requirements are carried as an additional requirement set against the same control identifiers rather than as a parallel artifact.
+The record lives with the program's existing traceability tooling rather than in a document maintained by this capability. Where the program authors its System Security Plan in OSCAL through Authorization Management's SSP Machine-Readable Authoring/Maintenance, the AI framework requirements are carried as an additional requirement set against the same control identifiers rather than as a parallel artifact.
 
-Reconciliation against the Security Controls Traceability Matrix (SCTM) is what keeps the two from diverging, and the direction of authority is worth fixing in advance: the SCTM governs on what a control's implementation is, and this record governs only on which external requirement that implementation also answers.
+Reconciliation against the Security Controls Traceability Matrix (SCTM) is what keeps the two from diverging, and the direction of authority is worth fixing in advance. The SCTM governs on what a control's implementation is, and this record governs only on which external requirement that implementation also answers.
 
 #### GV-4.5.3: Regulatory Landscape Monitoring and Update Process
 
@@ -2100,11 +2100,11 @@ Reconciliation against the Security Controls Traceability Matrix (SCTM) is what 
 
 **Time Estimation:** Immediate (less than one sprint)
 
-**Supplemental Guidance:** The cadence is quarterly rather than annual because AI policy is currently being written faster than the control catalogs that would otherwise absorb it, and an annual watch on this population will routinely be a year behind.
+**Supplemental Guidance:** The cadence is quarterly rather than annual because AI policy is currently being written faster than the control catalogs that would otherwise absorb it. An annual watch on this population will routinely be a year behind.
 
-An identically named activity sits under the Compliance domain's Regulatory Compliance Mapping for the general obligation set; run the two as one watch with two subject lists rather than as independent functions, since the person who notices a new AI directive is usually the person who notices a new acquisition rule.
+An identically named activity sits under the Compliance domain's Regulatory Compliance Mapping for the general obligation set. Run the two as one watch with two subject lists rather than as independent functions, since the person who notices a new AI directive is usually the person who notices a new acquisition rule.
 
-The trigger that matters most is internal rather than external: a use case that becomes autonomous, reaches a public-facing audience, or begins informing a consequential decision moves into scope of requirements that did not previously apply to it, and this activity takes that signal from the sibling AI/ML Use Case Inventory's reassessment rather than from watching for new publications.
+The trigger that matters most is internal rather than external. A use case that becomes autonomous, reaches a public-facing audience, or begins informing a consequential decision moves into scope of requirements that did not apply to it before. This activity takes that signal from the sibling AI/ML Use Case Inventory's reassessment rather than from watching for new publications.
 
 ### GV-4.6: AI/ML Vendor/Model Risk Assessment
 
@@ -2150,9 +2150,9 @@ The trigger that matters most is internal rather than external: a use case that 
 
 **Supplemental Guidance:** This activity carries the risk-tolerance element of the outcome's RA-7 (partial) mapping.
 
-The exposures that distinguish an AI/ML supplier from any other are the ones a general security questionnaire has no question for: what the producer will not attest to about its training corpus, how often the model behind a stable API endpoint changes without notice or version, whether the program may continue using a model whose license or availability the supplier later restricts, and what the fallback is if it cannot. A tier that reduces to the vendor's general security posture has added nothing, since that tier already exists.
+The exposures that distinguish an AI/ML supplier from any other are the ones a general security questionnaire has no question for. They include what the producer will not attest to about its training corpus, and how often the model behind a stable API endpoint changes without notice or version. They also include whether the program may continue using a model whose license or availability the supplier later restricts, and what the fallback is if it cannot. A tier that reduces to the vendor's general security posture has added nothing, since that tier already exists.
 
-It is Level 2 as written and rises to Level 1 wherever the program's tailored baseline includes SR-6 and the program fields an externally sourced model or a vendor-hosted model API, where the assessments it disposes of are themselves mandatory and a tier is what makes their output actionable.
+It is Level 2 as written and rises to Level 1 wherever the program's tailored baseline includes SR-6 and the program fields an externally sourced model or a vendor-hosted model API. In that case, the assessments it disposes of are themselves mandatory, and a tier is what makes their output actionable.
 
 The acceptance decision is routed rather than taken here on the outcome's reasoning, and the routing record is what lets an assessor follow a finding from the assessment that raised it to the authority that carried it.
 
@@ -2176,9 +2176,9 @@ The acceptance decision is routed rather than taken here on the outcome's reason
 
 **Supplemental Guidance:** This activity carries the response element of the outcome's RA-7 (partial) mapping and claims neither CA-5 nor PM-4, on the reservation the outcome records and on the terms the sibling capability's two remediation trackers already set.
 
-It is Level 1 where the tiering above it is Level 2 because an assessment finding with no recorded disposition is an unanswered control obligation rather than an unrefined one, and it is the condition an assessor reading the four upstream assessments will look for.
+It is Level 1 where the tiering above it is Level 2 because an assessment finding with no recorded disposition is an unanswered control obligation rather than an unrefined one. It is also the condition an assessor reading the four upstream assessments will look for.
 
-The available termini are narrower here than for a conventional supplier finding and are worth stating before the first one arrives: a model producer will not retroactively fix a training-corpus disclosure gap, and no compensating control removes the exposure of a foundation model whose weights the program cannot inspect, so the honest dispositions for that population are acceptance, substitution for the runner-up the Artificial Intelligence domain's Model Selection and Justification record already names, or withdrawal of the use case through the sibling AI/ML Governance Review Board.
+The available termini are narrower here than for a conventional supplier finding and are worth stating before the first one arrives. A model producer will not retroactively fix a training-corpus disclosure gap, and no compensating control removes the exposure of a foundation model whose weights the program cannot inspect. Thus, the honest dispositions for that population are acceptance, substitution for the runner-up the Artificial Intelligence domain's Model Selection and Justification record already names, or withdrawal of the use case through the sibling AI/ML Governance Review Board.
 
 #### GV-4.6.3: Third-Party Model Registration in Authoritative Inventory
 
@@ -2198,13 +2198,13 @@ The available termini are narrower here than for a conventional supplier finding
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries a further disjoint slice of a CM-8 (partial) mapping new to this outcome, the vendor-hosted and supplier-delivered model population the Artificial Intelligence domain's Model Registration and Inventory Logging does not reach, that outcome's own Affected Components scoping it to Self-Hosted Model alone. A model the program calls at a vendor's endpoint or receives delivered on media is still a model the program cannot name, locate, or attribute to an owner without this record, the same gap Model Registration and Inventory Logging closes for the self-hosted population; this is the AI-specific counterpart to the sibling Vendor Security Risk Assessment's own Third-Party Application Registration in Authoritative Inventory, split by population the same way the rest of this outcome splits from that one.
+**Supplemental Guidance:** This activity carries a further disjoint slice of a CM-8 (partial) mapping new to this outcome, namely the vendor-hosted and supplier-delivered model population. The Artificial Intelligence domain's Model Registration and Inventory Logging does not reach it, since that outcome's own Affected Components scope it to Self-Hosted Model alone. A model the program calls at a vendor's endpoint or receives delivered on media is still a model the program cannot name, locate, or attribute to an owner without this record. Model Registration and Inventory Logging closes the same gap for the self-hosted population. This is the AI-specific counterpart to the sibling Vendor Security Risk Assessment's own Third-Party Application Registration in Authoritative Inventory, split by population the same way the rest of this outcome splits from that one.
 
-Registration happens once, at the point the organizational risk tier the sibling Vendor AI/ML Risk Tiering and Organizational Risk Acceptance Workflow activity assigns is recorded, rather than as a second onboarding step a team can independently skip.
+Registration happens once, at the point the organizational risk tier is recorded, rather than as a second onboarding step a team can independently skip. The sibling Vendor AI/ML Risk Tiering and Organizational Risk Acceptance Workflow activity assigns that tier.
 
-The record links to, rather than restates, the risk tier that sibling activity assigns and the data governance terms the Artificial Intelligence domain's Third-Party Model API Data Governance activity fixes, so a change to either is read from its own source rather than reconciled against a duplicate copy here.
+The record links to the risk tier that sibling activity assigns and the data governance terms the Artificial Intelligence domain's Third-Party Model API Data Governance activity fixes, rather than restating them. As a result, a change to either is read from its own source rather than reconciled against a duplicate copy here.
 
-A finding that recurs across several model suppliers is a clause problem rather than a supplier problem and belongs back in the sibling capability's Standard Security Clause Library, which is the point Vendor Assessment Findings Remediation Tracking records for the general population.
+A finding that recurs across several model suppliers is a clause problem rather than a supplier problem, and it belongs back in the sibling capability's Standard Security Clause Library. That is the point Vendor Assessment Findings Remediation Tracking records for the general population.
 
 ## GV-5: Authorization Management
 
@@ -2278,11 +2278,11 @@ flowchart TB
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the development clause of the outcome's PL-8 (full) mapping together with the whole of its PL-8(1) (full) claim, the allocation of controls to architectural layers being what the framework's hierarchy performs when it is applied.
+**Supplemental Guidance:** This activity carries the development clause of the outcome's PL-8 (full) mapping together with the whole of its PL-8(1) (full) claim. The allocation of controls to architectural layers is what the framework's hierarchy performs when it is applied.
 
-Effort is High rather than Moderate because the work is interpretive rather than clerical: a control that three domains partly satisfy has to be resolved into a named owner and named contributors before any of them can be assigned, and that resolution is the product.
+Effort is High rather than Moderate because the work is interpretive rather than clerical. A control that three domains partly satisfy has to be resolved into a named owner and named contributors before any of them can be assigned, and that resolution is the product.
 
-A tailored control the PMO ISSE cannot place under any outcome is a framework gap in the sense the Control Mapping Methodology's gap identification step describes and is recorded as one here rather than deferred to the SSP, where it would first surface as an unimplemented control with no explanation attached.
+A tailored control the PMO ISSE cannot place under any outcome is a framework gap in the sense the Control Mapping Methodology's gap identification step describes. It is recorded as one here rather than deferred to the SSP, where it would first surface as an unimplemented control with no explanation attached.
 
 #### GV-5.1.2: SADD Review and Approval
 
@@ -2304,7 +2304,7 @@ A tailored control the PMO ISSE cannot place under any outcome is a framework ga
 
 **Supplemental Guidance:** Approval fixes the frequency the sibling revision activity runs on rather than leaving that frequency to be chosen there, which is the arrangement every plan-type deliverable in the framework uses.
 
-Review by the performer engineering leads is not a courtesy: a design approved without them produces outcomes nobody costed, and the first place that surfaces is the sequencing work the sibling Security Implementation Plan does next.
+Review by the performer engineering leads is not a courtesy. A design approved without them produces outcomes nobody costed, and the first place that surfaces is the sequencing work the sibling Security Implementation Plan does next.
 
 Where the program routes architectural decisions through the sibling capability's Security Governance and Steering Committee, approval is taken there under its existing decision authority rather than through a workflow invented for this document.
 
@@ -2328,9 +2328,9 @@ Where the program routes architectural decisions through the sibling capability'
 
 **Supplemental Guidance:** This activity carries the review-and-update and change-propagation clauses of the outcome's PL-8 (full) mapping and supersedes the One-Time issuance the authoring activity produces.
 
-The trigger that fires most often is upstream rather than internal, a retailoring or overlay decision taken by the AO invalidating design content without anything inside the program having changed, which is why the review is written against the requirement set and not against the build.
+The trigger that fires most often is upstream rather than internal, namely a retailoring or overlay decision taken by the AO that invalidates design content without anything inside the program having changed. That is why the review is written against the requirement set and not against the build.
 
-The change-propagation clause is discharged by pushing each accepted revision into the sibling Security Implementation Plan's sequencing and into the SSP's control-implementation statements, so a design change that reaches neither is caught during the review rather than found during an assessment.
+The change-propagation clause is discharged by pushing each accepted revision into the sibling Security Implementation Plan's sequencing and into the SSP's control-implementation statements. As a result, a design change that reaches neither is caught during the review rather than found during an assessment.
 
 A change arriving through the Device and Infrastructure domain's Asset Lifecycle Change Control that alters the architecture, rather than a configuration inside it, is routed here rather than absorbed as a configuration change.
 
@@ -2370,11 +2370,11 @@ A change arriving through the Device and Infrastructure domain's Asset Lifecycle
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** Sequencing is where this plan earns its existence, and dependency order is the constraint teams most often discover late: identity is prerequisite to most of the Protect pillar, logging is prerequisite to every Operate pillar detection, and a rollout that funds detection before the telemetry it detects on will spend twice.
+**Supplemental Guidance:** Sequencing is where this plan earns its existence, and dependency order is the constraint teams most often discover late. Identity is prerequisite to most of the Protect pillar, and logging is prerequisite to every Operate pillar detection. A rollout that funds detection before the telemetry it detects on will spend twice.
 
 Record the outcome each product decision serves rather than only the product, because a plan listing tools without the outcomes behind them cannot be re-derived when a vendor is dropped.
 
-This is also the point at which the outline's structure is carried into the issue tracker, each outcome becoming a story and each activity its task, so a plan authored in a form that cannot be imported creates a transcription step that gets performed once and never again.
+This is also the point at which the outline's structure is carried into the issue tracker, with each outcome becoming a story and each activity its task. Thus, a plan authored in a form that cannot be imported creates a transcription step that gets performed once and never again.
 
 #### GV-5.2.2: Security Implementation Plan Review and Approval
 
@@ -2394,7 +2394,7 @@ This is also the point at which the outline's structure is carried into the issu
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** The approving authority for this plan is not the same as for the SADD, and the difference matters: a design can be approved inside the security organization, whereas a sequence that assumes money and staff can only be approved by whoever controls them, and a plan approved without them is a schedule nobody is bound to.
+**Supplemental Guidance:** The approving authority for this plan is not the same as for the SADD, and the difference matters. A design can be approved inside the security organization, whereas a sequence that assumes money and staff can only be approved by whoever controls them, and a plan approved without them is a schedule nobody is bound to.
 
 Contracting is named alongside engineering because a product decision recorded here frequently requires a clause the Third-Party and Supply Chain Governance capability's Standard Security Clause Library already holds, and discovering that after award is the expensive order to do it in.
 
@@ -2416,7 +2416,7 @@ Contracting is named alongside engineering because a product decision recorded h
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** The cadence is quarterly rather than annual because this is the fastest-moving document in the capability: it tracks procurement and delivery reality rather than design intent, and an annual review of a rollout sequence produces a document describing last year's plan and this year's excuses.
+**Supplemental Guidance:** The cadence is quarterly rather than annual because this is the fastest-moving document in the capability, since it tracks procurement and delivery reality rather than design intent. An annual review of a rollout sequence produces a document describing last year's plan and this year's excuses.
 
 A plan that has silently diverged from what teams are building is worse than none, because the SSP's implementation statements are written from it and will inherit the divergence.
 
@@ -2461,9 +2461,9 @@ Where a substitution changes what a control's implementation actually is rather 
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the development and protection clauses of the outcome's PL-2 (full) mapping, which is why marking and storage restrictions belong to it: a document listing every control, its implementation, and by implication its weaknesses is a targeting aid for anyone who obtains it, the same concern the SCRM records for its supplier content.
+**Supplemental Guidance:** This activity carries the development and protection clauses of the outcome's PL-2 (full) mapping, which is why marking and storage restrictions belong to it. A document listing every control, its implementation, and by implication its weaknesses is a targeting aid for anyone who obtains it, the same concern the SCRM records for its supplier content.
 
-Effort is Extensive rather than High because the volume is set by the tailored control count rather than by the document, and an implementation statement is written per control by whoever actually built it, which makes this the most widely distributed authoring effort in the capability.
+Effort is Extensive rather than High because the volume is set by the tailored control count rather than by the document. An implementation statement is written per control by whoever actually built it, which makes this the most widely distributed authoring effort in the capability.
 
 Statements are written from what the Security Implementation Plan delivered rather than from what the SADD designed, and a statement describing an intended product rather than the deployed one is the defect an assessor finds first.
 
@@ -2487,11 +2487,11 @@ Where the program authors in OSCAL, this activity produces the machine-readable 
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the plan-approval and distribution clauses of the outcome's PL-2 (full) mapping, and the approval it obtains is a separate act from the authorization decision the sibling Authorization to Operate (ATO) Process produces: this one accepts the plan as the description the system will be assessed against, that one accepts the risk of operating the system so described.
+**Supplemental Guidance:** This activity carries the plan-approval and distribution clauses of the outcome's PL-2 (full) mapping. The approval it obtains is a separate act from the authorization decision the sibling Authorization to Operate (ATO) Process produces. This one accepts the plan as the description the system will be assessed against, while that one accepts the risk of operating the system so described.
 
 Programs that collapse the two discover the cost when an assessment begins against a plan the AO never agreed was the right one.
 
-Distribution is bounded by the plan's own sensitivity, and the workable arrangement is the one the SCRM records, a scoped extract to the operating elements with the full document held to the approving authority and the security organization.
+Distribution is bounded by the plan's own sensitivity, and the workable arrangement is the one the SCRM records, namely a scoped extract to the operating elements with the full document held to the approving authority and the security organization.
 
 #### GV-5.3.3: SSP Periodic Review and Revision
 
@@ -2513,9 +2513,9 @@ Distribution is bounded by the plan's own sensitivity, and the workable arrangem
 
 **Supplemental Guidance:** This activity carries the review and update clauses of the outcome's PL-2 (full) mapping and supersedes the One-Time issuance the authoring activity produces.
 
-The annual cadence is a floor, and the changes that actually drive revision arrive event by event: the sibling Security Impact Analysis (SIA), which flags the SSP update each change requires, is the most reliable single source of them, and a program that connects the two has an SSP staying current without anyone auditing it for currency.
+The annual cadence is a floor, and the changes that actually drive revision arrive event by event. The sibling Security Impact Analysis (SIA), which flags the SSP update each change requires, is the most reliable single source of them, and a program that connects the two has an SSP staying current without anyone auditing it for currency.
 
-Assessment findings enter by the same route, through the Risk domain's Security Assessment Report (SAR) and Plan of Action and Milestones (POA&M), so a finding closable only by correcting an implementation statement closes here rather than staying open against an outcome that cannot close it.
+Assessment findings enter by the same route, through the Risk domain's Security Assessment Report (SAR) and Plan of Action and Milestones (POA&M). As a result, a finding closable only by correcting an implementation statement closes here rather than staying open against an outcome that cannot close it.
 
 #### GV-5.3.4: SSP Machine-Readable Authoring/Maintenance
 
@@ -2535,13 +2535,11 @@ Assessment findings enter by the same route, through the Risk domain's Security 
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** The bracket tag this activity carried is dropped now that Cross-Cutting Discipline records the designation as a structured field.
-
-It claims no share of the outcome's mapping, PL-2 being indifferent to the format its plan is kept in, and what it buys is downstream rather than local: an OSCAL-native SSP is consumed without transcription by the sibling Security Controls Traceability Matrix (SCTM)'s automation, by the Application domain's Evidence Export Pipeline, and by an assessor's own tooling, which is the argument that pipeline records for choosing the format.
+**Supplemental Guidance:** It claims no share of the outcome's mapping, since PL-2 is indifferent to the format its plan is kept in, and what it buys is downstream rather than local. An OSCAL-native SSP is consumed without transcription by the sibling Security Controls Traceability Matrix (SCTM)'s automation, by the Application domain's Evidence Export Pipeline, and by an assessor's own tooling, which is the argument that pipeline records for choosing the format.
 
 It is Level 3 because an authorization is granted against a document rather than a format, and no program has been denied one for authoring in a word processor.
 
-The failure mode to design out is a program that generates OSCAL from a document it continues to edit by hand, which produces two sources of truth and a rendering that drifts silently from the record, so the direction of authorship has to be settled before the first generation runs.
+The failure mode to design out is a program that generates OSCAL from a document it continues to edit by hand, which produces two sources of truth and a rendering that drifts silently from the record. Therefore, the direction of authorship has to be settled before the first generation runs.
 
 ### GV-5.4: Categorization and Control Selection Document (CCSD)
 
@@ -2583,7 +2581,7 @@ The failure mode to design out is a program that generates OSCAL from a document
 
 **Supplemental Guidance:** This activity carries the identification half of the outcome's RA-2 (partial) mapping.
 
-Completeness is the whole difficulty, and the types that go missing are predictable: the security telemetry and audit records the system generates about itself, backup and archive copies held under a different retention rule than the live data, and information the system merely transits for another party without ever storing.
+Completeness is the whole difficulty, and the types that go missing are predictable. They are the security telemetry and audit records the system generates about itself, backup and archive copies held under a different retention rule than the live data, and information the system merely transits for another party without ever storing.
 
 The Data domain's Data Discovery, Labeling, and Classification is the check on this list rather than its source, and running it against a completed inventory is what turns an assertion of completeness into a tested one.
 
@@ -2609,9 +2607,9 @@ Where mission data does not map cleanly to a catalog type, record the closest ma
 
 **Supplemental Guidance:** This activity carries the provisional-value half of the outcome's RA-2 (partial) mapping.
 
-Recording the rationale is what makes an adjustment reviewable, and adjustment is normal rather than exceptional in a special access program, where the aggregation of otherwise unremarkable types and the consequence of their disclosure both routinely push a value above the catalog's default.
+Recording the rationale is what makes an adjustment reviewable. Adjustment is normal rather than exceptional in a special access program, where the aggregation of otherwise unremarkable types and the consequence of their disclosure both routinely push a value above the catalog's default.
 
-Integrity and availability are the values most often assigned carelessly, since a program reasoning only about disclosure will set both low and then find at contingency planning time that the recovery objectives it needs are not supportable under the baseline it selected.
+Integrity and availability are the values most often assigned carelessly. A program reasoning only about disclosure will set both low and then find at contingency planning time that the recovery objectives it needs are not supportable under the baseline it selected.
 
 The values are provisional by name because the system-level determination is made in the sibling Security Categorization and may depart from the highest value here on a documented basis.
 
@@ -2633,7 +2631,7 @@ The values are provisional by name because the system-level determination is mad
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** The trigger is change rather than a calendar, because an information type arrives with a system change and never with the passage of time, and the changes that introduce one are usually not recognized as categorization events by the people making them: a connection agreed under the sibling System Interconnection Agreements (ISA/MOU/MOA), a new feed into a training corpus, or a mission taking on a new customer each admit a type without any component changing.
+**Supplemental Guidance:** The trigger is change rather than a calendar, because an information type arrives with a system change and never with the passage of time. The changes that introduce one are usually not recognized as categorization events by the people making them. For example, a connection agreed under the sibling System Interconnection Agreements (ISA/MOU/MOA), a new feed into a training corpus, or a mission taking on a new customer each admit a type without any component changing.
 
 Connect the trigger to the sibling Security Impact Analysis (SIA), which flags a CCSD update whenever a change admits an information type, rather than relying on someone remembering to run it.
 
@@ -2659,11 +2657,11 @@ An update that moves a provisional value is handed to the sibling Security Categ
 
 **Supplemental Guidance:** This activity carries the outcome's PL-11 (partial) mapping. The rationale recorded against each tailoring action is what the SCA's review and the AO's approval actually examine, so a control removed or a parameter set without one is a decision the program will be asked to reconstruct later, usually at assessment.
 
-Drafting the tailoring with the SABER in hand lets the PMO ISSE see which outcomes each proposed action would remove before proposing it, but the SADD is built against the approved set rather than the draft: an action the AO declines puts its outcomes back in scope.
+Drafting the tailoring with the SABER in hand lets the PMO ISSE see which outcomes each proposed action would remove before proposing it. However, the SADD is built against the approved set rather than the draft, since an action the AO declines puts its outcomes back in scope.
 
 Where the program's authorization framework publishes its baselines or overlays against NIST SP 800-53 Revision 4, the draft still cites Rev 5 identifiers, and the reconciliation between the two is recorded in the program's requirements traceability artifact rather than here. The draft is re-run on the same triggers as CCSD Periodic Update, since a new information type that moves the categorization moves the baseline under it.
 
-Where the system answers to more than one authorizing authority, as a system holding both sensitive compartmented information and special access program data does, the draft has to satisfy each authority's overlays at once, and the terms on which each accepts the other's decisions are recorded in the sibling Inherited Control Validation.
+Where the system answers to more than one authorizing authority, as a system holding both sensitive compartmented information and special access program data does, the draft has to satisfy each authority's overlays at once. The terms on which each accepts the other's decisions are recorded in the sibling Inherited Control Validation.
 
 ### GV-5.5: Security Categorization
 
@@ -2703,9 +2701,9 @@ Where the system answers to more than one authorizing authority, as a system hol
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the system half of the outcome's RA-2 (partial) mapping and the whole of its PL-10 (partial) claim, the baseline following directly from the levels determined here.
+**Supplemental Guidance:** This activity carries the system half of the outcome's RA-2 (partial) mapping and the whole of its PL-10 (partial) claim, since the baseline follows directly from the levels determined here.
 
-A high-water mark across types is the default rather than the rule, and both directions of departure need writing down: aggregation can raise a level above every individual type when the combined holding is more sensitive than its parts, and a compensating architectural separation can justify a lower one, but only where that separation is real and named.
+A high-water mark across types is the default rather than the rule, and both directions of departure need writing down. Aggregation can raise a level above every individual type when the combined holding is more sensitive than its parts, while a compensating architectural separation can justify a lower one, but only where that separation is real and named.
 
 Availability is the level a program is most tempted to understate and the one the Recovery domain will hold it to, since the recovery time and recovery point objectives the Contingency Plan (CP) commits to have to be supportable under the baseline this determination selects.
 
@@ -2727,7 +2725,7 @@ Availability is the level a program is most tempted to understate and the one th
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the documentation and approval elements of the outcome's RA-2 (partial) mapping, which are two obligations rather than one: the control requires the result to be documented in the security plan and separately requires verification that the authorizing official reviewed and approved it, so a categorization recorded in the SSP that no AO ever concurred in satisfies half the control.
+**Supplemental Guidance:** This activity carries the documentation and approval elements of the outcome's RA-2 (partial) mapping, which are two obligations rather than one. The control requires the result to be documented in the security plan and separately requires verification that the authorizing official reviewed and approved it. Thus, a categorization recorded in the SSP that no AO ever concurred in satisfies half the control.
 
 Concurrence taken here is what makes the baseline defensible later, because the expensive moment to learn that an AO disagrees with a categorization is after a year spent building to the baseline it selected.
 
@@ -2751,9 +2749,9 @@ The record goes into the SSP rather than into a standalone memorandum, which is 
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** A categorization that rises is the case programs handle badly, because the new baseline brings controls that were never designed, and the honest response is to treat the increase as a SADD revision feeding a Security Implementation Plan revision rather than as a documentation change.
+**Supplemental Guidance:** A categorization that rises is the case programs handle badly, because the new baseline brings controls that were never designed. The honest response is to treat the increase as a SADD revision feeding a Security Implementation Plan revision rather than as a documentation change.
 
-The annual review is a floor and the real triggers arrive from the sibling CCSD's change-driven update and from the sibling System Interconnection Agreements (ISA/MOU/MOA), a new connection to a higher-impact system being the classic uncaptured cause.
+The annual review is a floor, and the real triggers arrive from the sibling CCSD's change-driven update and from the sibling System Interconnection Agreements (ISA/MOU/MOA), where a new connection to a higher-impact system is the classic uncaptured cause.
 
 Where a reassessment moves a level, whether the change is significant enough to require reauthorization is decided by the sibling Ongoing Authorization rather than judged here.
 
@@ -2806,11 +2804,11 @@ Where a reassessment moves a level, whether the change is significant enough to 
 
 **Supplemental Guidance:** This activity carries the documentation element of the outcome's CA-3 (full) mapping and the identification element of its CA-3(7) (partial) claim.
 
-Discovery matters more than documentation here, because the connections a program knows about are already documented and the ones that will surprise it are the file drop stood up for a one-time data pull and never torn down, the vendor support tunnel, and the interface inherited with a system the program absorbed.
+Discovery matters more than documentation here, because the connections a program knows about are already documented. The ones that will surprise it are the file drop stood up for a one-time data pull and never torn down, the vendor support tunnel, and the interface inherited with a system the program absorbed.
 
 Reconcile the list against what the network actually carries, using the Network and Environment domain's boundary and flow records rather than a survey of system owners.
 
-Transitive exchange is where documentation most often stops early: knowing which system the program hands data to is not the same as knowing where that system forwards it, and the second question is the one the enhancement asks.
+Transitive exchange is where documentation most often stops early. Knowing which system the program hands data to is not the same as knowing where that system forwards it, and the second question is the one the enhancement asks.
 
 #### GV-5.6.2: ISA/MOU/MOA Development and Signatory Approval
 
@@ -2834,7 +2832,7 @@ Transitive exchange is where documentation most often stops early: knowing which
 
 Time Estimation is Medium-term rather than Short-term because the schedule belongs to the other party's approval chain rather than to the program's, and an agreement with an organization that categorizes its systems differently will spend most of its calendar on that difference.
 
-Name the terms that will be needed under pressure rather than only the ones needed to sign: what each side owes the other on notification of a compromise, which is the path the Response domain's Incident Response Plan (IRP) has to be able to follow outward, and what happens to the exchange when one side's authorization lapses.
+Name the terms that will be needed under pressure rather than only the ones needed to sign. These include what each side owes the other on notification of a compromise, which is the path the Response domain's Incident Response Plan (IRP) has to be able to follow outward, and what happens to the exchange when one side's authorization lapses.
 
 Signature authority is the clause most often got wrong, since a technical lead on either side can agree to an interface but cannot bind the organization whose risk it changes.
 
@@ -2858,7 +2856,7 @@ Signature authority is the clause most often got wrong, since a technical lead o
 
 **Supplemental Guidance:** This activity carries the review-and-update element of the outcome's CA-3 (full) mapping.
 
-The condition to design for is the expired agreement whose traffic never stopped, which is the normal result of a review that produces a finding but no enforcement point; pairing each expiry date with the boundary rule permitting the flow is what makes termination a real option rather than a recommendation.
+The condition to design for is the expired agreement whose traffic never stopped, which is the normal result of a review that produces a finding but no enforcement point. Pairing each expiry date with the boundary rule permitting the flow is what makes termination a real option rather than a recommendation.
 
 Renewal is also the natural moment to re-run the transitive question, since a partner's own downstream connections change without any notification obligation to this program.
 
@@ -2906,7 +2904,7 @@ A partner whose authorization has lapsed is a decision for the sibling Ongoing A
 
 Assemble against the AO's own stated package requirements rather than a generic list, since the fastest way to lose a cycle is to submit a package complete by the program's definition and short by the reviewer's.
 
-The mechanical work of collecting and packaging belongs to the sibling Authorization Package Compilation and is not repeated here; what this activity adds is the confirmation that the package as submitted is the one the AO asked for and that its artifacts agree with one another, a categorization stated one way in the SSP and another in the CCSD being the inconsistency reviewers find first.
+The mechanical work of collecting and packaging belongs to the sibling Authorization Package Compilation and is not repeated here. What this activity adds is the confirmation that the package as submitted is the one the AO asked for and that its artifacts agree with one another, since a categorization stated one way in the SSP and another in the CCSD is the inconsistency reviewers find first.
 
 #### GV-5.7.2: AO Risk Determination and Adjudication Tracking
 
@@ -2926,11 +2924,11 @@ The mechanical work of collecting and packaging belongs to the sibling Authoriza
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the whole of the outcome's CA-6 (partial) mapping, and the acceptance of inherited common controls is the element programs most often leave unrecorded and the one deciding what the program is and is not responsible for assessing.
+**Supplemental Guidance:** This activity carries the whole of the outcome's CA-6 (partial) mapping. The acceptance of inherited common controls is the element programs most often leave unrecorded, and it is the one deciding what the program is and is not responsible for assessing.
 
 Time Estimation reflects the AO's calendar rather than the program's exertion, which is why a Moderate Level of Effort sits against a Medium-term estimate.
 
-Record the decision's terms and not only its outcome: an authorization carrying a duration, a scope limitation, or a set of conditions is a different grant from an unqualified one, and a program that files only the letter cannot answer what it is permitted to change without reauthorizing.
+Record the decision's terms and not only its outcome. An authorization carrying a duration, a scope limitation, or a set of conditions is a different grant from an unqualified one, and a program that files only the letter cannot answer what it is permitted to change without reauthorizing.
 
 Where the determination rests on a residual the AO elects to carry, the acceptance is recorded through the Risk domain's Risk Acceptance Process under its authority tiers rather than as a note in this log.
 
@@ -2952,9 +2950,9 @@ Where the determination rests on a residual the AO elects to carry, the acceptan
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity claims neither CA-5 nor PM-4, on the reservation the outcome records and on the terms the framework's other remediation trackers already set; it consumes the POA&M rather than constituting one, and a program building a second register here will maintain two answers to the question of whether an item closed.
+**Supplemental Guidance:** This activity claims neither CA-5 nor PM-4, on the reservation the outcome records and on the terms the framework's other remediation trackers already set. It consumes the POA&M rather than constituting one, and a program building a second register here will maintain two answers to the question of whether an item closed.
 
-What it adds over the POA&M is the authorization view: most items on a program's plan of action affect posture, and a small subset are the ones the AO's decision was conditioned on, so that distinction has to be carried as an attribute rather than inferred at the moment it matters.
+What it adds over the POA&M is the authorization view. Most items on a program's plan of action affect posture, while a small subset are the ones the AO's decision was conditioned on, so that distinction has to be carried as an attribute rather than inferred at the moment it matters.
 
 A condition approaching its date without closure is escalated before it lapses and not after, because a lapsed condition is a change in authorization status the sibling Ongoing Authorization has to act on.
 
@@ -2976,9 +2974,9 @@ A condition approaching its date without closure is escalated before it lapses a
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity contributes to the outcome's CA-6 (partial) mapping for a bounded case of its authorization element: the AO authorizes a test rather than operation, on narrower terms and for a fixed period. DoD RMF calls this an interim authorization to test (IATT), and other frameworks provide equivalent bounded test authorizations under their own names.
+**Supplemental Guidance:** This activity contributes to the outcome's CA-6 (partial) mapping for a bounded case of its authorization element, where the AO authorizes a test rather than operation, on narrower terms and for a fixed period. DoD RMF calls this an interim authorization to test (IATT), and other frameworks provide equivalent bounded test authorizations under their own names.
 
-It is Level 2 because many programs never need one, testing entirely in an isolated environment with synthetic data. An interim authorization ends with the authorization decision or at its expiry, whichever comes first, and it does not carry forward into operation: a test that quietly becomes production has operated without an authorization.
+It is Level 2 because many programs never need one, since they test entirely in an isolated environment with synthetic data. An interim authorization ends with the authorization decision or at its expiry, whichever comes first, and it does not carry forward into operation. In other words, a test that quietly becomes production has operated without an authorization.
 
 ### GV-5.8: Authorization Package Compilation
 
@@ -3040,9 +3038,9 @@ Collection pulls from the Compliance domain's Compliance Evidence Collection and
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** Correcting a defect inside the package is what this activity has to be designed against, because a package edited downstream and a source artifact edited upstream will disagree, and the disagreement will be found during an assessment, which is the one-way rule the Application domain's Evidence Export Pipeline records for its own exports.
+**Supplemental Guidance:** This activity has to be designed against correcting a defect inside the package, because a package edited downstream and a source artifact edited upstream will disagree, and the disagreement will be found during an assessment. That is the one-way rule the Application domain's Evidence Export Pipeline records for its own exports.
 
-Cross-document consistency is where the real findings are and where a checklist review will not reach them: a categorization, a boundary description, and an interconnection list each appear in several artifacts written by different people at different times, and the version reaching the AO has to agree with itself.
+Cross-document consistency is where the real findings are and where a checklist review will not reach them. A categorization, a boundary description, and an interconnection list each appear in several artifacts written by different people at different times, and the version reaching the AO has to agree with itself.
 
 Run the review far enough ahead of submission that a returned defect can actually be fixed, since a review whose findings land in the submission week produces a decision to submit anyway.
 
@@ -3064,9 +3062,9 @@ Run the review far enough ahead of submission that a returned defect can actuall
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** Reproducibility is the requirement that justifies the activity: an AO's question six months after a decision is about what the package said at the time, and a program holding only current artifacts cannot answer it.
+**Supplemental Guidance:** Reproducibility is the requirement that justifies the activity, because an AO's question six months after a decision is about what the package said at the time, and a program holding only current artifacts cannot answer it.
 
-The retained submission is a snapshot rather than a second copy of the live documents, and it is the record of record for nothing in it, each artifact staying with its owning outcome.
+The retained submission is a snapshot rather than a second copy of the live documents, and it is the record of record for nothing in it, since each artifact stays with its owning outcome.
 
 Package sensitivity is the aggregate of its contents rather than the maximum of them, which usually places the assembled submission above every individual artifact inside it, and that is a marking decision worth taking deliberately rather than inheriting.
 
@@ -3088,7 +3086,7 @@ Package sensitivity is the aggregate of its contents rather than the maximum of 
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** The attestation's value is accountability: it is the point at which a named individual answers for the package's accuracy. It is not an assessment, and the distinction is worth preserving in implementation: the Risk domain's Security Assessment Report (SAR) is where an assessor reports what they found, while this statement records what the program asserts, and the two have different authors for that reason.
+**Supplemental Guidance:** The attestation's value is accountability, since it is the point at which a named individual answers for the package's accuracy. It is not an assessment, and the distinction is worth preserving in implementation. The Risk domain's Security Assessment Report (SAR) is where an assessor reports what they found, while this statement records what the program asserts, and the two have different authors for that reason.
 
 Under JSIG this attestation takes the form of the System Validation Letter, submitted with the package to the AO or the AO's designated representative as a separately signed document wherever the AO requires one, which makes this activity mandatory for that program. DoD RMF and ICD 503 programs carry the same accountability through the package submission itself and the system owner's approval of the SSP, and record it in whatever form their authorization framework prescribes.
 
@@ -3130,9 +3128,9 @@ Disclosing an evidence gap with a date costs less than an attestation later foun
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** Inheritance status is the field that repays the most attention and the one most often left blank: a control the program believes it inherits from a hosting provider or a common control provider, and that the provider does not believe it offers, is a gap nobody is working, and the row is where that disagreement becomes visible.
+**Supplemental Guidance:** Inheritance status is the field that repays the most attention and the one most often left blank. Sometimes the program believes it inherits a control from a hosting provider or a common control provider that the provider does not believe it offers. That is a gap nobody is working, and the row is where that disagreement becomes visible.
 
-Seed the matrix from the framework's own outcome-level NIST Control Mapping rather than from a blank template, since that mapping is the design intent the implementations were built to, but treat a row ending there as unfinished: a design-intent citation names what an outcome was meant to satisfy, and this matrix has to record what was actually built.
+Seed the matrix from the framework's own outcome-level NIST Control Mapping rather than from a blank template, since that mapping is the design intent the implementations were built to. However, treat a row ending there as unfinished, because a design-intent citation names what an outcome was meant to satisfy, while this matrix has to record what was actually built.
 
 A control in the tailored set with no row is the gap the Control Mapping Methodology's gap identification step describes, surfacing here at per-control granularity rather than at the outcome granularity the SADD works in.
 
@@ -3154,11 +3152,11 @@ A control in the tailored set with no row is the gap the Control Mapping Methodo
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This is the activity the outcome's whole contribution rests on, and the direction of authority has to be fixed before the first reconciliation rather than argued at each one: the SSP is the authoritative statement of how a control is implemented, and where the two disagree the matrix is corrected unless the review finds the SSP itself wrong, in which case the correction goes to the sibling SSP Periodic Review and Revision.
+**Supplemental Guidance:** This is the activity the outcome's whole contribution rests on, and the direction of authority has to be fixed before the first reconciliation rather than argued at each one. The SSP is the authoritative statement of how a control is implemented. Where the two disagree, the matrix is corrected unless the review finds the SSP itself wrong, in which case the correction goes to the sibling SSP Periodic Review and Revision.
 
 That is the rule the sibling capability's Control-to-Requirement Traceability Maintenance records from its own side.
 
-Semi-annual is a floor rather than the working cadence, most reconciliation happening on change through the sibling update activity, and the scheduled pass exists to catch the changes that reached one document and not the other.
+Semi-annual is a floor rather than the working cadence, since most reconciliation happens on change through the sibling update activity, and the scheduled pass exists to catch the changes that reached one document and not the other.
 
 #### GV-5.9.3: SCTM Periodic Update
 
@@ -3178,7 +3176,7 @@ Semi-annual is a floor rather than the working cadence, most reconciliation happ
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** The trigger is a change to the control set or to an implementation rather than a calendar, and the two sources differ in how they announce themselves: a retailoring arrives as a decision from the AO and is easy to notice, while a replaced implementation arrives as a Security Implementation Plan revision or a change ticket and is not, which is why the second path needs a connection to the Device and Infrastructure domain's Asset Lifecycle Change Control rather than a reminder.
+**Supplemental Guidance:** The trigger is a change to the control set or to an implementation rather than a calendar, and the two sources differ in how they announce themselves. A retailoring arrives as a decision from the AO and is easy to notice, while a replaced implementation arrives as a Security Implementation Plan revision or a change ticket and is not. That is why the second path needs a connection to the Device and Infrastructure domain's Asset Lifecycle Change Control rather than a reminder.
 
 A control removed by retailoring keeps its row with its disposition recorded rather than being deleted, because an assessor comparing this year's matrix against last year's will ask what became of it.
 
@@ -3200,13 +3198,11 @@ A control removed by retailoring keeps its row with its disposition recorded rat
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** The bracket tag this activity carried is dropped now that Cross-Cutting Discipline records the designation as a structured field.
-
-Generating both artifacts from one source makes the sibling validation activity's reconciliation unnecessary for the fields it covers, which is a stronger result than automating the comparison would be: two documents that cannot disagree need no reconciling.
+**Supplemental Guidance:** Generating both artifacts from one source makes the sibling validation activity's reconciliation unnecessary for the fields it covers, which is a stronger result than automating the comparison would be, since two documents that cannot disagree need no reconciling.
 
 It pairs with the sibling SSP Machine-Readable Authoring/Maintenance and is not worth attempting alone, since a machine-readable matrix generated from a hand-edited plan reintroduces the divergence it was built to remove.
 
-It is Level 3 for the reason that activity records, an authorization being granted against content rather than format, and the return is largest for a program carrying a large tailored set or several systems sharing common controls, where the manual alternative is a spreadsheet nobody can diff.
+It is Level 3 for the reason that activity records, namely that an authorization is granted against content rather than format. The return is largest for a program carrying a large tailored set or several systems sharing common controls, where the manual alternative is a spreadsheet nobody can diff.
 
 ### GV-5.10: Ongoing Authorization
 
@@ -3245,9 +3241,9 @@ It is Level 3 for the reason that activity records, an authorization being grant
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity consumes continuous monitoring rather than performing it, which is the basis on which the outcome declines CA-7, and its dependency runs to the Compliance domain's Continuous Monitoring Plan (ConMon), Control Assessment Scheduling, and Automated Technical Control Compliance Monitoring rather than to any collection this capability stands up.
+**Supplemental Guidance:** This activity consumes continuous monitoring rather than performing it, which is the basis on which the outcome declines CA-7. Its dependency runs to the Compliance domain's Continuous Monitoring Plan (ConMon), Control Assessment Scheduling, and Automated Technical Control Compliance Monitoring rather than to any collection this capability stands up.
 
-The translation is the work: a failed benchmark check is a compliance finding, and what has to be produced here is the judgment of whether it touches a control the authorization decision rested on, which most findings do not.
+The translation is the work. A failed benchmark check is a compliance finding, and what has to be produced here is the judgment of whether it touches a control the authorization decision rested on, which most findings do not.
 
 Build the view from the sources the program already has rather than waiting for all of them, since a posture view covering four control families honestly is worth more than one covering every family by assumption.
 
@@ -3269,9 +3265,9 @@ Build the view from the sources the program already has rather than waiting for 
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** Criteria agreed with the AO in advance are what make ongoing authorization a process rather than a run of individual negotiations, and the ones that pay are written against changes an engineer would recognize: a new interconnection, a categorization increase, a change of hosting environment, a control implementation replaced by a materially different one, or an authorization condition that lapsed.
+**Supplemental Guidance:** Criteria agreed with the AO in advance are what make ongoing authorization a process rather than a run of individual negotiations. The ones that pay are written against changes an engineer would recognize, such as a new interconnection, a categorization increase, a change of hosting environment, a control implementation replaced by a materially different one, or an authorization condition that lapsed.
 
-Publish them where the change arrives, in the Device and Infrastructure domain's Asset Lifecycle Change Control path and its Configuration Management Plan (CMP), because criteria held only inside the security organization get applied only when the security organization happens to hear about a change. The sibling Security Impact Analysis (SIA) is where they are applied, every analyzed change being tested against them before it is implemented.
+Publish them where the change arrives, in the Device and Infrastructure domain's Asset Lifecycle Change Control path and its Configuration Management Plan (CMP), because criteria held only inside the security organization get applied only when the security organization happens to hear about a change. The sibling Security Impact Analysis (SIA) is where they are applied, since every analyzed change is tested against them before it is implemented.
 
 The same criteria drive the reissue of Authorization Package Compilation's Package Accuracy Attestation and the sibling Security Categorization's reassessment, so they are written once and referenced rather than restated in three places.
 
@@ -3295,9 +3291,9 @@ The same criteria drive the reissue of Authorization Package Compilation's Packa
 
 **Supplemental Guidance:** This activity carries the practical half of the outcome's CA-6 (partial) claim, since an authorization is updated at a frequency only where something reaches the AO on that frequency to update it against.
 
-Report against the trigger criteria rather than as a general posture summary, which keeps the report short and makes an absence of escalations meaningful: an AO who receives a dashboard learns the program's state, and an AO who receives an exception report learns whether their own decision still holds.
+Report against the trigger criteria rather than as a general posture summary, which keeps the report short and makes an absence of escalations meaningful. An AO who receives a dashboard learns the program's state, while an AO who receives an exception report learns whether their own decision still holds.
 
-It draws its content from the sibling posture view and from the Compliance domain's reporting rather than computing figures of its own, on the reasoning the sibling capability's Security Program Metrics/Posture Dashboard for Leadership Reporting records for aggregation, and Cross-Cutting Discipline is None rather than Visualize because what is delivered is a reported determination rather than a view.
+It draws its content from the sibling posture view and from the Compliance domain's reporting rather than computing figures of its own, on the reasoning the sibling capability's Security Program Metrics/Posture Dashboard for Leadership Reporting records for aggregation. Cross-Cutting Discipline is None rather than Visualize because what is delivered is a reported determination rather than a view.
 
 ### GV-5.11: Security Impact Analysis (SIA)
 
@@ -3338,9 +3334,9 @@ It draws its content from the sibling posture view and from the Compliance domai
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the intake half of the outcome's CM-4 (partial) mapping. It does not replace the analyses change processes already perform: the Device and Infrastructure domain's Change Risk Assessment, System Prompt Governance's security review, Certification to Field's Deployment Risk Threshold Evaluation, and Model Optimization Governance's material-change classification each analyze impact on what they govern and hand their result here, while network configuration, identity platform, and OT/ICS maintenance changes, which have no such analysis of their own, are analyzed here directly.
+**Supplemental Guidance:** This activity carries the intake half of the outcome's CM-4 (partial) mapping. It does not replace the analyses change processes already perform. The Device and Infrastructure domain's Change Risk Assessment, System Prompt Governance's security review, Certification to Field's Deployment Risk Threshold Evaluation, and Model Optimization Governance's material-change classification each analyze impact on what they govern and hand their result here. On the other hand, network configuration, identity platform, and OT/ICS maintenance changes have no such analysis of their own, so they are analyzed here directly.
 
-Routine changes the Configuration Control Board has classified in advance as standard, such as a patch applied within an approved baseline, can be recorded against that standing classification rather than analyzed one by one, which keeps the intake from becoming the bottleneck that teaches engineers to route around it. A change class missing from the intake is the failure to design against, since a change that never reaches the analysis is approved with no one having asked what it does to the authorization.
+Routine changes the Configuration Control Board has classified in advance as standard, such as a patch applied within an approved baseline, can be recorded against that standing classification rather than analyzed one by one. This keeps the intake from becoming the bottleneck that teaches engineers to route around it. A change class missing from the intake is the failure to design against, since a change that never reaches the analysis is approved with no one having asked what it does to the authorization.
 
 #### GV-5.11.2: Security and Privacy Impact Determination and SIA Record
 
@@ -3360,9 +3356,9 @@ Routine changes the Configuration Control Board has classified in advance as sta
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the analytical core of the outcome's CM-4 (partial) mapping, and the question it asks differs from the asset-level one: not what the change does to the resource, but whether it changes anything the authorization was granted against. A change touching personally identifiable information is routed to the Compliance domain's Privacy Impact Assessments (PIA) through that outcome's trigger criteria rather than assessed for privacy here.
+**Supplemental Guidance:** This activity carries the analytical core of the outcome's CM-4 (partial) mapping, and the question it asks differs from the asset-level one. It asks not what the change does to the resource, but whether it changes anything the authorization was granted against. A change touching personally identifiable information is routed to the Compliance domain's Privacy Impact Assessments (PIA) through that outcome's trigger criteria rather than assessed for privacy here.
 
-The SIA record is the artifact assessors and AOs ask for by name under DoD RMF and JSIG alike, so it is kept per change, retained with the change record, and written so that someone who was not in the room can see what was considered and why the conclusion followed.
+The SIA record is the artifact assessors and AOs ask for by name under DoD RMF and JSIG alike. Therefore, it is kept per change, retained with the change record, and written so that someone who was not in the room can see what was considered and why the conclusion followed.
 
 #### GV-5.11.3: Significance Determination and Authorization Routing
 
@@ -3382,7 +3378,7 @@ The SIA record is the artifact assessors and AOs ask for by name under DoD RMF a
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity applies the criteria Ongoing Authorization's Risk-Based Reauthorization Trigger Criteria publishes rather than defining its own, and it decides that the AO needs to act without acting for them, which is why the outcome declines CA-6. Changes judged not significant are recorded and reach the AO in the sibling Periodic Authorization Status Reporting, so the absence of an escalation is itself visible.
+**Supplemental Guidance:** This activity applies the criteria Ongoing Authorization's Risk-Based Reauthorization Trigger Criteria publishes rather than defining its own. It decides that the AO needs to act without acting for them, which is why the outcome declines CA-6. Changes judged not significant are recorded and reach the AO in the sibling Periodic Authorization Status Reporting, so the absence of an escalation is itself visible.
 
 An emergency change implemented through the Device and Infrastructure domain's Emergency Change Process is analyzed retrospectively on the same terms, and one found significant after the fact is reported to the AO as such rather than quietly absorbed. The documentation updates flagged here are made by the outcomes that own those artifacts, which is how the SSP, the SCTM, and the CCSD stay current without being audited for currency.
 
@@ -3404,9 +3400,9 @@ An emergency change implemented through the Device and Infrastructure domain's E
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's CM-4(2) (full) mapping. It is distinct from the Device and Infrastructure domain's Post-Change Configuration Validation, which confirms that an asset still matches its secure baseline: a firewall rule change can leave the device perfectly on baseline while opening a path the boundary protection control was meant to close, and only checking the control itself finds that.
+**Supplemental Guidance:** This activity carries the outcome's CM-4(2) (full) mapping. It is distinct from the Device and Infrastructure domain's Post-Change Configuration Validation, which confirms that an asset still matches its secure baseline. A firewall rule change can leave the device perfectly on baseline while opening a path the boundary protection control was meant to close, and only checking the control itself finds that.
 
-Where the affected control is already covered by the Compliance domain's Automated Technical Control Compliance Monitoring, the verification can draw on that result rather than repeating it, and the verification scope is set by the SIA record rather than by the whole control set, which keeps it proportionate to the change.
+Where the affected control is already covered by the Compliance domain's Automated Technical Control Compliance Monitoring, the verification can draw on that result rather than repeating it. The verification scope is set by the SIA record rather than by the whole control set, which keeps it proportionate to the change.
 
 ### GV-5.12: Inherited Control Validation
 
@@ -3446,7 +3442,7 @@ Where the affected control is already covered by the Compliance domain's Automat
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity contributes to the outcome's SA-9 (partial) mapping. Authorizations attach to service offerings and impact levels rather than to providers, so a provider authorized at IL5 for its compute service may have no authorization for the analytics service an engineer added later, and the verification is done per service. For DoD cloud services this is the DoD provisional authorization at the required impact level; other frameworks name their own equivalents.
+**Supplemental Guidance:** This activity contributes to the outcome's SA-9 (partial) mapping. Authorizations attach to service offerings and impact levels rather than to providers, so a provider authorized at IL5 for its compute service may have no authorization for the analytics service an engineer added later. Thus, the verification is done per service. For DoD cloud services this is the DoD provisional authorization at the required impact level, while other frameworks name their own equivalents.
 
 #### GV-5.12.2: Customer Responsibility Matrix Integration into the SCTM
 
@@ -3486,7 +3482,7 @@ Where the affected control is already covered by the Compliance domain's Automat
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity contributes to the outcome's SA-9 (partial) mapping for the monitoring element. A provider's authorization can lapse, be reduced in scope, or carry new conditions without anything changing inside the program, and the program's own authorization silently inherits whatever happened, which is why the change goes through the same significance determination an internal change would.
+**Supplemental Guidance:** This activity contributes to the outcome's SA-9 (partial) mapping for the monitoring element. A provider's authorization can lapse, be reduced in scope, or carry new conditions without anything changing inside the program. The program's own authorization silently inherits whatever happened, which is why the change goes through the same significance determination an internal change would.
 
 #### GV-5.12.4: Reciprocity and Joint Authorization Terms
 
