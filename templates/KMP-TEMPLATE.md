@@ -1,13 +1,13 @@
 # Key Management Plan (KMP) — Template
 
-> **How to use this template.** This is a fill-in scaffold for producing a program's Key Management Plan per the SABER (`DA-3.13`, in [07-saber-data.md](../framework/07-saber-data.md)). The KMP is the Data domain's second governing plan-type deliverable, and it covers the algorithms, keys, certificates, and vaults that protect the data the DMP governs. Replace every `[bracketed]` placeholder, and delete the guidance callouts once a section is populated.
+> **How to use this template.** This is a fill-in scaffold for producing a program's Key Management Plan per the SABER (`DA-3.13`, in [07-saber-data.md](../framework/07-saber-data.md)). The KMP is the Data focus area's second governing plan-type deliverable, and it covers the algorithms, keys, certificates, and vaults that protect the data the DMP governs. Replace every `[bracketed]` placeholder, and delete the guidance callouts once a section is populated.
 >
 > **Why this template isn't organized like the SABER outline.** 12 activities route into the KMP. Activities are the right unit for tracing NIST control coverage, but they are the wrong unit for a document a person reads. Instead, this template groups them into **5 thematic sections** by subject rather than by the SABER capability that produced them. Unlike the other plan templates, **there's no appendix here**, because every one of the 12 items is a genuine decision or procedure rather than a catalog or rule set a system merely consults. Every section still names the SABER activity IDs it traces to.
 >
 > **What this document is, and is not:**
 > - **Not the DMP.** The two form a pair that is disjoint by subject. The DMP governs what data exists and what handling each class requires, while this plan governs the algorithms, keys, certificates, and vaults that implement that protection. Thus, a mapping from classification to encryption *requirement* belongs in the DMP. The algorithm baseline, key ownership infrastructure, and certificate lifecycle that the requirement draws on belong here.
 > - **Not the Security Implementation Plan.** This plan states the determination itself, such as which algorithms are approved, what the key rotation cadence is, and which vault tier is selected. It does not name the specific HSM, vault product, or CA platform that implements it, since tool and product selection belongs in the Security Implementation Plan.
-> - **Not the SSP.** The SSP's Data domain outcome narratives point here for specifics rather than restating them. This document is where those specifics live, so keep them precise and in one place.
+> - **Not the SSP.** The SSP's Data focus area outcome narratives point here for specifics rather than restating them. This document is where those specifics live, so keep them precise and in one place.
 > - **Not the SCTM.** No control-by-control classification as System-Specific, Hybrid, or Inherited belongs here, because that is the SCTM's own field (`GV-5.9.1`).
 >
 > **This document's own NIST Control Mapping:** `SC-1 (partial)` (`DA-3.13`). This plan operationalizes the cryptographic and key management slice of the system and communications protection policy-and-procedures requirement. It follows the same disjoint-by-layer split the AMP records for `AC-1`. Since `SC-1` has no control enhancements defined in SP 800-53 Rev 5, the base-control citation is already as specific as the catalog allows.
@@ -21,9 +21,9 @@
 | Program / System Name | `[program name]` |
 | KMP Version | `[e.g., 1.0]` |
 | Date | `[YYYY-MM-DD]` |
-| Prepared By | `[Data domain ISSE / PMO ISSE, with the key management, PKI, and secrets vault platform leads]` |
+| Prepared By | `[Data focus area ISSE / PMO ISSE, with the key management, PKI, and secrets vault platform leads]` |
 | Approved By | `[the accountable authority per DA-3.13.2, see Approval, below]` |
-| Source SADD Version | `[the SADD version whose Data domain outcomes this plan operationalizes, where the program maintains a SADD]` |
+| Source SADD Version | `[the SADD version whose Data focus area outcomes this plan operationalizes, where the program maintains a SADD]` |
 | Classification / Handling | `[marking]` |
 
 ### Version History
@@ -38,7 +38,7 @@
 
 ## Purpose and Scope
 
-`[One paragraph: this KMP consolidates the Data domain's key management decisions into a single governing document for [program name]. These decisions are the TLS enforcement policy, customer-managed-key adoption decision, approved cryptographic algorithm baseline, CNSA 2.0 transition plan, and vault service tier selection. They also include the key rotation cadences, key hierarchy and BYOK path, key escrow and recovery procedures, certificate profiles and issuance policy, revocation procedures, and secrets vault access policy. As a result, every outcome across the program that draws a key, certificate, or cryptographic algorithm has one referenceable source.]`
+`[One paragraph: this KMP consolidates the Data focus area's key management decisions into a single governing document for [program name]. These decisions are the TLS enforcement policy, customer-managed-key adoption decision, approved cryptographic algorithm baseline, CNSA 2.0 transition plan, and vault service tier selection. They also include the key rotation cadences, key hierarchy and BYOK path, key escrow and recovery procedures, certificate profiles and issuance policy, revocation procedures, and secrets vault access policy. As a result, every outcome across the program that draws a key, certificate, or cryptographic algorithm has one referenceable source.]`
 
 ---
 
@@ -88,7 +88,7 @@
 
 **Approved By:** `[name and role of the accountable authority]`
 
-**Circulated To:** `[stakeholders across the domain's contributing capabilities, and the outcomes elsewhere in the program whose keys, certificates, and cryptographic algorithms this plan governs]`
+**Circulated To:** `[stakeholders across the focus area's contributing capabilities, and the outcomes elsewhere in the program whose keys, certificates, and cryptographic algorithms this plan governs]`
 
 **Approval Date:** `[date]`
 

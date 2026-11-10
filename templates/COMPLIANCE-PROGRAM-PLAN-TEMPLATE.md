@@ -2,7 +2,7 @@
 
 > **How to use this template.** This is a fill-in scaffold for producing a program's Compliance Program Plan under the SABER (`CO-1`, `CO-2.2`, `CO-2.3`, `CO-3`, in [13-saber-compliance.md](../framework/13-saber-compliance.md)). Replace every `[bracketed]` placeholder, and delete the guidance callouts once a section is populated.
 >
-> **Why this document is architecturally like the Governance Program Charter, the AI/ML Governance Charter, and the Risk Management Program Charter.** No outcome under `CO-1`, `CO-2.2`, `CO-2.3`, or `CO-3` claims a control whose own subject is a named plan. `CO-1.1` (Regulatory Compliance Mapping) carries **no NIST Control Mapping at all**, which its own source text declines at length. Meanwhile, `CO-2.2`, `CO-2.3`, and `CO-3.1`/`CO-3.2` each carry only partial claims, split across as many as four disjoint sibling outcomes. For example, `CA-2` alone is split four ways, across the Risk domain's Security Assessment Plan and SAR and two of this plan's own sections. That is the widest disjoint split anywhere in this framework. The Compliance domain file never uses the terms "Compliance Program Plan" or "compendium" at all. Thus, this is a **proposed compendium**, namely a document-management bundle for the audience that reads compliance-program policy material, not a control-grounded plan.
+> **Why this document is architecturally like the Governance Program Charter, the AI/ML Governance Charter, and the Risk Management Program Charter.** No outcome under `CO-1`, `CO-2.2`, `CO-2.3`, or `CO-3` claims a control whose own subject is a named plan. `CO-1.1` (Regulatory Compliance Mapping) carries **no NIST Control Mapping at all**, which its own source text declines at length. Meanwhile, `CO-2.2`, `CO-2.3`, and `CO-3.1`/`CO-3.2` each carry only partial claims, split across as many as four disjoint sibling outcomes. For example, `CA-2` alone is split four ways, across the Risk focus area's Security Assessment Plan and SAR and two of this plan's own sections. That is the widest disjoint split anywhere in this framework. The Compliance focus area file never uses the terms "Compliance Program Plan" or "compendium" at all. Thus, this is a **proposed compendium**, namely a document-management bundle for the audience that reads compliance-program policy material, not a control-grounded plan.
 >
 > **The privacy plan is a separate document.** The Privacy Program Charter and Policy outcome (`CO-4.1`) claims six full controls, including `PM-18`, whose own NIST title is literally "Privacy Program Plan." That makes it a real governing plan rather than ungrounded bundling, so it belongs in no compendium. Instead, it stands as its own document, `PRIVACY-PROGRAM-CHARTER-AND-POLICY-TEMPLATE.md`, which this compendium sits alongside.
 >
@@ -12,9 +12,9 @@
 > - **Not the Continuous Monitoring Plan (ConMon).** `CO-2.1` is independently grounded in `CA-1`, following the same `-1`-family pattern as the AMP (`AC-1`) and the CMP (`CM-1`). It is a real, separate governing plan, not part of this compendium.
 > - **Not the Privacy Impact Assessment (PIA).** The framework's own rule-1 list explicitly names `CO-4.2` among the RMF artifacts that stay separate no matter what.
 > - **Not the Privacy Program Charter and Policy.** As noted above, it is its own standalone plan, and this compendium never restates its content.
-> - **Not the Security Assessment Plan, SAR, or RAR.** These are RMF-named package artifacts the Risk domain owns. This plan's Sections 2 and 3 state the scheduling and scope *methodology* those artifacts are built against, but they don't restate the artifacts themselves.
+> - **Not the Security Assessment Plan, SAR, or RAR.** These are RMF-named package artifacts the Risk focus area owns. This plan's Sections 2 and 3 state the scheduling and scope *methodology* those artifacts are built against, but they don't restate the artifacts themselves.
 > - **Not the Security Implementation Plan.** This plan states the determination itself, such as the assessor-independence criteria and the audit charter's scope. It does not name the specific GRC platform or audit-management tool that implements it.
-> - **Not the SSP.** The SSP's Compliance domain outcome narratives point here for specifics instead of restating them.
+> - **Not the SSP.** The SSP's Compliance focus area outcome narratives point here for specifics instead of restating them.
 > - **Not the SCTM.** No control-by-control classification (System-Specific/Hybrid/Inherited) belongs here, since that is the SCTM's own field (`GV-5.9.1`).
 >
 > **This document's own NIST Control Mapping:** none as a whole, since each section below carries its own independent citation. Sections 1 and 5 carry none, as explicitly declined in source. Section 2 cites `CA-2` partial, `CA-2(1)` full, `CA-2(3)` full, and `CA-7(1)` full. Section 3 cites `CA-2` partial, `CA-2(2)` full, and `CA-7(5)` full. Section 4 cites `PM-14` full.
@@ -28,9 +28,9 @@
 | Program / System Name | `[program name]` |
 | Plan Version | `[e.g., 1.0]` |
 | Date | `[YYYY-MM-DD]` |
-| Prepared By | `[Compliance domain ISSE / PMO ISSE, with the internal audit function and program counsel]` |
+| Prepared By | `[Compliance focus area ISSE / PMO ISSE, with the internal audit function and program counsel]` |
 | Approved By | `[the accountable authority for each section, as listed under Approval below, since no single outcome confers approval authority over the whole compendium]` |
-| Source SADD Version | `[the SADD version whose Compliance domain outcomes this document operationalizes, where the program maintains a SADD]` |
+| Source SADD Version | `[the SADD version whose Compliance focus area outcomes this document operationalizes, where the program maintains a SADD]` |
 | Classification / Handling | `[marking]` |
 
 ### Version History
@@ -45,7 +45,7 @@
 
 ## Purpose and Scope
 
-`[One paragraph: this Compliance Program Plan consolidates content produced across the Compliance domain into a single reference document for [program name]'s compliance-program stakeholders. It covers the regulatory and framework requirement mapping methodology, the control assessment scheduling and assessor coordination criteria, and the annual security review's scope and methodology. It also covers the internal audit program's charter and schedule and the external audit coordination process.]`
+`[One paragraph: this Compliance Program Plan consolidates content produced across the Compliance focus area into a single reference document for [program name]'s compliance-program stakeholders. It covers the regulatory and framework requirement mapping methodology, the control assessment scheduling and assessor coordination criteria, and the annual security review's scope and methodology. It also covers the internal audit program's charter and schedule and the external audit coordination process.]`
 
 ---
 
@@ -53,7 +53,7 @@
 
 *Traces to `CO-1.1.1`, `CO-1.1.2`, `CO-1.1.3`.*
 
-`[This section identifies every statutory, contractual, and framework obligation binding the program. For each one, it names the instrument, the authority or contract clause that binds the program to it, and the part of the program it reaches. Obligations most often enter through contract flow-down rather than published statute, so the contract file is read alongside public sources rather than instead of them. The section states the method for decomposing each instrument into discrete, testable requirements and mapping each one to the specific outcomes or control implementations that satisfy it. Decomposition goes down to the requirement itself rather than stopping at a framework's top-level domain, since a crosswalk drawn at that altitude cannot be checked for truth. Any requirement with no matching control is recorded as a gap with a named owner and a path to closure. Finally, the section assigns a named position to monitor the statutory, acquisition, and framework landscape. That position re-runs the inventory and gap analysis whenever an instrument changes, a new clause is flowed down, or the program takes on a new holding or mission. Notably, a contract modification, not a new publication, is the trigger most often missed.]`
+`[This section identifies every statutory, contractual, and framework obligation binding the program. For each one, it names the instrument, the authority or contract clause that binds the program to it, and the part of the program it reaches. Obligations most often enter through contract flow-down rather than published statute, so the contract file is read alongside public sources rather than instead of them. The section states the method for decomposing each instrument into discrete, testable requirements and mapping each one to the specific outcomes or control implementations that satisfy it. Decomposition goes down to the requirement itself rather than stopping at a framework's top-level focus area, since a crosswalk drawn at that altitude cannot be checked for truth. Any requirement with no matching control is recorded as a gap with a named owner and a path to closure. Finally, the section assigns a named position to monitor the statutory, acquisition, and framework landscape. That position re-runs the inventory and gap analysis whenever an instrument changes, a new clause is flowed down, or the program takes on a new holding or mission. Notably, a contract modification, not a new publication, is the trigger most often missed.]`
 
 ---
 

@@ -1,6 +1,6 @@
 # Security Architecture and Design Document (SADD) — Template
 
-> **How to use this template.** This is a fill-in scaffold for producing a program's Security Architecture and Design Document per the SABER (see [01-saber-intro.md](../framework/01-saber-intro.md)). The SABER defines the SADD as RMF's missing "Step 2.5: Design" artifact. A PMO ISSE produces it by applying the SABER's pillar/domain/capability/outcome hierarchy against the program's AO-approved Categorization and Control Selection Document (CCSD). Replace every `[bracketed]` placeholder, and delete the guidance callouts (blockquotes like this one) once a section is populated. Also delete any domain or capability that the program's categorization and tailoring genuinely places out of scope. However, don't leave a domain section empty without saying so explicitly, as Section 5 explains.
+> **How to use this template.** This is a fill-in scaffold for producing a program's Security Architecture and Design Document per the SABER (see [01-saber-intro.md](../framework/01-saber-intro.md)). The SABER defines the SADD as RMF's missing "Step 2.5: Design" artifact. A PMO ISSE produces it by applying the SABER's pillar/focus area/capability/outcome hierarchy against the program's AO-approved Categorization and Control Selection Document (CCSD). Replace every `[bracketed]` placeholder, and delete the guidance callouts (blockquotes like this one) once a section is populated. Also delete any focus area or capability that the program's categorization and tailoring genuinely places out of scope. However, don't leave a focus area section empty without saying so explicitly, as Section 5 explains.
 >
 > **What this document is, and is not** (carry these boundaries into the populated version, don't just read them here):
 > - **Not the program's requirements traceability artifact.** This document records design intent, meaning which outcome is meant to satisfy which control. It does not record implementation narratives, assessment results, or continuous monitoring status. Those live in the separately maintained traceability artifact and, downstream, in the SSP.
@@ -35,7 +35,7 @@
 
 `[One or two paragraphs stating that this SADD translates the requirement set the AO approved in the CCSD for [program name] into an implementable security architecture, applying the SABER framework's POMAV model (Protect, Operate, Manage, Automate, Visualize). It sits between RMF Step 2 (Select), which yields the tailored requirement set, and RMF Step 3 (Implement), which yields the Security Implementation Plan, and its own boundary ends where implementation begins.]`
 
-**Boundary case-outs (if any):** `[Note anything explicitly outside this program's scope, such as personnel and physical security. The SABER itself excludes that area as the domain of the PSO or equivalent (the SSO for SCI) rather than the PMO ISSE's.]`
+**Boundary case-outs (if any):** `[Note anything explicitly outside this program's scope, such as personnel and physical security. The SABER itself excludes that area as the focus area of the PSO or equivalent (the SSO for SCI) rather than the PMO ISSE's.]`
 
 ---
 
@@ -81,7 +81,7 @@
 - [ ] Cyber-Physical System (OT/ICS)
 - [ ] Air-Gapped/Isolated
 
-**Affected Components footprint for this program.** This is the SABER's own finer-grained filter, one level below Deployment Type, and a parent category being in scope does not mean every sub-value under it is. For example, a program can field `AI/ML System` while never fine-tuning anything. In that case, `Fine-Tuned Model` stays unchecked, and every outcome scoped specifically to it drops out of Section 5, even though the AI/ML domain overall stays in scope. That includes Continuous Training's capability and any activity whose own Affected Components cite `Fine-Tuned Model` rather than the bare parent. Check every sub-value the program actually has, not just the parent category:
+**Affected Components footprint for this program.** This is the SABER's own finer-grained filter, one level below Deployment Type, and a parent category being in scope does not mean every sub-value under it is. For example, a program can field `AI/ML System` while never fine-tuning anything. In that case, `Fine-Tuned Model` stays unchecked, and every outcome scoped specifically to it drops out of Section 5, even though the AI/ML focus area overall stays in scope. That includes Continuous Training's capability and any activity whose own Affected Components cite `Fine-Tuned Model` rather than the bare parent. Check every sub-value the program actually has, not just the parent category:
 
 - [ ] **Compute**
     - [ ] Virtual Machine/Server
@@ -178,13 +178,13 @@
 
 ## 4. Reusable Outcome and Activity Block (copy this pattern into Section 5)
 
-> Every SABER leaf outcome selected into this program's architecture gets one of these blocks, and every activity beneath an in-scope outcome gets a nested activity item beneath it. Copy this pattern once per outcome, and once per activity within it, under the relevant domain or capability heading in Section 5, and then delete this section.
+> Every SABER leaf outcome selected into this program's architecture gets one of these blocks, and every activity beneath an in-scope outcome gets a nested activity item beneath it. Copy this pattern once per outcome, and once per activity within it, under the relevant focus area or capability heading in Section 5, and then delete this section.
 >
 > **Outcome-level fields** mirror the SABER's own Outcome-Level Metadata Methodology, so don't invent new fields.
 >
 > **Activity-level fields** carry forward four design classifications (Control Type, Cross-Cutting Discipline, Maturity Model, ConMon Activity) and three qualitative planning tiers (Level of Effort, Cost, Time Estimation). All seven come directly from the SABER framework's own per-activity metadata. None of them require a tool or vendor to already be selected, since the framework writes its tiers (e.g., "Moderate effort," "Short-term") tool-agnostically, just as it writes the outcome-level fields. Carrying them into the SADD gives the Security Implementation Plan a populated baseline to refine into tool-specific figures, an actual budget, and calendar dates. Otherwise, the SIP would have to re-derive effort, cost, and time estimates from nothing. Sequencing itself still comes from two things this SADD captures. First, the Maturity Model tier sets the order, since Level 1 (mandatory) work precedes Level 2 (recommended), which precedes Level 3 (optimal). Second, the source text's Description or Supplemental Guidance may call out a structural dependency between activities (e.g., "consumes the anchor established by X"). Carry that guidance text forward rather than dropping it, because it is the dependency graph the SIP sequences against.
 >
-> Markdown heading depth bottoms out at the outcome (`######`), which sits six levels deep once nested under a `###` pillar, `####` domain, and `#####` capability. As a result, activities are **not** their own heading, so use the bold list-item pattern shown below instead.
+> Markdown heading depth bottoms out at the outcome (`######`), which sits six levels deep once nested under a `###` pillar, `####` focus area, and `#####` capability. As a result, activities are **not** their own heading, so use the bold list-item pattern shown below instead.
 
 ###### `[Outcome ID, e.g. ID-1.1]`: `[Outcome Title]`
 
@@ -218,11 +218,11 @@
 
 ---
 
-## 5. Pillar, Domain, and Capability Design
+## 5. Pillar, Focus Area, and Capability Design
 
-> Work through each domain below. For a domain entirely out of scope for this program, say so explicitly with a one-line rationale rather than deleting the heading. A missing section reads as an oversight, while a scoped-out section reads as a decision. Within an in-scope domain, add a `#####` capability heading, one level below the `####` domain heading, for each relevant SABER capability, titled exactly as the framework titles it. Under each capability, add one outcome block (Section 4's pattern, at `######`) per selected outcome, and nest that outcome's in-scope activities inside it as bold list items per Section 4's Activities pattern.
+> Work through each focus area below. For a focus area entirely out of scope for this program, say so explicitly with a one-line rationale rather than deleting the heading. A missing section reads as an oversight, while a scoped-out section reads as a decision. Within an in-scope focus area, add a `#####` capability heading, one level below the `####` focus area heading, for each relevant SABER capability, titled exactly as the framework titles it. Under each capability, add one outcome block (Section 4's pattern, at `######`) per selected outcome, and nest that outcome's in-scope activities inside it as bold list items per Section 4's Activities pattern.
 >
-> Before adding a block, check the candidate outcome's own Affected Components against Section 3's footprint, not just whether its parent domain is in scope. A domain being in scope doesn't mean every outcome inside it applies. For example, an AI/ML program with no `Fine-Tuned Model` in its Section 3 footprint skips Continuous Training's outcomes and any other activity whose own Affected Components cite that sub-value specifically. Likewise, a program with no `Cyber-Physical System (OT/ICS)` deployment skips outcomes scoped to `OT/ICS Device`. When an outcome's Affected Components sit at the bare parent category rather than a sub-value, treat it as in scope whenever any checked sub-value under that category applies. Apply the same scope test to each individual activity beneath an in-scope outcome. An outcome can stay in scope while one of its own activities drops out because it is scoped narrowly to an excluded component or environment.
+> Before adding a block, check the candidate outcome's own Affected Components against Section 3's footprint, not just whether its parent focus area is in scope. A focus area being in scope doesn't mean every outcome inside it applies. For example, an AI/ML program with no `Fine-Tuned Model` in its Section 3 footprint skips Continuous Training's outcomes and any other activity whose own Affected Components cite that sub-value specifically. Likewise, a program with no `Cyber-Physical System (OT/ICS)` deployment skips outcomes scoped to `OT/ICS Device`. When an outcome's Affected Components sit at the bare parent category rather than a sub-value, treat it as in scope whenever any checked sub-value under that category applies. Apply the same scope test to each individual activity beneath an in-scope outcome. An outcome can stay in scope while one of its own activities drops out because it is scoped narrowly to an excluded component or environment.
 
 ### Protect (Zero Trust Protections)
 
@@ -246,7 +246,7 @@
 
 #### AI: Artificial Intelligence
 
-`[Capability and outcome blocks. If the program fields no AI/ML systems, state that explicitly rather than omitting the domain.]`
+`[Capability and outcome blocks. If the program fields no AI/ML systems, state that explicitly rather than omitting the focus area.]`
 
 #### DA: Data
 
@@ -296,7 +296,7 @@
 
 > Add one row per control or enhancement in the AO-tailored baseline, regardless of how many outcomes it takes to satisfy it. This table is the traversable index into Section 5, so once the SADD is approved, build the program's Security Controls Traceability Matrix from it rather than re-deriving the mapping a second time.
 
-| Control ID | Full / Partial | Owning Outcome(s) | Pillar / Domain |
+| Control ID | Full / Partial | Owning Outcome(s) | Pillar / Focus Area |
 |---|---|---|---|
 | `[e.g., AC-2(1)]` | `[Full / Partial]` | `[e.g., ID-1.1, ID-1.5]` | `[e.g., Protect / Identity]` |
 

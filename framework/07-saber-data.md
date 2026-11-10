@@ -1,27 +1,27 @@
 # DA: Data
 
-Data ensures that sensitive information is protected at rest, in transit, and in use, and it is the asset every other Protect domain ultimately exists to defend. Since identity, endpoint, network, application, and model controls all serve in the end to prevent unauthorized access to or disclosure of information, this domain underwrites the rest of the pillar. Its scope covers three areas, namely data awareness and classification, data encryption, and cryptographic management. First, awareness work establishes discovery, labeling, and classification, along with provenance and lineage verification, data loss prevention, data rights management, and media protection. Second, encryption applies classification-tied, transport, and at-rest protection, and it records the customer-managed-key decisions that determine who controls the keys. Third, cryptographic management provides the supporting infrastructure, including FIPS-validated modules, key and certificate lifecycle automation, hardware security modules, and secrets vault access, hardening, and monitoring, all governed by a key management plan.
+Data ensures that sensitive information is protected at rest, in transit, and in use, and it is the asset every other Protect focus area ultimately exists to defend. Since identity, endpoint, network, application, and model controls all serve in the end to prevent unauthorized access to or disclosure of information, this focus area underwrites the rest of the pillar. Its scope covers three areas, namely data awareness and classification, data encryption, and cryptographic management. First, awareness work establishes discovery, labeling, and classification, along with provenance and lineage verification, data loss prevention, data rights management, and media protection. Second, encryption applies classification-tied, transport, and at-rest protection, and it records the customer-managed-key decisions that determine who controls the keys. Third, cryptographic management provides the supporting infrastructure, including FIPS-validated modules, key and certificate lifecycle automation, hardware security modules, and secrets vault access, hardening, and monitoring, all governed by a key management plan.
 
 ## DA-1: Data Awareness and Classification
 
-Every other part of this domain applies a rule to a piece of data, and none of those rules can be applied selectively until the program knows what it holds, where that data sits, and what handling each class requires. This capability produces that knowledge and then puts it to use. Discovery and labeling assign the classification attributes, while attribute-based enforcement and rights management resolve access and release decisions against them. Provenance verification establishes what a record is before it is trusted, and threat detection and loss prevention watch the query and egress paths by which data is reached and removed. Additionally, de-identification and disclosure review govern the datasets the program releases or shares outside its control, and the media procedures govern the copy that leaves on a physical article rather than over a network. The Data Management Plan (DMP) is where the retention, disposition, minimization, and policy determinations these outcomes make are consolidated into one governing artifact.
+Every other part of this focus area applies a rule to a piece of data, and none of those rules can be applied selectively until the program knows what it holds, where that data sits, and what handling each class requires. This capability produces that knowledge and then puts it to use. Discovery and labeling assign the classification attributes, while attribute-based enforcement and rights management resolve access and release decisions against them. Provenance verification establishes what a record is before it is trusted, and threat detection and loss prevention watch the query and egress paths by which data is reached and removed. Additionally, de-identification and disclosure review govern the datasets the program releases or shares outside its control, and the media procedures govern the copy that leaves on a physical article rather than over a network. The Data Management Plan (DMP) is where the retention, disposition, minimization, and policy determinations these outcomes make are consolidated into one governing artifact.
 
 ### DA-1.1: Data Discovery, Labeling, and Classification
 
-**Description:** Data the program cannot locate cannot be protected at the grain its sensitivity requires, and an unlabeled record is handled at whatever level its store happens to provide. Deploy discovery scanning across the program's file, object, and endpoint storage to find where sensitive information actually resides, then label what it finds according to the program's information-type definitions. Additionally, enable the native classification features of the database platforms so that column- and field-level sensitivity is recorded where the structured data lives. Every classification-driven control downstream reads these labels, and the Artificial Intelligence domain's Scoping, Requirements, and Design capability inherits this outcome rather than restating it, since a model trained on mislabeled data carries the wrong handling requirements for the rest of its service life.
+**Description:** Data the program cannot locate cannot be protected at the grain its sensitivity requires, and an unlabeled record is handled at whatever level its store happens to provide. Deploy discovery scanning across the program's file, object, and endpoint storage to find where sensitive information actually resides, then label what it finds according to the program's information-type definitions. Additionally, enable the native classification features of the database platforms so that column- and field-level sensitivity is recorded where the structured data lives. Every classification-driven control downstream reads these labels, and the Artificial Intelligence focus area's Scoping, Requirements, and Design capability inherits this outcome rather than restating it, since a model trained on mislabeled data carries the wrong handling requirements for the rest of its service life.
 
 **NIST Control Mapping:**
 
 - **CM-12 (partial):** the framework's only claim of the control, for documenting where sensitive information resides and which components hold it. It is partial because tracking location changes over time also rests on the DMP's retention and disposition schedule.
 - **CM-12(1) (full):** the two activities are the automated tooling that identifies information on system components, across unstructured and structured stores.
-- **AC-16 (partial):** associates classification attributes with information in storage, a partial slice. AC-16(3) is held by the Artificial Intelligence domain, and AC-16(7) and AC-16(10) by Attribute-Based Data and Application Access Enforcement (ABAC).
+- **AC-16 (partial):** associates classification attributes with information in storage, a partial slice. AC-16(3) is held by the Artificial Intelligence focus area, and AC-16(7) and AC-16(10) by Attribute-Based Data and Application Access Enforcement (ABAC).
 - **AC-16(1) (partial):** associates attributes dynamically as data is created, ingested, or changed, a partial slice beyond the scheduled sweep.
 - **Declined:** RA-2 belongs to the Manage pillar's Security Categorization, while this outcome only labels data against those information types.
 
 **Deployment Type:**
 
 - **Cloud, On-Premises, Hybrid, Air-Gapped/Isolated:** discovery and labeling apply to the program's file, object, endpoint, and database stores wherever they sit.
-- **Cyber-Physical System (OT/ICS):** omitted, because control-system data is labeled where it reaches conventional stores through Network and Environment domain paths.
+- **Cyber-Physical System (OT/ICS):** omitted, because control-system data is labeled where it reaches conventional stores through Network and Environment focus area paths.
 
 **Affected Components:**
 
@@ -48,7 +48,7 @@ Every other part of this domain applies a rule to a piece of data, and none of t
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the outcome's CM-12, CM-12(1), and AC-16(1) mappings. Run the first pass in report-only mode and tune the detection patterns before letting it write labels, since mislabeling at scale is hard to undo. Store ownership records from the Device and Infrastructure domain are a practical prerequisite for adjudicating labels.
+**Supplemental Guidance:** This activity carries the outcome's CM-12, CM-12(1), and AC-16(1) mappings. Run the first pass in report-only mode and tune the detection patterns before letting it write labels, since mislabeling at scale is hard to undo. Store ownership records from the Device and Infrastructure focus area are a practical prerequisite for adjudicating labels.
 
 #### DA-1.1.2: Database Classification and Integration
 
@@ -76,14 +76,14 @@ Every other part of this domain applies a rule to a piece of data, and none of t
 
 **NIST Control Mapping:**
 
-- **AC-3(13) (partial):** enforces attributes at the data and application layers. The Identity domain's Adaptive, Risk-Based Access Control holds the access-time slice, and the two are tracked together.
+- **AC-3(13) (partial):** enforces attributes at the data and application layers. The Identity focus area's Adaptive, Risk-Based Access Control holds the access-time slice, and the two are tracked together.
 - **AC-3(3) (partial):** the framework's only claim, for the classification and compartment rule no user or data owner can override. It is partial because it covers only the access paths this outcome's enforcement points sit on.
 - **AC-4(1) (partial):** uses attributes to enforce flow between compartments inside one classification level. Cross Domain Solution (CDS) Transfer Procedures holds the other flow slices for movement between levels.
 - **AC-16(7) (partial):** ensures every enforcement point reads the same attribute the same way, in partial support of the decision point design.
 - **AC-16(10) (partial):** the schema activity defines and changes the attribute types and values available, as one partial slice of the enhancement.
 - **AC-24 (partial), AC-24(1) (partial):** the framework's only claims, for deciding each request before enforcement and passing the result to enforcement points. They are partial because enforcement coverage depends on the access paths integrated.
 - **AC-21 (partial):** the framework's only claim, for checking a partner's clearance, compartment, and need-to-know against the information's labels before a share. It is partial because access outside program systems is verified through the PSO.
-- **Declined:** AC-16 at the base is held by Data Discovery, Labeling, and Classification. AC-16(3) is held by the Artificial Intelligence domain's Retrieval-Augmented Generation (RAG) and Vector Store Security.
+- **Declined:** AC-16 at the base is held by Data Discovery, Labeling, and Classification. AC-16(3) is held by the Artificial Intelligence focus area's Retrieval-Augmented Generation (RAG) and Vector Store Security.
 
 **Deployment Type:**
 
@@ -94,7 +94,7 @@ Every other part of this domain applies a rule to a piece of data, and none of t
 
 - **First-Party/Custom Application Code, API/Interface Contract:** the application entry points and API gateways that host enforcement points.
 - **Database Service, Object/File Storage:** the data access layers an enforcement point sits in front of.
-- **Directory/Platform Core Infrastructure:** the authoritative source of subject attributes, read from the Identity domain's stores rather than maintained here.
+- **Directory/Platform Core Infrastructure:** the authoritative source of subject attributes, read from the Identity focus area's stores rather than maintained here.
 
 **Security Impact:** High
 
@@ -220,12 +220,12 @@ Every other part of this domain applies a rule to a piece of data, and none of t
 
 ### DA-1.3: Data Provenance and Lineage Verification
 
-**Description:** A record's trustworthiness depends on where it came from and what happened to it in transit, and neither is recoverable after the fact unless it was captured at ingest. Establish origin tracking for every external and internal feed the program ingests, and capture provenance and transformation metadata as an append-only record the producing pipelines cannot rewrite. Then verify that record at the points where data is consumed, not only where it arrives. Other domains inherit this chain of custody rather than reconstruct it, including the Artificial Intelligence domain's Scoping, Requirements, and Design capability, since a substituted or poisoned training set is an origin problem before it is a model problem.
+**Description:** A record's trustworthiness depends on where it came from and what happened to it in transit, and neither is recoverable after the fact unless it was captured at ingest. Establish origin tracking for every external and internal feed the program ingests, and capture provenance and transformation metadata as an append-only record the producing pipelines cannot rewrite. Then verify that record at the points where data is consumed, not only where it arrives. Other focus areas inherit this chain of custody rather than reconstruct it, including the Artificial Intelligence focus area's Scoping, Requirements, and Design capability, since a substituted or poisoned training set is an origin problem before it is a model problem.
 
 **NIST Control Mapping:**
 
-- **SR-4 (partial):** the ingested-data slice of provenance, one of several partial SR-4 slices tracked together, with other slices held by the Application and Artificial Intelligence domains. Dataset Lineage and Version Control declined SR-4 because this outcome is its dependency.
-- **SR-4(2) (partial):** traces a record through its transformations, while the Application domain holds base-image ancestry under the same enhancement.
+- **SR-4 (partial):** the ingested-data slice of provenance, one of several partial SR-4 slices tracked together, with other slices held by the Application and Artificial Intelligence focus areas. Dataset Lineage and Version Control declined SR-4 because this outcome is its dependency.
+- **SR-4(2) (partial):** traces a record through its transformations, while the Application focus area holds base-image ancestry under the same enhancement.
 - **SR-4(3) (partial):** validates at consumption that a record is genuine and unaltered, while Model Provenance and Integrity Verification holds the model-artifact slice.
 - **AU-9(3) (partial):** cryptographically protects the provenance ledger at capture, against modification by a platform administrator. Audit Log Integrity Protection holds the general claim over centrally held records.
 - **Declined:** AU-10(1) and AU-10(2) stay with Dataset Lineage and Version Control, since this outcome claims the custody record rather than non-repudiable attribution.
@@ -318,7 +318,7 @@ Every other part of this domain applies a rule to a piece of data, and none of t
 **Deployment Type:**
 
 - **Cloud, On-Premises, Hybrid, Air-Gapped/Isolated:** data services are watched wherever the program runs them, natively or through agents and logs.
-- **Cyber-Physical System (OT/ICS):** omitted, because control-system data stores are monitored passively through Network and Environment domain mechanisms.
+- **Cyber-Physical System (OT/ICS):** omitted, because control-system data stores are monitored passively through Network and Environment focus area mechanisms.
 
 **Affected Components:**
 
@@ -393,9 +393,9 @@ Every other part of this domain applies a rule to a piece of data, and none of t
 
 **NIST Control Mapping:**
 
-- **AC-4 (partial):** enforces flow authorizations by the content's classification, a partial slice disjoint from the Network and Environment domain's position-based flow slices. The base is cited because the filter enhancements address cross-domain transfer.
+- **AC-4 (partial):** enforces flow authorizations by the content's classification, a partial slice disjoint from the Network and Environment focus area's position-based flow slices. The base is cited because the filter enhancements address cross-domain transfer.
 - **SI-4(18) (partial):** analyzes outbound content at egress points, a partial slice alongside DNS Advanced Protection's covert-channel claim.
-- **AC-2(12) (partial):** monitors accounts for atypical data access to feed insider risk scoring, a partial slice alongside the Identity domain's Emergency Access.
+- **AC-2(12) (partial):** monitors accounts for atypical data access to feed insider risk scoring, a partial slice alongside the Identity focus area's Emergency Access.
 - **Declined:** PM-12 belongs to the Operate pillar's User/Entity Behavior Analytics (UEBA) / Insider Threat Detection, which this outcome complements.
 
 **Deployment Type:**
@@ -469,7 +469,7 @@ Every other part of this domain applies a rule to a piece of data, and none of t
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the outcome's AC-4 and SI-4(18) mappings and is tagged Automate for inline inspection and blocking. Start each rule in monitor mode and promote it to block once its false-positive rate is known. The endpoint agent enforces the same policy on the peripheral path, complementing the Device and Infrastructure domain's Device Control.
+**Supplemental Guidance:** This activity carries the outcome's AC-4 and SI-4(18) mappings and is tagged Automate for inline inspection and blocking. Start each rule in monitor mode and promote it to block once its false-positive rate is known. The endpoint agent enforces the same policy on the peripheral path, complementing the Device and Infrastructure focus area's Device Control.
 
 #### DA-1.5.4: Data Security Posture Dashboard
 
@@ -575,14 +575,14 @@ Every other part of this domain applies a rule to a piece of data, and none of t
 
 ### DA-1.7: Dataset De-Identification and Disclosure Review
 
-**Description:** A dataset de-identified for internal use is not thereby safe to release outside the program's control, and a released dataset's protection has to be evaluated the way an attacker would evaluate it rather than assumed from the technique's name. Apply the masking, generalization, or differential-privacy technique and parameters the Data Management Plan (DMP) assigns to any dataset slated for release or sharing outside the program, and run a motivated-intruder re-identification test against the result before it is released. This outcome governs the released dataset itself, not the models the Artificial Intelligence domain trains on data that never leaves the pipeline. As with attribute-based enforcement, deciding which datasets are release candidates rests on the labels Data Discovery, Labeling, and Classification assigns, since a program cannot judge what is a candidate without first knowing what sensitive content it holds.
+**Description:** A dataset de-identified for internal use is not thereby safe to release outside the program's control, and a released dataset's protection has to be evaluated the way an attacker would evaluate it rather than assumed from the technique's name. Apply the masking, generalization, or differential-privacy technique and parameters the Data Management Plan (DMP) assigns to any dataset slated for release or sharing outside the program, and run a motivated-intruder re-identification test against the result before it is released. This outcome governs the released dataset itself, not the models the Artificial Intelligence focus area trains on data that never leaves the pipeline. As with attribute-based enforcement, deciding which datasets are release candidates rests on the labels Data Discovery, Labeling, and Classification assigns, since a program cannot judge what is a candidate without first knowing what sensitive content it holds.
 
 **NIST Control Mapping:**
 
-- **SI-19 (partial):** decides and applies de-identification to a dataset prepared for release. It is partial because the Artificial Intelligence domain holds the slices for data inside training and inference pipelines, split by artifact class.
+- **SI-19 (partial):** decides and applies de-identification to a dataset prepared for release. It is partial because the Artificial Intelligence focus area holds the slices for data inside training and inference pipelines, split by artifact class.
 - **SI-19(3) (partial):** the framework's only claim, for the documented decision to disclose a de-identified dataset outside the program's control.
 - **SI-19(4) (partial):** removes, masks, or replaces direct identifiers in a release dataset, on the same partial artifact-class split as the base.
-- **SI-19(8) (partial):** runs the motivated-intruder test against the released dataset. The Artificial Intelligence domain's Privacy-Attack Testing holds the model-weights slice, and the two are tracked together.
+- **SI-19(8) (partial):** runs the motivated-intruder test against the released dataset. The Artificial Intelligence focus area's Privacy-Attack Testing holds the model-weights slice, and the two are tracked together.
 - **AC-22 (full):** Publicly Accessible Content Review designates posters, trains them, and reviews content before and after posting, and no other outcome claims the control.
 - **Declined:** SI-19(6) is not claimed, since many programs use masking with no perturbation mechanism, though a differentially-private release could become a future slice. AC-3(9) stays with Data Rights Management, because a de-identified release carries no persistent technical control.
 
@@ -635,7 +635,7 @@ Every other part of this domain applies a rule to a piece of data, and none of t
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SI-19(8) (partial) mapping, and it is tracked with the Artificial Intelligence domain's Privacy-Attack Testing. It is Level 2 as written and rises to Level 1 where the tailored baseline includes SI-19(8) for dataset release. Use auxiliary data a real intruder could obtain, such as public records and breach corpora. It is not tagged Automate because choosing sources and linkage strategies is analyst work.
+**Supplemental Guidance:** This activity carries the outcome's SI-19(8) (partial) mapping, and it is tracked with the Artificial Intelligence focus area's Privacy-Attack Testing. It is Level 2 as written and rises to Level 1 where the tailored baseline includes SI-19(8) for dataset release. Use auxiliary data a real intruder could obtain, such as public records and breach corpora. It is not tagged Automate because choosing sources and linkage strategies is analyst work.
 
 A successful re-identification blocks the release and returns the dataset for stronger parameters or a narrower scope, with the finding recorded against the DMP. A program releasing both a dataset and a model from the same corpus should run both test suites before either release.
 
@@ -668,7 +668,7 @@ A successful re-identification blocks the release and returns the dataset for st
 - **MP-1 (partial):** the media-protection procedures this outcome issues, while the Manage pillar holds policy issuance and review. MP-1 has no enhancements, and neither do MP-2, MP-3, MP-4, or MP-7.
 - **MP-3 (partial):** carried by the marking activity, with policy obligations held by the Manage pillar.
 - **MP-2 (partial), MP-4 (partial), MP-5 (partial), MP-5(3) (partial):** carried by the handling and transport activity, MP-5(3) for the custodian used when media leaves a controlled area.
-- **MP-7 (partial):** the procedural half of media use restriction, tracked with the Device and Infrastructure domain's Device Control, which holds the technical half.
+- **MP-7 (partial):** the procedural half of media use restriction, tracked with the Device and Infrastructure focus area's Device Control, which holds the technical half.
 - **MP-6 (partial), MP-6(1) (partial):** the physical-media slice of sanitization and its verification, while Resource Decommissioning Governance holds the logical teardown slice.
 - **MP-6(2) (partial):** periodic testing of sanitization equipment and procedures.
 - **MP-8 (partial):** the downgrading process that sanitizes or reclassifies media for reuse or release at a lower level, distinct from MP-6 disposal.
@@ -676,7 +676,7 @@ A successful re-identification blocks the release and returns the dataset for st
 - **MP-8(2) (partial):** periodic testing of downgrading equipment, tracked jointly with the MP-6(2) claim since the same equipment usually serves both.
 - **MP-8(3) (partial):** the controlled unclassified information case, met when media leaves an IL5 environment.
 - **MP-8(4) (partial):** the classified-information case, the usual driver on a multi-enclave program.
-- **SI-12(3) (partial):** disposal techniques applied to information itself, which other domains' registry hygiene outcomes declined and left to the Data domain.
+- **SI-12(3) (partial):** disposal techniques applied to information itself, which other focus areas' registry hygiene outcomes declined and left to the Data focus area.
 
 **Deployment Type:**
 
@@ -731,7 +731,7 @@ A successful re-identification blocks the release and returns the dataset for st
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's MP-2, MP-4, MP-5, MP-5(3), and MP-7 mappings. Write the procedure against the Device and Infrastructure domain's Device Control, so the allowlist and the issuing process match. Address media that bridges into air-gapped or OT environments explicitly.
+**Supplemental Guidance:** This activity carries the outcome's MP-2, MP-4, MP-5, MP-5(3), and MP-7 mappings. Write the procedure against the Device and Infrastructure focus area's Device Control, so the allowlist and the issuing process match. Address media that bridges into air-gapped or OT environments explicitly.
 
 #### DA-1.8.3: Media Sanitization and Destruction Procedures
 
@@ -775,13 +775,13 @@ A successful re-identification blocks the release and returns the dataset for st
 
 ### DA-1.9: Data Management Plan (DMP)
 
-**Description:** The Data Management Plan (DMP) is the governing plan-type deliverable for the Data domain, and it consolidates the handling determinations made across the domain's capabilities rather than leaving them in the outcomes that produced them. Author it to cover the program's classification scheme and data inventory, the retention and disposition schedule for each data and classification type, the minimization requirements limiting what is collected and kept, and the attribute, detection, DLP, and rights-management decisions the preceding capabilities record against it, then route it for approval and keep it current as those determinations change. Specifically, Attribute and Policy Schema Definition contributes the attribute vocabulary, Anomalous Query/Access Pattern Alerting the detection thresholds, DLP Policy/Rule Definition the rule set and its exception process, Insider Risk Behavioral Analytics the behavioral monitoring scope, DRM Policy Classification Mapping the rights-protection mapping, Dataset De-Identification and Disclosure Review's technique-application activity the release technique and parameter decisions, and Provenance Verification at Consumption/Use Points its blocking decision per consumption point. The Artificial Intelligence domain's Inference-Time PII Handling and its third-party AI service determinations also record against this plan's retention and disposition schedule.
+**Description:** The Data Management Plan (DMP) is the governing plan-type deliverable for the Data focus area, and it consolidates the handling determinations made across the focus area's capabilities rather than leaving them in the outcomes that produced them. Author it to cover the program's classification scheme and data inventory, the retention and disposition schedule for each data and classification type, the minimization requirements limiting what is collected and kept, and the attribute, detection, DLP, and rights-management decisions the preceding capabilities record against it, then route it for approval and keep it current as those determinations change. Specifically, Attribute and Policy Schema Definition contributes the attribute vocabulary, Anomalous Query/Access Pattern Alerting the detection thresholds, DLP Policy/Rule Definition the rule set and its exception process, Insider Risk Behavioral Analytics the behavioral monitoring scope, DRM Policy Classification Mapping the rights-protection mapping, Dataset De-Identification and Disclosure Review's technique-application activity the release technique and parameter decisions, and Provenance Verification at Consumption/Use Points its blocking decision per consumption point. The Artificial Intelligence focus area's Inference-Time PII Handling and its third-party AI service determinations also record against this plan's retention and disposition schedule.
 
 **NIST Control Mapping:**
 
-- **SI-12 (partial):** retention and disposition of the program's data holdings. Program-wide records management stays with the Manage pillar, and other domains hold build and model artifact retention.
+- **SI-12 (partial):** retention and disposition of the program's data holdings. Program-wide records management stays with the Manage pillar, and other focus areas hold build and model artifact retention.
 - **SI-12(1) (partial):** the deciding half of limiting retained personal information, tracked with Inference-Time PII Handling, which holds the applying half.
-- **SI-12(2) (partial):** minimizes personal information in test, training, and research data, which the Artificial Intelligence domain's Privacy Requirements Definition defers to this outcome.
+- **SI-12(2) (partial):** minimizes personal information in test, training, and research data, which the Artificial Intelligence focus area's Privacy Requirements Definition defers to this outcome.
 - **Declined:** SI-12(3) is held by Media Sanitization and Destruction Procedures.
 
 **Deployment Type:**
@@ -798,7 +798,7 @@ A successful re-identification blocks the release and returns the dataset for st
 
 #### DA-1.9.1: DMP Development and Authoring
 
-**Description:** Author the Data Management Plan, consolidating the classification scheme, provenance requirements, detection thresholds, DLP and rights-management policy, retention and disposition schedules, and minimization requirements produced across the domain's capabilities into a single governing document.
+**Description:** Author the Data Management Plan, consolidating the classification scheme, provenance requirements, detection thresholds, DLP and rights-management policy, retention and disposition schedules, and minimization requirements produced across the focus area's capabilities into a single governing document.
 
 **Control Type:** Documentation
 
@@ -898,7 +898,7 @@ A successful re-identification blocks the release and returns the dataset for st
 
 ## DA-2: Data Encryption
 
-Every other control in this domain decides who may reach a record, while encryption decides what that record is worth to someone who reaches it anyway. This capability applies that protection at four levels. First, it protects the individual document or field according to its classification label. Second, it protects the session carrying data between services. Third, it protects the transfer and management protocols administrators move data on. Fourth, it protects the disk and database where data comes to rest. As a result, no single misconfigured layer leaves data readable to whoever is positioned to read it. The capability also settles the question all four mechanisms depend on but none of them answers, namely whether the program or the platform holds the key. The infrastructure that generates and rotates that key material, however, is left to Cryptographic Management.
+Every other control in this focus area decides who may reach a record, while encryption decides what that record is worth to someone who reaches it anyway. This capability applies that protection at four levels. First, it protects the individual document or field according to its classification label. Second, it protects the session carrying data between services. Third, it protects the transfer and management protocols administrators move data on. Fourth, it protects the disk and database where data comes to rest. As a result, no single misconfigured layer leaves data readable to whoever is positioned to read it. The capability also settles the question all four mechanisms depend on but none of them answers, namely whether the program or the platform holds the key. The infrastructure that generates and rotates that key material, however, is left to Cryptographic Management.
 
 ### DA-2.1: Classification-Tied Document/Field-Level Encryption
 
@@ -988,14 +988,14 @@ Every other control in this domain decides who may reach a record, while encrypt
 
 **NIST Control Mapping:**
 
-- **SC-8 (partial):** protects the confidentiality and integrity of data-service sessions, a partial slice split by subject from Secure File Transfer and Management Protocols. The Network and Environment and Identity domains declined SC-8 and left it here.
+- **SC-8 (partial):** protects the confidentiality and integrity of data-service sessions, a partial slice split by subject from Secure File Transfer and Management Protocols. The Network and Environment and Identity focus areas declined SC-8 and left it here.
 - **SC-8(1) (partial):** the negotiated version, cipher suite, and certificate that provide that protection, on the same partial split. Approved Cryptographic Algorithm/Protocol Baseline Enforcement issues the algorithm baseline.
 - **Declined:** SC-8(2) is not claimed, since the program has no need for confidentiality across interruptions. SC-8(3) and SC-8(4) are not implemented and are rarely selected.
 
 **Deployment Type:**
 
 - **Cloud, On-Premises, Hybrid, Air-Gapped/Isolated:** a session is readable on its path in every environment, so only the issuing certificate authority changes inside an enclave.
-- **Cyber-Physical System (OT/ICS):** omitted, because control-system protocols largely cannot negotiate TLS and rely on Network and Environment domain zones and compensating controls.
+- **Cyber-Physical System (OT/ICS):** omitted, because control-system protocols largely cannot negotiate TLS and rely on Network and Environment focus area zones and compensating controls.
 
 **Affected Components:**
 
@@ -1156,10 +1156,10 @@ Every other control in this domain decides who may reach a record, while encrypt
 
 **NIST Control Mapping:**
 
-- **SC-28 (partial):** the framework's single holder of general at-rest protection for the storage tier. It is partial because the label-keyed and rights-bound cases sit with other outcomes in the domain.
+- **SC-28 (partial):** the framework's single holder of general at-rest protection for the storage tier. It is partial because the label-keyed and rights-bound cases sit with other outcomes in the focus area.
 - **SC-28(1) (partial):** encryption at the volume, disk, and database tier, one of several SC-28(1) slices tracked together, alongside Data Rights Management (DRM).
-- **SC-39(1) (partial):** the confidential-computing half, while the Artificial Intelligence domain's On-Device Extraction Resistance holds the physically held device case, split by environment.
-- **Declined:** SC-28(2) is a media-handling matter for Media Protection Policy and Procedures. SC-28(3) belongs to HSM and Hardware Root-of-Trust Management. The SC-39 base is held by the Application and Artificial Intelligence domains.
+- **SC-39(1) (partial):** the confidential-computing half, while the Artificial Intelligence focus area's On-Device Extraction Resistance holds the physically held device case, split by environment.
+- **Declined:** SC-28(2) is a media-handling matter for Media Protection Policy and Procedures. SC-28(3) belongs to HSM and Hardware Root-of-Trust Management. The SC-39 base is held by the Application and Artificial Intelligence focus areas.
 
 **Deployment Type:**
 
@@ -1410,7 +1410,7 @@ Encryption is only as trustworthy as the module that performs it, the key it run
 
 **NIST Control Mapping:** None
 
-- **Declined:** no SP 800-53 Rev 5 control covers post-quantum transition planning, so the outcome is unmapped. SC-13 stays with FIPS 140 / Approved Cryptographic Module Baseline, where completed steps become enforceable. SA-8 is held by the Application domain.
+- **Declined:** no SP 800-53 Rev 5 control covers post-quantum transition planning, so the outcome is unmapped. SC-13 stays with FIPS 140 / Approved Cryptographic Module Baseline, where completed steps become enforceable. SA-8 is held by the Application focus area.
 
 **Deployment Type:**
 
@@ -1641,7 +1641,7 @@ Encryption is only as trustworthy as the module that performs it, the key it run
 
 - **SC-12 (partial):** the managing half, covering rotation, distribution, and destruction against the sibling's infrastructure. Key Management Policies and Infrastructure and Encryption Key Ownership and Control hold the other halves, all tracked together.
 - **SC-12(1) (full):** the framework's only citation, since Key Escrow and Recovery Procedures maintains availability on key loss exactly as the enhancement describes.
-- **Declined:** IA-5(6) stays with the Identity domain's Automated Secret Rotation (Secrets and Credentials Protection), which rotates authenticators rather than key material.
+- **Declined:** IA-5(6) stays with the Identity focus area's Automated Secret Rotation (Secrets and Credentials Protection), which rotates authenticators rather than key material.
 
 **Deployment Type:**
 
@@ -1800,7 +1800,7 @@ Encryption is only as trustworthy as the module that performs it, the key it run
 
 ### DA-3.7: Certificate Policies and Integration
 
-**Description:** Every mutual TLS handshake, signed artifact, and certificate-authenticated service account in the program presupposes an issuer that can be trusted to have checked who was asking. Stand up the certificate management infrastructure that issues, stores, and distributes the program's certificates, and integrate it with the internal and external certificate authorities that anchor them, defining which authority issues for which purpose. This outcome is the source of the certificates other domains consume, and it establishes the issuance side of the program's PKI rather than any one relying party's trust configuration.
+**Description:** Every mutual TLS handshake, signed artifact, and certificate-authenticated service account in the program presupposes an issuer that can be trusted to have checked who was asking. Stand up the certificate management infrastructure that issues, stores, and distributes the program's certificates, and integrate it with the internal and external certificate authorities that anchor them, defining which authority issues for which purpose. This outcome is the source of the certificates other focus areas consume, and it establishes the issuance side of the program's PKI rather than any one relying party's trust configuration.
 
 **NIST Control Mapping:**
 
@@ -1928,7 +1928,7 @@ Encryption is only as trustworthy as the module that performs it, the key it run
 **NIST Control Mapping:**
 
 - **SC-17 (partial):** the revocation and status-publication slice, a partial claim tracked with Certificate Policies and Integration and Server and Services Authentication. A revocation is effective only where relying parties run Credential Status Checking (OCSP/CRL).
-- **Declined:** IA-5(2) is held by the Identity domain's credential outcomes, which consume this revocation state.
+- **Declined:** IA-5(2) is held by the Identity focus area's credential outcomes, which consume this revocation state.
 
 **Deployment Type:**
 
@@ -2006,7 +2006,7 @@ Encryption is only as trustworthy as the module that performs it, the key it run
 
 ### DA-3.10: Secrets Vault Access Controls
 
-**Description:** The vault is where the program concentrates the credentials and key material that reach everything else, which makes its own access policy the highest-leverage authorization decision in the domain. Configure that access policy so each principal reaches only the secrets and key operations its function requires. Additionally, give workloads a path to the vault based on platform-native identity and time-bounded elevation rather than a standing credential that has to be stored somewhere first. A vault reached by a long-lived credential in a configuration file has relocated the problem rather than solved it.
+**Description:** The vault is where the program concentrates the credentials and key material that reach everything else, which makes its own access policy the highest-leverage authorization decision in the focus area. Configure that access policy so each principal reaches only the secrets and key operations its function requires. Additionally, give workloads a path to the vault based on platform-native identity and time-bounded elevation rather than a standing credential that has to be stored somewhere first. A vault reached by a long-lived credential in a configuration file has relocated the problem rather than solved it.
 
 **NIST Control Mapping:**
 
@@ -2080,7 +2080,7 @@ Encryption is only as trustworthy as the module that performs it, the key it run
 
 - **Cloud, On-Premises, Hybrid:** the vault sits behind a private endpoint and restricted firewall, with the public path disabled.
 - **Air-Gapped/Isolated:** retained because an enclave vault is still too widely reachable without a firewall.
-- **Cyber-Physical System (OT/ICS):** omitted, because Network and Environment domain zone and conduit segmentation governs OT isolation.
+- **Cyber-Physical System (OT/ICS):** omitted, because Network and Environment focus area zone and conduit segmentation governs OT isolation.
 
 **Affected Components:**
 
@@ -2136,7 +2136,7 @@ Encryption is only as trustworthy as the module that performs it, the key it run
 
 **NIST Control Mapping:**
 
-- **SI-4 (partial):** monitors the vault and key management infrastructure itself, a partial slice that the Identity domain's Secrets Continuous Monitoring assigns here.
+- **SI-4 (partial):** monitors the vault and key management infrastructure itself, a partial slice that the Identity focus area's Secrets Continuous Monitoring assigns here.
 - **Declined:** Secrets Vault Deletion Protection is left unmapped, since no control describes an anti-purge safeguard. CP-9 covers backups, and SC-12(1) is held by Key Escrow and Recovery Procedures.
 
 **Deployment Type:**
@@ -2194,7 +2194,7 @@ Encryption is only as trustworthy as the module that performs it, the key it run
 
 ### DA-3.13: Key Management Plan (KMP)
 
-**Description:** The Key Management Plan (KMP) is the governing plan-type deliverable for this capability and the destination for the cryptographic determinations made across the Data domain and beyond it. Approved algorithm baselines and exception paths, key ownership and hierarchy decisions, rotation cadences, escrow and recovery procedures, certificate and revocation policy, and vault tier and access arrangements all record their determinations in this single authoritative document rather than in the outcomes that produced them. It is the artifact an assessor reads to understand how the program manages cryptography, and the reference every outcome citing "the KMP" resolves to. Those outcomes include Remote Access Key Management, the zone-signing key material Trusted DNS Service depends on, the Application and Artificial Intelligence domains' artifact-signing key arrangements, and the Operate pillar's Backup Encryption Key Lifecycle Management.
+**Description:** The Key Management Plan (KMP) is the governing plan-type deliverable for this capability and the destination for the cryptographic determinations made across the Data focus area and beyond it. Approved algorithm baselines and exception paths, key ownership and hierarchy decisions, rotation cadences, escrow and recovery procedures, certificate and revocation policy, and vault tier and access arrangements all record their determinations in this single authoritative document rather than in the outcomes that produced them. It is the artifact an assessor reads to understand how the program manages cryptography, and the reference every outcome citing "the KMP" resolves to. Those outcomes include Remote Access Key Management, the zone-signing key material Trusted DNS Service depends on, the Application and Artificial Intelligence focus areas' artifact-signing key arrangements, and the Operate pillar's Backup Encryption Key Lifecycle Management.
 
 **NIST Control Mapping:**
 

@@ -1,6 +1,6 @@
 # RC: Recovery
 
-Recovery returns affected systems and capabilities to a known good state after an incident, minimizing mission disruption and preserving continuity of operations. The domain covers four connected areas. First, backup automation and coverage ensures that in-scope systems, including OT and legacy assets, are backed up on a defined schedule and monitored for health and completeness. Second, backup data protection secures those backups through access controls, encryption, immutability, and geographic redundancy, so that an adversary cannot corrupt or destroy the recovery data itself. Third, recovery readiness validates that the program can actually restore within its defined RTO and RPO objectives by exercising disaster recovery and manual fallback procedures. Fourth, contingency planning consolidates the objectives, procedures, and test results the other three areas produce into the contingency plan (CP), the domain's governing document. Ultimately, the domain closes the Operate loop by restoring the defended baseline the Protect pillar originally established.
+Recovery returns affected systems and capabilities to a known good state after an incident, minimizing mission disruption and preserving continuity of operations. The focus area covers four connected areas. First, backup automation and coverage ensures that in-scope systems, including OT and legacy assets, are backed up on a defined schedule and monitored for health and completeness. Second, backup data protection secures those backups through access controls, encryption, immutability, and geographic redundancy, so that an adversary cannot corrupt or destroy the recovery data itself. Third, recovery readiness validates that the program can actually restore within its defined RTO and RPO objectives by exercising disaster recovery and manual fallback procedures. Fourth, contingency planning consolidates the objectives, procedures, and test results the other three areas produce into the contingency plan (CP), the focus area's governing document. Ultimately, the focus area closes the Operate loop by restoring the defended baseline the Protect pillar originally established.
 
 ## RC-1: Backup Automation and Coverage
 
@@ -13,7 +13,7 @@ A backup nobody scheduled, nobody verified, and nobody noticed had stopped runni
 **NIST Control Mapping:**
 
 - **CP-9 (partial):** This outcome fixes what is in scope and how often, which is one dimension of a CP-9 claim shared across this capability's outcomes. The three execution workstreams back up their populations, Backup Policy Enforcement binds the parameters, and Backup Compliance and Coverage Monitoring verifies the binding. They are tracked jointly, and none is sufficient alone.
-- **Declined:** CP-9(3), CP-9(5), CP-9(7), and CP-9(8) belong to Backup Data Protection, and CP-9(6) to Disaster Recovery Capabilities. Tiering here is the closest fit for CP-9(3), but CP-9(3) concerns storage of copies, not what to back up. CP-9(1) sits with Backup Health and Operations Monitoring, and CP-9(2) with Backup Recovery Testing. CP-9(4) was withdrawn in Rev 5. CP-1, CP-2, and the family's planning controls belong to the Contingency Planning capability, matching the allocation of IR-1 and IR-8 in the Response domain and SC-1 in the Data domain. CP-2(8) is declined because the Response domain's Asset Criticality and Business Impact Assessment already declined it, so tiers here are read from that shared asset register.
+- **Declined:** CP-9(3), CP-9(5), CP-9(7), and CP-9(8) belong to Backup Data Protection, and CP-9(6) to Disaster Recovery Capabilities. Tiering here is the closest fit for CP-9(3), but CP-9(3) concerns storage of copies, not what to back up. CP-9(1) sits with Backup Health and Operations Monitoring, and CP-9(2) with Backup Recovery Testing. CP-9(4) was withdrawn in Rev 5. CP-1, CP-2, and the family's planning controls belong to the Contingency Planning capability, matching the allocation of IR-1 and IR-8 in the Response focus area and SC-1 in the Data focus area. CP-2(8) is declined because the Response focus area's Asset Criticality and Business Impact Assessment already declined it, so tiers here are read from that shared asset register.
 
 **Deployment Type:**
 
@@ -146,7 +146,7 @@ A backup nobody scheduled, nobody verified, and nobody noticed had stopped runni
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** Consistency decides whether a copy is usable, and a crash-consistent snapshot of a running database needs repair before it can be read. Set retention per tier, since retention drives this capability's recurring cost. Read any longer records-management floor from the Data domain's DMP. Exclude scratch volumes, caches, and replicas, which slow every restore without adding anything recoverable.
+**Supplemental Guidance:** Consistency decides whether a copy is usable, and a crash-consistent snapshot of a running database needs repair before it can be read. Set retention per tier, since retention drives this capability's recurring cost. Read any longer records-management floor from the Data focus area's DMP. Exclude scratch volumes, caches, and replicas, which slow every restore without adding anything recoverable.
 
 ### RC-1.3: Backup Unsupported Services
 
@@ -155,7 +155,7 @@ A backup nobody scheduled, nobody verified, and nobody noticed had stopped runni
 **NIST Control Mapping:**
 
 - **CP-9 (partial):** carries the execution share of the shared CP-9 (partial) claim for the population no backup platform enrolls. It is the share most often assumed rather than verified, such as the ticketing system or appliance configurations.
-- **Declined:** IA-5(7) is not reopened for custom job credentials, which are vaulted through the Identity domain's Secrets and Credentials Protection.
+- **Declined:** IA-5(7) is not reopened for custom job credentials, which are vaulted through the Identity focus area's Secrets and Credentials Protection.
 
 **Deployment Type:**
 
@@ -218,7 +218,7 @@ A backup nobody scheduled, nobody verified, and nobody noticed had stopped runni
 **NIST Control Mapping:**
 
 - **CP-9 (partial):** carries the execution share of the shared CP-9 (partial) claim for the control-system population, covering system-level and configuration information rather than user data.
-- **CM-2(3) (partial):** claimed as a fourth slice, split by artifact class with the build-artifact, model-artifact, and patch-rollback slices held by the Application and Artificial Intelligence domains. Its subject, retaining prior versions for rollback, is what this archive provides.
+- **CM-2(3) (partial):** claimed as a fourth slice, split by artifact class with the build-artifact, model-artifact, and patch-rollback slices held by the Application and Artificial Intelligence focus areas. Its subject, retaining prior versions for rollback, is what this archive provides.
 - **Declined:** citing CM-2(3) does not reopen CM-2, since Secure OT/Legacy Device Baselines sets what the configuration should be while this outcome retains what it was. MA-2 is declined because restoration scheduling is a safety agreement, not controlled maintenance.
 
 **Deployment Type:**
@@ -296,12 +296,12 @@ A backup nobody scheduled, nobody verified, and nobody noticed had stopped runni
 
 ### RC-1.5: Backup Policy Enforcement
 
-**Description:** Enrollment performed by hand stops during the first busy week, and the resource created that week is the one nobody discovers was unprotected until a restore is attempted. Express the coverage baseline as a small set of backup policy objects, one per criticality tier with a defined schedule, retention period, and capture scope, and bind them to in-scope resources automatically from their own tags and placement. Protection then attaches at creation rather than after review, and a qualifying resource with no policy becomes a defect the binding mechanism reports rather than a state that persists quietly. These rules read the ownership and classification tags that the Protect pillar's Device and Infrastructure domain maintains through Resource Tagging and Ownership Strategy rather than a second scheme, so an untagged resource is a gap in that taxonomy before it is a gap in this coverage.
+**Description:** Enrollment performed by hand stops during the first busy week, and the resource created that week is the one nobody discovers was unprotected until a restore is attempted. Express the coverage baseline as a small set of backup policy objects, one per criticality tier with a defined schedule, retention period, and capture scope, and bind them to in-scope resources automatically from their own tags and placement. Protection then attaches at creation rather than after review, and a qualifying resource with no policy becomes a defect the binding mechanism reports rather than a state that persists quietly. These rules read the ownership and classification tags that the Protect pillar's Device and Infrastructure focus area maintains through Resource Tagging and Ownership Strategy rather than a second scheme, so an untagged resource is a gap in that taxonomy before it is a gap in this coverage.
 
 **NIST Control Mapping:**
 
 - **CP-9 (partial):** carries the enforcement share of the shared CP-9 (partial) claim. Automated Backup for Supported Services parameterizes the jobs, while this outcome owns the policy object and the rule that assigns it.
-- **Declined:** CM-6(1) covers security configuration baselines held by the Device and Infrastructure domain, and a backup schedule is not a security setting. SI-12 is declined because retention schedules belong to the Data domain's DMP.
+- **Declined:** CM-6(1) covers security configuration baselines held by the Device and Infrastructure focus area, and a backup schedule is not a security setting. SI-12 is declined because retention schedules belong to the Data focus area's DMP.
 
 **Deployment Type:**
 
@@ -465,7 +465,7 @@ A backup nobody scheduled, nobody verified, and nobody noticed had stopped runni
 **NIST Control Mapping:**
 
 - **CP-9 (partial):** carries the verification share of the shared CP-9 (partial) claim, turning the other five into a demonstrable state. Backup Health and Operations Monitoring asks whether existing jobs run, while this outcome asks whether the right things have jobs and correct retention.
-- **Declined:** CM-8 and CM-8(3) are not reopened, since the inventory belongs to the Device and Infrastructure domain's Asset Inventory and Discovery and an unprotected resource is not an unauthorized one. CA-7 is held by the sibling monitoring outcome, which reports these findings.
+- **Declined:** CM-8 and CM-8(3) are not reopened, since the inventory belongs to the Device and Infrastructure focus area's Asset Inventory and Discovery and an unprotected resource is not an unauthorized one. CA-7 is held by the sibling monitoring outcome, which reports these findings.
 
 **Deployment Type:**
 
@@ -496,7 +496,7 @@ A backup nobody scheduled, nobody verified, and nobody noticed had stopped runni
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** Divergence usually arrives as a local override never reverted, such as retention shortened during a storage squeeze. Name the override's author and date so the exception process can act. Route retention below the Data domain's DMP schedule as both a records and a recovery finding. Report by failed tier rather than by count.
+**Supplemental Guidance:** Divergence usually arrives as a local override never reverted, such as retention shortened during a storage squeeze. Name the override's author and date so the exception process can act. Route retention below the Data focus area's DMP schedule as both a records and a recovery finding. Report by failed tier rather than by count.
 
 #### RC-1.7.2: Backup Coverage Gap Identification and Remediation
 
@@ -520,7 +520,7 @@ A backup nobody scheduled, nobody verified, and nobody noticed had stopped runni
 
 ## RC-2: Backup Data Protection
 
-An adversary who reaches the backup platform does not have to defeat the recovery plan, only delete what it depends on, and ransomware operators reached that conclusion well before most programs did. This capability governs each copy that Backup Automation and Coverage produces, from the moment it exists until it ages out. Specifically, it decides who may administer the backup platform and what a single compromised administrator can destroy, and whether a copy is readable by whoever holds the storage account or the media. It also decides whether a retention lock stands between an operator and an irreversible deletion, and whether every copy of a critical system sits in the same facility as the system itself. The key material these copies are written under comes from the Data domain's key management plan (KMP) rather than being established here, and the recovery time and recovery point objectives that set transfer timing belong to Recovery Readiness. Lastly, Contingency Planning consolidates the arrangements settled here into the contingency plan (CP).
+An adversary who reaches the backup platform does not have to defeat the recovery plan, only delete what it depends on, and ransomware operators reached that conclusion well before most programs did. This capability governs each copy that Backup Automation and Coverage produces, from the moment it exists until it ages out. Specifically, it decides who may administer the backup platform and what a single compromised administrator can destroy, and whether a copy is readable by whoever holds the storage account or the media. It also decides whether a retention lock stands between an operator and an irreversible deletion, and whether every copy of a critical system sits in the same facility as the system itself. The key material these copies are written under comes from the Data focus area's key management plan (KMP) rather than being established here, and the recovery time and recovery point objectives that set transfer timing belong to Recovery Readiness. Lastly, Contingency Planning consolidates the arrangements settled here into the contingency plan (CP).
 
 ### RC-2.1: Backup Access and Operations Security
 
@@ -528,9 +528,9 @@ An adversary who reaches the backup platform does not have to defeat the recover
 
 **NIST Control Mapping:**
 
-- **AC-6(1) (partial):** a third disjoint subject slice of this enhancement, tracked with the slices other domains hold. It covers authorization of the backup platform's administrative functions and its catalog, which lists every system the program judged worth recovering.
+- **AC-6(1) (partial):** a third disjoint subject slice of this enhancement, tracked with the slices other focus areas hold. It covers authorization of the backup platform's administrative functions and its catalog, which lists every system the program judged worth recovering.
 - **CP-9(7) (full):** Destructive Backup Operation Protection is exactly the dual authorization for deleting backup information the enhancement describes. This capability also carries CP-9d, which the Backup Automation and Coverage capability's six-way claim does not reach. Backup Data Encryption's CP-9(8) carries confidentiality and integrity, and Backup Immutability and Redundancy carries availability.
-- **Declined:** AC-3(7) is not reopened, since backup roles bind to the Identity domain's Privileged Access Control role model. IA-2(1) and IA-2(2) stay with the Identity domain's User Authentication Controls.
+- **Declined:** AC-3(7) is not reopened, since backup roles bind to the Identity focus area's Privileged Access Control role model. IA-2(1) and IA-2(2) stay with the Identity focus area's User Authentication Controls.
 
 **Deployment Type:**
 
@@ -547,7 +547,7 @@ An adversary who reaches the backup platform does not have to defeat the recover
 
 #### RC-2.1.1: Access Control Configuration
 
-**Description:** Define the backup platform's administrative roles at the least privilege each duty needs, keep the role that manages jobs separate from the role that can delete copies or shorten retention, and bind every one of them to identities the Identity domain issues rather than to accounts local to the platform.
+**Description:** Define the backup platform's administrative roles at the least privilege each duty needs, keep the role that manages jobs separate from the role that can delete copies or shorten retention, and bind every one of them to identities the Identity focus area issues rather than to accounts local to the platform.
 
 **Control Type:** Technical
 
@@ -563,7 +563,7 @@ An adversary who reaches the backup platform does not have to defeat the recover
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's AC-6(1) (partial) mapping. Separate the backup administrator from the administrator of the protected system, or one account can encrypt production and delete its copy. Find and remove the local administrative account created at installation. Elevate into destructive roles through the Identity domain's Just in Time Access.
+**Supplemental Guidance:** This activity carries the outcome's AC-6(1) (partial) mapping. Separate the backup administrator from the administrator of the protected system, or one account can encrypt production and delete its copy. Find and remove the local administrative account created at installation. Elevate into destructive roles through the Identity focus area's Just in Time Access.
 
 #### RC-2.1.2: Destructive Backup Operation Protection
 
@@ -587,16 +587,16 @@ An adversary who reaches the backup platform does not have to defeat the recover
 
 ### RC-2.2: Backup Data Encryption
 
-**Description:** A backup is a complete and portable copy of a system's data with none of that system's access controls attached, sitting on storage that is usually far less defended than its source. Encrypt every copy in transit to the backup store and at rest within it under the algorithms and key strengths the Data domain's approved cryptographic baseline permits. Hold the keys under program control so that a copy separated from the program's key infrastructure yields nothing. This outcome owns the encryption of the backup copy and the lifecycle of the keys specific to it, while the standards, key infrastructure, and escrow arrangements it applies are the Data domain's.
+**Description:** A backup is a complete and portable copy of a system's data with none of that system's access controls attached, sitting on storage that is usually far less defended than its source. Encrypt every copy in transit to the backup store and at rest within it under the algorithms and key strengths the Data focus area's approved cryptographic baseline permits. Hold the keys under program control so that a copy separated from the program's key infrastructure yields nothing. This outcome owns the encryption of the backup copy and the lifecycle of the keys specific to it, while the standards, key infrastructure, and escrow arrangements it applies are the Data focus area's.
 
 **NIST Control Mapping:**
 
 - **CP-9(8) (full):** the enhancement's subject, cryptographic protection of backup information against disclosure and modification, is this outcome's. It carries the confidentiality and integrity elements of CP-9d.
-- **Declined:** SC-28 and SC-28(1) are not reopened, since the backup store falls under the Data domain's Default Data at Rest Encryption, which holds SC-28 and a tracked SC-28(1) slice. SC-12 belongs to the Data domain's key management outcomes and the KMP, which names this capability as a consumer.
+- **Declined:** SC-28 and SC-28(1) are not reopened, since the backup store falls under the Data focus area's Default Data at Rest Encryption, which holds SC-28 and a tracked SC-28(1) slice. SC-12 belongs to the Data focus area's key management outcomes and the KMP, which names this capability as a consumer.
 
 **Deployment Type:**
 
-- **Cloud, On-Premises, Hybrid, Air-Gapped/Isolated:** every copy is written under the Data domain's approved cryptographic baseline wherever it is stored.
+- **Cloud, On-Premises, Hybrid, Air-Gapped/Isolated:** every copy is written under the Data focus area's approved cryptographic baseline wherever it is stored.
 - **Cyber-Physical System (OT/ICS):** controllers expose no encryption to configure, so OT captures are encrypted as content of the enterprise archive.
 
 **Affected Components:**
@@ -610,7 +610,7 @@ An adversary who reaches the backup platform does not have to defeat the recover
 
 #### RC-2.2.1: Encryption Configuration
 
-**Description:** Enable encryption in transit to the backup store and at rest within it for every job across the three backup workstreams, selecting the algorithms and key strengths the Data domain's approved cryptographic baseline permits rather than accepting the backup platform's defaults.
+**Description:** Enable encryption in transit to the backup store and at rest within it for every job across the three backup workstreams, selecting the algorithms and key strengths the Data focus area's approved cryptographic baseline permits rather than accepting the backup platform's defaults.
 
 **Control Type:** Technical
 
@@ -626,7 +626,7 @@ An adversary who reaches the backup platform does not have to defeat the recover
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the disclosure-prevention half of the outcome's CP-9(8) (full) mapping. Apply the customer-managed-key decision from the Data domain's Encryption Key Ownership and Control, since a platform-managed key defends against little beyond a stolen disk. Check the unsupported workstream, whose exports often land in the clear on a staging host. Verify encryption on stored copies, since older copies may predate the setting.
+**Supplemental Guidance:** This activity carries the disclosure-prevention half of the outcome's CP-9(8) (full) mapping. Apply the customer-managed-key decision from the Data focus area's Encryption Key Ownership and Control, since a platform-managed key defends against little beyond a stolen disk. Check the unsupported workstream, whose exports often land in the clear on a staging host. Verify encryption on stored copies, since older copies may predate the setting.
 
 #### RC-2.2.2: Backup Encryption Key Lifecycle Management
 
@@ -646,11 +646,11 @@ An adversary who reaches the backup platform does not have to defeat the recover
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the key-material half of the outcome's CP-9(8) (full) mapping and opens no SC-12 claim. It draws lifecycle and escrow from the Data domain's Key Lifecycle Automation and Key Escrow and Recovery Procedures. Keep keys decryptable for the full retention of the data, since key destruction can void the recovery position. Test that keys are reachable without the system being restored, especially in an air-gapped enclave.
+**Supplemental Guidance:** This activity carries the key-material half of the outcome's CP-9(8) (full) mapping and opens no SC-12 claim. It draws lifecycle and escrow from the Data focus area's Key Lifecycle Automation and Key Escrow and Recovery Procedures. Keep keys decryptable for the full retention of the data, since key destruction can void the recovery position. Test that keys are reachable without the system being restored, especially in an air-gapped enclave.
 
 ### RC-2.3: Backup Immutability and Redundancy
 
-**Description:** A copy survives the event it exists for only if nothing, including a fully privileged account, can delete or alter it before its retention expires, and only if it shares no failure domain with the system it protects. Configure write-once retention on the backup store for the period each criticality tier requires. Keep a copy of each critical system in a facility or region that no single event can take out alongside the primary, and transfer it within a window the recovery point objective can tolerate. Immutability matters even with encryption in place, because encryption alone still leaves an adversary the option of destroying what they cannot read.
+**Description:** A copy survives the event it exists for only if nothing, including a fully privileged account, can delete or alter it before its retention expires, and only if it shares no failure focus area with the system it protects. Configure write-once retention on the backup store for the period each criticality tier requires. Keep a copy of each critical system in a facility or region that no single event can take out alongside the primary, and transfer it within a window the recovery point objective can tolerate. Immutability matters even with encryption in place, because encryption alone still leaves an adversary the option of destroying what they cannot read.
 
 **NIST Control Mapping:**
 
@@ -692,7 +692,7 @@ An adversary who reaches the backup platform does not have to defeat the recover
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's CP-9 (partial) mapping. Use compliance mode rather than governance mode, since a lock a privileged account can shorten is only a policy. Set the lock period with the Data domain's DMP in view, because locked copies cannot be removed later. Prove the lock by attempting a privileged deletion against a test scope.
+**Supplemental Guidance:** This activity carries the outcome's CP-9 (partial) mapping. Use compliance mode rather than governance mode, since a lock a privileged account can shorten is only a policy. Set the lock period with the Data focus area's DMP in view, because locked copies cannot be removed later. Prove the lock by attempting a privileged deletion against a test scope.
 
 #### RC-2.3.2: Geographic Redundancy
 
@@ -712,7 +712,7 @@ An adversary who reaches the backup platform does not have to defeat the recover
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the outcome's CP-9(3) (full) and CP-9(5) (full) mappings, through placement and transfer timing. Separation concerns shared failure domains, including a shared tenant and credentials, not distance. Fix the replication scope to the coverage baseline's tiers rather than the bill. In an air-gapped enclave, offline media under the Data domain's Media Protection Policy and Procedures replaces replication, and rotation bounds the recovery point.
+**Supplemental Guidance:** This activity carries the outcome's CP-9(3) (full) and CP-9(5) (full) mappings, through placement and transfer timing. Separation concerns shared failure domains, including a shared tenant and credentials, not distance. Fix the replication scope to the coverage baseline's tiers rather than the bill. In an air-gapped enclave, offline media under the Data focus area's Media Protection Policy and Procedures replaces replication, and rotation bounds the recovery point.
 
 ## RC-3: Recovery Readiness
 
@@ -726,7 +726,7 @@ A copy is not a recovery, and the distance between the two is measured in hours 
 
 - **CP-2(3) (full):** the enhancement's subject, resuming essential functions within a defined period, is the recovery time objective set here. The plan section recording it belongs to the Contingency Planning capability.
 - **CP-9 (partial):** no Rev 5 enhancement covers the recovery point objective, so the base is claimed as a further disjoint slice. The other CP-9 holders back up at a frequency consistent with the objective, while this outcome sets it.
-- **Declined:** CP-2(8) is declined because the Response domain's Asset Criticality and Business Impact Assessment reserved it for the capability that owns the CP, and tiers are read from that shared register.
+- **Declined:** CP-2(8) is declined because the Response focus area's Asset Criticality and Business Impact Assessment reserved it for the capability that owns the CP, and tiers are read from that shared register.
 
 **Deployment Type:**
 
@@ -850,10 +850,10 @@ A copy is not a recovery, and the distance between the two is measured in hours 
 **NIST Control Mapping:**
 
 - **CP-4 (partial):** a three-way split by test method, with this outcome holding the full-scale and discussion-based slices. Backup Recovery Testing holds the component-level slice, and the three are tracked jointly.
-- **CP-4(1) (full):** coordinating contingency plan testing with related plan owners, which pairs with the Response domain's IR-3(2) claim. CP-2(1) covers coordination during plan development, while testing is run here.
+- **CP-4(1) (full):** coordinating contingency plan testing with related plan owners, which pairs with the Response focus area's IR-3(2) claim. CP-2(1) covers coordination during plan development, while testing is run here.
 - **CP-4(2) (full):** testing the plan at the alternate processing site, which Alternate Site and Telecommunications Readiness establishes.
 - **CP-9(6) (full):** claimed on the reservation Backup Immutability and Redundancy recorded. Its subject is a standby able to resume the mission, which this outcome maintains, and the exercise demonstrates activation without loss or disruption.
-- **Declined:** CP-4(3) and CP-4(5) describe automated testing and fault injection this human-led exercise does not build, the same ground on which the Response domain declined IR-3(1). CP-4(4) was withdrawn into CP-10 in Rev 5. CP-10 is reserved for the capability that owns the CP.
+- **Declined:** CP-4(3) and CP-4(5) describe automated testing and fault injection this human-led exercise does not build, the same ground on which the Response focus area declined IR-3(1). CP-4(4) was withdrawn into CP-10 in Rev 5. CP-10 is reserved for the capability that owns the CP.
 
 **Deployment Type:**
 
@@ -927,7 +927,7 @@ A copy is not a recovery, and the distance between the two is measured in hours 
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the review-and-corrective-action clause of the outcome's CP-4 (partial) mapping. It stays separate from the Response domain's Exercise Findings and Plan Update Tracking, since the two feed different plans and owners. Route each finding by what it changes, such as a missed objective to RTO/RPO Validation against Actual Recovery Test Results. Close findings before the next exercise.
+**Supplemental Guidance:** This activity carries the review-and-corrective-action clause of the outcome's CP-4 (partial) mapping. It stays separate from the Response focus area's Exercise Findings and Plan Update Tracking, since the two feed different plans and owners. Route each finding by what it changes, such as a missed objective to RTO/RPO Validation against Actual Recovery Test Results. Close findings before the next exercise.
 
 ### RC-3.4: Alternate Site and Telecommunications Readiness
 
@@ -992,7 +992,7 @@ A copy is not a recovery, and the distance between the two is measured in hours 
 
 #### RC-3.4.2: Alternate Telecommunications Service Agreement and Redundancy
 
-**Description:** Contract an alternate telecommunications service sized for the essential functions, confirm that its physical path, carrier, and building entry share no failure domain with the primary, require both providers to hold their own contingency plans, fail production traffic onto it on a defined cycle to prove it carries the load, and record the agreement and circuit arrangements in the CP.
+**Description:** Contract an alternate telecommunications service sized for the essential functions, confirm that its physical path, carrier, and building entry share no failure focus area with the primary, require both providers to hold their own contingency plans, fail production traffic onto it on a defined cycle to prove it carries the load, and record the agreement and circuit arrangements in the CP.
 
 **Control Type:** Technical
 
@@ -1019,7 +1019,7 @@ A copy is not a recovery, and the distance between the two is measured in hours 
 - **CP-2(5) (full):** continuing essential functions until full restoration is exactly what manual and degraded-mode operation provides. The plan section describing it belongs with the CP.
 - **CP-3 (full):** role-based contingency training on assignment, on system change, and at a defined frequency, with content reviewed on its own cycle.
 - **CP-3(1) (full):** the simulated events the degraded-mode drills supply.
-- **Declined:** CP-3(2) concerns realism mechanisms for a constructed training environment, while these drills use the real procedures. IR-4(3) stays with the Response domain's Human-in-the-Loop Containment, which owns the isolation decision while this outcome owns the operator's procedure. CP-13 is held by the Identity domain's Emergency Access.
+- **Declined:** CP-3(2) concerns realism mechanisms for a constructed training environment, while these drills use the real procedures. IR-4(3) stays with the Response focus area's Human-in-the-Loop Containment, which owns the isolation decision while this outcome owns the operator's procedure. CP-13 is held by the Identity focus area's Emergency Access.
 
 **Deployment Type:**
 
@@ -1094,15 +1094,15 @@ A copy is not a recovery, and the distance between the two is measured in hours 
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the activation half of the outcome's CP-2(5) (full) mapping. Write criteria as observable conditions, such as an outage exceeding a stated duration. Name the authority to return to normal operations, since resuming too early can re-enter the fault. For a security incident, state which Response domain severity levels invoke a fallback, and for a physical process, assign authority to the operations authority.
+**Supplemental Guidance:** This activity carries the activation half of the outcome's CP-2(5) (full) mapping. Write criteria as observable conditions, such as an outage exceeding a stated duration. Name the authority to return to normal operations, since resuming too early can re-enter the fault. For a security incident, state which Response focus area severity levels invoke a fallback, and for a physical process, assign authority to the operations authority.
 
 ## RC-4: Contingency Planning
 
-A determination nobody can find during an outage was not really made. The three capabilities before this one have produced a great many of them, such as what gets copied and how often, how those copies are kept beyond an adversary's reach, and what recovery time and recovery point each tier is owed. They also settled which procedures were tested and what they achieved, where the alternate site and its circuits are, and how the mission runs by hand when nothing fails over. This capability gathers that record into the contingency plan (CP), the document an operator works from during a disruption and an assessor reads afterward. It keeps the plan current through approval, distribution, and a revision cycle fed by every exercise, test, and change the domain generates. Almost nothing is decided here for the first time. Instead, what the capability owns is the plan itself, the coordination with related plan owners and external providers a recovery depends on, and the restoration and reconstitution sequence no single sibling outcome was positioned to set.
+A determination nobody can find during an outage was not really made. The three capabilities before this one have produced a great many of them, such as what gets copied and how often, how those copies are kept beyond an adversary's reach, and what recovery time and recovery point each tier is owed. They also settled which procedures were tested and what they achieved, where the alternate site and its circuits are, and how the mission runs by hand when nothing fails over. This capability gathers that record into the contingency plan (CP), the document an operator works from during a disruption and an assessor reads afterward. It keeps the plan current through approval, distribution, and a revision cycle fed by every exercise, test, and change the focus area generates. Almost nothing is decided here for the first time. Instead, what the capability owns is the plan itself, the coordination with related plan owners and external providers a recovery depends on, and the restoration and reconstitution sequence no single sibling outcome was positioned to set.
 
 ### RC-4.1: Contingency Plan (CP)
 
-**Description:** A disruption in progress is the worst available moment to discover that the restoration order was never agreed, that the contingency contact list predates two reorganizations, or that the alternate site agreement never says who declares it activated. Author the contingency plan (CP) as the Recovery domain's governing plan-type deliverable, consolidating the essential mission functions and their critical assets, the recovery objectives and restoration priorities per tier, the contingency roles and their contact information, the coverage baseline and backup policy standard, and the tested restoration procedures and manual fallbacks with the conditions that trigger them. The CP also covers the alternate storage, processing, and telecommunications arrangements and the terms for transferring functions to them, the coordination with related plans and external service providers, the terms for sharing contingency information with an external party during a disruption, and the circumstances under which the program would not return to the primary site at all. Approve it, distribute it to the contingency personnel and organizational elements it names, hold it under the marking and access restriction its content requires, and revise it as the determinations feeding it change, since it is where every outcome in this domain records its figures, schedules, and procedures.
+**Description:** A disruption in progress is the worst available moment to discover that the restoration order was never agreed, that the contingency contact list predates two reorganizations, or that the alternate site agreement never says who declares it activated. Author the contingency plan (CP) as the Recovery focus area's governing plan-type deliverable, consolidating the essential mission functions and their critical assets, the recovery objectives and restoration priorities per tier, the contingency roles and their contact information, the coverage baseline and backup policy standard, and the tested restoration procedures and manual fallbacks with the conditions that trigger them. The CP also covers the alternate storage, processing, and telecommunications arrangements and the terms for transferring functions to them, the coordination with related plans and external service providers, the terms for sharing contingency information with an external party during a disruption, and the circumstances under which the program would not return to the primary site at all. Approve it, distribute it to the contingency personnel and organizational elements it names, hold it under the marking and access restriction its content requires, and revise it as the determinations feeding it change, since it is where every outcome in this focus area records its figures, schedules, and procedures.
 
 **NIST Control Mapping:**
 
@@ -1110,10 +1110,10 @@ A determination nobody can find during an outage was not really made. The three 
 - **CP-2 (full):** the five activities below perform the base's clauses end to end, and the plan consolidates the determinations sibling outcomes record. Sibling outcomes hold CP-2(2), CP-2(3), and CP-2(5), which add elements without weakening the base claim. Here, CP-2a.3 and CP-2a.6 are decided directly. CP-2c marks the boundary with the IRP, which governs response to an adversary while the CP governs restoration of the mission.
 - **CP-2(1) (full):** coordination during plan development is claimed here, while Disaster Recovery Capabilities holds CP-4(1) for testing coordination.
 - **CP-2(6) (full), CP-2(7) (full):** the plan elements for transfer to the alternate sites and coordination with external providers, reserved here by Alternate Site and Telecommunications Readiness. CP-2(6) covers continuity by moving to alternate sites, unlike the broader CP-2(5).
-- **CP-2(8) (full):** claimed for identifying critical assets in the plan, closing the deferral the Response domain and this domain's earlier outcomes recorded. Assets are read from the shared register and the Manage pillar's Business Impact Analysis (BIA) rather than rated again.
+- **CP-2(8) (full):** claimed for identifying critical assets in the plan, closing the deferral the Response focus area and this focus area's earlier outcomes recorded. Assets are read from the shared register and the Manage pillar's Business Impact Analysis (BIA) rather than rated again.
 - **CP-7(6) (full):** planning for circumstances that preclude return to the primary site, reserved here by Alternate Site and Telecommunications Readiness and often missing outright.
-- **CP-10 (full):** claimed full on the reservation Recovery and Return-to-Operations Validation recorded. The plan provides for recovery to a known state, defining that state, the restoration sequence, and the reconstitution steps. The domain's restoration mechanisms claim no part of it.
-- **Declined:** CP-10(4) is held by the Artificial Intelligence and Application domains for component-level restoration. CP-10(2) and CP-10(6) describe implemented mechanisms this plan does not build. The nearest work to CP-10(6) is Backup Data Protection's CP-9 enhancements. CP-10(1), CP-10(3), and CP-10(5) were withdrawn in Rev 5.
+- **CP-10 (full):** claimed full on the reservation Recovery and Return-to-Operations Validation recorded. The plan provides for recovery to a known state, defining that state, the restoration sequence, and the reconstitution steps. The focus area's restoration mechanisms claim no part of it.
+- **Declined:** CP-10(4) is held by the Artificial Intelligence and Application focus areas for component-level restoration. CP-10(2) and CP-10(6) describe implemented mechanisms this plan does not build. The nearest work to CP-10(6) is Backup Data Protection's CP-9 enhancements. CP-10(1), CP-10(3), and CP-10(5) were withdrawn in Rev 5.
 
 **Deployment Type:**
 
@@ -1126,11 +1126,11 @@ A determination nobody can find during an outage was not really made. The three 
 - **AI/ML System:** trained models and dataset snapshots have their own restoration priority.
 - **OT/ICS Device:** the manual fallback procedures and plant operations authority exist in the plan for this class.
 
-**Security Impact:** Moderate, since the backup, replication, and failover mechanisms it consolidates are built and rated in this domain's other outcomes. What is lost without it is an agreed restoration order and contact path during the disruption, the same reasoning that rates the Response domain's Incident Response Plan (IRP) Moderate.
+**Security Impact:** Moderate, since the backup, replication, and failover mechanisms it consolidates are built and rated in this focus area's other outcomes. What is lost without it is an agreed restoration order and contact path during the disruption, the same reasoning that rates the Response focus area's Incident Response Plan (IRP) Moderate.
 
 #### RC-4.1.1: CP Development and Authoring
 
-**Description:** Consolidate into a single contingency plan what the domain's other capabilities produced, namely the coverage baseline, recovery objectives and restoration priorities, critical assets and the essential functions they support, tested restoration procedures, manual fallbacks, and alternate site, telecommunications, and external provider arrangements, along with the known-state definition and reconstitution criteria that validate a restored system before it returns to normal operations and the circumstances under which the program would not return to the primary site at all, and mark, store, and restrict access to it at the level its content requires.
+**Description:** Consolidate into a single contingency plan what the focus area's other capabilities produced, namely the coverage baseline, recovery objectives and restoration priorities, critical assets and the essential functions they support, tested restoration procedures, manual fallbacks, and alternate site, telecommunications, and external provider arrangements, along with the known-state definition and reconstitution criteria that validate a restored system before it returns to normal operations and the circumstances under which the program would not return to the primary site at all, and mark, store, and restrict access to it at the level its content requires.
 
 **Control Type:** Documentation
 
@@ -1226,4 +1226,4 @@ A determination nobody can find during an outage was not really made. The three 
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the CP-2a.6 clause of the outcome's CP-2 (full) mapping. Decide with program counsel and the PSO, since external disclosure is a classification and legal question first. It sets the disclosure boundary for plan content and event information, not the provider relationships CP Development and Authoring covers. For a reportable incident, defer to the Response domain's external notification procedures.
+**Supplemental Guidance:** This activity carries the CP-2a.6 clause of the outcome's CP-2 (full) mapping. Decide with program counsel and the PSO, since external disclosure is a classification and legal question first. It sets the disclosure boundary for plan content and event information, not the provider relationships CP Development and Authoring covers. For a reportable incident, defer to the Response focus area's external notification procedures.

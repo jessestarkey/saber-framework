@@ -1,17 +1,17 @@
 # Data Management Plan (DMP) — Template
 
-> **How to use this template.** This is a fill-in scaffold for producing a program's Data Management Plan per the SABER (`DA-1.9`, in [07-saber-data.md](../framework/07-saber-data.md)). The DMP is the Data domain's governing plan-type deliverable for the data itself, as distinct from the cryptographic machinery that protects it, which the KMP governs. Replace every `[bracketed]` placeholder, and delete the guidance callouts once a section is populated.
+> **How to use this template.** This is a fill-in scaffold for producing a program's Data Management Plan per the SABER (`DA-1.9`, in [07-saber-data.md](../framework/07-saber-data.md)). The DMP is the Data focus area's governing plan-type deliverable for the data itself, as distinct from the cryptographic machinery that protects it, which the KMP governs. Replace every `[bracketed]` placeholder, and delete the guidance callouts once a section is populated.
 >
 > **Why this template isn't organized like the SABER outline.** 10 activities route into the DMP. Activities are the right unit for tracing NIST control coverage, but they are the wrong unit for a document a person reads. Instead, this template groups them into **5 thematic sections** by subject rather than by the SABER capability that produced them. It also pulls **1 activity that is reference data, not policy prose**, namely the DLP rule set, into its own appendix, which is the same split the other plan templates use. Every section and appendix entry still names the SABER activity IDs it traces to.
 >
 > **What this document is, and is not:**
 > - **Not the KMP.** The two form a pair that is disjoint by subject. This plan governs what data exists, how it is classified, and what handling each class requires, while the Key Management Plan governs the algorithms, keys, certificates, and vaults that protect it. Thus, a determination about encryption *strength* or *key ownership infrastructure* belongs in the KMP. A determination about which classification requires which encryption *and rights-protection level* belongs here.
 > - **Not the Security Implementation Plan.** This plan states the determination itself, such as what the retention schedule requires and which datasets need rights protection. It does not name the specific discovery scanner, DLP product, or DRM tool that enforces it, since tool and product selection belongs in the Security Implementation Plan.
-> - **Not the SSP.** The SSP's Data domain outcome narratives point here for specifics rather than restating them. This document is where those specifics live, so keep them precise and in one place.
+> - **Not the SSP.** The SSP's Data focus area outcome narratives point here for specifics rather than restating them. This document is where those specifics live, so keep them precise and in one place.
 > - **Not the Privacy Program Charter and Policy.** This plan classifies and governs data broadly across every data type the program holds, including the technical classification, minimization, retention, and encryption requirements for PII. The Privacy Program Charter and Policy governs PII specifically as a matter of privacy accountability, covering who is accountable, the correction-request process, and the PII System/Collection Inventory itself. Don't restate that plan's privacy-program governance here.
 > - **Not the SCTM.** No control-by-control classification as System-Specific, Hybrid, or Inherited belongs here, because that is the SCTM's own field (`GV-5.9.1`).
 >
-> **This document's own NIST Control Mapping:** `SI-12 (partial)`, `SI-12(1) (partial)`, `SI-12(2) (partial)` (`DA-1.9`). These cover, respectively, the retention and disposition of the program's data holdings, the deciding half of personal-information minimization, and minimizing personal information in test, training, and research data. The applying half of minimization sits with the Artificial Intelligence domain's Inference-Time PII Handling. `SI-12(3)` is explicitly declined, because Media Sanitization and Destruction Procedures holds the disposal techniques themselves rather than this plan.
+> **This document's own NIST Control Mapping:** `SI-12 (partial)`, `SI-12(1) (partial)`, `SI-12(2) (partial)` (`DA-1.9`). These cover, respectively, the retention and disposition of the program's data holdings, the deciding half of personal-information minimization, and minimizing personal information in test, training, and research data. The applying half of minimization sits with the Artificial Intelligence focus area's Inference-Time PII Handling. `SI-12(3)` is explicitly declined, because Media Sanitization and Destruction Procedures holds the disposal techniques themselves rather than this plan.
 
 ---
 
@@ -22,9 +22,9 @@
 | Program / System Name | `[program name]` |
 | DMP Version | `[e.g., 1.0]` |
 | Date | `[YYYY-MM-DD]` |
-| Prepared By | `[Data domain ISSE / PMO ISSE, with data owners and the DLP/DRM platform leads]` |
+| Prepared By | `[Data focus area ISSE / PMO ISSE, with data owners and the DLP/DRM platform leads]` |
 | Approved By | `[the accountable authority per DA-1.9.4, see Approval, below]` |
-| Source SADD Version | `[the SADD version whose Data domain outcomes this plan operationalizes, where the program maintains a SADD]` |
+| Source SADD Version | `[the SADD version whose Data focus area outcomes this plan operationalizes, where the program maintains a SADD]` |
 | Classification / Handling | `[marking]` |
 
 ### Version History
@@ -39,7 +39,7 @@
 
 ## Purpose and Scope
 
-`[One paragraph: this DMP consolidates the Data domain's data governance decisions into a single governing document for [program name]. These decisions are the attribute schema, provenance verification decisions, threat-detection thresholds, insider-risk monitoring scope, and rights-management mapping. They also include the de-identification technique mapping, retention and disposition schedule, minimization requirements, and classification-to-encryption-policy mapping. As a result, the classification, provenance, detection, loss-prevention, and release-review activities share one referenceable source.]`
+`[One paragraph: this DMP consolidates the Data focus area's data governance decisions into a single governing document for [program name]. These decisions are the attribute schema, provenance verification decisions, threat-detection thresholds, insider-risk monitoring scope, and rights-management mapping. They also include the de-identification technique mapping, retention and disposition schedule, minimization requirements, and classification-to-encryption-policy mapping. As a result, the classification, provenance, detection, loss-prevention, and release-review activities share one referenceable source.]`
 
 ---
 
@@ -97,7 +97,7 @@
 
 **Approved By:** `[name and role of the accountable authority]`
 
-**Circulated To:** `[data owners, whose programs' collection and sharing practices this plan constrains, and stakeholders across the domain's contributing capabilities]`
+**Circulated To:** `[data owners, whose programs' collection and sharing practices this plan constrains, and stakeholders across the focus area's contributing capabilities]`
 
 **Approval Date:** `[date]`
 

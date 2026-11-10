@@ -1,10 +1,10 @@
 # GV: Governance
 
-Governance establishes the policies, organizational structures, and authorization artifacts that determine how the security program is designed and who is accountable for its decisions. It makes the technical choices in Protect and Operate traceable to a named authority rather than to unwritten engineering convention. The domain spans five capabilities. First, the security governance structure and policy and awareness capabilities define the policy hierarchy, roles and responsibilities, steering committee, and training that set expectations across the program. Second, third-party and supply chain governance extends that oversight to vendors and to the software and hardware supply chain, including the supply chain risk management plan. Third, AI/ML governance adds a dedicated approval layer for AI/ML use cases, responsible AI principles, and a governance review board. Lastly, authorization management carries the program toward an Authorization to Operate. It produces the Security Architecture and Design Document, the Security Implementation Plan, the System Security Plan, the categorization, the traceability matrix, and the authorization package an AO adjudicates. Together, these capabilities form one accountable line from policy through authorization.
+Governance establishes the policies, organizational structures, and authorization artifacts that determine how the security program is designed and who is accountable for its decisions. It makes the technical choices in Protect and Operate traceable to a named authority rather than to unwritten engineering convention. The focus area spans five capabilities. First, the security governance structure and policy and awareness capabilities define the policy hierarchy, roles and responsibilities, steering committee, and training that set expectations across the program. Second, third-party and supply chain governance extends that oversight to vendors and to the software and hardware supply chain, including the supply chain risk management plan. Third, AI/ML governance adds a dedicated approval layer for AI/ML use cases, responsible AI principles, and a governance review board. Lastly, authorization management carries the program toward an Authorization to Operate. It produces the Security Architecture and Design Document, the Security Implementation Plan, the System Security Plan, the categorization, the traceability matrix, and the authorization package an AO adjudicates. Together, these capabilities form one accountable line from policy through authorization.
 
 ## GV-1: Security Governance Structure
 
-Security Governance Structure is where the program's authority is constituted rather than exercised. It establishes the tiered policy hierarchy that the policy citations throughout the Protect and Operate pillars resolve to, as well as the security roles the program staffs and the letters that formally confer them. It also establishes the governing body that settles decisions no engineering team can settle alone, and the zero trust maturity baseline and roadmap against which the Protect pillar's architecture is measured. Nothing here is a technical control. Instead, it produces the authority under which technical controls elsewhere are selected, resourced, and enforced. It comes first in the domain because an assessor who follows any other outcome's mapping far enough arrives at a policy, a role, or a decision made here.
+Security Governance Structure is where the program's authority is constituted rather than exercised. It establishes the tiered policy hierarchy that the policy citations throughout the Protect and Operate pillars resolve to, as well as the security roles the program staffs and the letters that formally confer them. It also establishes the governing body that settles decisions no engineering team can settle alone, and the zero trust maturity baseline and roadmap against which the Protect pillar's architecture is measured. Nothing here is a technical control. Instead, it produces the authority under which technical controls elsewhere are selected, resourced, and enforced. It comes first in the focus area because an assessor who follows any other outcome's mapping far enough arrives at a policy, a role, or a decision made here.
 
 ### GV-1.1: Security Policy Framework
 
@@ -13,16 +13,16 @@ Security Governance Structure is where the program's authority is constituted ra
 **NIST Control Mapping:**
 
 - **PM-1 (partial):** claimed for the program plan's structure and its description of program management and common controls, which the policy hierarchy and control-family mapping produce. Security Roles and Responsibilities holds the roles clause, and Policy Lifecycle Management holds review and update.
-- **AC-1 (partial):** the policy tier, paired with the Identity domain's Account Management Plan (AMP), which holds the procedures.
-- **CM-1 (partial):** paired the same way with the Device and Infrastructure domain's Configuration Management Plan (CMP).
-- **RA-1 (partial), SI-1 (partial):** both paired with the Device and Infrastructure domain's Vulnerability and Patch Management Plan (VPMP), which holds both families' procedures.
-- **SC-1 (partial):** paired with the Data domain's Key Management Plan (KMP).
-- **MP-1 (partial):** paired with the Data domain's Media Protection Policy and Procedures.
-- **IR-1 (partial):** paired with the Response domain's Incident Response Plan (IRP).
-- **CP-1 (partial):** paired with the Recovery domain's Contingency Plan (CP).
+- **AC-1 (partial):** the policy tier, paired with the Identity focus area's Account Management Plan (AMP), which holds the procedures.
+- **CM-1 (partial):** paired the same way with the Device and Infrastructure focus area's Configuration Management Plan (CMP).
+- **RA-1 (partial), SI-1 (partial):** both paired with the Device and Infrastructure focus area's Vulnerability and Patch Management Plan (VPMP), which holds both families' procedures.
+- **SC-1 (partial):** paired with the Data focus area's Key Management Plan (KMP).
+- **MP-1 (partial):** paired with the Data focus area's Media Protection Policy and Procedures.
+- **IR-1 (partial):** paired with the Response focus area's Incident Response Plan (IRP).
+- **CP-1 (partial):** paired with the Recovery focus area's Contingency Plan (CP).
 - **AT-1 (partial), AU-1 (partial), CA-1 (partial), IA-1 (partial), PL-1 (partial), SA-1 (partial), SR-1 (partial):** claimed for the policy tier alone, with each family's procedures half held by its owning plan or outcome elsewhere in the framework.
-- **MA-1 (partial):** the policy tier, while the Device and Infrastructure domain's Controlled Maintenance and Support holds the procedures half.
-- **Declined:** PE-1 and PS-1 belong to the PSO and sit outside the SABER's scope. PT-1 is left to the Compliance domain's Privacy Program Charter and Policy Development.
+- **MA-1 (partial):** the policy tier, while the Device and Infrastructure focus area's Controlled Maintenance and Support holds the procedures half.
+- **Declined:** PE-1 and PS-1 belong to the PSO and sit outside the SABER's scope. PT-1 is left to the Compliance focus area's Privacy Program Charter and Policy Development.
 
 **Deployment Type:**
 
@@ -172,7 +172,7 @@ Security Governance Structure is where the program's authority is constituted ra
 
 **Time Estimation:** Immediate (less than one sprint)
 
-**Supplemental Guidance:** Look for unowned activities that fell between positions during a reorganization. A gap that reassignment cannot close goes to the Risk domain's risk register.
+**Supplemental Guidance:** Look for unowned activities that fell between positions during a reorganization. A gap that reassignment cannot close goes to the Risk focus area's risk register.
 
 ### GV-1.3: ISSO/ISSM Appointment Letters
 
@@ -250,7 +250,7 @@ Security Governance Structure is where the program's authority is constituted ra
 
 **Time Estimation:** Immediate (less than one sprint)
 
-**Supplemental Guidance:** Wire departures to this activity through the same personnel trigger as the Identity domain's Deprovisioning-on-Termination Automation, so a lapsed letter does not stay in force. Issue an interim appointment where a role would otherwise sit vacant.
+**Supplemental Guidance:** Wire departures to this activity through the same personnel trigger as the Identity focus area's Deprovisioning-on-Termination Automation, so a lapsed letter does not stay in force. Issue an interim appointment where a role would otherwise sit vacant.
 
 ### GV-1.4: Security Governance and Steering Committee
 
@@ -259,8 +259,8 @@ Security Governance Structure is where the program's authority is constituted ra
 **NIST Control Mapping:**
 
 - **PM-29 (partial):** claimed for establishing a risk executive function with an organization-wide view. Appointing the Senior Accountable Official for Risk Management happens above the program, so the claim stays partial.
-- **PM-6 (partial):** claimed for the program-level leadership measures the dashboard reports, while the Risk and Compliance domains' posture dashboards hold the other feeder views.
-- **Declined:** PM-9 belongs to the Risk domain, whose thresholds this committee consumes. PM-31 belongs to the Compliance domain's Continuous Monitoring Plan (ConMon). CA-7 is held across the Protect and Operate pillars, and this outcome performs no assessment. Program posture reporting is better described by PM-6.
+- **PM-6 (partial):** claimed for the program-level leadership measures the dashboard reports, while the Risk and Compliance focus areas' posture dashboards hold the other feeder views.
+- **Declined:** PM-9 belongs to the Risk focus area, whose thresholds this committee consumes. PM-31 belongs to the Compliance focus area's Continuous Monitoring Plan (ConMon). CA-7 is held across the Protect and Operate pillars, and this outcome performs no assessment. Program posture reporting is better described by PM-6.
 
 **Deployment Type:**
 
@@ -310,7 +310,7 @@ Security Governance Structure is where the program's authority is constituted ra
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the substance of the outcome's PM-29 (partial) mapping. Align thresholds to the Risk domain's Tolerance-to-Acceptance-Authority Tier Alignment, letting the risk tolerance statement govern on conflict, and define an escalation path between meetings.
+**Supplemental Guidance:** This activity carries the substance of the outcome's PM-29 (partial) mapping. Align thresholds to the Risk focus area's Tolerance-to-Acceptance-Authority Tier Alignment, letting the risk tolerance statement govern on conflict, and define an escalation path between meetings.
 
 #### GV-1.4.3: Governance Decision/Action Item Tracking
 
@@ -330,7 +330,7 @@ Security Governance Structure is where the program's authority is constituted ra
 
 **Time Estimation:** Immediate (less than one sprint)
 
-**Supplemental Guidance:** Record each decision so an ISSE can point at the authority behind an architecture choice later. Hand items that resolve into accepted risk to the Risk domain's Risk Acceptance Documentation and Expiration Tracking so they inherit an expiration date.
+**Supplemental Guidance:** Record each decision so an ISSE can point at the authority behind an architecture choice later. Hand items that resolve into accepted risk to the Risk focus area's Risk Acceptance Documentation and Expiration Tracking so they inherit an expiration date.
 
 #### GV-1.4.4: Security Program Metrics/Posture Dashboard for Leadership Reporting
 
@@ -350,11 +350,11 @@ Security Governance Structure is where the program's authority is constituted ra
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the outcome's PM-6 (partial) mapping. It aggregates the Risk and Compliance domains' posture dashboards and the AI/ML Governance Posture Report rather than recomputing them, so leadership never gets two answers. It is Level 2 because a periodic written report can meet PM-6.
+**Supplemental Guidance:** This activity carries the outcome's PM-6 (partial) mapping. It aggregates the Risk and Compliance focus areas' posture dashboards and the AI/ML Governance Posture Report rather than recomputing them, so leadership never gets two answers. It is Level 2 because a periodic written report can meet PM-6.
 
 ### GV-1.5: Configuration Control Board
 
-**Description:** A change reviewed and approved by whoever happened to be available is not the coordinated oversight CM-3 requires. Device and Infrastructure's Asset Lifecycle Change Control, Network and Environment's Network Resource Configuration Governance, and the Artificial Intelligence domain's System Prompt Governance each perform review, approval, testing, and documentation steps, but those steps still need a standing body behind them. That body convenes on a defined cadence, holds named authority over the changes routed to it, and can be pointed to when an assessor asks who controls the baseline. Charter a configuration control board, distinct from the asset-level review and approval work it oversees, with named membership, a stated decision authority, and a standing meeting cadence, and hold it to a tracked record of the changes and escalations it has coordinated.
+**Description:** A change reviewed and approved by whoever happened to be available is not the coordinated oversight CM-3 requires. Device and Infrastructure's Asset Lifecycle Change Control, Network and Environment's Network Resource Configuration Governance, and the Artificial Intelligence focus area's System Prompt Governance each perform review, approval, testing, and documentation steps, but those steps still need a standing body behind them. That body convenes on a defined cadence, holds named authority over the changes routed to it, and can be pointed to when an assessor asks who controls the baseline. Charter a configuration control board, distinct from the asset-level review and approval work it oversees, with named membership, a stated decision authority, and a standing meeting cadence, and hold it to a tracked record of the changes and escalations it has coordinated.
 
 **NIST Control Mapping:**
 
@@ -394,7 +394,7 @@ Security Governance Structure is where the program's authority is constituted ra
 
 #### GV-1.5.2: Meeting Cadence and Coordination Scope Definition
 
-**Description:** Set the board's standing meeting cadence and the out-of-cycle path for changes routed through the Emergency Change Process, and name the asset-scoped review processes that route their changes through the board's coordination, including Asset Lifecycle Change Control, Network Resource Configuration Governance, and the Artificial Intelligence domain's System Prompt Governance.
+**Description:** Set the board's standing meeting cadence and the out-of-cycle path for changes routed through the Emergency Change Process, and name the asset-scoped review processes that route their changes through the board's coordination, including Asset Lifecycle Change Control, Network Resource Configuration Governance, and the Artificial Intelligence focus area's System Prompt Governance.
 
 **Control Type:** Process
 
@@ -438,7 +438,7 @@ Security Governance Structure is where the program's authority is constituted ra
 
 **NIST Control Mapping:** None
 
-- **Declined:** no control covers maturity self-assessment or roadmapping against an external reference architecture. PM-7 and PL-8 cover the program's own architecture, held by the Security Architecture and Design Document (SADD). CA-2 covers control assessment, held by the Compliance domain. SA-8 is held by the Application domain's Security Requirements Definition. The gaps this outcome finds become work in cited Protect and Operate outcomes.
+- **Declined:** no control covers maturity self-assessment or roadmapping against an external reference architecture. PM-7 and PL-8 cover the program's own architecture, held by the Security Architecture and Design Document (SADD). CA-2 covers control assessment, held by the Compliance focus area. SA-8 is held by the Application focus area's Security Requirements Definition. The gaps this outcome finds become work in cited Protect and Operate outcomes.
 
 **Deployment Type:**
 
@@ -489,7 +489,7 @@ Security Governance Structure is where the program's authority is constituted ra
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** Express each gap as a named Protect or Operate outcome that is missing or partial, so the roadmap entry becomes the issue-tracker story. Send unfunded gaps to the Risk domain's risk register with a review date.
+**Supplemental Guidance:** Express each gap as a named Protect or Operate outcome that is missing or partial, so the roadmap entry becomes the issue-tracker story. Send unfunded gaps to the Risk focus area's risk register with a review date.
 
 #### GV-1.6.3: Roadmap Progress Tracking and Reassessment
 
@@ -513,7 +513,7 @@ Security Governance Structure is where the program's authority is constituted ra
 
 ## GV-2: Policy and Awareness
 
-Policy and Awareness puts the governance structure into circulation and keeps it current. Where the preceding capability establishes the policy hierarchy, the roles, and the forum that decides, this one runs the machinery around them. This includes the workflow that drafts, approves, publishes, and retires a policy, and the route by which a requirement that cannot be met is deviated from openly rather than quietly. It also includes the training that puts each policy in front of the people it binds, and the rules of behavior every user acknowledges before receiving access. In short, its outcomes turn a policy into a live obligation rather than an artifact filed for an assessor. One boundary is worth stating up front. An exception granted here is a bounded deviation from a written requirement, while the residual risk that deviation leaves is carried through the Risk domain's Risk Acceptance Process under that domain's tolerance thresholds.
+Policy and Awareness puts the governance structure into circulation and keeps it current. Where the preceding capability establishes the policy hierarchy, the roles, and the forum that decides, this one runs the machinery around them. This includes the workflow that drafts, approves, publishes, and retires a policy, and the route by which a requirement that cannot be met is deviated from openly rather than quietly. It also includes the training that puts each policy in front of the people it binds, and the rules of behavior every user acknowledges before receiving access. In short, its outcomes turn a policy into a live obligation rather than an artifact filed for an assessor. One boundary is worth stating up front. An exception granted here is a bounded deviation from a written requirement, while the residual risk that deviation leaves is carried through the Risk focus area's Risk Acceptance Process under that focus area's tolerance thresholds.
 
 ### GV-2.1: Policy Lifecycle Management
 
@@ -642,7 +642,7 @@ Policy and Awareness puts the governance structure into circulation and keeps it
 
 **NIST Control Mapping:** None
 
-- **Declined:** no control takes exception management as its subject. CA-5 and PM-4 are the POA&M, reserved for the Risk domain's Plan of Action and Milestones (POA&M), and an expired exception is handed there. CM-6 covers configuration deviations held by Identity and Application outcomes, which are recorded in this register. PM-9 belongs to the Risk domain.
+- **Declined:** no control takes exception management as its subject. CA-5 and PM-4 are the POA&M, reserved for the Risk focus area's Plan of Action and Milestones (POA&M), and an expired exception is handed there. CM-6 covers configuration deviations held by Identity and Application outcomes, which are recorded in this register. PM-9 belongs to the Risk focus area.
 
 **Deployment Type:**
 
@@ -674,7 +674,7 @@ Policy and Awareness puts the governance structure into circulation and keeps it
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** Require each request to name a specific requirement and a duration. Align approval tiers to the Risk domain's Tolerance-to-Acceptance-Authority Tier Alignment, and route requests above tolerance to Risk Acceptance Process.
+**Supplemental Guidance:** Require each request to name a specific requirement and a duration. Align approval tiers to the Risk focus area's Tolerance-to-Acceptance-Authority Tier Alignment, and route requests above tolerance to Risk Acceptance Process.
 
 #### GV-2.2.2: Exception Tracking and Expiration Enforcement
 
@@ -727,10 +727,10 @@ Policy and Awareness puts the governance structure into circulation and keeps it
 - **AT-2(2) (full):** insider threat indicators are baseline curriculum content, and reports go to User/Entity Behavior Analytics (UEBA) / Insider Threat Detection.
 - **AT-2(3) (full):** social engineering and social mining are baseline curriculum content.
 - **AT-2(4) (full):** suspicious communications and anomalous system behavior are baseline curriculum content.
-- **AT-3 (full):** the program's general role-based training obligation, which the Response domain's Incident Response Team Structure and Training and other pillars' specialized instruction feed.
+- **AT-3 (full):** the program's general role-based training obligation, which the Response focus area's Incident Response Team Structure and Training and other pillars' specialized instruction feed.
 - **AT-4 (full):** covers documenting, monitoring, and retaining individual training activity.
 - **AT-1 (partial):** the procedures half, held through the curricula, cadence, and enforcement documented here, while Security Policy Framework holds the policy tier.
-- **Declined:** AT-2(5) and AT-2(6), if tailored in, add content to this curriculum. AT-3(1) and AT-3(2) belong to the PSO. AT-3(3) runs under the Response domain's IR-3(3) claim. AT-3(5) belongs to the Compliance domain's Privacy Program Management.
+- **Declined:** AT-2(5) and AT-2(6), if tailored in, add content to this curriculum. AT-3(1) and AT-3(2) belong to the PSO. AT-3(3) runs under the Response focus area's IR-3(3) claim. AT-3(5) belongs to the Compliance focus area's Privacy Program Management.
 
 **Deployment Type:**
 
@@ -822,7 +822,7 @@ Policy and Awareness puts the governance structure into circulation and keeps it
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's AT-4 (full) mapping. Reconcile completions against the access roster, not the learning platform's roster, to find people who never enrolled. Enforce non-completion through account suspension in the Identity domain's account lifecycle machinery.
+**Supplemental Guidance:** This activity carries the outcome's AT-4 (full) mapping. Reconcile completions against the access roster, not the learning platform's roster, to find people who never enrolled. Enforce non-completion through account suspension in the Identity focus area's account lifecycle machinery.
 
 ### GV-2.4: Rules of Behavior and Acceptable Use Policy
 
@@ -832,7 +832,7 @@ Policy and Awareness puts the governance structure into circulation and keeps it
 
 - **PL-4 (full):** Rules of Behavior Drafting and Publication establishes the rules, and User Acknowledgment Collection and Tracking collects acknowledgments before access and on revision. Policy Lifecycle Management sets the review cadence.
 - **PL-4(1) (full):** the acceptable use half covers social media, external sites, public posting, and use of organizational identifiers on external accounts. Drop the claim if the rules omit that content.
-- **Declined:** PS-6 and PS-8 belong to the PSO, while PL-4, claimed above, covers the rules themselves. AC-8 is claimed by the Identity domain's User Authentication Controls through System Use Notification Banner Configuration. PL-1 is held by Security Policy Framework.
+- **Declined:** PS-6 and PS-8 belong to the PSO, while PL-4, claimed above, covers the rules themselves. AC-8 is claimed by the Identity focus area's User Authentication Controls through System Use Notification Banner Configuration. PL-1 is held by Security Policy Framework.
 
 **Deployment Type:**
 
@@ -883,7 +883,7 @@ Policy and Awareness puts the governance structure into circulation and keeps it
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the acknowledgment and re-acknowledgment elements of the outcome's PL-4 (full) mapping. Place acknowledgment inside the Identity domain's provisioning path, and record which version each person acknowledged. Watch for vendor engineers and control-system operators onboarded outside the enterprise process.
+**Supplemental Guidance:** This activity carries the acknowledgment and re-acknowledgment elements of the outcome's PL-4 (full) mapping. Place acknowledgment inside the Identity focus area's provisioning path, and record which version each person acknowledged. Watch for vendor engineers and control-system operators onboarded outside the enterprise process.
 
 #### GV-2.4.3: Non-Acknowledgment/Violation Escalation Workflow
 
@@ -907,7 +907,7 @@ Policy and Awareness puts the governance structure into circulation and keeps it
 
 ## GV-3: Third-Party and Supply Chain Governance
 
-Most of what a program fields, it did not build, and every control in the Protect and Operate pillars sits on top of components someone else designed, manufactured, and delivered. This capability governs the parties on the far side of that boundary. These include the vendors whose security posture the program inherits along with their products, and the contracts that are the only way a requirement reaches an organization the program has no authority over. They also include the concentration and provenance exposure the resulting supply chain carries, and the supply chain risk management plan (SCRM) that consolidates all of it, following the practices NIST SP 800-161 sets out for cybersecurity supply chain risk management. This capability works at the organizational and contractual layer rather than the technical one, so the technical supply chain work is deliberately not repeated here. Composition records, component acceptance, build provenance, and artifact signing belong to the Application domain's Development and Continuous Integration capability, through SBOM Generation and Enrichment, Vendor SBOM Intake, Dependency Review, Build Provenance and Attestation (SLSA), and Image Signing. Their model-estate counterparts belong to the Artificial Intelligence domain, through AI-BOM Generation, Model Provenance and Integrity Verification, and Trusted Model Registry Source Validation. However, none of those outcomes can oblige a supplier to disclose anything, qualify the supplier in the first place, or reach hardware that never passes through a build pipeline. That is where this capability begins.
+Most of what a program fields, it did not build, and every control in the Protect and Operate pillars sits on top of components someone else designed, manufactured, and delivered. This capability governs the parties on the far side of that boundary. These include the vendors whose security posture the program inherits along with their products, and the contracts that are the only way a requirement reaches an organization the program has no authority over. They also include the concentration and provenance exposure the resulting supply chain carries, and the supply chain risk management plan (SCRM) that consolidates all of it, following the practices NIST SP 800-161 sets out for cybersecurity supply chain risk management. This capability works at the organizational and contractual layer rather than the technical one, so the technical supply chain work is deliberately not repeated here. Composition records, component acceptance, build provenance, and artifact signing belong to the Application focus area's Development and Continuous Integration capability, through SBOM Generation and Enrichment, Vendor SBOM Intake, Dependency Review, Build Provenance and Attestation (SLSA), and Image Signing. Their model-estate counterparts belong to the Artificial Intelligence focus area, through AI-BOM Generation, Model Provenance and Integrity Verification, and Trusted Model Registry Source Validation. However, none of those outcomes can oblige a supplier to disclose anything, qualify the supplier in the first place, or reach hardware that never passes through a build pipeline. That is where this capability begins.
 
 ### GV-3.1: Vendor Security Risk Assessment
 
@@ -916,9 +916,9 @@ Most of what a program fields, it did not build, and every control in the Protec
 **NIST Control Mapping:**
 
 - **PM-30(1) (partial):** claimed for prioritizing and assessing critical suppliers, while Supply Chain Risk Assessment and Dependency Mapping holds the identification half.
-- **SR-6 (partial):** claimed for the general supplier population, while three Artificial Intelligence domain outcomes hold the other slices, namely model, labeling, and foundation-model API suppliers. The base is cited because SR-6(1) covers testing delivered elements, not supplier review.
-- **CM-8 (partial):** claimed for self-hosted third-party and vendor-hosted applications, while the Application domain's Application Registration and Inventory Logging holds the first-party rest.
-- **Declined:** SA-9 is held by Contract Security Requirements and the Artificial Intelligence domain's foundation-model API outcome. CA-5 and PM-4 are reserved for the Risk domain's Plan of Action and Milestones (POA&M).
+- **SR-6 (partial):** claimed for the general supplier population, while three Artificial Intelligence focus area outcomes hold the other slices, namely model, labeling, and foundation-model API suppliers. The base is cited because SR-6(1) covers testing delivered elements, not supplier review.
+- **CM-8 (partial):** claimed for self-hosted third-party and vendor-hosted applications, while the Application focus area's Application Registration and Inventory Logging holds the first-party rest.
+- **Declined:** SA-9 is held by Contract Security Requirements and the Artificial Intelligence focus area's foundation-model API outcome. CA-5 and PM-4 are reserved for the Risk focus area's Plan of Action and Milestones (POA&M).
 
 **Deployment Type:**
 
@@ -989,7 +989,7 @@ Most of what a program fields, it did not build, and every control in the Protec
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** Close each finding as a vendor fix, a compensating control, an accepted risk through the Risk domain's Risk Acceptance Process, or a decision not to use the vendor. Findings that recur across vendors belong in the Contract Security Requirements clause library.
+**Supplemental Guidance:** Close each finding as a vendor fix, a compensating control, an accepted risk through the Risk focus area's Risk Acceptance Process, or a decision not to use the vendor. Findings that recur across vendors belong in the Contract Security Requirements clause library.
 
 #### GV-3.1.4: Third-Party Application Registration in Authoritative Inventory
 
@@ -1009,7 +1009,7 @@ Most of what a program fields, it did not build, and every control in the Protec
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries a further disjoint slice of the outcome's CM-8 (partial) mapping, namely the self-hosted third-party and vendor-hosted application population. Register the application when the vendor assessment and tier are recorded, not as a separate step. Link the record to the vendor tier, the Application domain's Vendor SBOM Intake record, and the Standard Security Clause Library terms rather than copying them.
+**Supplemental Guidance:** This activity carries a further disjoint slice of the outcome's CM-8 (partial) mapping, namely the self-hosted third-party and vendor-hosted application population. Register the application when the vendor assessment and tier are recorded, not as a separate step. Link the record to the vendor tier, the Application focus area's Vendor SBOM Intake record, and the Standard Security Clause Library terms rather than copying them.
 
 ### GV-3.2: Contract Security Requirements
 
@@ -1018,8 +1018,8 @@ Most of what a program fields, it did not build, and every control in the Protec
 **NIST Control Mapping:**
 
 - **SA-1 (partial):** the acquisition family's procedures half, while Security Policy Framework holds the policy tier.
-- **SA-4 (partial):** claimed for the contractual instrument and the documentation, responsibility-allocation, and acceptance-criteria clauses. The Application domain's Security Requirements Definition and Model Selection and Justification hold the rest, namely the requirement content. Per-acquisition enhancements are tailoring choices in the clause library, and SA-4(1), SA-4(2), and SA-4(8) stay uncited until it carries them as standing clauses.
-- **SA-9 (partial):** claimed for provider compliance clauses, oversight roles, and monitoring of the general provider population. Narrower populations are held by the Artificial Intelligence, Application, and Identity domains and by Inherited Control Validation.
+- **SA-4 (partial):** claimed for the contractual instrument and the documentation, responsibility-allocation, and acceptance-criteria clauses. The Application focus area's Security Requirements Definition and Model Selection and Justification hold the rest, namely the requirement content. Per-acquisition enhancements are tailoring choices in the clause library, and SA-4(1), SA-4(2), and SA-4(8) stay uncited until it carries them as standing clauses.
+- **SA-9 (partial):** claimed for provider compliance clauses, oversight roles, and monitoring of the general provider population. Narrower populations are held by the Artificial Intelligence, Application, and Identity focus areas and by Inherited Control Validation.
 - **SR-3(3) (full):** sub-tier flow down is exactly the flow-down verification activity. The base SR-3 is held by Supply Chain Risk Assessment and Dependency Mapping.
 - **SR-5 (partial):** claimed for the contract tools element, while Hardware and Firmware Provenance Verification holds the procurement-methods element.
 - **SR-8 (full):** the only claim of the control, since notification agreements are clause content maintained here and monitored below.
@@ -1027,7 +1027,7 @@ Most of what a program fields, it did not build, and every control in the Protec
 - **SA-4(9) (full):** the clause library requires the developer to identify intended functions, ports, protocols, and services early. The resulting CM-7 decision stays with Platform Service Network Integration.
 - **SA-4(10) (full):** the clause library restricts PIV acquisitions to the FIPS 201 approved products list.
 - **SA-15(3) (full):** claimed here because only a contract clause can oblige the developer to perform criticality analysis. Supply Chain Risk Assessment and Dependency Mapping reads the results.
-- **Declined:** SA-9(2) is a provider disclosure clause, cited here once the library carries it, since it is in the Moderate and High baselines. The program-side CM-7 decision stays with Platform Service Network Integration. SR-5(1) is unheld, and SR-5(2) belongs to Dependency Review and Model Selection and Justification. PS-7 belongs to the PSO, apart from the Identity domain's access-granting slice.
+- **Declined:** SA-9(2) is a provider disclosure clause, cited here once the library carries it, since it is in the Moderate and High baselines. The program-side CM-7 decision stays with Platform Service Network Integration. SR-5(1) is unheld, and SR-5(2) belongs to Dependency Review and Model Selection and Justification. PS-7 belongs to the PSO, apart from the Identity focus area's access-granting slice.
 
 **Deployment Type:**
 
@@ -1097,7 +1097,7 @@ Most of what a program fields, it did not build, and every control in the Protec
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the monitoring element of the outcome's SA-9 (partial) mapping and the performance half of its SR-8 (full) mapping. The annual cadence covers attestations only, while a supplier compromise notification is handled as an incident through the Response domain. Record findings in Vendor Security Risk Assessment's remediation register.
+**Supplemental Guidance:** This activity carries the monitoring element of the outcome's SA-9 (partial) mapping and the performance half of its SR-8 (full) mapping. The annual cadence covers attestations only, while a supplier compromise notification is handled as an incident through the Response focus area. Record findings in Vendor Security Risk Assessment's remediation register.
 
 #### GV-3.2.4: CUI Protection Requirements for External Systems
 
@@ -1127,8 +1127,8 @@ Most of what a program fields, it did not build, and every control in the Protec
 
 - **PM-30(1) (partial):** claimed for identifying critical suppliers, while Vendor Security Risk Assessment holds prioritization and assessment.
 - **RA-3(1) (partial):** claimed for general supply chain assessment of acquired software and hardware, while Model Selection and Justification holds the model slice.
-- **SR-3 (partial):** claimed for the standing organizational process to identify and address supply chain weaknesses. Three Application domain outcomes hold the other, pipeline-triggered checks, which never reach acquired appliances, services, or equipment.
-- **Declined:** RA-9 belongs to Asset Criticality and Business Impact Assessment, and this outcome lays dependencies over that register. SR-3(1) and SR-5(1) are procurement actions this outcome informs, recorded as gaps. SR-7 runs through the program's OPSEC discipline under the PSO. CA-5 and PM-4 are reserved for the Risk domain's Plan of Action and Milestones (POA&M).
+- **SR-3 (partial):** claimed for the standing organizational process to identify and address supply chain weaknesses. Three Application focus area outcomes hold the other, pipeline-triggered checks, which never reach acquired appliances, services, or equipment.
+- **Declined:** RA-9 belongs to Asset Criticality and Business Impact Assessment, and this outcome lays dependencies over that register. SR-3(1) and SR-5(1) are procurement actions this outcome informs, recorded as gaps. SR-7 runs through the program's OPSEC discipline under the PSO. CA-5 and PM-4 are reserved for the Risk focus area's Plan of Action and Milestones (POA&M).
 
 **Deployment Type:**
 
@@ -1158,7 +1158,7 @@ Most of what a program fields, it did not build, and every control in the Protec
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the outcome's RA-3(1) (partial) mapping and the process-establishment element of its SR-3 (partial) mapping. Scope it to what arrives through a purchase order, since Dependency Review already covers pipeline components. Score results on the Risk domain's Risk Assessment Methodology scale.
+**Supplemental Guidance:** This activity carries the outcome's RA-3(1) (partial) mapping and the process-establishment element of its SR-3 (partial) mapping. Scope it to what arrives through a purchase order, since Dependency Review already covers pipeline components. Score results on the Risk focus area's Risk Assessment Methodology scale.
 
 #### GV-3.3.2: Critical Component/Vendor Dependency Mapping
 
@@ -1198,7 +1198,7 @@ Most of what a program fields, it did not build, and every control in the Protec
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** Record the treatment path with each finding, such as qualifying a second source or renegotiating at renewal. Escalate a finding whose only honest treatment is acceptance to the Risk domain's Risk Acceptance Process.
+**Supplemental Guidance:** Record the treatment path with each finding, such as qualifying a second source or renegotiating at renewal. Escalate a finding whose only honest treatment is acceptance to the Risk focus area's Risk Acceptance Process.
 
 ### GV-3.4: Hardware and Firmware Provenance Verification
 
@@ -1206,7 +1206,7 @@ Most of what a program fields, it did not build, and every control in the Protec
 
 **NIST Control Mapping:**
 
-- **SI-7(15) (partial):** claimed for authenticating firmware before installation, while the Application and Artificial Intelligence domains' signing outcomes hold the other artifact classes.
+- **SI-7(15) (partial):** claimed for authenticating firmware before installation, while the Application and Artificial Intelligence focus areas' signing outcomes hold the other artifact classes.
 - **SR-4 (partial):** claimed for hardware and firmware, the artifact class the other SR-4 claimants do not reach.
 - **SR-5 (partial):** claimed for the procurement-methods element, while Contract Security Requirements holds the contract-tools element.
 - **SR-9 (partial):** covers only the delivery, receipt, and in-service inspection portion of a tamper protection program, so the claim stays partial.
@@ -1334,7 +1334,7 @@ Most of what a program fields, it did not build, and every control in the Protec
 
 ### GV-3.5: Supply Chain Risk Management Plan (SCRM)
 
-**Description:** Author the supply chain risk management plan (SCRM) as this capability's governing deliverable, since a program that made every determination in this capability and recorded none of them has, from the position an assessor reads from, made none of them. The plan consolidates the vendor assessment questions and tiering criteria, the contract clause standards and flow-down obligations, the supply chain risk assessment method and the critical component and vendor dependency picture, the sourcing, inspection, firmware verification, and disposal and sanitization requirements, and the team that leads the work with the roles it holds. Approve it, distribute it to the elements it names, protect it from unauthorized disclosure and modification, and revise it as the determinations feeding it change. The plan consolidates rather than originates, with each contributing outcome depositing into it from its own side, and it records the SR-8 supplier notification terms Contract Security Requirements produces beside the reporting path the Response domain's IRP holds, so that no responder has to infer which document governs a supplier compromise.
+**Description:** Author the supply chain risk management plan (SCRM) as this capability's governing deliverable, since a program that made every determination in this capability and recorded none of them has, from the position an assessor reads from, made none of them. The plan consolidates the vendor assessment questions and tiering criteria, the contract clause standards and flow-down obligations, the supply chain risk assessment method and the critical component and vendor dependency picture, the sourcing, inspection, firmware verification, and disposal and sanitization requirements, and the team that leads the work with the roles it holds. Approve it, distribute it to the elements it names, protect it from unauthorized disclosure and modification, and revise it as the determinations feeding it change. The plan consolidates rather than originates, with each contributing outcome depositing into it from its own side, and it records the SR-8 supplier notification terms Contract Security Requirements produces beside the reporting path the Response focus area's IRP holds, so that no responder has to infer which document governs a supplier compromise.
 
 **NIST Control Mapping:**
 
@@ -1416,7 +1416,7 @@ Most of what a program fields, it did not build, and every control in the Protec
 
 ## GV-4: AI/ML Governance
 
-An AI/ML system is settled as a mission decision well before it becomes an engineering one, and every control the Artificial Intelligence domain operates assumes that someone entitled to make that decision made it deliberately. What is governed here sits above those controls rather than inside them. It spans the inventory of what the program is actually doing with AI/ML and how much risk each use carries, the responsible AI principles the program commits to, and the board that admits a use case by tier before data engineering begins. It also spans the crosswalk to the AI-specific frameworks the program answers to, and the escalation path for supplier and model risk that technical assessments can surface but not resolve. Nothing technical is built here. Model registration, robustness and adversarial testing, red teaming, model cards, and drift monitoring all belong to the Artificial Intelligence domain and are referenced by name rather than restated.
+An AI/ML system is settled as a mission decision well before it becomes an engineering one, and every control the Artificial Intelligence focus area operates assumes that someone entitled to make that decision made it deliberately. What is governed here sits above those controls rather than inside them. It spans the inventory of what the program is actually doing with AI/ML and how much risk each use carries, the responsible AI principles the program commits to, and the board that admits a use case by tier before data engineering begins. It also spans the crosswalk to the AI-specific frameworks the program answers to, and the escalation path for supplier and model risk that technical assessments can surface but not resolve. Nothing technical is built here. Model registration, robustness and adversarial testing, red teaming, model cards, and drift monitoring all belong to the Artificial Intelligence focus area and are referenced by name rather than restated.
 
 ### GV-4.1: AI/ML Use Case Inventory
 
@@ -1426,7 +1426,7 @@ An AI/ML system is settled as a mission decision well before it becomes an engin
 
 - **PM-5 (partial):** the only claim of the control, held for the AI/ML portion of the inventory and its periodic update. In a single-system program the rest adds little beyond the SSP, though a multi-boundary program would need to extend it. PM-5(1) belongs to Privacy Program Management.
 - **PM-11 (partial):** claimed for determining protection needs from mission processes, which the tier criteria encode. AI/ML Governance Review Board holds PM-11c.
-- **RA-3 (partial):** claimed for use-case assessment at the mission and business process tier, before a model is selected. The Application and Artificial Intelligence domains' gate outcomes hold the system tier, and Program-Level AI Threat Assessment holds the organization tier.
+- **RA-3 (partial):** claimed for use-case assessment at the mission and business process tier, before a model is selected. The Application and Artificial Intelligence focus areas' gate outcomes hold the system tier, and Program-Level AI Threat Assessment holds the organization tier.
 - **Declined:** CM-8 and CM-8(1) are held by Model Registration and Inventory Logging and Asset Inventory and Discovery, which this register links to. RA-2 belongs to Security Categorization, since a governance tier sets oversight rather than categorization.
 
 **Deployment Type:**
@@ -1440,11 +1440,11 @@ An AI/ML system is settled as a mission decision well before it becomes an engin
 - **Self-Hosted Third-Party Application (COTS):** rests on AI/ML System/Use-Case Discovery and Inventory Intake Process alone, which finds models vendors switched on inside purchased products.
 - **Edge/Embedded AI Device:** cited rather than bare OT/ICS Device, since the use case is a model on embedded hardware.
 
-**Security Impact:** Moderate, because the inventory and its tiers direct where the Artificial Intelligence domain's controls are applied and at what depth without enforcing anything themselves, and the compensating position is that a use case arriving through the engineering path still meets that domain's AI Use Case Intake and Onboarding.
+**Security Impact:** Moderate, because the inventory and its tiers direct where the Artificial Intelligence focus area's controls are applied and at what depth without enforcing anything themselves, and the compensating position is that a use case arriving through the engineering path still meets that focus area's AI Use Case Intake and Onboarding.
 
 #### GV-4.1.1: AI/ML System/Use-Case Discovery and Inventory Intake Process
 
-**Description:** Establish the inventory's intake path with the Artificial Intelligence domain's AI Use Case Intake and Onboarding submissions as its primary feed, and run periodic discovery across procurement records, cloud AI service usage, and the features vendors have enabled inside products the program already owns, so that AI/ML already in use but never submitted is found rather than assumed absent.
+**Description:** Establish the inventory's intake path with the Artificial Intelligence focus area's AI Use Case Intake and Onboarding submissions as its primary feed, and run periodic discovery across procurement records, cloud AI service usage, and the features vendors have enabled inside products the program already owns, so that AI/ML already in use but never submitted is found rather than assumed absent.
 
 **Control Type:** Process
 
@@ -1504,7 +1504,7 @@ An AI/ML system is settled as a mission decision well before it becomes an engin
 
 ### GV-4.2: Program-Level AI Threat Assessment
 
-**Description:** An adversary rarely stays inside the boundary of one model, yet a program that only threat-models each system in isolation never asks what its AI estate looks like from the outside, as one architecture with one set of trust zones and external interfaces. Assess the program's AI estate as a whole against the taxonomy the Artificial Intelligence domain's own threat modeling has adopted, mapping system boundaries, data flows, trust zones, and external interfaces drawn from the SADD and ranking the resulting findings by likelihood and impact. Revise the assessment whenever a new data domain, deployment path, or external interface materially changes that architecture. Route the result to the ISSO and the AI/ML Governance Review Board for review, into the AO's evidence package, and to the outcomes that consume it, namely the risk tolerance bands it recalibrates and the per-model test scope it informs.
+**Description:** An adversary rarely stays inside the boundary of one model, yet a program that only threat-models each system in isolation never asks what its AI estate looks like from the outside, as one architecture with one set of trust zones and external interfaces. Assess the program's AI estate as a whole against the taxonomy the Artificial Intelligence focus area's own threat modeling has adopted, mapping system boundaries, data flows, trust zones, and external interfaces drawn from the SADD and ranking the resulting findings by likelihood and impact. Revise the assessment whenever a new data focus area, deployment path, or external interface materially changes that architecture. Route the result to the ISSO and the AI/ML Governance Review Board for review, into the AO's evidence package, and to the outcomes that consume it, namely the risk tolerance bands it recalibrates and the per-model test scope it informs.
 
 **NIST Control Mapping:**
 
@@ -1519,11 +1519,11 @@ An AI/ML system is settled as a mission decision well before it becomes an engin
 
 - **AI/ML System, First-Party/Custom Application Code, Edge/Embedded AI Device:** AI/ML Use Case Inventory's components less Self-Hosted Third-Party Application (COTS), which enters this map only after discovery finds it.
 
-**Security Impact:** Moderate on the same reasoning the sibling AI/ML Use Case Inventory records, since this assessment directs where the domain's threat modeling, red teaming, and risk tolerance work concentrate without detecting, containing, or removing anything itself. A program without it still has every per-model and per-use-case assessment functioning, only without an aggregate picture behind them.
+**Security Impact:** Moderate on the same reasoning the sibling AI/ML Use Case Inventory records, since this assessment directs where the focus area's threat modeling, red teaming, and risk tolerance work concentrate without detecting, containing, or removing anything itself. A program without it still has every per-model and per-use-case assessment functioning, only without an aggregate picture behind them.
 
 #### GV-4.2.1: AI Program Architecture and Trust Zone Mapping
 
-**Description:** Draw the AI program's system boundaries, data flows, trust zones, and external interfaces from the SADD, document them as the assessment's architecture baseline, and update them whenever a new data domain, deployment path, or external interface constitutes a material change.
+**Description:** Draw the AI program's system boundaries, data flows, trust zones, and external interfaces from the SADD, document them as the assessment's architecture baseline, and update them whenever a new data focus area, deployment path, or external interface constitutes a material change.
 
 **Control Type:** Documentation
 
@@ -1543,7 +1543,7 @@ An AI/ML system is settled as a mission decision well before it becomes an engin
 
 #### GV-4.2.2: MITRE ATLAS Program-Level Threat Ranking
 
-**Description:** Assess the mapped architecture against the taxonomy the Artificial Intelligence domain's AI Threat Modeling has adopted, ordinarily MITRE ATLAS, ranking each applicable attack category by likelihood and impact at the program level and rolling the findings AI Threat Modeling and Red Teaming have already produced per model into that ranking rather than re-deriving them.
+**Description:** Assess the mapped architecture against the taxonomy the Artificial Intelligence focus area's AI Threat Modeling has adopted, ordinarily MITRE ATLAS, ranking each applicable attack category by likelihood and impact at the program level and rolling the findings AI Threat Modeling and Red Teaming have already produced per model into that ranking rather than re-deriving them.
 
 **Control Type:** Process
 
@@ -1587,7 +1587,7 @@ An AI/ML system is settled as a mission decision well before it becomes an engin
 
 **NIST Control Mapping:** None
 
-- **Declined:** no control takes responsible AI principles as its subject. PM-9 is reserved for the Risk domain. The policy-and-procedures controls do not apply, since Rev 5 has no AI family. PT-1 belongs to Privacy Program Charter and Policy Development, and PT-2, PT-3, and RA-8 to Privacy Requirements Definition. SA-8 is held by Security Requirements Definition. AT-2 and AT-3 are held by the Security Awareness and Training Program, which delivers this instruction the way it does for SR-11(1). Principle-to-Control Mapping links each principle to cited AI outcomes.
+- **Declined:** no control takes responsible AI principles as its subject. PM-9 is reserved for the Risk focus area. The policy-and-procedures controls do not apply, since Rev 5 has no AI family. PT-1 belongs to Privacy Program Charter and Policy Development, and PT-2, PT-3, and RA-8 to Privacy Requirements Definition. SA-8 is held by Security Requirements Definition. AT-2 and AT-3 are held by the Security Awareness and Training Program, which delivers this instruction the way it does for SR-11(1). Principle-to-Control Mapping links each principle to cited AI outcomes.
 
 **Deployment Type:**
 
@@ -1623,7 +1623,7 @@ An AI/ML system is settled as a mission decision well before it becomes an engin
 
 #### GV-4.3.2: Principle-to-Control Mapping
 
-**Description:** Map each principle in the policy to the specific Artificial Intelligence domain outcomes that enforce it, so that transparency resolves to Model Card Generation, safety resolves to the robustness suites, Red Teaming, and the Rollback/Kill-Switch Mechanism, and a principle with nothing behind it surfaces as a gap rather than standing as a claim.
+**Description:** Map each principle in the policy to the specific Artificial Intelligence focus area outcomes that enforce it, so that transparency resolves to Model Card Generation, safety resolves to the robustness suites, Red Teaming, and the Rollback/Kill-Switch Mechanism, and a principle with nothing behind it surfaces as a gap rather than standing as a claim.
 
 **Control Type:** Documentation
 
@@ -1663,7 +1663,7 @@ An AI/ML system is settled as a mission decision well before it becomes an engin
 
 ### GV-4.4: AI/ML Governance Review Board
 
-**Description:** An assigned risk tier is an observation until someone is empowered to act on it, and a use case that reaches engineering on an informal nod leaves no record of what the program agreed to. Charter the board that adjudicates AI/ML use cases, with membership drawn from the mission, security, legal, privacy, and data science functions, a stated decision authority, and a committed turnaround fast enough that teams submit rather than route around it. Decide each use case against the responsible AI policy and its assigned tier by approving it, approving it with named conditions, or rejecting it. Track every decision and condition through to verified closure, so that nothing proceeds into the Artificial Intelligence domain's lifecycle on an unrecorded understanding.
+**Description:** An assigned risk tier is an observation until someone is empowered to act on it, and a use case that reaches engineering on an informal nod leaves no record of what the program agreed to. Charter the board that adjudicates AI/ML use cases, with membership drawn from the mission, security, legal, privacy, and data science functions, a stated decision authority, and a committed turnaround fast enough that teams submit rather than route around it. Decide each use case against the responsible AI policy and its assigned tier by approving it, approving it with named conditions, or rejecting it. Track every decision and condition through to verified closure, so that nothing proceeds into the Artificial Intelligence focus area's lifecycle on an unrecorded understanding.
 
 **NIST Control Mapping:**
 
@@ -1681,7 +1681,7 @@ An AI/ML system is settled as a mission decision well before it becomes an engin
 - **First-Party/Custom Application Code:** the application a conditioned approval's human-review step or autonomy cap is actually built into.
 - **Edge/Embedded AI Device:** cited rather than bare OT/ICS Device, since the board decides on the model, not the equipment.
 
-**Security Impact:** Moderate, because the board changes which use cases exist and on what terms rather than closing a technical exposure, and a program without one still has the Artificial Intelligence domain's intake and certification gates, which constrain how a use case is built without ever asking whether it should be.
+**Security Impact:** Moderate, because the board changes which use cases exist and on what terms rather than closing a technical exposure, and a program without one still has the Artificial Intelligence focus area's intake and certification gates, which constrain how a use case is built without ever asking whether it should be.
 
 #### GV-4.4.1: Review Board Charter and Membership Definition
 
@@ -1741,11 +1741,11 @@ An AI/ML system is settled as a mission decision well before it becomes an engin
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** Verify conditions at the Artificial Intelligence domain's Certification to Field gate. Send residual risk the board will not resolve to the Risk domain's Risk Acceptance Process. Record every decision, since it proves review happened before the work began.
+**Supplemental Guidance:** Verify conditions at the Artificial Intelligence focus area's Certification to Field gate. Send residual risk the board will not resolve to the Risk focus area's Risk Acceptance Process. Record every decision, since it proves review happened before the work began.
 
 #### GV-4.4.4: AI/ML Governance Posture Report
 
-**Description:** Maintain the AI/ML estate's governance state as a single record in the program's security repository, drawing rather than recomputing the use-case count by risk tier from the sibling AI/ML Use Case Inventory, the board's decision backlog and condition-closure status from Review Board Decision Tracking and Escalation, outstanding findings and the organizational risk tier from AI/ML Vendor/Model Risk Assessment, open items from AI/ML Regulatory Mapping, and the per-model inventory, with each fielded model's registry identifier, vendor, approved deployment environments, accountable owner, mission criticality, and classification, from the Artificial Intelligence domain's Model Registration and Inventory Logging, and export it on a committed cadence as a report the AO can read without standing access to any of the underlying registers.
+**Description:** Maintain the AI/ML estate's governance state as a single record in the program's security repository, drawing rather than recomputing the use-case count by risk tier from the sibling AI/ML Use Case Inventory, the board's decision backlog and condition-closure status from Review Board Decision Tracking and Escalation, outstanding findings and the organizational risk tier from AI/ML Vendor/Model Risk Assessment, open items from AI/ML Regulatory Mapping, and the per-model inventory, with each fielded model's registry identifier, vendor, approved deployment environments, accountable owner, mission criticality, and classification, from the Artificial Intelligence focus area's Model Registration and Inventory Logging, and export it on a committed cadence as a report the AO can read without standing access to any of the underlying registers.
 
 **Control Type:** Process
 
@@ -1781,7 +1781,7 @@ An AI/ML system is settled as a mission decision well before it becomes an engin
 - **First-Party/Custom Application Code:** cited rather than bare Application/API, since disclosure and oversight requirements land in the program's own application.
 - **Edge/Embedded AI Device:** cited rather than bare OT/ICS Device, since AI requirements reach that equipment only through its model.
 
-**Security Impact:** Low, and the divergence from Zero Trust Maturity Assessment and Roadmap's Moderate is deliberate, because that outcome measures the program against an architecture whose closure work is genuinely absent from the estate. The substantive obligations this crosswalk identifies are instead implemented by outcomes elsewhere that carry their own ratings, including the sibling policy and board outcomes and the Artificial Intelligence domain's card, red team, and robustness work, so what is added here is the ability to answer an external question rather than a change in posture. A program that finds the crosswalk producing large uncovered areas should treat that as a signal to revisit this rating rather than as a property of the outcome.
+**Security Impact:** Low, and the divergence from Zero Trust Maturity Assessment and Roadmap's Moderate is deliberate, because that outcome measures the program against an architecture whose closure work is genuinely absent from the estate. The substantive obligations this crosswalk identifies are instead implemented by outcomes elsewhere that carry their own ratings, including the sibling policy and board outcomes and the Artificial Intelligence focus area's card, red team, and robustness work, so what is added here is the ability to answer an external question rather than a change in posture. A program that finds the crosswalk producing large uncovered areas should treat that as a signal to revisit this rating rather than as a property of the outcome.
 
 #### GV-4.5.1: Regulatory/Framework Requirement Mapping and Gap Analysis
 
@@ -1845,13 +1845,13 @@ An AI/ML system is settled as a mission decision well before it becomes an engin
 
 ### GV-4.6: AI/ML Vendor/Model Risk Assessment
 
-**Description:** Four assessments already examine the program's AI/ML suppliers, and none of them decides what the program will do about what they returned. Take the findings the Artificial Intelligence domain's Model Selection and Justification, Label Integrity Verification, and Third-Party/Foundation Model API Dependency Governance produce, together with the baseline the sibling Vendor Security Risk Assessment runs on the same vendors. Place each AI/ML supplier and adopted model in an organizational risk tier measured against the program's tolerance. Decide for every open finding whether the program will require a supplier fix, build a compensating control, carry the residual, or stop using the supplier or model, and track that decision through to a recorded disposition.
+**Description:** Four assessments already examine the program's AI/ML suppliers, and none of them decides what the program will do about what they returned. Take the findings the Artificial Intelligence focus area's Model Selection and Justification, Label Integrity Verification, and Third-Party/Foundation Model API Dependency Governance produce, together with the baseline the sibling Vendor Security Risk Assessment runs on the same vendors. Place each AI/ML supplier and adopted model in an organizational risk tier measured against the program's tolerance. Decide for every open finding whether the program will require a supplier fix, build a compensating control, carry the residual, or stop using the supplier or model, and track that decision through to a recorded disposition.
 
 **NIST Control Mapping:**
 
 - **RA-7 (partial):** claimed for responding to supplier and acquired-model findings in line with risk tolerance, a population none of the six other RA-7 claimants reaches.
 - **CM-8 (partial):** claimed for vendor-hosted and supplier-delivered models, while Model Registration and Inventory Logging holds the self-hosted rest.
-- **Declined:** SR-6 is held by the four supplier assessment outcomes, while this outcome disposes of their findings. PM-30(1) is held by Vendor Risk Tiering and Periodic Reassessment and Critical Component/Vendor Dependency Mapping, and the AI tier here overlays the existing supplier tier. CA-5 and PM-4 are reserved for the Risk domain's Plan of Action and Milestones (POA&M), and acceptance runs through Risk Acceptance Process.
+- **Declined:** SR-6 is held by the four supplier assessment outcomes, while this outcome disposes of their findings. PM-30(1) is held by Vendor Risk Tiering and Periodic Reassessment and Critical Component/Vendor Dependency Mapping, and the AI tier here overlays the existing supplier tier. CA-5 and PM-4 are reserved for the Risk focus area's Plan of Action and Milestones (POA&M), and acceptance runs through Risk Acceptance Process.
 
 **Deployment Type:**
 
@@ -1865,11 +1865,11 @@ An AI/ML system is settled as a mission decision well before it becomes an engin
 - **Third-Party Runtime Service Dependency:** cited rather than bare Application/API, since the finding reaches the vendor endpoint an application calls.
 - **Edge/Embedded AI Device:** cited rather than bare OT/ICS Device, since the subject is the vendor model fielded on equipment.
 
-**Security Impact:** Moderate, because the decisions made here direct and bound a supplier relationship without verifying anything themselves. The verification is held by the four assessments upstream and by the Artificial Intelligence domain's Model Provenance and Integrity Verification, while the residual the program elects to carry is recorded and expired in the Risk domain rather than here.
+**Security Impact:** Moderate, because the decisions made here direct and bound a supplier relationship without verifying anything themselves. The verification is held by the four assessments upstream and by the Artificial Intelligence focus area's Model Provenance and Integrity Verification, while the residual the program elects to carry is recorded and expired in the Risk focus area rather than here.
 
 #### GV-4.6.1: Vendor AI/ML Risk Tiering and Organizational Risk Acceptance Workflow
 
-**Description:** Place each AI/ML supplier and adopted model in an organizational risk tier that folds the AI-specific exposures onto the supplier tier the general vendor process already assigned, and route any residual the program elects to carry into the Risk domain's Risk Acceptance Process for an authority-tiered decision rather than granting it here.
+**Description:** Place each AI/ML supplier and adopted model in an organizational risk tier that folds the AI-specific exposures onto the supplier tier the general vendor process already assigned, and route any residual the program elects to carry into the Risk focus area's Risk Acceptance Process for an authority-tiered decision rather than granting it here.
 
 **Control Type:** Process
 
@@ -1969,7 +1969,7 @@ flowchart TB
 - **PL-8 (full):** the elements map onto the activities without residue. SADD Development and Authoring builds the architecture, SADD Periodic Review and Revision updates it, and that revision feeds the Security Implementation Plan and System Security Plan (SSP).
 - **PL-8(1) (full):** allocating controls to layers so they reinforce each other is the reason the design step exists.
 - **PM-7 (partial):** the SADD conforms to any organization-wide enterprise architecture above the program rather than replacing it, so the claim stays partial.
-- **Declined:** PL-8(2) is a supply chain matter for Critical Component/Vendor Dependency Mapping. PM-7(1) covers offloading functions. SA-17 and SA-8 are held by the Application domain's Security Requirements Definition. PL-2 belongs to the SSP.
+- **Declined:** PL-8(2) is a supply chain matter for Critical Component/Vendor Dependency Mapping. PM-7(1) covers offloading functions. SA-17 and SA-8 are held by the Application focus area's Security Requirements Definition. PL-2 belongs to the SSP.
 
 **Deployment Type:**
 
@@ -1983,7 +1983,7 @@ flowchart TB
 
 #### GV-5.1.1: SADD Development and Authoring
 
-**Description:** Apply the SABER's pillars, domains, capabilities, and outcomes against the program's AO-scoped requirement set to produce the SADD, recording for each tailored control the outcome or outcomes that satisfy it, the environments it applies in, and the dependencies on external systems and services the design assumes.
+**Description:** Apply the SABER's pillars, focus areas, capabilities, and outcomes against the program's AO-scoped requirement set to produce the SADD, recording for each tailored control the outcome or outcomes that satisfy it, the environments it applies in, and the dependencies on external systems and services the design assumes.
 
 **Control Type:** Documentation
 
@@ -1999,7 +1999,7 @@ flowchart TB
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the development clause of the outcome's PL-8 (full) mapping together with the whole of its PL-8(1) (full) claim. Resolve each control several domains partly satisfy into a named owner and contributors, which is why effort is High. Record a tailored control with no outcome as a framework gap here.
+**Supplemental Guidance:** This activity carries the development clause of the outcome's PL-8 (full) mapping together with the whole of its PL-8(1) (full) claim. Resolve each control several focus areas partly satisfy into a named owner and contributors, which is why effort is High. Record a tailored control with no outcome as a framework gap here.
 
 #### GV-5.1.2: SADD Review and Approval
 
@@ -2047,7 +2047,7 @@ flowchart TB
 
 **NIST Control Mapping:** None
 
-- **Declined:** no control covers product selection and rollout sequencing. PL-2 belongs to the SSP, which records realized implementation. PL-8 belongs to the SADD. SA-3 is held by the Application and Artificial Intelligence domains, and SA-2 by Capability Gap Identification and Planning and Security Requirements Definition. PM-3 sits above the program. CM-9 belongs to the Configuration Management Plan (CMP).
+- **Declined:** no control covers product selection and rollout sequencing. PL-2 belongs to the SSP, which records realized implementation. PL-8 belongs to the SADD. SA-3 is held by the Application and Artificial Intelligence focus areas, and SA-2 by Capability Gap Identification and Planning and Security Requirements Definition. PM-3 sits above the program. CM-9 belongs to the Configuration Management Plan (CMP).
 
 **Deployment Type:**
 
@@ -2228,7 +2228,7 @@ flowchart TB
 
 - **RA-2 (partial):** claimed for categorizing information types and assigning provisional impact values. Security Categorization holds the system half, documentation, and AO approval. Four other outcomes reserved RA-2 here, since this outcome issues the information-type definitions.
 - **PL-11 (partial):** claimed for drafting the tailoring and its rationale. It is partial because AO approval after SCA review makes it the baseline.
-- **Declined:** RA-2(1) is a cross-system portfolio prioritization above any single system. CM-12 belongs to the Data domain, which finds where information resides, while this outcome lists authorized types.
+- **Declined:** RA-2(1) is a cross-system portfolio prioritization above any single system. CM-12 belongs to the Data focus area, which finds where information resides, while this outcome lists authorized types.
 
 **Deployment Type:**
 
@@ -2407,7 +2407,7 @@ flowchart TB
 **NIST Control Mapping:**
 
 - **CA-3 (full):** the only claim of the control, with its three elements mapping onto the activities without residue. Identification documents the interface, development and approval puts it under agreement, and periodic review updates it.
-- **CA-3(7) (partial):** claimed for identifying transitive downstream exchanges. Stopping those exchanges is boundary enforcement held by the Network and Environment domain, so the claim stays partial.
+- **CA-3(7) (partial):** claimed for identifying transitive downstream exchanges. Stopping those exchanges is boundary enforcement held by the Network and Environment focus area, so the claim stays partial.
 - **Declined:** CA-3(6) is a runtime boundary check closest to Cross Domain Solution (CDS) Transfer Procedures. CA-9 is held by Platform Service Network Integration for internal connections.
 
 **Deployment Type:**
@@ -2427,7 +2427,7 @@ flowchart TB
 - **API/Interface Contract:** the declared interface an agreement's terms are written against.
 - **Industrial Controller/SCADA:** the IT/OT boundary. All values here are sub-values, since an agreement attaches to a specific interface. Compute, Device/Workstation, and AI/ML System are excluded because no activity reaches them.
 
-**Security Impact:** Moderate, because an undocumented exchange leaves responsibilities and terms across the boundary unsettled, while the Network and Environment domain's boundary protection and cross-domain controls still technically enforce what crosses.
+**Security Impact:** Moderate, because an undocumented exchange leaves responsibilities and terms across the boundary unsettled, while the Network and Environment focus area's boundary protection and cross-domain controls still technically enforce what crosses.
 
 #### GV-5.6.1: Interconnecting System Identification and Boundary Documentation
 
@@ -2447,7 +2447,7 @@ flowchart TB
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the documentation element of the outcome's CA-3 (full) mapping and the identification element of its CA-3(7) (partial) claim. Hunt for forgotten file drops, vendor support tunnels, and inherited interfaces, reconciling against the Network and Environment domain's flow records. Ask where each partner forwards the data.
+**Supplemental Guidance:** This activity carries the documentation element of the outcome's CA-3 (full) mapping and the identification element of its CA-3(7) (partial) claim. Hunt for forgotten file drops, vendor support tunnels, and inherited interfaces, reconciling against the Network and Environment focus area's flow records. Ask where each partner forwards the data.
 
 #### GV-5.6.2: ISA/MOU/MOA Development and Signatory Approval
 
@@ -2491,13 +2491,13 @@ flowchart TB
 
 ### GV-5.7: Authorization to Operate (ATO) Process
 
-**Description:** This is the outcome the rest of the framework is ultimately read against. Submit the authorization package the sibling Authorization Package Compilation assembles from the artifacts this capability and the Risk and Compliance domains produce, and drive it through the authorizing official's risk determination to a recorded decision. Track every condition the AO attaches and every plan of action item the decision rests on through to verified closure, so that what the program is permitted to do and on what terms stays legible without being reconstructed from correspondence.
+**Description:** This is the outcome the rest of the framework is ultimately read against. Submit the authorization package the sibling Authorization Package Compilation assembles from the artifacts this capability and the Risk and Compliance focus areas produce, and drive it through the authorizing official's risk determination to a recorded decision. Track every condition the AO attaches and every plan of action item the decision rests on through to verified closure, so that what the program is permitted to do and on what terms stays legible without being reconstructed from correspondence.
 
 **NIST Control Mapping:**
 
 - **CA-6 (partial):** claimed for assigning the AO, accepting inherited common controls, and authorizing operation and common controls. Ongoing Authorization holds the update element.
 - **PM-10 (partial):** claimed for managing system state through an authorization process tied to organizational risk management. Security Roles and Responsibilities and ISSO/ISSM Appointment Letters hold the rest, namely role designation.
-- **Declined:** CA-6(1) assumes multiple AOs within one organization, which the framework does not assume, the same basis on which IR-8(1) is left to tailoring. CA-6(2) is claimed by Inherited Control Validation. CA-5 and PM-4 are reserved for the Risk domain's Plan of Action and Milestones (POA&M), which this outcome reads. CA-2 is the Compliance domain's.
+- **Declined:** CA-6(1) assumes multiple AOs within one organization, which the framework does not assume, the same basis on which IR-8(1) is left to tailoring. CA-6(2) is claimed by Inherited Control Validation. CA-5 and PM-4 are reserved for the Risk focus area's Plan of Action and Milestones (POA&M), which this outcome reads. CA-2 is the Compliance focus area's.
 
 **Deployment Type:**
 
@@ -2547,11 +2547,11 @@ flowchart TB
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the whole of the outcome's CA-6 (partial) mapping. Record acceptance of inherited common controls and the decision's terms, such as duration, scope limits, and conditions. Record any residual the AO carries through the Risk domain's Risk Acceptance Process.
+**Supplemental Guidance:** This activity carries the whole of the outcome's CA-6 (partial) mapping. Record acceptance of inherited common controls and the decision's terms, such as duration, scope limits, and conditions. Record any residual the AO carries through the Risk focus area's Risk Acceptance Process.
 
 #### GV-5.7.3: ATO Condition/POA&M Closure Tracking
 
-**Description:** Track each condition the authorization imposed and each plan of action item it rests on to verified closure against the Risk domain's Plan of Action and Milestones (POA&M), escalating any item whose slip would reach the authorization's terms.
+**Description:** Track each condition the authorization imposed and each plan of action item it rests on to verified closure against the Risk focus area's Plan of Action and Milestones (POA&M), escalating any item whose slip would reach the authorization's terms.
 
 **Control Type:** Process
 
@@ -2591,11 +2591,11 @@ flowchart TB
 
 ### GV-5.8: Authorization Package Compilation
 
-**Description:** An AO adjudicates a package rather than a program, and an artifact that existed but was not included did not exist that day. Inventory the artifacts the authorization package must contain, which under JSIG is the Body of Evidence (BOE), and collect each from the outcome that owns it. Check the set for completeness, currency, and internal consistency, have a named security authority attest to its accuracy before it is packaged, and version the result as a single reviewable submission so that what was sent, when, and against which revision of each artifact stays recoverable afterward. The Compliance domain's Compliance Evidence Collection and Retention operates the program's continuing evidence repository and its retention rules, and this outcome draws a dated, versioned subset from it for a specific submission rather than duplicating it, since a program that stands up a second repository here has built a copy that will eventually disagree with the original.
+**Description:** An AO adjudicates a package rather than a program, and an artifact that existed but was not included did not exist that day. Inventory the artifacts the authorization package must contain, which under JSIG is the Body of Evidence (BOE), and collect each from the outcome that owns it. Check the set for completeness, currency, and internal consistency, have a named security authority attest to its accuracy before it is packaged, and version the result as a single reviewable submission so that what was sent, when, and against which revision of each artifact stays recoverable afterward. The Compliance focus area's Compliance Evidence Collection and Retention operates the program's continuing evidence repository and its retention rules, and this outcome draws a dated, versioned subset from it for a specific submission rather than duplicating it, since a program that stands up a second repository here has built a copy that will eventually disagree with the original.
 
 **NIST Control Mapping:** None
 
-- **Declined:** no control covers collecting and packaging, and each artifact carries its producing outcome's citation, such as PL-2, RA-2, CA-3, and PL-8. CA-2 is reserved for the Compliance domain. SA-5 covers developer documentation. CA-6 belongs to the Authorization to Operate (ATO) Process.
+- **Declined:** no control covers collecting and packaging, and each artifact carries its producing outcome's citation, such as PL-2, RA-2, CA-3, and PL-8. CA-2 is reserved for the Compliance focus area. SA-5 covers developer documentation. CA-6 belongs to the Authorization to Operate (ATO) Process.
 
 **Deployment Type:**
 
@@ -2705,7 +2705,7 @@ flowchart TB
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** Authorize the hosting system normally and annex each model's assessment evidence to the package, which the DoD AI Cybersecurity Risk Management Tailoring Guide calls "Assess Only". Build the annex from existing Artificial Intelligence domain artifacts, and do not field a new version until its annex is in the package. Ongoing Authorization's trigger criteria decide whether it needs notification or reauthorization.
+**Supplemental Guidance:** Authorize the hosting system normally and annex each model's assessment evidence to the package, which the DoD AI Cybersecurity Risk Management Tailoring Guide calls "Assess Only". Build the annex from existing Artificial Intelligence focus area artifacts, and do not field a new version until its annex is in the package. Ongoing Authorization's trigger criteria decide whether it needs notification or reauthorization.
 
 ### GV-5.9: Security Controls Traceability Matrix (SCTM)
 
@@ -2713,7 +2713,7 @@ flowchart TB
 
 **NIST Control Mapping:** None
 
-- **Declined:** PL-2's control-description element is held by the System Security Plan (SSP), and the SCTM renders the same obligation as a matrix. No control covers the reconciliation this outcome adds. CA-2 belongs to the Compliance domain. PL-11 drafting is claimed at the CCSD.
+- **Declined:** PL-2's control-description element is held by the System Security Plan (SSP), and the SCTM renders the same obligation as a matrix. No control covers the reconciliation this outcome adds. CA-2 belongs to the Compliance focus area. PL-11 drafting is claimed at the CCSD.
 
 **Deployment Type:**
 
@@ -2826,7 +2826,7 @@ flowchart TB
 
 #### GV-5.10.1: Continuous Monitoring Data Feed into Authorization Posture
 
-**Description:** Take the control status, assessment results, drift findings, and remediation state the Compliance domain's continuous monitoring program produces, and maintain them as a current view of whether each authorization condition and each control the decision rested on still holds.
+**Description:** Take the control status, assessment results, drift findings, and remediation state the Compliance focus area's continuous monitoring program produces, and maintain them as a current view of whether each authorization condition and each control the decision rested on still holds.
 
 **Control Type:** Process
 
@@ -2842,7 +2842,7 @@ flowchart TB
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity consumes monitoring from the Compliance domain's Continuous Monitoring Plan (ConMon) and related outcomes. Judge whether each finding touches a control the authorization rested on. Start with the sources the program already has.
+**Supplemental Guidance:** This activity consumes monitoring from the Compliance focus area's Continuous Monitoring Plan (ConMon) and related outcomes. Judge whether each finding touches a control the authorization rested on. Start with the sources the program already has.
 
 #### GV-5.10.2: Risk-Based Reauthorization Trigger Criteria
 
@@ -2882,11 +2882,11 @@ flowchart TB
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the practical half of the outcome's CA-6 (partial) claim. Report as exceptions against the trigger criteria, drawing figures from the posture view and Compliance domain reporting. It is not tagged Visualize because it delivers a reported determination.
+**Supplemental Guidance:** This activity carries the practical half of the outcome's CA-6 (partial) claim. Report as exceptions against the trigger criteria, drawing figures from the posture view and Compliance focus area reporting. It is not tagged Visualize because it delivers a reported determination.
 
 ### GV-5.11: Security Impact Analysis (SIA)
 
-**Description:** A change can be safe for the asset it touches and still move the authorization, since a new interconnection, a replaced control implementation, or a newly admitted information type can each leave every configuration baseline intact while invalidating what the AO approved. Bring every proposed change, from every change process in the framework, through one security impact analysis that determines its security and privacy impact on the authorized system and records that determination as a per-change SIA record. That analysis also decides whether the change is significant enough to require the AO's action before it is implemented, and verifies afterward that the controls it touched still work. The asset-level analyses performed inside individual change processes, the Device and Infrastructure domain's Change Risk Assessment and the Artificial Intelligence domain's System Prompt Governance among them, remain where they are as inputs, and this outcome is where their results are judged against the authorization.
+**Description:** A change can be safe for the asset it touches and still move the authorization, since a new interconnection, a replaced control implementation, or a newly admitted information type can each leave every configuration baseline intact while invalidating what the AO approved. Bring every proposed change, from every change process in the framework, through one security impact analysis that determines its security and privacy impact on the authorized system and records that determination as a per-change SIA record. That analysis also decides whether the change is significant enough to require the AO's action before it is implemented, and verifies afterward that the controls it touched still work. The asset-level analyses performed inside individual change processes, the Device and Infrastructure focus area's Change Risk Assessment and the Artificial Intelligence focus area's System Prompt Governance among them, remain where they are as inputs, and this outcome is where their results are judged against the authorization.
 
 **NIST Control Mapping:**
 

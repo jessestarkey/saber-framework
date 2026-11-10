@@ -1,6 +1,6 @@
 # CO: Compliance
 
-Compliance continuously collects evidence, assesses control effectiveness, and monitors the program's security posture to show that requirements are met on an ongoing basis. It produces the evidentiary record that the design decisions made across Protect, Operate, and the rest of Manage are implemented and working as intended. The domain covers four capabilities. First, regulatory and framework compliance maps external obligations such as CNSSI 1253, DFARS, and CMMC to controls, and it runs automated technical control monitoring alongside evidence collection and retention. Second, the continuous monitoring program maintains the ConMon plan, the formal control assessment cadence, and the annual security review that feed the authorization's posture. Third, audit management coordinates internal and external audits and tracks their findings to closure. Fourth, privacy compliance adds program-level privacy management and privacy impact assessments that complement the Artificial Intelligence domain's technical privacy controls. Ultimately, these capabilities keep the program's compliance state current between formal assessments rather than rebuilding it only when an audit arrives.
+Compliance continuously collects evidence, assesses control effectiveness, and monitors the program's security posture to show that requirements are met on an ongoing basis. It produces the evidentiary record that the design decisions made across Protect, Operate, and the rest of Manage are implemented and working as intended. The focus area covers four capabilities. First, regulatory and framework compliance maps external obligations such as CNSSI 1253, DFARS, and CMMC to controls, and it runs automated technical control monitoring alongside evidence collection and retention. Second, the continuous monitoring program maintains the ConMon plan, the formal control assessment cadence, and the annual security review that feed the authorization's posture. Third, audit management coordinates internal and external audits and tracks their findings to closure. Fourth, privacy compliance adds program-level privacy management and privacy impact assessments that complement the Artificial Intelligence focus area's technical privacy controls. Ultimately, these capabilities keep the program's compliance state current between formal assessments rather than rebuilding it only when an audit arrives.
 
 ## CO-1: Regulatory and Framework Compliance
 
@@ -62,7 +62,7 @@ Regulatory and Framework Compliance answers the questions an external party asks
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** Decompose to the requirement rather than to a framework's top-level domain, since a crosswalk drawn at that altitude reads as coverage it does not prove. Map to the outcome and control identifier the Security Controls Traceability Matrix (SCTM) already carries rather than restating implementations. The register also absorbs the AI-specific rows from Control-to-Requirement Traceability Maintenance, so carry the source instrument on every row. A gap with no owning outcome goes on the Plan of Action and Milestones (POA&M).
+**Supplemental Guidance:** Decompose to the requirement rather than to a framework's top-level focus area, since a crosswalk drawn at that altitude reads as coverage it does not prove. Map to the outcome and control identifier the Security Controls Traceability Matrix (SCTM) already carries rather than restating implementations. The register also absorbs the AI-specific rows from Control-to-Requirement Traceability Maintenance, so carry the source instrument on every row. A gap with no owning outcome goes on the Plan of Action and Milestones (POA&M).
 
 #### CO-1.1.3: Regulatory Landscape Monitoring and Update Process
 
@@ -90,7 +90,7 @@ Regulatory and Framework Compliance answers the questions an external party asks
 
 **NIST Control Mapping:**
 
-- **CA-7(6) (partial):** claimed for keeping technical control monitoring results accurate, current, and available through automated scheduling, consolidation, and a staleness signal. The Application domain's Compliance Evidence Collection Automation holds the rest of the enhancement for its own evidence artifacts, and the two are tracked jointly.
+- **CA-7(6) (partial):** claimed for keeping technical control monitoring results accurate, current, and available through automated scheduling, consolidation, and a staleness signal. The Application focus area's Compliance Evidence Collection Automation holds the rest of the enhancement for its own evidence artifacts, and the two are tracked jointly.
 - **Declined:** CM-6, CM-6(1), and CM-6(2) are not reopened, since Device Compliance, the configuration monitoring outcomes, and others already set and check those settings, and this outcome only consumes their results. CA-7 at the base is held in slices by other outcomes, with its strategy elements reserved for the Continuous Monitoring Plan (ConMon), so the scheduling activity follows the ConMon cadence. CA-7(1) goes with the assessor-selection element reserved for Control Assessment Scheduling and Annual Security Review, alongside CA-2 and its three enhancements. CA-7(3) is trend analysis, held by STIG Risk Tracking and the ConMon. CA-7(5) covers determinations about results, which belong to the sibling capability. CA-5 and PM-4 remain the Plan of Action and Milestones (POA&M)'s, so remediation binds to existing POA&M items.
 
 **Deployment Type:**
@@ -212,7 +212,7 @@ Regulatory and Framework Compliance answers the questions an external party asks
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity is unrelated to the identically named Response domain activity, which captures forensic artifacts off a compromised system. Receive evidence from pipelines that already produce it, such as the Evidence Export Pipeline, rather than re-collecting it and creating two copies with two timestamps. Artifacts captured at production time show a control operated across the period, while a set regenerated before an assessment shows only that the tool still runs. Control-system evidence is entered by hand.
+**Supplemental Guidance:** This activity is unrelated to the identically named Response focus area activity, which captures forensic artifacts off a compromised system. Receive evidence from pipelines that already produce it, such as the Evidence Export Pipeline, rather than re-collecting it and creating two copies with two timestamps. Artifacts captured at production time show a control operated across the period, while a set regenerated before an assessment shows only that the tool still runs. Control-system evidence is entered by hand.
 
 #### CO-1.3.2: Evidence Repository Management and Retention Policy Enforcement
 
@@ -727,7 +727,7 @@ Audit Management is how the program handles being examined, whether it arranged 
 
 ## CO-4: Privacy Compliance
 
-Privacy Compliance is the layer at which the program settles what it is permitted to do with personal information and who answers for that determination. The technical privacy work is built and rated elsewhere. The Artificial Intelligence domain's Privacy Requirements Definition, Training Data Privacy Controls, Inference-Time PII Handling, and Privacy-Attack Testing hold the model estate's privacy work. Likewise, the Data domain's Data Discovery, Labeling, and Classification and Data Minimization Requirement Definition hold the classification and minimization determinations the whole program runs on. However, none of them supplies a standing privacy function with a named official behind it, or an assessment performed before a new system is built or a new collection begins. That is what this capability adds, and it is what an assessor asks for first when the boundary contains personal information.
+Privacy Compliance is the layer at which the program settles what it is permitted to do with personal information and who answers for that determination. The technical privacy work is built and rated elsewhere. The Artificial Intelligence focus area's Privacy Requirements Definition, Training Data Privacy Controls, Inference-Time PII Handling, and Privacy-Attack Testing hold the model estate's privacy work. Likewise, the Data focus area's Data Discovery, Labeling, and Classification and Data Minimization Requirement Definition hold the classification and minimization determinations the whole program runs on. However, none of them supplies a standing privacy function with a named official behind it, or an assessment performed before a new system is built or a new collection begins. That is what this capability adds, and it is what an assessor asks for first when the boundary contains personal information.
 
 ### CO-4.1: Privacy Program Management
 
@@ -751,10 +751,10 @@ Privacy Compliance is the layer at which the program settles what it is permitte
 **Affected Components:**
 
 - **Compute, Storage/Database, Network Infrastructure, Identity Platform, Device/Workstation, Application/API:** the inventory must reach wherever personal information is held, moved, presented, or derived, and the policy binds all of it.
-- **AI/ML System:** the model estate sits on the same inventory and policy, though the Artificial Intelligence domain builds and rates its technical privacy controls.
+- **AI/ML System:** the model estate sits on the same inventory and policy, though the Artificial Intelligence focus area builds and rates its technical privacy controls.
 - **OT/ICS Device:** a control system's imagery, badge, and operator records go missing from an inventory not deliberately scoped to include them.
 
-**Security Impact:** Moderate, since the Data and Artificial Intelligence domains build and rate the technical protections over personal information separately. What goes uncompensated is accountability and visibility rather than enforcement, namely a program with no named privacy owner and no list of what processes personal information.
+**Security Impact:** Moderate, since the Data and Artificial Intelligence focus areas build and rate the technical protections over personal information separately. What goes uncompensated is accountability and visibility rather than enforcement, namely a program with no named privacy owner and no list of what processes personal information.
 
 #### CO-4.1.1: Privacy Program Charter and Policy Development
 
@@ -859,7 +859,7 @@ Privacy Compliance is the layer at which the program settles what it is permitte
 - **AI/ML System:** a system can carry both populations, with the model's own determination running through Privacy Requirements Definition.
 - **Industrial Controller/SCADA:** retained on Privacy Requirements Definition's basis, since control-system imagery, badge, and operator records carry identifiable information.
 
-**Security Impact:** Moderate, because the Data domain's classification, minimization, and retention determinations partially compensate over what is held. That leaves the narrower but material gap of processing personal information with no written finding of its authority and no record of the purposes it is bound to.
+**Security Impact:** Moderate, because the Data focus area's classification, minimization, and retention determinations partially compensate over what is held. That leaves the narrower but material gap of processing personal information with no written finding of its authority and no record of the purposes it is bound to.
 
 #### CO-4.2.1: PIA Trigger Criteria and Intake Process
 

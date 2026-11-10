@@ -1,10 +1,10 @@
 # ID: Identity
 
-Identity establishes and verifies the digital identities of the people, workloads, and devices that operate across the program's environment, and it treats that verification as a security perimeter rather than a routine administrative task. Since attackers often pursue identity as the shortest path to compromise, the domain invests in proofing, credentialing, and continuous validation rather than a single authentication event. Its scope runs across five areas, namely the identity platform and its management, protection for human users, protection for non-person entities such as workloads and service accounts, privileged access management, and the account management planning that ties the other four together. For human users, the controls span phishing-resistant authenticators, single sign-on, and adaptive, risk-based, and continuous authentication. For non-person entities, they address cloud workload identities, service accounts, and the detection and protection of secrets. Privileged access management then adds just-in-time elevation, emergency access, and governed third-party support paths for the accounts that carry the most risk. The domain also reaches into physical and logical access convergence and OT and legacy device identity, so identity assurance holds across cyber-physical systems as well as conventional ones. Lastly, account management planning consolidates the determinations the other four areas produce into the Account Management Plan (AMP), the single authoritative document each of them defers to.
+Identity establishes and verifies the digital identities of the people, workloads, and devices that operate across the program's environment, and it treats that verification as a security perimeter rather than a routine administrative task. Since attackers often pursue identity as the shortest path to compromise, the focus area invests in proofing, credentialing, and continuous validation rather than a single authentication event. Its scope runs across five areas, namely the identity platform and its management, protection for human users, protection for non-person entities such as workloads and service accounts, privileged access management, and the account management planning that ties the other four together. For human users, the controls span phishing-resistant authenticators, single sign-on, and adaptive, risk-based, and continuous authentication. For non-person entities, they address cloud workload identities, service accounts, and the detection and protection of secrets. Privileged access management then adds just-in-time elevation, emergency access, and governed third-party support paths for the accounts that carry the most risk. The focus area also reaches into physical and logical access convergence and OT and legacy device identity, so identity assurance holds across cyber-physical systems as well as conventional ones. Lastly, account management planning consolidates the determinations the other four areas produce into the Account Management Plan (AMP), the single authoritative document each of them defers to.
 
 ## ID-1: Identity Platform and Management
 
-Identity Platform and Management establishes the authoritative foundation every other identity control depends on. It proofs and enrolls identities against an authoritative source, extends that trust to externally issued PKI credentials and partner identity providers, and consolidates both onto a centralized platform. It then actively defends that platform by hardening its configuration and the directory and certificate infrastructure beneath it, and by governing which third-party applications may reach the identities it holds. From there, the capability treats identity as a continuous obligation rather than a one-time provisioning event. This includes synchronizing and deprovisioning against the authoritative source, remediating orphaned and duplicate accounts, right-sizing entitlements through governed workflows, recertifying access through periodic reviews, and converging physical and logical access. The determinations these outcomes produce feed into the domain's Account Management Plan (AMP), which is governed separately as its own capability.
+Identity Platform and Management establishes the authoritative foundation every other identity control depends on. It proofs and enrolls identities against an authoritative source, extends that trust to externally issued PKI credentials and partner identity providers, and consolidates both onto a centralized platform. It then actively defends that platform by hardening its configuration and the directory and certificate infrastructure beneath it, and by governing which third-party applications may reach the identities it holds. From there, the capability treats identity as a continuous obligation rather than a one-time provisioning event. This includes synchronizing and deprovisioning against the authoritative source, remediating orphaned and duplicate accounts, right-sizing entitlements through governed workflows, recertifying access through periodic reviews, and converging physical and logical access. The determinations these outcomes produce feed into the focus area's Account Management Plan (AMP), which is governed separately as its own capability.
 
 ### ID-1.1: Identity Proofing and Enrollment
 
@@ -320,7 +320,7 @@ Identity Platform and Management establishes the authoritative foundation every 
 
 ### ID-1.3: Centralized Identity Platform
 
-**Description:** Centralized Identity Platform selects and adopts the platform that becomes the domain's single consolidated identity system of record, replacing fragmented, directory-by-directory identity stores. It then defines how identities, tenants, and administrative boundaries are organized and segmented within that platform. As a result, scale, delegated administration, and blast-radius containment are designed in from the outset rather than retrofitted. Every downstream authentication, entitlement, and lifecycle control in this capability builds on the platform and structure this outcome establishes.
+**Description:** Centralized Identity Platform selects and adopts the platform that becomes the focus area's single consolidated identity system of record, replacing fragmented, directory-by-directory identity stores. It then defines how identities, tenants, and administrative boundaries are organized and segmented within that platform. As a result, scale, delegated administration, and blast-radius containment are designed in from the outset rather than retrofitted. Every downstream authentication, entitlement, and lifecycle control in this capability builds on the platform and structure this outcome establishes.
 
 **NIST Control Mapping:**
 
@@ -445,7 +445,7 @@ Identity Platform and Management establishes the authoritative foundation every 
 
 - **CM-6 (partial):** Directory Service Configuration Hardening, Certificate Authority Infrastructure Hardening, and Hybrid Identity Synchronization Infrastructure Hardening apply identity-role settings on top of the inherited host baseline. Identity Platform Threat Detection and Hardening holds the separate tenant-level slice.
 - **IA-5 (partial):** Tier 0 and Local Administrator Credential Rotation refreshes tier 0 key material and service-account authenticators on a defined period. Credential Management holds the person-entity slice, and Eradication and Threat Removal holds compromise-triggered refresh.
-- **Declined:** CM-7(1) belongs to Insecure Services and Protocols, while this outcome only makes the directory refuse legacy protocols. AC-6 is not claimed, since the delegation constraints are a directory setting CM-6 already covers rather than AC-6 privilege right-sizing. SC-17 stays with Server and Services Authentication and the Data domain's certificate outcomes, since this outcome hardens the CA host rather than certificate policy.
+- **Declined:** CM-7(1) belongs to Insecure Services and Protocols, while this outcome only makes the directory refuse legacy protocols. AC-6 is not claimed, since the delegation constraints are a directory setting CM-6 already covers rather than AC-6 privilege right-sizing. SC-17 stays with Server and Services Authentication and the Data focus area's certificate outcomes, since this outcome hardens the CA host rather than certificate policy.
 
 **Deployment Type:**
 
@@ -500,7 +500,7 @@ Identity Platform and Management establishes the authoritative foundation every 
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity contributes to the outcome's CM-6 (partial) mapping. It covers the CA as a tier 0 host and its enrollment configuration, while the Data domain owns certificate policy and lifecycle. Template review matters most, since a template that lets a requester supply its own subject name mints valid privileged certificates. The HSM draws on the Data domain's key management infrastructure.
+**Supplemental Guidance:** This activity contributes to the outcome's CM-6 (partial) mapping. It covers the CA as a tier 0 host and its enrollment configuration, while the Data focus area owns certificate policy and lifecycle. Template review matters most, since a template that lets a requester supply its own subject name mints valid privileged certificates. The HSM draws on the Data focus area's key management infrastructure.
 
 #### ID-1.5.3: Hybrid Identity Synchronization Infrastructure Hardening
 
@@ -544,7 +544,7 @@ Identity Platform and Management establishes the authoritative foundation every 
 
 ### ID-1.6: Third-Party Application and SaaS Access Governance
 
-**Description:** Third-Party Application and SaaS Access Governance decides which applications outside the program's boundary may reach organizational identities and the data behind them, and finds the ones already reaching them without having asked. Require administrative consent before a third-party OAuth or SaaS application obtains delegated access, and block unverified and over-permissioned applications at that gate. Then deploy a cloud access security broker to discover which sanctioned and unsanctioned SaaS tenants organizational identities actually sign in to and move data through. Since the identity platform's federation reach makes a third-party application an identity-layer exposure rather than an application-layer one, both the gate and the discovery sit in this domain.
+**Description:** Third-Party Application and SaaS Access Governance decides which applications outside the program's boundary may reach organizational identities and the data behind them, and finds the ones already reaching them without having asked. Require administrative consent before a third-party OAuth or SaaS application obtains delegated access, and block unverified and over-permissioned applications at that gate. Then deploy a cloud access security broker to discover which sanctioned and unsanctioned SaaS tenants organizational identities actually sign in to and move data through. Since the identity platform's federation reach makes a third-party application an identity-layer exposure rather than an application-layer one, both the gate and the discovery sit in this focus area.
 
 **NIST Control Mapping:**
 
@@ -1572,7 +1572,7 @@ User Identity Protection governs how human identities authenticate, receive base
 
 **NIST Control Mapping:**
 
-- **AC-3(13) (partial):** the policy engine enforces access on subject, device, location, and risk attributes at request time. The Data domain's Attribute-Based Data and Application Access Enforcement (ABAC) holds the data and application layers.
+- **AC-3(13) (partial):** the policy engine enforces access on subject, device, location, and risk attributes at request time. The Data focus area's Attribute-Based Data and Application Access Enforcement (ABAC) holds the data and application layers.
 
 **Deployment Type:**
 
@@ -1827,7 +1827,7 @@ Non-Person Entity Identity Protection extends the same proofing-to-continuous-tr
 
 - **IA-9 (partial):** The base is cited because Rev 5 withdrew IA-9's enhancements into it. This outcome covers only the cloud-native workload slice, while Application and Service Account Identities and Server and Services Authentication hold the rest.
 - **AC-6 (partial):** Cloud Workload Identity Permissions right-sizes workload identity permissions, alongside the other non-person and human right-sizing activities.
-- **IA-5(7) (partial):** Native/Local Credential Elimination removes static authenticators embedded in code and configuration. Secrets and Credentials Detection, Secrets and Credentials Protection, and outcomes in the Application and Artificial Intelligence domains hold the other surfaces.
+- **IA-5(7) (partial):** Native/Local Credential Elimination removes static authenticators embedded in code and configuration. Secrets and Credentials Detection, Secrets and Credentials Protection, and outcomes in the Application and Artificial Intelligence focus areas hold the other surfaces.
 
 **Deployment Type:**
 
@@ -2004,7 +2004,7 @@ Non-Person Entity Identity Protection extends the same proofing-to-continuous-tr
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the outcome's IA-5(2) (partial) mapping, making certificate authentication the preferred service-account credential. The Data domain's key management owns certificate issuance, and Client Secret Fallback covers cases where certificates cannot be used.
+**Supplemental Guidance:** This activity carries the outcome's IA-5(2) (partial) mapping, making certificate authentication the preferred service-account credential. The Data focus area's key management owns certificate issuance, and Client Secret Fallback covers cases where certificates cannot be used.
 
 #### ID-3.2.4: Client Secret Fallback
 
@@ -2072,7 +2072,7 @@ Non-Person Entity Identity Protection extends the same proofing-to-continuous-tr
 
 **NIST Control Mapping:**
 
-- **AC-6 (partial):** Agent Tool/API Access Scoping right-sizes which tools, APIs, and data sources an agent may invoke. It joins the domain's other right-sizing activities, while other outcomes hold the rest of the control.
+- **AC-6 (partial):** Agent Tool/API Access Scoping right-sizes which tools, APIs, and data sources an agent may invoke. It joins the focus area's other right-sizing activities, while other outcomes hold the rest of the control.
 - **AU-10 (partial):** This partial claim covers Delegated Authority Attribution, which binds each agent action to the principal that invoked it, as the base control's process-acting-for-an-individual wording describes. AU-10's enhancements address data producers, custody, and reviewers instead.
 - **AC-3(2) (partial):** High-Risk Action Human Approval Gate requires a human approver before an agent executes defined high-risk actions. The broader enforcement is held by other outcomes.
 - **AC-12 (partial):** Agentic Session Timeout and Forced Termination bounds agent sessions and forces termination or re-authorization. Continuous Authentication holds the human session population, and the two are tracked jointly.
@@ -2211,7 +2211,7 @@ Non-Person Entity Identity Protection extends the same proofing-to-continuous-tr
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity owns the outcome's AU-10 (partial) mapping, cited at the base level because AU-10's definition covers a process acting on behalf of an individual. It is partial because the Detection domain's Application/API Logging captures and retains the records. This activity owns only binding each agent action to its invoking principal.
+**Supplemental Guidance:** This activity owns the outcome's AU-10 (partial) mapping, cited at the base level because AU-10's definition covers a process acting on behalf of an individual. It is partial because the Detection focus area's Application/API Logging captures and retains the records. This activity owns only binding each agent action to its invoking principal.
 
 #### ID-3.3.7: High-Risk Action Human Approval Gate
 
@@ -2260,7 +2260,7 @@ Non-Person Entity Identity Protection extends the same proofing-to-continuous-tr
 **NIST Control Mapping:**
 
 - **IA-9 (partial):** The base is cited since Rev 5 withdrew its enhancements. This outcome owns server-to-server authentication, while Cloud Workload Identities and Application and Service Account Identities hold the rest.
-- **SC-17 (partial):** Client Application Certificate Trust selects the trust anchors each service accepts. The rest, issuance and revocation, sits with the Data domain's Certificate Policies and Integration and Certificate Lifecycle and Revocation.
+- **SC-17 (partial):** Client Application Certificate Trust selects the trust anchors each service accepts. The rest, issuance and revocation, sits with the Data focus area's Certificate Policies and Integration and Certificate Lifecycle and Revocation.
 
 **Deployment Type:**
 
@@ -2313,7 +2313,7 @@ Non-Person Entity Identity Protection extends the same proofing-to-continuous-tr
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SC-17 (partial) mapping by restricting each service to approved trust anchors. The Data domain's key management owns certificate issuance and lifecycle.
+**Supplemental Guidance:** This activity carries the outcome's SC-17 (partial) mapping by restricting each service to approved trust anchors. The Data focus area's key management owns certificate issuance and lifecycle.
 
 #### ID-3.4.3: Mutual TLS
 
@@ -2342,7 +2342,7 @@ Non-Person Entity Identity Protection extends the same proofing-to-continuous-tr
 **NIST Control Mapping:**
 
 - **IA-5(7) (partial):** Agentless Scanning detects embedded static authenticators. Native/Local Credential Elimination holds removal, and Secrets and Credentials Protection holds protection.
-- **SI-4 (partial):** no SI-4 enhancement fits secrets-exposure monitoring better than the base. It covers only the secrets-exposure slice, while other domains hold the rest of system monitoring.
+- **SI-4 (partial):** no SI-4 enhancement fits secrets-exposure monitoring better than the base. It covers only the secrets-exposure slice, while other focus areas hold the rest of system monitoring.
 - **Declined:** AU-13 covers external public sites, while Secrets Exposure Monitoring watches internal systems, so SI-4 fits instead.
 
 **Deployment Type:**
@@ -2405,7 +2405,7 @@ Non-Person Entity Identity Protection extends the same proofing-to-continuous-tr
 
 **NIST Control Mapping:**
 
-- **IA-5(6) (partial):** NPE Credential Vault Integration vaults non-person authenticators, Automated Secret Rotation refreshes them, and Secrets Continuous Monitoring confirms protection holds. Outcomes in the Application and Artificial Intelligence domains hold the other slices.
+- **IA-5(6) (partial):** NPE Credential Vault Integration vaults non-person authenticators, Automated Secret Rotation refreshes them, and Secrets Continuous Monitoring confirms protection holds. Outcomes in the Application and Artificial Intelligence focus areas hold the other slices.
 - **IA-5(7) (partial):** Vaulting and the developer workflow keep secrets out of source and configuration. Secrets and Credentials Detection holds detection, and Native/Local Credential Elimination holds removal.
 
 **Deployment Type:**
@@ -2439,7 +2439,7 @@ Non-Person Entity Identity Protection extends the same proofing-to-continuous-tr
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity contributes to the outcome's IA-5(6) and IA-5(7) (partial) mappings. It wires NPE credentials into the vault, including Client Secret Fallback secrets, while the Data domain owns the vault and HSM infrastructure.
+**Supplemental Guidance:** This activity contributes to the outcome's IA-5(6) and IA-5(7) (partial) mappings. It wires NPE credentials into the vault, including Client Secret Fallback secrets, while the Data focus area owns the vault and HSM infrastructure.
 
 #### ID-3.6.2: Automated Secret Rotation
 
@@ -2483,7 +2483,7 @@ Non-Person Entity Identity Protection extends the same proofing-to-continuous-tr
 
 #### ID-3.6.4: Secrets Continuous Monitoring
 
-**Description:** Continuously monitor how non-person entities consume and rotate vaulted secrets by verifying that rotation occurs on schedule, that secrets are retrieved from the vault as intended, and that access patterns are not anomalous, distinct from the Data domain's monitoring of the vault infrastructure itself.
+**Description:** Continuously monitor how non-person entities consume and rotate vaulted secrets by verifying that rotation occurs on schedule, that secrets are retrieved from the vault as intended, and that access patterns are not anomalous, distinct from the Data focus area's monitoring of the vault infrastructure itself.
 
 **Control Type:** Technical
 
@@ -2499,11 +2499,11 @@ Non-Person Entity Identity Protection extends the same proofing-to-continuous-tr
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity reinforces the outcome's IA-5(6) (partial) posture by confirming rotation runs on cadence and secrets are consumed as intended. The Data domain's Secrets Vault Protection and Monitoring watches the vault itself, not how non-person entities use it.
+**Supplemental Guidance:** This activity reinforces the outcome's IA-5(6) (partial) posture by confirming rotation runs on cadence and secrets are consumed as intended. The Data focus area's Secrets Vault Protection and Monitoring watches the vault itself, not how non-person entities use it.
 
 ### ID-3.7: OT/Legacy Device Identity Controls
 
-**Description:** OT/Legacy Device Identity Controls establishes identity for the operational-technology and legacy devices that cannot run an identity agent, present a modern credential, or complete the human proofing and enterprise PKI processes the person- and workload-identity outcomes depend on. Remediate the vendor-default credentials these devices ship with, and verify their identity through network-layer signals and their placement within the network and environment domain's IT/OT zone-and-conduit segmentation. Where a device cannot authenticate on its own at all, front it with a gateway that holds and presents credentials on its behalf. For devices that can support lightweight certificates, manage a constrained certificate lifecycle suited to their limits, and tie credential rotation to scheduled maintenance windows so securing a device never disrupts the operational process it runs.
+**Description:** OT/Legacy Device Identity Controls establishes identity for the operational-technology and legacy devices that cannot run an identity agent, present a modern credential, or complete the human proofing and enterprise PKI processes the person- and workload-identity outcomes depend on. Remediate the vendor-default credentials these devices ship with, and verify their identity through network-layer signals and their placement within the network and environment focus area's IT/OT zone-and-conduit segmentation. Where a device cannot authenticate on its own at all, front it with a gateway that holds and presents credentials on its behalf. For devices that can support lightweight certificates, manage a constrained certificate lifecycle suited to their limits, and tie credential rotation to scheduled maintenance windows so securing a device never disrupts the operational process it runs.
 
 **NIST Control Mapping:**
 
@@ -2547,7 +2547,7 @@ Non-Person Entity Identity Protection extends the same proofing-to-continuous-tr
 
 #### ID-3.7.2: Network-Based Device Identity Verification
 
-**Description:** Verify the identity of OT and legacy devices that cannot present a modern credential through network-layer signals, namely MAC address, traffic and protocol fingerprinting, and switch-port binding, anchored to each device's assigned zone and conduit within the network and environment domain's IT/OT segmentation.
+**Description:** Verify the identity of OT and legacy devices that cannot present a modern credential through network-layer signals, namely MAC address, traffic and protocol fingerprinting, and switch-port binding, anchored to each device's assigned zone and conduit within the network and environment focus area's IT/OT segmentation.
 
 **Control Type:** Technical
 
@@ -2587,7 +2587,7 @@ Non-Person Entity Identity Protection extends the same proofing-to-continuous-tr
 
 #### ID-3.7.4: Constrained-Device Certificate Lifecycle Management
 
-**Description:** For OT and legacy devices that can support lightweight certificates but not the full enterprise PKI lifecycle, manage a constrained certificate lifecycle adapted to their compute and operational limits, with longer validity, simplified enrollment, and maintenance-window renewal, coordinating issuance with the Data domain's key management and documenting the adapted lifecycle in the AMP.
+**Description:** For OT and legacy devices that can support lightweight certificates but not the full enterprise PKI lifecycle, manage a constrained certificate lifecycle adapted to their compute and operational limits, with longer validity, simplified enrollment, and maintenance-window renewal, coordinating issuance with the Data focus area's key management and documenting the adapted lifecycle in the AMP.
 
 **Control Type:** Technical
 
@@ -2603,7 +2603,7 @@ Non-Person Entity Identity Protection extends the same proofing-to-continuous-tr
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity contributes to the outcome's IA-3(1) (partial) mapping for devices that can hold a lightweight certificate but cannot complete enterprise PKI enrollment. It adapts the Data domain's certificate infrastructure to constrained hardware.
+**Supplemental Guidance:** This activity contributes to the outcome's IA-3(1) (partial) mapping for devices that can hold a lightweight certificate but cannot complete enterprise PKI enrollment. It adapts the Data focus area's certificate infrastructure to constrained hardware.
 
 #### ID-3.7.5: Credential Rotation via Maintenance Windows
 
@@ -2942,7 +2942,7 @@ flowchart TB
 
 **NIST Control Mapping:**
 
-- **IA-5(6) (partial):** Vaulting, session injection, and rotation on return protect appliance and hypervisor administrative credentials. Secrets and Credentials Protection and outcomes in the Application and Artificial Intelligence domains hold the other populations.
+- **IA-5(6) (partial):** Vaulting, session injection, and rotation on return protect appliance and hypervisor administrative credentials. Secrets and Credentials Protection and outcomes in the Application and Artificial Intelligence focus areas hold the other populations.
 - **AC-2(9) (partial):** The vault's release conditions govern when a shared account may be used. Emergency Access and OT/Legacy Authentication Compensating Controls cover the other shared-credential populations, which an AO tailoring this enhancement should confirm.
 - **IA-2(5) (partial):** the administrator authenticates individually to the broker before the shared credential is injected. It is partial on the same population basis as AC-2(9).
 - **AC-3(2) (partial):** Two-Person Integrity for Designated Privileged Actions gates dual authorization at the broker, alongside the agent and safety-critical slices other outcomes hold.
@@ -3219,7 +3219,7 @@ flowchart TB
 **NIST Control Mapping:**
 
 - **AC-2(2) (partial):** This outcome owns the emergency population, with minimal provisioning, platform-independent authentication, time-boxed activation, and testing. OT/Legacy Scheduled Maintenance-Window Access and Access Process for Third-Party Support hold the rest, the temporary population.
-- **AC-2(12) (partial):** Emergency Account Monitoring and Alerting treats any break-glass use as atypical. The Operate pillar's UEBA and the Data domain's DLP hold the other monitored populations.
+- **AC-2(12) (partial):** Emergency Account Monitoring and Alerting treats any break-glass use as atypical. The Operate pillar's UEBA and the Data focus area's DLP hold the other monitored populations.
 - **CP-13 (partial):** break-glass access is the alternative mechanism for access control when the identity platform is unavailable. It is partial because it covers only that one security function.
 - **Declined:** IA-2(1) and IA-2(2) stay with User Authentication Controls, whose policy these accounts reuse.
 
@@ -3443,15 +3443,15 @@ flowchart TB
 
 ## ID-5: Account Management Planning
 
-Account Management Planning consolidates the account-management determinations produced across the domain's other four capabilities, namely Identity Platform and Management, User Identity Protection, Non-Person Entity Identity Protection, and Privileged Access Management, into a single governing document. Without it, each capability's criteria, thresholds, and procedures would stay scattered across separate outcomes. Proofing levels, authenticator policy, session lifetimes, service-account provisioning, OT credential-rotation schedules, just-in-time elevation eligibility, and emergency-access procedures are all account-management decisions in substance, even though different capabilities make them. The Account Management Plan (AMP) is where they become one referenceable, AO-facing artifact. Essentially, the preceding four capabilities each answer a different question about identity, while this one answers where all of their governing decisions live. It spans both authoring that document and verifying that the platform still matches it. Specifically, the Account Management Plan (AMP) outcome produces and maintains the document, while AMP Compliance Verification periodically checks that identity-platform and PAM tool configuration have not drifted from it.
+Account Management Planning consolidates the account-management determinations produced across the focus area's other four capabilities, namely Identity Platform and Management, User Identity Protection, Non-Person Entity Identity Protection, and Privileged Access Management, into a single governing document. Without it, each capability's criteria, thresholds, and procedures would stay scattered across separate outcomes. Proofing levels, authenticator policy, session lifetimes, service-account provisioning, OT credential-rotation schedules, just-in-time elevation eligibility, and emergency-access procedures are all account-management decisions in substance, even though different capabilities make them. The Account Management Plan (AMP) is where they become one referenceable, AO-facing artifact. Essentially, the preceding four capabilities each answer a different question about identity, while this one answers where all of their governing decisions live. It spans both authoring that document and verifying that the platform still matches it. Specifically, the Account Management Plan (AMP) outcome produces and maintains the document, while AMP Compliance Verification periodically checks that identity-platform and PAM tool configuration have not drifted from it.
 
 ### ID-5.1: Account Management Plan (AMP)
 
-**Description:** The Account Management Plan (AMP) is the governing plan-type deliverable for the Identity domain. Identity Platform and Management, User Identity Protection, Non-Person Entity Identity Protection, and Privileged Access Management each hand their determinations, criteria, and procedures to this single authoritative document rather than scattering them across their own outcomes. For example, it absorbs Identity Assurance Level Determination, Re-Proofing Triggers, and Access Review Scope and Objectives from the first, Phishing-Resistant Authenticator Selection (PIV/CAC/FIDO2) and Session and Token Lifetime Policy from the second, Service Account Creation and Credential Rotation via Maintenance Windows from the third, and Time-Bound Role Eligibility Configuration and Emergency Access Account Creation from the fourth. It is the concrete artifact that operationalizes the program's account-management policy and procedures, giving proofing, credentialing, authentication, lifecycle, elevation, and access-review activities one referenceable source.
+**Description:** The Account Management Plan (AMP) is the governing plan-type deliverable for the Identity focus area. Identity Platform and Management, User Identity Protection, Non-Person Entity Identity Protection, and Privileged Access Management each hand their determinations, criteria, and procedures to this single authoritative document rather than scattering them across their own outcomes. For example, it absorbs Identity Assurance Level Determination, Re-Proofing Triggers, and Access Review Scope and Objectives from the first, Phishing-Resistant Authenticator Selection (PIV/CAC/FIDO2) and Session and Token Lifetime Policy from the second, Service Account Creation and Credential Rotation via Maintenance Windows from the third, and Time-Bound Role Eligibility Configuration and Emergency Access Account Creation from the fourth. It is the concrete artifact that operationalizes the program's account-management policy and procedures, giving proofing, credentialing, authentication, lifecycle, elevation, and access-review activities one referenceable source.
 
 **NIST Control Mapping:**
 
-- **AC-1 (partial):** this outcome operationalizes the account-management slice of access-control policy, while other domains hold the rest. AC-1 has no enhancements.
+- **AC-1 (partial):** this outcome operationalizes the account-management slice of access-control policy, while other focus areas hold the rest. AC-1 has no enhancements.
 - **IA-1 (partial):** The AMP holds the procedures half through its authenticator, assurance-level, and session procedures. Security Policy Framework holds the policy tier.
 
 **Deployment Type:**
@@ -3466,7 +3466,7 @@ Account Management Planning consolidates the account-management determinations p
 
 #### ID-5.1.1: AMP Development and Authoring
 
-**Description:** Author the Account Management Plan, consolidating the assurance-level criteria, authenticator policy, service-account and OT credential-rotation procedures, and privileged-elevation eligibility produced across the domain's four capabilities into a single governing document.
+**Description:** Author the Account Management Plan, consolidating the assurance-level criteria, authenticator policy, service-account and OT credential-rotation procedures, and privileged-elevation eligibility produced across the focus area's four capabilities into a single governing document.
 
 **Control Type:** Documentation
 
@@ -3520,11 +3520,11 @@ Account Management Planning consolidates the account-management determinations p
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity supersedes the One-Time issuance produced by AMP Development and Authoring, keeping the plan current as the determinations it consolidates across the domain's four capabilities change over time.
+**Supplemental Guidance:** This activity supersedes the One-Time issuance produced by AMP Development and Authoring, keeping the plan current as the determinations it consolidates across the focus area's four capabilities change over time.
 
 ### ID-5.2: AMP Compliance Verification
 
-**Description:** AMP Compliance Verification periodically audits identity-platform configuration, PAM tool settings, and account-management procedures across all four of the domain's capabilities against what the AMP documents, surfacing drift between the written policy and what is actually implemented. Where AMP Development and Authoring and AMP Periodic Review and Revision keep the plan document itself current, this outcome keeps the platform honest against that document rather than assuming written policy and live configuration stay in sync on their own.
+**Description:** AMP Compliance Verification periodically audits identity-platform configuration, PAM tool settings, and account-management procedures across all four of the focus area's capabilities against what the AMP documents, surfacing drift between the written policy and what is actually implemented. Where AMP Development and Authoring and AMP Periodic Review and Revision keep the plan document itself current, this outcome keeps the platform honest against that document rather than assuming written policy and live configuration stay in sync on their own.
 
 **NIST Control Mapping:**
 

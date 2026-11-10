@@ -1,14 +1,14 @@
 # Incident Response Plan (IRP) — Template
 
-> **How to use this template.** This template is a fill-in scaffold for a program's Incident Response Plan under the SABER (`RS-4.1`, in [09-saber-response.md](../framework/09-saber-response.md)), which is the Response domain's governing plan-type deliverable. Replace every `[bracketed]` placeholder, and delete the guidance callouts once a section is populated.
+> **How to use this template.** This template is a fill-in scaffold for a program's Incident Response Plan under the SABER (`RS-4.1`, in [09-saber-response.md](../framework/09-saber-response.md)), which is the Response focus area's governing plan-type deliverable. Replace every `[bracketed]` placeholder, and delete the guidance callouts once a section is populated.
 >
-> **Why this template isn't organized like the SABER outline.** 18 activities route into the IRP, which is the right unit for tracing NIST control coverage but the wrong unit for a document a person reads. Instead, this template groups them into **8 thematic sections** by subject rather than by the SABER capability that produced them. Seventeen of the eighteen come from the Response domain itself. The eighteenth, the anomaly-to-incident promotion criteria, comes from the Detection domain, which has no governing plan of its own and hands confirmed findings to Response "under the IRP." Unlike the other plan templates, this one's appendix holds no reference data a system consults. Instead, it points to **3 platform- and asset-specific runbooks**, which are real procedure documents versioned alongside the IRP rather than restated inside it. Every section and appendix entry still names the SABER activity IDs it traces to.
+> **Why this template isn't organized like the SABER outline.** 18 activities route into the IRP, which is the right unit for tracing NIST control coverage but the wrong unit for a document a person reads. Instead, this template groups them into **8 thematic sections** by subject rather than by the SABER capability that produced them. Seventeen of the eighteen come from the Response focus area itself. The eighteenth, the anomaly-to-incident promotion criteria, comes from the Detection focus area, which has no governing plan of its own and hands confirmed findings to Response "under the IRP." Unlike the other plan templates, this one's appendix holds no reference data a system consults. Instead, it points to **3 platform- and asset-specific runbooks**, which are real procedure documents versioned alongside the IRP rather than restated inside it. Every section and appendix entry still names the SABER activity IDs it traces to.
 >
 > **What this document is, and is not:**
-> - **Not the runbooks it governs.** The Cloud Platform-Native, AI/ML, and Pre-Approved Manual Containment runbooks in the appendix below are separate documents. This plan sits above them as "the platform-independent policy layer the domain's platform-specific runbooks execute under." Write the policy determinations here, and keep the step-by-step provider console actions, model-specific containment steps, and manual isolation procedures in their own runbook documents. Version each runbook against the IRP version it executes under.
-> - **Not the Contingency Plan (CP).** The two divide by subject, not by phase. This plan governs the program's response to an adversary, such as team structure, classification, containment, and reporting. The CP (Recovery domain) governs restoration of the mission afterward, such as essential functions, RTOs/RPOs, and backup and alternate-site arrangements. An incident response exercise rehearses the handoff between the two rather than merging them.
+> - **Not the runbooks it governs.** The Cloud Platform-Native, AI/ML, and Pre-Approved Manual Containment runbooks in the appendix below are separate documents. This plan sits above them as "the platform-independent policy layer the focus area's platform-specific runbooks execute under." Write the policy determinations here, and keep the step-by-step provider console actions, model-specific containment steps, and manual isolation procedures in their own runbook documents. Version each runbook against the IRP version it executes under.
+> - **Not the Contingency Plan (CP).** The two divide by subject, not by phase. This plan governs the program's response to an adversary, such as team structure, classification, containment, and reporting. The CP (Recovery focus area) governs restoration of the mission afterward, such as essential functions, RTOs/RPOs, and backup and alternate-site arrangements. An incident response exercise rehearses the handoff between the two rather than merging them.
 > - **Not the Security Implementation Plan.** This plan states the determination itself, such as who has authority to isolate a system, what the severity tiers are, and which containment actions require an operations approval. It does not name the specific SOAR, ticketing, or EDR product that enforces it, since tool and product selection belongs in the Security Implementation Plan.
-> - **Not the SSP.** The SSP's Response domain outcome narratives point here for specifics rather than restating them. This document is where those specifics actually live, so keep them precise and in one place.
+> - **Not the SSP.** The SSP's Response focus area outcome narratives point here for specifics rather than restating them. This document is where those specifics actually live, so keep them precise and in one place.
 > - **Not the SCTM.** No control-by-control classification (System-Specific/Hybrid/Inherited) belongs here, since that classification is the SCTM's own field (`GV-5.9.1`).
 >
 > **This document's own NIST Control Mapping:** `IR-1 (partial)`, `IR-8 (full)` (`RS-4.1`). The claim on IR-8 is full rather than partial, which makes it the exception among the framework's plan-type outcomes. The AMP, KMP, DMP, VPMP, ASP, and AISP each operationalize one slice of a policy control written far more broadly than the plan itself, whereas IR-8's own subject is the incident response plan. The IRP is one of only three plan-type documents in the framework grounded this way, alongside the CMP (`CM-9`, full) and the CP (`CP-2`, full). Each of the three stays a separate document for that reason rather than through a folding choice the SABER made on its own.
@@ -22,9 +22,9 @@
 | Program / System Name | `[program name]` |
 | IRP Version | `[e.g., 1.0]` |
 | Date | `[YYYY-MM-DD]` |
-| Prepared By | `[Response domain ISSE / PMO ISSE, with the incident response team lead, the PSO for spillage-related content, and program counsel]` |
+| Prepared By | `[Response focus area ISSE / PMO ISSE, with the incident response team lead, the PSO for spillage-related content, and program counsel]` |
 | Approved By | `[the accountable authority per RS-4.1.2, see Approval, below]` |
-| Source SADD Version | `[the SADD version whose Response domain outcomes this plan operationalizes, where the program maintains a SADD]` |
+| Source SADD Version | `[the SADD version whose Response focus area outcomes this plan operationalizes, where the program maintains a SADD]` |
 | Classification / Handling | `[marking]` |
 
 ### Version History
@@ -39,7 +39,7 @@
 
 ## Purpose and Scope
 
-`[One paragraph. This IRP consolidates what the Response domain produces into a single governing document for [program name]. It covers the response team's structure, authorities, and resourcing, the AI incident escalation path, and the business impact and severity models. It also covers the AI-specific incident taxonomy, the anomaly-to-incident triage criteria handed over from Detection, and the regulatory and stakeholder reporting and external-communication procedures. Additionally, it covers the evidence retention and legal-hold terms, the automated- and OT/safety-critical-asset containment authorities, the classified data spillage notification procedure, and the response metrics and lessons-learned review framework. As a result, every outcome across the program that records a determination "in the IRP" has one referenceable source.]`
+`[One paragraph. This IRP consolidates what the Response focus area produces into a single governing document for [program name]. It covers the response team's structure, authorities, and resourcing, the AI incident escalation path, and the business impact and severity models. It also covers the AI-specific incident taxonomy, the anomaly-to-incident triage criteria handed over from Detection, and the regulatory and stakeholder reporting and external-communication procedures. Additionally, it covers the evidence retention and legal-hold terms, the automated- and OT/safety-critical-asset containment authorities, the classified data spillage notification procedure, and the response metrics and lessons-learned review framework. As a result, every outcome across the program that records a determination "in the IRP" has one referenceable source.]`
 
 ---
 
@@ -125,7 +125,7 @@
 
 **Approved By:** `[name and role of the accountable authority]`
 
-**Circulated To:** `[response personnel and organizational elements the plan names, and stakeholders across the domain's contributing capabilities]`
+**Circulated To:** `[response personnel and organizational elements the plan names, and stakeholders across the focus area's contributing capabilities]`
 
 **Approval Date:** `[date]`
 

@@ -4,7 +4,7 @@
 >
 > **What this document is, and is not:**
 > - **Where vendor, product, and tool names belong, unlike the SADD.** The SADD is deliberately silent on them, naming "secrets vault access policy configuration" rather than the commercial product that implements it, and this plan is where that silence ends.
-> - **Not the SADD.** Don't restate or re-derive design intent here, but reference the SADD outcome ID and pull its NIST Control Mapping by reference instead of re-mapping controls. This plan has no NIST Control Mapping section of its own, because no SP 800-53 control takes product selection and rollout sequencing as its subject, and the framework checked and declined each candidate. `PL-2` belongs to the SSP, `PL-8` to the SADD, `SA-3` jointly to the Application and Artificial Intelligence domains, `SA-2` to the Application domain alone, and `CM-9` to the CMP. `PM-3` belongs to none of them, since its subject is capital planning and investment requests made above the program.
+> - **Not the SADD.** Don't restate or re-derive design intent here, but reference the SADD outcome ID and pull its NIST Control Mapping by reference instead of re-mapping controls. This plan has no NIST Control Mapping section of its own, because no SP 800-53 control takes product selection and rollout sequencing as its subject, and the framework checked and declined each candidate. `PL-2` belongs to the SSP, `PL-8` to the SADD, `SA-3` jointly to the Application and Artificial Intelligence focus areas, `SA-2` to the Application focus area alone, and `CM-9` to the CMP. `PM-3` belongs to none of them, since its subject is capital planning and investment requests made above the program.
 > - **Not the SSP.** This plan records what is *planned*, while the SSP records what was actually implemented once this plan executes. Don't write implementation statements here, since they come downstream, after the choices below are carried out.
 > - **Not a second traceability matrix.** Trace each record back to its SADD outcome ID, and don't re-derive control coverage here.
 
@@ -46,14 +46,14 @@
 
 | Phase | Target Timeframe | Dependencies Satisfied / Rationale | Funding Status | Major Outcomes in This Phase |
 |---|---|---|---|---|
-| Phase 1 | `[e.g., Q1-Q2]` | `[e.g., establishes identity platform, which most later phases assume]` | `[funded / pending approval / unfunded]` | `[outcome IDs or domain summary]` |
+| Phase 1 | `[e.g., Q1-Q2]` | `[e.g., establishes identity platform, which most later phases assume]` | `[funded / pending approval / unfunded]` | `[outcome IDs or focus area summary]` |
 | Phase 2 | | | | |
 
 ---
 
 ## 3. Reusable Implementation Record (copy this pattern into Section 4)
 
-> Write one record per SADD outcome, or per tightly related cluster of activities under one outcome where a single tool decision covers all of them. Copy this pattern into the relevant domain subsection in Section 4. Don't restate the SADD's Design Intent, NIST Control Mapping, Deployment Type, or Affected Components fields here, but reference the outcome ID and let the SADD remain their single source. Do populate the seven Activity-Level metadata fields below. The SADD template explicitly excludes them from its own outcome blocks and assigns them here, once tool and sequencing decisions exist to rate effort, cost, and cadence against.
+> Write one record per SADD outcome, or per tightly related cluster of activities under one outcome where a single tool decision covers all of them. Copy this pattern into the relevant focus area subsection in Section 4. Don't restate the SADD's Design Intent, NIST Control Mapping, Deployment Type, or Affected Components fields here, but reference the outcome ID and let the SADD remain their single source. Do populate the seven Activity-Level metadata fields below. The SADD template explicitly excludes them from its own outcome blocks and assigns them here, once tool and sequencing decisions exist to rate effort, cost, and cadence against.
 
 #### `[SADD Outcome ID, e.g. ID-1.1]`: `[Outcome Title]`
 
@@ -83,9 +83,9 @@
 
 ---
 
-## 4. Implementation Records by Domain
+## 4. Implementation Records by Focus Area
 
-> Mirror the SADD's own domain structure so each record traces back to its outcome 1:1. Only include the domains and outcomes the SADD actually selected into scope, and don't re-litigate that decision, which was already made and approved in the SADD. Within an in-scope domain, add a `#####` capability heading, one level below the `####` domain heading, for each relevant SABER capability. Title it exactly as the framework and the SADD's own Section 5 title it, and then add one implementation record per outcome beneath it. This is the same domain→capability→outcome nesting every document in this family reuses, rather than a structure invented per document.
+> Mirror the SADD's own focus area structure so each record traces back to its outcome 1:1. Only include the focus areas and outcomes the SADD actually selected into scope, and don't re-litigate that decision, which was already made and approved in the SADD. Within an in-scope focus area, add a `#####` capability heading, one level below the `####` focus area heading, for each relevant SABER capability. Title it exactly as the framework and the SADD's own Section 5 title it, and then add one implementation record per outcome beneath it. This is the same focus area→capability→outcome nesting every document in this family reuses, rather than a structure invented per document.
 
 ### Protect (Zero Trust Protections)
 

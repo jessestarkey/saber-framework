@@ -1,8 +1,8 @@
 # AP: Application
 
-Application ensures that software is developed, deployed, and maintained securely, extending zero trust principles into the delivery pipeline that produces a program's applications. The domain holds the software supply chain to the same verification standard as the runtime environment, so that trust in an application comes from evidence rather than assumption. Its scope follows the software lifecycle through planning, requirements, and design, development and continuous integration, testing and continuous delivery, certification to field, and operations and continuous monitoring. The early stages onboard each new project and establish its security requirements and threat models. The build and test stages then add automated controls such as static and dynamic analysis, secret and dependency scanning, software bills of materials, image signing, and build provenance attestation. Next, the certification to field stage weighs deployment risk against defined thresholds and verifies artifact integrity before release, and the operations stage sustains that assurance through inventory, registry hygiene, and consolidated vulnerability reporting. The domain's current scope is server-side software and the interfaces it exposes. Client-side, mobile, thick-client, and desktop application security, such as on-device data protection, certificate pinning, anti-tamper, and resistance to reverse engineering, falls outside it. This is because every testing outcome here assumes a reachable server-side target rather than a binary in a user's hands, so a program fielding that kind of software carries those requirements through its own tailoring until a future revision brings them in. Lastly, many of the domain's outcomes are pipeline-integrated checks and gates that carry the Automate discipline, which reflects how much this domain depends on engineering automation.
+Application ensures that software is developed, deployed, and maintained securely, extending zero trust principles into the delivery pipeline that produces a program's applications. The focus area holds the software supply chain to the same verification standard as the runtime environment, so that trust in an application comes from evidence rather than assumption. Its scope follows the software lifecycle through planning, requirements, and design, development and continuous integration, testing and continuous delivery, certification to field, and operations and continuous monitoring. The early stages onboard each new project and establish its security requirements and threat models. The build and test stages then add automated controls such as static and dynamic analysis, secret and dependency scanning, software bills of materials, image signing, and build provenance attestation. Next, the certification to field stage weighs deployment risk against defined thresholds and verifies artifact integrity before release, and the operations stage sustains that assurance through inventory, registry hygiene, and consolidated vulnerability reporting. The focus area's current scope is server-side software and the interfaces it exposes. Client-side, mobile, thick-client, and desktop application security, such as on-device data protection, certificate pinning, anti-tamper, and resistance to reverse engineering, falls outside it. This is because every testing outcome here assumes a reachable server-side target rather than a binary in a user's hands, so a program fielding that kind of software carries those requirements through its own tailoring until a future revision brings them in. Lastly, many of the focus area's outcomes are pipeline-integrated checks and gates that carry the Automate discipline, which reflects how much this focus area depends on engineering automation.
 
-The CI/CD pipeline diagram below summarizes the domain's five capabilities as pipeline stages. It shows each capability's representative gates rather than every outcome, since the outline itself is the exhaustive listing:
+The CI/CD pipeline diagram below summarizes the focus area's five capabilities as pipeline stages. It shows each capability's representative gates rather than every outcome, since the outline itself is the exhaustive listing:
 
 ```mermaid
 %%| label: fig-cicd-pipeline
@@ -56,12 +56,12 @@ Planning, Requirements, and Design covers the work that has to be finished befor
 
 ### AP-1.1: Capability Gap Identification and Planning
 
-**Description:** Capability Gap Identification and Planning establishes where the program's application security capability stands today and what reaching the target state will take, measured against the Application domain's own leaf outcomes as tailored for the program and the AO-tailored control set the introduction's Control Mapping Methodology produces. Assess the tooling, processes, and skills already in place, record the distance from that target as a ranked gap register written in the same terms the rest of the domain is built in, sequence the entries into a roadmap, and secure the funding and staffing each one needs. Treat the result as the planning input the rest of the Application domain draws on rather than as an assessment of whether controls are implemented, since the formal assessment of implemented controls against the tailored baseline is the Manage pillar's compliance work. In other words, a gap recorded here is a missing capability, not an assessment finding.
+**Description:** Capability Gap Identification and Planning establishes where the program's application security capability stands today and what reaching the target state will take, measured against the Application focus area's own leaf outcomes as tailored for the program and the AO-tailored control set the introduction's Control Mapping Methodology produces. Assess the tooling, processes, and skills already in place, record the distance from that target as a ranked gap register written in the same terms the rest of the focus area is built in, sequence the entries into a roadmap, and secure the funding and staffing each one needs. Treat the result as the planning input the rest of the Application focus area draws on rather than as an assessment of whether controls are implemented, since the formal assessment of implemented controls against the tailored baseline is the Manage pillar's compliance work. In other words, a gap recorded here is a missing capability, not an assessment finding.
 
 **NIST Control Mapping:**
 
 - **SA-2 (partial):** claimed partial for the resource determination and the discrete application security line item in the budget submission. Security Requirements Definition holds the high-level requirements determination, and SA-2 has no enhancements to cite instead.
-- **SA-3 (partial):** claimed partial for the planning and resourcing stage of the secure development lifecycle, while the Application domain's later capabilities carry the other stages. SA-3's enhancements cover preproduction environments, live data, and technology refresh, which this outcome does not perform.
+- **SA-3 (partial):** claimed partial for the planning and resourcing stage of the secure development lifecycle, while the Application focus area's later capabilities carry the other stages. SA-3's enhancements cover preproduction environments, live data, and technology refresh, which this outcome does not perform.
 
 **Deployment Type:**
 
@@ -77,7 +77,7 @@ Planning, Requirements, and Design covers the work that has to be finished befor
 
 #### AP-1.1.1: Current-State Security Capability Assessment
 
-**Description:** Inventory the application security tooling, processes, and skills the program has in place today, and record the assessed state of each against the target capability the tailored Application domain defines.
+**Description:** Inventory the application security tooling, processes, and skills the program has in place today, and record the assessed state of each against the target capability the tailored Application focus area defines.
 
 **Control Type:** Process
 
@@ -97,7 +97,7 @@ Planning, Requirements, and Design covers the work that has to be finished befor
 
 #### AP-1.1.2: Gap Analysis Against Control/Requirement Baseline
 
-**Description:** Compare the assessed current state against the AO-tailored control set and the Application domain's tailored leaf outcomes, and record each shortfall as a discrete, owned entry in the gap register.
+**Description:** Compare the assessed current state against the AO-tailored control set and the Application focus area's tailored leaf outcomes, and record each shortfall as a discrete, owned entry in the gap register.
 
 **Control Type:** Documentation
 
@@ -161,7 +161,7 @@ Planning, Requirements, and Design covers the work that has to be finished befor
 
 **NIST Control Mapping:**
 
-- **SA-3 (partial):** claimed partial for the project-initiation stage of the secure development lifecycle, tracked jointly with Capability Gap Identification and Planning and the domain's other stages. The base control is cited for the same reason given there.
+- **SA-3 (partial):** claimed partial for the project-initiation stage of the secure development lifecycle, tracked jointly with Capability Gap Identification and Planning and the focus area's other stages. The base control is cited for the same reason given there.
 - **Declined:** RA-2 and RA-3 are not claimed, because a self-reported, unverified intake answer is neither a categorization nor a risk assessment. Those stay with Security Categorization and Deployment Risk Threshold Evaluation.
 
 **Deployment Type:**
@@ -367,7 +367,7 @@ Planning, Requirements, and Design covers the work that has to be finished befor
 - **SA-11(2) (partial):** held for the threat modeling dimension for conventional software, tracked jointly with Threat Model Staleness Check and AI Threat Modeling, while API Security Testing holds the vulnerability analysis dimension. COTS/Third-Party Integration Boundary Threat Modeling extends it to the assembled solution, not the vendor's internal design.
 - **SA-15 (partial):** claimed for the documented methodology and completeness standard, and for how rigorously it applies per project through Risk-Based Threat Modeling Scoping and Triage. Other outcomes hold the rest of this base control by subject.
 - **SA-15(2) (partial):** claimed for the modeling tooling and the tracked path from accepted finding to owned backlog item.
-- **SA-15(8) (partial):** claimed for the obligation to reuse prior models, carried by the methodology standard and the model repository, leaving reuse in other domains to their own outcomes.
+- **SA-15(8) (partial):** claimed for the obligation to reuse prior models, carried by the methodology standard and the model repository, leaving reuse in other focus areas to their own outcomes.
 - **Declined:** SA-15(4) is withdrawn in Rev 5 and incorporated into SA-11(2), so the threat modeling claim sits there rather than in the SA-15 family.
 
 **Deployment Type:**
@@ -817,7 +817,7 @@ Development and Continuous Integration is where the decisions of the preceding s
 
 **NIST Control Mapping:**
 
-- **IA-5(7) (partial):** claimed for prevention at source, stopping unencrypted authenticators from entering the codebase and removing those already there. It joins the Identity domain's jointly tracked group, where Secrets and Credentials Detection holds the continuous safety net while this outcome gates commits and builds.
+- **IA-5(7) (partial):** claimed for prevention at source, stopping unencrypted authenticators from entering the codebase and removing those already there. It joins the Identity focus area's jointly tracked group, where Secrets and Credentials Detection holds the continuous safety net while this outcome gates commits and builds.
 - **Declined:** SA-11(1) is not re-claimed, because SAST owns static code analysis and this outcome's obligation is the authenticator requirement.
 
 **Deployment Type:**
@@ -871,7 +871,7 @@ Development and Continuous Integration is where the decisions of the preceding s
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** Rotation through the Identity domain's secrets machinery is the actual remediation, since clones, forks, and backups still hold a rewritten secret. Re-run the sweep for newly onboarded repositories, force pushes, and new detector pattern releases. Effort comes from tracing and rotating each secret, not from the scan.
+**Supplemental Guidance:** Rotation through the Identity focus area's secrets machinery is the actual remediation, since clones, forks, and backups still hold a rewritten secret. Re-run the sweep for newly onboarded repositories, force pushes, and new detector pattern releases. Effort comes from tracing and rotating each secret, not from the scan.
 
 #### AP-2.4.3: Pre-Commit Hook Enforcement
 
@@ -932,7 +932,7 @@ Development and Continuous Integration is where the decisions of the preceding s
 - **Container, Third-Party Dependency (Embedded Library/Package):** the image and the packages in every inherited layer, where most vulnerable surface arrives from the base image.
 - **CI/CD Pipeline, Artifact/Model Registry:** the build running the scanner and the registry refusing a failing image.
 
-**Security Impact:** Moderate, since the Device and Infrastructure domain's runtime vulnerability scanning and workload protection still find known-vulnerable packages once an image is running, though only after it is fielded.
+**Security Impact:** Moderate, since the Device and Infrastructure focus area's runtime vulnerability scanning and workload protection still find known-vulnerable packages once an image is running, though only after it is fielded.
 
 #### AP-2.5.1: Container Image Vulnerability Scanning Integration
 
@@ -996,7 +996,7 @@ Development and Continuous Integration is where the decisions of the preceding s
 - **Artifact/Model Registry:** refuses the push of a flagged artifact so it cannot be deployed.
 - **Object/File Storage:** the isolated quarantine location preserving flagged items for the incident process.
 
-**Security Impact:** Moderate, because the on-host and runtime anti-malware engines the Device and Infrastructure domain owns still inspect the artifact when it executes.
+**Security Impact:** Moderate, because the on-host and runtime anti-malware engines the Device and Infrastructure focus area owns still inspect the artifact when it executes.
 
 #### AP-2.6.1: Artifact/Dependency Malware Scanning Integration
 
@@ -1206,7 +1206,7 @@ Development and Continuous Integration is where the decisions of the preceding s
 
 ### AP-2.9: External Runtime Service and Client-Side Code Governance
 
-**Description:** Build-time component review governs what the program compiles in and says nothing about the third parties an application reaches once it is running. Record every external service the fielded application depends on at request time, covering the commercial APIs, identity providers, payment, geolocation, and analytics endpoints it calls, along with what the application sends each one and where that provider may process and store it. Then govern the externally hosted code the application causes a browser to execute on its behalf by pinning each included script to a verified digest and refusing execution when the served bytes change, since a dependency the program never compiled can still change under it without a build. This does not reopen the domain's exclusion of client-side, mobile, and thick-client application security, because it governs only the reference the program's own server emits, the integrity attribute attached to it, and the source policy that server declares, while on-device protection of local data, certificate pinning, anti-tamper, and reverse-engineering resistance stay outside the domain.
+**Description:** Build-time component review governs what the program compiles in and says nothing about the third parties an application reaches once it is running. Record every external service the fielded application depends on at request time, covering the commercial APIs, identity providers, payment, geolocation, and analytics endpoints it calls, along with what the application sends each one and where that provider may process and store it. Then govern the externally hosted code the application causes a browser to execute on its behalf by pinning each included script to a verified digest and refusing execution when the served bytes change, since a dependency the program never compiled can still change under it without a build. This does not reopen the focus area's exclusion of client-side, mobile, and thick-client application security, because it governs only the reference the program's own server emits, the integrity attribute attached to it, and the source policy that server declares, while on-device protection of local data, certificate pinning, anti-tamper, and reverse-engineering resistance stay outside the focus area.
 
 **NIST Control Mapping:**
 
@@ -1246,7 +1246,7 @@ Development and Continuous Integration is where the decisions of the preceding s
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SA-9 (partial) and SA-9(5) (partial) mappings. Record the data classes transmitted, since analytics and error-reporting integrations often send far more than expected, and record each call's purpose so it can be retired. Reconcile the inventory against the Network and Environment domain's permitted egress.
+**Supplemental Guidance:** This activity carries the outcome's SA-9 (partial) and SA-9(5) (partial) mappings. Record the data classes transmitted, since analytics and error-reporting integrations often send far more than expected, and record each call's purpose so it can be retired. Reconcile the inventory against the Network and Environment focus area's permitted egress.
 
 #### AP-2.9.2: Client-Side Script Integrity and Third-Party Tag Control
 
@@ -1562,7 +1562,7 @@ Development and Continuous Integration is where the decisions of the preceding s
 
 **Deployment Type:**
 
-- **Cloud, On-Premises, Hybrid, Air-Gapped/Isolated:** applies wherever the program builds and runs images, with keys drawn from the Data domain's key management and the KMP.
+- **Cloud, On-Premises, Hybrid, Air-Gapped/Isolated:** applies wherever the program builds and runs images, with keys drawn from the Data focus area's key management and the KMP.
 - **Cyber-Physical System (OT/ICS):** excluded on the basis set out under IDE Security Tools.
 
 **Affected Components:**
@@ -1717,7 +1717,7 @@ Development and Continuous Integration is where the decisions of the preceding s
 - **Infrastructure-as-Code (IaC):** the templates and rendered plans evaluated before provisioning.
 - **Compute, Storage/Database, Network Infrastructure:** the resources those templates provision, checked against approved baselines before they hold data.
 
-**Security Impact:** Moderate, since the Device and Infrastructure domain's runtime configuration compliance scanning still catches a misconfiguration once it is provisioned.
+**Security Impact:** Moderate, since the Device and Infrastructure focus area's runtime configuration compliance scanning still catches a misconfiguration once it is provisioned.
 
 #### AP-2.15.1: IaC Scanning Tool Integration Into CI Pipeline
 
@@ -1778,7 +1778,7 @@ Development and Continuous Integration is where the decisions of the preceding s
 - **Container:** images and their declared runtime configuration, measured against the benchmark before shipping.
 - **CI/CD Pipeline:** the build where a failing image is stopped.
 
-**Security Impact:** Moderate, since the Device and Infrastructure domain's orchestration baseline and the Runtime Security Baseline check at certification still hold the workload to the same benchmark.
+**Security Impact:** Moderate, since the Device and Infrastructure focus area's orchestration baseline and the Runtime Security Baseline check at certification still hold the workload to the same benchmark.
 
 #### AP-2.16.1: CIS/Benchmark Hardening Check Integration
 
@@ -2092,8 +2092,8 @@ Development and Continuous Integration is where the decisions of the preceding s
 **NIST Control Mapping:**
 
 - **CM-2(6) (partial):** the known runner image is the build environment's own baseline, maintained separately from operational baselines. It is partial because downstream test environments are provisioned by other outcomes.
-- **SA-3(1) (partial):** claimed for isolating and disposing of the build environment as a protected preproduction environment. Least-Privilege CI/Build Infrastructure Access and CI Credential and Secrets Management hold the access and credential dimensions, and the Artificial Intelligence domain holds its own environment classes.
-- **SC-39 (partial):** a separate execution domain per build job is process isolation, cited at the base because neither enhancement describes container-level job isolation. It is tracked jointly with the Artificial Intelligence domain's other environment-isolation claims.
+- **SA-3(1) (partial):** claimed for isolating and disposing of the build environment as a protected preproduction environment. Least-Privilege CI/Build Infrastructure Access and CI Credential and Secrets Management hold the access and credential dimensions, and the Artificial Intelligence focus area holds its own environment classes.
+- **SC-39 (partial):** a separate execution focus area per build job is process isolation, cited at the base because neither enhancement describes container-level job isolation. It is tracked jointly with the Artificial Intelligence focus area's other environment-isolation claims.
 - **Declined:** SC-7(21) isolates components at the network layer, while this outcome isolates concurrent processes on shared compute, which SC-39 names precisely.
 
 **Deployment Type:**
@@ -2146,7 +2146,7 @@ Development and Continuous Integration is where the decisions of the preceding s
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SC-39 (partial) mapping. Tear down failed jobs too, since they are the likeliest to have run something hostile. Where debugging access is needed, grant it through the Identity domain's privileged access path and destroy the environment on a timer.
+**Supplemental Guidance:** This activity carries the outcome's SC-39 (partial) mapping. Tear down failed jobs too, since they are the likeliest to have run something hostile. Where debugging access is needed, grant it through the Identity focus area's privileged access path and destroy the environment on a timer.
 
 ### AP-2.22: Least-Privilege CI/Build Infrastructure Access
 
@@ -2154,7 +2154,7 @@ Development and Continuous Integration is where the decisions of the preceding s
 
 **NIST Control Mapping:**
 
-- **AC-6 (partial):** claimed for least-privilege scoping of build-system service identities, alongside the Identity domain's claims. The base is cited because no enhancement addresses scoping a service identity to its pipeline's targets.
+- **AC-6 (partial):** claimed for least-privilege scoping of build-system service identities, alongside the Identity focus area's claims. The base is cited because no enhancement addresses scoping a service identity to its pipeline's targets.
 - **CM-5 (partial):** claimed for restricting who and what may change the system through the build path. It is one of four slices tracked jointly, with Branch Protection Policy Report holding the source-branch surface.
 - **CM-5(5) (partial):** claimed for limiting production-path change privileges and re-evaluating them on a cycle.
 - **SA-3(1) (partial):** claimed for the access dimension of protecting the build environment, while Ephemeral/Isolated Build Environments holds the other dimensions.
@@ -2212,7 +2212,7 @@ Development and Continuous Integration is where the decisions of the preceding s
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** Run this review as a campaign inside the Identity domain's Access Reviews, which is why it opens no AC-6(7) claim. Hold CI administrative access through the privileged access path rather than as a standing role. The semi-annual cadence reflects how quickly build access changes.
+**Supplemental Guidance:** Run this review as a campaign inside the Identity focus area's Access Reviews, which is why it opens no AC-6(7) claim. Hold CI administrative access through the privileged access path rather than as a standing role. The semi-annual cadence reflects how quickly build access changes.
 
 ### AP-2.23: Signed/Verified Pipeline Definitions
 
@@ -2338,12 +2338,12 @@ Development and Continuous Integration is where the decisions of the preceding s
 
 ### AP-2.25: CI Credential and Secrets Management
 
-**Description:** CI Credential and Secrets Management removes standing, long-lived credentials from the build system and replaces them with short-lived ones retrieved at the moment a job needs them. Issue ephemeral, workload-bound credentials to each pipeline run, and integrate the pipeline with the program's secrets vault so that no credential is written into pipeline configuration, environment variables held in the CI platform, or the repository. A static token in a CI configuration is a credential with no expiry, held by a system that logs verbosely and is read by everyone who can see the build. The vault, the workload identity federation, and the rotation machinery this outcome consumes are owned by the Identity and Data domains rather than provisioned here, while this outcome owns the pipeline's use of them.
+**Description:** CI Credential and Secrets Management removes standing, long-lived credentials from the build system and replaces them with short-lived ones retrieved at the moment a job needs them. Issue ephemeral, workload-bound credentials to each pipeline run, and integrate the pipeline with the program's secrets vault so that no credential is written into pipeline configuration, environment variables held in the CI platform, or the repository. A static token in a CI configuration is a credential with no expiry, held by a system that logs verbosely and is read by everyone who can see the build. The vault, the workload identity federation, and the rotation machinery this outcome consumes are owned by the Identity and Data focus areas rather than provisioned here, while this outcome owns the pipeline's use of them.
 
 **NIST Control Mapping:**
 
 - **IA-5(6) (partial):** claimed for vaulting build credentials with lifetimes short enough to expire before misuse, a CI slice alongside Secrets and Credentials Protection.
-- **IA-5(7) (partial):** claimed for keeping static authenticators out of pipeline configuration. It joins the group jointly tracked with Secret Scanning and the Identity domain.
+- **IA-5(7) (partial):** claimed for keeping static authenticators out of pipeline configuration. It joins the group jointly tracked with Secret Scanning and the Identity focus area.
 - **SA-3(1) (partial):** claimed for the credential dimension of protecting the build environment, while Ephemeral/Isolated Build Environments holds the other dimensions.
 
 **Deployment Type:**
@@ -2408,7 +2408,7 @@ Testing and Continuous Delivery begins where the build ends, with a finished art
 
 **NIST Control Mapping:**
 
-- **SA-3(2) (partial):** claimed for approving, documenting, and controlling live data in application testing environments. It is partial because infrastructure staging and the Artificial Intelligence domain's evaluation environments remain, recorded as a gap under the Control Mapping Methodology.
+- **SA-3(2) (partial):** claimed for approving, documenting, and controlling live data in application testing environments. It is partial because infrastructure staging and the Artificial Intelligence focus area's evaluation environments remain, recorded as a gap under the Control Mapping Methodology.
 - **Declined:** SA-15(9) is withdrawn into SA-3(2), so nothing is cited under the SA-15 family. SA-3(1) stays with Least-Privilege CI/Build Infrastructure Access. PM-25, SI-12(2), and SA-15(12) stay with Data Minimization Requirement Definition, which this outcome implements.
 
 **Deployment Type:**
@@ -2585,7 +2585,7 @@ Testing and Continuous Delivery begins where the build ends, with a finished art
 
 - **First-Party/Custom Application Code:** the application each STIG requirement is mapped to and scored against.
 
-**Security Impact:** Moderate, since most of the checklist's technical requirements are also enforced by the scanning, hardening, and runtime baseline gates elsewhere in this domain.
+**Security Impact:** Moderate, since most of the checklist's technical requirements are also enforced by the scanning, hardening, and runtime baseline gates elsewhere in this focus area.
 
 #### AP-3.3.1: ASD STIG Checklist Mapping to Application Controls
 
@@ -2657,7 +2657,7 @@ Testing and Continuous Delivery begins where the build ends, with a finished art
 - **SA-11(6) (partial):** schema-driven review of every declared operation and its authorization. It is partial because undeclared interfaces belong to Runtime API Inventory and Governance.
 - **SI-10 (partial):** pre-deployment verification that the application rejects malformed input. Web Application Firewall holds the runtime enforcement slice, and no enhancement describes these cases better than the base.
 - **SI-10(6) (partial):** verifies that injection payloads never reach an interpreter. Web Application Firewall holds its own edge-filtering claims on this enhancement.
-- **Declined:** authorization abuse testing opens no AC-3 or AC-6 claim, since it verifies enforcement the Identity domain establishes. Rate limiting tests likewise verify the SC-5-family protections Network and Environment holds.
+- **Declined:** authorization abuse testing opens no AC-3 or AC-6 claim, since it verifies enforcement the Identity focus area establishes. Rate limiting tests likewise verify the SC-5-family protections Network and Environment holds.
 
 **Deployment Type:**
 
@@ -2758,7 +2758,7 @@ Testing and Continuous Delivery begins where the build ends, with a finished art
 
 - **CA-8 (full):** Penetration Test Scoping and Scheduling sets the frequency and targets, while tracking and retest carry the corrective action. Findings enter the Plan of Action and Milestones (POA&M), and unremediable ones go through the Exception and Risk Acceptance Workflow.
 - **CA-8(1) (partial):** the independent testing agent the scoping activity requires, with the contracting share held by the Manage pillar.
-- **SA-11(5) (partial):** the testing the program commissions against its fielded system, with performer obligations flowed down through the Manage pillar. It is tracked jointly with the Artificial Intelligence domain's Red Teaming and Red-Team Findings Sign-Off.
+- **SA-11(5) (partial):** the testing the program commissions against its fielded system, with performer obligations flowed down through the Manage pillar. It is tracked jointly with the Artificial Intelligence focus area's Red Teaming and Red-Team Findings Sign-Off.
 - **Declined:** CA-8(2) is adversary emulation measuring detection and response, which belongs to the Operate pillar. CA-8(3) covers facility testing the PSO owns.
 
 **Deployment Type:**
@@ -2896,7 +2896,7 @@ Testing and Continuous Delivery begins where the build ends, with a finished art
 
 ## AP-4: Certification to Field (CtF)
 
-Certification to Field is where the program decides whether a particular candidate release is fit to field, which makes it the only capability in this domain whose deliverable is a decision rather than a finding. Its outcomes first establish the conditions that decision rests on, namely a protected source, approvals that were real and separated, a deployable bundle identical to what the build produced, and a known runtime configuration. They then weigh the findings that Development and Continuous Integration and Testing and Continuous Delivery already produced against a threshold the program set in advance. The capability also holds the release paths around that decision. These include the reversal a bad release is withdrawn through, the progressive exposure that limits what a bad release reaches before anyone notices, and the runtime switches that can change fielded behavior without a release at all. It closes by registering what was certified in the program's authoritative inventory as a condition of fielding it.
+Certification to Field is where the program decides whether a particular candidate release is fit to field, which makes it the only capability in this focus area whose deliverable is a decision rather than a finding. Its outcomes first establish the conditions that decision rests on, namely a protected source, approvals that were real and separated, a deployable bundle identical to what the build produced, and a known runtime configuration. They then weigh the findings that Development and Continuous Integration and Testing and Continuous Delivery already produced against a threshold the program set in advance. The capability also holds the release paths around that decision. These include the reversal a bad release is withdrawn through, the progressive exposure that limits what a bad release reaches before anyone notices, and the runtime switches that can change fielded behavior without a release at all. It closes by registering what was certified in the program's authoritative inventory as a condition of fielding it.
 
 Several of these conditions converge on one enforcement point rather than standing as separate gates. Specifically, Signature Verification Enforcement at Deploy, Provenance Verification at Deploy Gate, Build-to-Deploy Artifact Hash/Signature Verification, Pre-Deployment Baseline Conformance Check, and the admission-controller allowlist that Trusted Registry Source Validation relies on all execute as conditions of the same deployment-admission decision. Most of them are expressed as rules in the engine Policy-as-Code Evaluation deploys. In other words, the outcomes that define them read as separate deliverables, while what an artifact actually meets at deployment is a single decision it either satisfies or does not. That judgment is made again for every candidate release rather than granted once and inherited by everything shipped afterward. It also applies the same way whether the candidate is a single pipeline build or a periodic baseline release that bundles many builds, since the program chooses its release cadence and the certification decision follows each release at that cadence.
 
@@ -3105,7 +3105,7 @@ Several of these conditions converge on one enforcement point rather than standi
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's AC-5 and CM-5(4) (partial) mappings. Resolve identities to the person through the Identity domain's account records, since second accounts and bots defeat account-level checks, which is why effort is Moderate. A team too small for a second approver documents its compensating review for the AO rather than disabling the check.
+**Supplemental Guidance:** This activity carries the outcome's AC-5 and CM-5(4) (partial) mappings. Resolve identities to the person through the Identity focus area's account records, since second accounts and bots defeat account-level checks, which is why effort is Moderate. A team too small for a second approver documents its compensating review for the AO rather than disabling the check.
 
 ### AP-4.4: Runtime Security Baseline
 
@@ -3253,14 +3253,14 @@ Several of these conditions converge on one enforcement point rather than standi
 
 ### AP-4.6: Application Rollback, Progressive Delivery, and Feature Flag Governance
 
-**Description:** Certifying a release records what the program believed at the moment it shipped, and every gate in this capability quietly assumes something can be done when that belief turns out to be wrong. Provide a rollback path to a release that passed the same gates the current one did, expose each new release progressively so a security signal aborts the rollout before it reaches the whole environment. Finally, bring the runtime switches that alter security-relevant behavior under the review and access control this domain already requires of code. A feature flag flipped in production changes what the application does with no merge, no build, no scan, no signature, no attestation, and no gate.
+**Description:** Certifying a release records what the program believed at the moment it shipped, and every gate in this capability quietly assumes something can be done when that belief turns out to be wrong. Provide a rollback path to a release that passed the same gates the current one did, expose each new release progressively so a security signal aborts the rollout before it reaches the whole environment. Finally, bring the runtime switches that alter security-relevant behavior under the review and access control this focus area already requires of code. A feature flag flipped in production changes what the application does with no merge, no build, no scan, no signature, no attestation, and no gate.
 
 **NIST Control Mapping:**
 
-- **CP-10(4) (partial):** restoring a fielded application to a signed, attested prior release within a defined time. It is tracked jointly with the Artificial Intelligence domain's Rollback/Kill-Switch Mechanism and Rollback/Kill-Switch Readiness Check.
+- **CP-10(4) (partial):** restoring a fielded application to a signed, attested prior release within a defined time. It is tracked jointly with the Artificial Intelligence focus area's Rollback/Kill-Switch Mechanism and Rollback/Kill-Switch Readiness Check.
 - **CM-5 (partial):** access restrictions on the runtime feature flag, the one change path reaching production without passing any other. It is one of four slices tracked jointly, with Branch Protection Policy Report holding the source branch.
 - **CM-5(1) (partial):** the flag platform's automated enforcement and change record, while Branch Protection Policy Report holds the source-platform share.
-- **Declined:** the CP-10 base belongs to the Operate pillar's recovery domain. CP-12 does not apply, since a rollback runs a certified configuration. CM-3 and CM-3(2) stay with Asset Lifecycle Change Control. SI-2 belongs to Patch Testing, Staged Rollout, and Rollback. CM-2(3) stays with Registry Hygiene Report.
+- **Declined:** the CP-10 base belongs to the Operate pillar's recovery focus area. CP-12 does not apply, since a rollback runs a certified configuration. CM-3 and CM-3(2) stay with Asset Lifecycle Change Control. SI-2 belongs to Patch Testing, Staged Rollout, and Rollback. CM-2(3) stays with Registry Hygiene Report.
 
 **Deployment Type:**
 
@@ -3396,11 +3396,11 @@ Several of these conditions converge on one enforcement point rather than standi
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** Point at the Data domain's classification and Resource Tagging and Ownership Strategy's owner taxonomy rather than restating them. Set criticality from documented mission dependency, not team estimates. Update on reassignment, mission change, or data change.
+**Supplemental Guidance:** Point at the Data focus area's classification and Resource Tagging and Ownership Strategy's owner taxonomy rather than restating them. Set criticality from documented mission dependency, not team estimates. Update on reassignment, mission change, or data change.
 
 ## AP-5: Operations and Continuous Monitoring
 
-Operations and Continuous Monitoring turns the Application domain's attention from the release being assembled to the software already fielded. Here, the questions are what is running, what is still open against it, and whether the assumptions the build and certification gates made about it still hold. Every capability before this one answers its question once, at a fixed point in the delivery path, and those answers begin to decay the moment the artifact ships. This capability keeps them current. It maintains the standing registers, inventories, reports, and evidence feeds, audits the credentials a fielded deployment carries against the record of what was issued, and operates the one channel through which a finding arrives from outside the program entirely. It also holds the only protective mechanism this domain places inside the running application itself. What these outcomes surface is routed into the Manage pillar's risk, POA&M, and compliance processes rather than resolved here.
+Operations and Continuous Monitoring turns the Application focus area's attention from the release being assembled to the software already fielded. Here, the questions are what is running, what is still open against it, and whether the assumptions the build and certification gates made about it still hold. Every capability before this one answers its question once, at a fixed point in the delivery path, and those answers begin to decay the moment the artifact ships. This capability keeps them current. It maintains the standing registers, inventories, reports, and evidence feeds, audits the credentials a fielded deployment carries against the record of what was issued, and operates the one channel through which a finding arrives from outside the program entirely. It also holds the only protective mechanism this focus area places inside the running application itself. What these outcomes surface is routed into the Manage pillar's risk, POA&M, and compliance processes rather than resolved here.
 
 ### AP-5.1: Architecture Risk Tracking
 
@@ -3526,7 +3526,7 @@ Operations and Continuous Monitoring turns the Application domain's attention fr
 
 ### AP-5.3: Trusted Registry ConMon Report
 
-**Description:** Every push gate in this domain rests on an assumption nothing downstream verifies, that the environment pulls what it runs from the registry those gates protect. Verify continuously that deployed workloads resolve to the program's trusted registry and alert when an image arrives from anywhere else, because an operator deploying a manually pulled image bypasses container scanning, malware scanning, and signature verification in one step without failing any of them. What this report answers is where an artifact came from, not what is wrong with it.
+**Description:** Every push gate in this focus area rests on an assumption nothing downstream verifies, that the environment pulls what it runs from the registry those gates protect. Verify continuously that deployed workloads resolve to the program's trusted registry and alert when an image arrives from anywhere else, because an operator deploying a manually pulled image bypasses container scanning, malware scanning, and signature verification in one step without failing any of them. What this report answers is where an artifact came from, not what is wrong with it.
 
 **NIST Control Mapping:**
 
@@ -3594,7 +3594,7 @@ Operations and Continuous Monitoring turns the Application domain's attention fr
 
 - **CM-2(3) (partial):** retaining enough prior deployable versions for rollback, at the depth Application Rollback, Progressive Delivery, and Feature Flag Governance requires. It is partial because baseline and template artifacts are retained in the source platform.
 - **SI-12 (partial):** the build-artifact retention slice, alongside Model Registry Hygiene Report, with program records management left to the Manage pillar.
-- **Declined:** CM-2 is not reopened, since citing CM-2(3) claims only retention depth. SI-12(3) and MP-6 cover sanitization, the Data domain's subject, while cleanup here is ordinary deletion.
+- **Declined:** CM-2 is not reopened, since citing CM-2(3) claims only retention depth. SI-12(3) and MP-6 cover sanitization, the Data focus area's subject, while cleanup here is ordinary deletion.
 
 **Deployment Type:**
 
@@ -3712,11 +3712,11 @@ Operations and Continuous Monitoring turns the Application domain's attention fr
 
 ### AP-5.6: Unified Vulnerability Dashboard
 
-**Description:** Each scanning and testing outcome in this domain reports truthfully about one narrow surface, and none of them describes the application, which is why an engineer asked what is currently open against a fielded system has to visit eight consoles to answer. Aggregate the findings those outcomes produce into one continuously updated store, correlate them so that one weakness reported by three tools is one item and an exposure path that exists only across tools becomes visible. Present the result as a prioritized view the program's stakeholders read instead of the individual tools. What this outcome holds is the standing posture of the fielded portfolio rather than a certification decision about any single release.
+**Description:** Each scanning and testing outcome in this focus area reports truthfully about one narrow surface, and none of them describes the application, which is why an engineer asked what is currently open against a fielded system has to visit eight consoles to answer. Aggregate the findings those outcomes produce into one continuously updated store, correlate them so that one weakness reported by three tools is one item and an exposure path that exists only across tools becomes visible. Present the result as a prioritized view the program's stakeholders read instead of the individual tools. What this outcome holds is the standing posture of the fielded portfolio rather than a certification decision about any single release.
 
 **NIST Control Mapping:**
 
-- **RA-5(6) (full):** automated comparison of successive scan results, centralized for the domain, with STIG results arriving through STIG Risk Tracking.
+- **RA-5(6) (full):** automated comparison of successive scan results, centralized for the focus area, with STIG results arriving through STIG Risk Tracking.
 - **RA-5(10) (full):** correlating scanner output to find multi-vulnerability and multi-hop exposure. No other outcome claims either enhancement, while the scanning outcomes such as Container Scanning cite the RA-5 base.
 - **CA-7 (partial):** status reporting for the application portfolio's vulnerability posture, alongside AMP Compliance Verification and others, with the Continuous Monitoring Plan (ConMon) holding strategy and metrics. Unlike Deployment Risk Threshold Evaluation's per-release score, this is the continuing view across everything fielded.
 - **Declined:** RA-5(4) stays with External Attack Surface Management. The RA-5 base is not claimed, since this outcome performs no scanning.
@@ -3736,7 +3736,7 @@ Operations and Continuous Monitoring turns the Application domain's attention fr
 
 #### AP-5.6.1: Vulnerability Data Aggregation Across Scanning Tools
 
-**Description:** Ingest the machine-readable output of every scanning and testing outcome in the domain into a common finding schema, normalized through SARIF for scan and test tool output and through the CycloneDX and VEX documents the dependency-scanning activities already produce, then deduplicate the findings that describe the same weakness in the same component and correlate across sources so exposure paths no single tool reports become visible.
+**Description:** Ingest the machine-readable output of every scanning and testing outcome in the focus area into a common finding schema, normalized through SARIF for scan and test tool output and through the CycloneDX and VEX documents the dependency-scanning activities already produce, then deduplicate the findings that describe the same weakness in the same component and correlate across sources so exposure paths no single tool reports become visible.
 
 **Control Type:** Technical
 
@@ -3796,13 +3796,13 @@ Operations and Continuous Monitoring turns the Application domain's attention fr
 
 ### AP-5.7: Runtime API Inventory and Governance
 
-**Description:** Schema-driven testing can only attack the interfaces a schema declares, so the endpoints that matter most are often the ones no contract mentions, such as the debug route left enabled, the internal service quietly reachable from outside, or the version-one API nobody retired. Discover the APIs actually answering requests in the running environment, reconcile them against the declared contract, and enrich every surviving entry with the owner, data classification, and authentication method that determine how it must be governed. Reach a retire-or-govern determination on each undeclared interface the reconciliation surfaces and hand the resulting inventory to the Network and Environment domain's Web Application Firewall, whose gateway enforcement is what keeps an interface nobody declared from remaining reachable.
+**Description:** Schema-driven testing can only attack the interfaces a schema declares, so the endpoints that matter most are often the ones no contract mentions, such as the debug route left enabled, the internal service quietly reachable from outside, or the version-one API nobody retired. Discover the APIs actually answering requests in the running environment, reconcile them against the declared contract, and enrich every surviving entry with the owner, data classification, and authentication method that determine how it must be governed. Reach a retire-or-govern determination on each undeclared interface the reconciliation surfaces and hand the resulting inventory to the Network and Environment focus area's Web Application Firewall, whose gateway enforcement is what keeps an interface nobody declared from remaining reachable.
 
 **NIST Control Mapping:**
 
 - **SA-11(6) (partial):** reviews the undeclared interfaces API Security Testing defers here, tracked jointly with that outcome and Training Pipeline API/Interface Testing.
 - **CM-7(1) (partial):** identifying undeclared HTTP routes and deciding their fate, a surface host and wire monitoring cannot see. Web Application Firewall holds the enforcement dimension of the same obligation through API Gateway Runtime Policy Enforcement.
-- **Declined:** AC-3 and AC-6 stay with the Identity domain, whose mechanisms the record names. The SC-5 family is not reopened, since this outcome enumerates rather than limits. CM-8(4) stays with Resource Tagging and Ownership Strategy. AC-4 governs cross-domain flows, not which interfaces exist.
+- **Declined:** AC-3 and AC-6 stay with the Identity focus area, whose mechanisms the record names. The SC-5 family is not reopened, since this outcome enumerates rather than limits. CM-8(4) stays with Resource Tagging and Ownership Strategy. AC-4 governs cross-domain flows, not which interfaces exist.
 
 **Deployment Type:**
 
@@ -3854,7 +3854,7 @@ Operations and Continuous Monitoring turns the Application domain's attention fr
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** Record owner, data handled, and authentication method, since each answers a question asked under time pressure. Point at the Data domain's classification and Resource Tagging and Ownership Strategy's taxonomy rather than restating them. Record an unknown authentication method as a task, distinct from a confirmed absence, which is a finding.
+**Supplemental Guidance:** Record owner, data handled, and authentication method, since each answers a question asked under time pressure. Point at the Data focus area's classification and Resource Tagging and Ownership Strategy's taxonomy rather than restating them. Record an unknown authentication method as a task, distinct from a confirmed absence, which is a finding.
 
 ### AP-5.8: Secrets Management Audit
 
@@ -3863,7 +3863,7 @@ Operations and Continuous Monitoring turns the Application domain's attention fr
 **NIST Control Mapping:**
 
 - **IA-5(7) (partial):** finds static authenticators in the deployed runtime, such as image layers, environment variables, mounted configuration, and job definitions, which source gates cannot see. It joins the jointly tracked group, with Secret Scanning holding the source gate.
-- **Declined:** no IA-5 base claim is opened, because rotation runs through the Identity domain's vault machinery.
+- **Declined:** no IA-5 base claim is opened, because rotation runs through the Identity focus area's vault machinery.
 
 **Deployment Type:**
 
@@ -3916,7 +3916,7 @@ Operations and Continuous Monitoring turns the Application domain's attention fr
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** Rotate rather than delete, since every clone, layer, backup, and log still holds the exposed value. Rotation runs through the Identity domain's vault, while this activity owns disposition and verifying the consuming workload still works. Apply the same verification before retiring an idle credential.
+**Supplemental Guidance:** Rotate rather than delete, since every clone, layer, backup, and log still holds the exposed value. Rotation runs through the Identity focus area's vault, while this activity owns disposition and verifying the consuming workload still works. Apply the same verification before retiring an idle credential.
 
 ### AP-5.9: Runtime Application Self-Protection (RASP)
 
@@ -3924,7 +3924,7 @@ Operations and Continuous Monitoring turns the Application domain's attention fr
 
 **NIST Control Mapping:**
 
-- **SI-7(17) (partial):** in-process instrumentation enforcing policy is application self-protection at runtime. It is partial because client-side, mobile, and desktop software falls outside the domain and is recorded as a gap, and neither Web Application Firewall nor host protection can see input reaching a query.
+- **SI-7(17) (partial):** in-process instrumentation enforcing policy is application self-protection at runtime. It is partial because client-side, mobile, and desktop software falls outside the focus area and is recorded as a gap, and neither Web Application Firewall nor host protection can see input reaching a query.
 - **Declined:** SI-4 is not claimed, since this outcome enforces rather than adds a monitoring surface. SI-10 stays with the application, verified by API Security Testing and compensated by Web Application Firewall.
 
 **Deployment Type:**
@@ -4062,16 +4062,16 @@ Operations and Continuous Monitoring turns the Application domain's attention fr
 
 ### AP-5.11: Compliance Evidence Collection Automation
 
-**Description:** The artifacts an assessor asks for already exist across this domain as scan results, gate decisions, approval records, attestations, and conformance reports, scattered across the tools that produced them and accurate only as of the day each was generated. Collect those artifacts automatically as they are produced, tag each to the control or controls it supports, and track how current each one is so an expired artifact surfaces before an assessor finds it. This is the Application domain's feed into the Manage pillar's program-level evidence repository rather than a second repository standing beside it.
+**Description:** The artifacts an assessor asks for already exist across this focus area as scan results, gate decisions, approval records, attestations, and conformance reports, scattered across the tools that produced them and accurate only as of the day each was generated. Collect those artifacts automatically as they are produced, tag each to the control or controls it supports, and track how current each one is so an expired artifact surfaces before an assessor finds it. This is the Application focus area's feed into the Manage pillar's program-level evidence repository rather than a second repository standing beside it.
 
 **NIST Control Mapping:**
 
-- **CA-7(6) (partial):** automated collection keeping the Application domain's monitoring results accurate, current, and available, tracked jointly with the Manage pillar's Compliance Evidence Collection and Retention. Control tagging records design intent and does not make an artifact compliance evidence.
+- **CA-7(6) (partial):** automated collection keeping the Application focus area's monitoring results accurate, current, and available, tracked jointly with the Manage pillar's Compliance Evidence Collection and Retention. Control tagging records design intent and does not make an artifact compliance evidence.
 - **Declined:** CA-5 and PM-4 belong to the Manage pillar and STIG Risk Tracking. CA-7(1) does not apply, since automated collection is not independent assessment. SI-12 retention belongs to the Manage pillar's repository.
 
 **Deployment Type:**
 
-- **Cloud, On-Premises, Hybrid:** collection reads artifacts the domain's capabilities emit wherever the delivery path runs.
+- **Cloud, On-Premises, Hybrid:** collection reads artifacts the focus area's capabilities emit wherever the delivery path runs.
 - **Cyber-Physical System (OT/ICS):** included because tagging artifacts is indifferent to what the software controls, while firmware delivery paths stay with Secure OT/Legacy Device Baselines.
 - **Air-Gapped/Isolated:** included, with exports on the controlled media path, so document export cadence and reconciliation alongside the assessment schedule.
 
@@ -4084,7 +4084,7 @@ Operations and Continuous Monitoring turns the Application domain's attention fr
 
 #### AP-5.11.1: Automated Evidence Artifact Collection and Control Tagging
 
-**Description:** Collect each evidence artifact the domain's capabilities emit at the moment it is produced, store it with the release, environment, and timestamp it describes, and tag it to the control or controls that artifact supports.
+**Description:** Collect each evidence artifact the focus area's capabilities emit at the moment it is produced, store it with the release, environment, and timestamp it describes, and tag it to the control or controls that artifact supports.
 
 **Control Type:** Technical
 
@@ -4207,11 +4207,11 @@ Operations and Continuous Monitoring turns the Application domain's attention fr
 
 ## AP-6: Application Security Planning
 
-Application Security Planning consolidates the secure-development determinations produced across the domain's other capabilities, namely Planning, Requirements, and Design, Development and Continuous Integration, Certification to Field, and Operations and Continuous Monitoring, into a single governing document. Without it, each capability's standards, criteria, and policy would stay scattered across separate outcomes. Non-functional security requirements, threat modeling methodology, secure coding and component standards, release risk-scoring, and runtime hardening and disclosure policy are all secure-development decisions in substance, even though different capabilities make them across the delivery lifecycle. The Application Security Plan (ASP) is where they become one referenceable, AO-facing artifact. However, unlike the Identity domain's Account Management Plan, this capability does not need its own compliance-verification outcome. Certification to Field's Branch Protection Compliance Report and Operations and Continuous Monitoring's Unified Vulnerability Dashboard already check live pipeline configuration and fielded application posture against the ASP across the domain, so a separate verification function here would only repeat their work.
+Application Security Planning consolidates the secure-development determinations produced across the focus area's other capabilities, namely Planning, Requirements, and Design, Development and Continuous Integration, Certification to Field, and Operations and Continuous Monitoring, into a single governing document. Without it, each capability's standards, criteria, and policy would stay scattered across separate outcomes. Non-functional security requirements, threat modeling methodology, secure coding and component standards, release risk-scoring, and runtime hardening and disclosure policy are all secure-development decisions in substance, even though different capabilities make them across the delivery lifecycle. The Application Security Plan (ASP) is where they become one referenceable, AO-facing artifact. However, unlike the Identity focus area's Account Management Plan, this capability does not need its own compliance-verification outcome. Certification to Field's Branch Protection Compliance Report and Operations and Continuous Monitoring's Unified Vulnerability Dashboard already check live pipeline configuration and fielded application posture against the ASP across the focus area, so a separate verification function here would only repeat their work.
 
 ### AP-6.1: Application Security Plan (ASP)
 
-**Description:** The Application Security Plan (ASP) is the governing secure-development plan-type deliverable for the Application domain. Planning, Requirements, and Design, Development and Continuous Integration, Certification to Field, and Operations and Continuous Monitoring each hand their standards, criteria, and policy determinations to this single authoritative document rather than leaving them scattered across their own outcomes. Specifically, it gathers Non-Functional Security Requirements Definition and Threat Modeling Methodology Standardization from the first, Secure Coding Standard Definition, Approved Component and Paved-Road Template Catalog, License Acceptance Policy Definition, and Component Provenance Admissibility Criteria from the second, Runtime Configuration Baseline Definition and Risk Scoring Model Definition from the third, and RASP Detection and Blocking Policy Definition and Vulnerability Disclosure Policy Publication and Researcher Intake Channel from the fourth. It is the concrete artifact that operationalizes the program's secure software development process, giving the requirements, engineering, certification, and operations activities built around it one referenceable source.
+**Description:** The Application Security Plan (ASP) is the governing secure-development plan-type deliverable for the Application focus area. Planning, Requirements, and Design, Development and Continuous Integration, Certification to Field, and Operations and Continuous Monitoring each hand their standards, criteria, and policy determinations to this single authoritative document rather than leaving them scattered across their own outcomes. Specifically, it gathers Non-Functional Security Requirements Definition and Threat Modeling Methodology Standardization from the first, Secure Coding Standard Definition, Approved Component and Paved-Road Template Catalog, License Acceptance Policy Definition, and Component Provenance Admissibility Criteria from the second, Runtime Configuration Baseline Definition and Risk Scoring Model Definition from the third, and RASP Detection and Blocking Policy Definition and Vulnerability Disclosure Policy Publication and Researcher Intake Channel from the fourth. It is the concrete artifact that operationalizes the program's secure software development process, giving the requirements, engineering, certification, and operations activities built around it one referenceable source.
 
 **NIST Control Mapping:**
 
@@ -4230,7 +4230,7 @@ Application Security Planning consolidates the secure-development determinations
 
 #### AP-6.1.1: ASP Development and Authoring
 
-**Description:** Author the Application Security Plan, consolidating the non-functional security requirements, threat modeling methodology, secure coding and component standards, license and provenance criteria, release risk-scoring model, and runtime hardening and disclosure policy produced across the domain's capabilities into a single governing document.
+**Description:** Author the Application Security Plan, consolidating the non-functional security requirements, threat modeling methodology, secure coding and component standards, license and provenance criteria, release risk-scoring model, and runtime hardening and disclosure policy produced across the focus area's capabilities into a single governing document.
 
 **Control Type:** Documentation
 
@@ -4246,7 +4246,7 @@ Application Security Planning consolidates the secure-development determinations
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** Consolidate the determinations from the domain's capabilities, such as Secure Coding Standard Definition and Risk Scoring Model Definition, once they exist. This activity carries no independent claim, since SA-15 rests on ASP Periodic Review and Revision.
+**Supplemental Guidance:** Consolidate the determinations from the focus area's capabilities, such as Secure Coding Standard Definition and Risk Scoring Model Definition, once they exist. This activity carries no independent claim, since SA-15 rests on ASP Periodic Review and Revision.
 
 #### AP-6.1.2: ASP Review and Approval
 

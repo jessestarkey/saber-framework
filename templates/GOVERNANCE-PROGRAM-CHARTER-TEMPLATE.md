@@ -2,7 +2,7 @@
 
 > **How to use this template.** This is a fill-in scaffold for producing a program's Governance Program Charter under the SABER (`GV-1` and `GV-2`, in [11-saber-governance.md](../framework/11-saber-governance.md)). Replace every `[bracketed]` placeholder, and delete the guidance callouts once a section is populated.
 >
-> **Why this document is architecturally different from the other nine templates in this set.** The AMP, CMP, VPMP, KMP, DMP, ASP, AISP, IRP, and CP each rest on a real NIST control's policy and procedure pairing, such as AC-1 for the AMP and IR-8 for the IRP. The Governance Program Charter does not, since the framework's own artifact inventory marks it a **"proposed compendium"**. In other words, it simply bundles several independent Governance domain outcomes into one file, grouping them by the audience that reads them, namely governance leadership, rather than by any shared control. The framework's Governance domain file never mentions a "Governance Program Charter", so nothing in the source anticipates this document. Thus, building it is purely a scope and grouping exercise, not a framework correction. Each section below keeps its own independent NIST Control Mapping instead of sharing one, as the other nine templates do.
+> **Why this document is architecturally different from the other nine templates in this set.** The AMP, CMP, VPMP, KMP, DMP, ASP, AISP, IRP, and CP each rest on a real NIST control's policy and procedure pairing, such as AC-1 for the AMP and IR-8 for the IRP. The Governance Program Charter does not, since the framework's own artifact inventory marks it a **"proposed compendium"**. In other words, it simply bundles several independent Governance focus area outcomes into one file, grouping them by the audience that reads them, namely governance leadership, rather than by any shared control. The framework's Governance focus area file never mentions a "Governance Program Charter", so nothing in the source anticipates this document. Thus, building it is purely a scope and grouping exercise, not a framework correction. Each section below keeps its own independent NIST Control Mapping instead of sharing one, as the other nine templates do.
 >
 > 22 activities across two capabilities (`GV-1: Security Governance Structure`, `GV-2: Policy and Awareness`) route into this compendium. This template groups them by subject into **7 thematic sections**. Five of the seven sections' source outcomes also produce a log, register, or dashboard, which belongs in an **appendix** rather than the narrative body. This is the same reference-data split the AMP, CMP, and IRP templates use. The one exception is Section 2's Appointment Letter Register, which stays in the narrative body because it records who currently holds a role rather than logging events.
 >
@@ -10,7 +10,7 @@
 > - **Not a control-grounded plan.** Unlike the AMP/CMP/VPMP/KMP/DMP/ASP/AISP/IRP/CP, no single control names this document. Each section's content is required by its own control citation, as listed below. The compendium itself is an optional document-management convenience, not an RMF naming requirement.
 > - **Not the AI/ML Governance Charter.** That is a separate proposed compendium for a different audience, covering AI/ML governance determinations such as risk tiering, the Responsible AI policy, and the AI/ML Governance Review Board's own charter. It is built the same way as this one but kept as its own document.
 > - **Not the Supply Chain Risk Management Plan (SCRM).** SCRM is a real plan named in its own right, not a compendium ingredient.
-> - **Not the SSP.** The SSP's Governance domain outcome narratives point here for specifics instead of restating them.
+> - **Not the SSP.** The SSP's Governance focus area outcome narratives point here for specifics instead of restating them.
 > - **Not the SCTM.** No control-by-control classification (System-Specific/Hybrid/Inherited) belongs here, since that is the SCTM's own field (`GV-5.9.1`).
 >
 > **This document's own NIST Control Mapping:** none as a whole, since each section below carries its own independent citation. Sections 1 through 4 cite `PM-1` partial, `PM-1`/`PM-2` partial, `PM-29`/`PM-6` partial, and `CM-3` partial, in that order. Sections 5 and 6 are explicitly left unmapped in source. Section 7 cites `PL-4` full and `PL-4(1)` full.
@@ -24,9 +24,9 @@
 | Program / System Name | `[program name]` |
 | Charter Version | `[e.g., 1.0]` |
 | Date | `[YYYY-MM-DD]` |
-| Prepared By | `[Governance domain ISSE / PMO ISSE, with the ISSM and the chairs of the Steering Committee and Configuration Control Board]` |
+| Prepared By | `[Governance focus area ISSE / PMO ISSE, with the ISSM and the chairs of the Steering Committee and Configuration Control Board]` |
 | Approved By | `[the accountable authority for each section, as listed under Approval below. No single outcome confers approval authority over the whole compendium the way RC-4.1.2 or RS-4.1.2 do for the CP and IRP.]` |
-| Source SADD Version | `[the SADD version whose Governance domain outcomes this document operationalizes, where the program maintains a SADD]` |
+| Source SADD Version | `[the SADD version whose Governance focus area outcomes this document operationalizes, where the program maintains a SADD]` |
 | Classification / Handling | `[marking]` |
 
 ### Version History
@@ -41,7 +41,7 @@
 
 ## Purpose and Scope
 
-`[One paragraph: this Governance Program Charter consolidates the outputs of the Governance domain's Security Governance Structure and Policy and Awareness capabilities into a single reference document for [program name]'s governance leadership. It covers the security policy framework and its lifecycle, the governance roles, responsibilities, and appointment structure, and the Security Governance and Steering Committee's charter and decision authority. It also covers the Configuration Control Board's charter and coordination scope, the policy exception approval authority, the Zero Trust maturity assessment and roadmap, and the rules of behavior and acceptable use policy.]`
+`[One paragraph: this Governance Program Charter consolidates the outputs of the Governance focus area's Security Governance Structure and Policy and Awareness capabilities into a single reference document for [program name]'s governance leadership. It covers the security policy framework and its lifecycle, the governance roles, responsibilities, and appointment structure, and the Security Governance and Steering Committee's charter and decision authority. It also covers the Configuration Control Board's charter and coordination scope, the policy exception approval authority, the Zero Trust maturity assessment and roadmap, and the rules of behavior and acceptable use policy.]`
 
 ---
 

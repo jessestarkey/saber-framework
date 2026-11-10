@@ -1,6 +1,6 @@
 # RK: Risk
 
-Risk analyzes threats and vulnerabilities, processes findings from across the program, and converts them into prioritized, resourced remediation work. It gives the program a defensible basis for deciding which exposures to accept, which to mitigate, and in what order. The domain is organized into three capabilities. First, risk assessment and treatment establishes the methodology, appetite and tolerance, and risk register, along with the assessment and reporting artifacts, namely the security assessment plan, security assessment report, risk assessment report, and plan of action and milestones. Second, threat intelligence adds a strategic, program-level view of the threat landscape that complements the operational intelligence work in the Operate pillar's Detection domain. Third, enterprise risk prioritization ranks remediation across teams and grounds the business impact analysis, so that limited effort goes to the highest-consequence exposures first. Essentially, the domain moves from measuring risk, to understanding the threats behind it, to sequencing the work that reduces it.
+Risk analyzes threats and vulnerabilities, processes findings from across the program, and converts them into prioritized, resourced remediation work. It gives the program a defensible basis for deciding which exposures to accept, which to mitigate, and in what order. The focus area is organized into three capabilities. First, risk assessment and treatment establishes the methodology, appetite and tolerance, and risk register, along with the assessment and reporting artifacts, namely the security assessment plan, security assessment report, risk assessment report, and plan of action and milestones. Second, threat intelligence adds a strategic, program-level view of the threat landscape that complements the operational intelligence work in the Operate pillar's Detection focus area. Third, enterprise risk prioritization ranks remediation across teams and grounds the business impact analysis, so that limited effort goes to the highest-consequence exposures first. Essentially, the focus area moves from measuring risk, to understanding the threats behind it, to sequencing the work that reduces it.
 
 ## RK-1: Risk Assessment and Treatment
 
@@ -196,7 +196,7 @@ flowchart TB
 
 - **RA-3 (partial):** Claimed for the element that integrates organization and mission-level results with system-level risk assessments, which a single register fed from every tier performs. Other outcomes hold the conduct element, and the sibling Risk Assessment Report (RAR) holds documentation and update. The base is cited because RA-3's enhancements do not address integration.
 - **PM-6 (partial):** Claimed by prior reservation for the risk register population's own performance measures. Security Governance and Steering Committee holds the leadership-level aggregation above it. PM-6 has no enhancements in Rev 5.
-- **Declined:** CA-5 and PM-4 belong to the sibling Plan of Action and Milestones (POA&M), which holds the remediation commitment while this register holds the risk. CA-7(4) belongs to the Application domain's Architecture Risk Tracking, and CA-7's strategy and frequency to the Continuous Monitoring Plan (ConMon).
+- **Declined:** CA-5 and PM-4 belong to the sibling Plan of Action and Milestones (POA&M), which holds the remediation commitment while this register holds the risk. CA-7(4) belongs to the Application focus area's Architecture Risk Tracking, and CA-7's strategy and frequency to the Continuous Monitoring Plan (ConMon).
 
 **Deployment Type:**
 
@@ -365,7 +365,7 @@ flowchart TB
 
 **Time Estimation:** Immediate (less than one sprint)
 
-**Supplemental Guidance:** Give every acceptance an expiration, following the Artificial Intelligence domain's log. Hold acceptances in the sibling risk register so the dashboard shows accepted risk beside open risk. Reference the source finding rather than restating it, so a re-tested finding updates one record.
+**Supplemental Guidance:** Give every acceptance an expiration, following the Artificial Intelligence focus area's log. Hold acceptances in the sibling risk register so the dashboard shows accepted risk beside open risk. Reference the source finding rather than restating it, so a re-tested finding updates one record.
 
 #### RK-1.4.3: Risk Acceptance Periodic Re-Review
 
@@ -393,7 +393,7 @@ flowchart TB
 
 **NIST Control Mapping:**
 
-- **CA-2 (partial):** Claimed for developing the control assessment plan and having the AO approve it before the assessment. The sibling Security Assessment Report (SAR) holds the report elements, while Control Assessment Scheduling and Annual Security Review hold assessor selection and execution. Outcomes that declined CA-2 toward the Compliance domain assess nothing, so this split by element honors them. Treat CA-2 as met only when all of these are built.
+- **CA-2 (partial):** Claimed for developing the control assessment plan and having the AO approve it before the assessment. The sibling Security Assessment Report (SAR) holds the report elements, while Control Assessment Scheduling and Annual Security Review hold assessor selection and execution. Outcomes that declined CA-2 toward the Compliance focus area assess nothing, so this split by element honors them. Treat CA-2 as met only when all of these are built.
 - **Declined:** CA-2(1), CA-2(2), and CA-2(3) concern who assesses and how, so they stay with Control Assessment Scheduling and Annual Security Review. None describes plan authoring more precisely than the CA-2 base. PL-2 belongs to the System Security Plan (SSP), since the plan describes testing rather than implementation.
 
 **Deployment Type:**
@@ -630,7 +630,7 @@ flowchart TB
 
 **NIST Control Mapping:**
 
-- **CA-5 (partial):** Claimed by prior reservation for the program-level POA&M process, milestone monitoring, and closure verification. The Application domain's STIG Risk Tracking holds the application-layer register feeding it. CA-5 is cited at the base because CA-5(1) was withdrawn into PM-4.
+- **CA-5 (partial):** Claimed by prior reservation for the program-level POA&M process, milestone monitoring, and closure verification. The Application focus area's STIG Risk Tracking holds the application-layer register feeding it. CA-5 is cited at the base because CA-5(1) was withdrawn into PM-4.
 - **PM-4 (partial):** Claimed for the process that develops, maintains, and reports plans of action and reviews them against the risk strategy. The strategy and priorities are held by the sibling Risk Assessment Methodology, the sibling Risk Appetite and Tolerance Definition, and the Enterprise Risk Prioritization capability. PM-4 has no enhancements in Rev 5.
 - **Declined:** RA-7 belongs to the sibling Risk Acceptance Process, so a finding both remediated and accepted carries an entry in each. CA-7 remains with the Continuous Monitoring Plan (ConMon). ATO Condition/POA&M Closure Tracking reads this plan rather than keeping a second register.
 

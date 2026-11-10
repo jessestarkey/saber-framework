@@ -1,6 +1,6 @@
 # NE: Network and Environment
 
-Network and Environment controls the flow of data across system boundaries and limits how far a compromise can spread once it occurs. The domain provides the segmentation and boundary enforcement that keeps an endpoint or identity failure from moving laterally through the environment. Its scope covers three areas, namely network management and segmentation, network boundary security, and network visibility. First, segmentation work ranges from centralized policy enforcement, network device hardening, and the retirement of insecure legacy protocols to macro and micro segmentation, IT and OT zone and conduit models, and network access control, so that both conventional and cyber-physical segments are governed. Second, boundary security assembles private connectivity, firewalls, DDoS protection, web application firewalls, secure remote access, unidirectional gateways, cross domain solutions, and the ports, protocols, and services matrix into a layered perimeter. Third, network visibility centralizes the collection and analysis of network telemetry and the posture view built on it. It also adds intrusion detection and prevention, trusted, private, and threat-protected DNS, native email messaging for programs that host it in-boundary, an outside-in view of the program's internet-facing exposure, and passive monitoring for OT segments. Together, these give the Operate pillar the telemetry it depends on.
+Network and Environment controls the flow of data across system boundaries and limits how far a compromise can spread once it occurs. The focus area provides the segmentation and boundary enforcement that keeps an endpoint or identity failure from moving laterally through the environment. Its scope covers three areas, namely network management and segmentation, network boundary security, and network visibility. First, segmentation work ranges from centralized policy enforcement, network device hardening, and the retirement of insecure legacy protocols to macro and micro segmentation, IT and OT zone and conduit models, and network access control, so that both conventional and cyber-physical segments are governed. Second, boundary security assembles private connectivity, firewalls, DDoS protection, web application firewalls, secure remote access, unidirectional gateways, cross domain solutions, and the ports, protocols, and services matrix into a layered perimeter. Third, network visibility centralizes the collection and analysis of network telemetry and the posture view built on it. It also adds intrusion detection and prevention, trusted, private, and threat-protected DNS, native email messaging for programs that host it in-boundary, an outside-in view of the program's internet-facing exposure, and passive monitoring for OT segments. Together, these give the Operate pillar the telemetry it depends on.
 
 ## NE-1: Network Management and Segmentation
 
@@ -198,7 +198,7 @@ Network Management and Segmentation establishes how the network is centrally gov
 **NIST Control Mapping:**
 
 - **CM-7(1) (partial):** Insecure Protocol Discovery reviews for nonsecure protocols from the network side, and Insecure Services and Protocols Disabling disables or removes them. The enhancement fits the identify-and-disable work better than the CM-7 base. Unapproved Service Usage Monitoring and Alerting holds the host-side slice, and Runtime API Inventory and Governance and others hold the rest.
-- **Declined:** the CM-7 base stays with the Device and Infrastructure outcomes, such as Policy Service Restrictions, whose policy this outcome enforces. SI-4(22) stays with Ports, Protocols, and Services Matrix (PPSM), which finds unauthorized services rather than insecure ones. SC-8 belongs to the Data domain's encryption outcomes. RA-7 is not claimed, since retained protocols use the existing risk-acceptance workflow.
+- **Declined:** the CM-7 base stays with the Device and Infrastructure outcomes, such as Policy Service Restrictions, whose policy this outcome enforces. SI-4(22) stays with Ports, Protocols, and Services Matrix (PPSM), which finds unauthorized services rather than insecure ones. SC-8 belongs to the Data focus area's encryption outcomes. RA-7 is not claimed, since retained protocols use the existing risk-acceptance workflow.
 
 **Deployment Type:**
 
@@ -273,7 +273,7 @@ Network Management and Segmentation establishes how the network is centrally gov
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries no independent control citation, since it inherits AC-4 and SC-7(5) enforcement from Network Micro Segmentation and transmission protection from the Data domain's encryption outcomes. Register each retained insecure protocol in the existing PPSM baseline, so the recertification cycle keeps it visible.
+**Supplemental Guidance:** This activity carries no independent control citation, since it inherits AC-4 and SC-7(5) enforcement from Network Micro Segmentation and transmission protection from the Data focus area's encryption outcomes. Register each retained insecure protocol in the existing PPSM baseline, so the recertification cycle keeps it visible.
 
 ### NE-1.4: Network Macro Segmentation
 
@@ -281,7 +281,7 @@ Network Management and Segmentation establishes how the network is centrally gov
 
 **NIST Control Mapping:**
 
-- **SC-7 (partial):** claimed at the base because Network Topology Design and Subnet Allocation and Segmentation Plan establish the overall boundary architecture before any enhancement's mechanism applies. The other SC-7 claims in this domain, such as Network Micro Segmentation's, hold the enhancement level.
+- **SC-7 (partial):** claimed at the base because Network Topology Design and Subnet Allocation and Segmentation Plan establish the overall boundary architecture before any enhancement's mechanism applies. The other SC-7 claims in this focus area, such as Network Micro Segmentation's, hold the enhancement level.
 - **SC-7(13) (partial):** carried by Out-of-Band Management Network Isolation, which places management and support components on a physically separate subnetwork with a managed interface. It is partial because the enhancement also reaches defensive-analysis and forensics infrastructure, which the Operate pillar sites unless the program hosts it locally.
 - **SC-7(21) (partial):** claimed for High-Risk Workload Isolation, which separates mission-differentiated workload classes into distinct subnetworks. Micro-segmentation isolates through flow rules instead, so it maps to AC-4 and SC-7(5). IT/OT Zone and Conduit Segmentation (IEC 62443) and Secrets Vault Network Security Hardening hold other independent slices.
 
@@ -385,7 +385,7 @@ Network Management and Segmentation establishes how the network is centrally gov
 
 - **AC-4 (partial):** Communication Requirements Mapping defines the approved workload flows, and Allow and Deny Rules enforce them. The base is cited because general flow enforcement fits better than any narrower enhancement. IT/OT Zone and Conduit Segmentation holds the OT conduit slice.
 - **SC-7(5) (partial):** claimed for Allow and Deny Rules, whose deny-by-default, allow-by-exception posture is exactly this enhancement. IT/OT Zone and Conduit Segmentation holds the OT conduit slice.
-- **Declined:** SC-7(21) belongs to High-Risk Workload Isolation, while micro-segmentation isolates through AC-4 and SC-7(5). CM-6(1) stays with Firewall/Routing Configuration Drift Detection and Alerting. CA-8 is held by the Application domain's Penetration Testing outcome. Security grouping is a construct rather than a control, and flow-log monitoring uses the existing SI-4 telemetry platform.
+- **Declined:** SC-7(21) belongs to High-Risk Workload Isolation, while micro-segmentation isolates through AC-4 and SC-7(5). CM-6(1) stays with Firewall/Routing Configuration Drift Detection and Alerting. CA-8 is held by the Application focus area's Penetration Testing outcome. Security grouping is a construct rather than a control, and flow-log monitoring uses the existing SI-4 telemetry platform.
 
 **Deployment Type:**
 
@@ -518,7 +518,7 @@ Network Management and Segmentation establishes how the network is centrally gov
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries no independent control citation, since it validates the AC-4 and SC-7(5) enforcement and the macro boundaries. CA-8 stays with the Application domain's Penetration Testing outcome, so this is a repeatable confirmation that named segments stay unreachable. Record findings as rule and topology defects. It is Process at Level 2 and is not tagged Automate.
+**Supplemental Guidance:** This activity carries no independent control citation, since it validates the AC-4 and SC-7(5) enforcement and the macro boundaries. CA-8 stays with the Application focus area's Penetration Testing outcome, so this is a repeatable confirmation that named segments stay unreachable. Record findings as rule and topology defects. It is Process at Level 2 and is not tagged Automate.
 
 ### NE-1.6: IT/OT Zone and Conduit Segmentation (IEC 62443)
 
@@ -672,7 +672,7 @@ Network Management and Segmentation establishes how the network is centrally gov
 
 - **IA-3 (partial):** 802.1X Port-Based Authentication Deployment authenticates a device before it connects, with posture criteria from NAC Device Compliance/Posture Policy Definition and a fallback in OT and Legacy Device Network Admission. The base is cited because the EAP method is not fixed, so IA-3(1) is not guaranteed. OT/Legacy Device Identity Controls holds the rest, and the two are tracked jointly.
 - **SC-7(20) (partial):** claimed for Rogue Device Detection and Quarantine, which moves a device that fails authentication or posture checks into an isolated segment. That is the enhancement's dynamic isolation, and no other outcome claims it.
-- **Declined:** IA-3(1) is held by OT/Legacy Device Identity Controls for gateway-proxied device authentication. The SC-7 base is already held elsewhere in this domain. CM-8(3) gains no slice, since quarantine findings route into the existing discovery process as Unmanaged/Rogue Device Discovery does.
+- **Declined:** IA-3(1) is held by OT/Legacy Device Identity Controls for gateway-proxied device authentication. The SC-7 base is already held elsewhere in this focus area. CM-8(3) gains no slice, since quarantine findings route into the existing discovery process as Unmanaged/Rogue Device Discovery does.
 
 **Deployment Type:**
 
@@ -777,7 +777,7 @@ Network Management and Segmentation establishes how the network is centrally gov
 - **AC-18(1) (partial):** claimed for Wireless Network Authentication (WPA2/3-Enterprise), whose authentication and encryption are exactly the enhancement's mechanism. It is partial alongside the outcome's base and AC-18(3) claims.
 - **AC-18(3) (partial):** claimed for the policy activity's rule that components without a wireless use case carry no enabled radio. It is partial because the asset-class baselines from Baseline Configuration Standards apply the actual disable.
 - **SI-4(14) (full):** claimed for Rogue Access Point Detection, since the enhancement names a wireless intrusion detection system outright. No other outcome claims it, and no SI-4 base claim covers the radio-frequency environment.
-- **Declined:** AC-18(4) is answered by the Identity domain's privilege controls. AC-18(5) covers antenna siting and power, which belong to physical and facility security.
+- **Declined:** AC-18(4) is answered by the Identity focus area's privilege controls. AC-18(5) covers antenna siting and power, which belong to physical and facility security.
 
 **Deployment Type:**
 
@@ -864,7 +864,7 @@ Network Boundary Security is the layered perimeter between the segments Network 
 **NIST Control Mapping:**
 
 - **SC-7(4) (partial):** a private endpoint is the managed interface for an externally reached service, which Private Network Endpoint Deployment builds and Public Network Access Disablement makes the only path. Dedicated Private Circuit Connectivity covers the external telecommunication service, and Routing Protocol and Control Plane Protection covers the enhancement's control plane parts, such as route origin authorization. It is partial because exception review runs through the PPSM baseline, and Authorized Cloud Access Point Integration holds a further slice.
-- **Declined:** SC-8 is not claimed for routing-update authentication, since transmission protection is the Data domain's. Private Network Endpoint Monitoring uses the existing SI-4 telemetry platform rather than a new citation.
+- **Declined:** SC-8 is not claimed for routing-update authentication, since transmission protection is the Data focus area's. Private Network Endpoint Monitoring uses the existing SI-4 telemetry platform rather than a new citation.
 
 **Deployment Type:**
 
@@ -959,7 +959,7 @@ Network Boundary Security is the layered perimeter between the segments Network 
 
 **Time Estimation:** Long-term (6+ months)
 
-**Supplemental Guidance:** This activity carries the external-telecommunications-service dimension of the outcome's SC-7(4) (partial) mapping, since a dedicated circuit is that service and its termination is the managed interface. Cost is High because the circuit is billed as standing capacity, and the timeline is Long-term because of carrier lead times. A dedicated circuit is private but not encrypted, so the Data domain's transmission protection still applies.
+**Supplemental Guidance:** This activity carries the external-telecommunications-service dimension of the outcome's SC-7(4) (partial) mapping, since a dedicated circuit is that service and its termination is the managed interface. Cost is High because the circuit is billed as standing capacity, and the timeline is Long-term because of carrier lead times. A dedicated circuit is private but not encrypted, so the Data focus area's transmission protection still applies.
 
 #### NE-2.1.5: Routing Protocol and Control Plane Protection
 
@@ -988,7 +988,7 @@ Network Boundary Security is the layered perimeter between the segments Network 
 **NIST Control Mapping:**
 
 - **CA-9 (partial):** claimed for Service Virtual Network Deployments, which authorizes and documents each managed service's connection into the program's network as an internal connection. Internal Connection Review and Termination holds the rest, namely termination and periodic review.
-- **CM-7 (partial):** claimed at the base because Service Communication Configuration and Load Balancer and Edge Listener Configuration permit only the functions, ports, and protocols each service or listener needs. No enhancement fits this scoping better than the base. The Device and Infrastructure domain and Secure Remote Access hold other disjoint CM-7 slices.
+- **CM-7 (partial):** claimed at the base because Service Communication Configuration and Load Balancer and Edge Listener Configuration permit only the functions, ports, and protocols each service or listener needs. No enhancement fits this scoping better than the base. The Device and Infrastructure focus area and Secure Remote Access hold other disjoint CM-7 slices.
 - **Declined:** Neither CA-9 activity reaches CA-3, which the Manage pillar holds full. CA-9(1) is the provisioning-time gate Device and Infrastructure owns. SA-9(2) places a disclosure duty on the provider rather than the program. SC-7(11) belongs to Service Native Firewall Configurations, no SC-7 claim is made, and AC-4 and SC-7(5) stay with Network Micro Segmentation.
 
 **Deployment Type:**
@@ -1061,7 +1061,7 @@ Network Boundary Security is the layered perimeter between the segments Network 
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the request-path-edge dimension of the outcome's CM-7 (partial) mapping. It applies the Data domain's TLS standard at the listener without claiming SC-8. The listener's own surface is where a forgotten cleartext port or legacy protocol survives every inspection layer, so Web Application Firewall and Network Firewall do not cover it.
+**Supplemental Guidance:** This activity carries the request-path-edge dimension of the outcome's CM-7 (partial) mapping. It applies the Data focus area's TLS standard at the listener without claiming SC-8. The listener's own surface is where a forgotten cleartext port or legacy protocol survives every inspection layer, so Web Application Firewall and Network Firewall do not cover it.
 
 #### NE-2.2.4: Internal Connection Review and Termination
 
@@ -1461,11 +1461,11 @@ Network Boundary Security is the layered perimeter between the segments Network 
 **NIST Control Mapping:**
 
 - **SI-10 (partial):** a web application firewall checks the validity of request headers, query strings, cookies, and body at the network edge and rejects malicious or malformed inputs. Other slices are held by API Security Testing and others, split by lifecycle position and input class. The base is cited because SI-10(1) through SI-10(4) do not describe a WAF policy.
-- **SI-10(5) (partial):** carried by API Protection Policy and Schema Validation, which holds requests to the operations, parameters, types, and ranges the interface specification declares and refuses unregistered clients. Single Sign on (SSO) and three Artificial Intelligence domain outcomes hold other input-class slices.
-- **SI-10(6) (partial):** carried by WAF Policy Configurations and Custom Rules, whose OWASP core rule set and custom rules reject SQL injection, cross-site scripting, and other injection classes. The Application domain's API Security Testing holds the other slice.
+- **SI-10(5) (partial):** carried by API Protection Policy and Schema Validation, which holds requests to the operations, parameters, types, and ranges the interface specification declares and refuses unregistered clients. Single Sign on (SSO) and three Artificial Intelligence focus area outcomes hold other input-class slices.
+- **SI-10(6) (partial):** carried by WAF Policy Configurations and Custom Rules, whose OWASP core rule set and custom rules reject SQL injection, cross-site scripting, and other injection classes. The Application focus area's API Security Testing holds the other slice.
 - **SC-5 (partial):** claimed for Bot Management and Request Rate Limiting, which bounds unauthenticated automated clients that are abusive by rate rather than content, such as credential stuffing and scraping. DDoS Protection and API Abuse Protection hold the other two slices.
 - **CM-7(1) (partial):** claimed for API Gateway Runtime Policy Enforcement, which refuses to route any interface absent from the runtime inventory. Runtime API Inventory and Governance identifies those routes and decides their disposition, so the two are assessed as a pair. Insecure Services and Protocols holds a disjoint slice.
-- **Declined:** SC-5(2) and SC-5(3) belong to DDoS Protection. The SC-7 base is already held at three scopes in this domain, and SC-7(5) and SC-7(8) are held by Network Micro Segmentation and Network Firewall. SI-3 stays with the Device and Infrastructure domain's host anti-malware. WAF Service Selection and WAF Policy and Service Endpoint Associations only deploy and attach the mechanism.
+- **Declined:** SC-5(2) and SC-5(3) belong to DDoS Protection. The SC-7 base is already held at three scopes in this focus area, and SC-7(5) and SC-7(8) are held by Network Micro Segmentation and Network Firewall. SI-3 stays with the Device and Infrastructure focus area's host anti-malware. WAF Service Selection and WAF Policy and Service Endpoint Associations only deploy and attach the mechanism.
 
 **Deployment Type:**
 
@@ -1621,11 +1621,11 @@ Network Boundary Security is the layered perimeter between the segments Network 
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SI-10(5) (partial) mapping and is this outcome's one true allow-list, refusing anything the schema does not permit. An inaccurate schema is a defect for the Application domain's API outcomes to fix, not a reason to relax the policy. It also contributes to the SI-10 (partial) and SI-10(6) (partial) claims. Undocumented APIs are refused by API Gateway Runtime Policy Enforcement instead.
+**Supplemental Guidance:** This activity carries the outcome's SI-10(5) (partial) mapping and is this outcome's one true allow-list, refusing anything the schema does not permit. An inaccurate schema is a defect for the Application focus area's API outcomes to fix, not a reason to relax the policy. It also contributes to the SI-10 (partial) and SI-10(6) (partial) claims. Undocumented APIs are refused by API Gateway Runtime Policy Enforcement instead.
 
 #### NE-2.6.8: API Gateway Runtime Policy Enforcement
 
-**Description:** Admit only the routes recorded in the runtime interface inventory the Application domain's Runtime API Inventory and Governance maintains, apply each record's authentication, authorization, and rate-limiting policy to the traffic admitted, and refuse traffic to any route with no record.
+**Description:** Admit only the routes recorded in the runtime interface inventory the Application focus area's Runtime API Inventory and Governance maintains, apply each record's authentication, authorization, and rate-limiting policy to the traffic admitted, and refuse traffic to any route with no record.
 
 **Control Type:** Technical
 
@@ -1793,7 +1793,7 @@ Network Boundary Security is the layered perimeter between the segments Network 
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's AC-17(1) (partial) mapping as the general remote-session monitoring fabric the Identity domain's vendor-session monitoring defers to. It is tagged Automate and sits at Level 2, adding assurance over mandatory access mediation.
+**Supplemental Guidance:** This activity carries the outcome's AC-17(1) (partial) mapping as the general remote-session monitoring fabric the Identity focus area's vendor-session monitoring defers to. It is tagged Automate and sits at Level 2, adding assurance over mandatory access mediation.
 
 #### NE-2.7.7: Split Tunneling Prevention
 
@@ -1853,19 +1853,19 @@ Network Boundary Security is the layered perimeter between the segments Network 
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SC-10 (full) mapping. It closes abandoned VPN or management tunnels whose application session has ended, which neither on-demand disconnect nor the Identity domain's session termination covers.
+**Supplemental Guidance:** This activity carries the outcome's SC-10 (full) mapping. It closes abandoned VPN or management tunnels whose application session has ended, which neither on-demand disconnect nor the Identity focus area's session termination covers.
 
 ### NE-2.8: Telemetry, Tracking, and Command (TT&C) Link Security
 
-**Description:** Telemetry, Tracking, and Command (TT&C) Link Security protects the RF space data link between the ground segment and a fielded spacecraft, which is the one channel in a space vehicle program that reaches directly into a physical platform without crossing the terrestrial network boundaries the rest of this domain defends. Authenticate and encrypt the command uplink and the telemetry downlink under the CCSDS Space Data Link Security Protocol, so the spacecraft executes only commands from an authenticated ground segment and ground trusts its telemetry as genuinely sourced from its own vehicle. Additionally, monitor the link's own signal-quality indicators for the degradation pattern a jamming, spoofing, or interference event produces. This link is the boundary capability's command-and-control channel onto a cyber-physical platform beyond the reach of every other mechanism it builds, distinct from the ground segment's own IT access paths, which the sibling Secure Remote Access outcome already governs.
+**Description:** Telemetry, Tracking, and Command (TT&C) Link Security protects the RF space data link between the ground segment and a fielded spacecraft, which is the one channel in a space vehicle program that reaches directly into a physical platform without crossing the terrestrial network boundaries the rest of this focus area defends. Authenticate and encrypt the command uplink and the telemetry downlink under the CCSDS Space Data Link Security Protocol, so the spacecraft executes only commands from an authenticated ground segment and ground trusts its telemetry as genuinely sourced from its own vehicle. Additionally, monitor the link's own signal-quality indicators for the degradation pattern a jamming, spoofing, or interference event produces. This link is the boundary capability's command-and-control channel onto a cyber-physical platform beyond the reach of every other mechanism it builds, distinct from the ground segment's own IT access paths, which the sibling Secure Remote Access outcome already governs.
 
 **NIST Control Mapping:**
 
 - **IA-3(1) (partial):** claimed for Command Uplink Authentication and Encryption and Telemetry Downlink Authentication and Integrity Protection, since CCSDS SDLS cryptographically authenticates ground and spacecraft to each other before accepting frames. OT/Legacy Device Identity Controls holds the terrestrial slice, split by channel.
-- **SC-8 (partial), SC-8(1) (partial):** claimed for the uplink and downlink confidentiality and integrity that SDLS authenticated encryption provides. The Data domain's TLS Encryption Enforcement and Secure File Transfer and Management Protocols hold the other two slices, split by channel.
+- **SC-8 (partial), SC-8(1) (partial):** claimed for the uplink and downlink confidentiality and integrity that SDLS authenticated encryption provides. The Data focus area's TLS Encryption Enforcement and Secure File Transfer and Management Protocols hold the other two slices, split by channel.
 - **SC-5(3) (partial):** claimed for Link-Anomaly and Jamming-Indicator Monitoring and Alerting, which watches ground receiver signal-quality telemetry for jamming or spoofing patterns. DDoS Protection holds the network-layer slice. Physical anti-jam engineering belongs to the Program Protection Plan, and no SABER outcome performs it.
 - **SC-40 (partial):** the framework's only claim of the control. The uplink and downlink activities defeat imitative and spoofed signals, and Link-Anomaly and Jamming-Indicator Monitoring and Alerting detects interference. It is partial because spread spectrum and frequency hopping belong to the radio design.
-- **Declined:** the IA-3 base adds nothing beyond the enhancement. SC-8(2) is unneeded, since protection is re-established after an outage, and SC-8(3) and SC-8(4) are not implemented anywhere. SC-5(1), SC-5(2), and the SC-5 base do not fit RF interference, which SC-5(3) already covers. AC-17 stays with Secure Remote Access for ground segment operator access. SC-12, SC-13, and SC-28(3) belong to the Data domain's Cryptographic Management capability.
+- **Declined:** the IA-3 base adds nothing beyond the enhancement. SC-8(2) is unneeded, since protection is re-established after an outage, and SC-8(3) and SC-8(4) are not implemented anywhere. SC-5(1), SC-5(2), and the SC-5 base do not fit RF interference, which SC-5(3) already covers. AC-17 stays with Secure Remote Access for ground segment operator access. SC-12, SC-13, and SC-28(3) belong to the Data focus area's Cryptographic Management capability.
 
 **Deployment Type:**
 
@@ -1878,7 +1878,7 @@ Network Boundary Security is the layered perimeter between the segments Network 
 
 - **OT/ICS Device:** cited at the parent level, since a spacecraft bus and flight computer do not fit the Industrial Controller/SCADA sub-value.
 - **Network Infrastructure:** cited at the parent level, since no sub-value describes a ground station's space-data-link terminal.
-- **Cryptographic Hardware/HSM:** the onboard and ground-side hardware holding the SDLS key material, governed by the Data domain's Cryptographic Management capability.
+- **Cryptographic Hardware/HSM:** the onboard and ground-side hardware holding the SDLS key material, governed by the Data focus area's Cryptographic Management capability.
 
 **Security Impact:** High, because an unauthenticated command uplink is an uncompensated path to unauthorized control of a physical spacecraft. No other mechanism in this framework, or in the program's terrestrial security architecture, reaches the RF link to compensate for its absence.
 
@@ -2078,7 +2078,7 @@ Network Boundary Security is the layered perimeter between the segments Network 
 - **AC-4(17) (partial):** carried by that activity, binding each filter decision to the source and destination domains the request workflow validates, another partial slice of the filter.
 - **AC-4(26) (partial):** claimed for Transfer Audit Logging and Review, which records and audits filtering actions and results for cross-domain transfers.
 - **AC-4(31) (partial):** carried by the inspection activity, whose block, strip, and quarantine outcomes keep failed content out of the receiving domain, a partial slice of the filter. None of these claims reopens the AC-4 base or the AC-4(21) diode claim.
-- **Declined:** AC-4(14) is not claimed, since the accredited product's own filter definitions fix the format specifications. CDS Accreditation and Periodic Reassessment and CDS Product Selection and Baseline List Compliance carry no citation, since authorization evidence for the SC-46 mechanism belongs in the traceability artifact. SA-4 stays with the Manage pillar and the Application domain. CA-2(1) is assessment evidence rather than a design-intent control.
+- **Declined:** AC-4(14) is not claimed, since the accredited product's own filter definitions fix the format specifications. CDS Accreditation and Periodic Reassessment and CDS Product Selection and Baseline List Compliance carry no citation, since authorization evidence for the SC-46 mechanism belongs in the traceability artifact. SA-4 stays with the Manage pillar and the Application focus area. CA-2(1) is assessment evidence rather than a design-intent control.
 
 **Deployment Type:**
 
@@ -2156,7 +2156,7 @@ Network Boundary Security is the layered perimeter between the segments Network 
 
 #### NE-2.10.4: Content Inspection/Filtering Prior to Transfer
 
-**Description:** Inspect and filter each transfer's content against the domain's transfer policy, including format checks, dirty-word and classification-marking filters, and structure validation, for the uniquely identified and authenticated source and destination domain pair before release, and block, strip, or quarantine any content that fails a filter so that it never reaches the receiving domain.
+**Description:** Inspect and filter each transfer's content against the domain's transfer policy, including format checks, dirty-word and classification-marking filters, and structure validation, for the uniquely identified and authenticated source and destination domain pair before release, and block, strip, or quarantine any content that fails a filter so that it never reaches the receiving focus area.
 
 **Control Type:** Technical
 
@@ -2232,7 +2232,7 @@ Network Boundary Security is the layered perimeter between the segments Network 
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries no independent citation. The Data domain's Media Protection Policy and Procedures holds MP-5 and MP-8 for media handling and downgrading. DoD and intelligence community programs often call these agents data transfer agents and the procedure assured file transfer. Use the transfer log to find recurring flows that should move onto the accredited product. A downgrade that skips the second agent's review is a spillage, handled through the Response domain's spillage response.
+**Supplemental Guidance:** This activity carries no independent citation. The Data focus area's Media Protection Policy and Procedures holds MP-5 and MP-8 for media handling and downgrading. DoD and intelligence community programs often call these agents data transfer agents and the procedure assured file transfer. Use the transfer log to find recurring flows that should move onto the accredited product. A downgrade that skips the second agent's review is a spillage, handled through the Response focus area's spillage response.
 
 ### NE-2.11: Industrial Protocol Filtering (DPI)
 
@@ -2548,11 +2548,11 @@ Network Boundary Security is the layered perimeter between the segments Network 
 
 ## NE-3: Network Visibility
 
-Network Visibility supplies the telemetry and detection layer that watches what the rest of the Network and Environment domain permits, rather than deciding what crosses a boundary in the first place. It spans the central platform that collects and analyzes network telemetry across the estate and the posture view built on it. It also covers intrusion detection and prevention tuned to the traffic that Network Boundary Security's firewalls already inspect, as well as visibility and protection across the trusted, private, and threat-protected DNS tiers. Additionally, it includes native email messaging for programs that operate it in-boundary rather than inheriting it from enterprise IT, an outside-in view of the program's internet-facing exposure that no internal sensor can produce, and passive anomaly detection for the OT and legacy segments a network tap can observe but never touch. Essentially, where Network Management and Segmentation governs the topology and Network Boundary Security governs the perimeter, this capability is the sensing layer that feeds the Operate pillar's detection and response work with what is actually happening on the wire.
+Network Visibility supplies the telemetry and detection layer that watches what the rest of the Network and Environment focus area permits, rather than deciding what crosses a boundary in the first place. It spans the central platform that collects and analyzes network telemetry across the estate and the posture view built on it. It also covers intrusion detection and prevention tuned to the traffic that Network Boundary Security's firewalls already inspect, as well as visibility and protection across the trusted, private, and threat-protected DNS tiers. Additionally, it includes native email messaging for programs that operate it in-boundary rather than inheriting it from enterprise IT, an outside-in view of the program's internet-facing exposure that no internal sensor can produce, and passive anomaly detection for the OT and legacy segments a network tap can observe but never touch. Essentially, where Network Management and Segmentation governs the topology and Network Boundary Security governs the perimeter, this capability is the sensing layer that feeds the Operate pillar's detection and response work with what is actually happening on the wire.
 
 ### NE-3.1: Network Telemetry and Security Posture Visualization
 
-**Description:** Network Telemetry and Security Posture Visualization is the collection backbone this capability's other sensors report into, and the single view the resulting picture is read from. As a result, flow logs, device logs, and traffic metadata are gathered and analyzed centrally instead of sitting in per-device consoles, and segmentation coverage, firewall rule health, and denial-of-service and web application firewall alert status are presented together. Stand up the central telemetry and analytics platform across the network estate, and build the posture dashboard that renders what it and the domain's enforcement outcomes report. What is owned here is the monitoring capability and the view over it, not the detection analytics and response the Operate pillar performs on top of them.
+**Description:** Network Telemetry and Security Posture Visualization is the collection backbone this capability's other sensors report into, and the single view the resulting picture is read from. As a result, flow logs, device logs, and traffic metadata are gathered and analyzed centrally instead of sitting in per-device consoles, and segmentation coverage, firewall rule health, and denial-of-service and web application firewall alert status are presented together. Stand up the central telemetry and analytics platform across the network estate, and build the posture dashboard that renders what it and the focus area's enforcement outcomes report. What is owned here is the monitoring capability and the view over it, not the detection analytics and response the Operate pillar performs on top of them.
 
 **NIST Control Mapping:**
 
@@ -2568,7 +2568,7 @@ Network Visibility supplies the telemetry and detection layer that watches what 
 
 - **Network Telemetry/Monitoring Platform:** the central platform for flow logs, device logs, and traffic metadata, plus the posture dashboard built on it.
 
-**Security Impact:** Moderate, since the Detection domain's central log collection still receives network telemetry, and this outcome's added value is network-specific analysis and a unified posture view.
+**Security Impact:** Moderate, since the Detection focus area's central log collection still receives network telemetry, and this outcome's added value is network-specific analysis and a unified posture view.
 
 #### NE-3.1.1: Centralized Network Telemetry and Analytics Platform
 
@@ -2588,7 +2588,7 @@ Network Visibility supplies the telemetry and detection layer that watches what 
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity is where the outcome's SI-4 (partial) mapping lands, cited at the base because it establishes the monitoring capability itself. The Operate pillar's SIEM and Detection domain perform the analytics and response on top of it.
+**Supplemental Guidance:** This activity is where the outcome's SI-4 (partial) mapping lands, cited at the base because it establishes the monitoring capability itself. The Operate pillar's SIEM and Detection focus area perform the analytics and response on top of it.
 
 #### NE-3.1.2: Network Security Posture Dashboard
 
@@ -2618,7 +2618,7 @@ Network Visibility supplies the telemetry and detection layer that watches what 
 
 - **SI-4(1) (partial):** Cloud-Native Firewall Advanced Threat Protection Deployment connects each hub firewall's detection engine into the central telemetry platform, giving one correlated view. IDPS Signature Rules Selection and Signature Fine-Tuning configure its content. No other outcome claims SI-4(1), and Unpatchable/Legacy Asset Compensating Controls inherits this apparatus for virtual patching.
 - **SI-4(7) (partial):** claimed for IDPS Mode Configuration, since deny mode drops a malicious session and reports it automatically. Endpoint Detection holds the disjoint host-process slice.
-- **Declined:** SI-4(13) belongs to OT/Legacy Passive Monitoring's baseline profiling. No SC-7 claim is made, since the tier rides the existing hub firewall at the SC-7(3) access point. SI-3 stays with the Device and Infrastructure domain's host anti-malware.
+- **Declined:** SI-4(13) belongs to OT/Legacy Passive Monitoring's baseline profiling. No SC-7 claim is made, since the tier rides the existing hub firewall at the SC-7(3) access point. SI-3 stays with the Device and Infrastructure focus area's host anti-malware.
 
 **Deployment Type:**
 
@@ -2743,7 +2743,7 @@ Network Visibility supplies the telemetry and detection layer that watches what 
 - **SC-20 (partial):** claimed for Managed DNS Hosted Domains, which returns signed authoritative data and publishes delegation-signer records for the chain of trust. The base is cited because SC-20(2) covers internal queries, which Private DNS Service holds.
 - **SC-21 (partial):** claimed for Secure DNS Deployment Guidelines, which has the resolver verify origin and integrity on responses. SC-21(1) was withdrawn into the base, and it is partial alongside the sibling SC-20 and SC-22 claims.
 - **SC-22 (partial):** claimed for Managed DNS Service Selection, which provisions resolution redundantly and separates authoritative from recursive roles. SC-22 has no enhancements, and Custom DNS for Restricted Resolution holds the enclave slice.
-- **Declined:** Managed DNS Firewall Rules opens no control, since DNS Advanced Protection owns malicious-domain blocking and Network Firewall holds SC-7(8). SI-4 is left to DNS Advanced Protection, the IDPS SI-4(1) view, and the Operate pillar. SC-8 is the Data domain's, and Insecure Services and Protocols finds remaining cleartext resolution.
+- **Declined:** Managed DNS Firewall Rules opens no control, since DNS Advanced Protection owns malicious-domain blocking and Network Firewall holds SC-7(8). SI-4 is left to DNS Advanced Protection, the IDPS SI-4(1) view, and the Operate pillar. SC-8 is the Data focus area's, and Insecure Services and Protocols finds remaining cleartext resolution.
 
 **Deployment Type:**
 
@@ -2780,7 +2780,7 @@ Network Visibility supplies the telemetry and detection layer that watches what 
 
 #### NE-3.3.2: Managed DNS Firewall Rules
 
-**Description:** Author the DNS firewall rule set that decides which domains the resolver will answer for, permitting the destinations the mission requires, denying the domain categories and named destinations program policy prohibits, and logging every allow and deny decision for review.
+**Description:** Author the DNS firewall rule set that decides which focus areas the resolver will answer for, permitting the destinations the mission requires, denying the domain categories and named destinations program policy prohibits, and logging every allow and deny decision for review.
 
 **Control Type:** Technical
 
@@ -2800,7 +2800,7 @@ Network Visibility supplies the telemetry and detection layer that watches what 
 
 #### NE-3.3.3: Managed DNS Hosted Domains
 
-**Description:** Host the domains the program owns as authoritative zones on the managed service, sign each zone so its responses carry data origin authentication and integrity verification artifacts, and publish the delegation-signer records that let a resolver verify the chain of trust from the parent domain into any child zone.
+**Description:** Host the focus areas the program owns as authoritative zones on the managed service, sign each zone so its responses carry data origin authentication and integrity verification artifacts, and publish the delegation-signer records that let a resolver verify the chain of trust from the parent focus area into any child zone.
 
 **Control Type:** Technical
 
@@ -2836,7 +2836,7 @@ Network Visibility supplies the telemetry and detection layer that watches what 
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SC-21 (partial) mapping through resolver validation of authoritative responses. Encrypted transport is the Data domain's, not an SC-8 claim here. The bypass prohibition keeps hosts from sidestepping the SC-20 and SC-22 posture through an unapproved resolver.
+**Supplemental Guidance:** This activity carries the outcome's SC-21 (partial) mapping through resolver validation of authoritative responses. Encrypted transport is the Data focus area's, not an SC-8 claim here. The bypass prohibition keeps hosts from sidestepping the SC-20 and SC-22 posture through an unapproved resolver.
 
 ### NE-3.4: Private DNS Service
 
@@ -2982,7 +2982,7 @@ Network Visibility supplies the telemetry and detection layer that watches what 
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SI-4(18) (partial) mapping, treating the resolver as the interior point and DNS tunneling as the covert channel. It is tagged Automate because query analysis at volume needs tools. Detections go to the Centralized Network Telemetry and Analytics Platform for Operate pillar triage. Suppress noisy detections for content delivery or telemetry services to the specific parent domain only.
+**Supplemental Guidance:** This activity carries the outcome's SI-4(18) (partial) mapping, treating the resolver as the interior point and DNS tunneling as the covert channel. It is tagged Automate because query analysis at volume needs tools. Detections go to the Centralized Network Telemetry and Analytics Platform for Operate pillar triage. Suppress noisy detections for content delivery or telemetry services to the specific parent focus area only.
 
 #### NE-3.5.3: Dangling DNS Records Detection
 
@@ -3025,7 +3025,7 @@ Network Visibility supplies the telemetry and detection layer that watches what 
 - **Self-Hosted Third-Party Application (COTS):** the mail transfer agent and mailbox store, the closest fit since no messaging-service sub-value exists.
 - **Virtual Desktop Infrastructure (VDI):** the client tier through which the distributed team reaches the service.
 
-**Security Impact:** Moderate, because host-based Malicious Code Protection still catches attachment-borne malware on execution, the Data domain's DLP still watches the egress path, and Identity's authentication controls still bound the blast radius of a phished credential. The gap this outcome closes is real once a program takes on running its own mail service, but it is not the sole layer standing between a phishing email and compromise.
+**Security Impact:** Moderate, because host-based Malicious Code Protection still catches attachment-borne malware on execution, the Data focus area's DLP still watches the egress path, and Identity's authentication controls still bound the blast radius of a phished credential. The gap this outcome closes is real once a program takes on running its own mail service, but it is not the sole layer standing between a phishing email and compromise.
 
 #### NE-3.6.1: Email Platform Selection and Deployment
 
@@ -3065,7 +3065,7 @@ Network Visibility supplies the telemetry and detection layer that watches what 
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity is not claimed under SC-8, since the Data domain's TLS Encryption Enforcement holds that control and this activity applies its standard to mail transport. It is Level 1 because unencrypted transport exposes message content and credentials.
+**Supplemental Guidance:** This activity is not claimed under SC-8, since the Data focus area's TLS Encryption Enforcement holds that control and this activity applies its standard to mail transport. It is Level 1 because unencrypted transport exposes message content and credentials.
 
 #### NE-3.6.3: Internal Sender Authentication (DKIM/SPF/DMARC)
 
@@ -3146,7 +3146,7 @@ Network Visibility supplies the telemetry and detection layer that watches what 
 **Affected Components:**
 
 - **Compute, Storage/Database, Application/API:** the internet-facing hosts, storage, and services an uncredentialed observer can enumerate, including shadow resources.
-- **Network Infrastructure:** the domains, address ranges, and edge devices attributed to the program and reconciled against the inventory.
+- **Network Infrastructure:** the focus areas, address ranges, and edge devices attributed to the program and reconciled against the inventory.
 - **Identity Platform:** the accounts and credentials monitored in breach, paste, and public repository sources.
 
 **Security Impact:** High, because an asset the program does not know is internet-facing receives none of its other controls by definition. It sits outside the patching schedule, the baseline, the monitoring, and the boundary, so it lacks precisely the compensating coverage that would ordinarily soften a discovery gap.
@@ -3209,7 +3209,7 @@ Network Visibility supplies the telemetry and detection layer that watches what 
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's AU-13 (partial) and AU-13(1) (partial) mappings. It is the external counterpart to Secrets Exposure Monitoring, which watches internal surfaces. Remediation runs through the Identity domain's account controls and Secrets and Credentials Protection, so no IA-5 claim is opened. Recurring cost is Moderate because this is usually a subscription service.
+**Supplemental Guidance:** This activity carries the outcome's AU-13 (partial) and AU-13(1) (partial) mappings. It is the external counterpart to Secrets Exposure Monitoring, which watches internal surfaces. Remediation runs through the Identity focus area's account controls and Secrets and Credentials Protection, so no IA-5 claim is opened. Recurring cost is Moderate because this is usually a subscription service.
 
 #### NE-3.7.4: Exposure Finding Remediation Tracking
 

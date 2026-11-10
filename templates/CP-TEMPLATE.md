@@ -1,14 +1,14 @@
 # Contingency Plan (CP) — Template
 
-> **How to use this template.** This is a fill-in scaffold for producing a program's Contingency Plan under the SABER (`RC-4.1`, in [10-saber-recovery.md](../framework/10-saber-recovery.md)), where it is the Recovery domain's governing plan-type deliverable. Replace every `[bracketed]` placeholder, and delete the guidance callouts once a section is populated.
+> **How to use this template.** This is a fill-in scaffold for producing a program's Contingency Plan under the SABER (`RC-4.1`, in [10-saber-recovery.md](../framework/10-saber-recovery.md)), where it is the Recovery focus area's governing plan-type deliverable. Replace every `[bracketed]` placeholder, and delete the guidance callouts once a section is populated.
 >
-> **Why this template isn't organized like the SABER outline.** 12 activities from the Recovery domain, plus one from the Risk domain, route into the CP. That is the right unit for tracing NIST control coverage, but the wrong unit for a document a person reads. Thus, this template groups them by subject into **7 thematic sections** instead of by the SABER capability that produced them. The one cross-domain item is the essential-functions determination, which comes from the Risk domain's business impact analysis because that domain has no plan of its own to hold it. Unlike the IRP, none of the 13 items here is reference data a system consults rather than policy a person reads. Every one is a genuine decision, roster, or procedure, so this template has no appendix. Every section still names the SABER activity IDs it traces to.
+> **Why this template isn't organized like the SABER outline.** 12 activities from the Recovery focus area, plus one from the Risk focus area, route into the CP. That is the right unit for tracing NIST control coverage, but the wrong unit for a document a person reads. Thus, this template groups them by subject into **7 thematic sections** instead of by the SABER capability that produced them. The one item from another focus area is the essential-functions determination, which comes from the Risk focus area's business impact analysis because that focus area has no plan of its own to hold it. Unlike the IRP, none of the 13 items here is reference data a system consults rather than policy a person reads. Every one is a genuine decision, roster, or procedure, so this template has no appendix. Every section still names the SABER activity IDs it traces to.
 >
 > **What this document is, and is not:**
-> - **Not the Incident Response Plan (IRP).** The two divide by subject, not by phase. This plan governs restoration of the mission after a disruption, such as essential functions, RTOs/RPOs, backups, and alternate sites. The IRP (Response domain), on the other hand, governs the program's response to an adversary, such as team structure, classification, containment, and reporting. An incident response exercise rehearses the handoff between the two rather than merging them.
-> - **Not the Business Impact Analysis (BIA).** The Risk domain's BIA, not this plan, makes the essential-functions and criticality-tier determination behind Section 1 below. This document consumes that determination and builds the coverage baseline, objectives, and restoration priorities on top of it without re-deriving it.
+> - **Not the Incident Response Plan (IRP).** The two divide by subject, not by phase. This plan governs restoration of the mission after a disruption, such as essential functions, RTOs/RPOs, backups, and alternate sites. The IRP (Response focus area), on the other hand, governs the program's response to an adversary, such as team structure, classification, containment, and reporting. An incident response exercise rehearses the handoff between the two rather than merging them.
+> - **Not the Business Impact Analysis (BIA).** The Risk focus area's BIA, not this plan, makes the essential-functions and criticality-tier determination behind Section 1 below. This document consumes that determination and builds the coverage baseline, objectives, and restoration priorities on top of it without re-deriving it.
 > - **Not the Security Implementation Plan.** This plan states the determination itself, such as the RTO/RPO for each tier, which site is contracted as the alternate, and who is on the recovery roster. It does not name the backup platform, replication product, or DR orchestration tool that implements it, since tool and product selection belongs in the Security Implementation Plan.
-> - **Not the SSP.** The SSP's Recovery domain outcome narratives point here for specifics rather than restating them. This document is where those specifics live, so keep them precise and in one place.
+> - **Not the SSP.** The SSP's Recovery focus area outcome narratives point here for specifics rather than restating them. This document is where those specifics live, so keep them precise and in one place.
 > - **Not the SCTM.** No control-by-control classification (System-Specific/Hybrid/Inherited) belongs here, since that is the SCTM's own field (`GV-5.9.1`).
 >
 > **This document's own NIST Control Mapping:** `CP-1 (partial)`, `CP-2 (full)` (`RC-4.1`). CP-2 is claimed full rather than partial, which makes it the exception among the framework's plan-type outcomes. The AMP, KMP, DMP, VPMP, ASP, and AISP each operationalize one slice of a policy control written far more broadly than the plan itself, while CP-2's own subject is the contingency plan. The CP is the third and last plan-type document in the framework grounded this way, alongside the CMP (`CM-9`, full) and the IRP (`IR-8`, full). Each of the three stays a separate document for that reason, not because of a folding choice the SABER made on its own.
@@ -22,9 +22,9 @@
 | Program / System Name | `[program name]` |
 | CP Version | `[e.g., 1.0]` |
 | Date | `[YYYY-MM-DD]` |
-| Prepared By | `[Recovery domain ISSE / PMO ISSE, with the backup platform lead, the disaster recovery coordinator, and the mission owners for the systems in scope]` |
+| Prepared By | `[Recovery focus area ISSE / PMO ISSE, with the backup platform lead, the disaster recovery coordinator, and the mission owners for the systems in scope]` |
 | Approved By | `[the accountable authority per RC-4.1.2, see Approval, below]` |
-| Source SADD Version | `[the SADD version whose Recovery domain outcomes this plan operationalizes, where the program maintains a SADD]` |
+| Source SADD Version | `[the SADD version whose Recovery focus area outcomes this plan operationalizes, where the program maintains a SADD]` |
 | Classification / Handling | `[marking]` |
 
 ### Version History
@@ -33,13 +33,13 @@
 |---|---|---|---|
 | 0.1 | `[date]` | `[name]` | Initial draft |
 
-> Review at least annually, although the triggers that actually drive revision are event-driven, as Periodic Review and Revision below describes. This is a One-Time issuance (`RC-4.1.1`) that Periodic Review and Revision (`RC-4.1.3`) keeps current afterward, not a document rewritten from scratch each cycle. Author this plan only after the Risk domain's business impact analysis has run. A CP written before the program knows which functions are actually essential documents an assumed criticality rather than the real one.
+> Review at least annually, although the triggers that actually drive revision are event-driven, as Periodic Review and Revision below describes. This is a One-Time issuance (`RC-4.1.1`) that Periodic Review and Revision (`RC-4.1.3`) keeps current afterward, not a document rewritten from scratch each cycle. Author this plan only after the Risk focus area's business impact analysis has run. A CP written before the program knows which functions are actually essential documents an assumed criticality rather than the real one.
 
 ---
 
 ## Purpose and Scope
 
-`[One paragraph: this CP gives [program name] a single governing document, so every outcome across the program that records a figure, a schedule, or a procedure "in the CP" has one referenceable source. It consolidates the determinations produced across the Recovery domain. These include the essential functions and critical assets the business impact analysis identified, the contingency roster and contact information, and the recovery objectives and restoration priorities per tier. They also include the backup policy, retention, and geographic protection arrangements, and the tested restoration procedures and manual fallbacks with the conditions that trigger them. Finally, they include the alternate site and telecommunications arrangements and the coordination and information-sharing procedures.]`
+`[One paragraph: this CP gives [program name] a single governing document, so every outcome across the program that records a figure, a schedule, or a procedure "in the CP" has one referenceable source. It consolidates the determinations produced across the Recovery focus area. These include the essential functions and critical assets the business impact analysis identified, the contingency roster and contact information, and the recovery objectives and restoration priorities per tier. They also include the backup policy, retention, and geographic protection arrangements, and the tested restoration procedures and manual fallbacks with the conditions that trigger them. Finally, they include the alternate site and telecommunications arrangements and the coordination and information-sharing procedures.]`
 
 ---
 
@@ -105,7 +105,7 @@
 
 **Approved By:** `[name and role of the accountable authority]`
 
-**Circulated To:** `[contingency personnel and organizational elements the plan names, the alternate site operator, the telecommunications provider, the plant operations authority for any control-system segment, and stakeholders across the domain's contributing capabilities]`
+**Circulated To:** `[contingency personnel and organizational elements the plan names, the alternate site operator, the telecommunications provider, the plant operations authority for any control-system segment, and stakeholders across the focus area's contributing capabilities]`
 
 **Approval Date:** `[date]`
 

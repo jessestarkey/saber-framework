@@ -8,10 +8,10 @@ This is a documentation-only repository with no application code. Its only build
 
 ## Contents
 
-- `framework/`: the SABER itself, a self-contained Quarto book project. Its chapters are `index.md` and `01-saber-intro.md` through `14-saber-conclusion.md`, in reading order, beside the project's `_quarto.yml`, `saber-reference-doc.docx`, and `_extensions/`. The introduction covers the framework's purpose, its relationship to RMF, the POMAV model, and the control mapping and metadata methodologies. Files `02` through `13` are the twelve domains: Identity, Device and Infrastructure, Network and Environment, Application, Artificial Intelligence, and Data under Protect, Detection, Response, and Recovery under Operate, and Governance, Risk, and Compliance under Manage.
+- `framework/`: the SABER itself, a self-contained Quarto book project. Its chapters are `index.md` and `01-saber-intro.md` through `14-saber-conclusion.md`, in reading order, beside the project's `_quarto.yml`, `saber-reference-doc.docx`, and `_extensions/`. The introduction covers the framework's purpose, its relationship to RMF, the POMAV model, and the control mapping and metadata methodologies. Files `02` through `13` are the twelve focus areas: Identity, Device and Infrastructure, Network and Environment, Application, Artificial Intelligence, and Data under Protect, Detection, Response, and Recovery under Operate, and Governance, Risk, and Compliance under Manage.
 - `templates/`: fill-in templates for the plan-type deliverables and authorization documents the framework names (SADD, CCSD, SSP, Security Implementation Plan, SIA record, and each governing plan such as the AMP, CMP, KMP, IRP, and CP). Each template traces its sections to the SABER outcome and activity IDs it implements.
 - `SABER-ARTIFACT-INVENTORY.md`: an author-facing inventory of every concrete artifact the framework names, used to build the templates. It is not part of the rendered book.
-- `SABER-Framework-Overview.pptx`: a companion slide deck of about 30 minutes that surveys the framework, from its RMF relationship and POMAV model through the domains, methodologies, worked examples, and references.
+- `SABER-Framework-Overview.pptx`: a companion slide deck of about 30 minutes that surveys the framework, from its RMF relationship and POMAV model through the focus areas, methodologies, worked examples, and references.
 
 `CLAUDE.md` documents the repository's structure and editing conventions in full.
 

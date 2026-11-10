@@ -54,7 +54,7 @@
 
 *Traces to `GV-5.4.1`.*
 
-> Completeness is the whole difficulty, though the types that go missing are predictable. They include the security telemetry and audit records the system generates about itself, backup and archive copies held under a different retention rule, and information the system only transits for another party. In a program with an AI/ML or OT/ICS estate, they also include training corpora and process and telemetry data. Where mission data does not map cleanly to a catalog type, record the closest match and the deviation rather than inventing a type. The Data domain's Data Discovery, Labeling, and Classification (`DA-1.1`) is the check on this list, not its source, so a discovery result with no row here is a finding.
+> Completeness is the whole difficulty, though the types that go missing are predictable. They include the security telemetry and audit records the system generates about itself, backup and archive copies held under a different retention rule, and information the system only transits for another party. In a program with an AI/ML or OT/ICS estate, they also include training corpora and process and telemetry data. Where mission data does not map cleanly to a catalog type, record the closest match and the deviation rather than inventing a type. The Data focus area's Data Discovery, Labeling, and Classification (`DA-1.1`) is the check on this list, not its source, so a discovery result with no row here is a finding.
 
 | # | Information Type | NIST SP 800-60 / CNSSI 1253 Identifier | Source | Owner | Where Held Inside the Boundary | Notes |
 |---|---|---|---|---|---|---|

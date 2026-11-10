@@ -6,7 +6,7 @@
 
 The Security Architecture & Baseline Engineering Reference (SABER) is a security architecture and design framework for DoW programs operating in Impact Level 5 (IL5), Impact Level 6 (IL6), and higher classification environments. It exists to close a recurring gap in the security engineering lifecycle, namely the distance between what a program is required to do and how that requirement becomes a buildable architecture. A program's authorization framework tells it which outcomes it must achieve and which evidence it must produce to show an acceptable security posture. However, it does not tell a Program Management Office Information System Security Engineer (PMO ISSE) how to architect a zero trust identity platform, how to protect an AI training pipeline from data poisoning, or how to phase a supply chain risk capability into an issue tracker. That translation, from tailored requirement to implementable architecture, is the PMO ISSE's work, and the SABER is the instrument for it.
 
-Calling the SABER a framework rather than a guide is a deliberate choice. A guide is advisory, and since teams can adopt or ignore its suggestions, two programs following the same guide can still produce very different architectures. A framework, on the other hand, sets a fixed hierarchy, a consistent vocabulary, and a set of conventions that hold across every pillar and domain. As a result, two PMO ISSEs applying the SABER to two different programs will produce architectures of recognizably the same shape, even when their technology stacks differ. This matters most in DoW programs, where security decisions are inherited, audited, handed between contractors, and reassessed throughout a program's life. Ultimately, the SABER performs the work of turning a control-centric requirement set into an architecture once, so that each program inheriting the same requirements does not have to repeat it.
+Calling the SABER a framework rather than a guide is a deliberate choice. A guide is advisory, and since teams can adopt or ignore its suggestions, two programs following the same guide can still produce very different architectures. A framework, on the other hand, sets a fixed hierarchy, a consistent vocabulary, and a set of conventions that hold across every pillar and focus area. As a result, two PMO ISSEs applying the SABER to two different programs will produce architectures of recognizably the same shape, even when their technology stacks differ. This matters most in DoW programs, where security decisions are inherited, audited, handed between contractors, and reassessed throughout a program's life. Ultimately, the SABER performs the work of turning a control-centric requirement set into an architecture once, so that each program inheriting the same requirements does not have to repeat it.
 
 ### Scope
 
@@ -16,13 +16,13 @@ Two boundaries define what the SABER is not. First, it is **not** the requiremen
 
 Second, the SABER is not the Security Implementation Plan. It names no tools, vendors, or products, and it instead describes each control by what it does, such as "secrets vault access policy configuration," rather than by the commercial product that implements it. Tool and product selection, environment-specific tailoring, sequencing, and rollout planning all happen downstream in the Security Implementation Plan. Thus, a program can change cloud providers, replace its SIEM, or migrate its secrets management platform without having to rewrite its architecture.
 
-Personnel and physical security also fall outside the SABER's scope. This includes facility access, SCIF construction and accreditation, TEMPEST and emanations review, environmental controls, background investigation and clearance management, and the insider threat program. These control families belong to the program's personnel and physical security authority, which is the Program Security Officer (PSO) under JSIG, the Special Security Officer (SSO) for sensitive compartmented information, or the equivalent under the program's authorization framework. The SABER refers to this role as the PSO throughout, and its scope is distinct from the information system security scope of the Information System Security Manager (ISSM) and ISSE that the SABER covers. Having said that, the SABER does build the technical layer those programs rely on, such as user activity monitoring and behavior analytics in the Detection domain and the identity integration of physical access control. The programs themselves, however, stay with the PSO. Essentially, this exclusion is a boundary rather than a gap. It keeps the SABER focused on the technical and process controls a PMO ISSE is positioned to design, and it avoids duplicating a discipline that already has its own owner, lifecycle, and evidence requirements.
+Personnel and physical security also fall outside the SABER's scope. This includes facility access, SCIF construction and accreditation, TEMPEST and emanations review, environmental controls, background investigation and clearance management, and the insider threat program. These control families belong to the program's personnel and physical security authority, which is the Program Security Officer (PSO) under JSIG, the Special Security Officer (SSO) for sensitive compartmented information, or the equivalent under the program's authorization framework. The SABER refers to this role as the PSO throughout, and its scope is distinct from the information system security scope of the Information System Security Manager (ISSM) and ISSE that the SABER covers. Having said that, the SABER does build the technical layer those programs rely on, such as user activity monitoring and behavior analytics in the Detection focus area and the identity integration of physical access control. The programs themselves, however, stay with the PSO. Essentially, this exclusion is a boundary rather than a gap. It keeps the SABER focused on the technical and process controls a PMO ISSE is positioned to design, and it avoids duplicating a discipline that already has its own owner, lifecycle, and evidence requirements.
 
 The SABER maps explicitly to NIST SP 800-53 Revision 5, and every control it cites uses a Rev 5 identifier. However, some of the authorization frameworks it serves, JSIG among them, were written against Revision 4, so a program's baseline or overlay may name a control that Rev 5 withdrew, renumbered, or moved to another family. The SABER does not carry Rev 4 identifiers alongside its own. Instead, the program's separately maintained requirements traceability artifact records how each Rev 4 requirement reconciles with the Rev 5 control the SABER cites.
 
 ### Audience
 
-The SABER's primary audience is the PMO ISSE, who maps the framework's pillars, domains, and leaf outcomes against the program's requirements as approved by its Authorizing Official (AO). The result is the program's Security Architecture and Design Document (SADD). The PMO ISSE then works with performer engineers, the individuals and teams who actually build the program's systems, to carry the SADD forward. Performer engineers are therefore the framework's secondary, downstream audience, since they work from the SADD alongside the PMO ISSE rather than producing it themselves.
+The SABER's primary audience is the PMO ISSE, who maps the framework's pillars, focus areas, and leaf outcomes against the program's requirements as approved by its Authorizing Official (AO). The result is the program's Security Architecture and Design Document (SADD). The PMO ISSE then works with performer engineers, the individuals and teams who actually build the program's systems, to carry the SADD forward. Performer engineers are therefore the framework's secondary, downstream audience, since they work from the SADD alongside the PMO ISSE rather than producing it themselves.
 
 The SADD becomes the Security Implementation Plan once the PMO ISSE and performer engineers finalize the decisions it defers. These decisions include the tools, cloud services, or on-premises products that implement each outcome, the environment-specific tailoring, and the order in which the work rolls out. The Security Implementation Plan is its own artifact, separate from both the SABER and the SADD. Once it is finalized, its outcomes are imported into an issue tracker as stories and their activities as each story's tasks, and the populated metadata fields carry across as labels or custom fields rather than staying embedded in prose.
 
@@ -48,13 +48,13 @@ Step 2.5 is drawn with a dashed border because RMF does not name it, which refle
 
 In RMF, Step 2 selects the security controls for a system and tailors them to its categorization. The document that governs this step depends on the program. DoD systems follow DoD RMF under DoDI 8510.01, with the DoD Cloud Computing Security Requirements Guide adding impact-level requirements for cloud-hosted systems at IL5 and IL6, while special access programs follow JSIG and intelligence community systems follow ICD 503. In every case, the PMO ISSE drafts the program's Categorization and Control Selection Document (CCSD), which records the information types the system holds, their provisional impact values, and the proposed control selection and tailoring. The Security Control Assessor (SCA) then reviews the draft, and the AO approves it. The approved CCSD is the requirement set the PMO ISSE translates into the program's SADD using the SABER.
 
-This approval carries real consequences. The same NIST SP 800-53 control catalog, categorized and tailored under CNSSI 1253, yields different baselines depending on the system's categorization, its applicable overlays, its cloud impact level, and the AO's risk-acceptance decisions. For this reason, the SABER does not assume a single fixed baseline, and its pillar and domain structure holds without modification regardless of how a program's tailoring lands. Instead, the Control Mapping Methodology described later absorbs that variability by mapping each AO-approved control set onto the SABER's leaf outcomes.
+This approval carries real consequences. The same NIST SP 800-53 control catalog, categorized and tailored under CNSSI 1253, yields different baselines depending on the system's categorization, its applicable overlays, its cloud impact level, and the AO's risk-acceptance decisions. For this reason, the SABER does not assume a single fixed baseline, and its pillar and focus area structure holds without modification regardless of how a program's tailoring lands. Instead, the Control Mapping Methodology described later absorbs that variability by mapping each AO-approved control set onto the SABER's leaf outcomes.
 
 ### The Missing RMF Step 2.5: Design
 
 RMF moves directly from Step 2, which selects and tailors the controls, to Step 3, which implements them, with no official step in between. Yet a tailored control set is not a design. Someone still has to group related controls into coherent subsystems, decide what a reasonable architecture looks like across cloud, on-premises, and cyber-physical environments, and determine how disciplines that no single control family owns, such as automation and posture visualization, get built in. When this design work is skipped, controls tend to be implemented reactively and component by component, with no one having reasoned about how they interact as a system. Security is then assembled after the fact rather than designed in from the outset.
 
-The SABER exists to fill exactly that gap. It is the missing Step 2.5, the place where a tailored requirement set becomes the program's SADD before any tool is chosen or any control is stood up. Here, the PMO ISSE applies the SABER against the AO-approved CCSD and produces the SADD, a structured hierarchy of pillars, domains, and concrete deliverables that together satisfy the tailored requirement set. This is the single most important structural fact about the SABER, since it defines what the framework is responsible for: the design that sits between selected requirements and their implementation, and nothing more.
+The SABER exists to fill exactly that gap. It is the missing Step 2.5, the place where a tailored requirement set becomes the program's SADD before any tool is chosen or any control is stood up. Here, the PMO ISSE applies the SABER against the AO-approved CCSD and produces the SADD, a structured hierarchy of pillars, focus areas, and concrete deliverables that together satisfy the tailored requirement set. This is the single most important structural fact about the SABER, since it defines what the framework is responsible for: the design that sits between selected requirements and their implementation, and nothing more.
 
 ### RMF Step 3: Implement
 
@@ -66,11 +66,11 @@ Each of the three stages is authored, maintained, and versioned independently, a
 
 ## The POMAV Model
 
-This document is organized around **POMAV**, the SABER's operational implementation model. The SABER is the governing framework document, which names the pillars and domains and holds them together under a common philosophy. POMAV, in turn, realizes that framework as a concrete hierarchy of domains, capabilities, outcomes, and activities that a PMO ISSE can apply to produce a program's SADD. One defines the shape and intent while the other does the governing, much as a constitution establishes a government that then governs. This split mirrors the NIST Cybersecurity Framework, where the framework document states the outcomes and the core functions carry them out.
+This document is organized around **POMAV**, the SABER's operational implementation model. The SABER is the governing framework document, which names the pillars and focus areas and holds them together under a common philosophy. POMAV, in turn, realizes that framework as a concrete hierarchy of focus areas, capabilities, outcomes, and activities that a PMO ISSE can apply to produce a program's SADD. One defines the shape and intent while the other does the governing, much as a constitution establishes a government that then governs. This split mirrors the NIST Cybersecurity Framework, where the framework document states the outcomes and the core functions carry them out.
 
 ### Why POMAV
 
-POMAV consists of five elements, namely three foundational pillars and two cross-cutting disciplines. All five are named as verbs, Protect, Operate, Manage, Automate, and Visualize, rather than as nouns. The verb form keeps the model action-oriented, so a PMO ISSE or performer engineer who reads "Protect" or "Automate" understands it as something to do rather than a category to file work under. Additionally, the verb form lets POMAV read coherently at every level of the hierarchy, since a pillar is a verb and the domains beneath it describe how that verb is carried out across a lifecycle.
+POMAV consists of five elements, namely three foundational pillars and two cross-cutting disciplines. All five are named as verbs, Protect, Operate, Manage, Automate, and Visualize, rather than as nouns. The verb form keeps the model action-oriented, so a PMO ISSE or performer engineer who reads "Protect" or "Automate" understands it as something to do rather than a category to file work under. Additionally, the verb form lets POMAV read coherently at every level of the hierarchy, since a pillar is a verb and the focus areas beneath it describe how that verb is carried out across a lifecycle.
 
 The three-plus-two structure follows from the fact that not every security function fits into a single pillar. Protect, Operate, and Manage are foundational because each maps to a distinct phase of a security program: building defenses, running real-time defensive operations, and governing the program that does both. Automate and Visualize, on the other hand, are not phases but engineering disciplines that apply to all three pillars at once. Placing either one inside a single pillar would wrongly imply that automation matters more to Manage than to Protect or Operate. For example, a CI/CD pipeline's automated SAST gate (Protect/Application) and a SOAR playbook's automated containment action (Operate/Response) are equally genuine instances of the same engineering discipline.
 
@@ -80,21 +80,21 @@ Each foundational pillar breaks down into a fixed five-level hierarchy that carr
 %%| label: fig-pomav-hierarchy
 %%| caption: Figure 1-2: POMAV Hierarchy
 flowchart TD
-    Pillar["Pillar<br/>(Protect / Operate / Manage)"] --> Domain
-    Domain --> Capability
+    Pillar["Pillar<br/>(Protect / Operate / Manage)"] --> FocusArea["Focus Area"]
+    FocusArea --> Capability
     Capability --> Outcome["Outcome (leaf)"]
     Outcome --> Activity
 ```
 
-There are five levels to this hierarchy. First, a **pillar** is one of the three foundational verbs. Second, a **domain** is a lifecycle-phase grouping within a pillar, such as Identity within Protect or Detection within Operate. Third, a **capability** groups related outcomes within a domain and exists for organizational purposes only. Fourth, an **outcome** is a leaf-level control or deliverable, which makes it the actual unit of design intent the framework produces and the unit the Control Mapping Methodology traces to NIST SP 800-53. Lastly, an **activity** is the atomic, buildable unit of work beneath an outcome, as well as the unit the Outcome and Activity Metadata Methodology rates for effort, cost, and time.
+There are five levels to this hierarchy. First, a **pillar** is one of the three foundational verbs. Second, a **focus area** is a lifecycle-phase grouping within a pillar, such as Identity within Protect or Detection within Operate. The SABER avoids calling this level a domain, since a security domain already means an environment under one security policy, the sense a cross domain solution uses. Third, a **capability** groups related outcomes within a focus area and exists for organizational purposes only. Fourth, an **outcome** is a leaf-level control or deliverable, which makes it the actual unit of design intent the framework produces and the unit the Control Mapping Methodology traces to NIST SP 800-53. Lastly, an **activity** is the atomic, buildable unit of work beneath an outcome, as well as the unit the Outcome and Activity Metadata Methodology rates for effort, cost, and time.
 
-This hierarchy maps directly onto a generic issue-tracker structure of initiative, epic, story, and task. Pillars and domains become initiatives and epics, while capabilities group the stories within an epic. Once the Security Implementation Plan is finalized, each outcome becomes a story and each activity becomes one of its tasks without any restructuring. The same hierarchy is also useful beyond the issue tracker. For instance, a program's System Security Plan or Security Assessment Plan can adopt the same pillar, domain, and capability structure in place of an ad hoc control-family ordering, gaining the same navigability without the SABER governing or producing either document.
+This hierarchy maps directly onto a generic issue-tracker structure of initiative, epic, story, and task. Pillars and focus areas become initiatives and epics, while capabilities group the stories within an epic. Once the Security Implementation Plan is finalized, each outcome becomes a story and each activity becomes one of its tasks without any restructuring. The same hierarchy is also useful beyond the issue tracker. For instance, a program's System Security Plan or Security Assessment Plan can adopt the same pillar, focus area, and capability structure in place of an ad hoc control-family ordering, gaining the same navigability without the SABER governing or producing either document.
 
-Every domain, capability, outcome, and activity heading also carries a stable identifier on the heading itself. Each domain has a two-letter code: **ID** for Identity, **DI** for Device and Infrastructure, **NE** for Network and Environment, **AP** for Application, **AI** for Artificial Intelligence, **DA** for Data, **DE** for Detection, **RS** for Response, **RC** for Recovery, **GV** for Governance, **RK** for Risk, and **CO** for Compliance. Capabilities, outcomes, and activities then nest a dotted-decimal number onto that code, such as **AP-1** for a capability, **AP-1.1** for an outcome beneath it, and **AP-1.1.1** for an activity beneath that. Numbers are assigned once, in document order, and are never renumbered or reused. A later addition therefore goes after the last existing sibling even when it would read better elsewhere, which is the same discipline NIST SP 800-53 follows for its own controls. As a result, every outcome and activity has a short, stable handle that holds in this document, in an issue tracker, and in the SCTM, and that handle is deliberately unrelated to the control IDs the Control Mapping Methodology cites.
+Every focus area, capability, outcome, and activity heading also carries a stable identifier on the heading itself. Each focus area has a two-letter code: **ID** for Identity, **DI** for Device and Infrastructure, **NE** for Network and Environment, **AP** for Application, **AI** for Artificial Intelligence, **DA** for Data, **DE** for Detection, **RS** for Response, **RC** for Recovery, **GV** for Governance, **RK** for Risk, and **CO** for Compliance. Capabilities, outcomes, and activities then nest a dotted-decimal number onto that code, such as **AP-1** for a capability, **AP-1.1** for an outcome beneath it, and **AP-1.1.1** for an activity beneath that. Numbers are assigned once, in document order, and are never renumbered or reused. A later addition therefore goes after the last existing sibling even when it would read better elsewhere, which is the same discipline NIST SP 800-53 follows for its own controls. As a result, every outcome and activity has a short, stable handle that holds in this document, in an issue tracker, and in the SCTM, and that handle is deliberately unrelated to the control IDs the Control Mapping Methodology cites.
 
 ### Foundational Pillars
 
-**P (Protect) → Zero Trust Protections.** Protect covers the technical controls and security architecture needed to defend DoW cloud, on-premises, and cyber-physical systems and data. It is named for, and aligned with, DoW's zero trust strategy. The operating assumption across Protect is that no user, device, or system component is trusted because of its network location, and each of its six domains enforces and verifies that assumption in a different technical dimension.
+**P (Protect) → Zero Trust Protections.** Protect covers the technical controls and security architecture needed to defend DoW cloud, on-premises, and cyber-physical systems and data. It is named for, and aligned with, DoW's zero trust strategy. The operating assumption across Protect is that no user, device, or system component is trusted because of its network location, and each of its six focus areas enforces and verifies that assumption in a different technical dimension.
 
 **O (Operate) → Defensive Cyber Operations.** Operate covers the real-time security functions needed to maintain awareness of and respond to threats once Protect's defenses are in place. While Protect concerns prevention and architecture, Operate concerns the ongoing discipline of watching for failure, responding when it occurs, and restoring normal operations afterward.
 
@@ -110,20 +110,20 @@ Automate and Visualize are cross-cutting because they serve all three foundation
 
 ---
 
-## Pillar Domains In Depth
+## Pillar Focus Areas In Depth
 
-Each foundational pillar is composed of core domains. This section describes the purpose of each domain and how it relates to its siblings.
+Each foundational pillar is composed of core focus areas. This section describes the purpose of each focus area and how it relates to its siblings.
 
 ### Protect (Zero Trust Protections)
 
-Protect's six domains together cover the full technical surface a zero trust architecture must defend:
+Protect's six focus areas together cover the full technical surface a zero trust architecture must defend:
 
-- **Identity** ensures that only authorized users and devices can access systems and resources, which makes it the anchor domain of zero trust. Nearly every other Protect domain either consumes an identity assertion, such as network access control validating device identity or data access tied to user entitlements, or exists to protect identity infrastructure itself.
+- **Identity** ensures that only authorized users and devices can access systems and resources, which makes it the anchor focus area of zero trust. Nearly every other Protect focus area either consumes an identity assertion, such as network access control validating device identity or data access tied to user entitlements, or exists to protect identity infrastructure itself.
 - **Device and Infrastructure** secures the devices, cloud infrastructure, and platforms that users and systems rely on to operate. This physical, virtual, and cloud-hosted compute surface is where identity assertions are exercised and where attacks most often land first.
 - **Network and Environment** controls the flow of data and limits exposure across system boundaries. Its segmentation and boundary enforcement keep an endpoint or identity compromise from spreading laterally.
 - **Application** ensures that software is developed, deployed, and maintained securely. It extends zero trust principles into the CI/CD pipeline itself, so the software supply chain producing a system's applications is held to the same verification standard as the runtime environment.
 - **Artificial Intelligence** addresses the security of AI and ML systems across their lifecycle. It extends the development-to-deployment discipline established for conventional software to risks specific to this class of system, such as data poisoning, model extraction, adversarial inputs, prompt injection, and jailbreaking, which a conventional application security program does not natively cover.
-- **Data** ensures that sensitive information is protected at rest, in transit, and in use. It is the domain every other Protect domain ultimately exists to defend, since identity, endpoint, network, application, and AI controls all serve in the end to prevent unauthorized access to or disclosure of data.
+- **Data** ensures that sensitive information is protected at rest, in transit, and in use. It is the focus area every other Protect focus area ultimately exists to defend, since identity, endpoint, network, application, and AI controls all serve in the end to prevent unauthorized access to or disclosure of data.
 
 Zero trust replaces a single hardened perimeter with verification repeated at every zone transition. For this reason, the zero trust boundary diagram below places Identity as a cross-cutting rail alongside every zone, from the untrusted caller down to the data, rather than as a single gate at the outer edge. It also places Network Visibility beside it as the telemetry layer watching every zone at once, and both are drawn with dotted lines:
 
@@ -164,7 +164,7 @@ flowchart TB
         AIL[AI/ML secure lifecycle]
     end
 
-    WORK --> DATA["Data (DA)<br/>the asset every other domain ultimately defends"]
+    WORK --> DATA["Data (DA)<br/>the asset every other focus area ultimately defends"]
 
     ID["Identity (ID)<br/>verifies every access at every zone transition,<br/>never trusted by network position alone"] -.-> BND
     ID -.-> SEG
@@ -180,7 +180,7 @@ flowchart TB
 
 ### Operate (Defensive Cyber Operations)
 
-Operate's three domains form an ordered operational sequence:
+Operate's three focus areas form an ordered operational sequence:
 
 - **Detection** identifies anomalous activity, indicators of compromise, and control failures as they occur. It converts Protect's defensive posture into active situational awareness through telemetry, SIEM correlation, and both signature-based and behavioral detection.
 - **Response** executes coordinated actions to contain, investigate, and neutralize threats before they affect mission capability, turning Detection's findings into concrete containment, eradication, and coordination actions.
@@ -222,17 +222,17 @@ flowchart TB
 
 ### Manage (Mission Assurance Management)
 
-Manage's three domains cover the oversight functions that keep Protect and Operate accountable and continuously improving rather than static:
+Manage's three focus areas cover the oversight functions that keep Protect and Operate accountable and continuously improving rather than static:
 
 - **Governance** establishes the policies, architecture, and organizational structures that define how the program is designed and who is accountable for security decisions. As a result, Protect and Operate's technical decisions trace back to an accountable authority rather than to implicit engineering convention.
 - **Risk** analyzes threats and vulnerabilities, processes findings from across the program, makes informed risk decisions, and drives remediation of identified gaps. In other words, it converts the raw findings from Detection and Governance into prioritized, resourced remediation work.
 - **Compliance** continuously collects evidence, assesses control effectiveness, and monitors the program's security posture to show that requirements are met on an ongoing basis. It produces the evidentiary record referenced in the Scope section above and the Design Intent vs. Compliance Evidence section below.
 
-The POMAV pillar and domain overview below summarizes the structure described across this section, showing the three foundational pillars with their domains and Automate and Visualize spanning all three as cross-cutting disciplines, drawn with dotted lines.
+The POMAV pillar and focus area overview below summarizes the structure described across this section, showing the three foundational pillars with their focus areas and Automate and Visualize spanning all three as cross-cutting disciplines, drawn with dotted lines.
 
 ```mermaid
 %%| label: fig-pomav-overview
-%%| caption: Figure 1-5: POMAV Pillar and Domain Overview
+%%| caption: Figure 1-5: POMAV Pillar and Focus Area Overview
 flowchart TB
     subgraph Protect["Protect (Zero Trust Protections)"]
         direction LR
@@ -286,7 +286,7 @@ The mapping proceeds through five steps:
 
 ### Worked Example
 
-Consider **AC-2(1)**, automated system account management. First, the PMO ISSE confirms that **AC-2(1)** is present in the program's tailored baseline (Steps 1 and 2). Next, the PMO ISSE identifies which outcomes implement automated account management, and in the SABER there are two. The Identity domain's Account Lifecycle and Identity Data Quality automates synchronization with the authoritative source and deprovisioning, while Identity Proofing and Enrollment automates provisioning at enrollment. Because each covers only part of the control, both are annotated **AC-2(1) (partial)** and tracked jointly, whereas an outcome that covered the whole requirement alone would be annotated **(full)**.
+Consider **AC-2(1)**, automated system account management. First, the PMO ISSE confirms that **AC-2(1)** is present in the program's tailored baseline (Steps 1 and 2). Next, the PMO ISSE identifies which outcomes implement automated account management, and in the SABER there are two. The Identity focus area's Account Lifecycle and Identity Data Quality automates synchronization with the authoritative source and deprovisioning, while Identity Proofing and Enrollment automates provisioning at enrollment. Because each covers only part of the control, both are annotated **AC-2(1) (partial)** and tracked jointly, whereas an outcome that covered the whole requirement alone would be annotated **(full)**.
 
 ### Design Intent vs. Compliance Evidence
 
@@ -483,60 +483,60 @@ The SABER is grounded in, and aligned with, the following standards, frameworks,
 - **NIST SP 800-37 Rev 2**: Risk Management Framework for Information Systems and Organizations. This is the RMF itself, whose Select and Implement steps frame the Relationship to RMF section and the Design step the SABER supplies between them.
 - **DoDI 8510.01**: Risk Management Framework for DoD Systems, the authorization framework for DoD systems outside the special access and intelligence communities, including those hosted at IL5 and IL6.
 - **DoD Cloud Computing SRG**: the DoD Cloud Computing Security Requirements Guide, which defines the cloud impact levels, IL5 and IL6 among them, and the additional requirements a cloud-hosted DoD system carries at each.
-- **DoD Secure Cloud Computing Architecture (SCCA)**: the DoD reference architecture for connecting cloud enclaves through a boundary cloud access point, which the Network and Environment domain's Authorized Cloud Access Point Integration is written to.
+- **DoD Secure Cloud Computing Architecture (SCCA)**: the DoD reference architecture for connecting cloud enclaves through a boundary cloud access point, which the Network and Environment focus area's Authorized Cloud Access Point Integration is written to.
 - **JSIG**: the Joint Special Access Program (SAP) Implementation Guide, the authorization framework for special access programs. It is written against NIST SP 800-53 Revision 4, while the SABER cites Revision 5 (the Scope section).
 - **ICD 503**: Intelligence Community Directive 503, the authorization framework for intelligence community information systems.
 - **FIPS 199**: Standards for Security Categorization of Federal Information and Information Systems, which defines the Low, Moderate, and High impact levels used by the Security Impact field and the **security categorization** outcome.
 - **NIST SP 800-60**: Guide for Mapping Types of Information and Information Systems to Security Categories, the information type catalog the CCSD draws its provisional impact levels from.
 - **CNSSI 1253**: Committee on National Security Systems Instruction 1253, the categorization and control baseline standard for national security systems, which complements FIPS 199.
-- **NIST SP 800-171**: Protecting Controlled Unclassified Information in Nonfederal Systems and Organizations, the requirement set the Governance domain's contract security requirements flow down to suppliers handling CUI.
-- **DFARS 252.204-7012**: Safeguarding Covered Defense Information and Cyber Incident Reporting, the contract clause that binds DoD contractors to NIST SP 800-171 and that the Governance domain's CUI flow-down requirement applies.
+- **NIST SP 800-171**: Protecting Controlled Unclassified Information in Nonfederal Systems and Organizations, the requirement set the Governance focus area's contract security requirements flow down to suppliers handling CUI.
+- **DFARS 252.204-7012**: Safeguarding Covered Defense Information and Cyber Incident Reporting, the contract clause that binds DoD contractors to NIST SP 800-171 and that the Governance focus area's CUI flow-down requirement applies.
 
 **Controls and assessment**
 
 - **NIST SP 800-53 Rev 5**: Security and Privacy Controls for Information Systems and Organizations, Revision 5, the control catalog underlying the Control Mapping Methodology.
 - **NIST SP 800-53B**: Control Baselines for Information Systems and Organizations, whose Moderate baseline is the reference the Maturity Model field is calibrated against.
-- **NIST SP 800-53A**: Assessing Security and Privacy Controls in Information Systems and Organizations. Its examine, interview, and test methods inform the Risk domain's Security Assessment Plan and Security Assessment Report (SAR) and the Compliance domain's Control Assessment Scheduling and Annual Security Review.
-- **NIST SP 800-84**: Guide to Test, Training, and Exercise Programs for IT Plans and Capabilities, which informs the graduated plan testing and exercises the Response and Recovery domains run for the IRP and the contingency plan.
-- **NIST CSF 2.0**: the NIST Cybersecurity Framework 2.0, with its Govern, Identify, Protect, Detect, Respond, and Recover core functions. The Operate pillar's Detection, Response, and Recovery domains mirror three of the six, the Governance domain corresponds to the Govern function CSF 2.0 added, and the relationship between the SABER and POMAV is itself modeled on the relationship between CSF and its core functions.
+- **NIST SP 800-53A**: Assessing Security and Privacy Controls in Information Systems and Organizations. Its examine, interview, and test methods inform the Risk focus area's Security Assessment Plan and Security Assessment Report (SAR) and the Compliance focus area's Control Assessment Scheduling and Annual Security Review.
+- **NIST SP 800-84**: Guide to Test, Training, and Exercise Programs for IT Plans and Capabilities, which informs the graduated plan testing and exercises the Response and Recovery focus areas run for the IRP and the contingency plan.
+- **NIST CSF 2.0**: the NIST Cybersecurity Framework 2.0, with its Govern, Identify, Protect, Detect, Respond, and Recover core functions. The Operate pillar's Detection, Response, and Recovery focus areas mirror three of the six, the Governance focus area corresponds to the Govern function CSF 2.0 added, and the relationship between the SABER and POMAV is itself modeled on the relationship between CSF and its core functions.
 - **OSCAL**: the Open Security Controls Assessment Language, NIST's machine-readable format for ATO artifacts, which underlies the framework's doc-as-code and GRC engineering automation.
 
 **Risk and monitoring**
 
-- **NIST SP 800-30**: Guide for Conducting Risk Assessments, which informs the Risk domain's risk assessment methodology, likelihood and impact scoring, and threat-source characterization.
-- **NIST SP 800-39**: Managing Information Security Risk, which informs the Risk domain's risk framing, its distinction between risk appetite and risk tolerance, and its three-tiered approach across organization, mission, and system.
-- **NIST SP 800-137**: Information Security Continuous Monitoring (ISCM) for Federal Information Systems and Organizations, which informs the Compliance domain's ISCM strategy, metrics, and monitoring and assessment frequencies.
-- **DoDI 8530.01**: Cybersecurity Activities Support to DoD Information Network Operations, the source of the cyber defense service provider alignment the Response domain carries.
-- **CNSSD 504**: Directive on Protecting National Security Systems from Insider Threat, the basis for the Detection domain's User Activity Monitoring.
-- **MITRE ATT&CK**: the adversary tactics and techniques knowledge base the Detection domain measures its detection coverage against.
+- **NIST SP 800-30**: Guide for Conducting Risk Assessments, which informs the Risk focus area's risk assessment methodology, likelihood and impact scoring, and threat-source characterization.
+- **NIST SP 800-39**: Managing Information Security Risk, which informs the Risk focus area's risk framing, its distinction between risk appetite and risk tolerance, and its three-tiered approach across organization, mission, and system.
+- **NIST SP 800-137**: Information Security Continuous Monitoring (ISCM) for Federal Information Systems and Organizations, which informs the Compliance focus area's ISCM strategy, metrics, and monitoring and assessment frequencies.
+- **DoDI 8530.01**: Cybersecurity Activities Support to DoD Information Network Operations, the source of the cyber defense service provider alignment the Response focus area carries.
+- **CNSSD 504**: Directive on Protecting National Security Systems from Insider Threat, the basis for the Detection focus area's User Activity Monitoring.
+- **MITRE ATT&CK**: the adversary tactics and techniques knowledge base the Detection focus area measures its detection coverage against.
 
 **Architecture, engineering, and supply chain**
 
 - **DoW Zero Trust Strategy and Reference Architecture**: the DoW-wide zero trust adoption strategy that the Protect pillar, Zero Trust Protections, is aligned with.
-- **NIST SP 800-63**: Digital Identity Guidelines, whose identity, authenticator, and federation assurance levels the Identity domain's proofing and authentication outcomes are written to.
-- **NIST SP 800-157**: Guidelines for Derived Personal Identity Verification (PIV) Credentials, which the Identity domain's credential issuance follows for derived credentials on mobile devices.
-- **CNSSI 1300**: the certificate policy for the National Security Systems Public Key Infrastructure, which governs the NSS PKI hardware tokens the Identity domain issues to users of SECRET and higher networks.
-- **DISA STIGs and SRGs**: the Security Technical Implementation Guides and Security Requirements Guides that serve as the configuration hardening basis for the Protect pillar's baselines, checklists, and drift monitoring. They also include the Application Security and Development STIG the Application domain assesses against.
-- **DoW Enterprise DevSecOps Reference Design**: DoW's reference architecture for secure software delivery pipelines, which informs the continuous integration, continuous delivery, and CtF capabilities of the Application and Artificial Intelligence domains.
-- **NIST SP 800-218**: the Secure Software Development Framework (SSDF), NIST's set of secure software development practices, which informs the Application domain's planning, development, build, and delivery capabilities.
-- **SLSA**: Supply-chain Levels for Software Artifacts (OpenSSF), the supply chain integrity specification whose v1.0 Build track levels and provenance format the Application domain's build provenance and attestation outcome is written to.
-- **OWASP ASVS and SAMM**: the Application Security Verification Standard and the Software Assurance Maturity Model. The Application domain derives its non-functional security requirements from ASVS at a program-selected verification level, while SAMM serves as a maturity reference for that domain's capability assessment and gap analysis.
-- **NIST SP 800-161 Rev 1**: Cybersecurity Supply Chain Risk Management Practices for Systems and Organizations, which informs the Governance domain's Supply Chain Risk Management capability and its supply chain risk management plan (SCRM).
+- **NIST SP 800-63**: Digital Identity Guidelines, whose identity, authenticator, and federation assurance levels the Identity focus area's proofing and authentication outcomes are written to.
+- **NIST SP 800-157**: Guidelines for Derived Personal Identity Verification (PIV) Credentials, which the Identity focus area's credential issuance follows for derived credentials on mobile devices.
+- **CNSSI 1300**: the certificate policy for the National Security Systems Public Key Infrastructure, which governs the NSS PKI hardware tokens the Identity focus area issues to users of SECRET and higher networks.
+- **DISA STIGs and SRGs**: the Security Technical Implementation Guides and Security Requirements Guides that serve as the configuration hardening basis for the Protect pillar's baselines, checklists, and drift monitoring. They also include the Application Security and Development STIG the Application focus area assesses against.
+- **DoW Enterprise DevSecOps Reference Design**: DoW's reference architecture for secure software delivery pipelines, which informs the continuous integration, continuous delivery, and CtF capabilities of the Application and Artificial Intelligence focus areas.
+- **NIST SP 800-218**: the Secure Software Development Framework (SSDF), NIST's set of secure software development practices, which informs the Application focus area's planning, development, build, and delivery capabilities.
+- **SLSA**: Supply-chain Levels for Software Artifacts (OpenSSF), the supply chain integrity specification whose v1.0 Build track levels and provenance format the Application focus area's build provenance and attestation outcome is written to.
+- **OWASP ASVS and SAMM**: the Application Security Verification Standard and the Software Assurance Maturity Model. The Application focus area derives its non-functional security requirements from ASVS at a program-selected verification level, while SAMM serves as a maturity reference for that focus area's capability assessment and gap analysis.
+- **NIST SP 800-161 Rev 1**: Cybersecurity Supply Chain Risk Management Practices for Systems and Organizations, which informs the Governance focus area's Supply Chain Risk Management capability and its supply chain risk management plan (SCRM).
 
 **Cryptography**
 
-- **FIPS 140-3**: Security Requirements for Cryptographic Modules, the module validation standard the Data domain's approved cryptographic module baseline selects against.
+- **FIPS 140-3**: Security Requirements for Cryptographic Modules, the module validation standard the Data focus area's approved cryptographic module baseline selects against.
 - **CNSSP 15**: the national policy on using public standards to protect national security systems, which sets the NSA-approved algorithms and key sizes that classified data requires beyond FIPS 140-3 validation.
-- **NSA CSfC Capability Packages**: the Commercial Solutions for Classified (CSfC) capability packages, the published designs a layered commercial solution must follow to protect classified data, as the Data domain's NSA-approved cryptography requirement allows.
+- **NSA CSfC Capability Packages**: the Commercial Solutions for Classified (CSfC) capability packages, the published designs a layered commercial solution must follow to protect classified data, as the Data focus area's NSA-approved cryptography requirement allows.
 
-**Domain-specific**
+**Focus-area-specific**
 
 - **IEC 62443**: the industrial automation and control system security series, whose zone-and-conduit model the OT segmentation, filtering, and device outcomes across the Protect and Operate pillars are written to.
-- **CCSDS SDLS**: the Consultative Committee for Space Data Systems Space Data Link Security protocol, which protects the confidentiality and integrity of the uplinks and downlinks the Network and Environment domain's space link outcomes cover.
-- **NIST AI RMF**: the NIST Artificial Intelligence Risk Management Framework (AI 100-1), which informs the Governance domain's Responsible AI Policy and Principles and its AI/ML regulatory mapping.
-- **MITRE ATLAS**: the adversarial threat landscape for AI systems, whose attack technique taxonomy the Artificial Intelligence domain's threat modeling and component vetting and the Governance domain's program-level AI threat assessment draw on.
-- **OWASP Machine Learning Security Top 10 and Top 10 for LLM Applications**: the OWASP risk lists the Artificial Intelligence domain's threat taxonomy adoption can draw on alongside MITRE ATLAS.
-- **NIST AI 600-1**: the Generative AI Profile of the NIST AI RMF, which asks for go/no-go deployment thresholds without prescribing their values, the position the Artificial Intelligence domain's Robustness Requirements Definition takes.
-- **DoD Developmental Test and Evaluation of AI-Enabled Systems Guidebook**: the DoD guidance on mapping model metrics to mission effect and characterizing worst-case performance, which informs how the Artificial Intelligence domain sets a use case's assurance level.
-- **DoD Artificial Intelligence Cybersecurity Risk Management Tailoring Guide**: the DoD guidance that authorizes the hosting system through RMF and assesses each model on its own evidence ("Assess Only"), the pattern the Governance domain's Model Assessment Evidence Annex follows.
-- **MLSecOps Whitepaper**: **OpenSSF_MLSecOps_Whitepaper.pdf** (OpenSSF), reference material informing the Artificial Intelligence domain's AI/ML security controls, whose stage order that domain's capabilities follow.
+- **CCSDS SDLS**: the Consultative Committee for Space Data Systems Space Data Link Security protocol, which protects the confidentiality and integrity of the uplinks and downlinks the Network and Environment focus area's space link outcomes cover.
+- **NIST AI RMF**: the NIST Artificial Intelligence Risk Management Framework (AI 100-1), which informs the Governance focus area's Responsible AI Policy and Principles and its AI/ML regulatory mapping.
+- **MITRE ATLAS**: the adversarial threat landscape for AI systems, whose attack technique taxonomy the Artificial Intelligence focus area's threat modeling and component vetting and the Governance focus area's program-level AI threat assessment draw on.
+- **OWASP Machine Learning Security Top 10 and Top 10 for LLM Applications**: the OWASP risk lists the Artificial Intelligence focus area's threat taxonomy adoption can draw on alongside MITRE ATLAS.
+- **NIST AI 600-1**: the Generative AI Profile of the NIST AI RMF, which asks for go/no-go deployment thresholds without prescribing their values, the position the Artificial Intelligence focus area's Robustness Requirements Definition takes.
+- **DoD Developmental Test and Evaluation of AI-Enabled Systems Guidebook**: the DoD guidance on mapping model metrics to mission effect and characterizing worst-case performance, which informs how the Artificial Intelligence focus area sets a use case's assurance level.
+- **DoD Artificial Intelligence Cybersecurity Risk Management Tailoring Guide**: the DoD guidance that authorizes the hosting system through RMF and assesses each model on its own evidence ("Assess Only"), the pattern the Governance focus area's Model Assessment Evidence Annex follows.
+- **MLSecOps Whitepaper**: **OpenSSF_MLSecOps_Whitepaper.pdf** (OpenSSF), reference material informing the Artificial Intelligence focus area's AI/ML security controls, whose stage order that focus area's capabilities follow.

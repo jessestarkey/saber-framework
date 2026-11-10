@@ -1,10 +1,10 @@
 # DE: Detection
 
-Detection turns the Protect pillar's defensive posture into active situational awareness by collecting telemetry and surfacing indicators of compromise as they emerge. The domain spans intelligent detection systems, comprehensive logging, and the SIEM platform that ties them together. First, intelligent detection systems provide the analytic layer. This includes platform-native and correlated detection, XDR, adversary emulation and detection validation, threat hunting, deception technology, user and entity behavior analytics, network and OT intrusion detection, and identity threat detection. Second, comprehensive logging establishes the underlying evidence base across infrastructure, identity, application, network, and OT or legacy sources, so that detections rest on complete and consistent data. Third, the SIEM platform centralizes that data, applies correlation and detection rules, and enforces retention and time synchronization so events can be reconstructed accurately. Together, these capabilities ensure that anomalies are seen early, attributed to the right entities, and preserved for the response actions that follow.
+Detection turns the Protect pillar's defensive posture into active situational awareness by collecting telemetry and surfacing indicators of compromise as they emerge. The focus area spans intelligent detection systems, comprehensive logging, and the SIEM platform that ties them together. First, intelligent detection systems provide the analytic layer. This includes platform-native and correlated detection, XDR, adversary emulation and detection validation, threat hunting, deception technology, user and entity behavior analytics, network and OT intrusion detection, and identity threat detection. Second, comprehensive logging establishes the underlying evidence base across infrastructure, identity, application, network, and OT or legacy sources, so that detections rest on complete and consistent data. Third, the SIEM platform centralizes that data, applies correlation and detection rules, and enforces retention and time synchronization so events can be reconstructed accurately. Together, these capabilities ensure that anomalies are seen early, attributed to the right entities, and preserved for the response actions that follow.
 
 ## DE-1: Intelligent Detection Systems
 
-Intelligent Detection Systems is the analytic layer named in the Detection domain's opening. It covers the platforms, detection content, and analyst practice that turn collected telemetry into findings a responder can act on. Its scope spans the detection services the program's own platforms already provide, the adversary emulation that proves those detections actually fire, cross-source correlation and threat intelligence enrichment, hypothesis-driven hunting, deception, behavioral analytics over users and entities, network and OT intrusion detection, and identity threat detection. This capability owns the analysis and the content behind it. However, the evidence those analytics read belongs to Comprehensive Logging, and the platform they run on belongs to SIEM Platform.
+Intelligent Detection Systems is the analytic layer named in the Detection focus area's opening. It covers the platforms, detection content, and analyst practice that turn collected telemetry into findings a responder can act on. Its scope spans the detection services the program's own platforms already provide, the adversary emulation that proves those detections actually fire, cross-source correlation and threat intelligence enrichment, hypothesis-driven hunting, deception, behavioral analytics over users and entities, network and OT intrusion detection, and identity threat detection. This capability owns the analysis and the content behind it. However, the evidence those analytics read belongs to Comprehensive Logging, and the platform they run on belongs to SIEM Platform.
 
 ### DE-1.1: Platform-Native Threat Detection
 
@@ -14,12 +14,12 @@ Intelligent Detection Systems is the analytic layer named in the Detection domai
 
 - **SI-4 (partial):** claimed at the base for the provider-native detection service layer. Enablement and tuning stand the monitoring up, while Detection Capability Review and Addressing Detection Gaps set the monitoring objectives. The Protect pillar's SI-4 claims cover other surfaces, and none observes what a provider's own detection service reports.
 - **SI-4(2) (partial):** claimed for the near-real-time automated analysis the managed services perform over platform control plane, workload, and managed-service events. It is one partial slice, split from the others by event class, alongside Identity Platform Threat Detection and Hardening.
-- **Declined:** SI-4(1) is held by the Network and Environment domain's IDPS outcome. SI-4(24) is left to the sibling Correlated Threat Detection and Analytics outcome. CA-7 belongs to the Manage pillar's Continuous Monitoring Program, which Detection Capability Review feeds.
+- **Declined:** SI-4(1) is held by the Network and Environment focus area's IDPS outcome. SI-4(24) is left to the sibling Correlated Threat Detection and Analytics outcome. CA-7 belongs to the Manage pillar's Continuous Monitoring Program, which Detection Capability Review feeds.
 
 **Deployment Type:**
 
 - **Cloud, On-Premises, Hybrid, Air-Gapped/Isolated:** each environment ships provider-operated detection, enabled and tuned per account, subscription, and platform instance.
-- **Cyber-Physical System (OT/ICS):** omitted, since control-system equipment ships no such service and OT is observed through the Network and Environment domain's passive path.
+- **Cyber-Physical System (OT/ICS):** omitted, since control-system equipment ships no such service and OT is observed through the Network and Environment focus area's passive path.
 
 **Affected Components:**
 
@@ -135,7 +135,7 @@ Intelligent Detection Systems is the analytic layer named in the Detection domai
 
 **NIST Control Mapping:**
 
-- **CA-8(2) (full):** claimed here because the Application domain's Penetration Testing outcome explicitly leaves it to the Operate pillar. The emulation and purple team activities are the simulated adversary attempts, exercise planning sets the rules of engagement, and the findings activity turns results into change. Penetration testing asks whether a system can be compromised, while this outcome asks whether the program would see it.
+- **CA-8(2) (full):** claimed here because the Application focus area's Penetration Testing outcome explicitly leaves it to the Operate pillar. The emulation and purple team activities are the simulated adversary attempts, exercise planning sets the rules of engagement, and the findings activity turns results into change. Penetration testing asks whether a system can be compromised, while this outcome asks whether the program would see it.
 - **Declined:** CA-2(2) belongs to the Manage pillar's CA-2 assessment apparatus, and claiming it here would create a second assessment program. RA-10 belongs to the sibling Enterprise Threat Hunting Program. SI-4 is not claimed, since emulation exercises monitoring rather than performing it.
 
 **Deployment Type:**
@@ -434,7 +434,7 @@ Intelligent Detection Systems is the analytic layer named in the Detection domai
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the core of the outcome's RA-10 (partial) mapping, the search for threats evading existing controls. Record negative results too, since they show what the program has looked for. Hand confirmed findings to the Response domain as incidents.
+**Supplemental Guidance:** This activity carries the core of the outcome's RA-10 (partial) mapping, the search for threats evading existing controls. Record negative results too, since they show what the program has looked for. Hand confirmed findings to the Response focus area as incidents.
 
 #### DE-1.4.3: Hunt Finding-to-Detection-Rule Conversion
 
@@ -468,7 +468,7 @@ Intelligent Detection Systems is the analytic layer named in the Detection domai
 **Deployment Type:**
 
 - **Cloud, On-Premises, Hybrid, Air-Gapped/Isolated:** decoys are seeded wherever real hosts, directories, and shares sit, since a decoy needs no external connectivity.
-- **Cyber-Physical System (OT/ICS):** omitted, since decoy nodes on a live process segment break the fixed asset inventory, and OT runs through the Network and Environment domain's passive path.
+- **Cyber-Physical System (OT/ICS):** omitted, since decoy nodes on a live process segment break the fixed asset inventory, and OT runs through the Network and Environment focus area's passive path.
 
 **Affected Components:**
 
@@ -536,7 +536,7 @@ Intelligent Detection Systems is the analytic layer named in the Detection domai
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the detection dimension of the outcome's SC-26 (full) mapping. Do not score, correlate, or age a deception trigger, since it has no benign explanation. Route it to the Response domain under the IRP, and feed it to the correlation surface without waiting on that correlation.
+**Supplemental Guidance:** This activity carries the detection dimension of the outcome's SC-26 (full) mapping. Do not score, correlate, or age a deception trigger, since it has no benign explanation. Route it to the Response focus area under the IRP, and feed it to the correlation surface without waiting on that correlation.
 
 ### DE-1.6: User/Entity Behavior Analytics (UEBA) / Insider Threat Detection
 
@@ -544,14 +544,14 @@ Intelligent Detection Systems is the analytic layer named in the Detection domai
 
 **NIST Control Mapping:**
 
-- **PM-12 (partial):** claimed here because the Data domain's Data Loss Prevention (DLP) and Monitoring outcome leaves it to this outcome. It is partial because the insider threat program itself belongs to the PSO and program counsel, outside the SABER. This outcome and User Activity Monitoring supply its technical layer. PM-12 has no enhancements, so the base citation is the most specific available.
+- **PM-12 (partial):** claimed here because the Data focus area's Data Loss Prevention (DLP) and Monitoring outcome leaves it to this outcome. It is partial because the insider threat program itself belongs to the PSO and program counsel, outside the SABER. This outcome and User Activity Monitoring supply its technical layer. PM-12 has no enhancements, so the base citation is the most specific available.
 - **AC-2(12) (partial):** claimed for the general person and non-person account population, monitored against its own and peer history. It is partial because Emergency Access holds the break-glass slice and the DLP outcome holds the classified-data-access slice.
 - **Declined:** SI-4(12) is reserved for the SIEM Platform capability, which this outcome's alerting rides on.
 
 **Deployment Type:**
 
 - **Cloud, On-Premises, Hybrid, Air-Gapped/Isolated:** the enterprise identity estate runs in each environment.
-- **Cyber-Physical System (OT/ICS):** omitted, since operator actions on control systems are observed through the Network and Environment domain's passive path.
+- **Cyber-Physical System (OT/ICS):** omitted, since operator actions on control systems are observed through the Network and Environment focus area's passive path.
 
 **Affected Components:**
 
@@ -619,7 +619,7 @@ Intelligent Detection Systems is the analytic layer named in the Detection domai
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the core of the outcome's PM-12 (partial) mapping, namely the correlation and case handoff the program's technical staff perform for the insider threat team. It is Level 2 because PM-12 sits outside the system baselines, though it is mandatory where the insider threat program depends on the technical team. It consumes the Data domain's Insider Risk Behavioral Analytics output as one indicator class. Collection limits, access, and the case standard are set with the PSO and program counsel, and security incidents go to the Response domain under the IRP.
+**Supplemental Guidance:** This activity carries the core of the outcome's PM-12 (partial) mapping, namely the correlation and case handoff the program's technical staff perform for the insider threat team. It is Level 2 because PM-12 sits outside the system baselines, though it is mandatory where the insider threat program depends on the technical team. It consumes the Data focus area's Insider Risk Behavioral Analytics output as one indicator class. Collection limits, access, and the case standard are set with the PSO and program counsel, and security incidents go to the Response focus area under the IRP.
 
 ### DE-1.7: Network/OT Intrusion and Anomaly Detection
 
@@ -628,7 +628,7 @@ Intelligent Detection Systems is the analytic layer named in the Detection domai
 **NIST Control Mapping:**
 
 - **SI-4(11) (partial):** claimed for Network Intrusion Detection System (NIDS) Deployment, whose tap-fed sensors analyze egress and east-west paths for anomalies. It is partial because the cloud counterpart sits with the IDPS outcome, and OT/Legacy Passive Monitoring declined it for interior process traffic.
-- **Declined:** The rest of the SI-4 family is held elsewhere. SI-4(1) belongs to the Network and Environment domain's IDPS outcome. SI-4(4) belongs to Industrial Protocol Filtering (DPI). SI-4(7) is held by IDPS Mode Configuration and EDR Blocking/Enforcement Mode, and nothing here enforces. SI-4(13) and SI-4(5) stay with OT/Legacy Passive Monitoring, which collects, profiles, and alerts on process segments, while this outcome only correlates the normalized OT telemetry. IR-4 and IR-5 belong to the Response domain.
+- **Declined:** The rest of the SI-4 family is held elsewhere. SI-4(1) belongs to the Network and Environment focus area's IDPS outcome. SI-4(4) belongs to Industrial Protocol Filtering (DPI). SI-4(7) is held by IDPS Mode Configuration and EDR Blocking/Enforcement Mode, and nothing here enforces. SI-4(13) and SI-4(5) stay with OT/Legacy Passive Monitoring, which collects, profiles, and alerts on process segments, while this outcome only correlates the normalized OT telemetry. IR-4 and IR-5 belong to the Response focus area.
 
 **Deployment Type:**
 
@@ -701,7 +701,7 @@ Intelligent Detection Systems is the analytic layer named in the Detection domai
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** Name the engineer, or on the OT side the asset owner, as a participant, since only they know whether a conversation had an operational reason. Collect evidence at triage before sensor buffers age it out. Escalate confirmed anomalies to the Response domain under the IRP, where OT containment stays human-in-the-loop.
+**Supplemental Guidance:** Name the engineer, or on the OT side the asset owner, as a participant, since only they know whether a conversation had an operational reason. Collect evidence at triage before sensor buffers age it out. Escalate confirmed anomalies to the Response focus area under the IRP, where OT containment stays human-in-the-loop.
 
 ### DE-1.8: Identity Threat Detection
 
@@ -786,7 +786,7 @@ Intelligent Detection Systems is the analytic layer named in the Detection domai
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries part of the outcome's SI-4(5) (partial) mapping, a platform-generated compromise indication rather than a behavioral score. Tune risk levels to the program's operating pattern, such as deployed locations or shared egress, so impossible-travel findings stay meaningful. Conditional access enforcement belongs to the Identity domain.
+**Supplemental Guidance:** This activity carries part of the outcome's SI-4(5) (partial) mapping, a platform-generated compromise indication rather than a behavioral score. Tune risk levels to the program's operating pattern, such as deployed locations or shared egress, so impossible-travel findings stay meaningful. Conditional access enforcement belongs to the Identity focus area.
 
 #### DE-1.8.4: Compromised Account Identification
 
@@ -806,7 +806,7 @@ Intelligent Detection Systems is the analytic layer named in the Detection domai
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the remainder of the outcome's SI-4(5) (partial) mapping. Cover tokens and sessions, since a stolen refresh token survives a password reset and an attacker-registered authenticator survives both. Response runs through the Identity domain and the Response domain under the IRP.
+**Supplemental Guidance:** This activity carries the remainder of the outcome's SI-4(5) (partial) mapping. Cover tokens and sessions, since a stolen refresh token survives a password reset and an attacker-registered authenticator survives both. Response runs through the Identity focus area and the Response focus area under the IRP.
 
 #### DE-1.8.5: SIEM Platform Integration
 
@@ -866,7 +866,7 @@ Intelligent Detection Systems is the analytic layer named in the Detection domai
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity is tagged Visualize because it surfaces posture as an actionable metric. It carries no independent control citation and reports rather than enforces, with each score component remediated by the owning Identity domain outcome. Track the trend rather than the absolute number.
+**Supplemental Guidance:** This activity is tagged Visualize because it surfaces posture as an actionable metric. It carries no independent control citation and reports rather than enforces, with each score component remediated by the owning Identity focus area outcome. Track the trend rather than the absolute number.
 
 ### DE-1.9: User Activity Monitoring
 
@@ -877,7 +877,7 @@ Intelligent Detection Systems is the analytic layer named in the Detection domai
 - **AU-14 (partial):** covers recording and reviewing session content for general users on classified endpoints. Privileged Credential Vaulting and Session Brokering holds the privileged-session slice.
 - **AU-14(1) (full):** user activity monitoring starts session audits at system start-up, so no session begins unobserved.
 - **PM-12 (partial):** a second technical contribution, alongside User/Entity Behavior Analytics (UEBA) / Insider Threat Detection, to the insider threat program the PSO owns outside the SABER.
-- **Declined:** AC-2(12) belongs to User/Entity Behavior Analytics (UEBA) / Insider Threat Detection, since this outcome captures rather than scores. AC-8 is held by the Identity domain, whose banner carries the monitoring notice.
+- **Declined:** AC-2(12) belongs to User/Entity Behavior Analytics (UEBA) / Insider Threat Detection, since this outcome captures rather than scores. AC-8 is held by the Identity focus area, whose banner carries the monitoring notice.
 
 **Deployment Type:**
 
@@ -949,7 +949,7 @@ Intelligent Detection Systems is the analytic layer named in the Detection domai
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's PM-12 (partial) contribution. Security operations establishes what happened, while the insider threat program decides what it means about a person. A referral that is also an incident, such as spillage, runs through the Response domain at the same time.
+**Supplemental Guidance:** This activity carries the outcome's PM-12 (partial) contribution. Security operations establishes what happened, while the insider threat program decides what it means about a person. A referral that is also an incident, such as spillage, runs through the Response focus area at the same time.
 
 ## DE-2: Comprehensive Logging
 
@@ -963,7 +963,7 @@ No detection is better than the record it reads, and that record either existed 
 
 - **AU-12 (partial):** the infrastructure control plane and identity estate slice, the first of eight source-class slices in this capability. Protect pillar outcomes hold subject slices such as Approver and Reviewer Audit Log, and Identity Threat Detection declined AU-12 in favor of this outcome. The whole set is tracked jointly.
 - **AC-2(4) (partial):** claimed for Identity Change Tracking, which records the five account actions the enhancement names. It is partial because review and alerting belong to Identity Threat Detection.
-- **AU-1 (partial):** the procedures half, carried by Audit and Accountability Procedures for all of Comprehensive Logging. The Governance domain's Security Policy Framework holds the policy tier.
+- **AU-1 (partial):** the procedures half, carried by Audit and Accountability Procedures for all of Comprehensive Logging. The Governance focus area's Security Policy Framework holds the policy tier.
 - **Declined:** AU-6 stays with Identity Threat Detection. AU-11, AU-9, and AU-12(1) belong to the SIEM Platform capability, which owns retention, integrity, and the system-wide audit trail.
 
 **Deployment Type:**
@@ -1138,7 +1138,7 @@ No detection is better than the record it reads, and that record either existed 
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries part of the outcome's AU-12 (partial) mapping, recording whether an intrusion reached a data store. Recurring cost is High because providers meter it per operation. Decide which stores warrant it against the Data domain's classification and document that in the CMP.
+**Supplemental Guidance:** This activity carries part of the outcome's AU-12 (partial) mapping, recording whether an intrusion reached a data store. Recurring cost is High because providers meter it per operation. Decide which stores warrant it against the Data focus area's classification and document that in the CMP.
 
 #### DE-2.2.2: Log Storage Operations
 
@@ -1198,7 +1198,7 @@ No detection is better than the record it reads, and that record either existed 
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries part of the outcome's AU-12 (partial) mapping as the record layer beneath Secrets Vault Monitoring and Threat Detection and the Identity domain's Secrets Continuous Monitoring. Record list and read operations individually, so bulk enumeration shows as a signal.
+**Supplemental Guidance:** This activity carries part of the outcome's AU-12 (partial) mapping as the record layer beneath Secrets Vault Monitoring and Threat Detection and the Identity focus area's Secrets Continuous Monitoring. Record list and read operations individually, so bulk enumeration shows as a signal.
 
 #### DE-2.2.5: NoSQL Operations Tracking
 
@@ -1976,7 +1976,7 @@ This record set is what AI/ML Incident Runbook Development and Red Team Finding 
 
 ## DE-3: SIEM Platform
 
-Every detection rule and log source in this domain rests on a platform that is already collecting, still holding what it collected, and unaltered since that data arrived. SIEM Platform is that foundation. It covers the aggregation platform and its source connections, the retention tiers and periods the program's investigation window requires, and the tamper-evidence and duty separation that make a retained record worth reading. It also covers the time discipline without which records from different systems cannot be placed in order. This capability owns platform mechanics rather than detection content. For this reason, the sibling Intelligent Detection Systems and Comprehensive Logging capabilities each defer retention, audit-log integrity, cross-repository correlation, and time synchronization to it by name instead of solving them locally.
+Every detection rule and log source in this focus area rests on a platform that is already collecting, still holding what it collected, and unaltered since that data arrived. SIEM Platform is that foundation. It covers the aggregation platform and its source connections, the retention tiers and periods the program's investigation window requires, and the tamper-evidence and duty separation that make a retained record worth reading. It also covers the time discipline without which records from different systems cannot be placed in order. This capability owns platform mechanics rather than detection content. For this reason, the sibling Intelligent Detection Systems and Comprehensive Logging capabilities each defer retention, audit-log integrity, cross-repository correlation, and time synchronization to it by name instead of solving them locally.
 
 ### DE-3.1: SIEM Capabilities
 
@@ -1991,7 +1991,7 @@ Every detection rule and log source in this domain rests on a platform that is a
 - **AU-7(1) (full):** the field-level process, sort, and search capability investigations run through.
 - **AU-12(1) (partial):** the compilation half, assembling a system-wide trail from every source class. Time Synchronization holds the tolerance half, and the two are tracked jointly.
 - **SI-4(12) (partial):** the program-wide residual Production Abuse Monitoring reserved, while that outcome holds the other, ML-serving slice.
-- **Declined:** AU-12 belongs to the Comprehensive Logging capability. IR-family controls belong to the Response domain and to Endpoint Response.
+- **Declined:** AU-12 belongs to the Comprehensive Logging capability. IR-family controls belong to the Response focus area and to Endpoint Response.
 
 **Deployment Type:**
 
@@ -2002,7 +2002,7 @@ Every detection rule and log source in this domain rests on a platform that is a
 
 - **Compute, Security Information and Event Management (SIEM) Platform:** the platform mechanics configured here and the compute they run on.
 - **Identity Platform, Network Infrastructure, Application/API, Device/Workstation, OT/ICS Device:** the source classes Data Source Connections attaches onto the common schema.
-- **Third-Party API Model:** cited for AI-Powered Analysis Integration alone. A self-hosted model falls under the Artificial Intelligence domain, and the value does not apply where no vendor route exists.
+- **Third-Party API Model:** cited for AI-Powered Analysis Integration alone. A self-hosted model falls under the Artificial Intelligence focus area, and the value does not apply where no vendor route exists.
 
 **Security Impact:** High
 
@@ -2084,7 +2084,7 @@ Every detection rule and log source in this domain rests on a platform that is a
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the remainder of the outcome's SI-4(12) (partial) mapping and is tagged Automate. Stop at enrichment, ticketing, and notification unless the Response domain's procedures authorize more, and take no IR-family citation. Exclude OT and safety-critical systems from automation and route them to the human-in-the-loop path.
+**Supplemental Guidance:** This activity carries the remainder of the outcome's SI-4(12) (partial) mapping and is tagged Automate. Stop at enrichment, ticketing, and notification unless the Response focus area's procedures authorize more, and take no IR-family citation. Exclude OT and safety-critical systems from automation and route them to the human-in-the-loop path.
 
 #### DE-3.1.5: Dashboard Monitoring
 
@@ -2124,7 +2124,7 @@ Every detection rule and log source in this domain rests on a platform that is a
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the core of the outcome's AU-6(1) (full) mapping and is tagged Automate as a named practice. Require summaries to trace back to their source records. A program-hosted model is governed under the Artificial Intelligence domain. It is Level 3, does not apply without a vendor route, and is costed on consumption pricing.
+**Supplemental Guidance:** This activity carries the core of the outcome's AU-6(1) (full) mapping and is tagged Automate as a named practice. Require summaries to trace back to their source records. A program-hosted model is governed under the Artificial Intelligence focus area. It is Level 3, does not apply without a vendor route, and is costed on consumption pricing.
 
 ### DE-3.2: Log Retention Strategy
 
@@ -2229,7 +2229,7 @@ Every detection rule and log source in this domain rests on a platform that is a
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity contributes the detection-data dimension of the outcome's AU-11 (full) mapping. Keep alert records longer than raw telemetry, with enough context to stand alone, since they are small and cheap. Incident case records follow the Response domain's IRP terms, and the longer period governs.
+**Supplemental Guidance:** This activity contributes the detection-data dimension of the outcome's AU-11 (full) mapping. Keep alert records longer than raw telemetry, with enough context to stand alone, since they are small and cheap. Incident case records follow the Response focus area's IRP terms, and the longer period governs.
 
 ### DE-3.3: Audit Log Integrity Protection
 
@@ -2336,14 +2336,14 @@ Every detection rule and log source in this domain rests on a platform that is a
 
 - **Virtual Machine/Server, Device/Workstation:** the hosts pointed at the authoritative source and measured for drift.
 - **Network Infrastructure:** the stratum servers and the paths the time protocol crosses, since a firewall change is the usual cause of lost sync.
-- **Directory/Platform Core Infrastructure:** the domain root holding the forest time role.
+- **Directory/Platform Core Infrastructure:** the focus area root holding the forest time role.
 - **Industrial Controller/SCADA:** the OS-based OT hosts disciplined here, with controllers reached only through offsets recorded at ingest.
 
 **Security Impact:** High
 
 #### DE-3.4.1: Windows Time Sync
 
-**Description:** Configure the Windows estate to take time from the domain hierarchy's authoritative root, and configure that root to synchronize against the program's designated authoritative source rather than against its own virtualization host.
+**Description:** Configure the Windows estate to take time from the focus area hierarchy's authoritative root, and configure that root to synchronize against the program's designated authoritative source rather than against its own virtualization host.
 
 **Control Type:** Technical
 

@@ -1,16 +1,16 @@
 # Application Security Plan (ASP) — Template
 
-> **How to use this template.** This is a fill-in scaffold for a program's Application Security Plan, the Application domain's governing secure-development plan-type deliverable under the SABER (`AP-6.1`, in [05-saber-application.md](../framework/05-saber-application.md)). Replace every `[bracketed]` placeholder, and delete the guidance callouts once a section is populated.
+> **How to use this template.** This is a fill-in scaffold for a program's Application Security Plan, the Application focus area's governing secure-development plan-type deliverable under the SABER (`AP-6.1`, in [05-saber-application.md](../framework/05-saber-application.md)). Replace every `[bracketed]` placeholder, and delete the guidance callouts once a section is populated.
 >
 > **Why this template isn't organized like the SABER outline.** 15 activities route into the ASP. Activities are the right unit for tracing NIST control coverage, but the wrong unit for a document a person reads. Thus, this template groups them into **6 thematic sections** by subject rather than by the SABER capability that produced them. It also moves **2 activities that are reference data, not policy prose** into their own appendix, namely the approved-component catalog and the runtime configuration baseline, which is the same split `AMP-TEMPLATE.md` and `CMP-TEMPLATE.md` use. Every section and appendix entry still names the SABER activity IDs it traces to.
 >
 > **What this document is, and is not:**
-> - **Not a compliance-verification report.** Unlike the Identity domain's AMP, this plan has no dedicated verification outcome of its own. Instead, Certification to Field's Branch Protection Compliance Report and Operations and Continuous Monitoring's Unified Vulnerability Dashboard already check conformance on an ongoing, domain-wide basis. They compare live pipeline configuration and fielded application posture against what this plan documents. Don't duplicate that checking function here, since this document states the standard and those outcomes verify conformance to it.
+> - **Not a compliance-verification report.** Unlike the Identity focus area's AMP, this plan has no dedicated verification outcome of its own. Instead, Certification to Field's Branch Protection Compliance Report and Operations and Continuous Monitoring's Unified Vulnerability Dashboard already check conformance on an ongoing, focus-area-wide basis. They compare live pipeline configuration and fielded application posture against what this plan documents. Don't duplicate that checking function here, since this document states the standard and those outcomes verify conformance to it.
 > - **Not the Security Implementation Plan.** This plan states the determination itself, such as what the secure coding standard prohibits, which components are approved, and what the release risk-scoring model weighs. It does not name the scanner, gate tool, or pipeline product that enforces it, since tool and product selection belongs in the Security Implementation Plan.
-> - **Not the SSP.** The SSP's Application domain outcome narratives point here for standard specifics rather than restating them. This document is where those specifics live, so keep them precise and in one place.
+> - **Not the SSP.** The SSP's Application focus area outcome narratives point here for standard specifics rather than restating them. This document is where those specifics live, so keep them precise and in one place.
 > - **Not the SCTM.** No control-by-control classification (System-Specific/Hybrid/Inherited) belongs here, since that is the SCTM's own field (`GV-5.9.1`).
 >
-> **This document's own NIST Control Mapping:** `SA-15 (partial)` (`AP-6.1`), claimed for the control's periodic-review clause. That clause calls for reviewing the program's complete documented secure-development process, standards, and tools as one package on a fixed cadence. Such a review is only possible once the individual determinations behind it are consolidated here. Each contributing outcome holds its own disjoint SA-15 (partial) slice for its individual determination alone. This plan's claim is disjoint by clause from all of them, and ASP Periodic Review and Revision (`AP-6.1.3`) carries it. CM-9, PL-2, and SA-3 are explicitly declined, since the Device and Infrastructure domain's CMP, the SSP, and the sibling Capability Gap Identification and Planning outcome hold them, respectively.
+> **This document's own NIST Control Mapping:** `SA-15 (partial)` (`AP-6.1`), claimed for the control's periodic-review clause. That clause calls for reviewing the program's complete documented secure-development process, standards, and tools as one package on a fixed cadence. Such a review is only possible once the individual determinations behind it are consolidated here. Each contributing outcome holds its own disjoint SA-15 (partial) slice for its individual determination alone. This plan's claim is disjoint by clause from all of them, and ASP Periodic Review and Revision (`AP-6.1.3`) carries it. CM-9, PL-2, and SA-3 are explicitly declined, since the Device and Infrastructure focus area's CMP, the SSP, and the sibling Capability Gap Identification and Planning outcome hold them, respectively.
 
 ---
 
@@ -21,9 +21,9 @@
 | Program / System Name | `[program name]` |
 | ASP Version | `[e.g., 1.0]` |
 | Date | `[YYYY-MM-DD]` |
-| Prepared By | `[Application domain ISSE / PMO ISSE, with engineering and platform leads]` |
+| Prepared By | `[Application focus area ISSE / PMO ISSE, with engineering and platform leads]` |
 | Approved By | `[the accountable authority per AP-6.1.2, named under Approval, below]` |
-| Source SADD Version | `[the SADD version whose Application domain outcomes this plan operationalizes, where the program maintains a SADD]` |
+| Source SADD Version | `[the SADD version whose Application focus area outcomes this plan operationalizes, where the program maintains a SADD]` |
 | Classification / Handling | `[marking]` |
 
 ### Version History
@@ -38,7 +38,7 @@
 
 ## Purpose and Scope
 
-`[One paragraph: this ASP consolidates the Application domain's determinations into a single governing document for [program name]. These cover application intake and onboarding standards, security requirements, threat modeling methodology, secure coding and component standards, and dependency license and provenance criteria. They also cover the adversarial code review process, runtime security baseline, deployment risk threshold model, RASP policy, and vulnerability disclosure policy. As a result, intake, requirements, engineering, certification, and operations activities share one referenceable source.]`
+`[One paragraph: this ASP consolidates the Application focus area's determinations into a single governing document for [program name]. These cover application intake and onboarding standards, security requirements, threat modeling methodology, secure coding and component standards, and dependency license and provenance criteria. They also cover the adversarial code review process, runtime security baseline, deployment risk threshold model, RASP policy, and vulnerability disclosure policy. As a result, intake, requirements, engineering, certification, and operations activities share one referenceable source.]`
 
 ---
 
@@ -106,7 +106,7 @@
 
 **Approved By:** `[name and role of the accountable authority]`
 
-**Circulated To:** `[stakeholders across the domain's contributing capabilities whose determinations this plan consolidates]`
+**Circulated To:** `[stakeholders across the focus area's contributing capabilities whose determinations this plan consolidates]`
 
 **Approval Date:** `[date]`
 

@@ -1,10 +1,10 @@
 # SABER Artifact Inventory
 
-This inventory lists every concrete artifact that the SABER's twelve domain files (`framework/02-saber-identity.md` through `framework/13-saber-compliance.md`) tell an outcome or activity to create, maintain, produce, or document. An artifact here means a tangible deliverable, such as a named plan, record, register, report, dashboard, matrix, package, log, playbook, runbook, policy, procedure, baseline, or catalog.
+This inventory lists every concrete artifact that the SABER's twelve focus area files (`framework/02-saber-identity.md` through `framework/13-saber-compliance.md`) tell an outcome or activity to create, maintain, produce, or document. An artifact here means a tangible deliverable, such as a named plan, record, register, report, dashboard, matrix, package, log, playbook, runbook, policy, procedure, baseline, or catalog.
 
-It is **not part of the rendered SABER book**, so `_quarto.yml` does not list it as a chapter. It is author-facing. It gives a PMO ISSE, or anyone scoping a Security Implementation Plan or issue-tracker backlog from the SABER, one flat list of what has to be built and maintained, without reading all of the domain text.
+It is **not part of the rendered SABER book**, so `_quarto.yml` does not list it as a chapter. It is author-facing. It gives a PMO ISSE, or anyone scoping a Security Implementation Plan or issue-tracker backlog from the SABER, one flat list of what has to be built and maintained, without reading all of the focus area text.
 
-**Method:** each domain file was read in full, and every outcome and activity was checked for a named, concrete deliverable. Activities that only perform a procedure or enforce a setting, such as "encrypt data at rest" or "rate-limit login attempts," are excluded. Many outcomes record their determinations into one governing plan, namely the AMP, CMP, VPMP, KMP, DMP, IRP, and CP, or into the authorization package chain that runs from the SADD through the Security Implementation Plan, SSP, and SCTM to the ATO Package. Those plans get one entry in their own section below rather than a repeat at every outcome. Each determination that feeds a plan is still listed under its owning domain, since it is a distinct item, such as "Password Security Requirements, recorded in the AMP."
+**Method:** each focus area file was read in full, and every outcome and activity was checked for a named, concrete deliverable. Activities that only perform a procedure or enforce a setting, such as "encrypt data at rest" or "rate-limit login attempts," are excluded. Many outcomes record their determinations into one governing plan, namely the AMP, CMP, VPMP, KMP, DMP, IRP, and CP, or into the authorization package chain that runs from the SADD through the Security Implementation Plan, SSP, and SCTM to the ATO Package. Those plans get one entry in their own section below rather than a repeat at every outcome. Each determination that feeds a plan is still listed under its owning focus area, since it is a distinct item, such as "Password Security Requirements, recorded in the AMP."
 
 ---
 
@@ -13,10 +13,10 @@ It is **not part of the rendered SABER book**, so `_quarto.yml` does not list it
 This is the trimmed list. It keeps **plans, policies, charters, formal reports and assessments, letters, agreements, and the inventories, registers, and catalogs that record what the program actually has**, meaning the things an SCA or AO reads as one coherent document, whether narrative or tabular. It excludes three kinds of output that are operational or telemetry rather than authored documentation. These are **dashboards**, which are live views, **logs and per-transaction records**, which are event streams, and **machine-generated technical artifacts**, such as SBOMs, signed manifests, hashes, and rule sets.
 
 **Two rules produced this list, and they work differently:**
-1. **Artifacts named by the RMF or JSIG always stay separate.** The SADD, Security Implementation Plan, SSP, SCTM, SIA Records, ATO Package, CCSD, ISAs, Security Assessment Plan, SAR, RAR, POA&M, Risk Register, PIA, and Periodic Authorization Status Report are each an artifact an assessor or AO expects to see by that name, so merging any of them would break those expectations. The plans paired with a `-1` control (AMP, CMP, VPMP, KMP, DMP, and the Media Protection Policy) and the domain plans the SABER adds (ASP, AISP, IRP, CP, and SCRM) already consolidate real work and also stay as they are. So does the Privacy Program Charter and Policy. It rests on `PT-1`, `PM-18`, `PM-19`, `PM-5(1)`, `AT-3(5)`, and `PM-22`, all claimed in full, which is the same pattern of a control that names a plan.
+1. **Artifacts named by the RMF or JSIG always stay separate.** The SADD, Security Implementation Plan, SSP, SCTM, SIA Records, ATO Package, CCSD, ISAs, Security Assessment Plan, SAR, RAR, POA&M, Risk Register, PIA, and Periodic Authorization Status Report are each an artifact an assessor or AO expects to see by that name, so merging any of them would break those expectations. The plans paired with a `-1` control (AMP, CMP, VPMP, KMP, DMP, and the Media Protection Policy) and the focus area plans the SABER adds (ASP, AISP, IRP, CP, and SCRM) already consolidate real work and also stay as they are. So does the Privacy Program Charter and Policy. It rests on `PT-1`, `PM-18`, `PM-19`, `PM-5(1)`, `AT-3(5)`, and `PM-22`, all claimed in full, which is the same pattern of a control that names a plan.
 2. **Everything else follows the SABER's own outcome breakdown, not an RMF naming requirement.** Dozens of charters, policies, methodologies, and reports exist as separate outcomes because that is how the framework tracks distinct NIST control citations, not because practice requires separate physical documents. Four groups of them are bundled below into **proposed compendiums**, each grouped by the audience that reads it rather than by the control it satisfies, in the same way the AMP bundles about 15 unrelated determinations into one file. They are marked *(proposed compendium)* because the title is not one the SABER uses. The framework still describes each ingredient as its own outcome, so a compendium is a document-management choice, not a framework change.
 
-Each inventory, register, or catalog is rolled up under the plan or compendium it fits best, shown on an **Includes:** line, rather than given its own entry. A few items have no governing plan in their domain to roll into, such as Detection's Honeytoken Inventory, so they keep their own line. The unfiltered inventory further down still lists everything this list rolls up or excludes.
+Each inventory, register, or catalog is rolled up under the plan or compendium it fits best, shown on an **Includes:** line, rather than given its own entry. A few items have no governing plan in their focus area to roll into, such as Detection's Honeytoken Inventory, so they keep their own line. The unfiltered inventory further down still lists everything this list rolls up or excludes.
 
 **A few items below are produced per instance rather than once.** The Model Card, the AI Threat Model, the Threat Model, and the entries in the AI/ML Model Registry are produced for each model, or for each application or change. Everything else on the list is a single program-level document.
 
@@ -61,8 +61,8 @@ Each inventory, register, or catalog is rolled up under the plan or compendium i
 ### Detection (DE)
 - **Configuration Management Plan (CMP)** *(shared with Device and Infrastructure and Network and Environment, see above. Detection has no plan of its own, so its record retention determinations record into this one.)*
     - *Includes:* Tiered Storage Boundary Determination, Long-Term/Archive Retention Period Determination, Security Alert and Detection Data Retention/Archival Policy
-- **Planted Token/Honeytoken Inventory** *(no governing plan in this domain)*
-- **User Activity Monitoring Policy** *(no governing plan in this domain)*
+- **Planted Token/Honeytoken Inventory** *(no governing plan in this focus area)*
+- **User Activity Monitoring Policy** *(no governing plan in this focus area)*
 
 ### Response (RS)
 - **Incident Response Plan (IRP)**
@@ -300,8 +300,8 @@ Detection (DE)
 │   ├── Tiered Storage Boundary Determination
 │   ├── Long-Term/Archive Retention Period Determination
 │   └── Security Alert and Detection Data Retention/Archival Policy
-├── Planted Token/Honeytoken Inventory                        [no governing plan in this domain]
-└── User Activity Monitoring Policy                            [no governing plan in this domain]
+├── Planted Token/Honeytoken Inventory                        [no governing plan in this focus area]
+└── User Activity Monitoring Policy                            [no governing plan in this focus area]
 
 Response (RS)
 └── Incident Response Plan (IRP)
@@ -427,13 +427,13 @@ Account Management Plan (AMP)
 
 ## CMP Document Outline
 
-This is a proposed table of contents for the CMP, the only governing plan that spans three domains. Device and Infrastructure names it as the consolidation point for four of its capabilities, namely Asset Lifecycle, Baseline Configuration Standards, Configuration Policy Orchestration, and Endpoint Security (`DI-6.1`). Network and Environment and Detection have no configuration management plan of their own. So Network and Environment records its architecture, segmentation, and access control determinations here, and Detection records three record retention determinations here.
+This is a proposed table of contents for the CMP, the only governing plan that spans three focus areas. Device and Infrastructure names it as the consolidation point for four of its capabilities, namely Asset Lifecycle, Baseline Configuration Standards, Configuration Policy Orchestration, and Endpoint Security (`DI-6.1`). Network and Environment and Detection have no configuration management plan of their own. So Network and Environment records its architecture, segmentation, and access control determinations here, and Detection records three record retention determinations here.
 
 **Inclusion rule:** an item is included only when its activity says to document its determination in the CMP. Device and Infrastructure's Asset Inventory Record, Enrolled-Account Register, and Tagging Framework, and Network and Environment's Network Topology Design and Security Level Target (SL-T) Assignments, carry no such instruction and are excluded.
 
 The appendix lists the approved PPS baseline from `NE-2.12.2: PPS Baseline Documentation and Approval` as `Approved PPS Baseline / Ports, Protocols, and Services Matrix (PPSM)`, so the PPSM's own name stays findable.
 
-**The outline follows `templates/CMP-TEMPLATE.md`'s thematic structure rather than the framework's nesting.** The 57 items fall into 14 sections by subject with no split by domain, so provisioning, network architecture, and detection data retention each sit in the theme they belong to. Nine activities that are reference data rather than policy prose, such as rule sets, allow-lists, a subnet table, and a firmware version table, move to an appendix. Four activities remain open questions, namely `NE-2.11.4`, `NE-3.2.5`, `NE-3.8.2`, and part of `NE-3.5.1`, since their framework text reads as a log of tuning events rather than a decided standard. `templates/CMP-TEMPLATE.md` gives the full reasoning.
+**The outline follows `templates/CMP-TEMPLATE.md`'s thematic structure rather than the framework's nesting.** The 57 items fall into 14 sections by subject with no split by focus area, so provisioning, network architecture, and detection data retention each sit in the theme they belong to. Nine activities that are reference data rather than policy prose, such as rule sets, allow-lists, a subnet table, and a firmware version table, move to an appendix. Four activities remain open questions, namely `NE-2.11.4`, `NE-3.2.5`, `NE-3.8.2`, and part of `NE-3.5.1`, since their framework text reads as a log of tuning events rather than a decided standard. `templates/CMP-TEMPLATE.md` gives the full reasoning.
 
 ```
 Configuration Management Plan (CMP)
@@ -485,7 +485,7 @@ Vulnerability and Patch Management Plan (VPMP)
 
 ## ASP Document Outline
 
-This is a proposed table of contents for the ASP (`AP-6.1`), the Application domain's governing plan. Each of its 15 items carries an explicit instruction to document its output in the ASP.
+This is a proposed table of contents for the ASP (`AP-6.1`), the Application focus area's governing plan. Each of its 15 items carries an explicit instruction to document its output in the ASP.
 
 **Where the 15 items come from:**
 - **10 items `AP-6.1` names directly:** `AP-1.3.2`, `AP-1.4.1`, `AP-2.2.1`, `AP-2.2.2`, `AP-2.8.2`, `AP-2.8.3`, `AP-4.4.1`, `AP-4.5.1`, `AP-5.9.2`, `AP-5.10.1`.
@@ -513,7 +513,7 @@ Application Security Plan (ASP)
 
 ## AISP Document Outline
 
-This is a proposed table of contents for the AISP (`AI-10.1`), the Artificial Intelligence domain's governing plan. Each of its 21 items carries an explicit instruction to document its output in the AISP.
+This is a proposed table of contents for the AISP (`AI-10.1`), the Artificial Intelligence focus area's governing plan. Each of its 21 items carries an explicit instruction to document its output in the AISP.
 
 **Where the 21 items come from:**
 - **9 items `AI-10.1.1` names directly or as a clear pair:** `AI-1.7.1` (ML-specific threat taxonomy), `AI-1.6.2` (robustness testing scope), `AI-1.4.1` and `AI-1.4.4` (approved component criteria and intake process), `AI-6.8.1` (approved optimization criteria), `AI-4.11.1` (misuse and abuse scenarios), `AI-4.8.2` (training infrastructure hardening baseline), `AI-6.5.1` (certification risk scoring model), and `AI-9.8.1` (disposal policy).
@@ -545,7 +545,7 @@ AI/ML Security Plan (AISP)
 
 ## DMP Document Outline
 
-This is a proposed table of contents for the DMP (`DA-1.9`), the Data domain's governing plan. It covers the classification, provenance, detection, loss prevention, and rights management determinations `DA-1.9` names, plus one item from the sibling Data Encryption capability.
+This is a proposed table of contents for the DMP (`DA-1.9`), the Data focus area's governing plan. It covers the classification, provenance, detection, loss prevention, and rights management determinations `DA-1.9` names, plus one item from the sibling Data Encryption capability.
 
 **Three notes on its sources:**
 - **`DA-1.7.1: De-Identification Technique Application for Release Datasets`** decides the technique-to-classification mapping and utility floor the first time it meets a classification, and applies that mapping afterward.
@@ -571,7 +571,7 @@ Data Management Plan (DMP)
 
 ## KMP Document Outline
 
-This is a proposed table of contents for the KMP (`DA-3.13`), the Data domain's second governing plan. It stays separate from the DMP because the DMP governs the data, while the KMP governs the algorithms, keys, certificates, and vaults that protect it. `DA-3.13.1` names four contributors "among others," so the outline draws on every activity in the domain that cites the KMP.
+This is a proposed table of contents for the KMP (`DA-3.13`), the Data focus area's second governing plan. It stays separate from the DMP because the DMP governs the data, while the KMP governs the algorithms, keys, certificates, and vaults that protect it. `DA-3.13.1` names four contributors "among others," so the outline draws on every activity in the focus area that cites the KMP.
 
 **Sources beyond `DA-3.13.1`'s list:** `DA-2.2.1: Minimum TLS Version/Cipher Suite Enforcement Policy`, `DA-2.5.1: Customer-Managed-Key Adoption Decision and Requirements Definition`, and `DA-3.2.2: CNSA 2.0 Algorithm Transition Planning` each record their output in the KMP. `DA-3.5.2`, `DA-3.7.1`, `DA-3.9.3`, and `DA-3.10.1` supply the key hierarchy, certificate policy, revocation, and vault access content `DA-3.13` names.
 
@@ -592,7 +592,7 @@ Key Management Plan (KMP)
 
 ## IRP Document Outline
 
-This is a proposed table of contents for the IRP (`RS-4.1`), the Response domain's governing plan. It is grounded in a control whose subject is a named plan, `IR-8` (full), rather than in a `-1` policy and procedures control. The outline draws on every activity in `framework/09-saber-response.md` that cites the IRP, plus Detection, which has no plan of its own.
+This is a proposed table of contents for the IRP (`RS-4.1`), the Response focus area's governing plan. It is grounded in a control whose subject is a named plan, `IR-8` (full), rather than in a `-1` policy and procedures control. The outline draws on every activity in `framework/09-saber-response.md` that cites the IRP, plus Detection, which has no plan of its own.
 
 **Its sources:**
 - **Response activities that document their output in the IRP,** namely `RS-1.2.1`, `RS-1.2.3`, `RS-1.6.1`, `RS-1.6.2`, `RS-1.6.4`, `RS-2.3.4`, `RS-2.4.1`, `RS-2.5.1`, `RS-2.5.2`, `RS-2.5.4`, `RS-3.1.3`, `RS-3.3.1`, `RS-3.3.2`, `RS-3.5.4`, and `RS-3.7.1`.
@@ -623,7 +623,7 @@ Incident Response Plan (IRP)
 
 ## CP Document Outline
 
-This is a proposed table of contents for the CP (`RC-4.1`), the Recovery domain's governing plan, grounded in `CP-2` (full). The outline draws on every Recovery activity that records its output in the CP, and each `CP-2a` element, a.1 through a.6, traces to an activity that produces it. No other domain hands content into the CP beyond the cross-references both sides already declare, namely the Risk domain's BIA and the Response domain's asset criticality register and return-to-operations validation.
+This is a proposed table of contents for the CP (`RC-4.1`), the Recovery focus area's governing plan, grounded in `CP-2` (full). The outline draws on every Recovery activity that records its output in the CP, and each `CP-2a` element, a.1 through a.6, traces to an activity that produces it. No other focus area hands content into the CP beyond the cross-references both sides already declare, namely the Risk focus area's BIA and the Response focus area's asset criticality register and return-to-operations validation.
 
 **Its sources:**
 - **Recovery activities that record into the CP,** including `RC-2.3.1: Immutability Configuration`, `RC-2.3.2: Geographic Redundancy`, `RC-3.4.1: Alternate Processing/Work Site Designation and Agreement`, `RC-3.4.2: Alternate Telecommunications Service Agreement and Redundancy`, and `RC-3.5.1: Manual Operational Procedure Documentation`.
@@ -631,7 +631,7 @@ This is a proposed table of contents for the CP (`RC-4.1`), the Recovery domain'
 
 `RC-3.3.3: DR Exercise Findings Remediation and Plan Update` is excluded because it is an event-driven findings log. It routes each finding's consequences to the activities that hold CP content, such as a missed objective to `RC-3.1.2`, a site deficiency to `RC-3.4`, and a broken restoration step to `RC-3.2`. `RC-1.6.4: Backup/DR Posture Dashboard` and the other monitoring and compliance activities (`RC-1.6.1` through `RC-1.6.3`, `RC-1.7.1`, and `RC-1.7.2`) are excluded as live views and reconciliation work rather than content decided once.
 
-**The outline follows `templates/CP-TEMPLATE.md`'s thematic structure.** The 12 Recovery items, plus the Risk domain's `RK-3.2.2`, which supplies the essential functions determination, fall into 7 sections. Each is a decision, roster, or procedure, so there is no appendix.
+**The outline follows `templates/CP-TEMPLATE.md`'s thematic structure.** The 12 Recovery items, plus the Risk focus area's `RK-3.2.2`, which supplies the essential functions determination, fall into 7 sections. Each is a decision, roster, or procedure, so there is no appendix.
 
 ```
 Contingency Plan (CP)
@@ -686,11 +686,11 @@ This is a proposed table of contents for the SCRM (`GV-3.5`), the governing plan
 **Its sources:**
 - **`GV-3.1.1`, `GV-3.1.2`, `GV-3.2.1`, `GV-3.3.1`, `GV-3.3.2`, `GV-3.4.1`, `GV-3.4.2`, and `GV-3.4.4`** supply the vendor assessment questions and tiering criteria, contract clause standards, the risk assessment method and dependency picture, and the sourcing, inspection, and firmware verification requirements `GV-3.5` names.
 - **`GV-3.4.5: Component Disposal and Sanitization Verification`** supplies the disposal policy, since `GV-3.4` covers a component's life from sourcing through disposal.
-- **The firmware sourcing and verification requirement** comes from `GV-3.4.4`. The per-device firmware record that activity produces lives in the Device and Infrastructure domain's device inventory, not in the SCRM.
+- **The firmware sourcing and verification requirement** comes from `GV-3.4.4`. The per-device firmware record that activity produces lives in the Device and Infrastructure focus area's device inventory, not in the SCRM.
 
 `GV-3.1.3: Vendor Assessment Findings Remediation Tracking` and `GV-3.3.3: Supply Chain Risk Finding Remediation Tracking` are continuous tracking registers, so they appear in the appendix as pointers rather than in the body. `GV-3.3.1` splits the same way. Its assessment methodology and scoring scale sit in the body, while the periodic assessment report is an appendix pointer.
 
-**`GV-3.1.4: Third-Party Application Registration in Authoritative Inventory`** registers each self-hosted third-party or vendor-hosted application as an owned, findable entity, and carries a `CM-8` (partial) slice. No other outcome covers that population. The Application domain's registration covers only first-party code, Asset Inventory and Discovery registers the compute a product runs on, and Vendor SBOM Intake tracks a product's composition. `GV-3.1.4` follows the vendor assessment and tiering in `GV-3.1.1` and `GV-3.1.2`, and it links to the vendor risk tier, composition record, and contract terms rather than restating them. The AI/ML Governance Charter covers vendor-hosted models the same way.
+**`GV-3.1.4: Third-Party Application Registration in Authoritative Inventory`** registers each self-hosted third-party or vendor-hosted application as an owned, findable entity, and carries a `CM-8` (partial) slice. No other outcome covers that population. The Application focus area's registration covers only first-party code, Asset Inventory and Discovery registers the compute a product runs on, and Vendor SBOM Intake tracks a product's composition. `GV-3.1.4` follows the vendor assessment and tiering in `GV-3.1.1` and `GV-3.1.2`, and it links to the vendor risk tier, composition record, and contract terms rather than restating them. The AI/ML Governance Charter covers vendor-hosted models the same way.
 
 **The outline follows `templates/SCRM-TEMPLATE.md`'s thematic structure.** The 10 content items fall into 6 sections, plus an appendix for the clause library's full text, the dependency map, the three registers and reports kept out of the body, and the third-party application registry. `GV-3.5.1` through `GV-3.5.3`, which author, approve, and revise the plan, appear under Document Control, Approval, and Periodic Review and Revision rather than as numbered sections, the way the CP and IRP handle theirs. The SCRM team, which `GV-3.5.1` decides, is the exception and gets its own section.
 
@@ -723,7 +723,7 @@ This is a proposed table of contents for the AI/ML Governance Charter. Like the 
 - **`GV-4.6.1: Vendor AI/ML Risk Tiering and Organizational Risk Acceptance Workflow`** is the counterpart of the SCRM's Vendor Risk Tiering Criteria (`GV-3.1.2`).
 - **`GV-4.5.2: Control-to-Requirement Traceability Maintenance`** gets a pointer rather than content, because its record lives with the program's traceability tooling and the SCTM, not in a document `GV-4` holds.
 
-**Several outcomes split between a method in the body and an output in the appendix.** `GV-4.1`'s intake and discovery process is narrative, while the populated use case list is an appendix pointer. `GV-4.2.2`'s MITRE ATLAS ranking approach is narrative, while the completed periodic ranking is an appendix pointer. `GV-4.5.1`'s determination of which frameworks bind the program, with its named gaps, is narrative, while the row-level crosswalk joins the Compliance domain's Regulatory Compliance Mapping register. `GV-4.4.3: Review Board Decision Tracking and Escalation` and `GV-4.6.2: Governance-Level Risk Assessment Findings Escalation and Remediation Tracking` are continuous tracking logs and go to the appendix.
+**Several outcomes split between a method in the body and an output in the appendix.** `GV-4.1`'s intake and discovery process is narrative, while the populated use case list is an appendix pointer. `GV-4.2.2`'s MITRE ATLAS ranking approach is narrative, while the completed periodic ranking is an appendix pointer. `GV-4.5.1`'s determination of which frameworks bind the program, with its named gaps, is narrative, while the row-level crosswalk joins the Compliance focus area's Regulatory Compliance Mapping register. `GV-4.4.3: Review Board Decision Tracking and Escalation` and `GV-4.6.2: Governance-Level Risk Assessment Findings Escalation and Remediation Tracking` are continuous tracking logs and go to the appendix.
 
 `GV-4.4.4: AI/ML Governance Posture Report` stays embedded as the Charter's closing section. Its Supplemental Guidance describes it as a periodic reported determination kept as a markdown record, not a live view, which sets it apart from `GV-1.4.4`'s dashboard.
 
@@ -750,7 +750,7 @@ AI/ML Governance Charter
     ├── MITRE ATLAS Program-Level Threat Ranking, completed output (GV-4.2.2)
     ├── AI/ML Use Case Inventory, populated register (GV-4.1.1, GV-4.1.3)
     ├── Note: the Control-to-Requirement Traceability Record (GV-4.5.2) lives in the program's OSCAL/SSP tooling, reconciled against the SCTM, not in this capability's document
-    ├── Note: GV-4.5.1's row-level crosswalk joins the Compliance domain's Regulatory Compliance Mapping register rather than a second one kept here
+    ├── Note: GV-4.5.1's row-level crosswalk joins the Compliance focus area's Regulatory Compliance Mapping register rather than a second one kept here
     └── Note: neither registry's technical fields appear here. Section 7 summarizes each model's identifying fields (registry ID, vendor, environment or endpoint, owner, criticality, classification from AI-6.7.1, AI-6.7.2, GV-4.6.3) and its risk tier from Section 6
 ```
 
@@ -758,17 +758,17 @@ AI/ML Governance Charter
 
 ## Risk Management Program Charter Document Outline
 
-This is a proposed table of contents for the Risk Management Program Charter, a proposed compendium owned by the Risk domain. Its name avoids "Risk Management Framework," which would collide with NIST's RMF, the process the SABER feeds, and it follows the naming of the Governance Program Charter and Compliance Program Plan.
+This is a proposed table of contents for the Risk Management Program Charter, a proposed compendium owned by the Risk focus area. Its name avoids "Risk Management Framework," which would collide with NIST's RMF, the process the SABER feeds, and it follows the naming of the Governance Program Charter and Compliance Program Plan.
 
-Like the other two charters, it rests on no control whose subject is a named plan. Every control touching its content is claimed as partial and split across sibling outcomes, often across domains. For example, `PM-9` is split between `RK-1.1` and `RK-1.2`, `PM-16` between `RK-2.1` and `RK-2.3`, `PM-11` among `RK-3.2` and two AI/ML Governance outcomes, and `PM-4` between `RK-1.8` and `RK-3.1`.
+Like the other two charters, it rests on no control whose subject is a named plan. Every control touching its content is claimed as partial and split across sibling outcomes, often across focus areas. For example, `PM-9` is split between `RK-1.1` and `RK-1.2`, `PM-16` between `RK-2.1` and `RK-2.3`, `PM-11` among `RK-3.2` and two AI/ML Governance outcomes, and `PM-4` between `RK-1.8` and `RK-3.1`.
 
-**The five artifacts the RMF or JSIG names in this domain stay separate:** the Risk Register (`RK-1.3`), Security Assessment Plan (`RK-1.5`), SAR (`RK-1.6`), RAR (`RK-1.7`), and POA&M (`RK-1.8`).
+**The five artifacts the RMF or JSIG names in this focus area stay separate:** the Risk Register (`RK-1.3`), Security Assessment Plan (`RK-1.5`), SAR (`RK-1.6`), RAR (`RK-1.7`), and POA&M (`RK-1.8`).
 
 **Notes on its contents:**
 - **`RK-3.1.1: Enterprise Remediation Ranking Model`** has its own section. It is a model defined once that draws on the Risk Assessment Methodology, the Risk Appetite and Tolerance Definition, and the BIA.
 - **`RK-2.3.1: Inter-Org/ISAC Indicator Sharing Participation`** is left out. Its membership terms look like charter content, but `RK-2.3.2` routes the governing policy for indicator curation and vetting to the Operate pillar's Indicator of Compromise (IOC) Feed Management, recorded in the CMP.
 - **Threat Landscape Monitoring and Reporting** is its own section for `RK-2.2: Threat Landscape Monitoring`. The Threat Actor/Campaign Tracking Register belongs to `RK-2.2.1`, not to the Threat Intelligence Program Charter (`RK-2.1`).
-- **Four outcomes split between method and output.** The rationale for the tolerance-to-acceptance-authority ladder (`RK-1.2.2`) stays in the body, and its tier table goes to the appendix. The tracking criteria (`RK-2.2.1`) and reporting cadence and recipients (`RK-2.2.3`) stay in the body, and the register and completed quarterly reports go to the appendix. The BIA methodology and tiering (`RK-3.2.1`, `RK-3.2.3`) stay in the body, and the per-process results (`RK-3.2.2`) point to the Response domain's asset register rather than being copied here.
+- **Four outcomes split between method and output.** The rationale for the tolerance-to-acceptance-authority ladder (`RK-1.2.2`) stays in the body, and its tier table goes to the appendix. The tracking criteria (`RK-2.2.1`) and reporting cadence and recipients (`RK-2.2.3`) stay in the body, and the register and completed quarterly reports go to the appendix. The BIA methodology and tiering (`RK-3.2.1`, `RK-3.2.3`) stay in the body, and the per-process results (`RK-3.2.2`) point to the Response focus area's asset register rather than being copied here.
 
 **The outline follows `templates/RISK-MANAGEMENT-PROGRAM-CHARTER-TEMPLATE.md`'s thematic structure.** The content falls into 6 sections, plus an appendix for the tier table, the tracking register, the completed reports, and the BIA results pointer.
 
@@ -784,7 +784,7 @@ Risk Management Program Charter
     ├── Tolerance-to-Acceptance-Authority Tier Table (RK-1.2.2)
     ├── Threat Actor/Campaign Tracking Register (RK-2.2.1)
     ├── Threat Landscape Assessment Reports, completed instances (RK-2.2.3)
-    └── Note: BIA per-process execution results (RK-3.2.2) live in the shared asset register the Response domain's Business Impact Classifications reads, not duplicated here
+    └── Note: BIA per-process execution results (RK-3.2.2) live in the shared asset register the Response focus area's Business Impact Classifications reads, not duplicated here
 ```
 
 ---
@@ -796,7 +796,7 @@ This is a proposed table of contents for the Privacy Program Charter and Policy 
 Those six full claims are why it stands as its own document rather than as part of the Compliance Program Plan compendium.
 
 **Two features set it apart from the other plans grounded in a named-plan control:**
-- **It has no Review and Approval activity of its own.** `CO-4.1` has four activities, namely Charter/Policy Development (`CO-4.1.1`), Roles and Responsibilities (`CO-4.1.2`), PII Accuracy and Correction Handling (`CO-4.1.3`), and Periodic Review (`CO-4.1.4`). Approval runs through the Governance domain's Policy Review and Approval Cadence (`GV-2.1.2`), as for every other program policy, and the template's Approval section reflects that.
+- **It has no Review and Approval activity of its own.** `CO-4.1` has four activities, namely Charter/Policy Development (`CO-4.1.1`), Roles and Responsibilities (`CO-4.1.2`), PII Accuracy and Correction Handling (`CO-4.1.3`), and Periodic Review (`CO-4.1.4`). Approval runs through the Governance focus area's Policy Review and Approval Cadence (`GV-2.1.2`), as for every other program policy, and the template's Approval section reflects that.
 - **It establishes the PII System/Collection Inventory but does not populate it.** `CO-4.1.1` creates the register, and `CO-4.2.1` (PIA Trigger Criteria and Intake Process) populates it, since any system that trips the PIA trigger processes personal information. `CO-4.1.4` updates it on cadence.
 
 **The outline follows `templates/PRIVACY-PROGRAM-CHARTER-AND-POLICY-TEMPLATE.md`'s thematic structure.** The 3 narrative activities fall into 3 sections. The PII inventory appears as a callout in Section 1, the activity that establishes it, rather than as a one-item appendix.
@@ -813,7 +813,7 @@ Privacy Program Charter and Policy
 
 ## Compliance Program Plan Document Outline
 
-This is a proposed table of contents for the Compliance Program Plan, a proposed compendium in the same group as the three charters. No outcome under `CO-1`, `CO-2`, or `CO-3` claims a control whose subject is a named plan. `CO-1.1` (Regulatory Compliance Mapping) carries no NIST Control Mapping, and `CO-2.2` (Control Assessment Scheduling), `CO-2.3` (Annual Security Review), and `CO-3.1` and `CO-3.2` (Audit Management) carry only partial claims. `CA-2`, for example, is split four ways among the Risk domain's Security Assessment Plan and SAR and two Compliance outcomes.
+This is a proposed table of contents for the Compliance Program Plan, a proposed compendium in the same group as the three charters. No outcome under `CO-1`, `CO-2`, or `CO-3` claims a control whose subject is a named plan. `CO-1.1` (Regulatory Compliance Mapping) carries no NIST Control Mapping, and `CO-2.2` (Control Assessment Scheduling), `CO-2.3` (Annual Security Review), and `CO-3.1` and `CO-3.2` (Audit Management) carry only partial claims. `CA-2`, for example, is split four ways among the Risk focus area's Security Assessment Plan and SAR and two Compliance outcomes.
 
 **The Continuous Monitoring Plan (`CO-2.1`) and the Privacy Impact Assessment (`CO-4.2`) stay outside it.** The ConMon plan rests on `CA-1`, the same `-1` pattern as the AMP and CMP, and the PIA is one of the RMF- and JSIG-named artifacts that always stay separate.
 
@@ -854,7 +854,7 @@ Compliance Program Plan
 
 ## Full Inventory (Unfiltered)
 
-This section lists everything the consolidated list above rolls up or excludes, including every dashboard, registry, log, and technical artifact, organized by domain with no filtering.
+This section lists everything the consolidated list above rolls up or excludes, including every dashboard, registry, log, and technical artifact, organized by focus area with no filtering.
 
 ### Identity (ID)
 Account Management Plan (AMP) · AMP-to-Configuration Variance Report · Identity Assurance Level (IAL) Determination Criteria · Status Taxonomy and Marking Convention · Re-Proofing Trigger Conditions · Proofing, Verification, and Binding Record · External Certificate Authority / Cross-Certification Trust List · Tier 0/Local Administrator Credential Rotation Cadences · Entitlement Catalog · Identity/Access Posture Dashboard · Access Review Scope and Objectives Record · Access Review Campaign Records · Approved Authenticator Types and Permitted Use Record · Assurance-Level-to-Resource-Sensitivity Mapping · Fallback/Step-Up Authenticator Policy · Password Security Requirements · OT/Legacy Authentication Compensating Controls Document · System Use Notification Banner · PIV-Denied and Degraded-Connectivity Fallback Procedures · SSO Federation Plan · Default Permissions Baseline · Adaptive, Risk-Based Access Policy · Session Risk Scoring Inputs/Thresholds Record · Session and Token Lifetime Policy · Service Account Provisioning Process Record · Agent Identity Registration Process · External Tool-Provider Registry · Tool-Provider Catalog Baseline · Client Application Certificate Trust Configuration · Developer Workflow for Secrets · Secret Rotation Cadence Record · Remediated OT/Legacy Devices and Exceptions Record · Constrained-Device Certificate Lifecycle Record · OT Credential Rotation Schedule · Privileged Role Catalog / GBAC Baseline · Administrative Tier Model and Tier Assignments · Time-Bound Role Eligibility and Duration Policy · Emergency Account Custody and Retrieval Procedures · Privileged Session Recording · Maintenance Window Schedule · Window Extension and Escalation Process Document · Maintenance Session Recording · Post-Maintenance Access Review Record · Emergency Access Test Cadence and Results Record · Vendor Support Access Policy · Unauthenticated Action Inventory · Two-Person Integrity Designated Actions List · Address Confirmation Record · NSS PKI Hardware Token Records
@@ -902,7 +902,7 @@ The sections below explain each artifact, namely what it contains, which capabil
 
 Nearly every other entry in this inventory feeds into these artifacts. Most are plan-type deliverables, which the framework names with a trailing acronym, such as `account management plan (amp)`. The rest form the authorization package chain that Governance's GV-5 capability assembles from every other pillar's outputs.
 
-| Artifact | Owning Domain | What it consolidates |
+| Artifact | Owning Focus Area | What it consolidates |
 |---|---|---|
 | **Account Management Plan (AMP)** | Identity (ID-5) | Assurance-level criteria, authenticator and session policy, service-account and OT credential rotation, privileged-elevation eligibility, and emergency-access procedures, covering nearly every ID-1 through ID-4 determination |
 | **AI/ML Security Plan (AISP)** | Artificial Intelligence (AI-10) | ML-specific threat taxonomy, robustness testing scope and Cyber T&E methodology, approved-component and approved-optimization criteria, misuse and abuse scenarios, training-infrastructure hardening baseline, certification risk-scoring model, and disposal policy. These are the standards-type determinations from AI-1 through AI-9, and the plan is the AI counterpart to Application's ASP |
@@ -1421,7 +1421,7 @@ Nearly every other entry in this inventory feeds into these artifacts. Most are 
 - Appointment Letter Register
 - Governance and Steering Committee Charter
 - Governance Decision/Action Item Log
-- Security Program Metrics/Posture Dashboard (Leadership Reporting): aggregates the risk register, POA&M, compliance status, and the Governance domain's own AI/ML Governance Posture Report, alongside the Operate pillar's detection/response feeds
+- Security Program Metrics/Posture Dashboard (Leadership Reporting): aggregates the risk register, POA&M, compliance status, and the Governance focus area's own AI/ML Governance Posture Report, alongside the Operate pillar's detection/response feeds
 - Configuration Control Board (CCB) Charter
 - Board Decision and Escalation Log
 - Zero Trust Maturity Assessment (report)
@@ -1465,7 +1465,7 @@ Nearly every other entry in this inventory feeds into these artifacts. Most are 
 - Principle-to-Control Mapping (AI) *(in AI/ML Governance Charter)*
 - AI/ML Governance Review Board Charter *(in AI/ML Governance Charter)*
 - Review Board Decision/Condition Tracking Record *(in AI/ML Governance Charter appendix)*
-- **AI/ML Governance Posture Report** (GV-4.4.4): a maintained markdown record in the program's security repository, exported to PDF on a committed cadence and delivered to the AO. It rolls up the AI/ML Use Case Inventory's tier counts, the Review Board's decision backlog and condition-closure status, open AI/ML vendor and model risk assessment findings, open AI/ML regulatory mapping gaps, and one per-model inventory spanning self-hosted and vendor-hosted models. It feeds GV-1.4.4's Security Program Metrics/Posture Dashboard as its AI/ML slice, alongside the Risk domain's Enterprise Risk Posture Dashboard and the Compliance domain's Compliance Posture Dashboard. *(It is the AI/ML Governance Charter's closing section, refreshed periodically.)*
+- **AI/ML Governance Posture Report** (GV-4.4.4): a maintained markdown record in the program's security repository, exported to PDF on a committed cadence and delivered to the AO. It rolls up the AI/ML Use Case Inventory's tier counts, the Review Board's decision backlog and condition-closure status, open AI/ML vendor and model risk assessment findings, open AI/ML regulatory mapping gaps, and one per-model inventory spanning self-hosted and vendor-hosted models. It feeds GV-1.4.4's Security Program Metrics/Posture Dashboard as its AI/ML slice, alongside the Risk focus area's Enterprise Risk Posture Dashboard and the Compliance focus area's Compliance Posture Dashboard. *(It is the AI/ML Governance Charter's closing section, refreshed periodically.)*
 - AI/ML Regulatory/Framework Requirement Map and Gap Analysis *(in AI/ML Governance Charter, holding only the narrative determination and named gaps, while the row-level crosswalk joins Compliance's Regulatory Compliance Mapping register)*
 - Control-to-Requirement Traceability Record (AI) *(in AI/ML Governance Charter appendix as a pointer note only: the record itself lives in the program's OSCAL/SSP tooling, reconciled against the SCTM)*
 - Vendor AI/ML Risk Tiering and Organizational Risk Acceptance Workflow *(in AI/ML Governance Charter)*
@@ -1496,7 +1496,7 @@ Nearly every other entry in this inventory feeds into these artifacts. Most are 
 
 **RK-3: Enterprise Risk Prioritization**
 - Enterprise Remediation Ranking Model *(in Risk Management Program Charter)*
-- Business Impact Analysis (BIA) *(in Risk Management Program Charter, where the methodology and tiering stay in the body and the per-process results point to the shared Response domain asset register)*
+- Business Impact Analysis (BIA) *(in Risk Management Program Charter, where the methodology and tiering stay in the body and the per-process results point to the shared Response focus area asset register)*
 
 ---
 
@@ -1541,7 +1541,7 @@ Nearly every other entry in this inventory feeds into these artifacts. Most are 
 
 ## Notes
 
-- **Recurring artifacts.** A few artifacts recur by name across domains because they are shared. The SBOM/VEX pair appears in first-party (AP-2.11) and vendor-supplied (AP-2.12) form. The Model Registry is written by AI-6.7 and read or updated by AI-9.6 through AI-9.8. The Risk Scoring Model pattern appears in both Application (AP-4.5) and AI (AI-6.5), since each domain scores its own release candidates.
+- **Recurring artifacts.** A few artifacts recur by name across domains because they are shared. The SBOM/VEX pair appears in first-party (AP-2.11) and vendor-supplied (AP-2.12) form. The Model Registry is written by AI-6.7 and read or updated by AI-9.6 through AI-9.8. The Risk Scoring Model pattern appears in both Application (AP-4.5) and AI (AI-6.5), since each focus area scores its own release candidates.
 - **What is excluded.** Continuous telemetry and log streams with no discrete maintained document, such as control-plane logs, flow logs, DNS query logs, and host logs, are collection outputs rather than artifacts. Activities that only perform a procedure or enforce a setting with no named deliverable, such as rate limiting, egress allow-listing, and encryption at rest, are excluded by the same test.
-- **Scale.** This inventory spans roughly 261 distinct artifacts (excluding the 24 cross-cutting governing plans/packages counted once each), drawn from all twelve domain files across the framework's three pillars.
+- **Scale.** This inventory spans roughly 261 distinct artifacts (excluding the 24 cross-cutting governing plans/packages counted once each), drawn from all twelve focus area files across the framework's three pillars.
 - **Program-wide plans versus the SSP.** The ASP and AISP hold program-wide engineering standards, while the SSP is per-system. Folding the standards into the SSP would split one source of truth across systems, which is the problem the AMP, CMP, and DMP family exists to prevent. The AISP's SA-15 (partial) claim covers only the periodic review of the whole process as one package, which no other outcome holds, and it is disjoint by population from the ASP's equivalent claim.

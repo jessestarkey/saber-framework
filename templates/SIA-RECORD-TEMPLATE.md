@@ -6,7 +6,7 @@
 >
 > **What this record is, and is not:**
 > - **Not the change approval.** The change process that owns the change approves it, under the Configuration Control Board (`GV-1.5`) where the change goes there. This record informs that approval and, for a significant change, the AO's decision, but it grants neither.
-> - **Not the asset-level analysis.** Several outcomes each analyze a change's impact on what they govern and hand the result here. These are the Device and Infrastructure domain's Change Risk Assessment (`DI-2.2.2`), System Prompt Governance (`AI-8.10`), Deployment Risk Threshold Evaluation (`AP-4.5`), Model Deployment Risk Threshold Evaluation (`AI-6.5`), and Model Optimization Governance (`AI-6.8`). This record asks a different question, namely whether the change alters anything the authorization was granted against.
+> - **Not the asset-level analysis.** Several outcomes each analyze a change's impact on what they govern and hand the result here. These are the Device and Infrastructure focus area's Change Risk Assessment (`DI-2.2.2`), System Prompt Governance (`AI-8.10`), Deployment Risk Threshold Evaluation (`AP-4.5`), Model Deployment Risk Threshold Evaluation (`AI-6.5`), and Model Optimization Governance (`AI-6.8`). This record asks a different question, namely whether the change alters anything the authorization was granted against.
 > - **Not the Privacy Impact Assessment.** A change touching personally identifiable information goes to Privacy Impact Assessments (`CO-4.2`) through its trigger criteria (`CO-4.2.1`), and this record notes the referral.
 > - **Not the documentation update.** Section 4 flags the SSP, SCTM, CCSD, and authorization package updates a change requires, while the outcomes that own those artifacts make them.
 >

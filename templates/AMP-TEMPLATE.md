@@ -1,13 +1,13 @@
 # Account Management Plan (AMP) — Template
 
-> **How to use this template.** This is a fill-in scaffold for a program's Account Management Plan, the Identity domain's governing plan-type deliverable under the SABER (`ID-5.1`, in [02-saber-identity.md](../framework/02-saber-identity.md)). Replace every `[bracketed]` placeholder, and delete the guidance callouts once a section is populated.
+> **How to use this template.** This is a fill-in scaffold for a program's Account Management Plan, the Identity focus area's governing plan-type deliverable under the SABER (`ID-5.1`, in [02-saber-identity.md](../framework/02-saber-identity.md)). Replace every `[bracketed]` placeholder, and delete the guidance callouts once a section is populated.
 >
 > **Why this template isn't organized like the SABER outline.** The framework tracks its content by *activity*, and 39 activities route into the AMP. That is the right unit for tracing NIST control coverage, but it is the wrong unit for a document a person reads. A real Account Management Plan does not put "Fallback/Step-Up Authenticator Policy," "Password Security," and "PIV-Denied and Degraded-Connectivity Fallback" in three separate sections. Instead, each is one paragraph inside a single Authentication Policy section. Thus, this template groups the 39 activities into **12 thematic sections** by subject rather than by the SABER outcome that produced them. It also moves **7 activities that are reference data, not policy prose** into their own appendix. These are catalogs, trust lists, and mapping tables that a system consults rather than policy a person reads, so keeping them out of the body stops the plan from becoming a spreadsheet transcription. Two of the seven, namely the role catalogs, serve two purposes. First, the *governing model* they embed, group-based access control scoped to least privilege, is real policy and gets its own section (5). Second, the *enumerated role list* they also produce stays in the appendix as data. Every section and appendix entry still names the SABER activity IDs it traces to, so nothing loses its grounding in the framework.
 >
 > **What this document is, and is not:**
 > - **Not the Security Policy Framework (`GV-1.1`).** The two are a disjoint-by-layer pair, not duplicates. `GV-1.1` issues the family-level `AC-1` *policy*, while this plan operationalizes its *procedures*, namely the actual proofing, credentialing, authentication, lifecycle, elevation, and access-review determinations. Don't restate the Security Policy Framework's policy statement here. Equally, don't expect this plan to stand alone, since it is the procedures half of a pairing that needs both halves to satisfy `AC-1` in full.
 > - **Not the Security Implementation Plan.** This plan states the determination itself, such as which authenticator types are approved, what a rotation cadence is, and which roles a tier model assigns, rather than the vendor, product, or PAM tool that enforces it. Stay as tool-agnostic here as the SADD is. AMP Compliance Verification (`ID-5.2`) reconciles this plan against "the identity platform's and PAM tool's actual configuration state" precisely because the written plan and the running configuration are two different things. Tool and product selection belongs in the Security Implementation Plan.
-> - **Not the SSP.** The SSP's Identity domain outcome narratives are written at a higher level and point here for specifics rather than restating them. This document is where those specifics live, so keep them precise and in one place.
+> - **Not the SSP.** The SSP's Identity focus area outcome narratives are written at a higher level and point here for specifics rather than restating them. This document is where those specifics live, so keep them precise and in one place.
 > - **Not the SCTM.** No control-by-control classification (System-Specific/Hybrid/Inherited) belongs here, since that is the SCTM's own field (`GV-5.9.1`).
 >
 > **This document's own NIST Control Mapping:** `AC-1 (partial)` (`ID-5.1`). This plan operationalizes the account-management slice of the access-control policy-and-procedures requirement. It pairs disjoint-by-layer with `GV-1.1`'s policy-tier claim of the same control. That is the same split `CMP`/`CM-1`, `KMP`/`SC-1`, `IRP`/`IR-1`, and the Media Protection Policy/`MP-1` each hold with their own family. `AC-1` has no control enhancements in SP 800-53 Rev 5, so the base-control citation is already the most specific one available. A second, related outcome, AMP Compliance Verification (`ID-5.2`), holds `CA-7 (partial)` for periodically reconciling this plan against live identity-platform and PAM tool configuration. Since that outcome verifies this plan rather than being part of it, Compliance Verification Cross-Reference, below, points to it instead of restating it here.
@@ -21,9 +21,9 @@
 | Program / System Name | `[program name]` |
 | AMP Version | `[e.g., 1.0]` |
 | Date | `[YYYY-MM-DD]` |
-| Prepared By | `[Identity domain ISSE / PMO ISSE, with identity platform and PAM tool engineering leads]` |
+| Prepared By | `[Identity focus area ISSE / PMO ISSE, with identity platform and PAM tool engineering leads]` |
 | Approved By | `[the accountable authority per ID-5.1.2, named under Approval, below]` |
-| Source SADD Version | `[the SADD version whose Identity domain outcomes this plan operationalizes, where the program maintains a SADD]` |
+| Source SADD Version | `[the SADD version whose Identity focus area outcomes this plan operationalizes, where the program maintains a SADD]` |
 | Classification / Handling | `[marking]` |
 
 ### Version History
@@ -38,7 +38,7 @@
 
 ## Purpose and Scope
 
-`[One paragraph: this AMP consolidates the Identity domain's identity assurance-level criteria, authenticator and session policy, and service-account and non-person-entity identity procedures into a single governing document for [program name]. It also brings in the non-person entity and OT credential-rotation procedures and the privileged-elevation eligibility and emergency-access procedures. As a result, proofing, credentialing, authentication, lifecycle, elevation, and access-review activities share one referenceable source.]`
+`[One paragraph: this AMP consolidates the Identity focus area's identity assurance-level criteria, authenticator and session policy, and service-account and non-person-entity identity procedures into a single governing document for [program name]. It also brings in the non-person entity and OT credential-rotation procedures and the privileged-elevation eligibility and emergency-access procedures. As a result, proofing, credentialing, authentication, lifecycle, elevation, and access-review activities share one referenceable source.]`
 
 ---
 
@@ -174,7 +174,7 @@
 
 **Approved By:** `[name and role of the accountable authority]`
 
-**Circulated To:** `[stakeholders across the Identity domain whose determinations this plan consolidates]`
+**Circulated To:** `[stakeholders across the Identity focus area whose determinations this plan consolidates]`
 
 **Approval Date:** `[date]`
 
