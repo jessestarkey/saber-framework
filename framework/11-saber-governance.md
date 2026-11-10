@@ -3095,6 +3095,28 @@ Under JSIG this attestation takes the form of the System Validation Letter, subm
 
 Disclosing an evidence gap with a date costs less than an attestation later found inaccurate, since the AO is entitled to rely on what was signed. The statement is reissued on the sibling Ongoing Authorization's trigger criteria rather than on a set of its own, and a change significant enough to require reauthorization brings a new package and a new attestation with it.
 
+#### GV-5.8.5: Model Assessment Evidence Annex
+
+**Description:** Attach each fielded model's certification evidence to the authorization package as a model-specific annex to the SSP, namely its AI Cyber T&E Plan, validation report with operational addenda, model card, red team sign-off, and risk acceptances, and replace the annex whenever Certification to Field certifies a new version.
+
+**Control Type:** Documentation
+
+**Cross-Cutting Discipline:** None
+
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+
+**ConMon Activity:** Periodic (Event-Driven)
+
+**Level of Effort:** Low
+
+**Cost:** One-Time: Low; Recurring: Low
+
+**Time Estimation:** Short-term (1–3 months)
+
+**Supplemental Guidance:** A model changes far more often than the system hosting it, so authorizing the two on one cycle either freezes the model or reopens the whole authorization for every release. The usual answer is two paths. The hosting system is authorized in the ordinary way, while each model is assessed on its own evidence and that evidence is annexed to the package, so the AO adjudicates the combination without issuing a separate authorization for the model. The DoD Artificial Intelligence Cybersecurity Risk Management Tailoring Guide calls the model path "Assess Only". JSIG and ICD 503 programs carry the same annex in whatever package form their authorization framework prescribes.
+
+The annex is assembled from artifacts the Artificial Intelligence domain already produces, so nothing is authored here. What this activity adds is the rule that a newly certified version does not reach the field until its annex is in the package, and that Ongoing Authorization's trigger criteria decide whether a new annex is a notification to the AO or a reauthorization.
+
 ### GV-5.9: Security Controls Traceability Matrix (SCTM)
 
 **Description:** A control set the program can only discuss in prose cannot be checked control by control by anybody. Build the matrix carrying every control in the tailored set to the implementation that satisfies it, the component or outcome providing it, its inheritance status, and the evidence behind it, so that a reviewer can traverse the set row by row. Validate it against the System Security Plan (SSP) so the two never disagree, and update it whenever the tailored set or an implementation changes. This is the program's own matrix rather than the separately maintained requirements traceability artifact the introduction's Scope section keeps outside the SABER, and the implementation narratives, assessment results, and control status constituting the evidentiary record stay in that artifact.
@@ -3268,7 +3290,7 @@ Build the view from the sources the program already has rather than waiting for 
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** Criteria agreed with the AO in advance are what make ongoing authorization a process rather than a run of individual negotiations. The ones that pay are written against changes an engineer would recognize, such as a new interconnection, a categorization increase, a change of hosting environment, a control implementation replaced by a materially different one, or an authorization condition that lapsed.
+**Supplemental Guidance:** Criteria agreed with the AO in advance are what make ongoing authorization a process rather than a run of individual negotiations. The ones that pay are written against changes an engineer would recognize, such as a new interconnection, a categorization increase, a change of hosting environment, a control implementation replaced by a materially different one, or an authorization condition that lapsed. A program fielding AI models adds the changes that alter what a model's annex attests to, namely a new model version, including one a provider changes without any program release, a change to a deployed model's system prompt, guardrails, retrieval sources, or tool authorizations, a new use case, and an operational adversarial re-test that falls below its minimum threshold.
 
 Publish them where the change arrives, in the Device and Infrastructure domain's Asset Lifecycle Change Control path and its Configuration Management Plan (CMP), because criteria held only inside the security organization get applied only when the security organization happens to hear about a change. The sibling Security Impact Analysis (SIA) is where they are applied, since every analyzed change is tested against them before it is implemented.
 

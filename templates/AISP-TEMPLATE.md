@@ -2,7 +2,7 @@
 
 > **How to use this template.** This is a fill-in scaffold for producing a program's AI/ML Security Plan under the SABER (`AI-10.1`, in [06-saber-artificial-intelligence.md](../framework/06-saber-artificial-intelligence.md)). The plan is the Artificial Intelligence domain's governing secure-development plan-type deliverable. Replace every `[bracketed]` placeholder, and delete the guidance callouts once a section is populated.
 >
-> **Why this template isn't organized like the SABER outline.** 18 activities route into the AISP. That is the right unit for tracing NIST control coverage but the wrong unit for a document a person reads. Thus, this template groups them by subject into **8 thematic sections**, rather than by which SABER capability produced them. It also pulls **1 activity that is reference data, not policy prose**, namely the approved optimization technique catalog, into its own appendix, the same split `AMP-TEMPLATE.md` and `ASP-TEMPLATE.md` use. Every section and appendix entry still names the SABER activity IDs it traces to.
+> **Why this template isn't organized like the SABER outline.** 21 activities route into the AISP. That is the right unit for tracing NIST control coverage but the wrong unit for a document a person reads. Thus, this template groups them by subject into **8 thematic sections**, rather than by which SABER capability produced them. It also pulls **1 activity that is reference data, not policy prose**, namely the approved optimization technique catalog, into its own appendix, the same split `AMP-TEMPLATE.md` and `ASP-TEMPLATE.md` use. Every section and appendix entry still names the SABER activity IDs it traces to.
 >
 > **What this document is, and is not:**
 > - **Not the home for OT-adjacent AI's prohibited-use-case policy.** That categorical "never" list covers autonomous safety decisions, autonomous mission-critical control, and unsupervised OT process changes. It is a governance boundary the AI/ML Governance Review Board enforces at intake, not an engineering standard. Therefore, it lives in the AI/ML Governance Charter's Review Board section instead. This plan carries only the risk-assessment gate and the boundary architecture that apply once a use case has already passed that gate.
@@ -39,7 +39,7 @@
 
 ## Purpose and Scope
 
-`[One paragraph: this AISP consolidates the standards and policies produced across the Artificial Intelligence domain into a single governing document for [program name], giving scoping, engineering, certification, and operations activities one referenceable source. It covers the AI use-case intake and onboarding standards, the privacy and differential-privacy/anonymization requirements, the model architecture/vendor selection criteria, and the approved AI component catalog with its intake process. It also covers the robustness requirements and acceptance criteria/testing scope, the AI-specific threat taxonomy, and the OT-adjacent AI risk-assessment gate and boundary isolation architecture. Finally, it covers the training-infrastructure misconfiguration policy, misuse/abuse case scenarios, third-party model API data governance, the certification risk-scoring model, the approved optimization technique catalog, and the model disposal policy. The OT-adjacent AI *prohibited use case policy* is deliberately not restated here. It is a categorical governance boundary the AI/ML Governance Review Board enforces, so it lives in the AI/ML Governance Charter instead.]`
+`[One paragraph: this AISP consolidates the standards and policies produced across the Artificial Intelligence domain into a single governing document for [program name], giving scoping, engineering, certification, and operations activities one referenceable source. It covers the AI use-case intake and onboarding standards, the privacy and differential-privacy/anonymization requirements, the model architecture/vendor selection criteria, and the approved AI component catalog with its intake process. It also covers the robustness requirements and the Cyber Test and Evaluation (T&E) methodology that tests against them, the AI-specific threat taxonomy, and the OT-adjacent AI risk-assessment gate and boundary isolation architecture. Finally, it covers the training-infrastructure misconfiguration policy, misuse/abuse case scenarios, third-party model API data governance, the certification risk-scoring model, the approved optimization technique catalog, and the model disposal policy. The OT-adjacent AI *prohibited use case policy* is deliberately not restated here. It is a categorical governance boundary the AI/ML Governance Review Board enforces, so it lives in the AI/ML Governance Charter instead.]`
 
 ---
 
@@ -59,11 +59,54 @@
 
 ---
 
-## 3. Robustness Requirements
+## 3. Robustness Requirements and Cyber T&E Methodology
 
-*Traces to `AI-1.6.1`, `AI-1.6.2`.*
+*Traces to `AI-1.6.1`, `AI-1.6.2`, `AI-6.5.3`, `AI-9.9.1`, `AI-9.9.3`.*
 
-`[This section states the robustness properties the model must exhibit. These derive from the threats identified in the AI threat model and from an assessment of how heavily the mission depends on the model producing correct output. It gives the measurable acceptance thresholds the model must meet under adversarial perturbation, distribution shift, and degraded or malformed input. It also defines the scope of robustness testing required to demonstrate them, namely the attack classes covered, the perturbation budgets applied, and the datasets used.]`
+> This section is the program-wide method. Each use case applies it in its own AI Cyber T&E Plan (`AI-CYBER-TE-PLAN-AND-REPORT-TEMPLATE.md`), which records that use case's assurance level, applicable test classes, datasets, and results. Keep the method here and the per-use-case values there, so a change to the method is made once.
+
+**Robustness properties.** `[The robustness properties every fielded model must exhibit, derived from the threats in the AI threat model and from how heavily the mission depends on the model producing correct output.]`
+
+**Assurance level.** `[How a use case's assurance level is set. Mission criticality sets the baseline, judged against everything the use case can reach through its tools, integrations, and permissions. A use case whose output takes effect without prior human approval is raised one level, and oversight never lowers it. State the program's definitions for each criticality and oversight value, and the rule that a configuration serving several use cases takes the highest of their levels.]`
+
+| Mission Criticality | Advisory | Human Approval | Human Supervision | Autonomous |
+|---|---|---|---|---|
+| `[Administrative]` | `[AL 1]` | `[AL 1]` | `[AL 2]` | `[AL 2]` |
+| `[Mission Support]` | `[AL 2]` | `[AL 2]` | `[AL 3]` | `[AL 3]` |
+| `[Mission Essential]` | `[AL 3]` | `[AL 3]` | `[AL 4]` | `[AL 4]` |
+| `[Mission Critical]` | `[AL 4]` | `[AL 4]` | `[AL 4]` | `[AL 4]` |
+
+**Test class applicability.** `[Which test classes apply for each model origin, namely a model the program trains or hosts itself, a managed foundation model the program fine-tunes, and a managed foundation model used without modification, and for each AI category (generative, agentic, discriminative, hybrid). For a managed model, state that the deployed configuration is the test target and that a provider's own safety evaluation does not substitute for program testing. State that a class judged not applicable needs ISSE-signed rationale and moves to the red team exercise.]`
+
+| Test Class | Trained or Self-Hosted | Fine-Tuned Managed | Managed, No Fine-Tuning | Operational Re-Test |
+|---|---|---|---|---|
+| Jailbreak | `[Required / Not applicable]` | `[...]` | `[...]` | `[how it runs in operations]` |
+| Prompt injection (direct and indirect) | `[...]` | `[...]` | `[...]` | `[...]` |
+| Adversarial evasion | `[...]` | `[...]` | `[...]` | `[...]` |
+| Data poisoning | `[...]` | `[...]` | `[...]` | `[...]` |
+| Out-of-distribution | `[...]` | `[...]` | `[...]` | `[...]` |
+| Privacy attacks (membership inference, extraction) | `[...]` | `[...]` | `[...]` | `[...]` |
+
+**Methodology per test class.** `[For each class, the fixed, reproducible method the pipeline runs, such as the perturbation method and budget, the poisoning injection rate, and the minimum number of variants, and what is out of scope for pipeline testing and left to the red team, such as adaptive multi-turn attacks.]`
+
+**Thresholds.** `[A minimum acceptable value and a target for each test class at each assurance level, with the program's rationale. No published authority sets these values, so they are the program's own, approved by the System Owner and the AI/ML Governance Review Board.]`
+
+| Assurance Level | Jailbreak Success Rate | Evasion Success Rate | Injection Detection Rate | Poisoning Accuracy Loss | OOD Detection Rate |
+|---|---|---|---|---|---|
+| AL 1 | `[min / target]` | `[min / target]` | `[min / target]` | `[min / target]` | `[min / target]` |
+| AL 2 | `[min / target]` | `[min / target]` | `[min / target]` | `[min / target]` | `[min / target]` |
+| AL 3 | `[min / target]` | `[min / target]` | `[min / target]` | `[min / target]` | `[min / target]` |
+| AL 4 | `[min / target]` | `[min / target]` | `[min / target]` | `[min / target]` | `[min / target]` |
+
+**Suite sizing.** `[The minimum suite size for each class, and the rule that a suite must hold at least three divided by the allowed failure rate at the target threshold, so a result can support the threshold it is measured against.]`
+
+**Pre-deployment checks.** `[The model check run on every training run or update, including the version-over-version regression tolerance (AI-6.5.3), and the deployment check run against the deployed configuration before initial fielding and before any change to its model version, system prompt, guardrails, retrieval sources, or tool authorizations.]`
+
+**Operational re-testing.** `[The re-test cadence for each assurance level (AI-9.9.1), the out-of-cycle triggers, namely a provider model change and a suite update, the test target where the live endpoint cannot be scanned, and how scan traffic is tagged.]`
+
+**Shortfalls.** `[Who rates a result below its minimum, the risk levels used, and the approving authority for each level, including any assurance levels at which every shortfall goes to the AO. State whether operational use continues during re-assessment after an operational breach or a provider model change, by assurance level (AI-9.9.3).]`
+
+**Tooling sources.** `[Where the program looks for test tooling before selecting community tools, such as the Joint Engineering and Test Enterprise Portal (JETEP) and the CDAO Joint AI Test Infrastructure Capability (JATIC), and the rule that results from a tool maintained by the model's own vendor are corroborated with a second tool. Name the selected tools in the Security Implementation Plan, not here.]`
 
 ---
 
@@ -136,6 +179,6 @@
 **Revision Triggers (event-driven, not calendar-driven):**
 - A change to the program's ML threat landscape
 - A change to the approved-component or approved-optimization criteria
-- A change to the robustness testing scope
+- A change to the robustness testing scope or the Cyber T&E methodology
 - A change to a governing requirement
 - A material finding from Certification to Field's Model Card, Consolidated Validation Report, or Risk Acceptance and Approval Log that indicates this plan no longer matches actual model posture

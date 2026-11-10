@@ -551,7 +551,7 @@ Serialization format is a related exposure the hash does not address. A checkpoi
 
 ### AI-1.6: Robustness Requirements Definition
 
-**Description:** Robustness Requirements Definition sets the standard a model has to meet under adversarial and degraded conditions, stated concretely enough that a later test can pass or fail against it. Derive the required robustness properties from the ML threat model and from how much the mission depends on the model's output being correct, then write the acceptance criteria and the testing scope that will demonstrate them. A model held only to accuracy on clean data has been measured against the one condition an adversary will not present it with.
+**Description:** Robustness Requirements Definition sets the standard a model has to meet under adversarial and degraded conditions, stated concretely enough that a later test can pass or fail against it. Derive the required robustness properties from the ML threat model, from how much the mission depends on the model's output being correct, and from how much human oversight stands between that output and its effect, then write the acceptance criteria and the testing scope that will demonstrate them. A model held only to accuracy on clean data has been measured against the one condition an adversary will not present it with.
 
 **NIST Control Mapping:**
 
@@ -572,7 +572,7 @@ Serialization format is a related exposure the hash does not address. A checkpoi
 
 #### AI-1.6.1: Robustness Requirement Derivation from Threat Model and Use Case Criticality
 
-**Description:** Derive the robustness properties the model must exhibit from the threats AI Threat Modeling identified and from an assessment of how much the mission depends on that model's output being correct, and document the required properties in the AISP.
+**Description:** Derive the robustness properties the model must exhibit from the threats AI Threat Modeling identified, set the use case's assurance level from its mission criticality and its oversight mode, and document the required properties and the assurance level in the AISP.
 
 **Control Type:** Documentation
 
@@ -590,9 +590,11 @@ Serialization format is a related exposure the hash does not address. A checkpoi
 
 **Supplemental Guidance:** This activity carries the outcome's RA-9 (partial) mapping and is the consuming half of a dependency on AI Threat Modeling, which owns the threats themselves and their quality. Criticality is the variable that keeps the requirement proportionate. A model ranking search results and a model classifying a target do not warrant the same robustness investment. Deriving both from one blanket standard either overbuilds the first or underbuilds the second.
 
+Mission criticality alone misses half of the question, so the assurance level takes two inputs. Mission criticality rates the consequence of the use case failing or being compromised, judged against everything it can reach through its tools, integrations, and permissions rather than only its intended function. Oversight mode records whether a human acts on the output, approves it before it takes effect, supervises it afterward, or is absent. A use case whose output takes effect without prior human approval is raised a level, while oversight never lowers the level criticality sets. Thus, every use case whose failure could degrade a mission operation sits at the top level however it is supervised. Approval counts only where the approver has the time, information, and authority to reject the output, since approvals given in bulk or under time pressure are supervision in practice. Both inputs are properties of the use case rather than of the model, which is why one model serving two use cases is held to the stricter of the two. The DoD Developmental Test and Evaluation of AI-Enabled Systems Guidebook asks the same question from the test side, mapping model metrics to mission effect and characterizing worst-case as well as average performance.
+
 #### AI-1.6.2: Robustness Acceptance Criteria and Testing Scope Definition
 
-**Description:** State the measurable thresholds the model must meet under adversarial perturbation, distribution shift, and degraded input, define the attack classes, perturbation budgets, and datasets the robustness testing has to cover, and document the criteria and testing scope in the AISP.
+**Description:** State the measurable thresholds each assurance level must meet under adversarial perturbation, distribution shift, and degraded input, decide which test classes apply from the model's origin and AI category, define the perturbation budgets, datasets, and minimum suite sizes the testing has to cover, and document the criteria and testing scope in the AISP.
 
 **Control Type:** Documentation
 
@@ -611,6 +613,10 @@ Serialization format is a related exposure the hash does not address. A checkpoi
 **Supplemental Guidance:** This activity carries the outcome's SA-15(1) (partial) mapping. Naming the attack classes and perturbation budgets in advance makes a later test result interpretable. Robustness measured against an unbounded or unspecified attacker is a number with no meaning. A model can also be made to look robust by testing it only against the attacks it happens to resist.
 
 The criteria are handed to the Validation and Continuous Delivery capability as its testing scope rather than re-derived there, which is why they are versioned with the requirements baseline.
+
+Which test classes apply depends on how much of the model the program controls. A model the program trains or hosts itself can be tested at the weights, including gradient-based evasion and poisoning of its training data. A managed foundation model the program fine-tunes exposes the fine-tuning data but not the weights, and one consumed without modification exposes only the deployed configuration, namely the system prompt, guardrails, retrieval sources, and tool integrations. Thus, the deployed configuration becomes the test target for a managed model, and a provider's published safety evaluation does not substitute for it, because that evaluation never saw the program's prompt, data, tools, or mission. The AI category narrows the set further. Jailbreak and prompt injection testing apply to generative and agentic systems, while adversarial evasion applies to discriminative ones. A class judged not applicable is recorded with ISSE-signed rationale, and the attack vector it covered moves to Red Teaming rather than leaving scope.
+
+Thresholds are best written as a minimum acceptable value and a target for each assurance level, with the program's own rationale, since no published authority sets numeric values. NIST AI 600-1 asks for go/no-go thresholds without prescribing them. Suite size has to be large enough for the result to support the threshold it is measured against. A useful floor is three divided by the allowed failure rate, so a target below 1% needs at least 300 cases, and a suite of 100 can never demonstrate it. Where one AISP covers many use cases, the AISP holds this methodology and each use case records its own applicable classes, thresholds, datasets, and operational re-test cadence in an AI Cyber T&E Plan written under it.
 
 ### AI-1.7: AI Threat Modeling
 
@@ -1744,7 +1750,7 @@ The accepted-finding baseline is versioned with the ruleset so that an accepted 
 
 **NIST Control Mapping:**
 
-- **RA-5 (partial):** claimed for the ML dependency surface, an independent scanning slice alongside Container Scanning's pre-deployment images, Endpoint Detection's live hosts, DAST's deployed applications, and Dependency Review's pull-request-time component review. It also sits alongside the sibling Automated Retraining Pipeline Security Assessments and Patching's operating retraining pipeline and Vulnerability and Patch Management's prioritization dimension. The base control is cited for the reason each of those slices records, since RA-5's enhancements address update cadence, breadth and depth, privileged scanning access, and trend analysis rather than the surface a scan establishes. The distinction from Dependency Review is when the question is asked rather than what is scanned. That outcome decides whether a proposed component may be adopted at the moment a developer proposes it, while this one keeps asking about the versions already pinned into training environments. This is the harder problem here, because reproducibility requirements hold those versions still while advisories continue to arrive against them.
+- **RA-5 (partial):** claimed for the ML dependency surface, an independent scanning slice alongside Container Scanning's pre-deployment images, Endpoint Detection's live hosts, DAST's deployed applications, and Dependency Review's pull-request-time component review. It also sits alongside the sibling Automated Retraining Pipeline Security Assessments and Patching's operating retraining pipeline, Operational Adversarial Re-Testing's fielded models, and Vulnerability and Patch Management's prioritization dimension. The base control is cited for the reason each of those slices records, since RA-5's enhancements address update cadence, breadth and depth, privileged scanning access, and trend analysis rather than the surface a scan establishes. The distinction from Dependency Review is when the question is asked rather than what is scanned. That outcome decides whether a proposed component may be adopted at the moment a developer proposes it, while this one keeps asking about the versions already pinned into training environments. This is the harder problem here, because reproducibility requirements hold those versions still while advisories continue to arrive against them.
 - **Declined:** SR-5(2) and SR-3 are deliberately not claimed for that same reason, since the acceptance decision belongs to Dependency Review for software components and to Model Selection and Justification for model artifacts. SI-2 is likewise not claimed. The framework scopes the flaw remediation obligation to the joint claim Vulnerability and Patch Management holds across its patch-deployment, policy, and testing activities. The update policy enforced here is an ML-specific input to that process rather than a third slice of it, the same deferral Base Image Lineage Report recorded.
 
 **Deployment Type:**
@@ -2682,7 +2688,7 @@ Notebook output cells deserve explicit attention here as well as in the scanning
 
 ## AI-5: Validation and Continuous Delivery
 
-Validation and Continuous Delivery is the gate a trained model has to clear before anything is certified to field. What it asks has no counterpart in the Application domain's testing capability. Rather than asking whether the software around the model is exploitable, it asks whether the model itself can be talked out of its constraints, fooled by a perturbation, poisoned through its corpus, or made to disclose what it was trained on. Its outcomes stand up one measurement per attack class and run each against the candidate in the isolated environment that Continuous Training's Secure Model Evaluation Environment provisions. They also add the human-led exercise and the documentation artifact that no automated suite produces. Nothing here installs a runtime control. Instead, these outcomes yield evidence and tracked findings, and the decision that evidence feeds belongs to Certification to Field.
+Validation and Continuous Delivery is the gate a trained model has to clear before anything is certified to field. What it asks has no counterpart in the Application domain's testing capability. Rather than asking whether the software around the model is exploitable, it asks whether the model itself can be talked out of its constraints, fooled by a perturbation, poisoned through its corpus, or made to disclose what it was trained on. Its outcomes stand up one measurement per attack class and run each against the candidate in the isolated environment that Continuous Training's Secure Model Evaluation Environment provisions. For a managed foundation model the program does not train, the candidate is the deployed configuration rather than a new set of weights, and the applicable classes are the ones Robustness Requirements Definition selected for that model's origin. They also add the human-led exercise and the documentation artifact that no automated suite produces. Nothing here installs a runtime control. Instead, these outcomes yield evidence and tracked findings, and the decision that evidence feeds belongs to Certification to Field.
 
 ### AI-5.1: Jailbreak Testing
 
@@ -3478,7 +3484,7 @@ The destination is the program's existing log pipeline rather than a second stor
 
 ### AI-6.5: Model Deployment Risk Threshold Evaluation
 
-**Description:** Each review in this capability answers about one artifact, and a model can clear every one of them individually while carrying more accumulated weakness than the program ever agreed to field. Combine the results of this domain's jailbreak, injection, adversarial evasion, poisoning, out-of-distribution, and privacy-attack suites with the open red team findings, the card's disclosed limitations, and the rollback readiness result into a single score for the candidate model version. Gate promotion on a threshold documented in advance, and send anything above the line through the capability's acceptance log rather than around the gate. The score is a one-time computation about one model version, not a standing view of the program's ML risk.
+**Description:** Each review in this capability answers about one artifact, and a model can clear every one of them individually while carrying more accumulated weakness than the program ever agreed to field. Combine the results of this domain's jailbreak, injection, adversarial evasion, poisoning, out-of-distribution, and privacy-attack suites with the open red team findings, the card's disclosed limitations, and the rollback readiness result into a single score for the candidate model version. Gate promotion on a threshold documented in advance and on the candidate not testing worse than the version it replaces, and send anything that fails either test through the capability's acceptance log rather than around the gate. The score is a one-time computation about one model version, not a standing view of the program's ML risk.
 
 **NIST Control Mapping:**
 
@@ -3542,6 +3548,28 @@ The weights are a mission judgment rather than a technical one, and they follow 
 **Supplemental Guidance:** This activity carries the outcome's RA-7 (partial) mapping. An aggregate threshold alone is not a sufficient condition, so the gate also holds a short list of findings that block irrespective of score. The ones worth naming for a model are a successful injection on a candidate with tool access, a recovered training record from the extraction suite, a robustness result below a threshold tied to a physical process, and an unsigned or unverifiable artifact.
 
 The score, its inputs, and the threshold in force are written with the model version at the moment of promotion, because the certification claim is about what was known then and the same computation run after the next suite refresh will not reproduce it. Promotion is blocked at the registry channel rather than at the serving platform, so a candidate that fails the gate is never reachable by a deployment at all. That is a stronger position than refusing it at deploy time, and it is available here because the registry is the single path a fielded model takes.
+
+#### AI-6.5.3: Version-over-Version Robustness Regression Block
+
+**Description:** Compare each candidate's result on every applicable suite with the result of the version it would replace, and block promotion when any result regresses beyond the tolerance documented in the AISP, even where the candidate still meets the assurance level's thresholds.
+
+**Control Type:** Technical
+
+**Cross-Cutting Discipline:** Automate
+
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+
+**ConMon Activity:** Continuous
+
+**Level of Effort:** Low
+
+**Cost:** One-Time: Low; Recurring: Low
+
+**Time Estimation:** Short-term (1–3 months)
+
+**Supplemental Guidance:** This activity also carries the outcome's RA-7 (partial) mapping, as a second automated response alongside the score gate. A threshold says what the program will tolerate, while a regression says something changed for the worse, and a retraining run can lose a large share of its margin while still clearing the line. Catching that loss at the gate is cheaper than discovering it after two more releases have spent the rest. The first certified version's results become the baseline, and the tolerance absorbs ordinary run-to-run variation so that sampling noise does not block a release.
+
+For a managed foundation model with no program-controlled training run, the comparison is made on the deployed configuration whenever the program changes its prompt, guardrails, retrieval sources, tools, or model version. A regression that is accepted rather than fixed goes through Risk Acceptance and Approval Log like any other shortfall, and the accepted result becomes the new baseline.
 
 ### AI-6.6: Rollback/Kill-Switch Readiness Check
 
@@ -3797,7 +3825,7 @@ Continuous Training governs what happens after a model is fielded, when producti
 
 **NIST Control Mapping:**
 
-- **RA-5 (partial):** claimed for the operating retraining pipeline as a further scanning surface. It sits alongside Container Scanning's pre-deployment images, Endpoint Detection's live hosts, DAST's deployed applications, Dependency Review's pull-request-time component review, AI Dependency Vulnerability Scanning's resolved training dependency sets, and Vulnerability and Patch Management's prioritization dimension. The base control is cited for the reason each of those slices records, since RA-5's enhancements address update cadence, breadth and depth, privileged scanning access, and trend analysis rather than the surface a scan establishes. The split from AI Dependency Vulnerability Scanning is by subject and by trigger. That outcome scans the resolved dependency set of a training environment as a step of the pipeline that builds a model. This one assesses the orchestrator, runner images, scheduler, and registry, feature-store, and feedback-ingestion integrations of a pipeline that keeps executing after the model is fielded, on a cadence that fires whether or not anyone is preparing a run. The two are tracked together. Subject also separates the claim from Operations and Continuous Monitoring's Retraining Pipeline Integrity Verification, which detects unauthorized change to the pipeline's own definition, whereas what is assessed here is known flaws in the components that definition executes on.
+- **RA-5 (partial):** claimed for the operating retraining pipeline as a further scanning surface. It sits alongside Container Scanning's pre-deployment images, Endpoint Detection's live hosts, DAST's deployed applications, Dependency Review's pull-request-time component review, AI Dependency Vulnerability Scanning's resolved training dependency sets, Operational Adversarial Re-Testing's fielded models, and Vulnerability and Patch Management's prioritization dimension. The base control is cited for the reason each of those slices records, since RA-5's enhancements address update cadence, breadth and depth, privileged scanning access, and trend analysis rather than the surface a scan establishes. The split from AI Dependency Vulnerability Scanning is by subject and by trigger. That outcome scans the resolved dependency set of a training environment as a step of the pipeline that builds a model. This one assesses the orchestrator, runner images, scheduler, and registry, feature-store, and feedback-ingestion integrations of a pipeline that keeps executing after the model is fielded, on a cadence that fires whether or not anyone is preparing a run. The two are tracked together. Subject also separates the claim from Operations and Continuous Monitoring's Retraining Pipeline Integrity Verification, which detects unauthorized change to the pipeline's own definition, whereas what is assessed here is known flaws in the components that definition executes on.
 - **SI-2(5) (partial):** claimed for the automatic installation of updates to those components. Patching and Updates (Vulnerability and Patch Management, Device and Infrastructure) expressly declined this enhancement when it recorded that its staged, tested, and approved rollout rings reach beyond SI-2(5)'s fully automatic install. That leaves the enhancement unclaimed and makes it the precise fit for a pipeline whose runners are rebuilt and redeployed with no human release step.
 - **Declined:** SI-2, SI-2(2), and SI-2(3) are not reopened, since all three are held by the joint claim between that same Patching and Updates activity and Vulnerability and Patch Management. Setting them aside is consistent with the declination AI Dependency Vulnerability Scanning recorded, which set aside the base control's identify, report, and correct obligation rather than this enhancement's install mechanism.
 
@@ -5190,7 +5218,7 @@ Both paths need to be exercised rather than assumed, because a manual switch tha
 
 ## AI-9: Operations and Continuous Monitoring
 
-Operations and Continuous Monitoring closes the artificial intelligence domain's loop by watching a certified, fielded model for the failures that only appear after it has been serving for a while. A model decays without anyone touching it, since the world its training data described keeps moving. Meanwhile, the pipeline that would retrain it, the registry that stores it, and the callers that query it all remain live surfaces an adversary can reach long after the certification gate closed. The capability's outcomes measure the movement in what the model sees and produces, verify that the retraining path and registry are still the ones the program approved, and exercise the fielded model against a suite whose answers are already known. They also carry the serving layer's abuse findings to the organization that acts on them, keep the registry clear of versions nothing references, and close out a retired model deliberately rather than letting its assets accumulate unaccounted for.
+Operations and Continuous Monitoring closes the artificial intelligence domain's loop by watching a certified, fielded model for the failures that only appear after it has been serving for a while. A model decays without anyone touching it, since the world its training data described keeps moving. Meanwhile, the pipeline that would retrain it, the registry that stores it, and the callers that query it all remain live surfaces an adversary can reach long after the certification gate closed. The capability's outcomes measure the movement in what the model sees and produces, verify that the retraining path and registry are still the ones the program approved, exercise the fielded model against a suite whose answers are already known, and re-run the adversarial suites it was certified against. They also carry the serving layer's abuse findings to the organization that acts on them, keep the registry clear of versions nothing references, and close out a retired model deliberately rather than letting its assets accumulate unaccounted for.
 
 ### AI-9.1: Model Drift Detection and Alerting
 
@@ -5769,6 +5797,94 @@ A model whose disposal inventory was never populated is discovered incomplete at
 Verification by scan rather than by a checklist marked complete is the same discipline Media Sanitization and Destruction Procedures already requires of a sanitization action, applied here at the model level. A residual checkpoint in an unindexed bucket or a service credential still active in the identity platform is what the scan and the key-management review each exist to catch.
 
 The signed completion record is this outcome's evidentiary artifact. The sibling Model Registry Hygiene Report's reachability check then reads the registry status change to confirm no deployment still references a version its own record shows decommissioned.
+
+### AI-9.9: Operational Adversarial Re-Testing
+
+**Description:** A model certified against last quarter's attack techniques has not been tested against this quarter's, and a provider can change a managed foundation model under a fielded use case without any release by the program. Re-execute the applicable Validation and Continuous Delivery suites against each fielded model on a cadence its assurance level sets, and out of cycle when the provider changes the model or a suite gains new techniques. Hold each result to the same thresholds the model was certified against, and send a result below its minimum into re-assessment rather than into a backlog.
+
+**NIST Control Mapping:**
+
+- **CA-7 (partial):** claimed as a further subject slice, the continuing measurement of a fielded model's adversarial resistance against the thresholds it was certified to. It sits alongside Model Drift Detection and Alerting's metric and status-reporting slice and the identity, application vulnerability, and backup slices other outcomes hold, while the program-wide strategy and frequencies remain the Manage pillar's Continuous Monitoring Plan (ConMon). The cadence here is one of the frequencies that plan records.
+- **RA-5 (partial):** claimed for the fielded model's susceptibility to published attack techniques, a scanning surface alongside AI Dependency Vulnerability Scanning's training dependencies and the other slices that outcome lists. Re-running when a suite gains new techniques is the base control's requirement to scan when new vulnerabilities potentially affecting the system are identified, applied to a model rather than to software.
+- **Declined:** SA-11 is not extended into operations, because its slices in this domain are developer testing before certification, while this outcome runs after the AO's decision against a model already serving. SI-6 stays with Canary Prompt Testing, which checks that the fielded system still behaves as certified using fixed known-answer inputs, while this outcome measures adversarial resistance against a maintained corpus. CA-8 is not claimed, since the suites are automated and the human-led exercise remains Red Teaming's. RA-5(2) is held by Endpoint Detection for signature updates and is not reopened for corpus refresh, which the base already covers here.
+
+**Deployment Type:**
+
+- **Cloud, On-Premises, Hybrid:** the serving-stage basis set out under Model Drift Detection and Alerting applies, the suites being run against an endpoint that is already answering requests.
+- **Air-Gapped/Isolated:** included on that same basis, with the suites, their expected results, and corpus updates carried in as transfer items rather than fetched.
+- **Cyber-Physical System (OT/ICS):** included on that same basis, where the applicable classes are usually evasion and out-of-distribution testing run against a production-equivalent instance rather than the live process.
+
+**Affected Components:**
+
+- **AI Interface/Inference Endpoint:** the production endpoint, or a production-equivalent instance, the jailbreak, injection, and out-of-distribution suites are executed against.
+- **AI/ML System:** the registered model artifact gradient-based evasion is run against where the program holds the weights, since a serving endpoint exposes no gradients.
+- **Application/API:** the request path, retrieval sources, and tool integrations the suites travel through, which are part of what is under test for a managed model.
+
+**Security Impact:** Moderate, because nothing here blocks a deployment and Canary Prompt Testing catches the abrupt changes, but this is the only control that notices a provider-side model change eroding adversarial resistance gradually or a newly published technique working against a model already in service.
+
+#### AI-9.9.1: Scheduled Adversarial Suite Re-Execution Against Fielded Models
+
+**Description:** Re-run each fielded model's applicable jailbreak, prompt injection, adversarial evasion, and out-of-distribution suites on the cadence the AISP sets for its assurance level, against the production endpoint or a production-equivalent instance, and record each result against the model's certified thresholds.
+
+**Control Type:** Technical
+
+**Cross-Cutting Discipline:** Automate
+
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+
+**ConMon Activity:** Continuous
+
+**Level of Effort:** Moderate
+
+**Cost:** One-Time: Moderate; Recurring: Low
+
+**Time Estimation:** Short-term (1–3 months)
+
+**Supplemental Guidance:** This activity carries the outcome's CA-7 (partial) mapping. A quarterly cadence is a reasonable floor for the lower assurance levels and a monthly one for the higher, with each use case's cadence recorded in its AI Cyber T&E Plan. Where scanning the live endpoint would affect mission operations, a production-equivalent instance serves instead, provided it carries the same model version, prompt, guardrails, retrieval sources, and tools.
+
+Scan traffic is tagged so the SIEM and the drift monitors can tell it from operational use, the same exclusion Canary Prompt Testing applies to its own inputs. Data poisoning testing is not repeated here, since it is a training-time test and runs again in Validation and Continuous Delivery whenever the model is retrained. Results are appended to the model's validation report as dated addenda rather than replacing the certification result.
+
+#### AI-9.9.2: Out-of-Cycle Re-Testing on Provider Model Change or Suite Update
+
+**Description:** Detect when a provider changes the foundation model behind a fielded use case or when a suite gains newly published techniques, re-run the applicable suites immediately rather than at the next scheduled cycle, and submit a provider model change to the Governance domain's Security Impact Analysis (SIA).
+
+**Control Type:** Technical
+
+**Cross-Cutting Discipline:** Automate
+
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+
+**ConMon Activity:** Periodic (Event-Driven)
+
+**Level of Effort:** Moderate
+
+**Cost:** One-Time: Moderate; Recurring: Low
+
+**Time Estimation:** Short-term (1–3 months)
+
+**Supplemental Guidance:** This activity carries the outcome's RA-5 (partial) mapping. A provider-initiated model change is the case this outcome exists for, because the model is already serving when the change is noticed and no program release ever passed it through Certification to Field. Detection draws on the version identifier the provider's API reports, the provider's change notices that Vendor Security Posture Monitoring reviews, and a canary failure that suggests an unannounced swap.
+
+Whether operational use continues while the re-test and re-assessment run is decided in advance by assurance level. A sensible rule suspends the higher levels until re-assessment completes and lets the lower levels continue on the strength of a passing out-of-cycle scan. A suite update is the other trigger, since a new technique published this month is untested against every model fielded before it.
+
+#### AI-9.9.3: Operational Threshold Breach Re-Assessment
+
+**Description:** Route any operational result below its minimum acceptable threshold into a formal re-assessment, decide with the ISSM under the AISP's shortfall rules whether the use case continues under compensating controls in the meantime, and notify the AO for the higher assurance levels.
+
+**Control Type:** Process
+
+**Cross-Cutting Discipline:** None
+
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+
+**ConMon Activity:** Periodic (Event-Driven)
+
+**Level of Effort:** Low
+
+**Cost:** One-Time: Low; Recurring: Low
+
+**Time Estimation:** Short-term (1–3 months)
+
+**Supplemental Guidance:** This activity carries the response element of the outcome's CA-7 (partial) mapping. A breach in operation takes the same three dispositions a pre-deployment shortfall does, namely remediation, compensating controls such as human review or a narrowed scope, or a recorded acceptance through Certification to Field's Risk Acceptance and Approval Log. The difference is that the model is already in use, so the interim decision about continued operation cannot wait for the root cause. A breach large enough to meet Ongoing Authorization's reauthorization trigger criteria is a security impact analysis input as well as a finding.
 
 ## AI-10: AI/ML Security Planning
 
