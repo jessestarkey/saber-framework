@@ -1,16 +1,16 @@
 # Key Management Plan (KMP) — Template
 
-> **How to use this template.** This is a fill-in scaffold for producing a program's Key Management Plan per the SABER framework (`saber-framework` repo, `DA-3.13`) — the Data domain's second governing plan-type deliverable, covering the cryptographic machinery (algorithms, keys, certificates, vaults) that protects the data the DMP governs. Replace every `[bracketed]` placeholder and delete guidance callouts once a section is populated.
+> **How to use this template.** This is a fill-in scaffold for producing a program's Key Management Plan per the SABER framework (`saber-framework` repo, `DA-3.13`). The KMP is the Data domain's second governing plan-type deliverable, and it covers the algorithms, keys, certificates, and vaults that protect the data the DMP governs. Replace every `[bracketed]` placeholder, and delete the guidance callouts once a section is populated.
 >
-> **Why this template isn't organized like the SABER outline.** 12 activities route into the KMP — the right unit for tracing NIST control coverage, the wrong unit for a document a person reads. This template groups them into **5 thematic sections** by subject instead of by which SABER capability produced them. Unlike the other plan templates, **there's no appendix here** — every one of the 12 items is a genuine decision or procedure, not a catalog or rule set a system merely consults. Every section still names the SABER activity IDs it traces to.
+> **Why this template isn't organized like the SABER outline.** 12 activities route into the KMP. Activities are the right unit for tracing NIST control coverage, but they are the wrong unit for a document a person reads. Instead, this template groups them into **5 thematic sections** by subject rather than by the SABER capability that produced them. Unlike the other plan templates, **there's no appendix here**, because every one of the 12 items is a genuine decision or procedure rather than a catalog or rule set a system merely consults. Every section still names the SABER activity IDs it traces to.
 >
 > **What this document is, and is not:**
-> - **Not the DMP.** The two are a disjoint-by-subject pair: the DMP governs what data exists and what handling each class requires; this plan governs the algorithms, keys, certificates, and vaults that implement that protection. A classification-to-encryption-*requirement* mapping belongs in the DMP; the algorithm baseline, key ownership infrastructure, and certificate lifecycle that requirement draws on belong here.
-> - **Not the Security Implementation Plan.** This plan states the determination itself — which algorithms are approved, what the key rotation cadence is, which vault tier is selected — not the specific HSM, vault product, or CA platform that implements it. Tool and product selection belongs in the Security Implementation Plan.
-> - **Not the SSP.** The SSP's Data domain outcome narratives point here for specifics rather than restating them. This document is where those specifics actually live; keep them precise and in one place.
-> - **Not the SCTM.** No control-by-control classification (System-Specific/Hybrid/Inherited) belongs here — that's the SCTM's own field (`GV-5.9.1`).
+> - **Not the DMP.** The two form a pair that is disjoint by subject. The DMP governs what data exists and what handling each class requires, while this plan governs the algorithms, keys, certificates, and vaults that implement that protection. Thus, a mapping from classification to encryption *requirement* belongs in the DMP. The algorithm baseline, key ownership infrastructure, and certificate lifecycle that the requirement draws on belong here.
+> - **Not the Security Implementation Plan.** This plan states the determination itself, such as which algorithms are approved, what the key rotation cadence is, and which vault tier is selected. It does not name the specific HSM, vault product, or CA platform that implements it, since tool and product selection belongs in the Security Implementation Plan.
+> - **Not the SSP.** The SSP's Data domain outcome narratives point here for specifics rather than restating them. This document is where those specifics live, so keep them precise and in one place.
+> - **Not the SCTM.** No control-by-control classification as System-Specific, Hybrid, or Inherited belongs here, because that is the SCTM's own field (`GV-5.9.1`).
 >
-> **This document's own NIST Control Mapping:** `SC-1 (partial)` (`DA-3.13`) — this plan operationalizes the cryptographic and key management slice of the system and communications protection policy-and-procedures requirement, the same disjoint-by-layer split the AMP records for `AC-1`. `SC-1` has no control enhancements defined in SP 800-53 Rev 5, so the base-control citation is already the maximum available specificity.
+> **This document's own NIST Control Mapping:** `SC-1 (partial)` (`DA-3.13`). This plan operationalizes the cryptographic and key management slice of the system and communications protection policy-and-procedures requirement. It follows the same disjoint-by-layer split the AMP records for `AC-1`. Since `SC-1` has no control enhancements defined in SP 800-53 Rev 5, the base-control citation is already as specific as the catalog allows.
 
 ---
 
@@ -22,7 +22,7 @@
 | KMP Version | `[e.g., 1.0]` |
 | Date | `[YYYY-MM-DD]` |
 | Prepared By | `[Data domain ISSE / PMO ISSE, with the key management, PKI, and secrets vault platform leads]` |
-| Approved By | `[the accountable authority per DA-3.13.2 — see Approval, below]` |
+| Approved By | `[the accountable authority per DA-3.13.2, see Approval, below]` |
 | Source SADD Version | `[the SADD version whose Data domain outcomes this plan operationalizes, where the program maintains a SADD]` |
 | Classification / Handling | `[marking]` |
 
@@ -32,13 +32,13 @@
 |---|---|---|---|
 | 0.1 | `[date]` | `[name]` | Initial draft |
 
-> Review at least annually, but the triggers that actually drive revision are event-driven — see Periodic Review and Revision, below. This is a One-Time issuance (`DA-3.13.1`) kept current by Periodic Review and Revision (`DA-3.13.3`) thereafter, not a document rewritten from scratch each cycle.
+> Review at least annually, though the triggers that actually drive revision are event-driven, as Periodic Review and Revision below describes. This is a One-Time issuance (`DA-3.13.1`) that Periodic Review and Revision (`DA-3.13.3`) keeps current, rather than a document rewritten from scratch each cycle.
 
 ---
 
 ## Purpose and Scope
 
-`[One paragraph: this KMP consolidates the TLS enforcement policy, customer-managed-key adoption decision, approved cryptographic algorithm baseline, CNSA 2.0 transition plan, vault service tier selection, key rotation cadences, key hierarchy and BYOK path, key escrow and recovery procedures, certificate profiles and issuance policy, revocation procedures, and secrets vault access policy produced across the Data domain into a single governing document for [program name], giving every outcome across the program that draws a key, certificate, or cryptographic algorithm one referenceable source.]`
+`[One paragraph: this KMP consolidates the Data domain's key management decisions into a single governing document for [program name]. These decisions are the TLS enforcement policy, customer-managed-key adoption decision, approved cryptographic algorithm baseline, CNSA 2.0 transition plan, and vault service tier selection. They also include the key rotation cadences, key hierarchy and BYOK path, key escrow and recovery procedures, certificate profiles and issuance policy, revocation procedures, and secrets vault access policy. As a result, every outcome across the program that draws a key, certificate, or cryptographic algorithm has one referenceable source.]`
 
 ---
 
@@ -46,7 +46,7 @@
 
 *Traces to `DA-2.2.1`, `DA-3.1.2`, `DA-3.2.2`.*
 
-`[This section states the minimum TLS version, the permitted cipher suites, and the permitted key exchange and signature algorithms that the program's data services are allowed to negotiate, drawn from the program's approved cryptographic baseline, along with the exception path for a service that cannot yet meet it. It gives the approved algorithms, key lengths, modes, and protocol versions permitted for each cryptographic use — data at rest, data in transit, and key management — and its own exception path. It also lays out the sequence in which the program moves to CNSA 2.0 approved algorithms, ordered against the cryptographic inventory's priorities and the transition guidance's published timelines, and identifies the platform and vendor dependencies that gate each step.]`
+`[This section states the minimum TLS version, permitted cipher suites, and permitted key exchange and signature algorithms the program's data services may negotiate, drawn from the program's approved cryptographic baseline. It also gives the exception path for a service that cannot yet meet that baseline. It lists the approved algorithms, key lengths, modes, and protocol versions for each cryptographic use, namely data at rest, data in transit, and key management, along with their own exception path. Finally, it lays out the sequence in which the program moves to CNSA 2.0 approved algorithms, ordered against the cryptographic inventory's priorities and the transition guidance's published timelines. It also identifies the platform and vendor dependencies that gate each step.]`
 
 ---
 
@@ -54,7 +54,7 @@
 
 *Traces to `DA-2.5.1`, `DA-3.1.4`, `DA-3.3.2`.*
 
-`[This section states which workloads and data classes require customer-managed keys and which may use platform-managed keys instead, and the availability, rotation, recovery, and separation-of-duties requirements that attach to each choice. It also names the key management and secrets vault service tier selected, confirms it meets the program's required FIPS 140-3 validation level, hardware protection, availability, and transaction throughput, and gives the rationale for the tier chosen. Where the program protects classified information with NSA-approved cryptography, it states which uses rely on Type 1 products or a Commercial Solutions for Classified (CSfC) layered solution, and that keying material for Type 1 products comes through NSA's key management infrastructure rather than the program's own.]`
+`[This section states which workloads and data classes require customer-managed keys and which may use platform-managed keys instead. It also sets the availability, rotation, recovery, and separation-of-duties requirements that attach to each choice. It names the key management and secrets vault service tier selected and gives the rationale for that choice. It also confirms the tier meets the program's required FIPS 140-3 validation level, hardware protection, availability, and transaction throughput. Where the program protects classified information with NSA-approved cryptography, it states which uses rely on Type 1 products or a Commercial Solutions for Classified (CSfC) layered solution. In that case, it also states that keying material for Type 1 products comes through NSA's key management infrastructure rather than the program's own.]`
 
 ---
 
@@ -62,7 +62,7 @@
 
 *Traces to `DA-3.5.1`, `DA-3.5.2`, `DA-3.5.4`.*
 
-`[This section gives the rotation cadence for every key type the program manages, set according to that key's use and the classification tier of the data it protects. It describes the program's key hierarchy — root and key-encryption keys held separate from the data-encryption keys they wrap — and the bring-your-own-key path available for externally generated material. It also details the procedures for retaining, protecting, and recovering escrowed key material when an operational key is lost, destroyed, or otherwise unusable, and states who is authorized to approve a recovery and under what conditions.]`
+`[This section gives the rotation cadence for every key type the program manages, set by that key's use and the classification tier of the data it protects. It describes the program's key hierarchy, in which root and key-encryption keys stay separate from the data-encryption keys they wrap. It also describes the bring-your-own-key path available for externally generated material. Finally, it details how the program retains, protects, and recovers escrowed key material when an operational key is lost, destroyed, or otherwise unusable. It states who may approve a recovery and under what conditions.]`
 
 ---
 
@@ -70,7 +70,7 @@
 
 *Traces to `DA-3.7.1`, `DA-3.9.3`.*
 
-`[This section defines the certificate profile and issuance policy used for each certificate purpose — validity period, required key usage extensions, subject alternative name constraints, and permitted algorithms. It also states the procedure for revoking a certificate on compromise, decommissioning, or role change, who is authorized to approve a revocation, and the maximum acceptable interval for publishing the update to CRL or OCSP.]`
+`[This section defines the certificate profile and issuance policy for each certificate purpose, namely the validity period, required key usage extensions, subject alternative name constraints, and permitted algorithms. It also states the procedure for revoking a certificate on compromise, decommissioning, or role change. It names who may approve a revocation and the maximum acceptable interval for publishing the update to CRL or OCSP.]`
 
 ---
 
@@ -78,7 +78,7 @@
 
 *Traces to `DA-3.10.1`.*
 
-`[This section defines the vault's access policy: each principal is granted only the specific secrets, keys, and operations its function requires, the ability to manage a secret is kept separate from the ability to read it, and the ability to use a key is kept separate from the ability to export or delete it.]`
+`[This section defines the vault's access policy, under which each principal receives only the specific secrets, keys, and operations its function requires. The ability to manage a secret stays separate from the ability to read it, and the ability to use a key stays separate from the ability to export or delete it.]`
 
 ---
 
@@ -86,7 +86,7 @@
 
 > Per KMP Review and Approval (`DA-3.13.2`).
 
-**Approved By:** `[name, role — the accountable authority]`
+**Approved By:** `[name and role of the accountable authority]`
 
 **Circulated To:** `[stakeholders across the domain's contributing capabilities, and the outcomes elsewhere in the program whose keys, certificates, and cryptographic algorithms this plan governs]`
 
