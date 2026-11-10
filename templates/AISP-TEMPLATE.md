@@ -1,6 +1,6 @@
 # AI/ML Security Plan (AISP) — Template
 
-> **How to use this template.** This is a fill-in scaffold for producing a program's AI/ML Security Plan under the SABER (`AI-10.1`, in [06-saber-artificial-intelligence.md](../06-saber-artificial-intelligence.md)). The plan is the Artificial Intelligence domain's governing secure-development plan-type deliverable. Replace every `[bracketed]` placeholder, and delete the guidance callouts once a section is populated.
+> **How to use this template.** This is a fill-in scaffold for producing a program's AI/ML Security Plan under the SABER (`AI-10.1`, in [06-saber-artificial-intelligence.md](../framework/06-saber-artificial-intelligence.md)). The plan is the Artificial Intelligence domain's governing secure-development plan-type deliverable. Replace every `[bracketed]` placeholder, and delete the guidance callouts once a section is populated.
 >
 > **Why this template isn't organized like the SABER outline.** 18 activities route into the AISP. That is the right unit for tracing NIST control coverage but the wrong unit for a document a person reads. Thus, this template groups them by subject into **8 thematic sections**, rather than by which SABER capability produced them. It also pulls **1 activity that is reference data, not policy prose**, namely the approved optimization technique catalog, into its own appendix, the same split `AMP-TEMPLATE.md` and `ASP-TEMPLATE.md` use. Every section and appendix entry still names the SABER activity IDs it traces to.
 >

@@ -7,20 +7,20 @@ book:
   output-file: "saber-framework"
   chapters:
     - index.md
-    - 01-saber-intro.md
-    - 02-saber-identity.md
-    - 03-saber-device-and-infrastructure.md
-    - 04-saber-network-and-environment.md
-    - 05-saber-application.md
-    - 06-saber-artificial-intelligence.md
-    - 07-saber-data.md
-    - 08-saber-detection.md
-    - 09-saber-response.md
-    - 10-saber-recovery.md
-    - 11-saber-governance.md
-    - 12-saber-risk.md
-    - 13-saber-compliance.md
-    - 14-saber-conclusion.md
+    - framework/01-saber-intro.md
+    - framework/02-saber-identity.md
+    - framework/03-saber-device-and-infrastructure.md
+    - framework/04-saber-network-and-environment.md
+    - framework/05-saber-application.md
+    - framework/06-saber-artificial-intelligence.md
+    - framework/07-saber-data.md
+    - framework/08-saber-detection.md
+    - framework/09-saber-response.md
+    - framework/10-saber-recovery.md
+    - framework/11-saber-governance.md
+    - framework/12-saber-risk.md
+    - framework/13-saber-compliance.md
+    - framework/14-saber-conclusion.md
 
 filters:
   - diagram

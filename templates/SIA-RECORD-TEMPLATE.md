@@ -1,6 +1,6 @@
 # Security Impact Analysis (SIA) Record — Template
 
-> **How to use this template.** This is a fill-in scaffold for one Security Impact Analysis record under the SABER (`GV-5.11`, in [11-saber-governance.md](../11-saber-governance.md)). Unlike the plan templates, it is not a document issued once and then revised. Instead, copy it for every proposed change that reaches the SIA intake, and retain the completed record with the change record it analyzes. Replace every `[bracketed]` placeholder, and delete the guidance callouts once a section is populated.
+> **How to use this template.** This is a fill-in scaffold for one Security Impact Analysis record under the SABER (`GV-5.11`, in [11-saber-governance.md](../framework/11-saber-governance.md)). Unlike the plan templates, it is not a document issued once and then revised. Instead, copy it for every proposed change that reaches the SIA intake, and retain the completed record with the change record it analyzes. Replace every `[bracketed]` placeholder, and delete the guidance callouts once a section is populated.
 >
 > **How it is organized.** Each section is one step of the analysis, in the order the four activities run, namely intake and classification (`GV-5.11.1`), impact determination (`GV-5.11.2`), significance determination and routing (`GV-5.11.3`), and post-change control verification (`GV-5.11.4`). Sections 1 through 4 are completed before the change is approved, and Section 5 after it is implemented.
 >

@@ -1,6 +1,6 @@
 # Data Management Plan (DMP) — Template
 
-> **How to use this template.** This is a fill-in scaffold for producing a program's Data Management Plan per the SABER (`DA-1.9`, in [07-saber-data.md](../07-saber-data.md)). The DMP is the Data domain's governing plan-type deliverable for the data itself, as distinct from the cryptographic machinery that protects it, which the KMP governs. Replace every `[bracketed]` placeholder, and delete the guidance callouts once a section is populated.
+> **How to use this template.** This is a fill-in scaffold for producing a program's Data Management Plan per the SABER (`DA-1.9`, in [07-saber-data.md](../framework/07-saber-data.md)). The DMP is the Data domain's governing plan-type deliverable for the data itself, as distinct from the cryptographic machinery that protects it, which the KMP governs. Replace every `[bracketed]` placeholder, and delete the guidance callouts once a section is populated.
 >
 > **Why this template isn't organized like the SABER outline.** 10 activities route into the DMP. Activities are the right unit for tracing NIST control coverage, but they are the wrong unit for a document a person reads. Instead, this template groups them into **5 thematic sections** by subject rather than by the SABER capability that produced them. It also pulls **1 activity that is reference data, not policy prose**, namely the DLP rule set, into its own appendix, which is the same split the other plan templates use. Every section and appendix entry still names the SABER activity IDs it traces to.
 >

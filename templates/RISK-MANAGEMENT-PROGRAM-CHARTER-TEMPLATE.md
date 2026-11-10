@@ -1,6 +1,6 @@
 # Risk Management Program Charter — Template
 
-> **How to use this template.** This is a fill-in scaffold for producing a program's Risk Management Program Charter under the SABER (`RK-1` through `RK-3`, in [12-saber-risk.md](../12-saber-risk.md)). Replace every `[bracketed]` placeholder, and delete the guidance callouts once a section is populated.
+> **How to use this template.** This is a fill-in scaffold for producing a program's Risk Management Program Charter under the SABER (`RK-1` through `RK-3`, in [12-saber-risk.md](../framework/12-saber-risk.md)). Replace every `[bracketed]` placeholder, and delete the guidance callouts once a section is populated.
 >
 > **On the name.** The SABER framework's own inventory proposed calling this document the "Risk Management Framework", but that name collides directly with NIST's own well-known Risk Management Framework (RMF). The RMF is the seven-step Categorize/Select/Implement/Assess/Authorize/Monitor process that this entire SABER framework exists to feed. A SABER-native document sharing that name would confuse the two at exactly the moment an assessor or AO needs them kept apart. Instead, "Risk Management Program Charter" follows the naming shape the Governance Program Charter and Compliance Program Plan already use. Essentially, this document is a program-level artifact that *supports* the program's execution of the real RMF, not a restatement of it.
 >

@@ -1,6 +1,6 @@
 # AI/ML Governance Charter — Template
 
-> **How to use this template.** This template is a fill-in scaffold for a program's AI/ML Governance Charter under the SABER (`GV-4: AI/ML Governance`, in [11-saber-governance.md](../11-saber-governance.md)). Replace every `[bracketed]` placeholder, and delete the guidance callouts once a section is populated.
+> **How to use this template.** This template is a fill-in scaffold for a program's AI/ML Governance Charter under the SABER (`GV-4: AI/ML Governance`, in [11-saber-governance.md](../framework/11-saber-governance.md)). Replace every `[bracketed]` placeholder, and delete the guidance callouts once a section is populated.
 >
 > **Why this document is architecturally like the Governance Program Charter, not the AMP/CMP/IRP/CP/SCRM.** No outcome under `GV-4` claims a control whose own subject is a named plan or charter document, the way `GV-3.5` claims `SR-2` for the SCRM. `GV-4.3` (Responsible AI Policy) and `GV-4.5` (Regulatory Mapping) carry **no NIST Control Mapping at all**, and each explains its declined controls at length in its own source text. `GV-4.1`, `GV-4.2`, `GV-4.4`, and `GV-4.6` each carry only partial claims on controls whose subject is an inventory, an assessment, or a review process. The Governance domain also never names an "AI/ML Governance Charter" or a "compendium." Thus, this is a **proposed compendium**, namely a document-management bundle for the audience that reads AI/ML governance material rather than a control-grounded plan.
 >
