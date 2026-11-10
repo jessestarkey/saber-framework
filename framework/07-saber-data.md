@@ -12,21 +12,21 @@ Every other part of this domain applies a rule to a piece of data, and none of t
 
 **NIST Control Mapping:**
 
-- **CM-12 (partial):** the only claim of the control in the framework, for identifying and documenting where the program's sensitive information resides and which components process and store it. It is partial because the control also obliges documenting changes to those locations over time, which the DMP's retention and disposition schedule and the domain's own inventory practices carry alongside this outcome.
-- **CM-12(1) (full):** the enhancement asks for automated tools that identify information on system components, and the two activities here are exactly that tooling across unstructured and structured stores. Nothing in the enhancement's language is left to another outcome.
-- **AC-16 (partial):** provides the means to associate classification attributes with information in storage. This base claim does not reopen any existing one. AC-16(3) is held by the Artificial Intelligence domain's Retrieval-Augmented Generation (RAG) and Vector Store Security for system-maintained attribute associations across an embedding transformation. AC-16(7) and AC-16(10) are held by the sibling Attribute-Based Data and Application Access Enforcement (ABAC) for the schema those attributes are drawn from.
-- **AC-16(1) (partial):** associates those attributes dynamically as data is created, ingested, or changed rather than only during a scheduled sweep.
-- **Declined:** RA-2 is deliberately not claimed, because categorizing the system and its information types at the impact level is the Manage pillar's Security Categorization. This outcome consumes those information-type definitions to label instances of data rather than issuing the categorization itself.
+- **CM-12 (partial):** the framework's only claim of the control, for documenting where sensitive information resides and which components hold it. It is partial because tracking location changes over time also rests on the DMP's retention and disposition schedule.
+- **CM-12(1) (full):** the two activities are the automated tooling that identifies information on system components, across unstructured and structured stores.
+- **AC-16 (partial):** associates classification attributes with information in storage, a partial slice. AC-16(3) is held by the Artificial Intelligence domain, and AC-16(7) and AC-16(10) by Attribute-Based Data and Application Access Enforcement (ABAC).
+- **AC-16(1) (partial):** associates attributes dynamically as data is created, ingested, or changed, a partial slice beyond the scheduled sweep.
+- **Declined:** RA-2 belongs to the Manage pillar's Security Categorization, while this outcome only labels data against those information types.
 
 **Deployment Type:**
 
-- **Cloud, On-Premises, Hybrid, Air-Gapped/Isolated:** discovery and labeling apply to whatever file, object, endpoint, and database stores the program operates, wherever those stores sit.
-- **Cyber-Physical System (OT/ICS):** omitted. Control-system process data reaches conventional stores through the historian and transfer paths the Network and Environment domain governs, and it is labeled there rather than by a scanner deployed onto a controller.
+- **Cloud, On-Premises, Hybrid, Air-Gapped/Isolated:** discovery and labeling apply to the program's file, object, endpoint, and database stores wherever they sit.
+- **Cyber-Physical System (OT/ICS):** omitted, because control-system data is labeled where it reaches conventional stores through Network and Environment domain paths.
 
 **Affected Components:**
 
-- **Object/File Storage, Self-Hosted Third-Party Application (COTS), Managed Device (Laptop/Desktop):** reached by the discovery scan, which sweeps the program's file, object, collaboration-platform, and endpoint stores.
-- **Database Service, Analytics/Warehouse Service:** reached only by the structured-data activity, where the sensitivity attribute attaches to a column definition rather than to a file. The field is the union of the two activities rather than their intersection.
+- **Object/File Storage, Self-Hosted Third-Party Application (COTS), Managed Device (Laptop/Desktop):** reached by the discovery scan of file, object, collaboration-platform, and endpoint stores.
+- **Database Service, Analytics/Warehouse Service:** reached only by the structured-data activity, where the attribute attaches to a column definition.
 
 **Security Impact:** High
 
@@ -48,11 +48,7 @@ Every other part of this domain applies a rule to a piece of data, and none of t
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the outcome's CM-12, CM-12(1), and AC-16(1) mappings. It is tagged Automate because the scanner assigns labels at a scale and cadence that no manual review of a file estate reaches.
-
-The first full pass is the expensive one, and its findings are usually wrong at the margins. Thus, the pattern that survives is to run it in report-only mode, tune the detection patterns against what it returns, and only then let it write labels, since a store mislabeled at scale is harder to recover from than one not yet labeled.
-
-Where a store's owner is unknown, the label cannot be adjudicated. As a result, the ownership records the Device and Infrastructure domain maintains are a practical prerequisite rather than an unrelated concern.
+**Supplemental Guidance:** This activity carries the outcome's CM-12, CM-12(1), and AC-16(1) mappings. Run the first pass in report-only mode and tune the detection patterns before letting it write labels, since mislabeling at scale is hard to undo. Store ownership records from the Device and Infrastructure domain are a practical prerequisite for adjudicating labels.
 
 #### DA-1.1.2: Database Classification and Integration
 
@@ -72,11 +68,7 @@ Where a store's owner is unknown, the label cannot be adjudicated. As a result, 
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's AC-16 (partial) mapping for structured data, where the attribute attaches to a column definition rather than to a file.
-
-It is Level 2 because the sibling activity meets the mandatory discovery floor, while the value here is granularity. A table classified as a whole forces the strictest column's handling onto every column in it, which drives users toward the unmanaged extracts this capability then has to find.
-
-The integration half is what makes the activity worth doing, since a label held only inside a database engine is invisible to the DLP, rights-management, and access-policy tooling that needs to act on it.
+**Supplemental Guidance:** This activity carries the outcome's AC-16 (partial) mapping for structured data. It is Level 2 because the sibling activity meets the discovery floor, while the value here is column-level granularity. Integrating labels with DLP, rights-management, and access-policy tooling is what makes the work pay off.
 
 ### DA-1.2: Attribute-Based Data and Application Access Enforcement (ABAC)
 
@@ -84,25 +76,25 @@ The integration half is what makes the activity worth doing, since a label held 
 
 **NIST Control Mapping:**
 
-- **AC-3(13) (partial):** the second half of the joint claim the Identity domain's Adaptive, Risk-Based Access Control opened. That outcome holds the identity-layer, access-time slice itself, while its guidance expressly reserves attribute-based enforcement at the data and application layers for this outcome. The two are tracked together, and neither is independently sufficient.
-- **AC-3(3) (partial):** the only claim of the enhancement in the framework, for the non-discretionary classification and compartment rule Compartment Separation and Flow Enforcement applies, which no user or data owner can override. It is partial because it reaches the data and application access paths this outcome's enforcement points sit on rather than every object on the system.
-- **AC-4(1) (partial):** uses the security attributes associated with information, its source, and its destination to enforce flow control between compartments and programs inside a single classification level. This slice is disjoint from the cross-domain flow enhancements Cross Domain Solution (CDS) Transfer Procedures claims for movement between classification levels.
-- **AC-16(7) (partial):** the consistent interpretation of those attributes across a distributed decision point and its enforcement points. The failure mode the enhancement exists to address is two enforcement points reading the same clearance attribute differently.
-- **AC-16(10) (partial):** the capability to define and change the types and values of attributes available for association, which is what the schema activity produces.
-- **AC-24 (partial), AC-24(1) (partial):** the only claims of that control in the framework, for the mechanism that applies an access control decision to each request before enforcement and for the transmission of the resulting authorization information to the components that enforce it. This decision-then-enforce split is the architecture this outcome is, and no other framework outcome describes it.
-- **AC-21 (partial):** the only claim of the control in the framework, for the mechanism that checks a sharing partner's clearance, compartment, and need-to-know attributes against the information's labels before the share proceeds. It is partial because it covers sharing inside the program's own systems, while a partner's access outside them is verified through the PSO's channels rather than this decision point.
-- **Declined:** AC-16 at the base is held by Data Discovery, Labeling, and Classification for associating attributes with information. AC-16(3) is held by the Artificial Intelligence domain's Retrieval-Augmented Generation (RAG) and Vector Store Security, which consumes this outcome's schema and decision point rather than duplicating them.
+- **AC-3(13) (partial):** enforces attributes at the data and application layers. The Identity domain's Adaptive, Risk-Based Access Control holds the access-time slice, and the two are tracked together.
+- **AC-3(3) (partial):** the framework's only claim, for the classification and compartment rule no user or data owner can override. It is partial because it covers only the access paths this outcome's enforcement points sit on.
+- **AC-4(1) (partial):** uses attributes to enforce flow between compartments inside one classification level. Cross Domain Solution (CDS) Transfer Procedures holds the other flow slices for movement between levels.
+- **AC-16(7) (partial):** ensures every enforcement point reads the same attribute the same way, in partial support of the decision point design.
+- **AC-16(10) (partial):** the schema activity defines and changes the attribute types and values available, as one partial slice of the enhancement.
+- **AC-24 (partial), AC-24(1) (partial):** the framework's only claims, for deciding each request before enforcement and passing the result to enforcement points. They are partial because enforcement coverage depends on the access paths integrated.
+- **AC-21 (partial):** the framework's only claim, for checking a partner's clearance, compartment, and need-to-know against the information's labels before a share. It is partial because access outside program systems is verified through the PSO.
+- **Declined:** AC-16 at the base is held by Data Discovery, Labeling, and Classification. AC-16(3) is held by the Artificial Intelligence domain's Retrieval-Augmented Generation (RAG) and Vector Store Security.
 
 **Deployment Type:**
 
-- **Cloud, On-Premises, Hybrid, Air-Gapped/Isolated:** a decision point and its enforcement points are stood up wherever the program's data and application access paths run, an isolated enclave included.
-- **Cyber-Physical System (OT/ICS):** omitted. Control-system access is governed by the zone and conduit boundaries the Network and Environment domain defines rather than by a request-time policy engine.
+- **Cloud, On-Premises, Hybrid, Air-Gapped/Isolated:** the decision and enforcement points run wherever the program's data and application access paths run.
+- **Cyber-Physical System (OT/ICS):** omitted, because zone and conduit boundaries govern control-system access rather than a request-time policy engine.
 
 **Affected Components:**
 
-- **First-Party/Custom Application Code, API/Interface Contract:** the application entry points and API gateways the enforcement points are integrated into.
-- **Database Service, Object/File Storage:** the data access layers an enforcement point sits in front of, so that no path reaches a protected resource without a decision.
-- **Directory/Platform Core Infrastructure:** the source of the subject attributes policies evaluate, read from the Identity domain's authoritative stores rather than maintained here. A policy referencing an attribute with no authoritative source is the most common way an ABAC deployment silently degrades into a permissive default.
+- **First-Party/Custom Application Code, API/Interface Contract:** the application entry points and API gateways that host enforcement points.
+- **Database Service, Object/File Storage:** the data access layers an enforcement point sits in front of.
+- **Directory/Platform Core Infrastructure:** the authoritative source of subject attributes, read from the Identity domain's stores rather than maintained here.
 
 **Security Impact:** High
 
@@ -124,11 +116,7 @@ The integration half is what makes the activity worth doing, since a label held 
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's AC-16(10) and AC-16(7) mappings. Naming an authoritative source per attribute is what makes consistent interpretation achievable rather than aspirational.
-
-Attributes are worth constraining to those the program can actually populate and keep current. A schema that admits a citizenship or program-access attribute no system maintains produces policies that evaluate against stale values and fail in the permissive direction.
-
-The schema is versioned and its change process stated here because a policy set written against one vocabulary cannot be reasoned about after the vocabulary shifts underneath it.
+**Supplemental Guidance:** This activity carries the outcome's AC-16(10) and AC-16(7) mappings. Name an authoritative source for every attribute, and admit only attributes the program can actually keep current. Version the schema, because a policy set cannot be reasoned about once its vocabulary shifts underneath it.
 
 #### DA-1.2.2: Policy Decision Point/Policy Engine Deployment
 
@@ -148,9 +136,7 @@ The schema is versioned and its change process stated here because a policy set 
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the outcome's AC-24 (partial) mapping. Availability and latency are the design constraints that decide whether the deployment holds, because an engine consulted on every data read becomes a dependency of every application that consults it. The failure behavior also has to be chosen deliberately, because failing closed denies access during an engine outage, while failing open makes the outage indistinguishable from an unprotected system.
-
-Decision logging is configured at deployment rather than added later. An ABAC deployment whose decisions are not recorded cannot answer why a specific access was permitted, which is the first question an assessor or an incident asks.
+**Supplemental Guidance:** This activity carries the outcome's AC-24 (partial) mapping. Availability and latency decide whether the deployment holds, since every consulting application depends on the engine. Choose fail-closed or fail-open deliberately, and turn on decision logging at deployment so the program can explain why any access was permitted.
 
 #### DA-1.2.3: Policy Enforcement Point Integration at Data and Application Access Paths
 
@@ -170,11 +156,7 @@ Decision logging is configured at deployment rather than added later. An ABAC de
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the outcome's AC-3(13) and AC-24(1) mappings. It is tagged Automate because the integrated component executes enforcement on every request rather than a reviewer approving access.
-
-Coverage is the whole control here, because a single path that reaches the data without consulting the decision point makes the policy advisory for anyone who finds it. Typically, that path is a service account holding direct database credentials or a reporting tool connected outside the application tier, which is why enumerating the access paths precedes integrating them.
-
-Application and data enforcement points are integrated as one effort rather than sequentially, since the paths cross. An application-only deployment moves determined access to the data tier rather than preventing it.
+**Supplemental Guidance:** This activity carries the outcome's AC-3(13) and AC-24(1) mappings. Coverage is the whole control, so enumerate access paths such as service accounts with direct database credentials before integrating them. Integrate application and data enforcement together, since an application-only deployment just moves access to the data tier.
 
 #### DA-1.2.4: Classification-to-Attribute Mapping and Policy Testing
 
@@ -194,11 +176,7 @@ Application and data enforcement points are integrated as one effort rather than
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity is tagged Automate for the policy-as-code test suite that runs against a policy change rather than for the mapping decision itself. It is event-driven because the trigger is a change to the policy set, the schema, or the classification scheme rather than a calendar.
-
-Deny cases are the ones worth writing first. A policy set is typically validated by confirming that authorized users still work, and that check passes just as readily when the policy grants everyone access.
-
-Testing runs against the deployed decision point rather than a local evaluator, because the discrepancy that matters is between the policy as written and the attributes the engine can actually resolve at request time.
+**Supplemental Guidance:** This activity is tagged Automate for the policy-as-code test suite, and it runs on a change to the policy set, schema, or classification scheme. Write deny cases first, because allow-only tests also pass when policy grants everyone access. Test against the deployed decision point, not a local evaluator.
 
 #### DA-1.2.5: Clearance, Compartment, and Need-to-Know Attribute Integration
 
@@ -218,9 +196,7 @@ Testing runs against the deployed decision point rather than a local evaluator, 
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity contributes to the outcome's AC-3(13) (partial) mapping. The authoritative records are the clearance and access records the PSO maintains. Here, the PSO is the Special Security Officer for sensitive compartmented information and the program's security officer for a special access program. The SABER consumes these records rather than managing them, since personnel security is outside its scope. It is Level 2 because AC-3(13) sits outside the system baselines. However, it is mandatory wherever the program holds sensitive compartmented information or special access program data, since compartment separation is the requirement those authorities impose.
-
-Withdrawal latency is the measure that matters. A read-in revoked in the access record but still present as an attribute for a day is a day of access the program can no longer justify. Therefore, the integration is event-driven from the source rather than synchronized on a schedule.
+**Supplemental Guidance:** This activity contributes to the outcome's AC-3(13) (partial) mapping. The authoritative records are the PSO's clearance and access records, which the SABER consumes but does not manage. It is Level 2 because AC-3(13) sits outside the system baselines, but it is mandatory wherever the program holds sensitive compartmented information or special access program data. Drive the integration from source events so a revoked read-in leaves the attribute store promptly.
 
 #### DA-1.2.6: Compartment Separation and Flow Enforcement
 
@@ -240,9 +216,7 @@ Withdrawal latency is the measure that matters. A read-in revoked in the access 
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the outcome's AC-3(3) (partial) and AC-4(1) (partial) mappings. This activity also carries the outcome's AC-21 (partial) mapping, since a share to a recipient whose attributes do not match the information's labels is one of the flows it blocks or routes for review. It is tagged Automate because the decision and enforcement points enforce the rule on every request rather than a reviewer. Movement between classification levels is not handled here, since it goes through the Network and Environment domain's Cross Domain Solution (CDS) Transfer Procedures, while this activity's job inside one classification level is to keep compartments and programs apart. It is Level 2 because AC-3(3) and AC-4(1) sit outside the system baselines. However, it is mandatory wherever the program holds sensitive compartmented information or special access program data, since compartment separation is the requirement those authorities impose.
-
-Aggregation is the case a per-object rule misses, namely a set of individually releasable items that together reveal compartmented information. Where the program's classification guidance identifies such combinations, they are written into the policy rather than left to the judgment of whoever assembles the set.
+**Supplemental Guidance:** This activity carries the outcome's AC-3(3) (partial) and AC-4(1) (partial) mappings, and also the outcome's AC-21 (partial) mapping for shares to mismatched recipients. Movement between classification levels goes through Cross Domain Solution (CDS) Transfer Procedures instead. It is Level 2 because AC-3(3) and AC-4(1) sit outside the system baselines, but it is mandatory wherever the program holds sensitive compartmented information or special access program data. Write the aggregation combinations the classification guidance identifies into the policy.
 
 ### DA-1.3: Data Provenance and Lineage Verification
 
@@ -250,23 +224,23 @@ Aggregation is the case a per-object rule misses, namely a set of individually r
 
 **NIST Control Mapping:**
 
-- **SR-4 (partial):** the ingested-data slice of provenance, which SP 800-53 Rev 5 places within the control's scope alongside systems and components. The framework holds SR-4 (partial) in nine slices that are all tracked together. The Application domain holds SBOM Generation and Enrichment, Base Image Lineage Report, Build Provenance and Attestation (SLSA), and Trusted Registry ConMon Report, while the Artificial Intelligence domain holds AI-BOM Generation, Model Provenance and Integrity Verification, and Trusted Model Registry Source Validation. The Manage pillar's Hardware and Firmware Provenance Verification adds a hardware/firmware-scoped slice, and this outcome's own dataset slice completes the set. The Artificial Intelligence domain's Dataset Lineage and Version Control declined SR-4 on the express reasoning that a dataset slice would restate a Data domain dependency, and this outcome is that dependency rather than a competing claim.
-- **SR-4(2) (partial):** tracing a record through the transformations between its origin and its use, split by subject from the base-image ancestry the Application domain holds under the same enhancement.
-- **SR-4(3) (partial):** validating at consumption that a record is genuine and unaltered, split by subject from the model-artifact validation Model Provenance and Integrity Verification holds.
-- **AU-9(3) (partial):** the cryptographic protection of the provenance record once written. It is a fourth disjoint slice of the enhancement against the identical threat, namely modification by someone holding administrative rights in the platform that produced the record, which access control alone does not answer. The first two slices are the Application domain's Approver and Reviewer Audit Log for code review and approval records and the Artificial Intelligence domain's Training Job Audit Logging for training-run records, which are tracked together. The third is the Operate pillar's Audit Log Integrity Protection, which holds the general claim over the centrally held records of every other source class. This outcome's slice is the provenance ledger specifically, protected at the point of capture rather than only after it reaches that central pipeline.
-- **Declined:** AU-10(1) and AU-10(2) are deliberately not reopened. Dataset Lineage and Version Control holds the binding of a producing identity to produced data for the training-run case, and what is claimed here is the custody record itself rather than its non-repudiable attribution.
+- **SR-4 (partial):** the ingested-data slice of provenance, one of several partial SR-4 slices tracked together, with other slices held by the Application and Artificial Intelligence domains. Dataset Lineage and Version Control declined SR-4 because this outcome is its dependency.
+- **SR-4(2) (partial):** traces a record through its transformations, while the Application domain holds base-image ancestry under the same enhancement.
+- **SR-4(3) (partial):** validates at consumption that a record is genuine and unaltered, while Model Provenance and Integrity Verification holds the model-artifact slice.
+- **AU-9(3) (partial):** cryptographically protects the provenance ledger at capture, against modification by a platform administrator. Audit Log Integrity Protection holds the general claim over centrally held records.
+- **Declined:** AU-10(1) and AU-10(2) stay with Dataset Lineage and Version Control, since this outcome claims the custody record rather than non-repudiable attribution.
 
 **Deployment Type:**
 
-- **Cloud, On-Premises, Hybrid, Air-Gapped/Isolated:** every feed the program ingests arrives with an origin worth capturing wherever the ingestion and processing pipelines run.
-- **Cyber-Physical System (OT/ICS):** included because sensor and telemetry feeds are ingested data whose declared origin is exactly what an attacker with access to the field device substitutes.
+- **Cloud, On-Premises, Hybrid, Air-Gapped/Isolated:** every ingested feed has an origin worth capturing wherever the pipelines run.
+- **Cyber-Physical System (OT/ICS):** included because an attacker at a field device can spoof the declared origin of sensor and telemetry feeds.
 
 **Affected Components:**
 
-- **Object/File Storage, Database Service:** the stores holding both the ingested records and the append-only provenance metadata written about them.
-- **First-Party/Custom Application Code:** the ingestion and processing pipelines that emit provenance metadata as a property of each step and check it at consumption.
-- **AI/ML System:** a consumption point where the custody record is read before the data behind it is trusted for training or analysis.
-- **Industrial Controller/SCADA:** the sensor and telemetry sources whose declared origin the ingestion register records.
+- **Object/File Storage, Database Service:** the stores holding ingested records and their append-only provenance metadata.
+- **First-Party/Custom Application Code:** the ingestion and processing pipelines that emit and check provenance metadata.
+- **AI/ML System:** a consumption point that reads the custody record before trusting the data for training or analysis.
+- **Industrial Controller/SCADA:** the sensor and telemetry sources recorded in the ingestion register.
 
 **Security Impact:** Moderate, since a substituted or poisoned feed is a real integrity gap, but source authentication, transport encryption, and pipeline integrity controls elsewhere give partial coverage of the same path.
 
@@ -288,11 +262,7 @@ Aggregation is the case a per-object rule misses, namely a set of individually r
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SR-4 (partial) mapping. It is tagged Automate for the enforced rejection at the ingestion path rather than for maintaining the register.
-
-The register earns its keep by making an unexpected feed visible. Data arriving through a path nobody registered is the normal shape of both an unmanaged integration and a deliberate injection, and the two are indistinguishable until someone asks who owns the source.
-
-The Artificial Intelligence domain's Training Data Source Validation and Trust Boundary Definition consumes this register and decides which registered origins an ML pipeline will additionally accept. That decision narrows this activity's output rather than making a second copy of it.
+**Supplemental Guidance:** This activity carries the outcome's SR-4 (partial) mapping. It is tagged Automate for the enforced rejection at the ingestion path. The register's value is making an unregistered feed visible, since an unmanaged integration and a deliberate injection look the same until someone asks who owns the source.
 
 #### DA-1.3.2: Provenance Metadata Capture and Immutable Logging
 
@@ -312,11 +282,7 @@ The Artificial Intelligence domain's Training Data Source Validation and Trust B
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SR-4(2) (partial) mapping. It is tagged Automate because the pipeline emits the metadata as a property of processing rather than an operator recording it.
-
-Immutability is the substance of the activity rather than a storage preference. A provenance record the transforming pipeline can rewrite proves only what that pipeline currently asserts, which is worth nothing in precisely the case where the pipeline is what was compromised.
-
-Retention of these records follows the DMP's disposition schedule, and the schedule for them is set long. Provenance is consulted during an investigation into something discovered much later than it happened.
+**Supplemental Guidance:** This activity carries the outcome's SR-4(2) (partial) mapping. Immutability is the substance of the activity, because a record the transforming pipeline can rewrite proves nothing once that pipeline is compromised. Set a long retention for these records in the DMP's disposition schedule.
 
 #### DA-1.3.3: Provenance Verification at Consumption/Use Points
 
@@ -336,9 +302,7 @@ Retention of these records follows the DMP's disposition schedule, and the sched
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SR-4(3) (partial) mapping and is tagged Automate for the check executed in the consumption path. It is what converts the preceding two activities from documentation into a control, since a custody record nothing ever reads constrains nobody.
-
-Whether an unverifiable record blocks or flags is decided per consumption point and recorded in the DMP. Blocking an operational feed on a provenance gap has an availability cost that a training pipeline reading a historical corpus does not carry.
+**Supplemental Guidance:** This activity carries the outcome's SR-4(3) (partial) mapping and is tagged Automate for the check in the consumption path. Decide per consumption point whether an unverifiable record blocks or flags, and record it in the DMP, since blocking an operational feed has an availability cost.
 
 ### DA-1.4: Database and Storage Threat Detection
 
@@ -346,20 +310,20 @@ Whether an unverifiable record blocks or flags is decided per consumption point 
 
 **NIST Control Mapping:**
 
-- **SI-4 (partial):** an independent claim at the base scoped to the data-service layer. It is disjoint from the other base claims the framework enumerates at the resolution layer, the endpoint, the network, and the secrets-exposure surface, none of which observes what a query asks a database for. This outcome is the data-layer analogue of the network and endpoint detection outcomes and is deliberately not a restatement of them. The signal it acts on is the shape of data access rather than a process, a binary, or a packet.
-- **SI-4(2) (partial):** the automated tools performing near-real-time analysis of data-service events, a second slice alongside the identity-platform monitoring that holds the same enhancement.
-- **SI-4(5) (partial):** alerting on system-generated indications of compromise, a second slice alongside the OT/Legacy Passive Monitoring claim, split by the class of system generating the indication.
-- **Declined:** IR-4 is deliberately not claimed, because the Operate pillar owns incident handling. The investigation activity here defines the triage and handoff that precedes it rather than the response itself.
+- **SI-4 (partial):** an independent base claim scoped to the data-service layer, watching the shape of data access that endpoint and network detection do not see. Other partial slices sit at the resolution, endpoint, and network layers.
+- **SI-4(2) (partial):** near-real-time automated analysis of data-service events, a partial slice alongside identity-platform monitoring.
+- **SI-4(5) (partial):** alerts on system-generated indications of compromise, a partial slice alongside OT/Legacy Passive Monitoring.
+- **Declined:** IR-4 belongs to the Operate pillar, and the investigation activity here only covers triage and handoff.
 
 **Deployment Type:**
 
-- **Cloud, On-Premises, Hybrid, Air-Gapped/Isolated:** the program's managed and self-managed data services are watched wherever it runs them, through native detection where the platform offers it and agent- or log-based detection where it does not.
-- **Cyber-Physical System (OT/ICS):** omitted. Process historians and control-system data stores are monitored through the passive, protocol-aware mechanisms the Network and Environment domain fields rather than by a detection service attached to a managed database platform.
+- **Cloud, On-Premises, Hybrid, Air-Gapped/Isolated:** data services are watched wherever the program runs them, natively or through agents and logs.
+- **Cyber-Physical System (OT/ICS):** omitted, because control-system data stores are monitored passively through Network and Environment domain mechanisms.
 
 **Affected Components:**
 
-- **Database Service, Object/File Storage:** the managed data platforms whose native threat detection this outcome enables and tunes against the program's own access patterns.
-- **Virtual Machine/Server:** listed for the self-managed data services the deployment activity reaches with agent- or log-based detection rather than for the compute estate at large.
+- **Database Service, Object/File Storage:** the managed data platforms whose native threat detection this outcome enables and tunes.
+- **Virtual Machine/Server:** listed only for self-managed data services covered by agent- or log-based detection.
 
 **Security Impact:** Moderate, since data-plane audit logging and the enterprise correlation surface still see anomalous query and access patterns when the platform-native detector is absent, though later and with less context.
 
@@ -381,11 +345,7 @@ Whether an unverifiable record blocks or flags is decided per consumption point 
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SI-4 and SI-4(2) mappings. It is tagged Automate because detection runs as a continuous property of the service rather than as a review someone performs against query logs.
-
-The self-managed half is where coverage is actually lost, since a native service enabled with a checkbox on every managed instance leaves the legacy database on a virtual machine watched by nothing, even though that database is frequently the one holding the oldest and most sensitive data.
-
-Enabling detection is separate from routing its findings, and the findings are forwarded to the program's central monitoring so that a data-service alert is correlatable with the identity and network events surrounding it.
+**Supplemental Guidance:** This activity carries the outcome's SI-4 and SI-4(2) mappings. Coverage is usually lost on the self-managed half, such as a legacy database on a virtual machine that often holds the oldest, most sensitive data. Forward findings to central monitoring so they correlate with identity and network events.
 
 #### DA-1.4.2: Anomalous Query/Access Pattern Alerting
 
@@ -405,11 +365,7 @@ Enabling detection is separate from routing its findings, and the findings are f
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SI-4(5) (partial) mapping and is tagged Automate for the rule-driven alerting rather than for the tuning decision behind it.
-
-Default rule sets are written for a generic tenant and alert on the wrong things in both directions. This is why a baseline period precedes enforcement of any volume-based threshold, since otherwise the analytics workload that legitimately reads whole tables nightly will generate the alert that trains everyone to ignore this source.
-
-Thresholds go in the DMP rather than staying in the tool's configuration so that the program can state what it considers anomalous without an assessor having to read a vendor console.
+**Supplemental Guidance:** This activity carries the outcome's SI-4(5) (partial) mapping and is tagged Automate for the rule-driven alerting. Run a baseline period before enforcing volume thresholds, so legitimate analytics workloads do not flood the source with noise. Record thresholds in the DMP rather than only in the tool.
 
 #### DA-1.4.3: Threat Finding Investigation Workflow
 
@@ -429,11 +385,7 @@ Thresholds go in the DMP rather than staying in the tool's configuration so that
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** The workflow's value is in naming the data owner as a participant. The question that decides most data-service findings, namely whether this account had a business reason to read this data, is one no security analyst can answer alone.
-
-Evidence is collected at triage rather than at escalation, since the query text and session context that make a finding interpretable age out of the platform's own logs on the vendor's retention schedule rather than the program's.
-
-Escalation hands the confirmed finding to the Operate pillar's incident response process, which owns the response from that point and is not restated here.
+**Supplemental Guidance:** Name the data owner as a participant, since only the owner can say whether an account had a business reason to read the data. Collect evidence at triage, before the platform's own logs age out. Escalation hands confirmed findings to the Operate pillar's incident response process.
 
 ### DA-1.5: Data Loss Prevention (DLP) and Monitoring
 
@@ -441,21 +393,21 @@ Escalation hands the confirmed finding to the Operate pillar's incident response
 
 **NIST Control Mapping:**
 
-- **AC-4 (partial):** enforcing approved authorizations on information flow by the classification the content carries, a slice disjoint from the position-based flow enforcement the Network and Environment domain's Network Micro Segmentation, IT/OT Zone and Conduit Segmentation (IEC 62443), and Network Policy Verification hold under the same base. It is cited at the base because the enhancements addressing filters and data-type identifiers are written for cross-domain transfer, which is the Cross Domain Solution's subject rather than this outcome's.
-- **SI-4(18) (partial):** the analysis of outbound content at the program's egress points, a second slice alongside DNS Advanced Protection's covert-channel claim at the resolution layer. The two are disjoint because a DLP engine reads the content of a session the DNS claim never observes.
-- **AC-2(12) (partial):** the monitoring of accounts for atypical data-access usage that feeds the insider risk scoring. It is a second slice alongside the Identity domain's Emergency Access claim over break-glass account usage, split by the population and behavior monitored.
-- **Declined:** PM-12 is deliberately not claimed, because the program's insider threat program and its enterprise behavioral layer are the Operate pillar's User/Entity Behavior Analytics (UEBA) / Insider Threat Detection. This outcome's analytics activity complements that outcome with a data-centric exfiltration-risk view rather than replacing it.
+- **AC-4 (partial):** enforces flow authorizations by the content's classification, a partial slice disjoint from the Network and Environment domain's position-based flow slices. The base is cited because the filter enhancements address cross-domain transfer.
+- **SI-4(18) (partial):** analyzes outbound content at egress points, a partial slice alongside DNS Advanced Protection's covert-channel claim.
+- **AC-2(12) (partial):** monitors accounts for atypical data access to feed insider risk scoring, a partial slice alongside the Identity domain's Emergency Access.
+- **Declined:** PM-12 belongs to the Operate pillar's User/Entity Behavior Analytics (UEBA) / Insider Threat Detection, which this outcome complements.
 
 **Deployment Type:**
 
-- **Cloud, On-Premises, Hybrid, Air-Gapped/Isolated:** the mail, upload, peripheral, and file-transfer paths this outcome inspects exist in each of these environments, an isolated enclave's internal egress paths included.
-- **Cyber-Physical System (OT/ICS):** omitted. Content inspection presumes documents, mail, and file transfers rather than process telemetry, and the removable-media path onto a controller is governed by the sibling Media Protection Policy and Procedures.
+- **Cloud, On-Premises, Hybrid, Air-Gapped/Isolated:** the mail, upload, peripheral, and file-transfer paths exist in every one of these environments.
+- **Cyber-Physical System (OT/ICS):** omitted, because content inspection presumes documents and mail, and Media Protection Policy and Procedures governs removable media onto controllers.
 
 **Affected Components:**
 
-- **Managed Device (Laptop/Desktop):** the endpoint agent enforcing the peripheral path and preserving coverage for a device off the program network.
-- **Network Infrastructure:** the mail, web, and managed file transfer paths where inspection and blocking are executed inline on a transfer.
-- **Application/API, Object/File Storage, Database Service:** the upload destinations and data holdings whose labels the policy is evaluated against and whose access behavior the insider risk scoring reads.
+- **Managed Device (Laptop/Desktop):** the endpoint agent enforcing the peripheral path, including off the program network.
+- **Network Infrastructure:** the mail, web, and managed file transfer paths where inspection runs inline.
+- **Application/API, Object/File Storage, Database Service:** the destinations and holdings whose labels the policy evaluates and whose access the risk scoring reads.
 
 **Security Impact:** Moderate, because exfiltration through mail, uploads, and removable media becomes materially harder to stop without it, while user activity monitoring, behavior analytics, media controls, and boundary enforcement still give partial coverage of those paths.
 
@@ -477,11 +429,7 @@ Escalation hands the confirmed finding to the Operate pillar's incident response
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** Rules written against classification labels age better than rules written against content patterns, because a label survives reformatting, compression, and being pasted into a new document in a way a regular expression matching a program identifier does not. However, pattern rules remain necessary for the unlabeled residue the discovery sweep has not reached.
-
-The exception process deserves as much attention as the rules, since a program with no sanctioned path to send a legitimately releasable file trains its users to find an unmonitored one.
-
-Rules for the program's own controlled markings and nicknames are the ones a vendor's out-of-the-box content pack cannot supply and are worth defining first.
+**Supplemental Guidance:** Write rules against classification labels first, since labels survive reformatting and copying, and keep pattern rules for unlabeled residue. Define rules for the program's own controlled markings and nicknames early, because vendor content packs cannot supply them. Give the exception process equal attention, so users have a sanctioned path for releasable files.
 
 #### DA-1.5.2: Insider Risk Behavioral Analytics
 
@@ -501,11 +449,7 @@ Rules for the program's own controlled markings and nicknames are the ones a ven
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the outcome's AC-2(12) (partial) mapping and is tagged Automate for the scoring engine, which replaces a review of access logs nobody performs at this volume.
-
-Its distinction from the Operate pillar's enterprise behavioral layer is the subject rather than the technique. This scoring covers access to the program's classified data holdings and is consumed by the data owners who can adjudicate it, while the enterprise layer correlates a wider set of workforce signals and is consumed by the insider threat program.
-
-Monitoring individuals is a policy decision before it is a tooling decision. Thus, the scope, the retention of the behavioral record, and who may see an individual's score are settled with the PSO and program counsel and recorded in the DMP rather than configured to a vendor default.
+**Supplemental Guidance:** This activity carries the outcome's AC-2(12) (partial) mapping and is tagged Automate for the scoring engine. It covers access to the program's classified data holdings for data owners, while the Operate pillar's enterprise layer serves the insider threat program. Settle scope, retention, and score visibility with the PSO and program counsel, and record them in the DMP.
 
 #### DA-1.5.3: Monitoring and Response Configuration
 
@@ -525,11 +469,7 @@ Monitoring individuals is a policy decision before it is a tooling decision. Thu
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the outcome's AC-4 and SI-4(18) mappings and is tagged Automate because the inspection and the blocking action are executed inline on every transfer.
-
-Enforcement is introduced in monitor mode and promoted to block per rule once its false-positive rate is known, since a rule that blocks a routine business workflow on its first day generates an exception that outlives the rule.
-
-The endpoint peripheral path is configured against the same policy as the network paths but enforced by the endpoint agent, which preserves coverage for a device off the program network. It complements rather than duplicates the device-class restriction the Device and Infrastructure domain's Device Control enforces.
+**Supplemental Guidance:** This activity carries the outcome's AC-4 and SI-4(18) mappings and is tagged Automate for inline inspection and blocking. Start each rule in monitor mode and promote it to block once its false-positive rate is known. The endpoint agent enforces the same policy on the peripheral path, complementing the Device and Infrastructure domain's Device Control.
 
 #### DA-1.5.4: Data Security Posture Dashboard
 
@@ -549,11 +489,7 @@ The endpoint peripheral path is configured against the same policy as the networ
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries no independent control citation, since it presents what the capability's other outcomes produce rather than establishing a mechanism of its own. It is Level 2 for the same reason.
-
-Classification coverage is the figure worth putting first, since it is the denominator every other number on the view depends on. For example, a low DLP incident count against forty percent label coverage reports the state of the scanner rather than the state of the data.
-
-The encryption compliance figures are drawn from the Data Encryption capability's compliance monitoring rather than recomputed here.
+**Supplemental Guidance:** This activity carries no independent control citation, since it presents what other outcomes produce, and it is Level 2 for that reason. Put classification coverage first, because every other figure depends on it. Draw encryption figures from the Data Encryption capability's compliance monitoring.
 
 ### DA-1.6: Data Rights Management (DRM)
 
@@ -561,19 +497,19 @@ The encryption compliance figures are drawn from the Data Encryption capability'
 
 **NIST Control Mapping:**
 
-- **AC-3(8) (partial), AC-3(9) (partial):** the only claims of those enhancements in the framework, for the revocation of access authorizations following a change to an object's or subject's attributes and for the controlled release of information outside the system only where the receiving environment enforces the required protection. Both fit DRM more precisely than the AC-3 base, whose slices are already held elsewhere for consent scope, ML source artifacts, and retrieval corpora.
-- **SC-28(1) (partial):** the encryption bound to the file itself, a slice disjoint from the storage-tier claims the sibling Data Encryption capability holds under Default Data at Rest Encryption and Classification-Tied Document/Field-Level Encryption. That second outcome records that its classification-keyed encryption carries no persistent rights or revocation. The slice is also disjoint from the Artificial Intelligence domain's Model Artifact Encryption and Watermarking, and all are tracked together.
+- **AC-3(8) (partial), AC-3(9) (partial):** the framework's only claims, for revoking access after an attribute change and for releasing information only to environments that enforce protection.
+- **SC-28(1) (partial):** encryption bound to the file itself, a partial slice disjoint from the storage-tier claims of the Data Encryption capability.
 
 **Deployment Type:**
 
-- **Cloud, On-Premises, Hybrid:** files are encrypted and bound to their rights set at creation or release wherever the program's rights service and its identity dependency operate.
-- **Air-Gapped/Isolated:** included on the condition that the rights service and its identity dependency are stood up inside the boundary, since a file bound to a rights service the enclave cannot reach is unreadable to its intended recipients as well as to everyone else.
+- **Cloud, On-Premises, Hybrid:** files are bound to their rights set wherever the rights service and its identity dependency operate.
+- **Air-Gapped/Isolated:** included only if the rights service and identity dependency run inside the boundary, or files become unreadable to everyone.
 
 **Affected Components:**
 
-- **Managed Device (Laptop/Desktop), Application/API:** the clients and services that open a protected file and force a rights evaluation on each attempt.
-- **Object/File Storage:** the stores the in-scope files are held in and released from.
-- **Human Authentication:** a rights decision resolves against the recipient's authenticated identity, and the recipient's ability to reach the program's rights service and identity platform is the practical limit of the control.
+- **Managed Device (Laptop/Desktop), Application/API:** the clients and services that open a protected file and force a rights evaluation.
+- **Object/File Storage:** the stores holding in-scope files.
+- **Human Authentication:** each rights decision resolves against the recipient's authenticated identity.
 
 **Security Impact:** Low, because it protects only a file that has already been legitimately released, and DLP, access enforcement, and encryption at rest already cover that narrow case up to the point of release.
 
@@ -595,7 +531,7 @@ The encryption compliance figures are drawn from the Data Encryption capability'
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** Scoping this narrowly is what makes the outcome survive. Applying persistent rights to everything produces a support burden and a user population that routes around it, whereas applying it to the small set of documents genuinely released outside the program's control keeps the protection where the risk is. The offline access window is set here rather than left to the tool's default, because it is both the usability parameter and the revocation gap.
+**Supplemental Guidance:** Scope persistent rights narrowly to documents released outside the program's control, since applying them everywhere drives users around the control. Set the offline access window here, because it is both the usability parameter and the revocation gap.
 
 #### DA-1.6.2: Persistent Access Control/Encryption Binding
 
@@ -615,11 +551,7 @@ The encryption compliance figures are drawn from the Data Encryption capability'
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the outcome's AC-3(9) and SC-28(1) mappings. It is tagged Automate because the service applies protection on the classification label rather than an author choosing to apply it, which is the difference between a control and an option.
-
-File-format coverage is the constraint to establish before committing to the approach. Rights binding is strong for office and PDF formats but thin to absent for the engineering, imagery, and archive formats a technical program actually exchanges.
-
-Keys for the rights service are managed under the KMP alongside the program's other key material rather than as a separate arrangement owned by the DRM product.
+**Supplemental Guidance:** This activity carries the outcome's AC-3(9) and SC-28(1) mappings. It is tagged Automate because protection applies from the classification label rather than the author's choice. Confirm file-format coverage first, since rights binding is weak for engineering, imagery, and archive formats, and manage rights-service keys under the KMP.
 
 #### DA-1.6.3: DRM Revocation and Expiration Enforcement
 
@@ -639,11 +571,7 @@ Keys for the rights service are managed under the KMP alongside the program's ot
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's AC-3(8) (partial) mapping, since revocation triggered by a change in a subject's or object's attributes is the enhancement's exact subject.
-
-It is exercised rather than assumed because revocation is the feature nobody uses until the day it matters, and its failure modes are quiet. For example, a file cached with a valid offline license stays readable until that license expires, regardless of the revocation. Similarly, a copy opened by an account that has since been deprovisioned reveals nothing about whether the revocation itself works.
-
-Expiration is worth configuring even where revocation exists, since a rights set that lapses on a date does not depend on anyone remembering to withdraw it.
+**Supplemental Guidance:** This activity carries the outcome's AC-3(8) (partial) mapping. Exercise revocation rather than assume it, since a cached offline license stays readable until it expires. Configure expiration too, because it does not depend on anyone remembering to revoke.
 
 ### DA-1.7: Dataset De-Identification and Disclosure Review
 
@@ -651,21 +579,21 @@ Expiration is worth configuring even where revocation exists, since a rights set
 
 **NIST Control Mapping:**
 
-- **SI-19 (partial):** the de-identification decided and applied to a dataset prepared for release. It is a disjoint slice from the framework's three existing SI-19 holders in the Artificial Intelligence domain. Those are Privacy Requirements Definition's deciding half and Training Data Privacy Controls' and Inference-Time PII Handling's applying halves, all of which are scoped to data that stays inside the ML training or inference pipeline. The split is by artifact class rather than by lifecycle stage. This outcome's first activity both decides the technique and applies it, because a release is a bounded, reviewed action taken once against a defined dataset rather than a continuous pipeline stage. Its slice is therefore disjoint from ML's regardless of whether ML's three-way join is read as deciding, training-applying, or inference-applying.
-- **SI-19(3) (partial):** the only claimant of that enhancement in the framework, for the release act itself, meaning the decision and documented basis on which a de-identified dataset is disclosed outside the program's control. Nothing elsewhere in the framework claims this enhancement, since ML's outcomes govern data that is trained on or inferred against rather than handed to a recipient outside the program.
-- **SI-19(4) (partial):** claimed on the identical split as the base, for the removal, masking, or replacement of direct identifiers in a dataset bound for release rather than in a training corpus or an inference request.
-- **SI-19(8) (partial):** the motivated-intruder re-identification test performed against the released dataset. It is disjoint from the Artificial Intelligence domain's Privacy-Attack Testing, which holds the enhancement for the identical mechanism run against a trained model's weights. The split is by subject, a released dataset versus a model's memorized parameters. The two claims are tracked together as the enhancement's complete coverage rather than read as competing, since between them every artifact this framework's programs disclose outside their own control, whether a dataset or a model, is tested against the same standard.
-- **AC-22 (full):** carried by Publicly Accessible Content Review, and no other outcome in the framework claims the control. That activity designates who may post information publicly, trains them, reviews content before it is posted, and reviews posted content for nonpublic information.
-- **Declined:** SI-19(6) is deliberately not claimed here even though differential privacy is among the available techniques in this outcome's description. Where a program applies masking or generalization instead, no perturbation mechanism exists for the enhancement to attach to. Where a program does produce a released dataset through a differentially-private synthesis or query mechanism, that is a candidate for a future slice of the enhancement rather than one this outcome claims by default. AC-3(9) is not reopened either, because Data Rights Management holds it for a released file where the receiving environment continues to enforce a rights decision after disclosure. A de-identified dataset released under this outcome carries no persistent technical control, since its protection consists entirely of the transformation applied before release. The two are therefore complementary release mechanisms for different classes of data rather than competing claims.
+- **SI-19 (partial):** decides and applies de-identification to a dataset prepared for release. It is partial because the Artificial Intelligence domain holds the slices for data inside training and inference pipelines, split by artifact class.
+- **SI-19(3) (partial):** the framework's only claim, for the documented decision to disclose a de-identified dataset outside the program's control.
+- **SI-19(4) (partial):** removes, masks, or replaces direct identifiers in a release dataset, on the same partial artifact-class split as the base.
+- **SI-19(8) (partial):** runs the motivated-intruder test against the released dataset. The Artificial Intelligence domain's Privacy-Attack Testing holds the model-weights slice, and the two are tracked together.
+- **AC-22 (full):** Publicly Accessible Content Review designates posters, trains them, and reviews content before and after posting, and no other outcome claims the control.
+- **Declined:** SI-19(6) is not claimed, since many programs use masking with no perturbation mechanism, though a differentially-private release could become a future slice. AC-3(9) stays with Data Rights Management, because a de-identified release carries no persistent technical control.
 
 **Deployment Type:**
 
-- **Cloud, On-Premises, Hybrid, Air-Gapped/Isolated:** a release candidate is transformed and tested wherever the dataset already resides, including inside an isolated enclave whose recipient sits outside it.
-- **Cyber-Physical System (OT/ICS):** omitted. Dataset release for external sharing is a data-management function performed against a dataset already resident in conventional storage rather than against a control-system component directly. A dataset derived from OT telemetry that becomes a release candidate is already in scope of Data Discovery's conventional stores by the time this outcome applies to it.
+- **Cloud, On-Premises, Hybrid, Air-Gapped/Isolated:** a release candidate is transformed and tested wherever the dataset already resides.
+- **Cyber-Physical System (OT/ICS):** omitted, because OT-derived datasets are already in conventional storage by the time they become release candidates.
 
 **Affected Components:**
 
-- **Database Service, Object/File Storage:** the structured and file-based holdings a release candidate is drawn from and the de-identified copy is produced into.
+- **Database Service, Object/File Storage:** the holdings a release candidate is drawn from and the de-identified copy is written to.
 
 **Security Impact:** Moderate, since its absence exposes only datasets deliberately released outside the program, a narrow path that the release approval and handling rules in the DMP partly constrain.
 
@@ -687,15 +615,7 @@ Expiration is worth configuring even where revocation exists, since a rights set
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SI-19 (partial), SI-19(4) (partial), and SI-19(3) (partial) mappings. SI-19 and SI-19(4) are disjoint by artifact class from the identical enhancement numbers that Training Data Privacy Controls and Inference-Time PII Handling apply against a training corpus and an inference input respectively. None of the three activities' claims substitutes for another, since each transforms a different dataset for a different purpose and none reads the others' output.
-
-SI-19(3) is carried here rather than by a separate activity because the release act is inseparable in practice from the technique decision that makes the disclosure defensible. That release act means documenting the basis on which a de-identified dataset is disclosed outside the program's control. A program that applies a technique and then releases without recording why that technique and its parameters were judged sufficient for this specific disclosure has performed the transformation without the control.
-
-It is Level 2 as written and rises to Level 1 for any program whose tailored baseline includes SI-19(3) because it releases de-identified datasets outside its own control, since the technique decision is then a precondition of release rather than an improvement on it.
-
-Parameters are drawn from the DMP, including which technique applies to which classification and the utility floor the released dataset has to meet. This mirrors how the Artificial Intelligence domain's Data Engineering activities draw theirs from Privacy Requirements Definition's baseline. A release proceeding on parameters set ad hoc rather than recorded in the DMP is the same failure this outcome's sibling activity exists to catch.
-
-Structured fields degrade far more predictably under masking and generalization than free text, imagery, or geospatial detail does. A release candidate carrying any of the latter is where a technically correct field-level transformation still leaves a re-identification path. Catching that path before release rather than after it is exactly what the sibling testing activity exists to do.
+**Supplemental Guidance:** This activity carries the outcome's SI-19 (partial), SI-19(4) (partial), and SI-19(3) (partial) mappings. SI-19(3) sits here because the release act cannot be separated from the technique decision, so record why the technique and parameters suffice for each disclosure. It is Level 2 as written and rises to Level 1 for any program whose tailored baseline includes SI-19(3). Draw parameters from the DMP, and treat free text, imagery, and geospatial detail as the likeliest re-identification paths.
 
 #### DA-1.7.2: Motivated-Intruder Re-Identification Testing
 
@@ -715,17 +635,9 @@ Structured fields degrade far more predictably under masking and generalization 
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SI-19(8) (partial) mapping. It is disjoint from the Artificial Intelligence domain's Privacy-Attack Testing, which holds the enhancement for the identical motivated-intruder mechanism run against a trained model's weights. The split is by subject rather than by technique, namely a released dataset here and a model's memorized parameters there. The two claims are tracked together as what closes SI-19(8)'s coverage across everything this framework's programs disclose outside their own control, though neither is independently sufficient for the enhancement's full scope.
+**Supplemental Guidance:** This activity carries the outcome's SI-19(8) (partial) mapping, and it is tracked with the Artificial Intelligence domain's Privacy-Attack Testing. It is Level 2 as written and rises to Level 1 where the tailored baseline includes SI-19(8) for dataset release. Use auxiliary data a real intruder could obtain, such as public records and breach corpora. It is not tagged Automate because choosing sources and linkage strategies is analyst work.
 
-It is Level 2 as written and rises to Level 1 for any program whose tailored baseline includes SI-19(8) for dataset release specifically, mirroring the sibling technique-application activity's rationale.
-
-The test uses the auxiliary information a real intruder could plausibly obtain, such as public records, prior breach corpora, and other released datasets the program does not control. It does not rely on information only the program holds, since testing against an unrealistically weak intruder returns a pass that does not survive contact with an actual recipient of the released data.
-
-It is not tagged Automate, because selecting plausible auxiliary sources and linkage strategies for a specific dataset is an analyst's determination rather than a parameterized job. The same reasoning excludes penetration testing and red teaming from the tag elsewhere in the framework.
-
-A successful re-identification is a release-blocking finding rather than an advisory one, so the dataset is returned to the technique-application activity for a stronger parameter set or a narrower release scope. The finding and its resolution are recorded against the DMP alongside the release basis SI-19(3) requires.
-
-Results are read independently of Privacy-Attack Testing's membership-inference and inversion findings. A released dataset and a trained model fail differently, and a weakness in one is not evidence about the other. Having said that, a program releasing both a dataset and a model derived from the same corpus benefits from running both suites before either is disclosed.
+A successful re-identification blocks the release and returns the dataset for stronger parameters or a narrower scope, with the finding recorded against the DMP. A program releasing both a dataset and a model from the same corpus should run both test suites before either release.
 
 #### DA-1.7.3: Publicly Accessible Content Review
 
@@ -745,7 +657,7 @@ Results are read independently of Privacy-Attack Testing's membership-inference 
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's AC-22 (full) mapping. Many classified programs publish nothing and tailor this activity out, which is the right disposition when it is true. However, a program with any public presence, such as a recruiting page or a released dataset, needs the review, and the release review this outcome already performs for datasets is the natural place for it.
+**Supplemental Guidance:** This activity carries the outcome's AC-22 (full) mapping. Many classified programs publish nothing and tailor it out. However, a program with any public presence, such as a recruiting page or a released dataset, needs the review.
 
 ### DA-1.8: Media Protection Policy and Procedures
 
@@ -753,31 +665,31 @@ Results are read independently of Privacy-Attack Testing's membership-inference 
 
 **NIST Control Mapping:**
 
-- **MP-1 (partial):** the media-protection procedures this outcome issues, with the program's overarching policy issuance and review obligations remaining the Manage pillar's governance. MP-1 has no enhancements in SP 800-53 Rev 5, so the base citation is already the maximum available specificity, as is true of MP-2, MP-3, MP-4, and MP-7.
-- **MP-3 (partial):** carried by the marking activity.
-- **MP-2 (partial), MP-4 (partial), MP-5 (partial), MP-5(3) (partial):** carried by the handling and transport activity, the last for the identified custodian a program employs when media moves outside a controlled area.
-- **MP-7 (partial):** the procedural half of media use restriction, whose endpoint-enforced technical half is the Device and Infrastructure domain's Device Control under Execution and Device Control, and the two are tracked together.
-- **MP-6 (partial), MP-6(1) (partial):** the physical-media slice of sanitization and of the review, approval, tracking, documentation, and verification around it. It is joint with the logical resource slice Resource Decommissioning Governance holds, which is expressly scoped there to compute, storage, and platform-service teardown rather than the media disposal claimed here.
-- **MP-6(2) (partial):** the periodic testing of sanitization equipment and procedures, unheld elsewhere in the framework.
-- **MP-8 (partial):** the downgrading process this outcome's downgrading activity establishes, which sanitizes or reclassifies media from a higher classification or sensitivity level for reuse or release at a lower one. This is a distinct action from the disposal and general reuse sanitization MP-6 addresses.
-- **MP-8(1) (partial):** documenting that process, its methods, and the tools used, carried by the same activity.
-- **MP-8(2) (partial):** the periodic testing of downgrading equipment and procedures, tracked jointly with the MP-6(2) equipment-testing claim above rather than as an independent second claim. The reasoning is that the same physical sanitization equipment ordinarily serves both destruction and downgrading.
-- **MP-8(3) (partial):** the controlled unclassified information downgrading case, which an IL5 environment, holding CUI rather than classified information, meets whenever media leaves it for release or reuse at a lower designation.
-- **MP-8(4) (partial):** the classified-information downgrading case, the usual driver of this activity on a multi-enclave classified program.
-- **SI-12(3) (partial):** the disposal techniques applied to information itself, which both the Application domain's Registry Hygiene Report and the Artificial Intelligence domain's Model Registry Hygiene Report declined and identified as the Data domain's media and data disposal subject.
+- **MP-1 (partial):** the media-protection procedures this outcome issues, while the Manage pillar holds policy issuance and review. MP-1 has no enhancements, and neither do MP-2, MP-3, MP-4, or MP-7.
+- **MP-3 (partial):** carried by the marking activity, with policy obligations held by the Manage pillar.
+- **MP-2 (partial), MP-4 (partial), MP-5 (partial), MP-5(3) (partial):** carried by the handling and transport activity, MP-5(3) for the custodian used when media leaves a controlled area.
+- **MP-7 (partial):** the procedural half of media use restriction, tracked with the Device and Infrastructure domain's Device Control, which holds the technical half.
+- **MP-6 (partial), MP-6(1) (partial):** the physical-media slice of sanitization and its verification, while Resource Decommissioning Governance holds the logical teardown slice.
+- **MP-6(2) (partial):** periodic testing of sanitization equipment and procedures.
+- **MP-8 (partial):** the downgrading process that sanitizes or reclassifies media for reuse or release at a lower level, distinct from MP-6 disposal.
+- **MP-8(1) (partial):** documents that process, its methods, and its tools.
+- **MP-8(2) (partial):** periodic testing of downgrading equipment, tracked jointly with the MP-6(2) claim since the same equipment usually serves both.
+- **MP-8(3) (partial):** the controlled unclassified information case, met when media leaves an IL5 environment.
+- **MP-8(4) (partial):** the classified-information case, the usual driver on a multi-enclave program.
+- **SI-12(3) (partial):** disposal techniques applied to information itself, which other domains' registry hygiene outcomes declined and left to the Data domain.
 
 **Deployment Type:**
 
-- **Cloud, On-Premises, Hybrid:** media handling is environment-independent, and media enters and leaves the program wherever it operates.
-- **Air-Gapped/Isolated:** among the two environments most often assumed exempt and in fact the most consequential, since media is the only transfer path in or out of an isolated enclave.
-- **Cyber-Physical System (OT/ICS):** the second such environment, where vendor maintenance laptops and update media reach devices no network control observes.
+- **Cloud, On-Premises, Hybrid:** media enters and leaves the program wherever it operates.
+- **Air-Gapped/Isolated:** included because media is the only transfer path in or out of an isolated enclave.
+- **Cyber-Physical System (OT/ICS):** included because vendor laptops and update media reach devices no network control observes.
 
 **Affected Components:**
 
-- **Removable Media:** the physical article every one of these marking, handling, transport, sanitization, and downgrading procedures attaches to.
-- **Managed Device (Laptop/Desktop):** the workstations media is written from and read into, and whose own fixed media is sanitized, downgraded, or destroyed at retirement.
-- **Virtual Machine/Server:** listed for the fixed internal media removed from server-class hardware at sanitization, downgrading, or destruction rather than for the compute estate as a running surface.
-- **Industrial Controller/SCADA:** the devices vendor maintenance and update media are knowingly carried to across a boundary every other control exists to maintain.
+- **Removable Media:** the physical article every procedure here attaches to.
+- **Managed Device (Laptop/Desktop):** the workstations media is written from and read into, whose fixed media is handled at retirement.
+- **Virtual Machine/Server:** listed only for fixed media removed from server hardware at sanitization, downgrading, or destruction.
+- **Industrial Controller/SCADA:** the devices vendor maintenance and update media are carried to.
 
 **Security Impact:** High
 
@@ -799,9 +711,7 @@ Results are read independently of Privacy-Attack Testing's membership-inference 
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's MP-3 (partial) mapping. Marking conventions are drawn from the program's security classification guide and the governing marking requirements rather than invented here. The work is applying them to media types the guide does not enumerate, which is where an unlabeled drive full of exported data comes from.
-
-The exemption for controlled areas is stated explicitly rather than assumed, since an unmarked article inside the area becomes an unmarked article outside it the first time someone carries it out.
+**Supplemental Guidance:** This activity carries the outcome's MP-3 (partial) mapping. Draw marking conventions from the security classification guide, and extend them to media types the guide does not list. State the controlled-area exemption explicitly, because unmarked media inside the area becomes unmarked media outside it.
 
 #### DA-1.8.2: Removable Media Handling and Transport Controls
 
@@ -821,11 +731,7 @@ The exemption for controlled areas is stated explicitly rather than assumed, sin
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's MP-2, MP-4, MP-5, MP-5(3), and MP-7 mappings. The custodian enhancement applies wherever media moves outside a controlled area under a person rather than a courier service.
-
-The procedure is what the Device and Infrastructure domain's Device Control enforces technically, and writing the two against each other matters. An allowlist of registered devices with no procedure for issuing them produces standing exceptions, while a procedure with no technical restriction produces personally owned drives.
-
-Media used to bridge into an air-gapped or OT environment is the case to write explicitly, since it is the one where the media is knowingly carried across a boundary every other control exists to maintain.
+**Supplemental Guidance:** This activity carries the outcome's MP-2, MP-4, MP-5, MP-5(3), and MP-7 mappings. Write the procedure against the Device and Infrastructure domain's Device Control, so the allowlist and the issuing process match. Address media that bridges into air-gapped or OT environments explicitly.
 
 #### DA-1.8.3: Media Sanitization and Destruction Procedures
 
@@ -845,11 +751,7 @@ Media used to bridge into an air-gapped or OT environment is the case to write e
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's MP-6, MP-6(1), MP-6(2), and SI-12(3) mappings. The method is chosen from the media type and the classification together rather than from either alone. For high-classification media, the answer is ordinarily destruction rather than sanitization, because clearing a device relies on the device honestly reporting what it overwrote, and flash translation layers reallocate blocks the command never reaches.
-
-The verification and the signed record are the substance of MP-6(1). A sanitization nobody witnessed and nothing recorded is indistinguishable from a drive that went into a bin.
-
-Equipment used for degaussing or destruction is tested on a defined cadence under MP-6(2). It fails silently, and the failure is only observable on media already believed destroyed. Where that equipment also performs downgrading, the same test cadence carries the sibling Media Downgrading Procedures activity's MP-8(2) claim rather than a second, separately scheduled test.
+**Supplemental Guidance:** This activity carries the outcome's MP-6, MP-6(1), MP-6(2), and SI-12(3) mappings. Choose the method from media type and classification together, and default to destruction for high-classification flash media. The verification and signed record are the substance of MP-6(1). Test degaussing and destruction equipment on a defined cadence, which also covers the MP-8(2) claim where the equipment downgrades.
 
 #### DA-1.8.4: Media Downgrading Procedures
 
@@ -869,15 +771,7 @@ Equipment used for degaussing or destruction is tested on a defined cadence unde
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's MP-8, MP-8(1), MP-8(2), MP-8(3), and MP-8(4) mappings. Downgrading is a distinct action from the disposal or reuse-generally sanitization that Media Sanitization and Destruction Procedures governs. That activity ends media's usable life inside its current classification, while this one moves media to a lower classification or sensitivity level and returns it to service there. This is the ordinary shape of a transfer between a SAP-unique enclave and a collateral SECRET environment, or between a classified enclave and an unclassified or CUI-designated one on a multi-enclave program.
-
-MP-8(1) is carried by the same documentation requirement as the base claim, since the process, methods, and tools are recorded as one artifact rather than two.
-
-MP-8(2) is claimed jointly with the equipment testing Media Sanitization and Destruction Procedures already performs under MP-6(2), rather than as an independent second claim. The reasoning is that a program's degaussing and wipe equipment is ordinarily the same equipment whether the action taken is destruction or downgrading. Where a program fields dedicated downgrading-only equipment, the test cadence is extended to cover it explicitly rather than assumed to be covered.
-
-MP-8(4) is claimed partial for the classified-information case, which is the usual driver on a multi-enclave classified program. MP-8(3) is claimed for the controlled unclassified information case an IL5 environment meets when media leaves it for release or reuse at a lower designation. The same procedure serves both, which is why neither is claimed in full.
-
-The approval and verification discipline mirrors MP-6(1)'s rather than reinventing one. A downgrading action that fails is functionally a disclosure of the higher classification's content into the lower environment. This is the same failure mode sanitization guards against, only crossing a boundary rather than ending at a bin.
+**Supplemental Guidance:** This activity carries the outcome's MP-8, MP-8(1), MP-8(2), MP-8(3), and MP-8(4) mappings. Downgrading returns media to service at a lower level, such as moving from a SAP-unique enclave to collateral SECRET, unlike sanitization, which ends its life. MP-8(2) shares the MP-6(2) equipment testing, extended to any dedicated downgrading equipment. Mirror MP-6(1)'s approval and verification discipline, since a failed downgrade is a disclosure.
 
 ### DA-1.9: Data Management Plan (DMP)
 
@@ -885,20 +779,20 @@ The approval and verification discipline mirrors MP-6(1)'s rather than reinventi
 
 **NIST Control Mapping:**
 
-- **SI-12 (partial):** the retention and disposition of the program's data holdings. This slice sits alongside the build-artifact retention the Application domain's Registry Hygiene Report holds and the model-artifact retention the Artificial Intelligence domain's Model Registry Hygiene Report holds, while program-wide records management and compliance-evidence retention remain the Manage pillar's.
-- **SI-12(1) (partial):** the deciding half of limiting the personal information the program retains, whose applying half at the inference log and telemetry path is held by Inference-Time PII Handling, and the two are tracked together.
-- **SI-12(2) (partial):** minimizing personal information in test, training, and research data, the requirement the Artificial Intelligence domain's Privacy Requirements Definition expressly defers here rather than issuing itself.
-- **Declined:** SI-12(3) is not claimed at this outcome, because the disposal techniques are held by Media Sanitization and Destruction Procedures.
+- **SI-12 (partial):** retention and disposition of the program's data holdings. Program-wide records management stays with the Manage pillar, and other domains hold build and model artifact retention.
+- **SI-12(1) (partial):** the deciding half of limiting retained personal information, tracked with Inference-Time PII Handling, which holds the applying half.
+- **SI-12(2) (partial):** minimizes personal information in test, training, and research data, which the Artificial Intelligence domain's Privacy Requirements Definition defers to this outcome.
+- **Declined:** SI-12(3) is held by Media Sanitization and Destruction Procedures.
 
 **Deployment Type:**
 
 - **Cloud, On-Premises, Hybrid:** the plan governs the program's data wherever it is held.
-- **Cyber-Physical System (OT/ICS):** included for the process and telemetry records an OT deployment accumulates, which are holdings the retention and disposition schedule has to cover.
-- **Air-Gapped/Isolated:** included for the holdings inside an isolated enclave, which are no less subject to the plan for being unreachable from outside it.
+- **Cyber-Physical System (OT/ICS):** included for the process and telemetry records an OT deployment accumulates.
+- **Air-Gapped/Isolated:** included for holdings inside an isolated enclave.
 
 **Affected Components:**
 
-- **Storage/Database, Application/API, Compute, AI/ML System, Device/Workstation:** the plan's classification, retention, disposition, and minimization determinations govern data wherever the program holds or processes it, which is every component class rather than any narrower slice.
+- **Storage/Database, Application/API, Compute, AI/ML System, Device/Workstation:** the plan's determinations govern data in every component class the program uses.
 
 **Security Impact:** Moderate
 
@@ -920,7 +814,7 @@ The approval and verification discipline mirrors MP-6(1)'s rather than reinventi
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity is authored once the determinations it consolidates exist, and it depends on them rather than defining them from scratch. Its sequencing is therefore worth stating, because a DMP written before the discovery sweep reports what the program actually holds documents an intended data estate rather than the real one. After its One-Time issuance, DMP Periodic Review and Revision keeps it current.
+**Supplemental Guidance:** Author the DMP after the discovery sweep, so it documents the real data estate rather than an intended one. After its One-Time issuance, DMP Periodic Review and Revision keeps it current.
 
 #### DA-1.9.2: Data Retention and Disposition Schedule Definition
 
@@ -940,9 +834,7 @@ The approval and verification discipline mirrors MP-6(1)'s rather than reinventi
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SI-12 (partial) mapping. The schedule states a disposition action and not only a period. That action names the sanitization method Media Sanitization and Destruction Procedures defines rather than saying delete, since the two mean different things for a classified holding.
-
-Provenance and audit records are scheduled deliberately long, and inference and telemetry records deliberately short. Both are decisions with a cost, since the first costs storage, while the second costs the investigation that finds the retention window closed before the question was asked.
+**Supplemental Guidance:** This activity carries the outcome's SI-12 (partial) mapping. State a disposition action for each holding, naming the method from Media Sanitization and Destruction Procedures rather than just delete. Keep provenance and audit records long and inference and telemetry records short, accepting the cost of each choice.
 
 #### DA-1.9.3: Data Minimization Requirement Definition
 
@@ -962,11 +854,7 @@ Provenance and audit records are scheduled deliberately long, and inference and 
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SI-12(1) and SI-12(2) mappings and is the framework's single holder of the data minimization determination. The Artificial Intelligence domain's Privacy Requirements Definition names this determination and defers to it rather than issuing a competing one.
-
-Test and training copies are where minimization is most often lost, since a production extract copied into a lower environment carries the full record set into a place with weaker access control and a longer effective retention.
-
-The requirement is stated as what may be collected and kept for a purpose rather than as what must be deleted later, because the second framing accumulates a backlog the first never creates.
+**Supplemental Guidance:** This activity carries the outcome's SI-12(1) and SI-12(2) mappings and is the framework's single holder of the data minimization determination. Watch test and training copies, where production extracts land with weaker controls. State what may be collected and kept for a purpose, rather than what must be deleted later.
 
 #### DA-1.9.4: DMP Review and Approval
 
@@ -986,7 +874,7 @@ The requirement is stated as what may be collected and kept for a purpose rather
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** The data owners are stakeholders in this review in a way they are not for most plan-type deliverables. The retention, minimization, and rights-protection determinations the plan carries constrain what their programs may keep and share.
+**Supplemental Guidance:** Include the data owners in this review, since the plan's retention, minimization, and rights-protection determinations constrain what they may keep and share.
 
 #### DA-1.9.5: DMP Periodic Review and Revision
 
@@ -1006,7 +894,7 @@ The requirement is stated as what may be collected and kept for a purpose rather
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity supersedes the One-Time issuance produced by DMP Development and Authoring, and it keeps the plan current as the determinations it consolidates across the domain's capabilities change. A new data source, a new classification tier, or a change in the enforcement tooling is a revision trigger in its own right rather than something held until the annual review.
+**Supplemental Guidance:** This activity supersedes the One-Time issuance produced by DMP Development and Authoring. A new data source, classification tier, or enforcement tool triggers a revision without waiting for the annual review.
 
 ## DA-2: Data Encryption
 
@@ -1018,19 +906,19 @@ Every other control in this domain decides who may reach a record, while encrypt
 
 **NIST Control Mapping:**
 
-- **SC-28(1) (partial):** the label-keyed, per-item slice of cryptographic protection at rest. It is one of four slices of that enhancement the framework holds rather than a reopening of any of them. Data Rights Management (DRM) holds the rights-bound protection that stays attached to a released file and can be revoked, while the Artificial Intelligence domain's Model Artifact Encryption and Watermarking holds the model artifact class as it propagates past the storage tier. The sibling Default Data at Rest Encryption holds the volume, disk, and database tier beneath everything. What is added here is protection whose scope is a single document or a single column and whose trigger is the classification label rather than the store. Encryption applied under this claim is keyed to a label and carries no persistent rights or revocation, which is precisely the property Data Rights Management (DRM) exists to add and the boundary its own guidance names.
-- **Declined:** the SC-28 base is deliberately not claimed and stays with Default Data at Rest Encryption, the allocation both the Artificial Intelligence domain's Training Data Privacy Controls and its Training Script and Feature-Engineering IP Protection recorded when they declined it. The AC-16 family is likewise not reopened. The labels this outcome reads are produced by Data Discovery, Labeling, and Classification, and the attribute vocabulary is Attribute-Based Data and Application Access Enforcement (ABAC)'s. What is contributed here is the encryption consequence of an attribute rather than the attribute itself.
+- **SC-28(1) (partial):** label-keyed encryption of a single document or column. It is partial because Default Data at Rest Encryption holds the storage tier, and Data Rights Management (DRM) holds revocable rights.
+- **Declined:** the SC-28 base stays with Default Data at Rest Encryption. The AC-16 family is not reopened, since Data Discovery, Labeling, and Classification produces the labels and Attribute-Based Data and Application Access Enforcement (ABAC) owns the vocabulary.
 
 **Deployment Type:**
 
-- **Cloud, On-Premises, Hybrid, Air-Gapped/Isolated:** labeled documents and database records exist wherever the program stores data, and the mapped encryption is applied by the document platform and database engine rather than by anything environment-specific.
-- **Cyber-Physical System (OT/ICS):** omitted. Per-document and per-field encryption presumes documents and database columns rather than process telemetry, matching the exclusion the sibling capability's classification and loss-prevention outcomes make.
+- **Cloud, On-Premises, Hybrid, Air-Gapped/Isolated:** the document platform and database engine apply the mapped encryption wherever labeled data is stored.
+- **Cyber-Physical System (OT/ICS):** omitted, because per-document and per-field encryption presumes documents and columns, not process telemetry.
 
 **Affected Components:**
 
-- **Object/File Storage, Database Service:** the document stores and database columns the mapped encryption is applied to at creation, ingestion, or relabeling, and the same surfaces the compliance scan evaluates afterward.
-- **Application/API:** an encrypted column cannot be indexed, joined, or range-queried the way a plaintext one can, so the applications reading those fields are constrained by the policy as much as the database is.
-- **Managed Device (Laptop/Desktop):** documents carry their label-derived protection on the workstations where authors create and relabel them, not only in the platform stores they are filed into.
+- **Object/File Storage, Database Service:** the document stores and columns encrypted at creation, ingestion, or relabeling, and later scanned for compliance.
+- **Application/API:** applications are constrained because encrypted columns cannot be indexed, joined, or range-queried.
+- **Managed Device (Laptop/Desktop):** documents carry their protection on the workstations where authors create and relabel them.
 
 **Security Impact:** Low, because default encryption at rest and attribute-based access enforcement already protect the same records, which leaves per-item encryption as a finer-grained layer of defense in depth.
 
@@ -1052,11 +940,7 @@ Every other control in this domain decides who may reach a record, while encrypt
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** The mapping is worth writing as a small number of tiers rather than one rule per marking. A policy carrying a distinct algorithm and key tier for every label the program uses produces exceptions faster than it produces coverage.
-
-The key tier each row names is taken from the sibling Encryption Key Ownership and Control decision rather than chosen here, which keeps one answer to who holds the key instead of two.
-
-What the mapping deliberately does not state is any right, expiration, or revocation condition, since those belong to Data Rights Management (DRM).
+**Supplemental Guidance:** Write the mapping as a few tiers rather than one rule per marking. Take each row's key tier from the sibling Encryption Key Ownership and Control decision. Leave rights, expiration, and revocation to Data Rights Management (DRM).
 
 #### DA-2.1.2: Document/Field-Level Encryption Enforcement at Creation/Ingestion
 
@@ -1076,11 +960,7 @@ What the mapping deliberately does not state is any right, expiration, or revoca
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SC-28(1) (partial) mapping. It is tagged Automate because the platform applies the protection from the label rather than an author choosing to apply it, which is the difference between a control and an option.
-
-Field-level encryption inside a database is the half that constrains the application rather than the platform. An encrypted column cannot be indexed, joined, or range-queried the way a plaintext one can. Therefore, the columns chosen for it are settled with the application owners before the policy is enabled rather than discovered during an outage.
-
-Relabeling is the trigger most often missed, because an item downgraded or upgraded after creation keeps whatever protection it was given at creation unless the change itself re-invokes the policy.
+**Supplemental Guidance:** This activity carries the outcome's SC-28(1) (partial) mapping. It is tagged Automate because the platform applies protection from the label. Settle encrypted columns with application owners before enabling the policy, and make relabeling re-invoke the policy.
 
 #### DA-2.1.3: Encryption Compliance Scanning
 
@@ -1100,11 +980,7 @@ Relabeling is the trigger most often missed, because an item downgraded or upgra
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity is what converts the mapping from a statement into a measurement. It is tagged Automate for the tool-driven inspection that replaces any per-store manual check.
-
-Its findings divide into two populations worth reporting separately. Items predating the policy are a remediation backlog, while items created after it are an enforcement failure, which is a defect in the sibling activity rather than in the estate.
-
-Scanning content in place requires the scanner to read what it inspects, so its own access is scoped and logged like any other privileged read of the program's classified holdings.
+**Supplemental Guidance:** This activity is tagged Automate for the tool-driven inspection. Report items predating the policy as a remediation backlog, and items created after it as enforcement failures. Scope and log the scanner's own read access like any privileged read of classified holdings.
 
 ### DA-2.2: TLS Encryption Enforcement
 
@@ -1112,20 +988,20 @@ Scanning content in place requires the scanner to read what it inspects, so its 
 
 **NIST Control Mapping:**
 
-- **SC-8 (partial):** claimed for the confidentiality and integrity of the program's data-service sessions. It is split by subject from the sibling Secure File Transfer and Management Protocols, which carries the same pair for the file-transfer and interactive-management protocol surface, and all four claims are tracked together with none independently sufficient. It lands here by prior allocation rather than by default. The Network and Environment domain's Insecure Services and Protocols expressly declined SC-8 and recorded that the transmission-protection obligation belongs to the Data domain's encryption and cryptographic management outcomes. Its Network Firewall outcome declined it again for TLS inspection, reasoning that terminating a session is not protecting one. The Identity domain's Server and Services Authentication holds TLS only for its endpoint-authentication use and states that the encryption of the resulting channel is not its claim. The estate-wide retirement of deprecated TLS versions runs through Insecure Services and Protocols under least functionality rather than through this claim.
-- **SC-8(1) (partial):** claimed for the cryptographic mechanism providing that confidentiality and integrity, namely the negotiated version, cipher suite, and server certificate this outcome's activities set and deploy. It carries the same subject split from Secure File Transfer and Management Protocols that the base does. The approved algorithm and module baseline the version and suite policy selects from is issued by the sibling Cryptographic Management capability's Approved Cryptographic Algorithm/Protocol Baseline Enforcement rather than derived here.
-- **Declined:** SC-8(2) is not claimed, because the program has no requirement to maintain confidentiality across a transmission interruption. SC-8(3) and SC-8(4) address cryptographic protection of message externals and concealment of communication patterns, which no outcome in this framework implements and which a tailored baseline is unlikely to select.
+- **SC-8 (partial):** protects the confidentiality and integrity of data-service sessions, a partial slice split by subject from Secure File Transfer and Management Protocols. The Network and Environment and Identity domains declined SC-8 and left it here.
+- **SC-8(1) (partial):** the negotiated version, cipher suite, and certificate that provide that protection, on the same partial split. Approved Cryptographic Algorithm/Protocol Baseline Enforcement issues the algorithm baseline.
+- **Declined:** SC-8(2) is not claimed, since the program has no need for confidentiality across interruptions. SC-8(3) and SC-8(4) are not implemented and are rarely selected.
 
 **Deployment Type:**
 
-- **Cloud, On-Premises, Hybrid, Air-Gapped/Isolated:** a session is readable by whatever sits on its path in every environment the program operates, an isolated enclave included. Inside an enclave, only the issuing certificate authority changes, not the requirement to negotiate TLS at all.
-- **Cyber-Physical System (OT/ICS):** omitted. Control-system protocols largely predate TLS and cannot negotiate it at all, and the flows that cannot be encrypted are constrained instead by the zone and conduit boundaries and compensating controls the Network and Environment domain owns.
+- **Cloud, On-Premises, Hybrid, Air-Gapped/Isolated:** a session is readable on its path in every environment, so only the issuing certificate authority changes inside an enclave.
+- **Cyber-Physical System (OT/ICS):** omitted, because control-system protocols largely cannot negotiate TLS and rely on Network and Environment domain zones and compensating controls.
 
 **Affected Components:**
 
-- **Application/API, Database Service, Object/File Storage, Message Queue/Event Stream:** the data services that terminate client connections, present the deployed certificate on them, and refuse the plaintext and downgraded ones.
-- **Virtual Machine/Server:** the hosts those services run on, where the version and suite floor is applied to the service configuration itself.
-- **Load Balancer/Reverse Proxy/API Gateway:** the terminating tier in front of those services, which negotiates on their behalf and is where a permitted downgrade most often survives an otherwise compliant back end.
+- **Application/API, Database Service, Object/File Storage, Message Queue/Event Stream:** the data services that terminate connections, present the certificate, and refuse plaintext or downgraded sessions.
+- **Virtual Machine/Server:** the hosts where the version and suite floor is applied to service configuration.
+- **Load Balancer/Reverse Proxy/API Gateway:** the terminating tier, where a permitted downgrade most often survives.
 
 **Security Impact:** High
 
@@ -1147,11 +1023,7 @@ Scanning content in place requires the scanner to read what it inspects, so its 
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** The exception path determines whether the policy holds, because there is always one appliance or vendor-supplied service that cannot negotiate the minimum. A policy with no bounded way to record that case is quietly amended by whoever needs to keep the service running.
-
-Setting the floor above what the platform's default profile offers is the normal outcome rather than an aggressive one, since cloud and appliance defaults are chosen for interoperability with old clients rather than for a program's threat model.
-
-The annual review carries an event-driven trigger on any change to the approved algorithm baseline, since a suite deprecated centrally has to reach the services that enforce it.
+**Supplemental Guidance:** Provide a bounded exception path, since some appliance will always fail the minimum. Expect to set the floor above platform defaults, which favor interoperability. Add an event-driven review trigger on any change to the approved algorithm baseline.
 
 #### DA-2.2.2: TLS Certificate Deployment Across Data Services
 
@@ -1171,11 +1043,7 @@ The annual review carries an event-driven trigger on any change to the approved 
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries part of the outcome's SC-8(1) (partial) mapping. A session encrypted under a certificate no client will validate is an encrypted session nobody has reason to trust.
-
-Renewal, binding, and revocation of these certificates belong to Cryptographic Management's Automated Certificate Renewal and Certificate Lifecycle and Revocation rather than to this activity. This is why it is not tagged Automate, since what is delivered here is coverage across the data-service estate, while the machinery keeping that coverage current is built once for the program.
-
-Self-signed certificates left in place on internal data services are the residue to look for, since they satisfy a configuration check for TLS while training every client that connects to them to skip validation.
+**Supplemental Guidance:** This activity carries part of the outcome's SC-8(1) (partial) mapping. Renewal, binding, and revocation belong to Automated Certificate Renewal and Certificate Lifecycle and Revocation, which is why this activity is not tagged Automate. Hunt for self-signed certificates on internal data services, which teach clients to skip validation.
 
 #### DA-2.2.3: Non-TLS Connection Detection and Blocking
 
@@ -1195,11 +1063,7 @@ Self-signed certificates left in place on internal data services are the residue
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SC-8 (partial) mapping. It is tagged Automate for the enforcement the service executes on every connection rather than for the policy decision behind it.
-
-Detection precedes blocking in practice, because turning off plaintext acceptance on a shared database is the change most likely to break an unrelated system nobody knew was connected. The connection log names that system before the outage does.
-
-A service that accepts TLS but permits a downgrade is in scope here as much as one accepting plaintext, since an attacker on the path selects the weaker option and the client will not object.
+**Supplemental Guidance:** This activity carries the outcome's SC-8 (partial) mapping. It is tagged Automate for enforcement on every connection. Detect before blocking, so the connection log names unknown dependents before an outage does. Treat services that permit downgrade like those that accept plaintext.
 
 ### DA-2.3: Secure File Transfer and Management Protocols
 
@@ -1207,22 +1071,22 @@ A service that accepts TLS but permits a downgrade is in scope here as much as o
 
 **NIST Control Mapping:**
 
-- **SC-8 (partial), SC-8(1) (partial):** claimed for the file-transfer surface, the second of the two slices the sibling TLS Encryption Enforcement opened, split by subject. That outcome governs the sessions applications and clients open against data services, while this one governs the transfer and interactive-management protocols administrators and batch jobs use, and all four claims are tracked together.
-- **AC-17(2) (partial):** claimed for the cryptographic hardening of the SSH and RDP services themselves. It is a second slice alongside the Network and Environment domain's Secure Remote Access, whose Remote Access Key Management activity holds the enhancement for the keys and certificates that establish a remote session. The split is by subject, since that claim covers the credential material and this one covers the ciphers, key exchanges, message authentication codes, and authentication methods the service will negotiate. Neither is independently sufficient.
-- **AU-12 (partial):** claimed for the file-transfer event class, a fourth subject slice alongside the code review and approval events, the training job execution events, and the risk acceptance records the framework already holds under the same base.
-- **Declined:** the AC-17 base, AC-17(1), and AC-17(3) are not reopened, since Secure Remote Access owns the remote-access path, its broker, and its session monitoring. This outcome instead hardens the protocol carried over that path once it reaches a data or infrastructure host. CM-7(1) is deliberately not claimed for the plaintext-listener disabling. The Network and Environment domain's Insecure Services and Protocols holds that enhancement for the estate-wide review and retirement of nonsecure protocols on the wire. What is added here is the requirement that the program's file transfer paths use an encrypted protocol in the first place, which is a transmission-protection obligation rather than a least-functionality one. When that outcome's discovery finds a cleartext listener, disabling it still falls under that outcome's claim rather than this one's.
+- **SC-8 (partial), SC-8(1) (partial):** the transfer and management protocols administrators and batch jobs use, tracked with TLS Encryption Enforcement, which holds the data-service session slice.
+- **AC-17(2) (partial):** the ciphers, key exchanges, and authentication methods SSH and RDP will negotiate, while Secure Remote Access holds the session key and certificate slice.
+- **AU-12 (partial):** the file-transfer event class, one subject slice alongside other audit record classes held elsewhere.
+- **Declined:** the AC-17 base, AC-17(1), and AC-17(3) stay with Secure Remote Access, which owns the remote-access path. CM-7(1) stays with Insecure Services and Protocols, which disables cleartext listeners.
 
 **Deployment Type:**
 
-- **Cloud, On-Premises, Hybrid, Air-Gapped/Isolated:** bulk file movement and interactive administration of the hosts holding those files occur in every environment the program runs, an isolated enclave included. Inside an enclave, a transfer path being internal does not make a cleartext session on it any less readable.
-- **Cyber-Physical System (OT/ICS):** omitted. Vendor and maintenance access to control-system equipment runs through the escorted, window-bound path the Identity domain's OT/Legacy Scheduled Maintenance-Window Access governs rather than through a hardened SSH or RDP service.
+- **Cloud, On-Premises, Hybrid, Air-Gapped/Isolated:** file movement and host administration occur in every environment, and an internal cleartext session is still readable.
+- **Cyber-Physical System (OT/ICS):** omitted, because OT/Legacy Scheduled Maintenance-Window Access governs vendor access to control-system equipment.
 
 **Affected Components:**
 
-- **Virtual Machine/Server:** the data and infrastructure hosts whose SSH and RDP services are hardened to the approved algorithm baseline and whose plaintext listeners are disabled.
-- **Object/File Storage:** the source and destination of the bulk transfers migrated onto SFTP, FTPS, or HTTPS.
-- **Network Infrastructure:** network devices administered over the same protocol surface, which ship with the same plaintext management listeners the migration and hardening work reaches.
-- **Application/API:** the transfer services and scheduled jobs that initiate the movement and emit the per-transfer records forwarded to the central log store.
+- **Virtual Machine/Server:** the hosts whose SSH and RDP services are hardened and whose plaintext listeners are disabled.
+- **Object/File Storage:** the source and destination of bulk transfers moved onto SFTP, FTPS, or HTTPS.
+- **Network Infrastructure:** network devices administered over the same protocols, with the same plaintext listeners.
+- **Application/API:** the transfer services and jobs that move data and emit per-transfer records.
 
 **Security Impact:** Moderate, since a cleartext transfer or administrative session is a real exposure, but the TLS enforcement policy, network-layer encryption, and privileged access controls partially cover those sessions.
 
@@ -1244,9 +1108,7 @@ A service that accepts TLS but permits a downgrade is in scope here as much as o
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries part of the outcome's SC-8 and SC-8(1) (partial) mappings. The transfers that resist migration are the scheduled, scripted ones nobody currently owns, where the credential sits embedded in a job definition written years earlier. Here, finding the owner is the work rather than changing the protocol.
-
-It is not tagged Automate because moving a transfer path onto an encrypted protocol is engineering coordinated with the system owner rather than a tool-driven gate. This matches the allocation Insecure Services and Protocols Disabling uses for the same kind of work.
+**Supplemental Guidance:** This activity carries part of the outcome's SC-8 and SC-8(1) (partial) mappings. The hard transfers are unowned scheduled jobs with embedded credentials, where finding the owner is the real work. It is not tagged Automate because migration is engineering coordinated with the system owner.
 
 #### DA-2.3.2: SSH/RDP Hardening for Remote Management Access
 
@@ -1266,9 +1128,7 @@ It is not tagged Automate because moving a transfer path onto an encrypted proto
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's AC-17(2) (partial) mapping. The hardened settings belong in the host baseline the Device and Infrastructure domain's Baseline Configuration Standards maintains rather than being applied host by host. That way, drift is caught by the mechanism already watching that baseline instead of by a separate sweep fielded here.
-
-Password authentication over SSH is the setting worth naming explicitly, because disabling it is what makes the key management the Network and Environment domain's Remote Access Key Management performs load-bearing rather than optional.
+**Supplemental Guidance:** This activity carries the outcome's AC-17(2) (partial) mapping. Put the hardened settings in the host baseline that Baseline Configuration Standards maintains, so existing drift detection covers them. Disable SSH password authentication, which makes Remote Access Key Management load-bearing.
 
 #### DA-2.3.3: File Transfer Audit Logging
 
@@ -1288,11 +1148,7 @@ Password authentication over SSH is the setting worth naming explicitly, because
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's AU-12 (partial) mapping. It is tagged Automate because the transfer service emits the records rather than an operator compiling them.
-
-The destination field is what makes the log usable in an exfiltration investigation, and it is also the field most transfer services omit by default in favor of recording only that a session occurred.
-
-These records are an input to the sibling capability's Data Loss Prevention (DLP) and Monitoring rather than a second detection stack. What is built here is the record, while whether a given transfer was anomalous is answered there.
+**Supplemental Guidance:** This activity carries the outcome's AU-12 (partial) mapping. It is tagged Automate because the transfer service emits the records. Capture the destination field, which most services omit by default and which an exfiltration investigation needs. Feed these records to Data Loss Prevention (DLP) and Monitoring rather than building a second detection stack.
 
 ### DA-2.4: Default Data at Rest Encryption
 
@@ -1300,21 +1156,21 @@ These records are an input to the sibling capability's Data Loss Prevention (DLP
 
 **NIST Control Mapping:**
 
-- **SC-28 (partial):** claimed at the base as the framework's single holder of the general at-rest protection obligation for the storage tier. This is the allocation the Artificial Intelligence domain's Training Data Privacy Controls and Training Script and Feature-Engineering IP Protection both recorded when they declined the control and named this outcome. It is partial because the label-keyed per-item case and the rights-bound case are held elsewhere in the domain.
-- **SC-28(1) (partial):** claimed for the cryptographic mechanism applied at the volume, disk, and database tier. It is one of four slices of that enhancement, alongside Data Rights Management (DRM)'s file-bound protection, the sibling Classification-Tied Document/Field-Level Encryption's label-keyed per-item protection, and the Artificial Intelligence domain's Model Artifact Encryption and Watermarking. All four are tracked together, and Data Rights Management (DRM)'s own guidance already anticipates this split by naming both of this capability's outcomes.
-- **SC-39(1) (partial):** claimed for the confidential-computing half, taking up a split the Artificial Intelligence domain's On-Device Extraction Resistance named expressly. That outcome holds the enhancement for a device an adversary can physically hold, and it excludes Cloud from its own footprint on the stated reasoning that the cloud analogue is this outcome's activity. The two are therefore disjoint by environment rather than competing.
-- **Declined:** SC-28(2) is not claimed, because offline storage of information is a media-handling disposition the sibling capability's Media Protection Policy and Procedures governs. SC-28(3) is deliberately left to Cryptographic Management's HSM and Hardware Root-of-Trust Management, since protected storage for key material is that capability's infrastructure rather than this outcome's default. The SC-39 base is not reopened, being held at four disjoint execution-isolation scopes across the Application domain and the Artificial Intelligence domain.
+- **SC-28 (partial):** the framework's single holder of general at-rest protection for the storage tier. It is partial because the label-keyed and rights-bound cases sit with other outcomes in the domain.
+- **SC-28(1) (partial):** encryption at the volume, disk, and database tier, one of several SC-28(1) slices tracked together, alongside Data Rights Management (DRM).
+- **SC-39(1) (partial):** the confidential-computing half, while the Artificial Intelligence domain's On-Device Extraction Resistance holds the physically held device case, split by environment.
+- **Declined:** SC-28(2) is a media-handling matter for Media Protection Policy and Procedures. SC-28(3) belongs to HSM and Hardware Root-of-Trust Management. The SC-39 base is held by the Application and Artificial Intelligence domains.
 
 **Deployment Type:**
 
-- **Cloud, On-Premises, Hybrid, Air-Gapped/Isolated:** every environment runs disks, storage services, and databases whose at-rest encryption is a default to be set and monitored. Confidential Computing and Column Level Encryption is narrower than this listing, because hardware-isolated execution exists only where the platform offers it, and that activity's own guidance notes the exception per the Deployment Type union rule.
-- **Cyber-Physical System (OT/ICS):** omitted. Fielded controllers and embedded storage generally expose no at-rest encryption capability to enable, and what they hold is protected physically under the PSO's controls or, for a model delivered onto such a device, by On-Device Extraction Resistance.
+- **Cloud, On-Premises, Hybrid, Air-Gapped/Isolated:** every environment runs storage whose at-rest encryption must be set and monitored. Confidential Computing and Column Level Encryption applies more narrowly, only where hardware isolation is offered.
+- **Cyber-Physical System (OT/ICS):** omitted, because fielded controllers rarely offer at-rest encryption and rely on physical protection.
 
 **Affected Components:**
 
-- **Storage/Database:** the object and file storage services and database instances the default is applied to, and the columns always-encrypted and column-level features protect from a privileged administrator.
-- **Virtual Machine/Server:** the virtual machine disks encrypted by default and the confidential-computing instance families the workloads needing hardware isolation are placed on.
-- **Application/API:** the workloads that must attest to the enclave they run in and absorb the query and indexing constraints an encrypted column imposes.
+- **Storage/Database:** the storage services and databases the default applies to, and the columns protected from privileged administrators.
+- **Virtual Machine/Server:** the disks encrypted by default and the confidential-computing instance families.
+- **Application/API:** the workloads that attest to their enclave and absorb encrypted-column constraints.
 
 **Security Impact:** High
 
@@ -1336,11 +1192,7 @@ These records are an input to the sibling capability's Data Loss Prevention (DLP
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SC-28 and SC-28(1) (partial) mappings. It is not tagged Automate because the deliverable is encryption configuration and its scope rather than a check displacing manual review. This matches the allocation the Artificial Intelligence domain's Model Artifact Encryption at Rest used for the same kind of work.
-
-Backups, snapshots, replicas, and temporary and swap volumes are the copies that fall outside a default set on the primary resource. Each of them is a full copy of the data sitting on storage the original's setting never reached.
-
-The key each service encrypts under is drawn from the tier the sibling Encryption Key Ownership and Control assigns rather than left at the platform default. This is where that outcome's decision takes physical effect.
+**Supplemental Guidance:** This activity carries the outcome's SC-28 and SC-28(1) (partial) mappings. It is not tagged Automate because the deliverable is configuration and scope. Cover backups, snapshots, replicas, and temporary and swap volumes, which fall outside a default set on the primary resource. Draw each service's key from the tier Encryption Key Ownership and Control assigns.
 
 #### DA-2.4.2: Confidential Computing and Column Level Encryption
 
@@ -1360,13 +1212,7 @@ The key each service encrypts under is drawn from the tier the sibling Encryptio
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SC-39(1) (partial) mapping for its hardware-isolated execution half, while the column-level half sits under the outcome's SC-28(1) claim.
-
-Its applicability is narrower than the outcome's Deployment Type. Confidential computing exists only where the platform and the processor generation offer it, which in practice means particular cloud instance families and particular on-premises hardware. It is unavailable in most isolated enclaves running older equipment.
-
-The two halves answer the same question about different adversaries, since the enclave removes the platform operator's view of memory, and column encryption removes the database administrator's view of a field. Both carry a performance and functionality cost worth measuring against the real workload before committing.
-
-Attestation is what makes the enclave a control rather than a claim, since a workload that never verifies it is running inside the hardware it expects gains nothing from that hardware being present.
+**Supplemental Guidance:** This activity carries the outcome's SC-39(1) (partial) mapping for hardware-isolated execution, with the column-level half under the SC-28(1) claim. It applies more narrowly than the outcome's Deployment Type, since confidential computing is unavailable in most isolated enclaves running older equipment. Measure the performance cost against the real workload, and require workloads to verify attestation.
 
 #### DA-2.4.3: Encryption Compliance Monitoring and Enforcement
 
@@ -1386,11 +1232,7 @@ Attestation is what makes the enclave a control rather than a claim, since a wor
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity is tagged Automate for the policy-as-code evaluation and the automatic remediation it drives, both of which displace a periodic manual inventory of resource settings.
-
-Its results are the encryption compliance figures the sibling capability's Data Security Posture Dashboard presents rather than a second view assembled here.
-
-The wrong key tier is as much a finding as no encryption at all. A resource may hold data the classification mapping assigns to a customer-managed key while running on a platform-managed one. That resource is compliant with the setting and not with the policy, and only a check reading both catches it.
+**Supplemental Guidance:** This activity is tagged Automate for policy-as-code evaluation and automatic remediation. Its results feed Data Security Posture Dashboard. Treat the wrong key tier as a finding just like missing encryption, which only a check reading both setting and policy catches.
 
 ### DA-2.5: Encryption Key Ownership and Control
 
@@ -1398,20 +1240,20 @@ The wrong key tier is as much a finding as no encryption at all. A resource may 
 
 **NIST Control Mapping:**
 
-- **SC-12 (partial):** claimed for the requirements-determination half. The control obliges keys to be established and managed in accordance with requirements for generation, distribution, storage, access, and destruction, and what this outcome produces is the access and control requirement itself, stated per data class. The establishing and managing half is Cryptographic Management's Key Management Policies and Infrastructure and its Key Lifecycle Automation, including the CMK Provisioning and Configuration activity that implements what is decided here, all governed by the Key Management Plan (KMP). The two halves are tracked together, and neither is independently sufficient. The key tiers the sibling Classification-Tied Document/Field-Level Encryption and Default Data at Rest Encryption draw on are the tiers set under this claim.
-- **Declined:** the base is cited rather than an enhancement because none of them describes an ownership determination. SC-12(1) addresses availability and recovery, SC-12(2) and SC-12(3) the production of symmetric and asymmetric keys, and SC-12(6) physical control of key material. Each of these is a property of the infrastructure rather than of the decision setting its requirements, and each is left available to the capability that will implement it. SC-13 is deliberately not claimed, because the determination of cryptographic uses and the type of cryptography required for each belongs to Cryptographic Management's Approved Cryptographic Algorithm/Protocol Baseline Enforcement. SC-28(3) is likewise left to that capability's HSM and Hardware Root-of-Trust Management.
+- **SC-12 (partial):** the requirements-determination half, stating key access and control requirements per data class. Key Management Policies and Infrastructure and Key Lifecycle Automation jointly hold the establishing and managing half under the KMP.
+- **Declined:** the base is cited because no enhancement describes an ownership decision. SC-12(1), SC-12(2), SC-12(3), and SC-12(6) are infrastructure properties left to implementing capabilities. SC-13 belongs to Approved Cryptographic Algorithm/Protocol Baseline Enforcement, and SC-28(3) to HSM and Hardware Root-of-Trust Management.
 
 **Deployment Type:**
 
-- **Cloud, On-Premises, Hybrid:** wherever the program runs on a platform whose operator holds a key capable of decrypting its data, the determination of whether the program supplies its own instead is live.
-- **Air-Gapped/Isolated:** retained because the decision still has content inside an enclave, where the choice runs between the program's own key infrastructure and the internal key stores appliances and storage arrays manage for themselves.
-- **Cyber-Physical System (OT/ICS):** omitted. Fielded control equipment holds no key material the program provisions under this determination.
+- **Cloud, On-Premises, Hybrid:** the decision is live wherever a platform operator holds a key that could decrypt program data.
+- **Air-Gapped/Isolated:** retained because an enclave still chooses between program key infrastructure and appliance-managed key stores.
+- **Cyber-Physical System (OT/ICS):** omitted, because fielded control equipment holds no program-provisioned key material.
 
 **Affected Components:**
 
-- **Storage/Database, Compute:** the resources whose encryption draws its key from the tier this determination assigns, which is where the ownership decision takes physical effect rather than remaining a statement in the KMP.
-- **Application/API:** the workloads whose availability becomes dependent on the program's own key infrastructure once a customer-managed tier is assigned to the data they hold.
-- **Self-Hosted Model:** the Artificial Intelligence domain's Model Artifact Encryption and Watermarking names this outcome as the source of its customer-managed-key decision rather than making a separate one for model artifacts.
+- **Storage/Database, Compute:** the resources whose encryption draws its key from the assigned tier.
+- **Application/API:** the workloads that become dependent on program key infrastructure under a customer-managed tier.
+- **Self-Hosted Model:** Model Artifact Encryption and Watermarking takes its customer-managed-key decision from this outcome.
 
 **Security Impact:** Moderate
 
@@ -1433,9 +1275,7 @@ The wrong key tier is as much a finding as no encryption at all. A resource may 
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SC-12 (partial) mapping. The decision is a trade rather than a maximum. Customer-managed keys remove the platform operator's ability to decrypt and give the program a unilateral destruction path, but they buy that with an availability dependency on the program's own key infrastructure and with a set of managed services that will not work with them at all.
-
-Which services those are is established before the requirement is written rather than after. A blanket customer-managed-key requirement that a needed platform service cannot honor produces a standing exception on the day it takes effect.
+**Supplemental Guidance:** This activity carries the outcome's SC-12 (partial) mapping. Customer-managed keys remove the operator's ability to decrypt but add an availability dependency and rule out some managed services. Identify those services before writing the requirement, so it does not create a standing exception on day one.
 
 #### DA-2.5.2: Data Classification-to-Key-Ownership-Tier Mapping
 
@@ -1455,11 +1295,7 @@ Which services those are is established before the requirement is written rather
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** Expressing the requirement by classification tier rather than by named system is what lets it survive. A system list is stale by the next resource provisioned, while a tier mapping is evaluated against a label Data Discovery, Labeling, and Classification already assigns.
-
-This mapping is the input Encryption Compliance Monitoring and Enforcement reads when it reports a resource encrypted under the wrong tier. This is why it is published as data a check can consume rather than as prose in the plan alone.
-
-A tier with no classification assigned to it is worth removing, since an unused ownership tier accumulates the resources whose data class nobody wanted to decide.
+**Supplemental Guidance:** Express the requirement by classification tier rather than named system, so it is evaluated against labels Data Discovery, Labeling, and Classification assigns. Publish it as data Encryption Compliance Monitoring and Enforcement can read. Remove any tier with no classification assigned.
 
 ## DA-3: Cryptographic Management
 
@@ -1471,20 +1307,20 @@ Encryption is only as trustworthy as the module that performs it, the key it run
 
 **NIST Control Mapping:**
 
-- **SC-13 (full):** the framework's only citation of that control, claimed full as the allocation the Data Encryption capability's Encryption Key Ownership and Control recorded when it declined the control and named this outcome. The control obliges the organization to determine its cryptographic uses and to implement the type of cryptography required for each. The three activities here do exactly that by enumerating the uses, binding each to an approved algorithm set and a validated module, and measuring the estate against the result. SC-13 has no control enhancements defined in SP 800-53 Rev 5, so the base-control citation is already the maximum available specificity. Outcomes elsewhere consume this baseline rather than reopening the control. TLS Encryption Enforcement's Minimum TLS Version/Cipher Suite Enforcement Policy and Secure File Transfer and Management Protocols' SSH/RDP Hardening for Remote Management Access both draw their permitted suites from here. Likewise, the Application and Artificial Intelligence domains' signing outcomes draw their signature algorithms from the same place.
-- **Declined:** IA-7 is deliberately not claimed at this outcome. That control governs authentication of an operator to a cryptographic module rather than the selection or inventory of modules, so it is claimed by the sibling HSM and Hardware Root-of-Trust Management, where operator authentication to the module actually occurs.
+- **SC-13 (full):** the framework's only citation, since the three activities enumerate cryptographic uses, bind each to approved algorithms and validated modules, and measure the estate. SC-13 has no enhancements, and other outcomes draw their permitted suites from this baseline.
+- **Declined:** IA-7 covers operator authentication to a module, so HSM and Hardware Root-of-Trust Management claims it.
 
 **Deployment Type:**
 
-- **Cloud, On-Premises, Hybrid, Air-Gapped/Isolated:** the approved module, algorithm, and protocol baseline governs every cryptographic use the program has wherever it runs, and an isolated enclave needs its own published baseline and its own conformance scanning as much as a connected one does.
-- **Cyber-Physical System (OT/ICS):** omitted. Fielded controllers and embedded devices generally expose no selectable algorithm set to configure against a baseline, matching the exclusion the Data Encryption capability's outcomes make for the same reason.
+- **Cloud, On-Premises, Hybrid, Air-Gapped/Isolated:** the baseline governs every cryptographic use wherever the program runs, and an enclave needs its own baseline and scanning.
+- **Cyber-Physical System (OT/ICS):** omitted, because fielded controllers expose no selectable algorithm set.
 
 **Affected Components:**
 
-- **Compute:** the hosts and their cryptographic libraries, whose modules are what the validated-module inventory is built from.
-- **Storage/Database:** the data-at-rest cryptographic use the baseline names, held to the approved algorithms and key lengths rather than to the service's defaults.
-- **Application/API:** the applications and services that would otherwise select their own algorithms, modes, and protocol versions.
-- **Network Infrastructure:** the endpoints and devices whose negotiated protocol versions and cipher suites the data-in-transit half of the baseline governs.
+- **Compute:** the hosts and libraries the validated-module inventory is built from.
+- **Storage/Database:** the data-at-rest use, held to approved algorithms and key lengths.
+- **Application/API:** the applications that would otherwise choose their own algorithms and protocol versions.
+- **Network Infrastructure:** the endpoints whose negotiated protocols and suites the data-in-transit baseline governs.
 
 **Security Impact:** High
 
@@ -1506,9 +1342,7 @@ Encryption is only as trustworthy as the module that performs it, the key it run
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries part of the outcome's SC-13 (full) mapping. A validation certificate covers a specific module version in a specific operational configuration, so a product that ships with a validated module but runs it outside FIPS mode, or that has been patched past the validated version, is not validated in the sense an assessor means. The inventory is more useful when it records that operating state alongside the certificate number.
-
-Validations also lapse on their own schedule as modules move to the historical list. This is why the annual review carries an event-driven trigger on any change to a module's validation status rather than waiting for the next cycle.
+**Supplemental Guidance:** This activity carries part of the outcome's SC-13 (full) mapping. Record each module's operating state, such as FIPS mode and patched version, alongside its certificate number. Add an event-driven review trigger when a module's validation status changes.
 
 #### DA-3.1.2: Approved Cryptographic Algorithm/Protocol Baseline Enforcement
 
@@ -1528,11 +1362,7 @@ Validations also lapse on their own schedule as modules move to the historical l
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the substance of the outcome's SC-13 (full) mapping. It is the authoritative baseline the rest of the framework cites rather than a restatement of vendor guidance.
-
-Writing the baseline by cryptographic use rather than as one estate-wide algorithm list is what keeps it applicable. The key-wrapping algorithm a key management service supports and the cipher suites a web tier can negotiate are not the same decision.
-
-It is not tagged Automate because what is produced is the baseline and its configuration. The tool-driven inspection that measures conformance to it belongs to the sibling Non-Compliant Cryptographic Usage Detection and Remediation.
+**Supplemental Guidance:** This activity carries the substance of the outcome's SC-13 (full) mapping. Write the baseline by cryptographic use rather than as one estate-wide list. It is not tagged Automate, since Non-Compliant Cryptographic Usage Detection and Remediation measures conformance.
 
 #### DA-3.1.3: Non-Compliant Cryptographic Usage Detection and Remediation
 
@@ -1552,11 +1382,7 @@ It is not tagged Automate because what is produced is the baseline and its confi
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity is what turns the baseline from a published statement into a measured one. It is tagged Automate for the tool-driven inspection that replaces a per-service manual configuration review.
-
-Its highest-yield findings are rarely the services someone configured deliberately. Instead, they are the vendor appliance, the embedded library, and the internal test endpoint that were never in anyone's scope, which is why the scan runs against the estate rather than against a maintained list of in-scope systems.
-
-Findings it cannot remediate become the exception population the baseline's exception path governs, and that population is also the starting inventory the sibling Post-Quantum Cryptography Readiness works from.
+**Supplemental Guidance:** This activity is tagged Automate for the tool-driven inspection. Scan the whole estate, since the best findings are unscoped appliances, embedded libraries, and test endpoints. Unremediable findings join the baseline's exception population and seed Post-Quantum Cryptography Readiness.
 
 #### DA-3.1.4: NSA-Approved Cryptography for Classified Data
 
@@ -1576,9 +1402,7 @@ Findings it cannot remediate become the exception population the baseline's exce
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity contributes to the outcome's SC-13 (full) mapping. The control requires the type of cryptography each use demands. For classified information, national policy such as CNSSP 15 makes that NSA-approved cryptography, which FIPS 140-3 validation alone does not satisfy. The sibling activities still govern controlled unclassified information, including an IL5 enclave's data, where validated commercial modules are the requirement.
-
-A CSfC solution is approved only as built to its capability package. Thus, a deviation in layering, component selection, or key management is a change requiring approval rather than an implementation choice. Keying material for Type 1 products comes through NSA's key management infrastructure under the Key Management Plan (KMP) rather than from the program's own key infrastructure.
+**Supplemental Guidance:** This activity contributes to the outcome's SC-13 (full) mapping. For classified information, CNSSP 15 requires NSA-approved cryptography, which FIPS 140-3 validation alone does not satisfy. A CSfC solution is approved only as built to its capability package, so deviations need approval. Type 1 keying material comes through NSA's key management infrastructure under the Key Management Plan (KMP).
 
 ### DA-3.2: Post-Quantum Cryptography Readiness
 
@@ -1586,19 +1410,19 @@ A CSfC solution is approved only as built to its capability package. Thus, a dev
 
 **NIST Control Mapping:** None
 
-- **Declined:** no SP 800-53 Rev 5 control cleanly covers post-quantum transition planning. The catalog predates NIST's post-quantum standards and the CNSA 2.0 timeline, and none of its controls describes an algorithm-migration program, an inventory of quantum-vulnerable dependencies, or a crypto-agility design requirement. Rather than force a plausible-sounding identifier onto scope it does not match, this outcome is left unmapped and recorded as forward-looking practice. SC-13 is not re-cited because the sibling FIPS 140 / Approved Cryptographic Module Baseline holds it full and this outcome changes what that baseline will say rather than adding a second determination of cryptographic uses. What is produced here is the migration sequence and the agility requirement, and the approved baseline is where each completed step becomes enforceable. SA-8 is not cited because the security-engineering-principles claim is held by the Application domain's system and services acquisition outcomes rather than reopened for one design property.
+- **Declined:** no SP 800-53 Rev 5 control covers post-quantum transition planning, so the outcome is unmapped. SC-13 stays with FIPS 140 / Approved Cryptographic Module Baseline, where completed steps become enforceable. SA-8 is held by the Application domain.
 
 **Deployment Type:**
 
-- **Cloud, On-Premises, Hybrid, Air-Gapped/Isolated:** quantum-vulnerable public-key cryptography is in use wherever the program runs, and the inventory, transition sequence, and agility requirement this outcome produces are planning work that does not depend on connectivity.
-- **Cyber-Physical System (OT/ICS):** omitted for the same reason the sibling excludes it, since fielded equipment offers no algorithm substitution path. Even so, long-lived OT platforms are exactly the population a migration plan should record as unable to transition.
+- **Cloud, On-Premises, Hybrid, Air-Gapped/Isolated:** quantum-vulnerable cryptography is in use everywhere, and this planning work needs no connectivity.
+- **Cyber-Physical System (OT/ICS):** omitted because fielded equipment has no algorithm substitution path, though the plan should record long-lived OT platforms that cannot transition.
 
 **Affected Components:**
 
-- **Application/API:** the applications and services whose key exchange, signature verification, and certificate handling are where hardcoded algorithm identifiers foreclose agility.
-- **Compute:** the hosts and cryptographic libraries the quantum-vulnerable dependency inventory is taken across.
-- **Network Infrastructure:** the key exchange and handshake negotiation on the wire, which the transition changes and whose larger keys and signatures constrained links have to tolerate.
-- **Storage/Database:** the long-lived data whose confidentiality lifetime decides how urgent the migration of the algorithm protecting it is.
+- **Application/API:** the applications where hardcoded algorithm identifiers foreclose agility.
+- **Compute:** the hosts and libraries the dependency inventory covers.
+- **Network Infrastructure:** the handshakes the transition changes, whose larger keys constrained links must tolerate.
+- **Storage/Database:** the long-lived data whose confidentiality lifetime sets migration urgency.
 
 **Security Impact:** Moderate
 
@@ -1620,11 +1444,7 @@ A CSfC solution is approved only as built to its capability package. Thus, a dev
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This inventory answers a different question from FIPS 140-Validated Module Selection and Inventory (FIPS 140 / Approved Cryptographic Module Baseline) and should not be merged into it. That one records which modules the program may use, while this one records where quantum-vulnerable algorithms are actually in use and what depends on them.
-
-The confidentiality lifetime recorded against each entry is what makes the inventory a prioritization tool rather than a list. Data whose sensitivity expires in months is not the harvest-now-decrypt-later target that data classified for decades is.
-
-Third-party and vendor-embedded cryptography belongs in scope even though the program cannot change it, because those entries become the vendor engagements the transition plan has to open earliest.
+**Supplemental Guidance:** Keep this inventory separate from FIPS 140-Validated Module Selection and Inventory, since it records where quantum-vulnerable algorithms are used. Record each entry's confidentiality lifetime to prioritize harvest-now-decrypt-later targets. Include vendor-embedded cryptography, because those vendor engagements must open earliest.
 
 #### DA-3.2.2: CNSA 2.0 Algorithm Transition Planning
 
@@ -1644,11 +1464,7 @@ Third-party and vendor-embedded cryptography belongs in scope even though the pr
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** Most of the plan's content is dependency management rather than cryptography. A program rarely gets to choose when its hardware security modules, identity platform, and certificate authorities will support the new algorithms, so the sequence has to follow what those suppliers deliver.
-
-Hybrid and dual-algorithm modes are worth planning for explicitly as the interoperability bridge between transitioned and untransitioned components. The size and performance effects the new signature and key encapsulation algorithms bring to certificates, handshakes, and constrained links are worth planning for as well.
-
-Symmetric cryptography and hashing move on a simpler path, generally a key-length and digest-size increase the approved baseline can carry directly. Separating that work from the public-key migration keeps the plan from stalling on its hardest part.
+**Supplemental Guidance:** Sequence the plan around supplier support for HSMs, identity platforms, and certificate authorities. Plan hybrid modes as an interoperability bridge, and account for larger certificates and handshakes. Handle symmetric and hashing upgrades separately so the public-key migration does not stall them.
 
 #### DA-3.2.3: Crypto-Agility Design Requirements
 
@@ -1668,11 +1484,7 @@ Symmetric cryptography and hashing move on a simpler path, generally a key-lengt
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** Agility is cheap when it is a design requirement and expensive when it is a retrofit. This is why the requirement is levied through the program's design reviews and acquisition language rather than raised as a finding against systems already built.
-
-Four properties are worth naming concretely. First, algorithm identifiers are negotiated rather than fixed. Second, certificate and trust-anchor stores can hold more than one chain at a time. Third, protocol implementations tolerate larger keys and signatures. Fourth, nothing anywhere assumes that a key or signature fits a fixed-width field.
-
-This requirement outlives the post-quantum transition that motivates it, since the next algorithm deprecation will use the same path.
+**Supplemental Guidance:** Levy the requirement through design reviews and acquisition language, since retrofitting agility is expensive. Require negotiated algorithm identifiers, multi-chain trust stores, tolerance for larger keys and signatures, and no fixed-width key fields. The same path will serve future algorithm deprecations.
 
 ### DA-3.3: Key Management Policies and Infrastructure
 
@@ -1680,20 +1492,20 @@ This requirement outlives the post-quantum transition that motivates it, since t
 
 **NIST Control Mapping:**
 
-- **SC-12 (partial):** claimed for the establishment half of the control. This is the allocation the Data Encryption capability's Encryption Key Ownership and Control set out when it claimed the base partial for the requirements-determination half and named this outcome and the sibling Key Lifecycle Automation as holding the establishing and managing half. The three claims are tracked together, and none is independently sufficient. The two claims made in this capability are split by subject. What is established here is the infrastructure keys are generated in, stored in, and served from, while the generation, rotation, distribution, and destruction that run against that infrastructure over a key's life are Key Lifecycle Automation's.
-- **Declined:** the base is cited alongside, rather than in place of, the enhancements this capability claims elsewhere, so none of them is reopened here. SC-12(1) belongs to Key Lifecycle Automation's Key Escrow and Recovery Procedures, and SC-12(2), SC-12(3), and SC-12(6) belong to HSM and Hardware Root-of-Trust Management. Each describes a property of the key material rather than the standing up of the service that holds it.
+- **SC-12 (partial):** the establishment half, standing up the infrastructure keys are generated, stored, and served from. Encryption Key Ownership and Control and Key Lifecycle Automation hold the other halves, all tracked together.
+- **Declined:** SC-12(1) belongs to Key Escrow and Recovery Procedures, and SC-12(2), SC-12(3), and SC-12(6) to HSM and Hardware Root-of-Trust Management.
 
 **Deployment Type:**
 
-- **Cloud, On-Premises, Hybrid, Air-Gapped/Isolated:** workloads need a central key service wherever they run, and an enclave that cannot reach an external one stands up its own under a documented boundary rather than going without.
-- **Cyber-Physical System (OT/ICS):** omitted. Fielded control equipment holds no key material the program provisions through this service, the same exclusion Encryption Key Ownership and Control records.
+- **Cloud, On-Premises, Hybrid, Air-Gapped/Isolated:** workloads need a key service everywhere, and an enclave stands up its own under a documented boundary.
+- **Cyber-Physical System (OT/ICS):** omitted, because fielded control equipment holds no key material from this service.
 
 **Affected Components:**
 
-- **Secrets Vault:** the key management service this outcome stands up and selects a tier for.
-- **Compute:** the hosts and dedicated capacity the service runs on, whose regional or enclave-level redundancy decides whether a key service outage becomes a data outage.
-- **Application/API:** the workloads that obtain and use keys through the central service rather than through local key stores.
-- **Directory/Platform Core Infrastructure:** the identity platform the service authenticates against and the logging pipeline its key-operation records are written to.
+- **Secrets Vault:** the key management service this outcome stands up.
+- **Compute:** the hosts whose redundancy decides whether a key service outage becomes a data outage.
+- **Application/API:** the workloads that get keys from the central service.
+- **Directory/Platform Core Infrastructure:** the identity platform the service authenticates against and the logging pipeline for key operations.
 
 **Security Impact:** High
 
@@ -1715,9 +1527,7 @@ This requirement outlives the post-quantum transition that motivates it, since t
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SC-12 (partial) mapping. Availability is the design constraint that decides the deployment rather than an operational afterthought. A key management service that every workload calls on every read is a dependency whose outage is indistinguishable from a total data outage, and the regional or enclave-level redundancy that prevents it is far cheaper to build in than to add later.
-
-Programs spanning multiple environments should settle early whether a single service serves all of them or each environment runs its own with a documented boundary. An air-gapped enclave cannot reach an external key service at all, and it will otherwise acquire an undocumented second key management practice by necessity.
+**Supplemental Guidance:** This activity carries the outcome's SC-12 (partial) mapping. Build regional or enclave-level redundancy in from the start, since a key service outage is a total data outage. Decide early whether one service spans all environments or each runs its own with a documented boundary.
 
 #### DA-3.3.2: Vault Service Tier Selection
 
@@ -1737,11 +1547,7 @@ Programs spanning multiple environments should settle early whether a single ser
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** Tier is the decision with the longest tail in this outcome, because it fixes the hardware protection level, the availability guarantee, and the per-operation throughput ceiling. Migrating key material between tiers after the fact is a re-encryption exercise across every resource holding a key from the old one.
-
-Its recurring cost is rated High because dedicated and hardware-backed tiers are priced as standing capacity rather than per use. The program pays this cost continuously, and it should size the tier against the protection level the FIPS 140 / Approved Cryptographic Module Baseline requires rather than against current transaction volume.
-
-Where that required protection level implies a dedicated hardware module, the tier decision made here is what commits the program to the sibling HSM and Hardware Root-of-Trust Management.
+**Supplemental Guidance:** Tier fixes the hardware protection level, availability, and throughput ceiling, and changing it later means re-encrypting. Recurring cost is High because hardware-backed tiers are standing capacity, so size against the protection level FIPS 140 / Approved Cryptographic Module Baseline requires. A tier needing a dedicated module commits the program to HSM and Hardware Root-of-Trust Management.
 
 ### DA-3.4: HSM and Hardware Root-of-Trust Management
 
@@ -1749,21 +1555,21 @@ Where that required protection level implies a dedicated hardware module, the ti
 
 **NIST Control Mapping:**
 
-- **SC-28(3) (full):** the framework's only citation of that enhancement, which the Data Encryption capability allocated here twice. Default Data at Rest Encryption declined it on the stated reasoning that protected storage for key material is this capability's infrastructure rather than that outcome's default, and Encryption Key Ownership and Control repeated the reservation by name. It is full because the hardware-protected key store this outcome deploys is the protected storage the enhancement asks for. The sibling Key Management Policies and Infrastructure's software key stores derive their protection from it through the tier selected in Vault Service Tier Selection rather than constituting a second, separately-claimed store.
-- **SC-12(2) (partial), SC-12(3) (partial):** claimed for the production of symmetric and asymmetric keys inside validated hardware, the enhancements Encryption Key Ownership and Control left available to the capability implementing them. They are partial because the control and distribution those enhancements also require are exercised over a key's life by the sibling Key Lifecycle Automation, and the claims are tracked together.
-- **SC-12(6) (partial):** claimed for the program's physical retention of key material used by externally provided services. Encryption Key Ownership and Control decides which data held by an external provider requires program-controlled keys under its own SC-12 (partial) claim, and the two are tracked together.
-- **IA-7 (partial):** the framework's only citation of that control, claimed because HSM Access Control and Audit Logging implements exactly the authentication of an operator to a cryptographic module and the verification that the operator holds the role being assumed. It is partial because the program's software cryptographic modules authenticate their callers through the identity platform and the key management service's own access policy rather than through a module-level operator role. The sibling FIPS 140 / Approved Cryptographic Module Baseline expressly declined the control for that reason.
+- **SC-28(3) (full):** the framework's only citation, which the Data Encryption capability reserved here. It is full because the hardware key store this outcome deploys is the protected storage the enhancement asks for.
+- **SC-12(2) (partial), SC-12(3) (partial):** producing symmetric and asymmetric keys inside validated hardware. They are partial because Key Lifecycle Automation holds key control and distribution.
+- **SC-12(6) (partial):** the program's physical retention of keys used by external services, a partial slice tracked with Encryption Key Ownership and Control, which decides where it applies.
+- **IA-7 (partial):** the framework's only citation, for HSM operator authentication and role verification. It is partial because software modules authenticate callers through the identity platform.
 
 **Deployment Type:**
 
-- **Cloud, On-Premises, Hybrid, Air-Gapped/Isolated:** the program's most consequential keys need a hardware boundary wherever they are generated and held, whether that is an appliance in a rack or a dedicated cloud HSM instance.
-- **Cyber-Physical System (OT/ICS):** omitted. Fielded equipment does not participate in the program's hardware key infrastructure.
+- **Cloud, On-Premises, Hybrid, Air-Gapped/Isolated:** the most consequential keys need a hardware boundary wherever they are generated and held.
+- **Cyber-Physical System (OT/ICS):** omitted, because fielded equipment is outside the hardware key infrastructure.
 
 **Affected Components:**
 
-- **Cryptographic Hardware/HSM:** the modules and platform roots of trust this outcome deploys, provisions through a witnessed ceremony, and controls operator access to.
-- **Secrets Vault:** the key management service bound to those modules so keys designated for hardware protection are generated and retained inside the module boundary.
-- **Application/API:** the workloads that consume hardware-held keys and the attestation evidence that a given key was generated in, and remains resident in, that hardware.
+- **Cryptographic Hardware/HSM:** the modules and roots of trust deployed, provisioned by ceremony, and access-controlled here.
+- **Secrets Vault:** the key service bound to those modules for hardware-protected keys.
+- **Application/API:** the workloads consuming hardware-held keys and their attestation evidence.
 
 **Security Impact:** High
 
@@ -1785,9 +1591,7 @@ Where that required protection level implies a dedicated hardware module, the ti
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SC-28(3) (full) and SC-12(6) (partial) mappings. The provisioning ceremony is the part most often underestimated, since it is a scheduled, witnessed event with named role holders, split administrative credentials, and a written record. Redoing it after the fact because the roles were assigned informally means re-keying whatever the module has already protected.
-
-Backup and disaster recovery for the module deserve a decision at the same time. A module whose key material cannot be cloned to a peer is a single point of total data loss. On the other hand, a module whose backup can be restored anywhere weakens the physical control the outcome claims. The balance between those belongs in the KMP alongside the escrow arrangements the sibling Key Lifecycle Automation defines.
+**Supplemental Guidance:** This activity carries the outcome's SC-28(3) (full) and SC-12(6) (partial) mappings. Run provisioning as a scheduled, witnessed ceremony with named roles and split credentials, since redoing it means re-keying. Decide module backup and recovery at the same time, and record the balance in the KMP.
 
 #### DA-3.4.2: Hardware Root-of-Trust Key Generation and Attestation
 
@@ -1807,11 +1611,7 @@ Backup and disaster recovery for the module deserve a decision at the same time.
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SC-12(2) and SC-12(3) (partial) mappings. Attestation is what separates a key that is hardware-protected from a key that is merely asserted to be. Without it, the program has a configuration setting where it believes it has a control, which is the same distinction the Data Encryption capability's Confidential Computing and Column Level Encryption draws for enclave workloads.
-
-Non-exportability is a property set at key creation and cannot be added afterward. A key generated exportable for convenience during integration stays exportable for its whole life unless it is regenerated, which makes the creation-time attribute worth verifying rather than assuming.
-
-The algorithms and key lengths generated here are the ones the sibling FIPS 140 / Approved Cryptographic Module Baseline permits rather than the module's defaults.
+**Supplemental Guidance:** This activity carries the outcome's SC-12(2) and SC-12(3) (partial) mappings. Require attestation, which separates a hardware-protected key from an asserted one. Verify non-exportability at creation, since it cannot be added later. Use the algorithms FIPS 140 / Approved Cryptographic Module Baseline permits.
 
 #### DA-3.4.3: HSM Access Control and Audit Logging
 
@@ -1831,11 +1631,7 @@ The algorithms and key lengths generated here are the ones the sibling FIPS 140 
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's IA-7 (partial) mapping, since the module authenticating its operators and verifying the role each is entitled to assume is precisely what that control requires.
-
-Quorum, or M-of-N, authorization for destructive and configuration-changing operations is the mechanism worth insisting on. A module whose administrative role one person can exercise alone reintroduces, at the hardware layer, exactly the concentration the sibling Key Access Separation of Duties exists to remove. The split credentials that quorum depends on are established during the provisioning ceremony rather than added later.
-
-The module's log is exported rather than read in place because an HSM's internal log has finite capacity and no independent retention. Once forwarded, it becomes an input to the sibling Key Access Monitoring rather than a second detection surface maintained here.
+**Supplemental Guidance:** This activity carries the outcome's IA-7 (partial) mapping. Require quorum (M-of-N) authorization for destructive and configuration operations, with split credentials set at provisioning. Export the module log, since internal logs have finite capacity, and feed it to Key Access Monitoring.
 
 ### DA-3.5: Key Lifecycle Automation
 
@@ -1843,20 +1639,20 @@ The module's log is exported rather than read in place because an HSM's internal
 
 **NIST Control Mapping:**
 
-- **SC-12 (partial):** claimed for the managing half of the control, the second of the two claims the Data Encryption capability's Encryption Key Ownership and Control assigned to this capability. That outcome named this outcome, its CMK Provisioning and Configuration activity, and the sibling Key Management Policies and Infrastructure as holding the establishing and managing side. The sibling holds the infrastructure, while this outcome holds the rotation, distribution, and destruction that run against it. All three claims are tracked together with the requirements-determination claim that outcome retains.
-- **SC-12(1) (full):** the framework's only citation of that enhancement, which Encryption Key Ownership and Control's guidance left available by name. Key Escrow and Recovery Procedures is exactly the maintenance of information availability in the event of key loss the enhancement describes, and no part of that obligation is held elsewhere.
-- **Declined:** IA-5(6) is not claimed here. The rotation this outcome performs is deliberately distinct from the Identity domain's Automated Secret Rotation (Secrets and Credentials Protection), which rotates non-person-entity authenticators stored in the vault under that enhancement. What is rotated here is cryptographic key material, and the two run on separate cadences against separate objects even where they share a vault.
+- **SC-12 (partial):** the managing half, covering rotation, distribution, and destruction against the sibling's infrastructure. Key Management Policies and Infrastructure and Encryption Key Ownership and Control hold the other halves, all tracked together.
+- **SC-12(1) (full):** the framework's only citation, since Key Escrow and Recovery Procedures maintains availability on key loss exactly as the enhancement describes.
+- **Declined:** IA-5(6) stays with the Identity domain's Automated Secret Rotation (Secrets and Credentials Protection), which rotates authenticators rather than key material.
 
 **Deployment Type:**
 
-- **Cloud, On-Premises, Hybrid, Air-Gapped/Isolated:** rotation cadences, key hierarchy, customer-managed key provisioning, and escrow attach to key material wherever the program holds it.
-- **Cyber-Physical System (OT/ICS):** omitted on the same basis as the sibling outcomes, since fielded equipment holds no key material this lifecycle runs against.
+- **Cloud, On-Premises, Hybrid, Air-Gapped/Isolated:** the lifecycle attaches to key material wherever the program holds it.
+- **Cyber-Physical System (OT/ICS):** omitted, because fielded equipment holds no key material this lifecycle touches.
 
 **Affected Components:**
 
-- **Storage/Database:** the stores and databases bound to a customer-managed key by data class, and the population a re-encryption has to be scheduled across when a key rotates.
-- **Compute:** the workloads encrypting under the keys this outcome provisions, rotates, and escrows.
-- **Application/API:** the applications that must resolve a key by identifier rather than by pinned version for rotation to be safe.
+- **Storage/Database:** the stores bound to customer-managed keys, across which re-encryption is scheduled.
+- **Compute:** the workloads encrypting under these keys.
+- **Application/API:** the applications that must resolve keys by identifier for rotation to be safe.
 
 **Security Impact:** Moderate, because lapsed rotation and unrecoverable keys materially raise risk, while the key management infrastructure, the HSM boundary, and the manual procedures recorded in the KMP give partial coverage.
 
@@ -1878,11 +1674,7 @@ The module's log is exported rather than read in place because an HSM's internal
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries part of the outcome's SC-12 (partial) mapping. It is tagged Automate because the key service executes the rotation on a schedule rather than an operator who has to remember it.
-
-Rotation is only safe where the consumers of a key follow it. Thus, the prior condition is that applications resolve a key by its identifier rather than by a pinned version, and that data encrypted under a superseded version stays decryptable until it is re-encrypted. A rotation policy enabled without checking both produces an outage on the first cycle rather than on the first incident.
-
-Rotation cadence and re-encryption of existing data are separate decisions worth recording separately. Rotating the key that wraps a data key is fast, while re-encrypting the data itself is a bulk operation that has to be scheduled.
+**Supplemental Guidance:** This activity carries part of the outcome's SC-12 (partial) mapping. It is tagged Automate because the key service rotates on a schedule. Confirm first that applications resolve keys by identifier and that superseded versions stay decryptable. Record rotation cadence and re-encryption of existing data as separate decisions.
 
 #### DA-3.5.2: Key Hierarchy and BYOK
 
@@ -1902,9 +1694,7 @@ Rotation cadence and re-encryption of existing data are separate decisions worth
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries part of the outcome's SC-12 (partial) mapping. A hierarchy is what makes rotation affordable, because rotating a key-encryption key re-wraps a small number of data keys, while rotating a data-encryption key directly touches everything it ever encrypted. A flat key structure forecloses that difference permanently.
-
-The bring-your-own-key path carries a real obligation of its own. The program becomes responsible for generating that material securely, transporting it under an approved wrapping key, and retaining a copy. A program that imports key material without a tested recovery path has taken on the availability risk of customer-managed keys without the recovery half that offsets it.
+**Supplemental Guidance:** This activity carries part of the outcome's SC-12 (partial) mapping. Use a key hierarchy, which makes rotation affordable by re-wrapping only data keys. Under bring-your-own-key, the program must generate material securely, transport it under an approved wrapping key, and keep a tested recovery copy.
 
 #### DA-3.5.3: CMK Provisioning and Configuration
 
@@ -1924,11 +1714,7 @@ The bring-your-own-key path carries a real obligation of its own. The program be
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity is the implementation the Data Encryption capability's Encryption Key Ownership and Control names by name. That outcome decides which data classes require program-held keys, and this one provisions those keys and binds resources to them.
-
-Its results are what the Encryption Compliance Monitoring and Enforcement activity reads when it reports a resource encrypted under the wrong key ownership tier. Therefore, the key naming and tagging scheme used here is chosen to be machine-readable by that check rather than for operator convenience.
-
-Granularity is the decision to make deliberately, since one key per data class is auditable and one key per resource is precise. The cost, rotation burden, and blast radius of a compromised or destroyed key all move with that choice.
+**Supplemental Guidance:** This activity implements the key provisioning Encryption Key Ownership and Control requires. Make key naming and tagging machine-readable for Encryption Compliance Monitoring and Enforcement. Choose key granularity deliberately, since cost, rotation burden, and blast radius all move with it.
 
 #### DA-3.5.4: Key Escrow and Recovery Procedures
 
@@ -1948,11 +1734,7 @@ Granularity is the decision to make deliberately, since one key per data class i
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SC-12(1) (full) mapping. Escrow is the control most likely to be documented and never exercised, and an untested recovery procedure has the same value as no procedure on the day it is needed. This is why the annual cadence is a rehearsal against real escrowed material rather than a re-read of the document.
-
-Escrow also runs directly against the reason customer-managed keys were adopted, since key material a second party can recover is key material a second party can use. The resolution lies in the authorization conditions rather than in the storage. Specifically, recovery requiring multiple named authorities under the separation the sibling Key Access Separation of Duties enforces preserves the property the escrow would otherwise give away.
-
-The Operate pillar's Backup Encryption Key Lifecycle Management draws its arrangements from these procedures rather than defining a parallel escrow for backup keys.
+**Supplemental Guidance:** This activity carries the outcome's SC-12(1) (full) mapping. Rehearse recovery annually against real escrowed material, since an untested procedure is worth nothing when needed. Require multiple named authorities for recovery, under Key Access Separation of Duties, so escrow does not undo the purpose of customer-managed keys. The Operate pillar's Backup Encryption Key Lifecycle Management draws on these procedures.
 
 ### DA-3.6: Key Access Separation of Duties
 
@@ -1960,19 +1742,19 @@ The Operate pillar's Backup Encryption Key Lifecycle Management draws its arrang
 
 **NIST Control Mapping:**
 
-- **AC-5 (partial):** claimed for one specific separation, namely that the identity authorizing or requesting a cryptographic key operation is neither the identity that performs it nor the identity that audits it. This is a further, distinct slice of a control the framework has already split by subject. The Application domain's Approver and Reviewer Audit Log holds AC-5 (partial) for the separation of the approving identity from the authoring identity on a code change. Its guidance records that the Identity domain's administrative role separations are claimed there under AC-6 rather than under AC-5. What is added here is the key custodian separation, which neither of those covers, and the claims are tracked together. The role definitions this outcome binds to key permissions are drawn from the Identity domain's Privileged Access Control rather than defined again, and elevation into a key custodian role runs through Just in Time Access on that domain's existing terms.
-- **AC-6(9) (partial):** the framework's only citation of that enhancement, claimed for the logging of privileged key operations specifically, the estate-wide logging of privileged function execution across the program's other administrative surfaces being an Operate pillar obligation rather than one satisfied here.
+- **AC-5 (partial):** separates the identity requesting a key operation from the identity that performs it and the one that audits it. It is partial because Approver and Reviewer Audit Log holds the code-change separation, and roles come from Privileged Access Control.
+- **AC-6(9) (partial):** the framework's only citation, for logging privileged key operations. It is partial because estate-wide privileged logging stays with the Operate pillar.
 
 **Deployment Type:**
 
-- **Cloud, On-Premises, Hybrid, Air-Gapped/Isolated:** the manage, use, and audit roles are separated in whichever key management service and identity platform the program operates, an isolated enclave included.
-- **Cyber-Physical System (OT/ICS):** omitted. The key roles this outcome separates exist only in the program's key management infrastructure.
+- **Cloud, On-Premises, Hybrid, Air-Gapped/Isolated:** the roles are separated in whichever key service and identity platform the program runs.
+- **Cyber-Physical System (OT/ICS):** omitted, because these key roles exist only in the key management infrastructure.
 
 **Affected Components:**
 
-- **Privileged Access Management:** the role assignments and elevation path through which the custodian, user, and auditor separations are held.
-- **Secrets Vault:** the key management service whose permissions carry the separation and whose operations and administrative actions are logged.
-- **Cryptographic Hardware/HSM:** the modules whose own audit records are folded into the same monitoring, so administrative action taken at the hardware layer is visible alongside action taken through the service.
+- **Privileged Access Management:** the role assignments and elevation path that hold the separations.
+- **Secrets Vault:** the key service whose permissions carry the separation and whose actions are logged.
+- **Cryptographic Hardware/HSM:** the modules whose audit records join the same monitoring.
 
 **Security Impact:** Moderate, since one identity holding every key role weakens every other key control, but HSM access logging and audit log integrity protection still leave an independent record of what that identity did.
 
@@ -1994,9 +1776,7 @@ The Operate pillar's Backup Encryption Key Lifecycle Management draws its arrang
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's AC-5 (partial) mapping. The separation has to survive the platform's own escape hatches, since a subscription or tenant owner who can rewrite the key service's access policy holds every role at once, regardless of what the role assignments say. Closing that path is usually the substantive work rather than defining the roles.
-
-A program too small to staff three distinct roles records that condition and its compensating arrangement rather than collapsing the roles silently. This is the same disposition the Application domain's Separation-of-Duties Validation takes for a change with no eligible second approver, because the exception is a staffing fact the AO should see.
+**Supplemental Guidance:** This activity carries the outcome's AC-5 (partial) mapping. Close the platform's escape hatches, such as a tenant owner who can rewrite the key service's access policy, which is usually the real work. A program too small to staff three roles records that condition and its compensating arrangement for the AO.
 
 #### DA-3.6.2: Key Access Monitoring
 
@@ -2016,9 +1796,7 @@ A program too small to staff three distinct roles records that condition and its
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's AC-6(9) (partial) mapping. Key use is high-volume and mostly uninteresting, so the alerting is written against changes in pattern and against the small set of operations that are rare by nature, rather than against the operation count. The operations worth naming individually are the ones that are irreversible or that would precede exfiltration.
-
-The records land in the program's central log store and are correlated by the Operate pillar rather than in a monitoring stack built here. They include the module-level records the sibling HSM Access Control and Audit Logging forwards, so administrative action taken at the hardware layer is visible alongside action taken through the service.
+**Supplemental Guidance:** This activity carries the outcome's AC-6(9) (partial) mapping. Alert on pattern changes and on rare, irreversible, or pre-exfiltration operations rather than on raw counts. Send records, including those from HSM Access Control and Audit Logging, to the central log store for Operate pillar correlation.
 
 ### DA-3.7: Certificate Policies and Integration
 
@@ -2026,19 +1804,19 @@ The records land in the program's central log store and are correlated by the Op
 
 **NIST Control Mapping:**
 
-- **SC-17 (partial):** claimed for the issuance and certificate-authority integration slice of the control, one of three the framework splits by subject. The Identity domain's Server and Services Authentication holds SC-17 (partial) through its Client Application Certificate Trust activity for the relying party's selection of trust anchors and acceptable client certificates. The sibling Certificate Lifecycle and Revocation holds it for revocation and status publication, and this outcome holds the issuing infrastructure and the authority relationships behind it. The three are tracked together, and none is independently sufficient. The Identity domain set that allocation rather than leaving it to be assumed here. Server and Services Authentication's guidance states that the issuance, distribution, and lifecycle of those certificates are owned by the Data domain's key management, and Certificate-Based Credentials (Application and Service Account Identities) makes the same statement for the service-account certificates it issues under IA-5(2).
+- **SC-17 (partial):** the issuance and certificate-authority slice. Server and Services Authentication holds the relying-party slice and Certificate Lifecycle and Revocation the revocation slice, all tracked together.
 
 **Deployment Type:**
 
-- **Cloud, On-Premises, Hybrid, Air-Gapped/Isolated:** every environment running mutual TLS, signed artifacts, or certificate-authenticated service accounts needs an issuing authority and a certificate service behind it, an enclave operating its own rather than chaining to an external one.
-- **Cyber-Physical System (OT/ICS):** omitted. The constrained certificate lifecycle for OT and legacy devices is owned by the Identity domain's OT/Legacy Device Identity Controls, which adapts issuance to what those devices can hold.
+- **Cloud, On-Premises, Hybrid, Air-Gapped/Isolated:** every environment using certificates needs an issuing authority, and an enclave runs its own.
+- **Cyber-Physical System (OT/ICS):** omitted, because OT/Legacy Device Identity Controls owns the constrained OT certificate lifecycle.
 
 **Affected Components:**
 
-- **PKI/Certificate Authority:** the issuing and chained-to authorities, the trust relationships between them, and the certificate profiles and issuance policy this outcome defines.
-- **Application/API:** the certificate management service itself and the applications and service accounts it issues to.
-- **Cryptographic Hardware/HSM:** the private keys this infrastructure's certificate authorities sign with are held here under the sibling HSM and Hardware Root-of-Trust Management rather than in the certificate service's own software store. The signature algorithms and key lengths it issues under come from the approved cryptographic baseline rather than the service's defaults.
-- **Network Infrastructure:** the endpoints and gateways that present the certificates this infrastructure issues and distributes.
+- **PKI/Certificate Authority:** the authorities, their trust relationships, and the profiles and issuance policy defined here.
+- **Application/API:** the certificate service and the applications and service accounts it issues to.
+- **Cryptographic Hardware/HSM:** the authorities' signing keys, held under HSM and Hardware Root-of-Trust Management.
+- **Network Infrastructure:** the endpoints and gateways that present issued certificates.
 
 **Security Impact:** High
 
@@ -2060,9 +1838,7 @@ The records land in the program's central log store and are correlated by the Op
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the issuance half of the outcome's SC-17 (partial) mapping. Certificate profiles are where the security properties actually live, since the validity period, key usage extensions, subject alternative name constraints, and permitted algorithms are all set there. A program with one permissive profile serving every purpose has no meaningful issuance policy, no matter how well its authorities are protected.
-
-Short validity periods are the design choice that makes the sibling Certificate Lifecycle and Revocation's job smaller. A certificate that expires in weeks limits the damage of a compromise the revocation infrastructure never learns about. However, short validity periods are only practical once the sibling Automated Certificate Renewal is running.
+**Supplemental Guidance:** This activity carries the issuance half of the outcome's SC-17 (partial) mapping. Define purpose-specific profiles, since validity, key usage, name constraints, and algorithms live there. Prefer short validity periods once Automated Certificate Renewal is running.
 
 #### DA-3.7.2: Certificate Authorities Integration
 
@@ -2082,9 +1858,7 @@ Short validity periods are the design choice that makes the sibling Certificate 
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the certificate-authority half of the outcome's SC-17 (partial) mapping. The purpose-to-authority assignment is worth settling explicitly rather than by habit, since internal service certificates, externally presented endpoints, code signing, and person-entity credentials each have a different correct answer. For example, the enterprise PKI the program's person credentials come from through the Identity domain's External PKI Trust and Sponsorship is generally not the authority that should be issuing short-lived workload certificates.
-
-An offline or hardware-protected root with online issuing authorities beneath it is the arrangement worth building. A root whose key is reachable from a running service is a root whose compromise invalidates every certificate the program has issued.
+**Supplemental Guidance:** This activity carries the certificate-authority half of the outcome's SC-17 (partial) mapping. Assign an authority explicitly to each purpose, since workload, external endpoint, code-signing, and person certificates differ. Build an offline or hardware-protected root with online issuing authorities beneath it.
 
 ### DA-3.8: Automated Certificate Renewal
 
@@ -2092,18 +1866,18 @@ An offline or hardware-protected root with online issuing authorities beneath it
 
 **NIST Control Mapping:** None
 
-- **Declined:** this outcome does not independently satisfy a distinct NIST control. SC-17 is held partial by the sibling Certificate Policies and Integration for issuance and certificate-authority integration and by the sibling Certificate Lifecycle and Revocation for revocation and status publication. Renewal is the mechanism that carries out what those two outcomes decide rather than a further slice of the control's substance. Under the Full vs. Partial Satisfaction rule in the introduction's Control Mapping Methodology, an outcome that delivers an already-claimed control's decisions rather than contributing new control satisfaction is not re-cited, the same disposition the Identity domain's Single Sign on (SSO) records. The Data Encryption capability's TLS Certificate Deployment Across Data Services names this outcome as owning the renewal and binding machinery for the certificates it installs, which is the relationship this outcome exists to serve.
+- **Declined:** no distinct control is claimed, because renewal carries out SC-17 decisions that Certificate Policies and Integration and Certificate Lifecycle and Revocation already hold.
 
 **Deployment Type:**
 
-- **Cloud, On-Premises, Hybrid, Air-Gapped/Isolated:** certificates expire on the same schedule in every environment, and an enclave without an external renewal path runs the certificate service's native renewal against its own authority.
-- **Cyber-Physical System (OT/ICS):** omitted. Certificate lifecycle for OT and legacy devices is bound to the maintenance windows the Identity domain's OT/Legacy Device Identity Controls governs rather than to an automated renewal agent.
+- **Cloud, On-Premises, Hybrid, Air-Gapped/Isolated:** certificates expire everywhere, and an enclave renews against its own authority.
+- **Cyber-Physical System (OT/ICS):** omitted, because OT certificate lifecycle follows maintenance windows under OT/Legacy Device Identity Controls.
 
 **Affected Components:**
 
-- **Application/API:** the services whose certificates are renewed and which have to pick up and present the renewed copy rather than the expired one still in memory.
-- **Virtual Machine/Server:** the hosts carrying the renewal agent and the certificate stores it writes to.
-- **Load Balancer/Reverse Proxy/API Gateway:** the terminating tier where the renewed certificate most often fails to be rebound, and where a reload cannot always be taken without dropping connections.
+- **Application/API:** the services that must pick up the renewed certificate.
+- **Virtual Machine/Server:** the hosts carrying the renewal agent and certificate stores.
+- **Load Balancer/Reverse Proxy/API Gateway:** the terminating tier, where rebinding most often fails.
 
 **Security Impact:** Low, because its absence causes availability outages rather than a path to compromise, and certificate expiry monitoring and alerting already catch the renewal a missing automation would miss.
 
@@ -2125,11 +1899,7 @@ An offline or hardware-protected root with online issuing authorities beneath it
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity is tagged Automate for the renewal the certificate service executes on schedule in place of an operator tracking expiry dates.
-
-The renewal lead time is set as a multiple of the certificate's validity period rather than as a fixed number of days, so that a certificate valid for weeks is not renewed on the same schedule as one valid for a year. The lead time is also set wide enough that a failed renewal has room for several retries before expiry becomes an outage.
-
-Certificates the program does not issue itself, and certificates on appliances that accept no renewal agent, are the residual population this activity cannot reach. They are handed to the sibling Certificate Lifecycle and Revocation's monitoring rather than left assumed covered.
+**Supplemental Guidance:** This activity is tagged Automate for scheduled renewal. Set lead time as a multiple of validity, wide enough for several retries. Hand certificates the program does not issue, or appliances without an agent, to Certificate Lifecycle and Revocation's monitoring.
 
 #### DA-3.8.2: Automatic Certificate Binding
 
@@ -2149,11 +1919,7 @@ Certificates the program does not issue itself, and certificates on appliances t
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity is tagged Automate for the rebinding and reload the platform performs on renewal. It is separated from the renewal itself because the two fail independently. The classic certificate outage is a certificate that renewed correctly and was never rebound, which leaves the expired copy in the service's memory while the valid one sits unread on disk.
-
-Verification belongs to this activity rather than to monitoring, meaning the binding is confirmed by observing what the endpoint actually presents after a reload rather than by the renewal job reporting success.
-
-Services that cannot reload without dropping connections are the ones to identify first, since their binding has to be sequenced through the program's change process rather than triggered on renewal.
+**Supplemental Guidance:** This activity is tagged Automate for rebinding and reload on renewal. Keep it separate from renewal, since a renewed but unbound certificate is the classic outage. Verify what the endpoint actually presents, and route services that cannot reload cleanly through change control.
 
 ### DA-3.9: Certificate Lifecycle and Revocation
 
@@ -2161,20 +1927,20 @@ Services that cannot reload without dropping connections are the ones to identif
 
 **NIST Control Mapping:**
 
-- **SC-17 (partial):** claimed for the revocation and status-publication slice, the third of the three subject slices the framework splits that control into. The other two are the sibling Certificate Policies and Integration's issuance and certificate-authority claim and the Identity domain's Server and Services Authentication claim for a relying party's trust-anchor configuration. The three are tracked together, and none is independently sufficient. The status infrastructure this outcome publishes is what the Identity domain's Credential Status Checking (OCSP/CRL) queries and what External Credential Validation and Revocation Checking checks externally issued credentials against. As a result, a revocation performed here is only effective to the extent those checks are enabled at the relying parties.
-- **Declined:** IA-5(2) is not claimed. The public key-based authentication enhancement is held by the Identity domain's credential outcomes, and what is contributed here is the revocation state their validation consumes rather than a second claim on the authentication itself.
+- **SC-17 (partial):** the revocation and status-publication slice, a partial claim tracked with Certificate Policies and Integration and Server and Services Authentication. A revocation is effective only where relying parties run Credential Status Checking (OCSP/CRL).
+- **Declined:** IA-5(2) is held by the Identity domain's credential outcomes, which consume this revocation state.
 
 **Deployment Type:**
 
-- **Cloud, On-Premises, Hybrid, Air-Gapped/Isolated:** the certificate estate is watched and revocation status published wherever the program issues and presents certificates, an enclave distributing that status through offline CRLs or locally cached data.
-- **Cyber-Physical System (OT/ICS):** omitted on the same basis as the sibling issuance outcome, OT and legacy certificate lifecycle being owned by OT/Legacy Device Identity Controls.
+- **Cloud, On-Premises, Hybrid, Air-Gapped/Isolated:** status is published wherever certificates are issued, by offline CRLs inside an enclave.
+- **Cyber-Physical System (OT/ICS):** omitted, because OT/Legacy Device Identity Controls owns the OT certificate lifecycle.
 
 **Affected Components:**
 
-- **Application/API:** the services whose presented certificates are watched for approaching expiry, weak or non-compliant profiles, and chain or hostname faults.
-- **Virtual Machine/Server:** the hosts carrying self-signed, vendor-supplied, and directly obtained certificates the issuing service has no record of, which are the unmanaged population the inventory measures.
-- **Network Infrastructure:** the endpoints scanned for what they actually present rather than for what the issuing service believes they hold.
-- **PKI/Certificate Authority:** the authorities that perform a revocation and the CRL and OCSP responders that publish its status within the defined interval.
+- **Application/API:** the services whose certificates are watched for expiry, weak profiles, and chain faults.
+- **Virtual Machine/Server:** the hosts carrying unmanaged certificates the inventory measures.
+- **Network Infrastructure:** the endpoints scanned for what they actually present.
+- **PKI/Certificate Authority:** the authorities and responders that revoke and publish status.
 
 **Security Impact:** Moderate, since a compromised certificate stays trusted without a working revocation path, but short validity periods and the issuance controls in the certificate infrastructure limit how long that trust lasts.
 
@@ -2196,9 +1962,7 @@ Services that cannot reload without dropping connections are the ones to identif
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries part of the outcome's SC-17 (partial) mapping. Monitoring runs against what endpoints actually present rather than against the issuing service's records. The certificates that cause outages and findings are disproportionately the ones the program did not issue, such as self-signed certificates left on internal data services, vendor-supplied appliance certificates, and certificates a team obtained directly from a public authority.
-
-Unexpected issuance is worth alerting on independently of expiry, since a certificate issued for a program hostname by an authority the program did not authorize is a finding of a different kind entirely.
+**Supplemental Guidance:** This activity carries part of the outcome's SC-17 (partial) mapping. Monitor what endpoints actually present, since the program did not issue most problem certificates. Alert on unexpected issuance for program hostnames separately from expiry.
 
 #### DA-3.9.2: Certificate Inventory and Dashboard Maintenance
 
@@ -2218,9 +1982,7 @@ Unexpected issuance is worth alerting on independently of expiry, since a certif
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity is tagged Visualize for the estate view it presents to the certificate owners and the security organization. Recorded ownership is the field that determines whether the dashboard produces action, since an expiry alert routed to a distribution list nobody reads has the same effect as no alert, and ownership is also the field most likely to be stale after a reorganization.
-
-The unmanaged population is the most useful single number the view can carry. It counts certificates observed on endpoints that the issuing service has no record of, and so it measures the gap between what the program manages and what it actually runs on.
+**Supplemental Guidance:** This activity is tagged Visualize for the estate view. Keep ownership current, because it decides whether alerts produce action. Lead with the unmanaged count, which measures the gap between what the program manages and what it runs.
 
 #### DA-3.9.3: Revocation Procedures
 
@@ -2240,11 +2002,7 @@ The unmanaged population is the most useful single number the view can carry. It
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the substance of the outcome's SC-17 (partial) mapping. Publication latency is the number that decides whether revocation is a control or a record. A relying party caching a certificate revocation list for a day will accept a revoked certificate for that day, so the procedures state the maximum acceptable interval rather than leaving it at the responder's default.
-
-The procedure is exercised on decommissioning and role change as well as on compromise. A program that only revokes during incidents accumulates valid certificates for systems that no longer exist, and those are the credentials an incident later uses.
-
-Revocation is coordinated with the sibling Automated Certificate Renewal so that a revoked certificate is replaced rather than simply withdrawn. It is also coordinated with the Operate pillar's incident response where the revocation is part of a containment action.
+**Supplemental Guidance:** This activity carries the substance of the outcome's SC-17 (partial) mapping. State a maximum publication interval rather than the responder default. Revoke on decommissioning and role change, not only compromise. Coordinate with Automated Certificate Renewal for replacement and with Operate pillar incident response for containment.
 
 ### DA-3.10: Secrets Vault Access Controls
 
@@ -2252,20 +2010,20 @@ Revocation is coordinated with the sibling Automated Certificate Renewal so that
 
 **NIST Control Mapping:**
 
-- **AC-6(1) (partial):** claimed for the authorization of access to the vault's security functions and to the cryptographic key management information it holds, which the control names expressly as security-relevant information. This is a further subject slice of an enhancement the framework already claims once, since the Device and Infrastructure domain's Security Team Visibility holds it for the security organization's authorized access to asset inventory, discovery, and tagging information. The two are disjoint by subject and tracked together.
-- **Declined:** AC-3(7) is deliberately not claimed. The Identity domain's Non-Privileged Access Control and Privileged Access Control hold that enhancement jointly for the two halves of the program's role model and state that they are tracked together to satisfy it, and what this outcome does is bind vault resources to roles that model already defines rather than establish a third role model.
+- **AC-6(1) (partial):** authorizes access to the vault's security functions and key management information, a partial slice alongside Security Team Visibility.
+- **Declined:** AC-3(7) is held by Non-Privileged Access Control and Privileged Access Control, whose role model this outcome reuses.
 
 **Deployment Type:**
 
-- **Cloud, On-Premises, Hybrid, Air-Gapped/Isolated:** the vault concentrates the credentials and key material that reach everything else in every environment it is deployed to, and its access policy is the authorization decision that has to be right in each of them.
-- **Cyber-Physical System (OT/ICS):** omitted. OT and legacy devices do not authenticate to the program's vault.
+- **Cloud, On-Premises, Hybrid, Air-Gapped/Isolated:** the vault holds credentials that reach everything else in every environment.
+- **Cyber-Physical System (OT/ICS):** omitted, because OT devices do not authenticate to the vault.
 
 **Affected Components:**
 
-- **Cloud Workload/Native Platform Identity:** the platform-native identity a workload presents to the vault, established by the Identity domain's Cloud Workload Identities rather than by a parallel local identity store the vault maintains itself.
-- **Privileged Access Management:** the time-bounded elevation through which human access to vault secrets and key operations is obtained, which is Just in Time Access's on that domain's existing terms rather than a standing assignment held here.
-- **Application/API:** the workloads whose reach into the vault is scoped to the specific secrets, keys, and operations their function requires.
-- **Secrets Vault:** the service whose access policy, layout, and permission granularity this outcome configures.
+- **Cloud Workload/Native Platform Identity:** the native identity a workload presents, established by Cloud Workload Identities.
+- **Privileged Access Management:** the time-bounded elevation through Just in Time Access for human access.
+- **Application/API:** the workloads scoped to the secrets and operations they need.
+- **Secrets Vault:** the service whose policy, layout, and permissions this outcome configures.
 
 **Security Impact:** High
 
@@ -2287,11 +2045,7 @@ Revocation is coordinated with the sibling Automated Certificate Renewal so that
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's AC-6(1) (partial) mapping. The distinction that matters most is between managing a secret and reading it, because the two are commonly bundled into a single administrative permission, yet an operator who needs to rotate a credential rarely needs to see its value.
-
-Scope granularity is decided at the same time as the vault layout, since a policy can only be as precise as the boundaries the vault offers. A single vault holding every secret in the program forces every policy to be written at that vault's granularity. Separate vaults per environment and per trust boundary are what make the policy expressible.
-
-Where the same permission also grants a key operation, the duty separations the sibling Key Access Separation of Duties defines take precedence over convenience.
+**Supplemental Guidance:** This activity carries the outcome's AC-6(1) (partial) mapping. Separate managing a secret from reading it. Design vault layout with the policy, using separate vaults per environment and trust boundary. Key Access Separation of Duties takes precedence where a permission grants a key operation.
 
 #### DA-3.10.2: Secrets Vault Workload Identity and JIT Access
 
@@ -2311,11 +2065,7 @@ Where the same permission also grants a key operation, the duty separations the 
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity consumes rather than rebuilds the Identity domain's mechanisms. The native workload identity a workload presents is established by Cloud Workload Identities, and the time-bounded elevation a human obtains comes from Just in Time Access. What is delivered here is the vault-side configuration that will accept the first and require the second.
-
-It closes the bootstrapping problem the vault otherwise creates, where the credential used to reach the vault is itself a stored secret with nowhere protected to live. This is the same condition Native/Local Credential Elimination works to remove elsewhere in the estate.
-
-Standing human access to a production vault is the assignment to eliminate first, since it is both the most valuable target and the one least often exercised.
+**Supplemental Guidance:** This activity configures the vault to accept Cloud Workload Identities and require Just in Time Access, rather than rebuilding either. That closes the bootstrapping problem of a stored credential used to reach the vault. Eliminate standing human access to production vaults first.
 
 ### DA-3.11: Secrets Vault Network Security Hardening
 
@@ -2323,20 +2073,20 @@ Standing human access to a production vault is the assignment to eliminate first
 
 **NIST Control Mapping:**
 
-- **SC-7(21) (partial):** claimed for the isolation of the program's key and secrets infrastructure as a system component, which is what the enhancement describes, namely employing boundary protection to isolate a defined component supporting a defined function. It is a second subject slice of an enhancement the Network and Environment domain's Network Topology Design and Subnet Allocation and Segmentation Plan already claims partial for the mission-differentiated isolation of high-risk workload classes into their own macro boundaries. That claim governs how the program's network is divided, while this one governs the isolation of a single named service whose compromise reaches every other, and the two are tracked together.
-- **Declined:** the general boundary-protection base SC-7 is not reopened, being held by that same outcome for the program's overall boundary architecture, and what is added here is specific to the vault rather than a further statement about the network.
+- **SC-7(21) (partial):** isolates the key and secrets infrastructure as a component. Network Topology Design and Subnet Allocation and Segmentation Plan holds the network-wide slice, and the two are tracked together.
+- **Declined:** the SC-7 base stays with that outcome for overall boundary architecture.
 
 **Deployment Type:**
 
-- **Cloud, On-Premises, Hybrid:** the vault is placed behind a private endpoint and its firewall restricted to the networks and services with a reason to reach it wherever the service is hosted, with the public path then disabled entirely.
-- **Air-Gapped/Isolated:** retained rather than excluded, because a vault inside an enclave is still reachable from more of that enclave than it should be until its firewall says otherwise.
-- **Cyber-Physical System (OT/ICS):** omitted. OT network isolation is governed by the IT/OT zone and conduit segmentation the Network and Environment domain owns.
+- **Cloud, On-Premises, Hybrid:** the vault sits behind a private endpoint and restricted firewall, with the public path disabled.
+- **Air-Gapped/Isolated:** retained because an enclave vault is still too widely reachable without a firewall.
+- **Cyber-Physical System (OT/ICS):** omitted, because Network and Environment domain zone and conduit segmentation governs OT isolation.
 
 **Affected Components:**
 
-- **Private Connectivity/Dedicated Circuit:** the private endpoint and its private name resolution, which become the only route to the vault once public network access is disabled.
-- **Application/API:** the vault's own service and management endpoints, and the workloads and pipelines whose sources the firewall has to admit by exception rather than by default.
-- **Identity Platform:** the platform services the vault is integrated with, whose trusted-services exemptions in the vault firewall deserve individual scrutiny rather than a broad allowance.
+- **Private Connectivity/Dedicated Circuit:** the private endpoint and name resolution, the only route once public access is disabled.
+- **Application/API:** the vault's endpoints and the workloads the firewall admits by exception.
+- **Identity Platform:** the integrated platform services, whose trusted-services exemptions need individual scrutiny.
 
 **Security Impact:** Moderate, since an exposed vault endpoint invites continuous authentication attempts, but the vault access policy and the program's external boundary still stand between that endpoint and the secrets it holds.
 
@@ -2358,9 +2108,7 @@ Standing human access to a production vault is the assignment to eliminate first
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SC-7(21) (partial) mapping. Private name resolution is the part that silently fails, because a client resolving the vault's hostname to its public address will route around the private endpoint while every firewall rule reads as correct. Thus, the private DNS integration is verified from an actual client rather than assumed from the endpoint's provisioning state.
-
-Platform service exemptions in the vault firewall deserve individual scrutiny, since a broad trusted-services allowance is frequently wide enough to admit any tenant of that platform rather than only the program's own instances of it.
+**Supplemental Guidance:** This activity carries the outcome's SC-7(21) (partial) mapping. Verify private DNS from a real client, since public resolution silently bypasses the endpoint. Scrutinize each trusted-services exemption, which may admit any tenant of that platform.
 
 #### DA-3.11.2: Public Network Access Disablement
 
@@ -2380,11 +2128,7 @@ Platform service exemptions in the vault firewall deserve individual scrutiny, s
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** A private endpoint added while the public one stays enabled changes nothing about the vault's exposure. This is why this activity stands on its own, with its own verification, rather than as a step inside the previous one.
-
-The administrative and break-glass path is established over the private network before the public path is disabled, since otherwise the operator who needs to re-enable it will be locked out by the same change. That path is recorded in the KMP alongside the emergency access arrangements the Identity domain governs.
-
-Sequencing matters more than difficulty here. The setting itself is a single toggle, and every complication comes from a client or pipeline nobody knew was reaching the vault from outside.
+**Supplemental Guidance:** Treat disablement as its own verified step, since a private endpoint changes nothing while the public path stays open. Establish the administrative and break-glass path over the private network first, and record it in the KMP. Identify unknown external clients before flipping the toggle.
 
 ### DA-3.12: Secrets Vault Protection and Monitoring
 
@@ -2392,19 +2136,19 @@ Sequencing matters more than difficulty here. The setting itself is a single tog
 
 **NIST Control Mapping:**
 
-- **SI-4 (partial):** claimed for monitoring of the vault and key management infrastructure, a further subject slice of a control the framework splits across many domains by the surface each monitors rather than claiming once at the base. It completes a division the Identity domain stated in advance. Secrets and Credentials Protection's guidance assigns the monitoring of the vault infrastructure itself to the Data domain. Its Secrets Continuous Monitoring activity records that it is deliberately scoped to how non-person entities consume and rotate vaulted secrets rather than to the health and integrity of the vault and HSM system itself. That activity describes this as a cross-pillar outcome, and this outcome is that one.
-- **Declined:** no control claim is made for Secrets Vault Deletion Protection, because SP 800-53 Rev 5 has no control describing an anti-purge or recovery-window safeguard on a service. CP-9 obliges backups of information and protection of the backup copies rather than a reversible-deletion property of the store itself. SC-12(1) is the availability of information when keys are lost and is claimed full by the sibling Key Lifecycle Automation's Key Escrow and Recovery Procedures. Forcing either onto this scope would misstate what the activity does. Following the practice the Device and Infrastructure domain's Security Team Visibility established for an unmappable dimension, that activity is left unmapped rather than assigned a plausible-sounding identifier.
+- **SI-4 (partial):** monitors the vault and key management infrastructure itself, a partial slice that the Identity domain's Secrets Continuous Monitoring assigns here.
+- **Declined:** Secrets Vault Deletion Protection is left unmapped, since no control describes an anti-purge safeguard. CP-9 covers backups, and SC-12(1) is held by Key Escrow and Recovery Procedures.
 
 **Deployment Type:**
 
-- **Cloud, On-Premises, Hybrid, Air-Gapped/Isolated:** the vault can be deleted as completely as it can be compromised in any environment it runs in, so the recovery window, purge protection, and service monitoring apply to every instance the program operates.
-- **Cyber-Physical System (OT/ICS):** omitted. The vault infrastructure is not fielded on OT and ICS equipment.
+- **Cloud, On-Premises, Hybrid, Air-Gapped/Isolated:** deletion and compromise threaten the vault in every environment.
+- **Cyber-Physical System (OT/ICS):** omitted, because the vault is not fielded on OT equipment.
 
 **Affected Components:**
 
-- **Secrets Vault:** the service whose deletion protection is enabled and whose retrieval patterns, policy changes, and purge attempts are watched.
-- **Application/API:** the vault's own service endpoints and the provider threat-detection signals raised against them.
-- **Identity Platform:** the authentication records that make an anomalous enumeration or retrieval run attributable to an identity rather than to an address.
+- **Secrets Vault:** the service whose deletion protection is set and whose activity is watched.
+- **Application/API:** the vault's endpoints and provider threat-detection signals.
+- **Identity Platform:** the authentication records that tie anomalous retrieval to an identity.
 
 **Security Impact:** Moderate, because losing the vault would be severe, but key escrow and recovery procedures and the vault access policy give partial coverage against both deletion and compromise.
 
@@ -2426,11 +2170,7 @@ Sequencing matters more than difficulty here. The setting itself is a single tog
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** Purge protection is the setting that carries the control weight rather than soft delete. Soft delete alone can be reversed by the same identity that performed the deletion, and therefore it stops an accident rather than an adversary.
-
-It is also generally irreversible once enabled, which is the point. That is also the reason it is enabled deliberately, with the recovery window chosen up front. A window long enough to survive a weekend and a holiday is the practical floor, and the deleted material stays billable for that period and, in a soft-deleted state, name-reserved.
-
-This activity carries no NIST control claim of its own, for the reasons the outcome's Declined entry records, and it is nonetheless Level 1 because losing the program's key material is an unrecoverable event rather than a finding.
+**Supplemental Guidance:** Rely on purge protection rather than soft delete, which the deleting identity can reverse. Enable it deliberately, since it is irreversible, with a recovery window long enough to cover a holiday weekend. It carries no control claim but is Level 1, because losing key material is unrecoverable.
 
 #### DA-3.12.2: Secrets Vault Monitoring and Threat Detection
 
@@ -2450,11 +2190,7 @@ This activity carries no NIST control claim of its own, for the reasons the outc
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SI-4 (partial) mapping, and it marks a real division of labor. What is watched here is the vault as a system, namely who authenticated to it, what changed in its configuration, and whether anything attempted to delete or exfiltrate its contents. On the other hand, whether a given non-person entity is consuming and rotating its secrets as intended belongs to Secrets Continuous Monitoring under Secrets and Credentials Protection.
-
-The event worth alerting on above all others is an identity enumerating or reading many secrets in a short interval. That is the shape of a credential-harvesting run, and it is otherwise indistinguishable from ordinary use at the level of any single request.
-
-Alerts are correlated in the Operate pillar's monitoring rather than in a detection stack built here, and they are correlated alongside the key-operation records the sibling Key Access Monitoring produces.
+**Supplemental Guidance:** This activity carries the outcome's SI-4 (partial) mapping. It watches the vault as a system, while Secrets Continuous Monitoring watches secret consumption. Alert above all on an identity reading many secrets quickly, and correlate in the Operate pillar with Key Access Monitoring records.
 
 ### DA-3.13: Key Management Plan (KMP)
 
@@ -2462,16 +2198,16 @@ Alerts are correlated in the Operate pillar's monitoring rather than in a detect
 
 **NIST Control Mapping:**
 
-- **SC-1 (partial):** mapped partial because this outcome operationalizes the cryptographic and key management slice of the system and communications protection policy-and-procedures requirement. The broader SC-family policy is satisfied across the Network and Environment domain's boundary and transmission outcomes and the program's governance outcomes. SC-1 has no control enhancements defined in SP 800-53 Rev 5, so the base-control citation is already the maximum available specificity, the same reasoning the Identity domain's Account Management Plan (AMP) records for AC-1.
+- **SC-1 (partial):** the cryptographic and key management slice of SC policy and procedures, with the rest held by Network and Environment and governance outcomes. SC-1 has no enhancements.
 
 **Deployment Type:**
 
-- **Cloud, On-Premises, Hybrid, Air-Gapped/Isolated:** the plan governs the program's cryptography in every environment it operates, and an enclave running its own key and certificate infrastructure records those arrangements in the same document.
-- **Cyber-Physical System (OT/ICS):** omitted on the basis set out across this capability's outcomes, since fielded control equipment holds none of the key material, certificates, or vaulted secrets whose determinations the plan consolidates.
+- **Cloud, On-Premises, Hybrid, Air-Gapped/Isolated:** the plan governs cryptography in every environment, including an enclave's own infrastructure.
+- **Cyber-Physical System (OT/ICS):** omitted, because fielded control equipment holds none of the key material the plan covers.
 
 **Affected Components:**
 
-- **Storage/Database, Compute, Application/API:** the surfaces the determinations recorded in the plan govern, being where the program's data is encrypted at rest, where its keys are held and used, and where its applications draw algorithms, keys, and certificates from.
+- **Storage/Database, Compute, Application/API:** the surfaces where data is encrypted, keys are used, and applications draw cryptography.
 
 **Security Impact:** Moderate
 
@@ -2493,9 +2229,7 @@ Alerts are correlated in the Operate pillar's monitoring rather than in a detect
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity captures determinations made both inside this capability and in the sibling Data Encryption capability. These include Approved Cryptographic Algorithm/Protocol Baseline Enforcement, Vault Service Tier Selection, Key Escrow and Recovery Procedures, and Customer-Managed-Key Adoption Decision and Requirements Definition, among others. It is authored once those determinations exist and depends on them rather than deciding them itself.
-
-Its One-Time issuance is thereafter kept current by KMP Periodic Review and Revision.
+**Supplemental Guidance:** Author the KMP once the determinations it consolidates exist, such as Approved Cryptographic Algorithm/Protocol Baseline Enforcement and Vault Service Tier Selection. KMP Periodic Review and Revision keeps its One-Time issuance current.
 
 #### DA-3.13.2: KMP Review and Approval
 
@@ -2533,4 +2267,4 @@ Its One-Time issuance is thereafter kept current by KMP Periodic Review and Revi
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity supersedes the One-Time issuance produced by KMP Development and Authoring, and it keeps the plan current as the determinations it consolidates change. Its annual cadence carries an event-driven trigger on any change to the approved algorithm baseline or to a post-quantum transition milestone. An algorithm deprecated centrally has to reach the plan before it can reach the services enforcing it.
+**Supplemental Guidance:** This activity supersedes the One-Time issuance produced by KMP Development and Authoring. Add an event-driven trigger on any change to the approved algorithm baseline or a post-quantum transition milestone.
