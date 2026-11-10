@@ -1,6 +1,6 @@
 # Key Management Plan (KMP) — Template
 
-> **How to use this template.** This is a fill-in scaffold for producing a program's Key Management Plan per the SABER framework (`saber-framework` repo, `DA-3.13`). The KMP is the Data domain's second governing plan-type deliverable, and it covers the algorithms, keys, certificates, and vaults that protect the data the DMP governs. Replace every `[bracketed]` placeholder, and delete the guidance callouts once a section is populated.
+> **How to use this template.** This is a fill-in scaffold for producing a program's Key Management Plan per the SABER (`DA-3.13`, in [07-saber-data.md](../07-saber-data.md)). The KMP is the Data domain's second governing plan-type deliverable, and it covers the algorithms, keys, certificates, and vaults that protect the data the DMP governs. Replace every `[bracketed]` placeholder, and delete the guidance callouts once a section is populated.
 >
 > **Why this template isn't organized like the SABER outline.** 12 activities route into the KMP. Activities are the right unit for tracing NIST control coverage, but they are the wrong unit for a document a person reads. Instead, this template groups them into **5 thematic sections** by subject rather than by the SABER capability that produced them. Unlike the other plan templates, **there's no appendix here**, because every one of the 12 items is a genuine decision or procedure rather than a catalog or rule set a system merely consults. Every section still names the SABER activity IDs it traces to.
 >

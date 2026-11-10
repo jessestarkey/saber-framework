@@ -1,6 +1,6 @@
 # Application Security Plan (ASP) — Template
 
-> **How to use this template.** This is a fill-in scaffold for a program's Application Security Plan, the Application domain's governing secure-development plan-type deliverable under the SABER framework (`saber-framework` repo, `AP-6.1`). Replace every `[bracketed]` placeholder, and delete the guidance callouts once a section is populated.
+> **How to use this template.** This is a fill-in scaffold for a program's Application Security Plan, the Application domain's governing secure-development plan-type deliverable under the SABER (`AP-6.1`, in [05-saber-application.md](../05-saber-application.md)). Replace every `[bracketed]` placeholder, and delete the guidance callouts once a section is populated.
 >
 > **Why this template isn't organized like the SABER outline.** 15 activities route into the ASP. Activities are the right unit for tracing NIST control coverage, but the wrong unit for a document a person reads. Thus, this template groups them into **6 thematic sections** by subject rather than by the SABER capability that produced them. It also moves **2 activities that are reference data, not policy prose** into their own appendix, namely the approved-component catalog and the runtime configuration baseline, which is the same split `AMP-TEMPLATE.md` and `CMP-TEMPLATE.md` use. Every section and appendix entry still names the SABER activity IDs it traces to.
 >

@@ -1,6 +1,6 @@
 # Privacy Program Charter and Policy — Template
 
-> **How to use this template.** This is a fill-in scaffold for producing a program's Privacy Program Charter and Policy per the SABER framework (`saber-framework` repo, `CO-4.1`). It is the governing plan-type deliverable of the Compliance domain's Privacy Compliance capability. Replace every `[bracketed]` placeholder, and delete the guidance callouts once a section is populated.
+> **How to use this template.** This is a fill-in scaffold for producing a program's Privacy Program Charter and Policy per the SABER (`CO-4.1`, in [13-saber-compliance.md](../13-saber-compliance.md)). It is the governing plan-type deliverable of the Compliance domain's Privacy Compliance capability. Replace every `[bracketed]` placeholder, and delete the guidance callouts once a section is populated.
 >
 > **Why this template isn't organized like the SABER outline.** Only 3 activities route into this plan's narrative body. Activities are the right unit for tracing NIST control coverage but the wrong unit for a document a person reads, though there's little to reorganize here regardless. This template groups them into **3 thematic sections** by subject. Unlike the other plans in this set, it has no separate appendix. The one piece of reference data this plan touches, the PII System/Collection Inventory, is small enough to note as a callout inside Section 1, which holds the activity that establishes it.
 >

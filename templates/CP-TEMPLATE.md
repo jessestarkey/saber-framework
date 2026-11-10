@@ -1,6 +1,6 @@
 # Contingency Plan (CP) — Template
 
-> **How to use this template.** This is a fill-in scaffold for producing a program's Contingency Plan under the SABER framework (`saber-framework` repo, `RC-4.1`), where it is the Recovery domain's governing plan-type deliverable. Replace every `[bracketed]` placeholder, and delete the guidance callouts once a section is populated.
+> **How to use this template.** This is a fill-in scaffold for producing a program's Contingency Plan under the SABER (`RC-4.1`, in [10-saber-recovery.md](../10-saber-recovery.md)), where it is the Recovery domain's governing plan-type deliverable. Replace every `[bracketed]` placeholder, and delete the guidance callouts once a section is populated.
 >
 > **Why this template isn't organized like the SABER outline.** 12 activities from the Recovery domain, plus one from the Risk domain, route into the CP. That is the right unit for tracing NIST control coverage, but the wrong unit for a document a person reads. Thus, this template groups them by subject into **7 thematic sections** instead of by the SABER capability that produced them. The one cross-domain item is the essential-functions determination, which comes from the Risk domain's business impact analysis because that domain has no plan of its own to hold it. Unlike the IRP, none of the 13 items here is reference data a system consults rather than policy a person reads. Every one is a genuine decision, roster, or procedure, so this template has no appendix. Every section still names the SABER activity IDs it traces to.
 >
