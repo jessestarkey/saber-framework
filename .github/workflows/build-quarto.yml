@@ -5,12 +5,7 @@ on:
     branches:
       - '**'
     paths:
-      - 'index.md'
       - 'framework/**'
-      - '_quarto.yml'
-      - '_extensions/**'
-      - 'saber-reference-doc.docx'
-      - 'puppeteer-config.json'
       - '.github/workflows/build-quarto.yml'
   workflow_dispatch:
 
@@ -50,10 +45,10 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Render Documents
-        run: quarto render
+        run: quarto render framework
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          SABER_PUPPETEER_CONFIG: ${{ github.workspace }}/puppeteer-config.json
+          SABER_PUPPETEER_CONFIG: ${{ github.workspace }}/framework/puppeteer-config.json
 
       - name: Diagnostic - List Files
         if: failure()
@@ -63,5 +58,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: SABER-Package
-          path: _book/
+          path: framework/_book/
           if-no-files-found: error
