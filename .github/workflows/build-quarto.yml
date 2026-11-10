@@ -3,7 +3,7 @@ name: SABER Quarto Export
 on:
   push:
     branches:
-      - '**'
+      - main
     paths:
       - 'framework/**'
       - '.github/workflows/build-quarto.yml'
