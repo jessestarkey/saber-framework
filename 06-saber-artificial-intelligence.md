@@ -84,7 +84,7 @@ This capability also depends on two prerequisites it inherits rather than restat
 
 **NIST Control Mapping:**
 
-- **SA-3 (partial):** claimed partial for the project-initiation stage of the ML pipeline's own development lifecycle. This is a further slice of the claim the Application domain holds jointly across Capability Gap Identification and Planning and Application Intake and Onboarding. It is split by subject rather than by mechanism, in the same way this domain's Deployment Risk Threshold Evaluation splits RA-3 and RA-7 from its Application-domain namesake. Those two outcomes scope their claim to conventional software and defer the remaining stages to the Application domain's later capabilities. The lifecycle initiated here, however, runs from scoping through data engineering, experimentation, development and continuous integration, validation and continuous delivery, certification to field, continuous training, model serving, and operations. That is a different sequence of stages performed by a different team against a different deployable unit, so a program doing both needs the claims tracked together before the control is treated as satisfied. The base control is cited for the reason Application Intake and Onboarding records, since SA-3's enhancements address preproduction environment management, live operational data use, and technology refresh, none of which this outcome performs. The claim is split across two activities by which part of the control each carries. First, Intake Request Submission and Initial Use-Case Registration fills the security roles and responsibilities the control requires be defined and identified for a specific use case. Second, Governance Risk-Tier Routing and Review Board Submission is the point at which the program's risk management process first engages that use case. That is a cleaner fit for the control's risk-management-integration element than its Application-domain counterpart, which turns on an internal review with the PMO ISSE. The reason is that what happens here is a formal submission into a chartered governance process with a named membership and a gated decision.
+- **SA-3 (partial):** claimed partial for the project-initiation stage of the ML pipeline's own development lifecycle. This is a further slice of the claim the Application domain holds jointly across Capability Gap Identification and Planning and Application Intake and Onboarding. It is split by subject rather than by mechanism, in the same way this domain's Model Deployment Risk Threshold Evaluation splits RA-3 and RA-7 from its Application-domain counterpart. Those two outcomes scope their claim to conventional software and defer the remaining stages to the Application domain's later capabilities. The lifecycle initiated here, however, runs from scoping through data engineering, experimentation, development and continuous integration, validation and continuous delivery, certification to field, continuous training, model serving, and operations. That is a different sequence of stages performed by a different team against a different deployable unit, so a program doing both needs the claims tracked together before the control is treated as satisfied. The base control is cited for the reason Application Intake and Onboarding records, since SA-3's enhancements address preproduction environment management, live operational data use, and technology refresh, none of which this outcome performs. The claim is split across two activities by which part of the control each carries. First, Intake Request Submission and Initial Use-Case Registration fills the security roles and responsibilities the control requires be defined and identified for a specific use case. Second, Governance Risk-Tier Routing and Review Board Submission is the point at which the program's risk management process first engages that use case. That is a cleaner fit for the control's risk-management-integration element than its Application-domain counterpart, which turns on an internal review with the PMO ISSE. The reason is that what happens here is a formal submission into a chartered governance process with a named membership and a gated decision.
 - **Declined:** what this outcome does not hold bounds it as much as what it does. RA-2 and RA-3 are not claimed, because everything the requesting team reports is self-declared and unverified rather than a categorization issued against the program's information-type definitions or an assessment of a candidate that does not yet exist. PT-2, PT-3, and RA-8 belong to Privacy Requirements Definition, the outcome immediately after this one, and the reasoning for each is recorded on the questionnaire activity. CA-6 is not claimed either, since admitting a use case into the lifecycle is not an authorization to operate. Both the tiering method and the approval authority sit in the Manage pillar. Its AI/ML Use Case Inventory (risk tiering) owns the risk tiering methodology and criteria and the inventory these submissions populate. Its AI/ML Governance Review Board owns the charter and the Use-Case Review/Approval Workflow that decides whether a use case proceeds.
 
 **Deployment Type:**
@@ -139,11 +139,11 @@ Registering a materially new use of a model the program already fields is delibe
 
 **Supplemental Guidance:** RA-2 is deliberately not claimed. Categorizing the system and its information types at the impact level is the Manage pillar's Security Categorization. What is collected here is a requesting team's expectation rather than a categorization issued against the program's information-type definitions. The Data domain's Data Discovery, Labeling, and Classification and the Application domain's own intake questionnaire both decline the control on the same basis.
 
-RA-3 is not claimed either, since this domain already holds the control twice at granularities a pre-development declaration does not reach. Deployment Risk Threshold Evaluation holds the base for assessing a candidate model version at release. Model Selection and Justification holds RA-3(1) for the supply chain assessment of an externally sourced model and its producer. An unverified answer given before either a design or a candidate exists is neither of those.
+RA-3 is not claimed either, since this domain already holds the control twice at granularities a pre-development declaration does not reach. Model Deployment Risk Threshold Evaluation holds the base for assessing a candidate model version at release. Model Selection and Justification holds RA-3(1) for the supply chain assessment of an externally sourced model and its producer. An unverified answer given before either a design or a candidate exists is neither of those.
 
 PT-2, PT-3, and RA-8 are all held by Privacy Requirements Definition, the outcome immediately after this one. It covers the authority under which the information in scope may be processed, the purpose limits that determination carries, and the privacy risk assessment that establishes which regimes and data categories are in scope. The data-sources answer collected here triggers that work rather than competing with it. Letting a checkbox stand as the authority finding would put the program's privacy position in the hands of whoever filled in the form. Marking the answers unverified on the record keeps a convenient early guess from being read months later as a settled fact.
 
-This activity is Level 1, while the Application domain's equivalent questionnaire is Level 2, because its consumers here are mandatory rather than discretionary. Privacy Requirements Definition's Privacy Requirement Derivation from Data Classification and Regulatory Scope and AI Threat Modeling's Threat Model Creation at Design-Review Gate are both Level 1, and both start from these answers. The Manage pillar's risk tiering also has nothing to tier a submission against without them. Thus, an omitted questionnaire stops mandatory downstream work rather than only aiming it less well.
+This activity is Level 1, while the Application domain's equivalent questionnaire is Level 2, because its consumers here are mandatory rather than discretionary. Privacy Requirements Definition's Privacy Requirement Derivation from Data Classification and Regulatory Scope and AI Threat Modeling's AI Threat Model Creation at Design-Review Gate are both Level 1, and both start from these answers. The Manage pillar's risk tiering also has nothing to tier a submission against without them. Thus, an omitted questionnaire stops mandatory downstream work rather than only aiming it less well.
 
 #### AI-1.1.3: Governance Risk-Tier Routing and Review Board Submission
 
@@ -189,7 +189,7 @@ What is built here is the submission, the routing, and the hold. Every use case 
 
 **Supplemental Guidance:** This activity carries no control claim of its own, since it is the mechanical consequence of the review board's decision rather than an independently control-bearing action. It is Level 1 because a handoff that does not fire leaves the mandatory outcomes below it attached to nothing. It is tagged Automate for the tool-driven creation of the linked items. That replaces a notification someone has to remember to send and an expectation that a team will open its own security work. A month later, an approval that ended in an email is indistinguishable from no intake at all.
 
-Carrying the answers forward lets Privacy Requirement Derivation from Data Classification and Regulatory Scope and Threat Model Creation at Design-Review Gate start from the profile the team already gave instead of asking for it a second time. The assigned tier travels with them because it sets how much rigor each is scoped to.
+Carrying the answers forward lets Privacy Requirement Derivation from Data Classification and Regulatory Scope and AI Threat Model Creation at Design-Review Gate start from the profile the team already gave instead of asking for it a second time. The assigned tier travels with them because it sets how much rigor each is scoped to.
 
 ### AI-1.2: Privacy Requirements Definition
 
@@ -291,7 +291,7 @@ Where the program has a privacy office or a designated privacy official, that re
 
 **NIST Control Mapping:**
 
-- **RA-3(1) (partial):** claimed partial for the supply chain risk assessment performed on a candidate model, its producer, and its declared training corpus. This is a distinct claim from the base RA-3 mapping Deployment Risk Threshold Evaluation holds, which scores a candidate release of the program's own software rather than an externally sourced component.
+- **RA-3(1) (partial):** claimed partial for the supply chain risk assessment performed on a candidate model, its producer, and its declared training corpus. This is a distinct claim from the base RA-3 mapping Model Deployment Risk Threshold Evaluation holds, which scores a candidate release of the program's own software rather than an externally sourced component.
 - **SA-4 (partial):** claimed partial for the security functional and assurance criteria a candidate model must satisfy to be eligible. This is a separate slice from the Application domain's Security Requirements Definition claim under the same control, which produces those criteria for software the program specifies and has built rather than for a model it adopts. The base control is cited on the reasoning that outcome already records, namely that its enhancements govern what a developer must deliver back rather than how criteria are specified.
 - **SR-5(2) (partial):** claimed partial for assessing a model prior to selection, acceptance, or update. Dependency Review claims the same enhancement for software components in a manifest, and the split here is by artifact class. A set of foundation model weights is not resolvable from a package index, exposes no dependency graph a scanner can walk, and is assessed against its producer's disclosures rather than its contents. Thus the two assessments share the enhancement and share nothing operationally, and both are tracked before it can be treated as satisfied.
 - **SR-6 (partial):** claimed partial for the assessment of the model supplier itself, which is distinct from the assessment of the artifact. The base control is cited because SR-6(1) addresses testing and analysis of delivered elements rather than review of the supplier. Contractual flow-down of any of these criteria to a vendor belongs to the Manage pillar's third-party and supply chain governance rather than to this outcome.
@@ -658,7 +658,7 @@ The criteria are handed to the Validation and Continuous Delivery capability as 
 
 What a completed model must contain carries more weight than which taxonomy is named. An ML threat model has to identify the training data sources and who can influence them, the query interface and who can reach it, the trust placed in any pretrained base, and the consequence of a wrong output. Otherwise, the design review has nothing to evaluate against.
 
-#### AI-1.7.2: Threat Model Creation at Design-Review Gate
+#### AI-1.7.2: AI Threat Model Creation at Design-Review Gate
 
 **Description:** Require a completed AI threat model built on the adopted taxonomy before an AI system passes design review, and require it to be revisited whenever the training data sources, the base model, or the exposure of the inference interface changes.
 
@@ -680,7 +680,7 @@ What a completed model must contain carries more weight than which taxonomy is n
 
 Where an ML system is a component of a larger application, this model is reviewed at that application's design gate rather than at a separate one, so a team is not asked to attend two design reviews for one design.
 
-#### AI-1.7.3: Threat-Model-Finding-to-Backlog Conversion
+#### AI-1.7.3: AI Threat-Model-Finding-to-Backlog Conversion
 
 **Description:** Open a tracked backlog item for each accepted AI threat model finding, assigning it an owner, a severity, and a remediation target date before the design review is recorded as passed.
 
@@ -1262,11 +1262,11 @@ It is Level 3 for two reasons. First, the sibling activity meets the recording o
 
 ### AI-3.3: Signed/Hashed Reference Models
 
-**Description:** A checkpoint the program's own experimentation produced becomes an unsigned binary the moment it leaves the workspace that made it, and everything downstream treats it as authoritative. Sign or hash each reference model at the checkpoint the program intends to promote, bind that signature to the run record behind it, and verify it before the checkpoint is admitted into the formal training pipeline, refusing any that is unsigned, altered, or signed by an unrecognized identity. Weights are loaded as executable-equivalent input, so an unverified promotion carries forward whatever a compromised workspace or a mistaken copy put into them. Draw signing keys from the program's key management infrastructure and the KMP, using the ML signing identity that Training Artifact Signing's Signing Key Management and Infrastructure activity establishes rather than standing up a second, independently provisioned arrangement.
+**Description:** A checkpoint the program's own experimentation produced becomes an unsigned binary the moment it leaves the workspace that made it, and everything downstream treats it as authoritative. Sign or hash each reference model at the checkpoint the program intends to promote, bind that signature to the run record behind it, and verify it before the checkpoint is admitted into the formal training pipeline, refusing any that is unsigned, altered, or signed by an unrecognized identity. Weights are loaded as executable-equivalent input, so an unverified promotion carries forward whatever a compromised workspace or a mistaken copy put into them. Draw signing keys from the program's key management infrastructure and the KMP, using the ML signing identity that Training Artifact Signing's Model Signing Key Management and Infrastructure activity establishes rather than standing up a second, independently provisioned arrangement.
 
 **NIST Control Mapping:**
 
-- **CM-14 (partial):** claimed here, closing the reservation Model Provenance and Integrity Verification recorded when it declined the control at the design stage. Preventing the promotion of an unsigned component is enforcement, and this is the enforcing claim for models the program itself produces, scoped to the experiment checkpoint. It is a fourth slice framework-wide alongside Image Signing for container images, Signed/Verified Pipeline Definitions for pipeline definitions, and Artifact Bundle Integrity Verification for the bundle members no upstream signature covers. The two remaining ML slices, namely the training pipeline definition and the final trained artifact the pipeline emits, are reserved for Development and Continuous Integration's Signed/Verified Pipeline Definitions and Training Artifact Signing. All are tracked together.
+- **CM-14 (partial):** claimed here, closing the reservation Model Provenance and Integrity Verification recorded when it declined the control at the design stage. Preventing the promotion of an unsigned component is enforcement, and this is the enforcing claim for models the program itself produces, scoped to the experiment checkpoint. It is a fourth slice framework-wide alongside Image Signing for container images, Signed/Verified Pipeline Definitions for pipeline definitions, and Artifact Bundle Integrity Verification for the bundle members no upstream signature covers. The two remaining ML slices, namely the training pipeline definition and the final trained artifact the pipeline emits, are reserved for Development and Continuous Integration's Signed/Verified Training Pipeline Definitions and Training Artifact Signing. All are tracked together.
 - **SI-7(15) (partial):** claimed as a further artifact-class split of an enhancement whose mechanism, cryptographic authentication of a software component before it is loaded, describes all of its claimants and distinguishes none of them. Image Signing holds the container image class, and the Manage pillar's Hardware and Firmware Provenance Verification holds hardware and firmware components. Model Provenance and Integrity Verification holds externally sourced pretrained and foundation models and checks a publisher's declared digest the program did not produce. Training Artifact Signing holds the finished weights the training pipeline emits, while this outcome holds checkpoints the program's own experimentation produced and checks a signature the program itself applied. The five share the enhancement and share nothing operationally, and all are tracked together. The distinction from Training Artifact Signing in particular is one of lifecycle position rather than mechanism. This outcome signs earlier and far more often, at the point a checkpoint leaves exploratory work, while that one signs the finished artifact at the end of the training pipeline. A program holding only the latter has no integrity claim over the input its pipeline started from.
 - **Declined:** SR-4(3) is deliberately not claimed, because the framework's provenance and genuineness slices all concern artifacts arriving from a supply chain the program does not control, which a checkpoint it produced itself is not.
 
@@ -1653,7 +1653,7 @@ Detection thresholds are set against what a run actually needs to fetch, which i
 
 **Supplemental Guidance:** This activity carries the outcome's SA-11(1) (partial) and SA-15(7) (partial) mappings. Scanning the repository is not sufficient on its own where research code is executed from a notebook server that reads files the pipeline never sees. Thus, the scanned set is defined as everything the pipeline is permitted to execute, and anything outside it is refused rather than left unscanned.
 
-#### AI-4.4.2: Rule/Ruleset Tuning and False-Positive Baseline
+#### AI-4.4.2: Training Code Rule/Ruleset Tuning and False-Positive Baseline
 
 **Description:** Tune the analyzer's ruleset against the program's ML frameworks and notebook idioms, and record the baseline of accepted findings so that a scan result reflects new risk rather than accumulated noise.
 
@@ -1718,7 +1718,7 @@ The accepted-finding baseline is versioned with the ruleset so that an accepted 
 
 **Supplemental Guidance:** This activity carries the outcome's IA-5(7) (partial) mapping. Detector coverage is the part to verify rather than assume. The credential formats that matter here are object store keys, feature store tokens, experiment tracking API keys, and model hub tokens, and not all of them are in a stock detector set. A scanner that finds cloud provider keys and nothing else will report a clean repository that is not one.
 
-#### AI-4.5.2: Historical Repository Scan and Remediation
+#### AI-4.5.2: Training Repository Historical Scan and Remediation
 
 **Description:** Sweep the full commit history of every training and feature-engineering repository for previously committed credentials, and drive each finding to rotation rather than to deletion from history.
 
@@ -1959,7 +1959,7 @@ An expiry on every accepted deviation keeps the baseline from decaying into a re
 
 **Security Impact:** Moderate rather than High because the trust boundary and the format restrictions its sibling outcomes enforce narrow what reaches these parsers. A program that ingests externally supplied binary formats or implements a dataset format of its own should treat this outcome as High and its activities as mandatory.
 
-#### AI-4.9.1: Fuzz Testing Tool Integration
+#### AI-4.9.1: Training Pipeline Fuzz Testing Tool Integration
 
 **Description:** Stand up coverage-guided fuzzing against the pipeline's data loaders, deserializers, and preprocessing code, seed it with a corpus representative of the dataset and checkpoint formats the program actually ingests, and run it continuously rather than as a campaign.
 
@@ -1981,7 +1981,7 @@ An expiry on every accepted deviation keeps the baseline from decaying into a re
 
 Sanitizer builds of the native components are what turn a silent memory error into a reportable finding, and standing them up is usually the larger share of the effort.
 
-#### AI-4.9.2: Crash/Finding Triage and Remediation Workflow
+#### AI-4.9.2: Training Pipeline Crash/Finding Triage and Remediation Workflow
 
 **Description:** Triage each crash, hang, and sanitizer report with its reproducing input attached, assess exploitability before priority is assigned, and route the resulting defects to the owning team with a remediation date.
 
@@ -2049,7 +2049,7 @@ A crash reproducible from a file an approved dataset source could plausibly deli
 
 Platform upgrades are the trigger to re-run rather than program releases, since the interface belongs to the vendor or the platform team and changes on their schedule.
 
-#### AI-4.10.2: Authentication/Authorization Abuse Testing
+#### AI-4.10.2: Training Pipeline Authentication/Authorization Abuse Testing
 
 **Description:** Attempt each control-plane operation as an unauthenticated caller, as an authenticated caller outside the owning team, and with another team's job, dataset, and model identifiers substituted, and record every case the platform permits.
 
@@ -2139,7 +2139,7 @@ Naming the failure condition in advance makes a scenario testable, because an ex
 
 It is deliberately not tagged Automate, consistent with the framework's exclusion of human-led adversarial work from that discipline. A representative environment is specified rather than the production pipeline, because several scenarios are indistinguishable from the attack they model.
 
-### AI-4.12: Signed/Verified Pipeline Definitions
+### AI-4.12: Signed/Verified Training Pipeline Definitions
 
 **Description:** A training pipeline definition names the dataset a run mounts, the base checkpoint it starts from, the hyperparameters it applies, and the registry it publishes to, so an unnoticed edit to that file changes what the program's next model learned without touching a line of training code. Sign the pipeline-as-code definitions and verify the signature before the orchestrator executes one, and detect any definition that changed outside the reviewed, signed path. The gates the rest of this capability installs are steps in these files, and so is the identity of the corpus the run consumes.
 
@@ -2163,7 +2163,7 @@ It is deliberately not tagged Automate, consistent with the framework's exclusio
 
 **Security Impact:** High
 
-#### AI-4.12.1: Pipeline-as-Code Signing and Verification
+#### AI-4.12.1: Training Pipeline-as-Code Signing and Verification
 
 **Description:** Sign each training pipeline definition as it is merged, and verify the signature against the program's recognized keys before the orchestrator executes it, refusing execution on a missing or invalid signature.
 
@@ -2185,7 +2185,7 @@ It is deliberately not tagged Automate, consistent with the framework's exclusio
 
 Whether the orchestrator can be made to verify before it executes is the constraint to settle early. Several managed pipeline services will happily run whatever their stored definition says. Where the platform offers no verification hook, the practical arrangement is a signed definition rendered into the platform by a controlled deploying identity nobody else holds.
 
-#### AI-4.12.2: Unauthorized Pipeline Modification Detection
+#### AI-4.12.2: Unauthorized Training Pipeline Modification Detection
 
 **Description:** Compare the definition the orchestrator is about to execute against the signed version of record, and alert on any definition altered through the platform's console, API, or a local override rather than through the reviewed path.
 
@@ -2299,7 +2299,7 @@ The verified hash is recorded into the run record and carried into the AI-BOM. T
 
 **Security Impact:** High
 
-#### AI-4.14.1: Signing Key Management and Infrastructure
+#### AI-4.14.1: Model Signing Key Management and Infrastructure
 
 **Description:** Establish the ML artifact signing identity, its key material, and its issuance, rotation, and revocation arrangements against the program's key management infrastructure, and record them in the KMP.
 
@@ -2524,7 +2524,7 @@ The review is a targeted look at the sequences the outcome names rather than a r
 
 The rules and their own configuration are themselves privileged configuration and are covered by the set. The first move against a detection capability is to turn off the rule that would report it.
 
-#### AI-4.17.2: Alert Routing and Review Workflow
+#### AI-4.17.2: Privileged Config Change Alert Routing and Review Workflow
 
 **Description:** Route each detected privileged configuration change to a reviewer able to confirm it against an approved request, record the disposition, and escalate as a potential incident any change with no corresponding request.
 
@@ -3364,7 +3364,7 @@ Where the card is accepted with a caveat, the caveat becomes a condition on the 
 - **Application/API:** the deployed configuration the exercise was run against, including the interfaces a closure by compensating control is enforced at.
 - **Compute:** the serving infrastructure the exercise reached, which is where a finding closed at the serving layer rather than by a change to the model has to be measured.
 
-**Security Impact:** Moderate, since Deployment Risk Threshold Evaluation already folds open red team findings into the score that gates promotion, so a finding that was never signed off still counts against the candidate.
+**Security Impact:** Moderate, since Model Deployment Risk Threshold Evaluation already folds open red team findings into the score that gates promotion, so a finding that was never signed off still counts against the candidate.
 
 #### AI-6.3.1: Red-Team Finding Remediation Verification
 
@@ -3416,7 +3416,7 @@ An acceptance carries an expiration and is re-decided at the next certification 
 
 **NIST Control Mapping:**
 
-- **RA-7 (partial):** claimed for the documented acceptance decision and its preservation, a slice distinct in subject and in span from the seven the framework already holds. Those are the remediation prioritization Vulnerability and Patch Management holds, the compensating-control disposition Unpatchable/Legacy Asset Compensating Controls holds, the design-level disposition tracking Architecture Risk Tracking holds, and the release-level response the two Deployment Risk Threshold Evaluation outcomes hold. They also include the vendor and model risk disposition the Manage pillar's AI/ML Vendor/Model Risk Assessment holds and the program's residual-risk acceptance the Manage pillar's Risk Acceptance Process holds, for eight claimants in all. That last one is materially adjacent, and the split from it needs stating as much as the sibling's does. The Manage pillar's outcome is the program's standing process for accepting residual risk against the system's authorization boundary, run by the risk executive and feeding the authorization package. This log, however, records per-model-version acceptances taken at a fielding gate under a delegation inside that authorization, at a cadence set by how often the program retrains rather than by the authorization cycle. Anything accepted here that moves the system's residual risk position is escalated into that process rather than settled here. The split from the sibling Deployment Risk Threshold Evaluation in this same capability needs stating next, since they are adjacent and both cite the control. That outcome computes a score and responds to it by blocking or promoting one candidate, which is the automated response half. This one preserves the accepting authority's decisions across every gate here, including the acceptances that never involved a score at all. That separation is why this domain promoted risk acceptance to an outcome of its own rather than carrying it as a threshold-override activity the way the Application domain's Certification to Field does.
+- **RA-7 (partial):** claimed for the documented acceptance decision and its preservation, a slice distinct in subject and in span from the seven the framework already holds. Those are the remediation prioritization Vulnerability and Patch Management holds, the compensating-control disposition Unpatchable/Legacy Asset Compensating Controls holds, the design-level disposition tracking Architecture Risk Tracking holds, and the release-level response the Application domain's Deployment Risk Threshold Evaluation and this domain's Model Deployment Risk Threshold Evaluation hold. They also include the vendor and model risk disposition the Manage pillar's AI/ML Vendor/Model Risk Assessment holds and the program's residual-risk acceptance the Manage pillar's Risk Acceptance Process holds, for eight claimants in all. That last one is materially adjacent, and the split from it needs stating as much as the sibling's does. The Manage pillar's outcome is the program's standing process for accepting residual risk against the system's authorization boundary, run by the risk executive and feeding the authorization package. This log, however, records per-model-version acceptances taken at a fielding gate under a delegation inside that authorization, at a cadence set by how often the program retrains rather than by the authorization cycle. Anything accepted here that moves the system's residual risk position is escalated into that process rather than settled here. The split from the sibling Model Deployment Risk Threshold Evaluation in this same capability needs stating next, since they are adjacent and both cite the control. That outcome computes a score and responds to it by blocking or promoting one candidate, which is the automated response half. This one preserves the accepting authority's decisions across every gate here, including the acceptances that never involved a score at all. That separation is why this domain promoted risk acceptance to an outcome of its own rather than carrying it as a threshold-override activity the way the Application domain's Certification to Field does.
 - **AU-12 (partial):** claimed for generating audit records over risk-acceptance decision events. This is a third narrow event class split by subject from the code review and approval events the Application domain's Approver and Reviewer Audit Log covers and the training job execution events Training Job Audit Logging covers. It is not a claim on the program's audit record generation capability generally, which the Operate pillar owns. The base is the right level rather than AU-12(1) for the reason Training Job Audit Logging records. That enhancement's subject is the compilation of a system-wide audit trail across every source class, which the Operate pillar's SIEM Capabilities holds, and this outcome emits one event class into that trail rather than assembling it.
 - **Declined:** AU-9(3) is deliberately not reopened. The decision events are exported into the same program log pipeline those two outcomes already protect, and the cryptographic protection of that store is their claim rather than a third one taken here. CA-6 was considered carefully and is not claimed, which extends rather than contradicts the reasoning the Application domain's Deployment Risk Threshold Evaluation recorded. The case for it is real, since the control's discussion describes an official management decision to explicitly accept risk, and that is what this log holds. However, none of the control's elements is performed here. No authorizing official is assigned, no system is authorized to operate, no inheritance of common controls is accepted, and no authorization is updated on a defined frequency. What is recorded here are decisions taken under a delegation inside an authorization the AO has already granted, and treating a per-model-version acceptance as the authorization act would misstate who authorized what. The consequence is recorded rather than left implicit. This log is an input the AO's ongoing authorization decision needs, and the reconciliation between it and the program's authorization package belongs to the Manage pillar. CA-2 is likewise not opened, on Red Teaming's reservation of that family to the Manage pillar's assessment capability.
 
@@ -3476,7 +3476,7 @@ Entries reference the gate finding that produced them rather than restating it, 
 
 The destination is the program's existing log pipeline rather than a second store. Thus, retention, protection, and search are inherited on the terms Approval/Review Event Capture and Immutable Logging set rather than rebuilt for this event class. In a disconnected enclave, the events are held inside the boundary and reconciled on the program's established transfer cadence, which makes reconciliation frequency the constraint rather than reachability.
 
-### AI-6.5: Deployment Risk Threshold Evaluation
+### AI-6.5: Model Deployment Risk Threshold Evaluation
 
 **Description:** Each review in this capability answers about one artifact, and a model can clear every one of them individually while carrying more accumulated weakness than the program ever agreed to field. Combine the results of this domain's jailbreak, injection, adversarial evasion, poisoning, out-of-distribution, and privacy-attack suites with the open red team findings, the card's disclosed limitations, and the rollback readiness result into a single score for the candidate model version. Gate promotion on a threshold documented in advance, and send anything above the line through the capability's acceptance log rather than around the gate. The score is a one-time computation about one model version, not a standing view of the program's ML risk.
 
@@ -3499,7 +3499,7 @@ The destination is the program's existing log pipeline rather than a second stor
 
 **Security Impact:** High
 
-#### AI-6.5.1: Risk Scoring Model Definition
+#### AI-6.5.1: Model Release Risk Scoring Definition
 
 **Description:** Specify how the results of this domain's robustness, jailbreak, injection, poisoning, out-of-distribution, and privacy-attack suites, the open red team findings, and the disclosed model card limitations are normalized and weighted into one score for a candidate model version, and record that scheme alongside the program's other documented gate criteria in the AISP.
 
@@ -3521,7 +3521,7 @@ The destination is the program's existing log pipeline rather than a second stor
 
 The weights are a mission judgment rather than a technical one, and they follow the consequence framing the robustness and privacy baselines already established. Thus, a privacy-attack result on a model trained on controlled information and an out-of-distribution result on a model driving a physical process dominate the score by design rather than by accident. Where a suite is not applicable to a candidate, the model has to distinguish not applicable from passed, since a scheme that scores a missing input as zero rewards the candidate that was never tested. The cadence is event-driven because the scheme changes when the suite set, the mission, or the AO's expectations change rather than on a calendar.
 
-#### AI-6.5.2: Automated Go/No-Go Gate Enforcement
+#### AI-6.5.2: Automated Model Promotion Go/No-Go Gate Enforcement
 
 **Description:** Compute each candidate's score at the gate and block its promotion to the registry channel serving traffic whenever the score exceeds the documented threshold or any individually disqualifying condition is present, recording the score and its inputs with the model version.
 
@@ -3655,7 +3655,7 @@ The measurement is reported against the committed time rather than against the p
 
 The certified serving configuration is recorded alongside the artifact digest, because a model fielded with a different system prompt, tool set, or feature transformation than the one it was certified with is a different system, and an inventory naming only the weights cannot show that.
 
-#### AI-6.7.2: Inventory Record Enrichment
+#### AI-6.7.2: Model Inventory Record Enrichment
 
 **Description:** Attach to each model record its accountable owner, the mission criticality of the decisions it informs, the classification of both its training corpus and its inference inputs, and the vendor or publisher of the architecture or pretrained checkpoint it derives from, resolving each value to the taxonomy that already defines it rather than restating it.
 
@@ -3685,7 +3685,7 @@ Criticality is set from the mission dependency the program has already documente
 
 **NIST Control Mapping:**
 
-- **SA-15 (partial):** claimed as a seventh subject slice of a base control the framework already divides by what is being standardized. It joins the Application domain's Secure Coding Standards and Build Hardening, which holds the fifth, and this domain's own sibling Approved AI Component Catalog, which holds the sixth. What this outcome standardizes is the set of optimization techniques the program permits applying to an already-certified model, a subject neither of those two reaches, and all seven are tracked together. It is the outcome's only citation by design. The material-change classification states a routing rule rather than performing a technical control, and it closes the gap the domain's own re-review triggers otherwise leave open by stating plainly that Deployment Risk Threshold Evaluation's candidate model version includes an optimized artifact. The regression assessment likewise adds no citation. It invokes rather than re-implements three suites this domain already fields, namely Adversarial Evasion Robustness Testing, Canary Prompt Testing, and Model Artifact Malware/Unsafe-Deserialization Scanning, each of which carries its own mapping where it is defined.
+- **SA-15 (partial):** claimed as a seventh subject slice of a base control the framework already divides by what is being standardized. It joins the Application domain's Secure Coding Standards and Build Hardening, which holds the fifth, and this domain's own sibling Approved AI Component Catalog, which holds the sixth. What this outcome standardizes is the set of optimization techniques the program permits applying to an already-certified model, a subject neither of those two reaches, and all seven are tracked together. It is the outcome's only citation by design. The material-change classification states a routing rule rather than performing a technical control, and it closes the gap the domain's own re-review triggers otherwise leave open by stating plainly that Model Deployment Risk Threshold Evaluation's candidate model version includes an optimized artifact. The regression assessment likewise adds no citation. It invokes rather than re-implements three suites this domain already fields, namely Adversarial Evasion Robustness Testing, Canary Prompt Testing, and Model Artifact Malware/Unsafe-Deserialization Scanning, each of which carries its own mapping where it is defined.
 
 **Deployment Type:**
 
@@ -3763,7 +3763,7 @@ The failure mode this activity exists to prevent is procedural rather than techn
 
 **Supplemental Guidance:** This activity carries no independent citation, since it orchestrates three existing suites against a population that none of them currently names as a trigger, namely the optimized artifact. The substantive design decision is comparing against the pre-optimization baseline rather than against a generic pass threshold. A quantized model can pass every absolute robustness threshold the program set while having moved substantially from the specific behavior the certification gate signed off on.
 
-Where a regression is found and cannot be remediated, the disposition is the sibling capability's Risk Acceptance and Approval Log rather than a decision made inside this checklist. Deployment Risk Threshold Evaluation already draws the same boundary between measuring a candidate and accepting what it measures.
+Where a regression is found and cannot be remediated, the disposition is the sibling capability's Risk Acceptance and Approval Log rather than a decision made inside this checklist. Model Deployment Risk Threshold Evaluation already draws the same boundary between measuring a candidate and accepting what it measures.
 
 #### AI-6.8.4: Optimization Event Registry Documentation
 
@@ -4906,7 +4906,7 @@ It is not tagged Automate, since the review is a human judgment about what a pro
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the audit and test-before-finalizing dimension of the outcome's CM-3 (partial) mapping. The periodic audit is the same discipline Registry Retention Policy Compliance Reporting applies to the model registry, applied here to the prompt inventory instead.
+**Supplemental Guidance:** This activity carries the audit and test-before-finalizing dimension of the outcome's CM-3 (partial) mapping. The periodic audit is the same discipline Model Registry Retention Policy Compliance Reporting applies to the model registry, applied here to the prompt inventory instead.
 
 The adversarial suite it invokes is Jailbreak Testing and Prompt Injection Testing, re-run against the specific modified prompt rather than a new corpus built for this outcome, on the reasoning the outcome-level guidance states. A prompt change material enough to alter what the model will do is material enough to re-earn the certification those suites gate.
 
@@ -5199,7 +5199,7 @@ Operations and Continuous Monitoring closes the artificial intelligence domain's
 **NIST Control Mapping:**
 
 - **SI-4 (partial):** claimed partial for the monitoring of a fielded model's own output behavior against its certified baseline. This is a further disjoint scope of a base control the framework holds at several, and one no existing claimant reaches. Extraction Abuse Monitoring watches the read path out of the model for a caller's intent, and Continuous Authentication of Feedback/Retraining Data watches the write path into the next version. This outcome, however, watches what the model itself is producing irrespective of who asked.
-- **CA-7 (partial):** claimed partial for the ongoing monitoring of program-defined metrics and the security status reporting the dashboard activity delivers. It is a fifth subject slice alongside the identity and account-management slice AMP Compliance Verification holds, the application vulnerability slice Unified Vulnerability Dashboard holds, and the backup and recovery slice the Operate pillar's Backup Health and Operations Monitoring holds. The program-wide continuous monitoring strategy, metrics, and frequencies remain the Manage pillar's Continuous Monitoring Plan (ConMon). The separation from Certification to Field's Deployment Risk Threshold Evaluation is stated from that outcome's side and holds from this one. A score bound to one candidate and consumed once by the fielding decision is a different artifact from a view that moves as measurements arrive.
+- **CA-7 (partial):** claimed partial for the ongoing monitoring of program-defined metrics and the security status reporting the dashboard activity delivers. It is a fifth subject slice alongside the identity and account-management slice AMP Compliance Verification holds, the application vulnerability slice Unified Vulnerability Dashboard holds, and the backup and recovery slice the Operate pillar's Backup Health and Operations Monitoring holds. The program-wide continuous monitoring strategy, metrics, and frequencies remain the Manage pillar's Continuous Monitoring Plan (ConMon). The separation from Certification to Field's Model Deployment Risk Threshold Evaluation is stated from that outcome's side and holds from this one. A score bound to one candidate and consumed once by the fielding decision is a different artifact from a view that moves as measurements arrive.
 - **Declined:** no SI-4 enhancement is cited, on grounds each existing claimant has already recorded. Those naming a collection point name a mechanism this outcome does not use, and SI-4(2) is held by Identity Platform Threat Detection and Hardening for per-event real-time analysis while a drift signal exists only across a window. SI-4(5) and SI-4(13) are held by OT/Legacy Passive Monitoring as clean claims. SI-4(12) is held by the sibling Production Abuse Monitoring for the security organization's alert path, whereas the alert here is delivered to the model owner and its consequence is a retraining cycle rather than an incident. CA-7(3), CA-7(4), and CA-7(6) are deliberately not extended. The first two are held for STIG finding trend analysis and accepted design risk respectively, and the third addresses the currency of monitoring results as evidence, which is the Manage pillar's repository question rather than this outcome's.
 
 **Deployment Type:**
@@ -5354,7 +5354,7 @@ The disposition that must never be available is recomputing the reference distri
 
 - **SI-7(1) (partial):** claimed partial for the recurring integrity check of the retraining pipeline's configuration against its version of record. This is a further disjoint surface alongside the host file and registry surface Endpoint File Integrity Monitoring holds, the dataset content Data Poisoning Prevention and Detection checks, and the training environment hash Reproducibility Controls verifies at run start. It also sits alongside the retraining corpus Retraining Data Integrity Checks screens and the retrieval corpus RAG and Vector Store Security watches. The distinction from Continuous Training's Automated Retraining Pipeline Security Assessments and Patching is the one that outcome records from its side and is preserved here. Known flaws in the components the definition runs on are its subject, while unauthorized change to the definition is this one's.
 - **CM-6(2) (partial):** claimed partial for the response to an unauthorized difference, namely the alert and the suspension of the next cycle. It is a third slice split by subject alongside Configuration Policy Orchestration's device drift response and Hyperparameter Change Alerting's response to a deviated run configuration.
-- **Declined:** CM-14 and SA-10 are deliberately not reopened. Signed/Verified Pipeline Definitions holds both for signing a pipeline definition as it is merged and verifying that signature before the orchestrator executes it. This outcome adds neither a signature nor a second execution-time check. Instead, it compares the whole fielded configuration surface against that same version of record, on a cadence that does not depend on a cycle being launched. That surface includes the schedule, the trigger conditions, and the store and registry bindings that never appear in the definition file. CM-3(1) and CM-3(4) are likewise not reopened, since Privileged Config Change Alerting holds the training platform's control-plane surface. Its rule set covers role bindings, service-account grants, store and registry policies, admission rules, and gate thresholds rather than the retraining pipeline's own definition.
+- **Declined:** CM-14 and SA-10 are deliberately not reopened. Signed/Verified Training Pipeline Definitions holds both for signing a pipeline definition as it is merged and verifying that signature before the orchestrator executes it. This outcome adds neither a signature nor a second execution-time check. Instead, it compares the whole fielded configuration surface against that same version of record, on a cadence that does not depend on a cycle being launched. That surface includes the schedule, the trigger conditions, and the store and registry bindings that never appear in the definition file. CM-3(1) and CM-3(4) are likewise not reopened, since Privileged Config Change Alerting holds the training platform's control-plane surface. Its rule set covers role bindings, service-account grants, store and registry policies, admission rules, and gate thresholds rather than the retraining pipeline's own definition.
 
 **Deployment Type:**
 
@@ -5412,7 +5412,7 @@ Checking between cycles, and not only at cycle start, is the point of the cadenc
 
 **Supplemental Guidance:** This activity carries the outcome's CM-6(2) (partial) mapping. Suspending the next cycle rather than halting a running one is the proportionate response for this surface. A retraining run costs real money and hours to reach its current state, while the cost of not starting the next one is a delay, and someone will disable a control that destroys work in progress.
 
-The interface the change arrived through is worth recording next to the identity, since a difference introduced through the platform console and one introduced by a deploying service account carry the same evidence and entirely different explanations. Console edits made to unstick a failing cycle are the ordinary source of these findings rather than the exotic case. That makes the alert volume a measurement of how far the reviewed path has been routed around, on the reading Unauthorized Pipeline Modification Detection recorded for the build-side equivalent.
+The interface the change arrived through is worth recording next to the identity, since a difference introduced through the platform console and one introduced by a deploying service account carry the same evidence and entirely different explanations. Console edits made to unstick a failing cycle are the ordinary source of these findings rather than the exotic case. That makes the alert volume a measurement of how far the reviewed path has been routed around, on the reading Unauthorized Training Pipeline Modification Detection recorded for the build-side equivalent.
 
 ### AI-9.4: Production Abuse Monitoring
 
@@ -5422,7 +5422,7 @@ The interface the change arrived through is worth recording next to the identity
 
 - **SI-4(12) (partial):** claimed partial for the automated alert raised to the security organization when the correlated activity crosses the program's escalation criteria, scoped to the ML serving surface. It is the enhancement Model Drift Detection and Alerting declined precisely so it would land here. The program-wide alerting slice this outcome reserved for the Operate pillar is held by that pillar's SIEM Capabilities, which records the reservation from its side.
 - **SI-4(16) (partial):** claimed partial for correlating the information the serving layer's monitoring mechanisms produce, scoped to the ML serving surface rather than to the program's monitoring estate as a whole. It is the first of the enhancement's two slices. The second is the Operate pillar's Correlated Threat Detection and Analytics, which correlates across the endpoint, network, identity, cloud, data-service, and OT surfaces and names this outcome from its own side. Both claims are partial on subject rather than on mechanism, and each is tracked together with its Operate-pillar counterpart before the enhancement is treated as satisfied across the program's monitoring estate.
-- **Declined:** no SI-4 base claim is taken, because this outcome performs no monitoring of its own and claiming the base would double-count surfaces its inputs already hold. That is the position Unified Vulnerability Dashboard took toward RA-5 for the same reason. SI-4(7) is not reopened, since Extraction Abuse Monitoring holds the automated throttle at the inference gateway and this outcome triggers no enforcement at all. AU-6 and AU-6(3) are deliberately not claimed, on the reservation Extended Detection and Response (XDR) recorded that program-wide audit-record correlation is the Operate pillar's SIEM territory. The IR family is the deferral worth stating plainly, in the same terms Certification to Field's Risk Acceptance and Approval Log and Deployment Risk Threshold Evaluation used for the authorization concerns adjacent to them. An escalated abuse finding becomes an incident when the security organization declares it one, and IR-4, IR-5, and IR-6 belong to the Operate pillar's Response domain, which owns handling, tracking, and reporting. What legitimately belongs to this Protect-pillar outcome is the correlation that makes a campaign visible and the trigger that hands it over, and building a second response process here would produce a program with two.
+- **Declined:** no SI-4 base claim is taken, because this outcome performs no monitoring of its own and claiming the base would double-count surfaces its inputs already hold. That is the position Unified Vulnerability Dashboard took toward RA-5 for the same reason. SI-4(7) is not reopened, since Extraction Abuse Monitoring holds the automated throttle at the inference gateway and this outcome triggers no enforcement at all. AU-6 and AU-6(3) are deliberately not claimed, on the reservation Extended Detection and Response (XDR) recorded that program-wide audit-record correlation is the Operate pillar's SIEM territory. The IR family is the deferral worth stating plainly, in the same terms Certification to Field's Risk Acceptance and Approval Log and Model Deployment Risk Threshold Evaluation used for the authorization concerns adjacent to them. An escalated abuse finding becomes an incident when the security organization declares it one, and IR-4, IR-5, and IR-6 belong to the Operate pillar's Response domain, which owns handling, tracking, and reporting. What legitimately belongs to this Protect-pillar outcome is the correlation that makes a campaign visible and the trigger that hands it over, and building a second response process here would produce a program with two.
 
 **Deployment Type:**
 
@@ -5476,7 +5476,7 @@ Correlation continues up to the owning organization rather than stopping at the 
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SI-4(12) (partial) mapping and is not tagged Automate. The correlation store its sibling builds emits the alert itself, while this activity contributes the criteria, the routing, and the handoff, none of which a tool decides. This follows Alert Routing and Review Workflow, which carries an automated-notification enhancement on the same footing.
+**Supplemental Guidance:** This activity carries the outcome's SI-4(12) (partial) mapping and is not tagged Automate. The correlation store its sibling builds emits the alert itself, while this activity contributes the criteria, the routing, and the handoff, none of which a tool decides. This follows Privileged Config Change Alert Routing and Review Workflow, which carries an automated-notification enhancement on the same footing.
 
 The handoff is the deliverable, and the evidence is what makes it one. An escalation naming a principal and a pattern with none of the query history, filter hits, and quota events behind it arrives at the security organization as a request to start the investigation over. Escalation criteria are written in advance and recorded with the program's other documented thresholds, because a finding that escalates when someone feels strongly about it escalates according to who is on shift. The response the escalation triggers is the Operate pillar's and is deliberately not defined here, which is also why this activity ends at the handoff rather than at a disposition.
 
@@ -5657,7 +5657,7 @@ The deploying identity determines what happens next, on the same reading Non-Tru
 
 Deleting the artifact does not delete its lineage. The inventory and lineage records that name a removed version are marked rather than dropped, because a training run, an incident timeline, or a contaminated-corpus query that resolves to nothing reads as an absence of history rather than as a deliberate deletion. A model version and the signature, AI-BOM, evaluation report, and model card bound to it are removed as a set, because an attestation whose subject no longer exists is a dangling record somebody will eventually read as evidence.
 
-#### AI-9.7.2: Registry Retention Policy Compliance Reporting
+#### AI-9.7.2: Model Registry Retention Policy Compliance Reporting
 
 **Description:** Report model registry contents against the program's documented retention rules, showing which model families exceed their window, which have fallen below the minimum rollback depth, and what was removed in the period.
 
@@ -5776,7 +5776,7 @@ AI/ML Security Planning consolidates the secure-development determinations produ
 
 ### AI-10.1: AI/ML Security Plan (AISP)
 
-**Description:** The AI/ML Security Plan (AISP) is the governing secure-development plan-type deliverable for the Artificial Intelligence domain. Four capabilities hand their standards, criteria, and policy determinations to this single authoritative document rather than leaving them scattered across their own outcomes. Specifically, Scoping, Requirements, and Design contributes Approved AI Component Catalog, Robustness Acceptance Criteria and Testing Scope Definition, AI-Specific Threat Taxonomy Adoption, and OT-Adjacent AI Prohibited Use Case Policy, Development and Continuous Integration contributes Misconfiguration Policy Baseline and Gating and Misuse/Abuse Case Scenario Definition, Certification to Field contributes Risk Scoring Model Definition and Approved Optimization Technique Catalog, and Operations and Continuous Monitoring contributes Model Disposal Policy and Vendor Coordination Requirements. It is the concrete artifact that operationalizes the program's secure AI/ML development process, giving the scoping, engineering, certification, and operations activities built around it one referenceable source.
+**Description:** The AI/ML Security Plan (AISP) is the governing secure-development plan-type deliverable for the Artificial Intelligence domain. Four capabilities hand their standards, criteria, and policy determinations to this single authoritative document rather than leaving them scattered across their own outcomes. Specifically, Scoping, Requirements, and Design contributes Approved AI Component Catalog, Robustness Acceptance Criteria and Testing Scope Definition, AI-Specific Threat Taxonomy Adoption, and OT-Adjacent AI Prohibited Use Case Policy, Development and Continuous Integration contributes Misconfiguration Policy Baseline and Gating and Misuse/Abuse Case Scenario Definition, Certification to Field contributes Model Release Risk Scoring Definition and Approved Optimization Technique Catalog, and Operations and Continuous Monitoring contributes Model Disposal Policy and Vendor Coordination Requirements. It is the concrete artifact that operationalizes the program's secure AI/ML development process, giving the scoping, engineering, certification, and operations activities built around it one referenceable source.
 
 **NIST Control Mapping:**
 
@@ -5811,7 +5811,7 @@ AI/ML Security Planning consolidates the secure-development determinations produ
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity is where the determinations produced across four capabilities are captured, namely Scoping, Requirements, and Design, then Development and Continuous Integration, Certification to Field, and Operations and Continuous Monitoring. These include AI-Specific Threat Taxonomy Adoption, Approved AI Component Catalog, Misconfiguration Policy Baseline and Gating, and Risk Scoring Model Definition among others. It is authored once those determinations exist and depends on them rather than defining them from scratch. It carries no independent NIST Control Mapping claim of its own, since the outcome's SA-15 (partial) periodic-review claim rests on AISP Periodic Review and Revision instead. Its One-Time issuance is thereafter kept current by AISP Periodic Review and Revision.
+**Supplemental Guidance:** This activity is where the determinations produced across four capabilities are captured, namely Scoping, Requirements, and Design, then Development and Continuous Integration, Certification to Field, and Operations and Continuous Monitoring. These include AI-Specific Threat Taxonomy Adoption, Approved AI Component Catalog, Misconfiguration Policy Baseline and Gating, and Model Release Risk Scoring Definition among others. It is authored once those determinations exist and depends on them rather than defining them from scratch. It carries no independent NIST Control Mapping claim of its own, since the outcome's SA-15 (partial) periodic-review claim rests on AISP Periodic Review and Revision instead. Its One-Time issuance is thereafter kept current by AISP Periodic Review and Revision.
 
 #### AI-10.1.2: AISP Review and Approval
 

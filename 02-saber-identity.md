@@ -19,6 +19,7 @@ Identity Platform and Management establishes the authoritative foundation every 
 - **IA-4 (partial):** only the identifier-assignment portion of this outcome, Binding to Authoritative Source, exercises this control.
 - **IA-4(4) (full):** No other outcome in the framework cites this enhancement. It asks for individual identifiers to uniquely identify each individual by an organization-defined status characteristic, and Contractor and Foreign National Identifier Marking delivers exactly that for the contractor, foreign national, and non-organizational statuses the enhancement's own discussion names.
 - **AC-2(1) (partial):** Provisioning-on-Enrollment Automation automates creating and enabling the subject's baseline account the moment enrollment completes. However, the broader account lifecycle is owned elsewhere, since Account Lifecycle and Identity Data Quality owns ongoing data-quality and deprovisioning hygiene, Identities and Entitlements Lifecycle owns entitlement management, and Access Reviews owns recertification.
+- **IA-12(5) (full):** Address Confirmation delivers a registration code or notice of proofing to each subject's address of record through an out-of-band channel, which is the whole of that enhancement.
 
 **Deployment Type:**
 
@@ -152,6 +153,26 @@ A change in status is one of the conditions Re-Proofing Triggers defines, since 
 **Time Estimation:** Short-term (1–3 months)
 
 **Supplemental Guidance:** This activity is rated Level 1 (Mandatory) rather than Level 2 because sustained assurance is treated as inseparable from the initial proofing decision this outcome is rated High for. Downgrade it to Level 2 if a specific program's AO accepts static, one-time proofing without periodic re-verification. This activity defines trigger conditions only. When a trigger fires, re-proofing is executed by re-running Identity Assurance Level Determination, Sponsor/Nomination and Identity Verification, and Binding to Authoritative Source rather than through a separate execution activity.
+
+#### ID-1.1.7: Address Confirmation
+
+**Description:** Confirm each subject's address of record by delivering a registration code or notice of proofing to that address through a channel separate from the proofing session, and document the confirmation channels and code validity period in the AMP.
+
+**Control Type:** Process
+
+**Cross-Cutting Discipline:** None
+
+**Maturity Model:** Level 1 (Mandatory, required for ATO)
+
+**ConMon Activity:** Periodic (Event-Driven)
+
+**Level of Effort:** Low
+
+**Cost:** One-Time: Low; Recurring: Low
+
+**Time Estimation:** Short-term (1–3 months)
+
+**Supplemental Guidance:** This activity carries the outcome's IA-12(5) (full) mapping. For remote proofing, the subject must return the registration code before enrollment completes, which proves control of the address the evidence names. For in-person proofing, a notice of proofing sent to the address of record serves instead, since it alerts the real owner of an identity that someone enrolled under it. The address of record comes from the authoritative source Binding to Authoritative Source anchors, never from contact details the subject supplies during the same session.
 
 ### ID-1.2: External PKI Trust and Sponsorship
 
@@ -1255,7 +1276,7 @@ It is event-driven because the banner text is revised only when policy or legal 
 
 ### ID-2.2: Credential Management
 
-**Description:** Credential Management owns the physical lifecycle of the phishing-resistant authenticators that User Authentication Controls selects. It issues PIV, CAC, and derived credentials to identities already proofed and bound upstream, renews and re-keys them before expiration, and revokes them the moment a subject separates, loses a card, or is compromised. It also stands up the internal revocation infrastructure, performs the certificate-path and revocation-status checking that keeps every active credential trustworthy at authentication time, and defines fallback procedures for when that infrastructure or the connectivity to it is unavailable. Where User Authentication Controls decides which authenticators the program accepts, this outcome puts them in subjects' hands and keeps their validity current for their working life.
+**Description:** Credential Management owns the physical lifecycle of the phishing-resistant authenticators that User Authentication Controls selects. It issues PIV, CAC, and derived credentials to identities already proofed and bound upstream, along with the National Security Systems PKI hardware tokens that SECRET and higher networks require, renews and re-keys them before expiration, and revokes them the moment a subject separates, loses a card, or is compromised. It also stands up the internal revocation infrastructure, performs the certificate-path and revocation-status checking that keeps every active credential trustworthy at authentication time, and defines fallback procedures for when that infrastructure or the connectivity to it is unavailable. Where User Authentication Controls decides which authenticators the program accepts, this outcome puts them in subjects' hands and keeps their validity current for their working life.
 
 **NIST Control Mapping:**
 
@@ -1357,6 +1378,28 @@ It is especially relevant to Air-Gapped/Isolated and intermittently connected de
 **Time Estimation:** Medium-term (3–6 months)
 
 **Supplemental Guidance:** This activity operates the internal-issuer side of the outcome's IA-5(2) (partial) mapping. It mirrors External Credential Validation and Revocation Checking (External PKI Trust and Sponsorship) on the internal trust anchor. Where that activity checks externally issued credentials against external revocation infrastructure, this one checks internally issued PIV/CAC against the program's own. It consumes the revocation state produced by Credential Revocation and Renewal, so a credential revoked there stops authenticating on the next status check.
+
+#### ID-2.2.5: National Security Systems PKI Hardware Token Management
+
+**Description:** Coordinate the issuance, PIN reset, renewal, and revocation of National Security Systems (NSS) PKI hardware tokens, such as SIPRNet tokens, for every user of a SECRET or higher network through the NSS PKI registration authority process CNSSI 1300 governs, and document the token sponsorship and return procedures in the AMP.
+
+**Control Type:** Technical
+
+**Cross-Cutting Discipline:** None
+
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+
+**ConMon Activity:** Periodic (Event-Driven)
+
+**Level of Effort:** Moderate
+
+**Cost:** One-Time: Moderate; Recurring: Moderate
+
+**Time Estimation:** Medium-term (3–6 months)
+
+**Supplemental Guidance:** This activity supports the outcome's IA-5 (partial) mapping by extending its person-entity PKI-credential slice to the classified networks PIV and CAC do not reach. The NSS PKI is a separate hierarchy with its own root, so a SIPRNet token is not a PIV credential, and PIV/CAC Credential Issuance does not cover it. The program rarely runs the NSS PKI itself. Instead, it sponsors each user to the registration authority or trusted agent that issues tokens, and it owns the local procedures that keep those tokens accounted for. Revocation follows the same recorded-termination signal Credential Revocation and Renewal acts on, and a lost or unreturned token is reported to the issuing authority the same day.
+
+It is Level 2 because only programs with users on NSS networks need it. For any program whose users work on SECRET or higher networks, the activity is mandatory.
 
 ### ID-2.3: Single Sign on (SSO)
 
@@ -1644,6 +1687,7 @@ It is Level 1 where its two siblings are Level 2 because it is conditionally man
 - **IA-10 (full):** the only claim of the control in the framework, carried by Step-Up Re-Authentication Triggers, which requires a subject to re-prove at a stronger authenticator under the risk circumstances the session scoring defines, the enhancement-free base control's whole obligation.
 - **AC-11 (full), AC-11(1) (full):** Both are carried by Device Lock, and no other outcome in the framework claims either. It locks the device after a defined period of inactivity or on the user's request, retains the lock until the user re-authenticates, and conceals what was on the display while locked.
 - **AC-10 (full):** the only claim of the control in the framework, carried by Concurrent Session Limits, which limits the number of concurrent sessions per account and account type.
+- **AC-2(5) (partial):** Session and Token Lifetime Policy sets the idle timeout that logs a user out of direct platform and SSO sessions after the defined period of inactivity. It is partial because the enhancement also expects users to log out themselves before an expected absence, and that obligation belongs in the rules Rules of Behavior and Acceptable Use Policy (Governance) publishes.
 - **Declined:** None of SC-23's enhancements describes this outcome's scope more precisely than the base does, so none is claimed. SC-23(1) covers invalidation of session identifiers at logout, SC-23(3) covers session-identifier uniqueness and randomness, and SC-23(5) covers the certificate authorities permitted to verify session establishment.
 
 **Deployment Type:**
@@ -1772,6 +1816,8 @@ Coverage is bounded by which applications support the signalling protocol, and t
 The lifetimes defined here govern the SSO sessions that the Single Sign on (SSO) outcome's SSO Planning and SSO Configuration establish, as well as direct platform sessions, rather than being duplicated per activity. Those activities bound how far a single session is shared, but they defer its lifetime and replay resistance to this activity.
 
 The lifetimes set here are also the compensating position wherever Token Binding and Proof-of-Possession cannot be applied, since an unbound token's exposure window is the only remaining variable.
+
+This activity also carries the outcome's AC-2(5) (partial) mapping, since the idle timeout it defines is the inactivity logout that enhancement requires.
 
 #### ID-2.6.6: Token Binding and Proof-of-Possession
 
@@ -2729,6 +2775,7 @@ flowchart TB
 - **AC-3(7) (partial):** This claim is cited rather than the bare AC-3 base because this outcome implements precisely a role-based access control policy for elevated access, namely the platform-defined and custom privileged roles together with the group-based baseline that binds them to resources. It is partial because those elevated roles are only half of that RBAC policy, since Non-Privileged Access Control (User Identity Protection) governs the non-privileged roles. The two outcomes are tracked jointly to satisfy the control.
 - **AC-6(5) (full):** defining the privileged role set and constraining, through the GBAC baseline, which roles may hold elevated capability is exactly the restriction of privileged accounts to organization-defined roles that the enhancement calls for. Reducing standing privilege by granting those roles only on demand is a separate matter handled under AC-2(6) by Just in Time Access, outside the scope of this enhancement.
 - **AC-2(7) (partial):** cited for the enhancement's first clause, establishing and administering privileged user accounts in accordance with a role-based access scheme, which is exactly what the platform-defined and custom privileged roles and the group-based baseline constitute. The remaining clauses are held elsewhere and tracked jointly with this outcome, with Access Reviews owning the monitoring of privileged role assignments and the revocation of assignments no longer appropriate, and the Operate pillar's Identity Change Tracking owning the as-they-occur monitoring of changes to roles and attributes.
+- **AC-6(10) (partial):** Privileged functions are reachable only through the privileged roles and groups this outcome defines, so a non-privileged account holds no path to execute them at the identity platform or the resources it administers. It is partial because enforcement on each host's operating system comes from the hardened golden images Secure Compute Baselines (Device and Infrastructure) maintains.
 
 **Deployment Type:**
 
@@ -2799,7 +2846,7 @@ flowchart TB
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This baseline binds privileged roles to resources through groups and carries the group-membership half of the outcome's AC-3(7) (partial) mapping. Together with the platform-defined and custom role definitions, it constrains which roles may hold elevated capability, which is the core of the outcome's AC-6(5) (full) restriction of privileged accounts to organization-defined roles. The privileged groups defined here are the same units Just in Time Access activates on demand and Entitlement Management (Identities and Entitlements Lifecycle) assembles into assignable access packages, rather than a separate scheme.
+**Supplemental Guidance:** This baseline binds privileged roles to resources through groups and carries the group-membership half of the outcome's AC-3(7) (partial) mapping. Together with the platform-defined and custom role definitions, it constrains which roles may hold elevated capability, which is the core of the outcome's AC-6(5) (full) restriction of privileged accounts to organization-defined roles. The privileged groups defined here are the same units Just in Time Access activates on demand and Entitlement Management (Identities and Entitlements Lifecycle) assembles into assignable access packages, rather than a separate scheme. This activity also carries the outcome's AC-6(10) (partial) mapping, since an account outside the privileged groups it defines has no role that grants a privileged function.
 
 ### ID-4.2: Privileged Access Workstations and Administrative Tiering
 
@@ -3039,6 +3086,7 @@ It operates on the privileged role model defined by Privileged Access Control, w
 - **AC-3(2) (partial):** Two-Person Integrity for Designated Privileged Actions gates dual authorization for the designated privileged actions at the broker. This is a further slice alongside AI Agent Identities, OT and Safety-Critical AI Governance, and Agentic Tool-Call/Action Output Validation, which hold it for agent and safety-critical actions. The slices are disjoint by actor and tracked together.
 - **AU-14 (partial):** Privileged Session Recording and Monitoring provides and implements the capability to record and log the content of a privileged session, which is the base control's obligation. It is partial because it reaches only the internal privileged-administrator session population this outcome brokers. This domain records two other session populations, namely the OT maintenance sessions Maintenance Session Monitoring and Recording captures and the vendor engagements Vendor Support Access Monitoring and Audit Logging captures. Both draw on the audit-logging controls the Operate pillar's Host and Endpoint Logging holds rather than citing this control. The general user population on classified endpoints is held by the Detection domain's User Activity Monitoring, and the two are tracked together. Clause b, developing and using session auditing in consultation with legal counsel, is satisfied through the AMP and the program's governance content rather than by a technical activity here.
 - **AU-14(3) (partial):** cited alongside the base control per the preference for the more precise enhancement, for the capability an authorized reviewer has to watch a privileged session in progress and end it. It is partial on the same session-population basis as AU-14.
+- **AC-17(4) (partial):** Privileged Session Recording and Monitoring records the commands issued in every brokered session, which gives privileged access arriving over remote access the assessable evidence the enhancement requires. The AMP records the needs that justify such access and their rationale. It is partial because Secure Remote Access (Network and Environment) holds the network-path side, namely the remote connection that delivers the administrator to the broker.
 - **Declined:** AC-6(3) is not claimed here. Privileged Access Workstation Deployment and Hardening (Privileged Access Workstations and Administrative Tiering) holds it partial for restricting the origin device from which privileged commands may be issued. The broker, by contrast, mediates a session that has already left an authorized origin rather than deciding which origins are authorized. AC-17(3) is held partial by Private Remote Access (Secure Remote Access, Network and Environment) for routing remote access through a managed access control point. This broker sits inside the boundary on an internal administrative path rather than on the remote-access path that outcome owns. AC-2(6) is likewise not reopened, because what a checkout releases is a credential for a fixed period rather than a privilege change applied to a standing account. That distinction keeps Just in Time Access, OT/Legacy Scheduled Maintenance-Window Access, and Permissions Management the three claimants of that enhancement.
 
 **Deployment Type:**
@@ -3118,6 +3166,8 @@ It is Level 2 because the mandatory obligation is met by vaulting and checkout, 
 **Time Estimation:** Medium-term (3–6 months)
 
 **Supplemental Guidance:** This activity carries the outcome's AU-14 (partial) mapping for the record-and-log capability and its AU-14(3) (partial) mapping for the real-time viewing and intervention capability. It closes the accountability gap a shared account leaves even after vaulting and brokering. The checkout says who held the credential, and the recording says what they did with it, which for an appliance or hypervisor account with no meaningful internal authorization model is the only fine-grained record available. Retention and tamper-resistance of the recordings are not built here, since they draw instead on Log Retention Strategy and Audit Log Integrity Protection (SIEM Platform, Detect) as the Operate pillar owns them. It is the privileged-administrator counterpart to Maintenance Session Monitoring and Recording (OT/Legacy Scheduled Maintenance-Window Access) and Vendor Support Access Monitoring and Audit Logging (Access Process for Third-Party Support), and the three cover disjoint session populations with the same compensating logic.
+
+This activity also carries the outcome's AC-17(4) (partial) mapping, since its recordings are the assessable evidence for privileged commands issued over remote access. Record the needs that justify remote privileged access, and the rationale for each, in the AMP so they carry into the security plan.
 
 No Automate tag applies, for the reason those two activities record. A session recorder captures what happened for a person to read afterward, which is the opposite of a gate deciding in that person's place.
 

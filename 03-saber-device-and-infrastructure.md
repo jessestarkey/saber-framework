@@ -1407,7 +1407,7 @@ Configuration Policy Orchestration is where the static baselines that Baseline C
 
 ### DI-4.1: Device Compliance
 
-**Description:** Device Compliance manages the configuration compliance of the program's managed end-user devices, namely laptops, desktops, and mobile devices, through a unified endpoint management platform. It turns the end-user-device baselines that Baseline Configuration Standards defines and Secure Resource Provisioning applies into a continuously verified device posture. Determine and record whether personally-owned devices may connect to program systems at all, stand up the UEM/MDM platform and enroll every managed device under it, define what a compliant device is, scan enrolled devices against that definition, and remediate the ones that fall out of compliance. As the end-user-device arm of ongoing configuration enforcement, it covers the managed device fleet rather than the server, cloud, and platform-service configuration that later outcomes in this capability watch for drift.
+**Description:** Device Compliance manages the configuration compliance of the program's managed end-user devices, namely laptops, desktops, and mobile devices, through a unified endpoint management platform. It turns the end-user-device baselines that Baseline Configuration Standards defines and Secure Resource Provisioning applies into a continuously verified device posture. Determine and record whether personally-owned devices may connect to program systems at all, stand up the UEM/MDM platform and enroll every managed device under it, define what a compliant device is, scan enrolled devices against that definition, and remediate the ones that fall out of compliance, including issuing a dedicated travel configuration to devices bound for high-risk locations and checking them again on return. As the end-user-device arm of ongoing configuration enforcement, it covers the managed device fleet rather than the server, cloud, and platform-service configuration that later outcomes in this capability watch for drift.
 
 **NIST Control Mapping:**
 
@@ -1415,6 +1415,9 @@ Configuration Policy Orchestration is where the static baselines that Baseline C
 - **AC-19(5) (partial):** likewise held nowhere else in the framework, carried by Compliance Policy Definitions and Configuration Compliance Scanning. Their disk-encryption criterion and its continuous evaluation are the enhancement's full-device encryption requirement expressed as a compliance state, while the jailbreak and root-status criterion alongside it guards the platform integrity that encryption rests on. It is partial on the same two grounds as the base control.
 - **AC-20 (partial):** held nowhere else in the framework, carried by Personally-Owned Device (BYOD) Posture Determination, which establishes the terms on which any system outside the program's control may be used to access program systems. For most programs at the classification levels the SABER serves, that determination resolves to a documented prohibition rather than a set of permitted conditions. It is partial because the control's scope also covers organization-external systems the program does not own in any form, including partner and contractor infrastructure. Their authorization runs through the Identity domain's external-access content rather than through a device-posture determination. It is claimed here rather than in the Identity domain because the subject is which physical devices may be present on program systems, which is this outcome's fleet question. Enforcement of the resulting decision, however, is carried out by the Identity domain's conditional-access machinery and the Network and Environment domain's network-admission controls rather than redefined here.
 - **AC-20(3) (partial):** also held nowhere else, cited on the same activity but only for the narrower case where the AO permits non-organizationally-owned devices under restricted conditions. It is partial for AC-20's reason and because the enhancement is exercised at all only if the determination lands on a conditional allowance.
+- **AC-20(1) (partial):** carried by the same activity, since any exception the AO grants permits an external device only after its required controls are verified against the compliance policy and the approval is retained in the CMP. It is partial for AC-20's reason and because, like AC-20(3), it is exercised only when the determination permits an external device at all.
+- **AC-20(2) (partial):** also carried by Personally-Owned Device (BYOD) Posture Determination, whose record states whether program-controlled portable storage may be used on any external system, and for most programs states that it may not. It is partial because keeping program media off external systems in practice also depends on the media-handling rules users accept through the Governance domain's Rules of Behavior and Acceptable Use Policy.
+- **CM-2(7) (partial):** held nowhere else in the framework, carried by High-Risk Travel Device Configuration. That activity issues dedicated, minimal configurations to managed laptops and mobile devices traveling to high-risk locations and inspects or reimages them before they reconnect on return. It is partial because deciding which locations count as high risk, and briefing the traveler, belongs to the PSO rather than to device management.
 - **CM-6(1) (partial):** cited rather than the CM-6 base control because the UEM platform automatically applies, manages, and verifies configuration settings on managed end-user devices. That is the automated triad the enhancement names, which the base does not capture as precisely. It is marked partial because this is the Device/Workstation share of a program-wide CM-6(1) obligation. That share is an independent claim scoped to managed end-user devices via UEM, deliberately not tracked jointly with the server, cloud, and platform-service configuration-drift outcomes later in this capability. Those outcomes carry their own asset classes' ongoing configuration monitoring. It is also distinct from Secure Resource Provisioning's CM-6(1) (partial) claim, which covers only the provisioning-time application dimension for compute, storage, and platform-service resources, a different asset class and a narrower dimension.
 - **CM-6(2) (partial):** cited at the enhancement level for the Compliance Remediation activity's automated response to non-compliant devices, since responding to a device's drifted or unauthorized configuration is precisely CM-6(2)'s scope, more so than the CM-6 base.
 - **Declined:** SC-28(1) is deliberately not reopened for the same device encryption, since the Data domain's Default Data at Rest Encryption holds the volume and disk tier. What is claimed here is the mobile-device-specific requirement and its verification rather than the cryptography beneath it.
@@ -1449,7 +1452,7 @@ Configuration Policy Orchestration is where the static baselines that Baseline C
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's AC-20 (partial) mapping and, where the determination lands on a conditional allowance, its AC-20(3) (partial) mapping.
+**Supplemental Guidance:** This activity carries the outcome's AC-20 (partial) mapping and, where the determination lands on a conditional allowance, its AC-20(3) (partial) mapping. It also carries the outcome's AC-20(1) (partial) and AC-20(2) (partial) mappings, since any exception permits an external device only after its controls are verified, and the same record states whether program-controlled portable storage may be used on external systems at all.
 
 Its purpose is to force the determination to be made and recorded rather than to assume an answer. For the classified and program-controlled environments this framework is written for, the answer is almost always that personally-owned devices are prohibited from connecting to program systems and networks outright. However, a prohibition that exists only as an unwritten assumption is one nobody can be held to and that cannot be assessed against. It also quietly erodes the first time an unclassified collaboration tool is stood up and someone asks whether a phone can reach it.
 
@@ -1554,6 +1557,28 @@ It carries the verification half of the outcome's AC-19(5) (partial) mapping as 
 It also carries the enforcement half of the outcome's AC-19 (partial) mapping alongside Unified Endpoint Management. Quarantining or blocking a device that cannot be brought back into compliance is the condition on a mobile device's connection that the control requires be applied rather than merely stated.
 
 It is tagged Automate because the UEM platform drives remediation and conditional-access enforcement rather than manual intervention, acting on the non-compliant devices Configuration Compliance Scanning flags. The conditional-access blocking it invokes is enforced through the Identity domain's machinery rather than redefined here. The remediation thresholds and the actions taken at each are the policy decision documented in the CMP.
+
+#### DI-4.1.6: High-Risk Travel Device Configuration
+
+**Description:** Issue managed laptops and mobile devices traveling to locations the PSO designates as high risk with a dedicated, minimal travel configuration, inspect or reimage each device before it reconnects to program systems on return, and document the travel configuration and return procedure in the CMP.
+
+**Control Type:** Process
+
+**Cross-Cutting Discipline:** None
+
+**Maturity Model:** Level 1 (Mandatory, required for ATO)
+
+**ConMon Activity:** Periodic (Event-Driven)
+
+**Level of Effort:** Low
+
+**Cost:** One-Time: Low; Recurring: Low
+
+**Time Estimation:** Short-term (1–3 months)
+
+**Supplemental Guidance:** This activity carries the outcome's CM-2(7) (partial) mapping. A device that travels to a high-risk location should be assumed exposed to inspection, imaging, or tampering while it is out of the program's control. Thus, it leaves with only the data and applications the trip requires and comes back to a fresh image rather than to the network it left.
+
+In practice, most programs meet this with a pool of loaner devices built from the standard end-user baseline and then stripped further for travel. Reimaging a loaner is cheaper than forensically clearing a primary device. The list of high-risk locations and the traveler's briefing come from the PSO, while this activity supplies the device configuration and the return check those decisions call for. It is event-driven because it runs once per trip rather than on a fixed cadence.
 
 ### DI-4.2: Policy Service Restrictions
 
@@ -2293,6 +2318,7 @@ Endpoint Security is the active defense layer that runs on the device itself. Wh
 - **MP-7 (partial):** Device Control's restriction on the use of removable and portable storage media is this control's media-use concern. It is cited at the base because MP-7 has no SP 800-53 Rev 5 enhancement that more precisely describes endpoint device control, and partial for the logical, EPP-enforced slice rather than program-wide media handling.
 - **SC-41 (partial):** Device Control's logical disabling and restriction of peripheral device classes and I/O ports, such as USB, Bluetooth, and other portable I/O, is this control's port-and-I/O-device-access concern. It is likewise cited at the base for want of a more precise Rev 5 enhancement, and partial because it covers the EPP-enforced slice rather than physical port removal.
 - **CM-11 (full):** the only claim of the control in the framework, carried by Application Control, whose allowlisting is the enforcement method that keeps users from installing software outside the approved set. The policy users are held to is stated in the Governance domain's Rules of Behavior and Acceptable Use Policy, and the allowlist's own block-and-alert record is how compliance is monitored.
+- **SC-18 (partial):** held nowhere else in the framework, carried by Application Control together with Attack Surface Reduction. The allowlist defines which scripts and other mobile code may run and authorizes and monitors their use, while the attack-surface-reduction rules block the macro and obfuscated-script vectors the policy deems unacceptable. It is partial because enforcement covers the agentable endpoint and compute fleet only, while mobile code the program's own applications serve to users falls under the Application domain's secure development content.
 - **SC-15 (full):** the only claim of the control in the framework, carried by Collaborative Computing Device Control, which prohibits remote activation of cameras, microphones, and similar devices and indicates to users when they are in use.
 - **Declined:** the CM-7 base and CM-7(1) are not claimed here. The baseline-definition and periodic-review dimensions of least functionality remain with Secure Compute Baselines, Secure Platform Services and Application Baselines, and Unapproved Service Usage Monitoring and Alerting, while this outcome holds only the runtime enforcement mechanisms.
 
@@ -2330,6 +2356,8 @@ Endpoint Security is the active defense layer that runs on the device itself. Wh
 **Supplemental Guidance:** This activity carries the outcome's CM-7(2) (partial) mapping, since rule-based blocking of high-risk execution vectors is program-execution prevention in accordance with rules of authorized and unauthorized behavior. It is cited at the enhancement level because CM-7(2) describes it more precisely than the CM-7 base.
 
 With Application Control's CM-7(5) allowlisting, it fulfills the runtime program-execution-prevention forward reference Secure Compute Baselines defers here. It is not tagged Automate because it is ongoing on-device preventive enforcement rather than a pipeline-integrated gate that replaces a manual review step, and it complements the behavioral malicious-code protection the sibling Malicious Code Protection outcome provides without independently claiming SI-3.
+
+This activity also carries part of the outcome's SC-18 (partial) mapping, since blocking macro-launched and obfuscated scripts is how the program stops mobile code it has judged unacceptable.
 
 #### DI-5.1.2: Device Control
 
@@ -2374,6 +2402,8 @@ Both are cited at the base because neither control has an enhancement in SP 800-
 **Supplemental Guidance:** This activity carries the outcome's CM-7(5) (partial) mapping, cited at the enhancement level rather than the CM-7 base, because enforcing a deny-by-default, permit-by-exception software allowlist is exactly CM-7(5)'s authorized-software, allow-by-exception method.
 
 With Attack Surface Reduction's CM-7(2) rule-based prevention, it is the other half of the runtime program-execution-prevention and software-allowlisting forward reference that Secure Compute Baselines defers to this outcome.
+
+This activity also carries the outcome's SC-18 (partial) mapping. Scripts are mobile code, so an allowlist that names which scripts may run is the program's definition of acceptable mobile code, and its block-and-alert record is how that code's use is monitored.
 
 It is marked partial because the allowlist is enforced on the agentable endpoint and compute fleet, with the non-agentable OT and legacy asset class excluded, and the allowlist contents and exception process are documented in the CMP.
 
@@ -2660,8 +2690,9 @@ This is why Host Firewalls cites SC-7 where the sibling Malicious Code Protectio
 - **SI-4(7) (partial):** carried by EDR Blocking/Enforcement Mode for the sensor's automatic kill, quarantine, or block of a detected malicious process.
 - **SI-4(24) (partial):** shared as distinct slices by Custom File Indicators and Custom Network Indicators for the file-based and network-based custom IOCs deployed to the EDR platform.
 - **SI-7(1) (partial):** carried by Endpoint File Integrity Monitoring for detecting unauthorized changes to critical system files.
+- **SI-7(7) (partial):** held nowhere else in the framework, carried by the same activity, whose unauthorized-change alerts are routed into the program's incident response capability rather than left in a standalone console. It is partial because the incident handling those alerts feed belongs to the Response domain's Automated Incident Creation and Enrichment rather than to this outcome.
 - **SI-7(9) (partial):** carried by Boot Integrity and Device Health Attestation for the measured-boot and TPM-backed verification of the device's boot integrity.
-- **SI-7(10) (partial):** carried by the same activity for the secure-boot protection of boot firmware. All three SI-7 enhancements are kept distinct from Host Hardening and Integrity Protection's Tamper Protection, which claims the SI-7 base for the security agent's own runtime self-protection.
+- **SI-7(10) (partial):** carried by the same activity for the secure-boot protection of boot firmware. All four SI-7 enhancements are kept distinct from Host Hardening and Integrity Protection's Tamper Protection, which claims the SI-7 base for the security agent's own runtime self-protection.
 - **Declined:** Unmanaged/Rogue Device Discovery deliberately carries no independent citation. Its EDR-based detection of unenrolled devices is a coverage-gap signal that feeds Asset Management's existing joint CM-8(3) discovery process and the Network and Environment domain's NAC quarantine action rather than re-claiming either control. This is consistent with how other supporting activities in this domain contribute without an independent mapping.
 
 **Deployment Type:**
@@ -2727,6 +2758,8 @@ It fulfills the forward reference that Risk-Based Prioritization Criteria (Vulne
 It is scoped to detecting unauthorized or unexpected changes as a security-monitoring function. It deliberately does not re-claim the governed IT change-management process that Asset Lifecycle Change Control (Asset Lifecycle) owns under CM-3, since FIM surfaces changes that fall outside that authorized process rather than administering the process itself.
 
 Its SI-7(1) enhancement claim is also distinct from Host Hardening and Integrity Protection's Tamper Protection, which claims the SI-7 base for the EPP/EDR agent's own runtime self-protection, whereas this activity checks the integrity of the host's broader file, directory, and registry surface. It is not tagged Automate because, like the outcome's other ongoing on-device runtime monitoring, it is continuous detection rather than a pipeline-integrated gate that replaces a manual review step.
+
+This activity also carries the outcome's SI-7(7) (partial) mapping. Each unauthorized change it detects is forwarded as an event into the Response domain's Automated Incident Creation and Enrichment, so an integrity violation opens an incident rather than waiting in the FIM console for someone to notice it.
 
 #### DI-5.4.3: Advanced Threat Hunting
 

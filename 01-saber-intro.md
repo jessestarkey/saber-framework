@@ -483,18 +483,21 @@ The SABER is grounded in, and aligned with, the following standards, frameworks,
 - **NIST SP 800-37 Rev 2**: Risk Management Framework for Information Systems and Organizations. This is the RMF itself, whose Select and Implement steps frame the Relationship to RMF section and the Design step the SABER supplies between them.
 - **DoDI 8510.01**: Risk Management Framework for DoD Systems, the authorization framework for DoD systems outside the special access and intelligence communities, including those hosted at IL5 and IL6.
 - **DoD Cloud Computing SRG**: the DoD Cloud Computing Security Requirements Guide, which defines the cloud impact levels, IL5 and IL6 among them, and the additional requirements a cloud-hosted DoD system carries at each.
+- **DoD Secure Cloud Computing Architecture (SCCA)**: the DoD reference architecture for connecting cloud enclaves through a boundary cloud access point, which the Network and Environment domain's Authorized Cloud Access Point Integration is written to.
 - **JSIG**: the Joint Special Access Program (SAP) Implementation Guide, the authorization framework for special access programs. It is written against NIST SP 800-53 Revision 4, while the SABER cites Revision 5 (the Scope section).
 - **ICD 503**: Intelligence Community Directive 503, the authorization framework for intelligence community information systems.
 - **FIPS 199**: Standards for Security Categorization of Federal Information and Information Systems, which defines the Low, Moderate, and High impact levels used by the Security Impact field and the **security categorization** outcome.
 - **NIST SP 800-60**: Guide for Mapping Types of Information and Information Systems to Security Categories, the information type catalog the CCSD draws its provisional impact levels from.
 - **CNSSI 1253**: Committee on National Security Systems Instruction 1253, the categorization and control baseline standard for national security systems, which complements FIPS 199.
 - **NIST SP 800-171**: Protecting Controlled Unclassified Information in Nonfederal Systems and Organizations, the requirement set the Governance domain's contract security requirements flow down to suppliers handling CUI.
+- **DFARS 252.204-7012**: Safeguarding Covered Defense Information and Cyber Incident Reporting, the contract clause that binds DoD contractors to NIST SP 800-171 and that the Governance domain's CUI flow-down requirement applies.
 
 **Controls and assessment**
 
 - **NIST SP 800-53 Rev 5**: Security and Privacy Controls for Information Systems and Organizations, Revision 5, the control catalog underlying the Control Mapping Methodology.
 - **NIST SP 800-53B**: Control Baselines for Information Systems and Organizations, whose Moderate baseline is the reference the Maturity Model field is calibrated against.
 - **NIST SP 800-53A**: Assessing Security and Privacy Controls in Information Systems and Organizations. Its examine, interview, and test methods inform the Risk domain's Security Assessment Plan and Security Assessment Report (SAR) and the Compliance domain's Control Assessment Scheduling and Annual Security Review.
+- **NIST SP 800-84**: Guide to Test, Training, and Exercise Programs for IT Plans and Capabilities, which informs the graduated plan testing and exercises the Response and Recovery domains run for the IRP and the contingency plan.
 - **NIST CSF 2.0**: the NIST Cybersecurity Framework 2.0, with its Govern, Identify, Protect, Detect, Respond, and Recover core functions. The Operate pillar's Detection, Response, and Recovery domains mirror three of the six, the Governance domain corresponds to the Govern function CSF 2.0 added, and the relationship between the SABER and POMAV is itself modeled on the relationship between CSF and its core functions.
 - **OSCAL**: the Open Security Controls Assessment Language, NIST's machine-readable format for ATO artifacts, which underlies the framework's doc-as-code and GRC engineering automation.
 
@@ -511,6 +514,8 @@ The SABER is grounded in, and aligned with, the following standards, frameworks,
 
 - **DoW Zero Trust Strategy and Reference Architecture**: the DoW-wide zero trust adoption strategy that the Protect pillar, Zero Trust Protections, is aligned with.
 - **NIST SP 800-63**: Digital Identity Guidelines, whose identity, authenticator, and federation assurance levels the Identity domain's proofing and authentication outcomes are written to.
+- **NIST SP 800-157**: Guidelines for Derived Personal Identity Verification (PIV) Credentials, which the Identity domain's credential issuance follows for derived credentials on mobile devices.
+- **CNSSI 1300**: the certificate policy for the National Security Systems Public Key Infrastructure, which governs the NSS PKI hardware tokens the Identity domain issues to users of SECRET and higher networks.
 - **DISA STIGs and SRGs**: the Security Technical Implementation Guides and Security Requirements Guides that serve as the configuration hardening basis for the Protect pillar's baselines, checklists, and drift monitoring. They also include the Application Security and Development STIG the Application domain assesses against.
 - **DoW Enterprise DevSecOps Reference Design**: DoW's reference architecture for secure software delivery pipelines, which informs the continuous integration, continuous delivery, and CtF capabilities of the Application and Artificial Intelligence domains.
 - **NIST SP 800-218**: the Secure Software Development Framework (SSDF), NIST's set of secure software development practices, which informs the Application domain's planning, development, build, and delivery capabilities.
@@ -522,6 +527,7 @@ The SABER is grounded in, and aligned with, the following standards, frameworks,
 
 - **FIPS 140-3**: Security Requirements for Cryptographic Modules, the module validation standard the Data domain's approved cryptographic module baseline selects against.
 - **CNSSP 15**: the national policy on using public standards to protect national security systems, which sets the NSA-approved algorithms and key sizes that classified data requires beyond FIPS 140-3 validation.
+- **NSA CSfC Capability Packages**: the Commercial Solutions for Classified (CSfC) capability packages, the published designs a layered commercial solution must follow to protect classified data, as the Data domain's NSA-approved cryptography requirement allows.
 
 **Domain-specific**
 

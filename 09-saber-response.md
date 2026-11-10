@@ -584,6 +584,7 @@ What may be shared with an uncleared or non-program correlation partner is a cla
 
 - **IR-7 (full):** the only claim of the base control in the framework, for the incident response support resource the designated provider is. That provider is integral to the program's incident response capability and offers advice and assistance in handling and reporting incidents that the program's own team does not hold on its own.
 - **IR-7(2) (partial):** the direct cooperative relationship with an external provider of system protection capability, alongside the security contact record the sibling Security Contact Information maintains. The agreement here is the relationship and the contact record is how the provider reaches it, and the two are tracked together.
+- **IR-7(1) (partial):** the automated push and pull of the provider's advisories and assistance into the program's own incident tracking, which makes the support resource claimed under IR-7 available to responders without a person relaying it. It is partial because it serves the response team rather than the system's general user population, whose help resource is left to the domain's Incident Response Plan (IRP) outcome.
 - **Declined:** IR-6 and IR-6(3) are held by the sibling Incident Reporting and External Communications, whose reporting workflow carries reports to the provider among its destinations, and IR-4(8)'s correlation across external organizations is held there too. SI-4's monitoring slices stay with the Detection domain and the boundary security stack, whose telemetry this outcome delivers rather than produces.
 
 **Deployment Type:**
@@ -594,6 +595,7 @@ What may be shared with an uncleared or non-program correlation partner is a cla
 
 - **Security Information and Event Management (SIEM) Platform, Network Telemetry/Monitoring Platform:** the sources whose telemetry the provider receives under the agreement.
 - **Intrusion Detection/Prevention System (IDPS):** the sensors the provider may require at the program's boundary, including those in a cloud enclave's boundary security stack.
+- **Serverless/Platform Service:** the incident tracking and notification service that Automated Provider Advisory and Assistance Access binds to the provider's advisory feed and ticketing interface, cited on the strength of that activity alone.
 
 **Security Impact:** High, since the designated provider supplies external monitoring, threat intelligence, and directed response that the program's own team is not built to duplicate. A system with no provider, or with an alignment whose division of responsibilities was never written down, is defended on the assumption of coverage it does not have.
 
@@ -656,6 +658,26 @@ What may be shared with an uncleared or non-program correlation partner is a cla
 **Time Estimation:** Short-term (1–3 months)
 
 **Supplemental Guidance:** Reporting to the provider is one destination of the sibling Incident Reporting and External Communications workflow rather than a second workflow. This activity adds the return path. Directives from the provider, such as a mandated configuration change or a block on an indicator, arrive with deadlines of their own and are tracked to closure like any other obligation. A directive the program cannot meet is raised with the provider and the AO rather than left open.
+
+#### RS-1.7.4: Automated Provider Advisory and Assistance Access
+
+**Description:** Integrate the provider's advisory feed and support ticketing interface with the program's incident tracking and notification service so that provider alerts land on the matching incident record automatically and responders can open and follow an assistance request from that record.
+
+**Control Type:** Technical
+
+**Cross-Cutting Discipline:** Automate
+
+**Maturity Model:** Level 1 (Mandatory, required for ATO)
+
+**ConMon Activity:** Continuous
+
+**Level of Effort:** Moderate
+
+**Cost:** One-Time: Moderate; Recurring: Low
+
+**Time Estimation:** Short-term (1–3 months)
+
+**Supplemental Guidance:** This activity also carries the outcome's IR-7(1) (partial) mapping. It qualifies as Automate because it removes the person who would otherwise copy a provider advisory into the incident record or relay a request for help by phone. Here, the integration covers both directions the enhancement describes, namely advisories pushed to the responders and assistance the responders pull from the provider. The sibling Provider Incident Reporting and Directive Handling activity still owns tracking each directive to closure, while this one makes sure the directive and the provider's help reach the record without delay. In an isolated enclave the feed crosses by the same approved path the telemetry uses, so the integration may be a scheduled transfer rather than a live connection.
 
 ## RS-2: Incident Detection, Analysis, and Investigation
 
