@@ -8,14 +8,14 @@
 >
 > 12 activities across four capabilities (`CO-1.1`, `CO-2.2`, `CO-2.3`, `CO-3`) route into this compendium. Three of them, `CO-2.2`, `CO-2.3`, and `CO-3.2`, have no other narrative home in this framework's inventory. Only their live outputs are tracked elsewhere, namely a dated calendar, a determination record, and an intake record. Therefore, this template gives the decide-once content that produces those outputs its governing-plan home. The template groups the narrative content into **5 thematic sections**. Nine items are dated schedules, populated registers, or completed reports, which belong in an **appendix** rather than the narrative body, and every section in this compendium produces at least one of them.
 >
-> **What this document is, and is not:**
-> - **Not the Continuous Monitoring Plan (ConMon).** `CO-2.1` is independently grounded in `CA-1`, following the same `-1`-family pattern as the AMP (`AC-1`) and the CMP (`CM-1`). It is a real, separate governing plan, not part of this compendium.
-> - **Not the Privacy Impact Assessment (PIA).** The framework's own rule-1 list explicitly names `CO-4.2` among the RMF artifacts that stay separate no matter what.
-> - **Not the Privacy Program Charter and Policy.** As noted above, it is its own standalone plan, and this compendium never restates its content.
-> - **Not the Security Assessment Plan, SAR, or RAR.** These are RMF-named package artifacts the Risk focus area owns. This plan's Sections 2 and 3 state the scheduling and scope *methodology* those artifacts are built against, but they don't restate the artifacts themselves.
-> - **Not the Security Implementation Plan.** This plan states the determination itself, such as the assessor-independence criteria and the audit charter's scope. It does not name the specific GRC platform or audit-management tool that implements it.
-> - **Not the SSP.** The SSP's Compliance focus area outcome narratives point here for specifics instead of restating them.
-> - **Not the SCTM.** No control-by-control classification (System-Specific/Hybrid/Inherited) belongs here, since that is the SCTM's own field (`GV-5.9.1`).
+> **How this document relates to others:**
+> - **The Continuous Monitoring Plan (ConMon).** `CO-2.1` is independently grounded in `CA-1`, following the same `-1`-family pattern as the AMP (`AC-1`) and the CMP (`CM-1`). It is a separate governing plan outside this compendium.
+> - **The Privacy Impact Assessment (PIA).** The framework's own rule-1 list explicitly names `CO-4.2` among the RMF artifacts that stay separate no matter what.
+> - **The Privacy Program Charter and Policy.** As noted above, it is its own standalone plan, and this compendium never restates its content.
+> - **The Security Assessment Plan, SAR, and RAR.** These are RMF-named package artifacts the Risk focus area owns. This plan's Sections 2 and 3 state the scheduling and scope *methodology* those artifacts are built against, but they don't restate the artifacts themselves.
+> - **The Security Implementation Plan.** It selects the GRC platform or audit-management tool that implements this plan. This plan states the determination itself, such as the assessor-independence criteria and the audit charter's scope.
+> - **The SSP.** Its Compliance focus area outcome narratives point here for specifics, so keep them precise and in one place.
+> - **The SCTM.** It holds each control's System-Specific, Hybrid, or Inherited classification (`GV-5.9.1`), so don't repeat that classification here.
 >
 > **This document's own NIST Control Mapping:** none as a whole, since each section below carries its own independent citation. Sections 1 and 5 carry none, as explicitly declined in source. Section 2 cites `CA-2` partial, `CA-2(1)` full, `CA-2(3)` full, and `CA-7(1)` full. Section 3 cites `CA-2` partial, `CA-2(2)` full, and `CA-7(5)` full. Section 4 cites `PM-14` full.
 

@@ -4,11 +4,11 @@
 >
 > **Why this template isn't organized like the SABER outline.** 12 activities route into the KMP. Activities are the right unit for tracing NIST control coverage, but they are the wrong unit for a document a person reads. Instead, this template groups them into **5 thematic sections** by subject rather than by the SABER capability that produced them. Unlike the other plan templates, **there's no appendix here**, because every one of the 12 items is a genuine decision or procedure rather than a catalog or rule set a system merely consults. Every section still names the SABER activity IDs it traces to.
 >
-> **What this document is, and is not:**
-> - **Not the DMP.** The two form a pair that is disjoint by subject. The DMP governs what data exists and what handling each class requires, while this plan governs the algorithms, keys, certificates, and vaults that implement that protection. Thus, a mapping from classification to encryption *requirement* belongs in the DMP. The algorithm baseline, key ownership infrastructure, and certificate lifecycle that the requirement draws on belong here.
-> - **Not the Security Implementation Plan.** This plan states the determination itself, such as which algorithms are approved, what the key rotation cadence is, and which vault tier is selected. It does not name the specific HSM, vault product, or CA platform that implements it, since tool and product selection belongs in the Security Implementation Plan.
-> - **Not the SSP.** The SSP's Data focus area outcome narratives point here for specifics rather than restating them. This document is where those specifics live, so keep them precise and in one place.
-> - **Not the SCTM.** No control-by-control classification as System-Specific, Hybrid, or Inherited belongs here, because that is the SCTM's own field (`GV-5.9.1`).
+> **How this document relates to others:**
+> - **The DMP.** The two form a pair that is disjoint by subject. The DMP governs what data exists and what handling each class requires, while this plan governs the algorithms, keys, certificates, and vaults that implement that protection. Thus, a mapping from classification to encryption *requirement* belongs in the DMP. The algorithm baseline, key ownership infrastructure, and certificate lifecycle that the requirement draws on belong here.
+> - **The Security Implementation Plan.** It selects the HSM, vault product, or CA platform that implements this plan. This plan states the determination itself, such as which algorithms are approved, what the key rotation cadence is, and which vault tier is selected.
+> - **The SSP.** Its Data focus area outcome narratives point here for specifics, so keep them precise and in one place.
+> - **The SCTM.** It holds each control's System-Specific, Hybrid, or Inherited classification (`GV-5.9.1`), so don't repeat that classification here.
 >
 > **This document's own NIST Control Mapping:** `SC-1 (partial)` (`DA-3.13`). This plan operationalizes the cryptographic and key management slice of the system and communications protection policy-and-procedures requirement. It follows the same disjoint-by-layer split the AMP records for `AC-1`. Since `SC-1` has no control enhancements defined in SP 800-53 Rev 5, the base-control citation is already as specific as the catalog allows.
 

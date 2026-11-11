@@ -6,12 +6,12 @@
 >
 > 22 activities across two capabilities (`GV-1: Security Governance Structure`, `GV-2: Policy and Awareness`) route into this compendium. This template groups them by subject into **7 thematic sections**. Five of the seven sections' source outcomes also produce a log, register, or dashboard, which belongs in an **appendix** rather than the narrative body. This is the same reference-data split the AMP, CMP, and IRP templates use. The one exception is Section 2's Appointment Letter Register, which stays in the narrative body because it records who currently holds a role rather than logging events.
 >
-> **What this document is, and is not:**
-> - **Not a control-grounded plan.** Unlike the AMP/CMP/VPMP/KMP/DMP/ASP/AISP/IRP/CP, no single control names this document. Each section's content is required by its own control citation, as listed below. The compendium itself is an optional document-management convenience, not an RMF naming requirement.
-> - **Not the AI/ML Governance Charter.** That is a separate proposed compendium for a different audience, covering AI/ML governance determinations such as risk tiering, the Responsible AI policy, and the AI/ML Governance Review Board's own charter. It is built the same way as this one but kept as its own document.
-> - **Not the Supply Chain Risk Management Plan (SCRM).** SCRM is a real plan named in its own right, not a compendium ingredient.
-> - **Not the SSP.** The SSP's Governance focus area outcome narratives point here for specifics instead of restating them.
-> - **Not the SCTM.** No control-by-control classification (System-Specific/Hybrid/Inherited) belongs here, since that is the SCTM's own field (`GV-5.9.1`).
+> **How this document relates to others:**
+> - **Control grounding.** Unlike the AMP/CMP/VPMP/KMP/DMP/ASP/AISP/IRP/CP, no single control names this document. Each section's content is required by its own control citation, as listed below. The compendium itself is an optional document-management convenience, not an RMF naming requirement.
+> - **The AI/ML Governance Charter.** That is a separate proposed compendium for a different audience, covering AI/ML governance determinations such as risk tiering, the Responsible AI policy, and the AI/ML Governance Review Board's own charter. It is built the same way as this one but kept as its own document.
+> - **The Supply Chain Risk Management Plan (SCRM).** SCRM is a plan named in its own right and stays outside this compendium.
+> - **The SSP.** Its Governance focus area outcome narratives point here for specifics, so keep them precise and in one place.
+> - **The SCTM.** It holds each control's System-Specific, Hybrid, or Inherited classification (`GV-5.9.1`), so don't repeat that classification here.
 >
 > **This document's own NIST Control Mapping:** none as a whole, since each section below carries its own independent citation. Sections 1 through 4 cite `PM-1` partial, `PM-1`/`PM-2` partial, `PM-29`/`PM-6` partial, and `CM-3` partial, in that order. Sections 5 and 6 are explicitly left unmapped in source. Section 7 cites `PL-4` full and `PL-4(1)` full.
 

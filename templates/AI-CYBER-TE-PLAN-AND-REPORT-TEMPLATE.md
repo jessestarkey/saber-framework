@@ -4,11 +4,11 @@
 >
 > **How it is organized.** Part A is the plan, written and approved before testing. Part B is the report of the pre-deployment results, which goes to Certification to Field. Part C collects the operational re-test results as dated addenda for as long as the use case is fielded. Each section names the SABER activity IDs it traces to.
 >
-> **What this document is, and is not:**
-> - **Not the T&E methodology.** The assurance-level scheme, test class applicability rules, threshold structure, suite sizing rule, re-test cadence, and shortfall approval rules are program-wide and live in the AISP's Section 3. This document applies them to one use case and records the values that result. Where it departs from the AISP, it says so and why.
-> - **Not the certification decision.** Certification to Field reviews Part B (`AI-6.1`) and makes the gate decision (`AI-6.5`). This document supplies the evidence and makes no decision itself.
-> - **Not the red team report.** The human-led exercise (`AI-5.7`) produces its own findings and sign-off (`AI-6.3`). This document names which attack vectors were left to that exercise and references its result.
-> - **Not the authorization package.** Parts A through C, with the model card and risk acceptances, form the model's evidence annex to the SSP (`GV-5.8.5`). The package itself is compiled under Authorization Package Compilation.
+> **How this document relates to others:**
+> - **The T&E methodology.** The assurance-level scheme, test class applicability rules, threshold structure, suite sizing rule, re-test cadence, and shortfall approval rules are program-wide and live in the AISP's Section 3. This document applies them to one use case and records the values that result. Where it departs from the AISP, it says so and why.
+> - **The certification decision.** Certification to Field reviews Part B (`AI-6.1`) and makes the gate decision (`AI-6.5`), using the evidence this document supplies.
+> - **The red team report.** The human-led exercise (`AI-5.7`) produces its own findings and sign-off (`AI-6.3`). This document names which attack vectors were left to that exercise and references its result.
+> - **The authorization package.** Parts A through C, with the model card and risk acceptances, form the model's evidence annex to the SSP (`GV-5.8.5`). The package itself is compiled under Authorization Package Compilation.
 >
 > **This record's NIST Control Mapping:** none of its own. It is the evidence for the attack-class SA-11 (partial) slices the Validation and Continuous Delivery outcomes hold (`AI-5.1` through `AI-5.5`) and for the CA-7 (partial) and RA-5 (partial) slices Operational Adversarial Re-Testing holds (`AI-9.9`).
 

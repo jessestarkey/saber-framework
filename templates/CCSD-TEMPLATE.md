@@ -4,11 +4,11 @@
 >
 > **How it is organized.** Four activities route into the CCSD, namely `GV-5.4.1` (information type inventory), `GV-5.4.2` (provisional impact values), `GV-5.4.3` (periodic update), and `GV-5.4.4` (control selection and tailoring draft). Sections 2 and 3 carry the first two, Sections 5 through 7 carry the tailoring draft, and Periodic Review and Revision carries the update. Section 4 is not produced here but carries in the system-level determination from Security Categorization (`GV-5.5`), since the baseline in Section 5 cannot be selected without it. A reviewer reading this document should also not have to open the SSP to see it.
 >
-> **What this document is, and is not:**
-> - **Not the system categorization of record.** Security Categorization (`GV-5.5.1`) determines the system-level confidentiality, integrity, and availability levels, and the SSP records them with the AO's concurrence (`GV-5.5.2`). This document holds the per-type inputs and repeats the result for reference.
-> - **Not the SCTM.** The Security Controls Traceability Matrix (`GV-5.9.1`) records each approved control with its inherited, shared, or program-owned designation. This document holds the selection and the tailoring rationale, while the SCTM holds the per-control record that follows from it.
-> - **Not the requirements traceability artifact.** Some authorization frameworks publish baselines or overlays against NIST SP 800-53 Revision 4. Even then, this document cites Rev 5 identifiers, and the Rev 4 to Rev 5 reconciliation lives in the program's requirements traceability artifact.
-> - **Not the SADD.** This document says which controls the program must satisfy, while the SADD says how the program's architecture satisfies them.
+> **How this document relates to others:**
+> - **The system categorization of record.** Security Categorization (`GV-5.5.1`) determines the system-level confidentiality, integrity, and availability levels, and the SSP records them with the AO's concurrence (`GV-5.5.2`). This document holds the per-type inputs and repeats the result for reference.
+> - **The SCTM.** The Security Controls Traceability Matrix (`GV-5.9.1`) records each approved control with its inherited, shared, or program-owned designation. This document holds the selection and the tailoring rationale, while the SCTM holds the per-control record that follows from it.
+> - **The requirements traceability artifact.** Some authorization frameworks publish baselines or overlays against NIST SP 800-53 Revision 4. Even then, this document cites Rev 5 identifiers, and the Rev 4 to Rev 5 reconciliation lives in the program's requirements traceability artifact.
+> - **The SADD.** This document says which controls the program must satisfy, while the SADD says how the program's architecture satisfies them.
 >
 > **This document's own NIST Control Mapping:** `RA-2 (partial)` covers the information half of the control's first element, namely the per-type categorization and provisional values, which it holds jointly with Security Categorization (`GV-5.5`). `PL-11 (partial)` covers drafting the tailoring of the selected baseline, since the AO's approval is the act that makes it the program's baseline.
 

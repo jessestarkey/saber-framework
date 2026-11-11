@@ -4,11 +4,11 @@
 >
 > **How it is organized.** Each section is one step of the analysis, in the order the four activities run, namely intake and classification (`GV-5.11.1`), impact determination (`GV-5.11.2`), significance determination and routing (`GV-5.11.3`), and post-change control verification (`GV-5.11.4`). Sections 1 through 4 are completed before the change is approved, and Section 5 after it is implemented.
 >
-> **What this record is, and is not:**
-> - **Not the change approval.** The change process that owns the change approves it, under the Configuration Control Board (`GV-1.5`) where the change goes there. This record informs that approval and, for a significant change, the AO's decision, but it grants neither.
-> - **Not the asset-level analysis.** Several outcomes each analyze a change's impact on what they govern and hand the result here. These are the Device and Infrastructure focus area's Change Risk Assessment (`DI-2.2.2`), System Prompt Governance (`AI-8.10`), Deployment Risk Threshold Evaluation (`AP-4.5`), Model Deployment Risk Threshold Evaluation (`AI-6.5`), and Model Optimization Governance (`AI-6.8`). This record asks a different question, namely whether the change alters anything the authorization was granted against.
-> - **Not the Privacy Impact Assessment.** A change touching personally identifiable information goes to Privacy Impact Assessments (`CO-4.2`) through its trigger criteria (`CO-4.2.1`), and this record notes the referral.
-> - **Not the documentation update.** Section 4 flags the SSP, SCTM, CCSD, and authorization package updates a change requires, while the outcomes that own those artifacts make them.
+> **How this record relates to others:**
+> - **The change approval.** The change process that owns the change approves it, under the Configuration Control Board (`GV-1.5`) where the change goes there. This record informs that approval and, for a significant change, the AO's decision, but it grants neither.
+> - **Asset-level impact analysis.** Several outcomes each analyze a change's impact on what they govern and hand the result here. These are the Device and Infrastructure focus area's Change Risk Assessment (`DI-2.2.2`), System Prompt Governance (`AI-8.10`), Deployment Risk Threshold Evaluation (`AP-4.5`), Model Deployment Risk Threshold Evaluation (`AI-6.5`), and Model Optimization Governance (`AI-6.8`). This record asks a different question, namely whether the change alters anything the authorization was granted against.
+> - **The Privacy Impact Assessment.** A change touching personally identifiable information goes to Privacy Impact Assessments (`CO-4.2`) through its trigger criteria (`CO-4.2.1`), and this record notes the referral.
+> - **Documentation updates.** Section 4 flags the SSP, SCTM, CCSD, and authorization package updates a change requires, while the outcomes that own those artifacts make them.
 >
 > **This record's NIST Control Mapping:** `CM-4 (partial)` covers the system-level slice of security and privacy impact analysis, held jointly with the asset-level slices in Asset Lifecycle Change Control (`DI-2.2`) and System Prompt Governance (`AI-8.10`). `CM-4(2) (full)` covers the post-change verification in Section 5.
 >
