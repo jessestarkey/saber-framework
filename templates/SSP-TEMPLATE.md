@@ -50,9 +50,54 @@
 
 ## 2. System Identification
 
-**Components and Boundary:** `[describe the system's components and the authorization boundary they sit inside, stating what's in scope, what isn't, and why]`
+> **Draft this section first.** Categorization depends on a stable picture of the system, so the PMO ISSE writes this section before the CCSD and keeps it current here once the rest of the SSP exists. The CCSD's System Summary points to this draft rather than restating it. Where one program fields several systems, each system's SSP carries its own Section 2. A program-level description covering all of them may sit in front of the SSPs, while the SADD covers the program once.
+
+**Authorization Boundary:** `[describe the boundary, stating what's in scope, what isn't, and why. Where the program fields more than one system, name the others and the path that connects this system to them.]`
+
+**Inherited Services:**
+
+| Provider | What the System Inherits | Basis |
+|---|---|---|
+| `[e.g. cloud service provider]` | `[e.g. physical, environmental, and infrastructure controls]` | `[e.g. DoD Provisional Authorization at the stated impact level]` |
+| `[e.g. cloud access point or cyber defense service provider]` | `[...]` | `[...]` |
+
+> State inheritance at the level of the service here. The SCTM records it control by control (`GV-5.9`), and Inherited Control Validation (`GV-5.12`) confirms the provider still delivers it.
+
+**Component Inventory:**
+
+| Component | Function | Deployment Type | Affected Components |
+|---|---|---|---|
+| `[component]` | `[what it does for the mission]` | `[Cloud / On-Premises / Hybrid / Cyber-Physical System (OT/ICS) / Air-Gapped/Isolated]` | `[the most specific Affected Components values that are true]` |
+
+> Group the rows by segment where the system has more than one. Use the SABER's own Deployment Type and Affected Components values, as defined in the introduction's Outcome and Activity Metadata Methodology, so the SADD can filter outcomes against this footprint without translating terms. This is the architecture-level inventory. The asset inventory of record belongs to Asset Inventory and Discovery (`DI-1.1`).
 
 **Operational Context:** `[how the system is used to accomplish the mission, and its operational environment. This is the CONOPS content PL-7 covers, held as a section here rather than as a standalone document. Note: PL-7 is only partial here because it also covers the system's relationships with other organizations, which can extend beyond what fits in this section. Reference an external CONOPS or interconnection agreement if the program maintains one separately.]`
+
+**Data Flows:**
+
+| # | From | To | Data | Crosses | Protection |
+|---|---|---|---|---|---|
+| `[F1]` | `[source]` | `[destination]` | `[what moves, and how often]` | `[the segment, zone, or boundary crossed]` | `[how the flow is authenticated, encrypted, filtered, or approved]` |
+
+> List every flow that crosses a segment, zone, or authorization boundary. Flows inside a single component can be left out.
+
+**Users and Roles:**
+
+| Role | Access | Approximate Number |
+|---|---|---|
+| `[role]` | `[what the role reaches, and from where]` | `[count]` |
+
+**Non-Person Entities:** `[the workload, pipeline, device, and AI agent identities that act in the system, and what each may do]`
+
+**Interconnections and External Dependencies:**
+
+| Party | Connects To | Basis |
+|---|---|---|
+| `[external system, service, or organization]` | `[the component it reaches]` | `[interconnection agreement, service agreement, or the service's own authorization]` |
+
+> Each interconnection needs an agreement under System Interconnection Agreements (ISA/MOU/MOA) (`GV-5.6`) or rests on the connected service's own authorization. Each is also a likely source of an information type in the CCSD.
+
+**Assumptions and Exclusions:** `[what the system relies on others to provide, such as enterprise services or facility security, and anything deliberately left outside the boundary, with the reason]`
 
 **Security Role Holders:**
 

@@ -46,7 +46,7 @@
 
 ## 1. System Summary
 
-`[A short description of the system's mission, users, and boundary, with enough detail for the SCA and AO to judge whether the information type inventory below is complete. Point to the SADD and SSP for the full description rather than reproducing it. Name every interconnection that brings information into or out of the boundary, since each is a likely source of an information type.]`
+`[A short description of the system's mission, users, and boundary, with enough detail for the SCA and AO to judge whether the information type inventory below is complete. Point to the draft of SSP Section 2 (System Identification) for the full description rather than reproducing it, since that section is written first and the SADD follows this document's approval. Name every interconnection that brings information into or out of the boundary, since each is a likely source of an information type.]`
 
 ---
 
