@@ -2,10 +2,7 @@
 
 > **How to use this template.** This is a fill-in scaffold for producing a program's Security Architecture and Design Document per the SABER (see [01-saber-intro.md](../framework/01-saber-intro.md)). The SABER defines the SADD as RMF's missing "Step 2.5: Design" artifact. A PMO ISSE produces it by applying the SABER's pillar/focus area/capability/outcome hierarchy against the program's AO-approved Categorization and Control Selection Document (CCSD). Replace every `[bracketed]` placeholder, and delete the guidance callouts (blockquotes like this one) once a section is populated. Also delete any focus area or capability that the program's categorization and tailoring genuinely places out of scope. However, don't leave a focus area section empty without saying so explicitly, as Section 5 explains.
 >
-> **What this document is, and is not** (carry these boundaries into the populated version, don't just read them here):
-> - **Not the program's requirements traceability artifact.** This document records design intent, meaning which outcome is meant to satisfy which control. It does not record implementation narratives, assessment results, or continuous monitoring status. Those live in the separately maintained traceability artifact and, downstream, in the SSP.
-> - **Not the Security Implementation Plan.** Name no specific tools, vendors, or products here. Describe a control by what it does ("secrets vault access policy configuration") rather than by the commercial product that happens to implement it. Each activity does carry the SABER framework's own qualitative Level of Effort, Cost, and Time Estimation tiers (Section 4) as a tool-agnostic baseline. Once a tool is selected, the SIP's job is to refine that baseline into tool-specific figures, an actual budget, and a calendar rollout plan, not to invent estimates from nothing.
-> - **Not the SSP.** This document states what the program will build, while the SSP records what it built, so per-control implementation statements belong there rather than here.
+> Describe each control by what it does ("secrets vault access policy configuration") and name no tools, vendors, or products. The Security Implementation Plan selects the tools and refines each activity's Level of Effort, Cost, and Time Estimation tiers (Section 4) into tool-specific figures, a budget, and a calendar.
 
 ---
 
