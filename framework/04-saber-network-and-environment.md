@@ -2800,7 +2800,7 @@ Network Visibility supplies the telemetry and detection layer that watches what 
 
 #### NE-3.3.3: Managed DNS Hosted Domains
 
-**Description:** Host the focus areas the program owns as authoritative zones on the managed service, sign each zone so its responses carry data origin authentication and integrity verification artifacts, and publish the delegation-signer records that let a resolver verify the chain of trust from the parent focus area into any child zone.
+**Description:** Host the domains the program owns as authoritative zones on the managed service, sign each zone so its responses carry data origin authentication and integrity verification artifacts, and publish the delegation-signer records that let a resolver verify the chain of trust from the parent domain into any child zone.
 
 **Control Type:** Technical
 
