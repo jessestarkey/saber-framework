@@ -7,7 +7,7 @@
 > **How this document relates to others:**
 > - **Technical supply-chain artifacts.** This capability's own introduction draws the line explicitly. Composition records, component acceptance, build provenance, and artifact signing belong to the Application focus area's Development and Continuous Integration capability (SBOM Generation, Vendor SBOM Intake, Dependency Review, Build Provenance/SLSA, Image Signing). Their model-estate counterparts belong to the Artificial Intelligence focus area (AI-BOM Generation, Model Provenance and Integrity Verification, Trusted Model Registry Source Validation). This plan's layer is organizational and contractual, covering who the program buys from and what it requires of them, rather than the technical pipeline that verifies what was actually delivered.
 > - **The CMP and the device inventory.** The per-device firmware version, source, and verification-result record lives in the Device and Infrastructure focus area's device inventory, which is the same inventory Secure OT/Legacy Device Baselines uses to track approved firmware levels. This plan maintains no second inventory. It states the sourcing-and-verification *requirement*, while the CMP-adjacent device inventory holds the resulting per-device record.
-> - **The Security Implementation Plan.** It selects the vendor-risk platform, contract-management tool, or inspection checklist product that implements this plan. This plan states the determination itself, such as which suppliers are qualified, what the risk-tiering criteria are, and what the clause library requires.
+> - **The Security Implementation Plan.** It selects the vendor-risk platform, contract-management tool, or inspection checklist product that implements this plan, and it is the record of that selection. This plan states each determination, such as which suppliers are qualified, what the risk-tiering criteria are, and what the clause library requires, and names the selected product that carries it out, so its procedures can be followed as written.
 > - **The SSP.** Its Governance focus area outcome narratives point here for specifics, so keep them precise and in one place.
 > - **The SCTM.** It holds each control's System-Specific, Hybrid, or Inherited classification (`GV-5.9.1`), so don't repeat that classification here.
 >
@@ -133,3 +133,4 @@
 - A change in the program's supplier base or dependency picture
 - An organizational or contracting change
 - A finding from either remediation register, or from the dependency mapping refresh, that could only be closed by changing the plan
+- A product substitution recorded in the Security Implementation Plan, for any product this document names

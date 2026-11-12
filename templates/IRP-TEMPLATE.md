@@ -7,7 +7,7 @@
 > **How this document relates to others:**
 > - **The runbooks it governs.** The Cloud Platform-Native, AI/ML, and Pre-Approved Manual Containment runbooks in the appendix below are separate documents. This plan sits above them as "the platform-independent policy layer the focus area's platform-specific runbooks execute under." Write the policy determinations here, and keep the step-by-step provider console actions, model-specific containment steps, and manual isolation procedures in their own runbook documents. Version each runbook against the IRP version it executes under.
 > - **The Contingency Plan (CP).** The two divide by subject, not by phase. This plan governs the program's response to an adversary, such as team structure, classification, containment, and reporting. The CP (Recovery focus area) governs restoration of the mission afterward, such as essential functions, RTOs/RPOs, and backup and alternate-site arrangements. An incident response exercise rehearses the handoff between the two rather than merging them.
-> - **The Security Implementation Plan.** It selects the SOAR, ticketing, or EDR product that enforces this plan. This plan states the determination itself, such as who has authority to isolate a system, what the severity tiers are, and which containment actions require an operations approval.
+> - **The Security Implementation Plan.** It selects the SOAR, ticketing, or EDR product that enforces this plan, and it is the record of that selection. This plan states each determination, such as who has authority to isolate a system, what the severity tiers are, and which containment actions require an operations approval, and names the selected product that carries it out, so its procedures can be followed as written.
 > - **The SSP.** Its Response focus area outcome narratives point here for specifics, so keep them precise and in one place.
 > - **The SCTM.** It holds each control's System-Specific, Hybrid, or Inherited classification (`GV-5.9.1`), so don't repeat that classification here.
 >
@@ -143,3 +143,4 @@
 - A change to the criticality or severity models
 - A change to the systems the plan covers
 - A problem encountered during an incident, an exercise, or the plan's own execution
+- A product substitution recorded in the Security Implementation Plan, for any product this document names

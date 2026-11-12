@@ -7,7 +7,7 @@
 > **How this document relates to others:**
 > - **The AI/ML Governance Charter.** Its Review Board section holds the prohibited-use-case policy for OT-adjacent AI, a categorical "never" list covering autonomous safety decisions, autonomous mission-critical control, and unsupervised OT process changes. The Review Board enforces that list at intake as a governance boundary rather than an engineering standard. This plan carries only the risk-assessment gate and the boundary architecture that apply once a use case has already passed that gate.
 > - **Compliance verification.** Unlike the Identity focus area's AMP, this plan has no dedicated verification outcome of its own. Instead, Certification to Field's Model Card, Consolidated Validation Report, and Risk Acceptance and Approval Log already check each candidate model against what this plan documents, before it is certified. Don't duplicate that checking function here, since this document states the standard and those outcomes verify conformance to it.
-> - **The Security Implementation Plan.** It selects the scanning tool, gate product, or pipeline that enforces this plan. This plan states the determination itself, such as which model architectures and vendors are eligible, what the robustness acceptance thresholds are, and what the disposal policy requires per asset class.
+> - **The Security Implementation Plan.** It selects the scanning tool, gate product, or pipeline that enforces this plan, and it is the record of that selection. This plan states each determination, such as which model architectures and vendors are eligible, what the robustness acceptance thresholds are, and what the disposal policy requires per asset class, and names the selected product that carries it out, so its procedures can be followed as written.
 > - **The SSP.** Its Artificial Intelligence focus area outcome narratives point here for standard specifics, so keep them precise and in one place.
 > - **The SCTM.** It holds each control's System-Specific, Hybrid, or Inherited classification (`GV-5.9.1`), so don't repeat that classification here.
 >
@@ -182,3 +182,4 @@
 - A change to the robustness testing scope or the Cyber T&E methodology
 - A change to a governing requirement
 - A material finding from Certification to Field's Model Card, Consolidated Validation Report, or Risk Acceptance and Approval Log that indicates this plan no longer matches actual model posture
+- A product substitution recorded in the Security Implementation Plan, for any product this document names

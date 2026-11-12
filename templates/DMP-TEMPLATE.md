@@ -6,7 +6,7 @@
 >
 > **How this document relates to others:**
 > - **The KMP.** The two form a pair that is disjoint by subject. This plan governs what data exists, how it is classified, and what handling each class requires, while the Key Management Plan governs the algorithms, keys, certificates, and vaults that protect it. Thus, a determination about encryption *strength* or *key ownership infrastructure* belongs in the KMP. A determination about which classification requires which encryption *and rights-protection level* belongs here.
-> - **The Security Implementation Plan.** It selects the discovery scanner, DLP product, or DRM tool that enforces this plan. This plan states the determination itself, such as what the retention schedule requires and which datasets need rights protection.
+> - **The Security Implementation Plan.** It selects the discovery scanner, DLP product, or DRM tool that enforces this plan, and it is the record of that selection. This plan states each determination, such as what the retention schedule requires and which datasets need rights protection, and names the selected product that carries it out, so its procedures can be followed as written.
 > - **The SSP.** Its Data focus area outcome narratives point here for specifics, so keep them precise and in one place.
 > - **The Privacy Program Charter and Policy.** This plan classifies and governs data broadly across every data type the program holds, including the technical classification, minimization, retention, and encryption requirements for PII. The Privacy Program Charter and Policy governs PII specifically as a matter of privacy accountability, covering who is accountable, the correction-request process, and the PII System/Collection Inventory itself. Don't restate that plan's privacy-program governance here.
 > - **The SCTM.** It holds each control's System-Specific, Hybrid, or Inherited classification (`GV-5.9.1`), so don't repeat that classification here.
@@ -114,3 +114,4 @@
 - A change to the enforcement tooling (discovery scanner, DLP platform, DRM product)
 - A change to a governing records-retention or regulatory requirement
 - A material finding indicating a technique-to-classification mapping, retention schedule, or minimization requirement no longer matches actual data holdings
+- A product substitution recorded in the Security Implementation Plan, for any product this document names

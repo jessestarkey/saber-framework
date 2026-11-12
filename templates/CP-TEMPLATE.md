@@ -7,7 +7,7 @@
 > **How this document relates to others:**
 > - **The Incident Response Plan (IRP).** The two divide by subject, not by phase. This plan governs restoration of the mission after a disruption, such as essential functions, RTOs/RPOs, backups, and alternate sites. The IRP (Response focus area), on the other hand, governs the program's response to an adversary, such as team structure, classification, containment, and reporting. An incident response exercise rehearses the handoff between the two rather than merging them.
 > - **The Business Impact Analysis (BIA).** The Risk focus area's BIA makes the essential-functions and criticality-tier determination behind Section 1 below. This document consumes that determination and builds the coverage baseline, objectives, and restoration priorities on top of it without re-deriving it.
-> - **The Security Implementation Plan.** It selects the backup platform, replication product, or DR orchestration tool that implements this plan. This plan states the determination itself, such as the RTO/RPO for each tier, which site is contracted as the alternate, and who is on the recovery roster.
+> - **The Security Implementation Plan.** It selects the backup platform, replication product, or DR orchestration tool that implements this plan, and it is the record of that selection. This plan states each determination, such as the RTO/RPO for each tier, which site is contracted as the alternate, and who is on the recovery roster, and names the selected product that carries it out, so its procedures can be followed as written.
 > - **The SSP.** Its Recovery focus area outcome narratives point here for specifics, so keep them precise and in one place.
 > - **The SCTM.** It holds each control's System-Specific, Hybrid, or Inherited classification (`GV-5.9.1`), so don't repeat that classification here.
 >
@@ -122,3 +122,4 @@
 - A problem encountered during the plan's execution or testing
 - A finding from a disaster recovery exercise or tabletop that indicates an objective, a site, or a procedure no longer matches actual capability
 - A change to a governing requirement
+- A product substitution recorded in the Security Implementation Plan, for any product this document names

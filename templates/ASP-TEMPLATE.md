@@ -6,7 +6,7 @@
 >
 > **How this document relates to others:**
 > - **Compliance verification.** Unlike the Identity focus area's AMP, this plan has no dedicated verification outcome of its own. Instead, Certification to Field's Branch Protection Compliance Report and Operations and Continuous Monitoring's Unified Vulnerability Dashboard already check conformance on an ongoing, focus-area-wide basis. They compare live pipeline configuration and fielded application posture against what this plan documents. Don't duplicate that checking function here, since this document states the standard and those outcomes verify conformance to it.
-> - **The Security Implementation Plan.** It selects the scanner, gate tool, or pipeline product that enforces this plan. This plan states the determination itself, such as what the secure coding standard prohibits, which components are approved, and what the release risk-scoring model weighs.
+> - **The Security Implementation Plan.** It selects the scanner, gate tool, or pipeline product that enforces this plan, and it is the record of that selection. This plan states each determination, such as what the secure coding standard prohibits, which components are approved, and what the release risk-scoring model weighs, and names the selected product that carries it out, so its procedures can be followed as written.
 > - **The SSP.** Its Application focus area outcome narratives point here for standard specifics, so keep them precise and in one place.
 > - **The SCTM.** It holds each control's System-Specific, Hybrid, or Inherited classification (`GV-5.9.1`), so don't repeat that classification here.
 >
@@ -123,3 +123,4 @@
 - A change to the application threat landscape
 - A change to a governing requirement
 - A material finding from Certification to Field's Branch Protection Compliance Report or Operations and Continuous Monitoring's Unified Vulnerability Dashboard showing this plan no longer matches actual pipeline or fielded posture
+- A product substitution recorded in the Security Implementation Plan, for any product this document names

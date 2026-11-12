@@ -3,7 +3,7 @@
 > **How to use this template.** This is a fill-in scaffold for a program's Security Implementation Plan under the SABER (`GV-5.2`, in [11-saber-governance.md](../framework/11-saber-governance.md)). Where the SADD defines *what* must be built, this plan is RMF Step 3, working the approved SADD through with performer engineers to choose the actual tools, cloud services, or products that realize each outcome. It also tailors each choice to the environment it lands in and sequences rollout against funding, dependency, and schedule constraints. This plan, not the SADD, is the one whose outcomes become issue-tracker stories and whose activities become their tasks.
 >
 > **How this document relates to others:**
-> - **Vendor, product, and tool names.** The SADD is deliberately silent on them, naming "secrets vault access policy configuration" rather than the commercial product that implements it, and this plan is where that silence ends.
+> - **Vendor, product, and tool names.** The SADD is deliberately silent on them, naming "secrets vault access policy configuration" rather than the commercial product that implements it, and this plan is where that silence ends. The governing plans then name the products selected here, since their procedures have to say which system to use, and they cite this plan as the record of each selection.
 > - **The SADD.** Don't restate or re-derive design intent here, but reference the SADD outcome ID and pull its NIST Control Mapping by reference instead of re-mapping controls. This plan has no NIST Control Mapping section of its own, because no SP 800-53 control takes product selection and rollout sequencing as its subject, and the framework checked and declined each candidate. `PL-2` belongs to the SSP, `PL-8` to the SADD, `SA-3` jointly to the Application and Artificial Intelligence focus areas, `SA-2` to the Application focus area alone, and `CM-9` to the CMP. `PM-3` belongs to none of them, since its subject is capital planning and investment requests made above the program.
 > - **The SSP.** This plan records what is *planned*, while the SSP records what was actually implemented once this plan executes. Don't write implementation statements here, since they come downstream, after the choices below are carried out.
 > - **Traceability.** Trace each record back to its SADD outcome ID, and don't re-derive control coverage here.
@@ -173,7 +173,7 @@
 **Review Cadence:** `[Quarterly by default, since this is the fastest-moving plan in the authorization package family and an annual cadence is too slow to track procurement and delivery reality]`
 
 **Revision Triggers:**
-- A selected product is substituted
+- A selected product is substituted, which also revises each governing plan that names it
 - A SADD revision adds or removes an outcome
 - A dependency slips
 - Funding moves

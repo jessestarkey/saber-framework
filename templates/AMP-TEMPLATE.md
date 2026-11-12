@@ -6,7 +6,7 @@
 >
 > **How this document relates to others:**
 > - **The Security Policy Framework (`GV-1.1`).** The two are a disjoint-by-layer pair. `GV-1.1` issues the family-level `AC-1` *policy*, while this plan operationalizes its *procedures*, namely the actual proofing, credentialing, authentication, lifecycle, elevation, and access-review determinations. Don't restate the Security Policy Framework's policy statement here. Equally, don't expect this plan to stand alone, since it is the procedures half of a pairing that needs both halves to satisfy `AC-1` in full.
-> - **The Security Implementation Plan.** It selects the vendor, product, or PAM tool that enforces this plan. This plan states the determination itself, such as which authenticator types are approved, what a rotation cadence is, and which roles a tier model assigns. Stay as tool-agnostic here as the SADD is. AMP Compliance Verification (`ID-5.2`) reconciles this plan against "the identity platform's and PAM tool's actual configuration state" precisely because the written plan and the running configuration are two different things.
+> - **The Security Implementation Plan.** It selects the vendor, product, or PAM tool that enforces this plan, and it is the record of that selection. This plan states each determination, such as which authenticator types are approved, what a rotation cadence is, and which roles a tier model assigns, and names the selected product that carries it out, so its procedures can be followed as written. AMP Compliance Verification (`ID-5.2`) reconciles this plan against "the identity platform's and PAM tool's actual configuration state" precisely because the written plan and the running configuration are two different things.
 > - **The SSP.** Its Identity focus area outcome narratives point here for specifics, so keep them precise and in one place.
 > - **The SCTM.** It holds each control's System-Specific, Hybrid, or Inherited classification (`GV-5.9.1`), so don't repeat that classification here.
 >
@@ -191,3 +191,4 @@
 - A change to account-management procedures
 - A change to a governing requirement
 - A material finding from AMP Compliance Verification (`ID-5.2`) that the reconciliation process (Compliance Verification Cross-Reference, above) cannot close without a plan update
+- A product substitution recorded in the Security Implementation Plan, for any product this document names

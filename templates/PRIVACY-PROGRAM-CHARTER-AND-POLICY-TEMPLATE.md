@@ -10,7 +10,7 @@
 > - **The Privacy Impact Assessment (PIA).** The PIA (`CO-4.2`) is a separate, RMF-named artifact, namely a per-system assessment triggered by a specific system's processing of personal information. This document is the program-wide policy and structure the PIA process operates under. In fact, the PIA capability's own intake activity (`CO-4.2.1`) is what populates this plan's PII inventory.
 > - **The Data Management Plan (DMP).** The DMP governs data classification, minimization, and encryption requirements broadly, across every data type the program holds. This plan governs how the program treats *personal* information as a privacy matter, such as who is accountable, what the correction process is, and who serves as a data steward. It does not repeat the technical classification scheme the DMP already sets.
 > - **The Responsible AI Policy.** The AI/ML Governance Charter's Responsible AI Policy (`GV-4.3`) explicitly declines to restate this plan's general privacy policy. Instead, it cites this outcome by name as the place where the program-wide privacy position is stated, and it adds only what is specific to AI/ML use cases on top of it.
-> - **The Security Implementation Plan.** It selects the tool that implements this plan, such as a subject-rights-request platform or a data-mapping tool. This plan states the determination itself, such as the privacy policy's rules and who the accountable official is.
+> - **The Security Implementation Plan.** It selects the tool that implements this plan, such as a subject-rights-request platform or a data-mapping tool, and it is the record of that selection. This plan states each determination, such as the privacy policy's rules and who the accountable official is, and names the selected product that carries it out, so its procedures can be followed as written.
 > - **The SSP.** Its Compliance focus area outcome narratives point here for specifics, so keep them precise and in one place.
 > - **The SCTM.** It holds each control's System-Specific, Hybrid, or Inherited classification (`GV-5.9.1`), so don't repeat that classification here.
 >
@@ -97,3 +97,4 @@
 - A change in the authority the program collects under
 - A finding from the PIA capability's periodic reassessment indicating a system's processing has outgrown its last assessment
 - A change to a governing statutory, regulatory, or contractual requirement
+- A product substitution recorded in the Security Implementation Plan, for any product this document names

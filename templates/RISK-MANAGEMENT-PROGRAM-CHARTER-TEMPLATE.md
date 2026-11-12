@@ -12,7 +12,7 @@
 > - **NIST's Risk Management Framework (RMF).** This document states the program's own risk methodology, appetite, threat intelligence function, and prioritization model. That is the machinery a program builds to execute Categorize/Select/Implement/Assess/Authorize/Monitor well, rather than a restatement of the RMF's own steps.
 > - **The Risk Register, the Security Assessment Plan, the SAR, the RAR, and the POA&M.** These five are RMF-named package artifacts that an assessor expects to see by that specific name, so merging any of them into this charter would break assessor expectations. This document states the methodology and criteria those artifacts are built and scored against, but it does not replace any of them.
 > - **The BIA's per-process results.** The methodology and criticality tiers are this document's content. The actual per-system determinations come from applying that methodology to the program's real estate, and they live in the shared asset register the Recovery and Response focus areas also read from. See the appendix pointer for where to find them.
-> - **The Security Implementation Plan.** It selects the GRC platform or risk-register tool that implements this document. This document states the determination itself, such as the scoring model, the tolerance bands, and the ranking function's inputs.
+> - **The Security Implementation Plan.** It selects the GRC platform or risk-register tool that implements this document, and it is the record of that selection. This document states each determination, such as the scoring model, the tolerance bands, and the ranking function's inputs, and names the selected product that carries it out, so its procedures can be followed as written.
 > - **The SSP.** Its Risk focus area outcome narratives point here for specifics, so keep them precise and in one place.
 > - **The SCTM.** It holds each control's System-Specific, Hybrid, or Inherited classification (`GV-5.9.1`), so don't repeat that classification here.
 >
@@ -139,3 +139,4 @@
 - **Threat Landscape Monitoring and Reporting:** continuous tracking, with quarterly reporting at minimum (`RK-2.2`)
 - **Enterprise Remediation Ranking Model:** semi-annual recalibration at minimum, plus whenever the risk methodology's scales or the tolerance bands change (`RK-3.1`)
 - **Business Impact Analysis Methodology and Criticality Tiering:** the program's defined cadence, plus event-driven re-runs when a mission takes on or retires a function (`RK-3.2`)
+- **Any section:** a product substitution recorded in the Security Implementation Plan, for any product the section names

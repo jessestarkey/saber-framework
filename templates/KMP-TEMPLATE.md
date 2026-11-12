@@ -6,7 +6,7 @@
 >
 > **How this document relates to others:**
 > - **The DMP.** The two form a pair that is disjoint by subject. The DMP governs what data exists and what handling each class requires, while this plan governs the algorithms, keys, certificates, and vaults that implement that protection. Thus, a mapping from classification to encryption *requirement* belongs in the DMP. The algorithm baseline, key ownership infrastructure, and certificate lifecycle that the requirement draws on belong here.
-> - **The Security Implementation Plan.** It selects the HSM, vault product, or CA platform that implements this plan. This plan states the determination itself, such as which algorithms are approved, what the key rotation cadence is, and which vault tier is selected.
+> - **The Security Implementation Plan.** It selects the HSM, vault product, or CA platform that implements this plan, and it is the record of that selection. This plan states each determination, such as which algorithms are approved, what the key rotation cadence is, and which vault tier is selected, and names the selected product that carries it out, so its procedures can be followed as written.
 > - **The SSP.** Its Data focus area outcome narratives point here for specifics, so keep them precise and in one place.
 > - **The SCTM.** It holds each control's System-Specific, Hybrid, or Inherited classification (`GV-5.9.1`), so don't repeat that classification here.
 >
@@ -105,3 +105,4 @@
 - A change to the key and certificate infrastructure
 - A post-quantum transition milestone
 - A change to a governing requirement
+- A product substitution recorded in the Security Implementation Plan, for any product this document names

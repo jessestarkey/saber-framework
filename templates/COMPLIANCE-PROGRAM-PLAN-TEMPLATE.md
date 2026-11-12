@@ -13,7 +13,7 @@
 > - **The Privacy Impact Assessment (PIA).** The framework's own rule-1 list explicitly names `CO-4.2` among the RMF artifacts that stay separate no matter what.
 > - **The Privacy Program Charter and Policy.** As noted above, it is its own standalone plan, and this compendium never restates its content.
 > - **The Security Assessment Plan, SAR, and RAR.** These are RMF-named package artifacts the Risk focus area owns. This plan's Sections 2 and 3 state the scheduling and scope *methodology* those artifacts are built against, but they don't restate the artifacts themselves.
-> - **The Security Implementation Plan.** It selects the GRC platform or audit-management tool that implements this plan. This plan states the determination itself, such as the assessor-independence criteria and the audit charter's scope.
+> - **The Security Implementation Plan.** It selects the GRC platform or audit-management tool that implements this plan, and it is the record of that selection. This plan states each determination, such as the assessor-independence criteria and the audit charter's scope, and names the selected product that carries it out, so its procedures can be followed as written.
 > - **The SSP.** Its Compliance focus area outcome narratives point here for specifics, so keep them precise and in one place.
 > - **The SCTM.** It holds each control's System-Specific, Hybrid, or Inherited classification (`GV-5.9.1`), so don't repeat that classification here.
 >
@@ -140,3 +140,4 @@
 - **Annual Security Review Scope and Methodology:** annual, as the cycle itself recurs (`CO-2.3`)
 - **Internal Audit Program:** the charter is reviewed annually and whenever the audit function's mandate or the program's organizational structure changes. The schedule runs against the ConMon's cadence and remediation priorities (`CO-3.1`)
 - **External Audit Coordination:** event-driven, revised as intake and coordination practice matures with experience (`CO-3.2`)
+- **Any section:** a product substitution recorded in the Security Implementation Plan, for any product the section names
