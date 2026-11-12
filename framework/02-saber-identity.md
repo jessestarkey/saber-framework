@@ -767,7 +767,7 @@ Identity Platform and Management establishes the authoritative foundation every 
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity is the safety net beneath Deprovisioning-on-Termination Automation, finding accounts never cleanly deprovisioned by scanning for absent ownership and inactivity.
+**Supplemental Guidance:** This activity is the safety net beneath Deprovisioning-on-Termination Automation, finding accounts never cleanly deprovisioned by scanning for absent ownership and inactivity. Exclude emergency accounts from the inactivity rule, since they sign in only when tested, and confirm their health through Emergency Account Testing and Maintenance Procedures instead.
 
 #### ID-1.8.4: Duplicate Identity Detection and Reconciliation
 
@@ -3294,7 +3294,7 @@ flowchart TB
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity is the automatic-deactivation core of the outcome's AC-2(2) (partial) mapping, keeping an activated account scoped and time-limited. Excluding these accounts from adaptive policy is deliberate, since that engine depends on the platform whose outage the path must survive. Minimal population, sealed custody, platform-independent authentication, alerting on every use, and post-use rotation compensate for the exemption.
+**Supplemental Guidance:** This activity is the automatic-deactivation core of the outcome's AC-2(2) (partial) mapping, keeping an activated account scoped and time-limited. Excluding these accounts from adaptive policy is deliberate, since that engine depends on the platform whose outage the path must survive. Minimal population, sealed custody, platform-independent authentication, alerting on every use, and post-use rotation compensate for the exemption. Where an emergency account works an OT console, end its session on the process's terms rather than a fixed clock, keeping it open while the controlled process, such as an airborne aircraft, still depends on that console.
 
 #### ID-4.6.4: Emergency Account Monitoring and Alerting
 

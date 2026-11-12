@@ -43,6 +43,8 @@
 ## 2. Rollout Phasing Strategy
 
 > Sequence by dependency, not by convenience. Identity is a prerequisite to most of Protect, and logging is a prerequisite to every Operate-pillar detection outcome. A rollout that funds detection before the telemetry it detects on spends twice. GV-5.2 names funding, dependency, and schedule as the three constraints that sequencing runs against. Thus, work out the dependency graph and each phase's funding status before assigning dates, rather than sequencing on schedule alone.
+>
+> Phase each activity, not each outcome, since the activities under one outcome often differ in urgency. Let each activity's Maturity Model level set its default: Level 1 lands by the phase that ends in the authorization decision, Level 2 waits until the baseline is in place, and Level 3 waits for a phase that tunes a fielded system. Move an activity away from its default only where the design depends on it from the start, where building it in costs far less than retrofitting it, or where the work cannot begin until something it acts on exists, and record that reason in the activity's record. An outcome then starts in the phase of its earliest activity and stays open until its last one lands, so it remains one story in the tracker. Check dependencies activity by activity, since an outcome can start on time while one of its activities waits on work scheduled after it.
 
 | Phase | Target Timeframe | Dependencies Satisfied / Rationale | Funding Status | Major Outcomes in This Phase |
 |---|---|---|---|---|
@@ -67,7 +69,7 @@
 
 **Funding Line:** `[budget line item or "existing budget/no new spend"]`
 
-**Rollout Phase:** `[from Section 2]`
+**Rollout Phase:** `[the phase the outcome's earliest activity starts in, and the phase its last activity lands in, from Section 2]`
 
 **Target Date / Sprint:** `[date or sprint identifier]`
 
@@ -77,8 +79,8 @@
 
 **Activity-Level Metadata** (per the SABER's Outcome and Activity Metadata Methodology). Populate it once per activity under this outcome rather than once per outcome, since these values commonly differ between sibling activities.
 
-| Activity | Control Type | Cross-Cutting Discipline | Maturity Model | ConMon Activity | Level of Effort | Cost (One-Time / Recurring) | Time Estimation |
-|---|---|---|---|---|---|---|---|
+| Activity | Phase | Control Type | Cross-Cutting Discipline | Maturity Model | ConMon Activity | Level of Effort | Cost (One-Time / Recurring) | Time Estimation |
+|---|---|---|---|---|---|---|---|---|
 | `[Activity ID: Title]` | `[Technical / Process / Documentation]` | `[Automate / Visualize / None]` | `[Level 1 / 2 / 3]` | `[One-Time / Periodic (cadence) / Continuous]` | `[Low / Moderate / High / Extensive]` | `[One-Time: Low/Moderate/High/Extensive; Recurring: Low/Moderate/High/Extensive]` | `[Immediate / Short-term / Medium-term / Long-term]` |
 
 ---
@@ -138,7 +140,7 @@
 | SABER Level | Issue Tracker Level | Notes |
 |---|---|---|
 | Outcome | Story | `[e.g., Outcome ID becomes the story's external-ID custom field]` |
-| Activity | Task | |
+| Activity | Task | `[e.g., the task carries its own phase as the tracker's fix version, so one story can span phases]` |
 
 **Metadata field carry-over:** the SADD template deliberately excludes activity-level metadata (Control Type, Cross-Cutting Discipline, Maturity Model, ConMon Activity, Level of Effort, Cost, Time Estimation) from its outcome blocks. Those seven fields belong here, once tool and sequencing decisions are made. Populate them in Section 3's Implementation Record, which adds fields for exactly that reason. Then carry each one across as a structured issue-tracker field, such as a label, a custom field, or the tool's equivalent, rather than leaving it embedded in prose. An outcome's own Description (Design Intent) stays with the SADD outcome block, while an activity's own Description and Supplemental Guidance live only in the SABER framework document. Since the SADD template's outcome block doesn't list individual activities, pull an activity's Description from there when a story needs more than its title to be actionable.
 
