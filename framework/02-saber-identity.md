@@ -1357,7 +1357,7 @@ User Identity Protection governs how human identities authenticate, receive base
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity extends the outcome's IA-5 (partial) mapping to classified networks PIV and CAC do not reach. The NSS PKI is a separate hierarchy, so the program sponsors users to its registration authority and owns local token accountability. A lost or unreturned token is reported to the issuing authority the same day. It is Level 2, but mandatory for any program with users on SECRET or higher networks.
+**Supplemental Guidance:** This activity extends the outcome's IA-5 (partial) mapping to classified networks PIV and CAC do not reach. The NSS PKI is a separate hierarchy serving only classified networks, so an unclassified national security system whose users hold CACs does not use it, while a program with classified users sponsors them to its registration authority and owns local token accountability. A lost or unreturned token is reported to the issuing authority the same day. It is Level 2, but mandatory for any program with users on SECRET or higher networks.
 
 ### ID-2.3: Single Sign on (SSO)
 
