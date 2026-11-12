@@ -3274,7 +3274,7 @@ flowchart TB
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity reuses the User Authentication Controls phishing-resistant policy rather than re-mapping IA-2(1)/IA-2(2). The authenticator must verify without the identity platform, such as an offline-capable hardware token, so an outage does not disable the second factor.
+**Supplemental Guidance:** This activity reuses the User Authentication Controls phishing-resistant policy rather than re-mapping IA-2(1)/IA-2(2). The authenticator must verify without the identity platform, such as an offline-capable hardware token, so an outage does not disable the second factor. Where the second factor's own infrastructure is part of what the emergency account recovers, such as an on-premises directory whose smart card logon depends on the failed PKI or an OT console that verifies operators locally, a console-only password may stand in as a documented exception the AO accepts. Bound it with logon restricted to named consoles, split-knowledge custody, an immediate alert on use, and rotation after every use, and keep internet-reachable cloud emergency accounts on two different phishing-resistant methods instead.
 
 #### ID-4.6.3: Emergency Session Scope and Time-Boxing
 

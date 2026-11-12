@@ -126,7 +126,7 @@
 
 *Traces to `ID-4.6.5`.*
 
-`[State the cadence at which each emergency (break-glass) account and its documented procedure is exercised, to confirm the credentials still work and the path is executable. Confirm that credentials are rotated after every real or test use.]`
+`[State the cadence at which each emergency (break-glass) account and its documented procedure is exercised, to confirm the credentials still work and the path is executable. Confirm that credentials are rotated after every real or test use. If any emergency account uses a console-only password under the exception Emergency Account Authentication Protections (`ID-4.6.2`) allows, name it, state why its second factor cannot survive the failure it recovers, list its compensating controls, and cite the AO's acceptance.]`
 
 ---
 
