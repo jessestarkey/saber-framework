@@ -2982,7 +2982,7 @@ Network Visibility supplies the telemetry and detection layer that watches what 
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SI-4(18) (partial) mapping, treating the resolver as the interior point and DNS tunneling as the covert channel. It is tagged Automate because query analysis at volume needs tools. Detections go to the Centralized Network Telemetry and Analytics Platform for Operate pillar triage. Suppress noisy detections for content delivery or telemetry services to the specific parent focus area only.
+**Supplemental Guidance:** This activity carries the outcome's SI-4(18) (partial) mapping, treating the resolver as the interior point and DNS tunneling as the covert channel. It is tagged Automate because query analysis at volume needs tools. Detections go to the Centralized Network Telemetry and Analytics Platform for Operate pillar triage. Suppress noisy detections for content delivery or telemetry services to the specific parent domain only.
 
 #### NE-3.5.3: Dangling DNS Records Detection
 
