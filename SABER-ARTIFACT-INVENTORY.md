@@ -854,6 +854,65 @@ Compliance Program Plan
 
 ---
 
+## ConMon Document Outline
+
+This is a proposed table of contents for the Continuous Monitoring Plan (`CO-2.1`), the Compliance focus area's governing plan. It rests on `CA-1` (partial), the same `-1` pattern as the AMP and CMP, along with `CA-7`, `CA-7(3)`, and `PM-31`, all partial. `CO-2.1.1` names the four things the plan states, namely metrics, frequencies, status reporting, and procedures, and each becomes a section. `CO-2.1.3` supplies the trend analysis section, and its dated record goes to the appendix.
+
+**The outline follows `templates/CONMON-TEMPLATE.md`'s thematic structure.** Its metric and frequency tables list rows by focus area, so each row traces to the outcome that produces it.
+
+```
+Continuous Monitoring Plan (ConMon)
+├── 1. Monitoring Strategy and Metrics (CO-2.1.1)
+├── 2. Monitoring and Assessment Frequencies (CO-2.1.1)
+├── 3. Security Status Reporting (CO-2.1.1)
+├── 4. Monitoring and Assessment Procedures (CO-2.1.1)
+├── 5. Trend Analysis and Cadence Adjustment (CO-2.1.3)
+└── Appendix: Live Records
+    └── Monitoring Trend Analysis Record (CO-2.1.3)
+```
+
+---
+
+## Security Assessment Plan Document Outline
+
+This is a proposed table of contents for the Security Assessment Plan (`RK-1.5`), one of the RMF-named artifacts that always stay separate. It carries `CA-2` (partial) for developing the plan and having the AO approve it before fieldwork. One is written for each assessment cycle.
+
+**Unlike the governing plan outlines, it follows the SABER outline.** The assessor works through the boundary one focus area at a time, and each finding must land on the outcome that owns the fix. So Sections 5 to 7 follow the three POMAV pillars and their twelve focus areas, and Section 8 covers the Automate and Visualize disciplines. The SCTM stays the only copy of the control list, and each SCTM row's outcome places it in a focus area section.
+
+```
+Security Assessment Plan
+├── 1. Assessment Basis and Boundary (RK-1.5.1)
+├── 2. Assessment Team, Roles, and Independence (RK-1.5.1)
+├── 3. Assessment Environment and Rules of Engagement (RK-1.5.1)
+├── 4. Assessment Methods and Determination Standard (RK-1.5.1)
+├── 5. Protect Pillar Assessment Scope
+│   ├── 5.1 Identity (ID-1 to ID-5)
+│   ├── 5.2 Device and Infrastructure (DI-1 to DI-7)
+│   ├── 5.3 Network and Environment (NE-1 to NE-3)
+│   ├── 5.4 Application (AP-1 to AP-6)
+│   ├── 5.5 Artificial Intelligence (AI-1 to AI-10)
+│   └── 5.6 Data (DA-1 to DA-3)
+├── 6. Operate Pillar Assessment Scope
+│   ├── 6.1 Detection (DE-1 to DE-3)
+│   ├── 6.2 Response (RS-1 to RS-4)
+│   └── 6.3 Recovery (RC-1 to RC-4)
+├── 7. Manage Pillar Assessment Scope
+│   ├── 7.1 Governance (GV-1 to GV-5)
+│   ├── 7.2 Risk (RK-1 to RK-3)
+│   └── 7.3 Compliance (CO-1 to CO-4)
+├── 8. Cross-Cutting Disciplines
+│   ├── 8.1 Automate
+│   └── 8.2 Visualize
+├── 9. Schedule and Deliverables (RK-1.5.1)
+└── Appendix: Assessment Data
+    ├── Control-to-Procedure Assignment Matrix, drawn from the SCTM (RK-1.5.1)
+    ├── Local Assessment Procedures, for tailored and overlay controls (RK-1.5.1)
+    ├── Sample Sets (RK-1.5.1)
+    └── Evidence Request List (RK-1.5.1)
+```
+
+---
+
 ## Full Inventory (Unfiltered)
 
 This section lists everything the consolidated list above rolls up or excludes, including every dashboard, registry, log, and technical artifact, organized by focus area with no filtering.
