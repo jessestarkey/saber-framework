@@ -2,7 +2,7 @@
 
 > **How to use this template.** This is a fill-in scaffold for producing a program's AI/ML Security Plan under the SABER (`AI-10.1`, in [06-saber-artificial-intelligence.md](../framework/06-saber-artificial-intelligence.md)). The plan is the Artificial Intelligence focus area's governing secure-development plan-type deliverable. Replace every `[bracketed]` placeholder, and delete the guidance callouts once a section is populated.
 >
-> **Why this template isn't organized like the SABER outline.** 21 activities route into the AISP. That is the right unit for tracing NIST control coverage but the wrong unit for a document a person reads. Thus, this template groups them by subject into **8 thematic sections**, rather than by which SABER capability produced them. It also pulls **1 activity that is reference data, not policy prose**, namely the approved optimization technique catalog, into its own appendix, the same split `AMP-TEMPLATE.md` and `ASP-TEMPLATE.md` use. Every section and appendix entry still names the SABER activity IDs it traces to.
+> **Why this template isn't organized like the SABER outline.** 22 activities route into the AISP. That is the right unit for tracing NIST control coverage but the wrong unit for a document a person reads. Thus, this template groups them by subject into **9 thematic sections**, rather than by which SABER capability produced them. It also pulls **1 activity that is reference data, not policy prose**, namely the approved optimization technique catalog, into its own appendix, the same split `AMP-TEMPLATE.md` and `ASP-TEMPLATE.md` use. Every section and appendix entry still names the SABER activity IDs it traces to.
 >
 > **How this document relates to others:**
 > - **The AI/ML Governance Charter.** Its Review Board section holds the prohibited-use-case policy for OT-adjacent AI, a categorical "never" list covering autonomous safety decisions, autonomous mission-critical control, and unsupervised OT process changes. The Review Board enforces that list at intake as a governance boundary rather than an engineering standard. This plan carries only the risk-assessment gate and the boundary architecture that apply once a use case has already passed that gate.
@@ -102,7 +102,7 @@
 
 **Pre-deployment checks.** `[The model check run on every training run or update, including the version-over-version regression tolerance (AI-6.5.3), and the deployment check run against the deployed configuration before initial fielding and before any change to its model version, system prompt, guardrails, retrieval sources, or tool authorizations.]`
 
-**Operational re-testing.** `[The re-test cadence for each assurance level (AI-9.9.1), the out-of-cycle triggers, namely a provider model change and a suite update, the test target where the live endpoint cannot be scanned, and how scan traffic is tagged.]`
+**Operational re-testing.** `[The re-test cadence for each assurance level (AI-9.9.1), the out-of-cycle triggers, namely a provider model change, an agent configuration change, and a suite update, the test target where the live endpoint cannot be scanned, and how scan traffic is tagged.]`
 
 **Shortfalls.** `[Who rates a result below its minimum, the risk levels used, and the approving authority for each level, including any assurance levels at which every shortfall goes to the AO. State whether operational use continues during re-assessment after an operational breach or a provider model change, by assurance level (AI-9.9.3).]`
 
@@ -150,9 +150,17 @@
 
 ---
 
+## 9. Agent Memory Scopes and Retention
+
+*Traces to `AI-8.15.1`.*
+
+`[For each agentic deployment, the memory scopes it may use by session, user, and agent, and which are shared and why. Also state the retention period after which entries expire.]`
+
+---
+
 ## Appendix: Reference Catalogs
 
-> The item below is a reusable, program-wide determination, just like the eight sections above. However, it is a structured catalog that a pipeline consults rather than policy a person reads, so it doesn't belong in the plan's narrative body. Maintain it as living data and reference it from here instead of transcribing it into prose.
+> The item below is a reusable, program-wide determination, just like the nine sections above. However, it is a structured catalog that a pipeline consults rather than policy a person reads, so it doesn't belong in the plan's narrative body. Maintain it as living data and reference it from here instead of transcribing it into prose.
 
 **Approved Optimization Technique Catalog** *(`AI-6.8.1`)*: `[each optimization technique the program permits, such as quantization, pruning, and distillation, with its use cases, known trade-offs, quality-impact risks, and security implications. The catalog also records the requirement for ISSO and governance board approval before an unlisted technique may be applied, and the at-least-annual catalog review]`
 

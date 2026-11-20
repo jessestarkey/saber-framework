@@ -1568,7 +1568,7 @@ No detection is better than the record it reads, and that record either existed 
 
 #### DE-2.4.8: Agentic AI Tool-Call and Action Logging
 
-**Description:** Instrument each agentic tool-calling loop to emit a structured record of every tool call and action it takes, carrying the timestamp, tool called, parameters, result, agent session identifier, and, where applicable, the session termination reason.
+**Description:** Instrument each agentic tool-calling loop to emit a structured record of every tool call and action it takes, carrying the timestamp, tool called, parameters, result, plan step, approval decision, delegation chain, policy decision and reason, agent session identifier, trace identifier, and, where applicable, the session termination reason.
 
 **Control Type:** Technical
 
@@ -1584,7 +1584,7 @@ No detection is better than the record it reads, and that record either existed 
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries part of the outcome's AU-12 (partial) mapping for agentic tool calls, recorded whether dispatched, blocked, or escalated. It is separate from Application Security Event Logging because a tool call needs its own schema of action, parameters, and result. Record each decision from Agentic Tool-Call/Action Output Validation and the principal Delegated Authority Attribution resolves.
+**Supplemental Guidance:** This activity carries part of the outcome's AU-12 (partial) mapping for agentic tool calls, recorded whether dispatched, blocked, or escalated. It is separate from Application Security Event Logging because a tool call needs its own schema of action, parameters, and result. Record each decision from Agentic Tool-Call/Action Output Validation and the principal Delegated Authority Attribution resolves. Carry one trace identifier through every sub-agent and tool call, so an investigator can rebuild the whole run.
 
 This record set is what AI/ML Incident Runbook Development and Red Team Finding Remediation Tracking and Validation read to investigate and confirm agentic incidents.
 

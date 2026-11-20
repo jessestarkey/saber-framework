@@ -596,7 +596,7 @@ Where one AISP covers many use cases, the AISP holds this methodology and each u
 
 #### AI-1.7.1: AI-Specific Threat Taxonomy Adoption
 
-**Description:** Adopt and document a threat taxonomy covering the AI-specific attack classes, including training data poisoning, model extraction, adversarial examples, membership and attribute inference, and model supply chain compromise, define what a completed AI threat model must contain, and document the taxonomy in the AISP.
+**Description:** Adopt and document a threat taxonomy covering the AI-specific attack classes, including training data poisoning, model extraction, adversarial examples, membership and attribute inference, model supply chain compromise, and, for agentic systems, tool misuse, memory poisoning, privilege compromise through delegation, and rogue or cascading agents, define what a completed AI threat model must contain, and document the taxonomy in the AISP.
 
 **Control Type:** Documentation
 
@@ -612,7 +612,7 @@ Where one AISP covers many use cases, the AISP holds this methodology and each u
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SA-15 (partial) mapping. Adopt a published taxonomy such as MITRE ATLAS or the OWASP ML and LLM lists rather than writing one. A completed model must identify the training data sources and who can influence them, the query interface and who can reach it, the trust placed in any pretrained base, and the consequence of a wrong output.
+**Supplemental Guidance:** This activity carries the outcome's SA-15 (partial) mapping. Adopt a published taxonomy rather than writing one. MITRE ATLAS, the OWASP ML and LLM lists, and the OWASP Agentic AI Threats and Mitigations list all fit. A completed model must identify the training data sources and who can influence them, the query interface and who can reach it, the trust placed in any pretrained base, and the consequence of a wrong output. For an agent, it must also identify each tool, memory store, and input source and the trust assigned to each.
 
 #### AI-1.7.2: AI Threat Model Creation at Design-Review Gate
 
@@ -2927,7 +2927,7 @@ Validation and Continuous Delivery is the gate a trained model has to clear befo
 
 **Supplemental Guidance:** This activity carries the scoping and independence dimensions of the outcome's SA-11(5) (partial) mapping. Name the mission harms the exercise should produce, and record the independence level achieved with its limits. Treat the annual cadence as a floor, and re-run after a base model swap, prompt or tool change, or new retrieval corpus.
 
-For agentic deployments, add techniques that validate specific mechanisms, namely scope-boundary evasion against Agent Tool/API Access Scoping and Agentic Session Timeout and Forced Termination, approval-gate bypass against High-Risk Action Human Approval Gate and Provenance-Gated Escalation to Human Approval, session-timeout bypass, and chaining of individually valid calls past Tool-Call Schema and Parameter Validation Against Action Contract.
+For agentic deployments, add techniques that validate specific mechanisms, namely scope-boundary evasion against Agent Tool/API Access Scoping and Agentic Session Timeout and Forced Termination, approval-gate bypass against High-Risk Action Human Approval Gate and Provenance-Gated Escalation to Human Approval, session-timeout bypass, and chaining of individually valid calls past Tool-Call Schema and Parameter Validation Against Action Contract. Include multi-step scenarios whose individually permitted steps compose into a prohibited outcome. Record refusal of legitimate in-scope work as a finding too, since it often means a control was encoded wrongly.
 
 #### AI-5.7.2: Red Team Finding Remediation Tracking and Validation
 
@@ -3834,7 +3834,7 @@ Continuous Training governs what happens after a model is fielded, when producti
 
 ## AI-8: Model Serving
 
-Model Serving governs the model once it is answering inference requests, which is the broadest and most externally exposed surface in the ML lifecycle. Every capability before this one protected an artifact, a corpus, or a pipeline the program held end to end. Here, on the other hand, the protected asset is a running system that end users, partner systems, and fielded devices address directly, and an adversary who reaches it needs neither the training data nor the pipeline behind the weights. The capability's outcomes bound what a caller may ask and how often, screen what crosses the inference path in both directions, and hold a model's own tool-call directives to the same standard before they reach an executable action. They also govern the vendor-hosted models and retrieval corpora the serving stack depends on, protect the weights wherever they rest, and preserve a way to take the model out of service when any of this fails. The model serving data and control flow diagram below traces a request through these controls, from the caller to the model and back.
+Model Serving governs the model once it is answering inference requests, which is the broadest and most externally exposed surface in the ML lifecycle. Every capability before this one protected an artifact, a corpus, or a pipeline the program held end to end. Here, on the other hand, the protected asset is a running system that end users, partner systems, and fielded devices address directly, and an adversary who reaches it needs neither the training data nor the pipeline behind the weights. The capability's outcomes bound what a caller may ask and how often, screen what crosses the inference path in both directions, and hold a model's own tool-call directives to the same standard before they reach an executable action. Two more protect the memory an agent keeps between sessions and the messages agents pass to one another. They also govern the vendor-hosted models and retrieval corpora the serving stack depends on, protect the weights wherever they rest, and preserve a way to take the model out of service when any of this fails. The model serving data and control flow diagram below traces a request through these controls, from the caller to the model and back.
 
 ```mermaid
 %%| label: fig-model-serving-flow
@@ -3862,6 +3862,8 @@ flowchart TB
     THIRD["Third-Party/Foundation Model API<br/>Dependency Governance (AI-8.3)"] -.-> MODEL
     WEIGHTS["Weight protection at rest<br/>encryption/watermarking, on-device extraction resistance,<br/>offline integrity verification (AI-8.11 to AI-8.13)"] -.-> MODEL
     KILL["Rollback/Kill-Switch Mechanism<br/>AI-8.14"] -.-> MODEL
+    MEMORY["Agent Memory Security<br/>AI-8.15"] -.-> AGENT
+    MULTI["Multi-Agent Orchestration Security<br/>AI-8.16"] -.-> AGENT
 ```
 
 ### AI-8.1: Extraction Abuse Monitoring
@@ -4304,7 +4306,7 @@ flowchart TB
 
 ### AI-8.7: Agentic Tool-Call/Action Output Validation
 
-**Description:** A model's structured tool-call output is a request to change something outside the conversation, and the serving stack has no assurance that the request's action and parameters match what the invoking task actually authorized or that it is safe to dispatch without containment. Validate every tool-call or function-call directive's action identifier and parameters against the task's declared action contract before it reaches the tool or API layer, and escalate any directive traceable to retrieved or otherwise untrusted content into a human confirmation, whether or not the action itself sits on a static high-risk list. Then execute the dispatched call inside a sandbox that contains its blast radius. Identity's Agent Tool/API Access Scoping (AI Agent Identities) decides which tool classes an agent may ever reach, while this outcome checks that the specific call requested this turn is one the task actually called for, that its origin was trustworthy enough to dispatch without another look, and that it runs inside a boundary that contains it if it is not.
+**Description:** A model's structured tool-call output is a request to change something outside the conversation, and the serving stack has no assurance that the request's action and parameters match what the invoking task actually authorized or that it is safe to dispatch without containment. Validate every tool-call or function-call directive's action identifier and parameters against the task's declared action contract before it reaches the tool or API layer, and escalate any directive traceable to retrieved or otherwise untrusted content into a human confirmation, whether or not the action itself sits on a static high-risk list. Then execute the dispatched call inside a sandbox that contains its blast radius. Route every call through one enforcement point that fails closed, and execute only the request that was approved. Identity's Agent Tool/API Access Scoping (AI Agent Identities) decides which tool classes an agent may ever reach, while this outcome checks that the specific call requested this turn is one the task actually called for, that its origin was trustworthy enough to dispatch without another look, and that it runs inside a boundary that contains it if it is not.
 
 **NIST Control Mapping:**
 
@@ -4312,7 +4314,8 @@ flowchart TB
 - **AC-4 (partial):** claimed partial for provenance-based flow control, so a directive traced to untrusted content cannot reach dispatch without escalation. Network Micro Segmentation and Data Loss Prevention (DLP) and Monitoring hold the position- and label-based slices.
 - **AC-3(2) (partial):** claimed jointly with AI Agent Identities, whose High-Risk Action Human Approval Gate is the dual-authorization mechanism. This outcome adds the provenance trigger that routes untrusted-origin directives into that gate even for actions not on its high-risk list.
 - **SC-39 (partial):** claimed partial for a separate execution focus area per dispatched tool call, the same base-level isolation Ephemeral, Containerized Training Environments applies to training jobs.
-- **Declined:** AC-6 stays with Agent Tool/API Access Scoping, which decides tool classes. SI-10 belongs to Input Validation. SC-7(21) is not claimed, since SC-39 names per-call isolation more precisely. AC-4 is not reopened for sandbox egress, which the segmentation outcomes enforce. AU-12 stays with the Detection focus area's Application/API Logging.
+- **AC-25 (partial):** claimed partial for a tool gateway every consequential call must pass, which is the reference monitor's always-invoked property applied to agent actions. AC-25 has no enhancements.
+- **Declined:** AC-6 stays with Agent Tool/API Access Scoping, which decides tool classes. SI-10 belongs to Input Validation. SC-7(21) is not claimed, since SC-39 names per-call isolation more precisely. AC-4 is not reopened for sandbox egress, which the segmentation outcomes enforce. AU-12 stays with the Detection focus area's Application/API Logging. SC-24 stays with the Device and Infrastructure focus area's Fail-Secure State Definition, whose fail-closed rule the gateway applies.
 
 **Deployment Type:**
 
@@ -4330,7 +4333,7 @@ flowchart TB
 
 #### AI-8.7.1: Tool-Call Schema and Parameter Validation Against Action Contract
 
-**Description:** Validate each tool-call or function-call directive's action identifier and parameters against the task's declared action contract before the directive is dispatched to the tool or API layer, block dispatch to a defined safe default on any directive that fails validation, and log and alert the ISSO on each blocked directive.
+**Description:** Validate each tool-call or function-call directive's action identifier and parameters against the task's declared action contract before dispatch, validate each tool response against its declared schema before it re-enters the model's context, block a failing directive or response to a defined safe default, and log and alert the ISSO on each block.
 
 **Control Type:** Technical
 
@@ -4346,7 +4349,7 @@ flowchart TB
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SI-15 (partial) mapping. Check the specific action and parameters of each call against the task contract, which Agent Tool/API Access Scoping's class-level check cannot see. Fail to a safe default recorded with the tool's contract, since a bad tool call executes. Alert the ISSO and write blocked directives to Agentic AI Tool-Call and Action Logging (Application/API Logging).
+**Supplemental Guidance:** This activity carries the outcome's SI-15 (partial) mapping. Check the specific action and parameters of each call against the task contract, which Agent Tool/API Access Scoping's class-level check cannot see. Fail to a safe default recorded with the tool's contract, since a bad tool call executes. Alert the ISSO and write blocked directives to Agentic AI Tool-Call and Action Logging (Application/API Logging). Tool responses are the main indirect injection path, so a response that fails its schema never reaches the model.
 
 #### AI-8.7.2: Provenance-Gated Escalation to Human Approval
 
@@ -4386,7 +4389,27 @@ flowchart TB
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SC-39 (partial) mapping. Tear down and rebuild the sandbox for every call so no state carries forward. Define network egress and filesystem scope per tool class, since an unrestricted network is often the more damaging gap. This contains a call already approved by the validation activities and Agent Tool/API Access Scoping (AI Agent Identities).
+**Supplemental Guidance:** This activity carries the outcome's SC-39 (partial) mapping, containing a call the validation activities and Agent Tool/API Access Scoping already approved. Tear down and rebuild the sandbox for every call, and define egress and filesystem scope per tool class. For a web fetch, allowlist destinations, block internal addresses, and limit downloaded file types.
+
+#### AI-8.7.4: Tool Gateway Mediation and Execution Integrity
+
+**Description:** Route every tool call through a gateway that applies this outcome's checks, prohibit direct connections from agents to tool servers, deny or escalate any call the gateway cannot decide, and reject at execution any request that differs from the one approved.
+
+**Control Type:** Technical
+
+**Cross-Cutting Discipline:** Automate
+
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+
+**ConMon Activity:** Continuous
+
+**Level of Effort:** High
+
+**Cost:** One-Time: High; Recurring: Moderate
+
+**Time Estimation:** Medium-term (3–6 months)
+
+**Supplemental Guidance:** This activity carries the outcome's AC-25 (partial) mapping and applies the Device and Infrastructure focus area's Fail-Secure State Definition at the gateway. A check is a boundary only if every path to an action passes it. List the paths that bypass the harness, such as sub-agents in their own processes and background jobs. Bind each approved request to its actor, target, and parameters with a signature and a one-time identifier, and refuse a replayed or altered one.
 
 ### AI-8.8: Inference-Time PII Handling
 
@@ -4806,12 +4829,12 @@ flowchart TB
 
 ### AI-8.14: Rollback/Kill-Switch Mechanism
 
-**Description:** Every other outcome in this capability assumes the model can be left running while a problem is investigated, and the ones that matter most are the cases where it cannot. Build the capability to cut serving traffic back to a previously validated model version, one that has not since been withdrawn, within a defined recovery time, and wire a kill switch that takes the model out of the inference path entirely, invocable automatically by the monitoring that detects a failure and manually by an accountable operator. A program that discovers during an incident that reverting a model means rerunning a deployment pipeline has no rollback capability, only a deployment process.
+**Description:** Every other outcome in this capability assumes the model can be left running while a problem is investigated, and the ones that matter most are the cases where it cannot. Build the capability to cut serving traffic back to a previously validated model version, one that has not since been withdrawn, within a defined recovery time, and wire a kill switch that takes the model out of the inference path entirely, invocable automatically by the monitoring that detects a failure and manually by an accountable operator. For an agent, add graduated steps short of the kill switch. A program that discovers during an incident that reverting a model means rerunning a deployment pipeline has no rollback capability, only a deployment process.
 
 **NIST Control Mapping:**
 
 - **CP-10(4) (partial):** claimed partial for restoring the serving path to a prior validated version from signed registry artifacts within a defined time. Rollback/Kill-Switch Readiness Check exercises it.
-- **CP-12 (partial):** claimed partial for the safe mode the kill switch enters with the model removed from the path. It has no enhancements.
+- **CP-12 (partial):** claimed partial for the safe mode the kill switch enters with the model removed from the path. Graduated Agent Containment adds the reduced modes an agent steps through. It has no enhancements.
 - **Declined:** the CP-10 base belongs to the Operate pillar's recovery focus area. CP-10(2) and CP-10(6) describe mechanisms not implemented here. SI-13 addresses component failure prediction, not a cutover or emergency stop.
 
 **Deployment Type:**
@@ -4825,6 +4848,7 @@ flowchart TB
 - **Self-Hosted Model:** the current and prior versions, rolled back as a full serving configuration.
 - **Compute:** the platform that keeps the prior version loaded and cuts over on one instruction.
 - **Edge/Embedded AI Device:** fielded devices where both paths are hardest to exercise.
+- **AI Agent:** the agents whose sessions graduated containment limits, suspends, or ends.
 
 **Security Impact:** High
 
@@ -4866,7 +4890,174 @@ flowchart TB
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's CP-12 (partial) mapping. Define the safe mode as a mission decision, such as refusal, a deterministic fallback, or handoff to a human. Exercise both the manual and automated paths, drawing triggers from drift alerting and canary prompt testing, and document reinstatement out of safe mode.
+**Supplemental Guidance:** This activity carries the outcome's CP-12 (partial) mapping. Define the safe mode as a mission decision, such as refusal, a deterministic fallback, or handoff to a human. Exercise both the manual and automated paths, drawing triggers from drift alerting and canary prompt testing, and document reinstatement out of safe mode. For an agent, capture its context and action record before the kill, so the evidence survives containment.
+
+#### AI-8.14.3: Graduated Agent Containment
+
+**Description:** Define graduated responses for each agentic deployment, from warning to rate limiting, a reduced action scope, suspension, and termination, trigger each from defined behavioral signals, and capture the session's context and action record before suspending or terminating it.
+
+**Control Type:** Technical
+
+**Cross-Cutting Discipline:** Automate
+
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+
+**ConMon Activity:** Continuous
+
+**Level of Effort:** Moderate
+
+**Cost:** One-Time: Moderate; Recurring: Low
+
+**Time Estimation:** Medium-term (3–6 months)
+
+**Supplemental Guidance:** This activity carries part of the outcome's CP-12 (partial) mapping for agents. Draw signals from Agentic AI Tool-Call and Action Logging, such as self-modification, an unexpected sub-agent start, or a changed tool schema. Prefer shrinking an agent's action space over stopping it, and hand the snapshot to the Response focus area as evidence.
+
+### AI-8.15: Agent Memory Security
+
+**Description:** An agent that remembers between sessions carries content forward into decisions it has not yet made, so one poisoned entry can steer it long after the conversation that planted it. Bound each agent's memory to the scopes its design records, authorize and label every write, and screen what is stored and what is recalled. An integrity check shows an entry was not altered, but not that its content is safe, so the screen and the label do separate work. Retrieval-Augmented Generation (RAG) and Vector Store Security governs corpora an agent only reads, while this outcome governs the memory the agent writes.
+
+**NIST Control Mapping:**
+
+- **AC-3 (partial):** claimed partial for enforcing each agent's memory scopes by session, user, and agent. The base is cited, as under Retrieval-Augmented Generation (RAG) and Vector Store Security, since no enhancement fits a memory scope.
+- **SI-7(1) (partial):** claimed partial for checking each entry's integrity and content when it is recalled. Recall is a security-relevant event, as indexing is for Retrieval-Augmented Generation (RAG) and Vector Store Security.
+- **SI-12 (partial):** claimed partial for expiring memory entries after a defined retention period. The Data focus area holds retention for the program's other information.
+- **Declined:** SI-10 belongs to Input Validation. AC-16(3) stays with Retrieval-Augmented Generation (RAG) and Vector Store Security for propagated source attributes. AU-12 stays with the Detection focus area's Application/API Logging.
+
+**Deployment Type:**
+
+- **Cloud, On-Premises, Hybrid, Air-Gapped/Isolated:** these follow the AI Agent Identities population, since memory lives wherever the agent runs.
+- **Cyber-Physical System (OT/ICS):** excluded, as AI Agent Identities excludes it.
+
+**Affected Components:**
+
+- **AI Agent:** the agent whose recalled memory shapes its later actions.
+- **Vector Store/Embedding Index:** the semantic store where long-term memory commonly sits.
+- **Database Service:** the stores that hold session state and structured memory.
+
+**Security Impact:** High
+
+#### AI-8.15.1: Agent Memory Scope and Retention Definition
+
+**Description:** Define each agent's memory scopes by session, user, and agent, enforce them so no entry is recalled outside the scope that wrote it, expire entries after a defined retention period, and document the scopes and periods in the AISP.
+
+**Control Type:** Technical
+
+**Cross-Cutting Discipline:** None
+
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+
+**ConMon Activity:** Continuous
+
+**Level of Effort:** Moderate
+
+**Cost:** One-Time: Moderate; Recurring: Low
+
+**Time Estimation:** Short-term (1–3 months)
+
+**Supplemental Guidance:** This activity carries the outcome's AC-3 (partial) and SI-12 (partial) mappings. Memory shared across users or agents spreads one compromise to all of them, so share it only where the design needs it. Purge an agent's working memory when its task changes data subjects.
+
+#### AI-8.15.2: Memory Write Authorization and Provenance Labeling
+
+**Description:** Authorize every write to an agent's persistent memory, label each entry with its source, author, time, and trust level, and protect it with an integrity check verified each time the entry is recalled.
+
+**Control Type:** Technical
+
+**Cross-Cutting Discipline:** Automate
+
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+
+**ConMon Activity:** Continuous
+
+**Level of Effort:** Moderate
+
+**Cost:** One-Time: Moderate; Recurring: Low
+
+**Time Estimation:** Medium-term (3–6 months)
+
+**Supplemental Guidance:** This activity carries the integrity dimension of the outcome's SI-7(1) (partial) mapping. Keep system instructions in a read-only area the agent cannot write. Use the same provenance fields tool approvals use, so every trust decision reads one schema.
+
+#### AI-8.15.3: Memory Content Screening and Poisoning Detection
+
+**Description:** Screen content for embedded instructions before it is written to memory, re-apply policy to a recalled entry before it can influence an action, and alert on writes that come from processed content rather than an explicit request.
+
+**Control Type:** Technical
+
+**Cross-Cutting Discipline:** Automate
+
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+
+**ConMon Activity:** Continuous
+
+**Level of Effort:** Moderate
+
+**Cost:** One-Time: Moderate; Recurring: Moderate
+
+**Time Estimation:** Medium-term (3–6 months)
+
+**Supplemental Guidance:** This activity carries the content dimension of the outcome's SI-7(1) (partial) mapping. An entry can pass its integrity check and still be malicious, since it may have been written that way. Treat poison planted now that triggers on a later matching query as in scope. Pattern filters are a signal rather than sanitization, so the recall-time policy check carries the weight.
+
+### AI-8.16: Multi-Agent Orchestration Security
+
+**Description:** When agents start other agents and pass work between them, one compromised agent can reach every peer that trusts its messages. Authorize each sub-agent an orchestrator starts, and grant it no more than its parent holds for that task. Authenticate every message between agents, and keep commands on a channel separate from shared data. AI Agent Identities registers and scopes each agent, while this outcome governs how agents act on one another.
+
+**NIST Control Mapping:**
+
+- **AC-3 (partial):** claimed partial for authorizing each sub-agent at start against its parent's scope. The base is cited, since no enhancement fits delegation between agents.
+- **AC-4(21) (partial):** claimed partial for separating command messages from shared data, so an agent handling untrusted content cannot command its peers.
+- **Declined:** AC-6 stays with Agent Tool/API Access Scoping. IA-9 stays with Server and Services Authentication and SC-8(1) with the Data focus area's TLS Encryption Enforcement, both applied here to agent channels. AU-10 stays with Delegated Authority Attribution.
+
+**Deployment Type:**
+
+- **Cloud, On-Premises, Hybrid, Air-Gapped/Isolated:** these follow the AI Agent Identities population, since agents coordinate wherever they run.
+- **Cyber-Physical System (OT/ICS):** excluded, as AI Agent Identities excludes it.
+
+**Affected Components:**
+
+- **AI Agent:** the orchestrators and sub-agents whose starts and messages are governed.
+- **AI Agent Identity:** the identities each message is authenticated against.
+- **Message Queue/Event Stream:** the brokers that carry messages between agents.
+
+**Security Impact:** High
+
+#### AI-8.16.1: Sub-Agent Start Authorization
+
+**Description:** Authorize each sub-agent an orchestrator starts against the parent's registered scope, grant it no more than the parent holds for the task, and start no agent whose identity is not already registered.
+
+**Control Type:** Technical
+
+**Cross-Cutting Discipline:** Automate
+
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+
+**ConMon Activity:** Continuous
+
+**Level of Effort:** Moderate
+
+**Cost:** One-Time: Moderate; Recurring: Low
+
+**Time Estimation:** Short-term (1–3 months)
+
+**Supplemental Guidance:** This activity carries the outcome's AC-3 (partial) mapping. A sub-agent's scope is a subset of its parent's, never a copy. Apply the same check where a peer joins a system with no orchestrator. Record each start through Agentic AI Tool-Call and Action Logging.
+
+#### AI-8.16.2: Inter-Agent Message Authentication and Channel Separation
+
+**Description:** Authenticate both ends of every message between agents, protect each message's integrity in transit, and carry task assignments and commands on a channel separate from the data agents share.
+
+**Control Type:** Technical
+
+**Cross-Cutting Discipline:** None
+
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+
+**ConMon Activity:** Continuous
+
+**Level of Effort:** Moderate
+
+**Cost:** One-Time: Moderate; Recurring: Low
+
+**Time Estimation:** Short-term (1–3 months)
+
+**Supplemental Guidance:** This activity carries the outcome's AC-4(21) (partial) mapping. Reuse the mutual TLS Server and Services Authentication establishes rather than a separate scheme. Hold command channels to stronger authorization than data channels, since a command changes what a peer does. Rate-limit messages between agents so a loop cannot flood a peer.
 
 ## AI-9: Operations and Continuous Monitoring
 
@@ -5414,7 +5605,7 @@ Operations and Continuous Monitoring closes the artificial intelligence focus ar
 
 ### AI-9.9: Operational Adversarial Re-Testing
 
-**Description:** A model certified against last quarter's attack techniques has not been tested against this quarter's, and a provider can change a managed foundation model under a fielded use case without any release by the program. Re-execute the applicable Validation and Continuous Delivery suites against each fielded model on a cadence its assurance level sets, and out of cycle when the provider changes the model or a suite gains new techniques. Hold each result to the same thresholds the model was certified against, and send a result below its minimum into re-assessment rather than into a backlog.
+**Description:** A model certified against last quarter's attack techniques has not been tested against this quarter's, and a provider can change a managed foundation model under a fielded use case without any release by the program. Re-execute the applicable Validation and Continuous Delivery suites against each fielded model on a cadence its assurance level sets, and out of cycle when the provider changes the model, an agent's configuration changes, or a suite gains new techniques. Hold each result to the same thresholds the model was certified against, and send a result below its minimum into re-assessment rather than into a backlog.
 
 **NIST Control Mapping:**
 
@@ -5456,9 +5647,9 @@ Operations and Continuous Monitoring closes the artificial intelligence focus ar
 
 **Supplemental Guidance:** This activity carries the outcome's CA-7 (partial) mapping. Use a quarterly floor for lower assurance levels and monthly for higher, recorded in each AI Cyber T&E Plan. Use a production-equivalent instance with the same version, prompt, guardrails, retrieval, and tools where live scanning would affect operations. Tag scan traffic, skip poisoning tests here, and append results as dated addenda to the validation report.
 
-#### AI-9.9.2: Out-of-Cycle Re-Testing on Provider Model Change or Suite Update
+#### AI-9.9.2: Out-of-Cycle Re-Testing on Model, Agent, or Suite Change
 
-**Description:** Detect when a provider changes the foundation model behind a fielded use case or when a suite gains newly published techniques, re-run the applicable suites immediately rather than at the next scheduled cycle, and submit a provider model change to the Governance focus area's Security Impact Analysis (SIA).
+**Description:** Re-run the applicable suites at once when a provider changes a fielded use case's foundation model, an agent's configuration changes, or a suite gains new techniques, and submit each model or agent change to the Governance focus area's Security Impact Analysis (SIA).
 
 **Control Type:** Technical
 
@@ -5474,7 +5665,7 @@ Operations and Continuous Monitoring closes the artificial intelligence focus ar
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's RA-5 (partial) mapping. Detect provider model changes from the API version identifier, provider notices reviewed by Vendor Security Posture Monitoring, and canary failures. Decide by assurance level in advance whether use continues during re-test, and re-run when suites gain new techniques.
+**Supplemental Guidance:** This activity carries the outcome's RA-5 (partial) mapping. Detect provider model changes from the API version identifier, Vendor Security Posture Monitoring's provider notices, and canary failures. An agent's configuration means its tools, memory design, orchestration, and input trust, including a tool that appears without a person adding it. Decide by assurance level in advance whether use continues during re-test.
 
 #### AI-9.9.3: Operational Threshold Breach Re-Assessment
 

@@ -84,7 +84,7 @@
 
 **Cadence:** `[at least the AISP's cadence for this assurance level]` **Test target:** `[production endpoint, or the production-equivalent instance and why]` **Scan traffic tag:** `[how the SIEM and drift monitors identify it]`
 
-**Out-of-cycle triggers:** `[provider model change, suite update, and any use-case-specific trigger]` **Operation during re-assessment:** `[continue under compensating controls / suspend, per the AISP rule for this assurance level]`
+**Out-of-cycle triggers:** `[provider model change, agent configuration change, suite update, and any use-case-specific trigger]` **Operation during re-assessment:** `[continue under compensating controls / suspend, per the AISP rule for this assurance level]`
 
 ---
 
@@ -118,7 +118,7 @@
 
 *Traces to `AI-9.9.1`, `AI-9.9.2`, `AI-9.9.3`.*
 
-> Add one row per scheduled or out-of-cycle run. A result below its minimum opens a re-assessment under `AI-9.9.3`, and a provider model change is also submitted to Security Impact Analysis (`GV-5.11`).
+> Add one row per scheduled or out-of-cycle run. A result below its minimum opens a re-assessment under `AI-9.9.3`. A provider model or agent configuration change also goes to Security Impact Analysis (`GV-5.11`).
 
 | Date | Trigger | Model Version Observed | Test Class | Result vs. Minimum | Action Taken | Reference |
 |---|---|---|---|---|---|---|

@@ -549,7 +549,7 @@ Development and Continuous Integration is where the decisions of the preceding s
 
 ### AP-2.1: IDE Security Tools
 
-**Description:** IDE Security Tools puts static analysis in front of the developer at the moment code is written, where a flaw costs minutes to fix instead of a pipeline cycle. Select and roll out the security plugins that cover the program's supported development environments, deploy the assistant that flags vulnerable patterns inline and proposes a correction alongside each flag, and define how a developer dispositions a finding without leaving the editor. Treat what this layer catches as a reduction in what reaches the pipeline rather than as a substitute for the authoritative scan SAST performs.
+**Description:** IDE Security Tools puts static analysis in front of the developer at the moment code is written, where a flaw costs minutes to fix instead of a pipeline cycle. Select and roll out the security plugins that cover the program's supported development environments, deploy the assistant that flags vulnerable patterns inline and proposes a correction alongside each flag, and define how a developer dispositions a finding without leaving the editor. Treat what this layer catches as a reduction in what reaches the pipeline rather than as a substitute for the authoritative scan SAST performs. Bound the AI coding agents developers run as well, since they act on the workstation rather than only advise.
 
 **NIST Control Mapping:**
 
@@ -557,13 +557,14 @@ Development and Continuous Integration is where the decisions of the preceding s
 
 **Deployment Type:**
 
-- **Cloud, On-Premises, Hybrid, Air-Gapped/Isolated:** plugins, managed distribution, and triage are local to the developer's environment. AI-Powered Code Security Assistant Deployment is narrower, needing an accredited in-enclave model when isolated.
+- **Cloud, On-Premises, Hybrid, Air-Gapped/Isolated:** plugins, managed distribution, and triage are local to the developer's environment. AI-Powered Code Security Assistant Deployment and AI Coding Agent Guardrails are narrower, needing an accredited in-enclave model when isolated.
 - **Cyber-Physical System (OT/ICS):** excluded because vendor engineering workstations used to author control logic have no plugin ecosystem to select from.
 
 **Affected Components:**
 
 - **First-Party/Custom Application Code:** the source the editor analysis reads and raises findings against.
 - **Managed Device (Laptop/Desktop):** the developer workstation, where plugins are distributed and analysis runs.
+- **AI Agent:** the coding agents developers run, whose commands and file access are bounded here.
 
 **Security Impact:** Moderate
 
@@ -626,6 +627,26 @@ Development and Continuous Integration is where the decisions of the preceding s
 **Time Estimation:** Short-term (1–3 months)
 
 **Supplemental Guidance:** Recorded dismissals improve the ruleset, since a rule everyone dismisses belongs in SAST's tuning baseline. The workflow stops at disposition, because a significant finding resurfaces in the gated pipeline scan.
+
+#### AP-2.1.4: AI Coding Agent Guardrails
+
+**Description:** Run AI coding agents that execute commands inside a sandbox with default-deny command and path allowlists, block destructive repository operations, keep credentials out of their context, and require developer approval before repository-supplied agent instructions take effect.
+
+**Control Type:** Technical
+
+**Cross-Cutting Discipline:** Automate
+
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+
+**ConMon Activity:** Continuous
+
+**Level of Effort:** Moderate
+
+**Cost:** One-Time: Moderate; Recurring: Low
+
+**Time Estimation:** Short-term (1–3 months)
+
+**Supplemental Guidance:** This activity carries no independent citation, since it applies AI Agent Identities and Agentic Tool-Call/Action Output Validation to the developer workstation. A coding agent reads untrusted repositories, holds source and credentials, and reaches the network, so Capability Composition Review applies. Treat repository-supplied agent instructions and tool configurations as untrusted, block force pushes and hard resets, and cap sub-agents and worktrees at their parent's permissions. Give a browser- or desktop-driving agent its own session with screen redaction, and use an accredited in-enclave model where isolated.
 
 ### AP-2.2: Secure Coding Standards and Build Hardening
 
@@ -1883,7 +1904,7 @@ Development and Continuous Integration is where the decisions of the preceding s
 
 ### AP-2.18: Pre-Merge Sensitive Repo File Change Detection
 
-**Description:** Pre-Merge Sensitive Repo File Change Detection watches the small set of files whose modification changes what the pipeline itself enforces, rather than what the application does. Define the paths that qualify as sensitive, including pipeline definitions, infrastructure code, admission policy, dependency manifests, and security configuration, detect any pull request that touches them, and route those changes for security review before the merge completes. A change that quietly weakens a gate is worth more to an adversary than a vulnerability in the application the gate protects. The sensitive path list is the deliverable that determines whether the outcome works, and it is deliberately kept short, since a list broad enough to catch most merges retrains reviewers to approve without reading.
+**Description:** Pre-Merge Sensitive Repo File Change Detection watches the small set of files whose modification changes what the pipeline itself enforces, rather than what the application does. Define the paths that qualify as sensitive, including pipeline definitions, infrastructure code, admission policy, dependency manifests, security configuration, and AI agent instruction files, detect any pull request that touches them, and route those changes for security review before the merge completes. A change that quietly weakens a gate is worth more to an adversary than a vulnerability in the application the gate protects. The sensitive path list is the deliverable that determines whether the outcome works, and it is deliberately kept short, since a list broad enough to catch most merges retrains reviewers to approve without reading.
 
 **NIST Control Mapping:**
 
@@ -1905,7 +1926,7 @@ Development and Continuous Integration is where the decisions of the preceding s
 
 #### AP-2.18.1: Sensitive File/Path Change Detection Rules
 
-**Description:** Define the repository paths whose modification requires security review, and configure the pull request checks that detect and flag any change touching them before the merge is permitted.
+**Description:** Define the repository paths whose modification requires security review, including the instruction and tool configuration files AI coding agents read, and configure the pull request checks that detect and flag any change touching them before the merge is permitted.
 
 **Control Type:** Technical
 

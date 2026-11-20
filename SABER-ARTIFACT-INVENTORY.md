@@ -513,19 +513,20 @@ Application Security Plan (ASP)
 
 ## AISP Document Outline
 
-This is a proposed table of contents for the AISP (`AI-10.1`), the Artificial Intelligence focus area's governing plan. Each of its 21 items carries an explicit instruction to document its output in the AISP.
+This is a proposed table of contents for the AISP (`AI-10.1`), the Artificial Intelligence focus area's governing plan. Each of its 22 items carries an explicit instruction to document its output in the AISP.
 
-**Where the 21 items come from:**
+**Where the 22 items come from:**
 - **9 items `AI-10.1.1` names directly or as a clear pair:** `AI-1.7.1` (ML-specific threat taxonomy), `AI-1.6.2` (robustness testing scope), `AI-1.4.1` and `AI-1.4.4` (approved component criteria and intake process), `AI-6.8.1` (approved optimization criteria), `AI-4.11.1` (misuse and abuse scenarios), `AI-4.8.2` (training infrastructure hardening baseline), `AI-6.5.1` (certification risk scoring model), and `AI-9.8.1` (disposal policy).
 - **4 items that match by shape:** `AI-1.3.1` (Model Architecture/Vendor Selection Criteria Definition), `AI-1.8.2` (OT-Adjacent AI Risk Assessment Gate), `AI-1.8.3` (AI/OT Boundary Isolation Architecture), and `AI-8.3.1` (Third-Party Model API Data Governance). Each is a standard the program defines once, though `AI-10.1` does not name it.
 - **2 items drawn from activities that mix a standard with per-instance work:** `AI-1.1.1` and `AI-1.1.2` (AI Use Case Intake and Onboarding), the same blend as the ASP's `AP-1.2.1` and `AP-1.2.2`.
 - **3 privacy and robustness requirement items:** `AI-1.2.1` (Privacy Requirement Derivation from Data Classification and Regulatory Scope), `AI-1.2.2` (Differential Privacy/Anonymization Requirement Definition), and `AI-1.6.1` (Robustness Requirement Derivation from Threat Model and Use Case Criticality), each a standard the program defines once.
 - **3 Cyber T&E items:** `AI-6.5.3` (the version-over-version regression tolerance), `AI-9.9.1` (the operational re-test cadence by assurance level), and `AI-9.9.3` (the shortfall and continued-operation rules), each a program-wide rule held in the AISP's Section 3. The per-use-case values those rules produce belong in the AI Cyber T&E Plan and Report (`templates/AI-CYBER-TE-PLAN-AND-REPORT-TEMPLATE.md`), not the AISP.
+- **1 agent memory item:** `AI-8.15.1` (Agent Memory Scope and Retention Definition), whose scopes and retention periods are a program-wide rule for each agentic deployment.
 - **Excluded:** every other Documentation activity in `AI-1` through `AI-9` is a register, report, or per-instance validation record rather than a standard. For example, `AI-3.2.2` (Reproducibility Validation) compares one run against a recorded configuration.
 
 **`AI-1.8.1` (OT-Adjacent AI Prohibited Use Case Policy) belongs to the AI/ML Governance Charter, not the AISP.** It is a categorical boundary the AI/ML Governance Review Board enforces at intake, much like the never-carried band of a risk appetite statement, rather than a technical standard an ML engineer builds against. Its sibling `AI-1.8.2`, a technical risk assessment gate, stays here in Section 5, which is titled OT and Safety-Critical AI Risk Assessment and Architecture for that reason.
 
-**The outline follows `templates/AISP-TEMPLATE.md`'s thematic structure.** The 21 items fall into 8 sections by subject, and 1 activity, the approved optimization technique catalog, moves to an appendix as reference data.
+**The outline follows `templates/AISP-TEMPLATE.md`'s thematic structure.** The 22 items fall into 9 sections by subject, and 1 activity, the approved optimization technique catalog, moves to an appendix as reference data.
 
 ```
 AI/ML Security Plan (AISP)
@@ -537,6 +538,7 @@ AI/ML Security Plan (AISP)
 ├── 6. Training Infrastructure Configuration (AI-4.8.2)
 ├── 7. Deployment Risk and Optimization Governance (AI-6.5.1)
 ├── 8. Model Disposal (AI-9.8.1)
+├── 9. Agent Memory Scopes and Retention (AI-8.15.1)
 └── Appendix: Reference Catalogs
     └── Approved Optimization Technique Catalog (AI-6.8.1)
 ```

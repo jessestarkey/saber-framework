@@ -2068,16 +2068,16 @@ Non-Person Entity Identity Protection extends the same proofing-to-continuous-tr
 
 ### ID-3.3: AI Agent Identities
 
-**Description:** AI Agent Identities governs the program's autonomous and semi-autonomous AI agents as first-class non-person identities, layering agent-specific controls on a base credential it does not re-establish, namely the native cloud workload identity from Cloud Workload Identities or the governed service account from Application and Service Account Identities that each agent must already hold. Register each agent as its own governed identity, issue it short-lived task-scoped credentials, and continuously right-size the tools and data sources it may reach, admitting only vetted external tool-providing servers into that set and monitoring each one for drift after approval. Bind its actions to the principal that invoked them, bound each session to a maximum duration with forced termination and human re-authorization to resume, and gate its high-risk actions behind human approval. Treat the agent as a bounded, attributable actor whose blast radius, reachable capabilities, and irreversible actions are all constrained by design, so a manipulated or misbehaving agent cannot act beyond the task it was given.
+**Description:** AI Agent Identities governs the program's autonomous and semi-autonomous AI agents as first-class non-person identities, layering agent-specific controls on a base credential it does not re-establish, namely the native cloud workload identity from Cloud Workload Identities or the governed service account from Application and Service Account Identities that each agent must already hold. Register each agent as its own governed identity, issue it short-lived task-scoped credentials, and continuously right-size the tools and data sources it may reach, admitting only vetted external tool-providing servers into that set and monitoring each one for drift after approval. Admit peer agents the same way, and refuse a scope that combines untrusted input, sensitive data, and outbound reach. Bind its actions to the principal that invoked them, bound each session to a maximum duration with forced termination and human re-authorization to resume, and gate its high-risk actions behind human approval. Delegation narrows at each hop. Treat the agent as a bounded, attributable actor whose blast radius, reachable capabilities, and irreversible actions are all constrained by design, so a manipulated or misbehaving agent cannot act beyond the task it was given.
 
 **NIST Control Mapping:**
 
-- **AC-6 (partial):** Agent Tool/API Access Scoping right-sizes which tools, APIs, and data sources an agent may invoke. It joins the focus area's other right-sizing activities, while other outcomes hold the rest of the control.
+- **AC-6 (partial):** Agent Tool/API Access Scoping right-sizes which tools, APIs, and data sources an agent may invoke. Capability Composition Review refuses a scope whose grants together form an exfiltration path. It joins the focus area's other right-sizing activities, while other outcomes hold the rest of the control.
 - **AU-10 (partial):** This partial claim covers Delegated Authority Attribution, which binds each agent action to the principal that invoked it, as the base control's process-acting-for-an-individual wording describes. AU-10's enhancements address data producers, custody, and reviewers instead.
 - **AC-3(2) (partial):** High-Risk Action Human Approval Gate requires a human approver before an agent executes defined high-risk actions. The broader enforcement is held by other outcomes.
 - **AC-12 (partial):** Agentic Session Timeout and Forced Termination bounds agent sessions and forces termination or re-authorization. Continuous Authentication holds the human session population, and the two are tracked jointly.
-- **SA-9 (partial):** This claim covers admitting external tool-providing servers to an agent's reachable set and monitoring their declared catalogs. Such servers assert their own callable actions at connection time, a risk distinct from a conventional API. Four other outcomes, including Contract Security Requirements, hold the other provider populations.
-- **Declined:** IA-9 is already satisfied by the base identity from Cloud Workload Identities or Application and Service Account Identities. AC-6 stays with Agent Tool/API Access Scoping. SI-15 and AC-4 belong to Agentic Tool-Call/Action Output Validation.
+- **SA-9 (partial):** This claim covers admitting external tool-providing servers and peer agents to an agent's reachable set and monitoring their declared catalogs. Such servers assert their own callable actions at connection time, a risk distinct from a conventional API. Four other outcomes, including Contract Security Requirements, hold the other provider populations.
+- **Declined:** IA-9 is already satisfied by the base identity from Cloud Workload Identities or Application and Service Account Identities. SI-15 and AC-4 belong to Agentic Tool-Call/Action Output Validation.
 
 **Deployment Type:**
 
@@ -2131,11 +2131,11 @@ Non-Person Entity Identity Protection extends the same proofing-to-continuous-tr
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries no independent citation and does not join the AC-2(6) tracking, which covers time-bound human elevation. Its per-task credential is sized against Agent Tool/API Access Scoping and gated by High-Risk Action Human Approval Gate. ConMon Activity is Continuous because issuance mints and expires a credential per task.
+**Supplemental Guidance:** This activity carries no independent citation and does not join the AC-2(6) tracking, which covers time-bound human elevation. Its per-task credential is sized against Agent Tool/API Access Scoping and gated by High-Risk Action Human Approval Gate. ConMon Activity is Continuous because issuance mints and expires a credential per task. Keep the credential out of the model's context. An executor outside the model presents it, and the agent sees only an opaque handle.
 
 #### ID-3.3.3: External Tool-Provider Registration and Approval
 
-**Description:** Register each external tool-providing server an agent may connect to as its own reviewed entry, recording its operator, the tool catalog and data access it declares, and the residency and trust terms it is held to, and block an agent from adding a server's tools to its reachable set until that entry is approved.
+**Description:** Register each tool-providing server or peer agent as a reviewed entry recording its operator, declared catalog or agent card, data access, and trust terms, scan its declared text for embedded instructions, and admit none of its tools until the entry is approved.
 
 **Control Type:** Technical
 
@@ -2151,7 +2151,7 @@ Non-Person Entity Identity Protection extends the same proofing-to-continuous-tr
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SA-9 (partial) mapping for the admission element. A tool-providing server declares its own catalog at connection time, and the agent reads that declaration as context, so an unreviewed server is an unreviewed input to the agent's reasoning. It is Level 1 because Agent Tool/API Access Scoping presupposes that servers have cleared this gate.
+**Supplemental Guidance:** This activity carries the outcome's SA-9 (partial) mapping for the admission element. A tool-providing server declares its own catalog at connection time, and the agent reads that declaration as context, so an unreviewed server is an unreviewed input to the agent's reasoning. Show the reviewer each tool's full description, not only its name, and reject a description that refers to another tool. It is Level 1 because Agent Tool/API Access Scoping presupposes that servers have cleared this gate.
 
 #### ID-3.3.4: Agent Tool/API Access Scoping
 
@@ -2175,7 +2175,7 @@ Non-Person Entity Identity Protection extends the same proofing-to-continuous-tr
 
 #### ID-3.3.5: Tool-Provider Catalog Drift Detection
 
-**Description:** Record a hash or signed baseline of each admitted server's declared tool catalog, names, descriptions, and parameter schemas at approval time, compare it against what the server presents on each connection, and hold any changed entry out of the agent's reachable set until it clears re-review.
+**Description:** Baseline each admitted server's tool catalog or peer agent's card by hash at approval, compare it on each connection, hold a changed entry out until re-review, and re-review every approval at a defined maximum age.
 
 **Control Type:** Technical
 
@@ -2191,11 +2191,11 @@ Non-Person Entity Identity Protection extends the same proofing-to-continuous-tr
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SA-9 (partial) mapping for the ongoing-monitoring element, applied to a tool catalog. An admitted server's operator can later change a tool, widen a parameter, or embed an instruction in a description without tripping any credential control. Comparison runs against the declaration, while Agentic Tool-Call/Action Output Validation watches call behavior.
+**Supplemental Guidance:** This activity carries the outcome's SA-9 (partial) mapping for the ongoing-monitoring element, applied to a tool catalog. An admitted server's operator can later change a tool, widen a parameter, or embed an instruction in a description without tripping any credential control. Comparison runs against the declaration, while Agentic Tool-Call/Action Output Validation watches call behavior. Expire approvals at a fixed age, since an approval is only as current as the declaration it judged.
 
 #### ID-3.3.6: Delegated Authority Attribution
 
-**Description:** Bind every agent action back to the human or system principal that invoked it through an on-behalf-of chain, so that each action is attributable to an accountable party rather than to the agent alone.
+**Description:** Bind every agent action back to the human or system principal that invoked it through an on-behalf-of token exchange that narrows the scope at each delegation hop, stays within a defined depth limit, and holds to the task that principal requested.
 
 **Control Type:** Technical
 
@@ -2211,7 +2211,7 @@ Non-Person Entity Identity Protection extends the same proofing-to-continuous-tr
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity owns the outcome's AU-10 (partial) mapping, cited at the base level because AU-10's definition covers a process acting on behalf of an individual. It is partial because the Detection focus area's Application/API Logging captures and retains the records. This activity owns only binding each agent action to its invoking principal.
+**Supplemental Guidance:** This activity owns the outcome's AU-10 (partial) mapping, partial because Application/API Logging captures and retains the records. Bind each action to its invoking principal through a signed task record a sub-agent cannot rewrite. Deny any action outside that record, even one the scope allows. This closes the confused deputy path.
 
 #### ID-3.3.7: High-Risk Action Human Approval Gate
 
@@ -2252,6 +2252,26 @@ Non-Person Entity Identity Protection extends the same proofing-to-continuous-tr
 **Time Estimation:** Medium-term (3–6 months)
 
 **Supplemental Guidance:** This activity carries the outcome's AC-12 (partial) mapping, bounding how long an agent session runs even if its credential is re-minted. It also suspends a session whose actions approach a prohibited action in Agent Identity Registration's scope record, routing to the High-Risk Action Human Approval Gate decision point. Thresholds are reviewed annually and adjusted from red team findings.
+
+#### ID-3.3.9: Capability Composition Review
+
+**Description:** Review each agent's registered scope for the combination of untrusted input, access to sensitive data, and the ability to send data out or change state, and approve no scope holding all three unless the legs are split across separately authorized components or the AO accepts the residual risk.
+
+**Control Type:** Process
+
+**Cross-Cutting Discipline:** None
+
+**Maturity Model:** Level 1 (Mandatory, required for ATO)
+
+**ConMon Activity:** Periodic (Event-Driven)
+
+**Level of Effort:** Low
+
+**Cost:** One-Time: Low; Recurring: Low
+
+**Time Estimation:** Short-term (1–3 months)
+
+**Supplemental Guidance:** This activity carries part of the outcome's AC-6 (partial) mapping, since each grant can be least privilege while the set is not. An agent holding all three legs can be steered into sending out what it reads. Split the legs where possible, such as a reader with no outbound reach. An accepted exception needs enforcement outside the model, with human approval as support rather than the only control.
 
 ### ID-3.4: Server and Services Authentication
 
