@@ -1,6 +1,6 @@
 # AI Cyber Test and Evaluation (T&E) Plan and Report — Template
 
-> **How to use this template.** This is a fill-in scaffold for one AI Cyber T&E Plan and Report under the SABER (`AI-1.6`, `AI-5`, and `AI-9.9`, in [06-saber-artificial-intelligence.md](../framework/06-saber-artificial-intelligence.md)). Complete one per use case, or one per deployed configuration where several use cases share it. Unlike the AISP, it is not issued once for the program. Replace every `[bracketed]` placeholder, and delete the guidance callouts once a section is populated.
+> **How to use this template.** This is a fill-in scaffold for one AI Cyber T&E Plan and Report under the SABER (`AI-1.6`, `AI-5`, and `AI-9.9`, in [06-saber-artificial-intelligence.md](../framework/06-saber-artificial-intelligence.md)). Complete one per use case, or one per deployed configuration where several use cases share it. A model with no use case yet gets one for its characterization, whose Part B records results against the AISP's program-wide floor rather than a certification. Unlike the AISP, it is not issued once for the program. Replace every `[bracketed]` placeholder, and delete the guidance callouts once a section is populated.
 >
 > **How it is organized.** Part A is the plan, written and approved before testing. Part B is the report of the pre-deployment results, which goes to Certification to Field. Part C collects the operational re-test results as dated addenda for as long as the use case is fielded. Each section names the SABER activity IDs it traces to.
 >

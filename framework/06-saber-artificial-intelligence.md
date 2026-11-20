@@ -80,7 +80,7 @@ This capability also depends on two prerequisites it inherits rather than restat
 
 ### AI-1.1: AI Use Case Intake and Onboarding
 
-**Description:** AI and ML carry a governance obligation ordinary software does not, so the request that starts an AI project has to reach that governance before a corpus is assembled rather than after a model is trained. Stand up a single submission path through which a data scientist or product owner proposes a new model or a materially new use of one the program already fields, and capture the purpose, the accountable owner and sponsor, and the team's own account of the data, model sourcing, exposure, and autonomy involved. Then route the submission into the Manage pillar's AI/ML governance process and hold the use case open until that review records its decision. Keep the record thin and the authority external, since this outcome builds only the path in and the handoff out, not the risk tiering or the approval that gates it, and the provisional record it opens is not the authoritative model inventory entry that Model Registration and Inventory Logging writes at the certification gate once a specific trained model version exists.
+**Description:** AI and ML carry a governance obligation ordinary software does not, so the request that starts an AI project has to reach that governance before a corpus is assembled rather than after a model is trained. Stand up a single submission path through which a data scientist or product owner proposes a new model or a materially new use of one the program already fields, and capture the purpose, the accountable owner and sponsor, and the team's own account of the data, model sourcing, exposure, and autonomy involved. A model adopted ahead of any use case enters the same way, as a platform model with a sponsor and a deadline for its first use case. Then route the submission into the Manage pillar's AI/ML governance process and hold the use case open until that review records its decision. Keep the record thin and the authority external, since this outcome builds only the path in and the handoff out, not the risk tiering or the approval that gates it, and the provisional record it opens is not the authoritative model inventory entry that Model Registration and Inventory Logging writes at the certification gate once a specific trained model version exists.
 
 **NIST Control Mapping:**
 
@@ -89,17 +89,17 @@ This capability also depends on two prerequisites it inherits rather than restat
 
 **Deployment Type:**
 
-- **Cloud, On-Premises, Hybrid, Cyber-Physical System (OT/ICS), Air-Gapped/Isolated:** all five apply on the basis set out under Privacy Requirements Definition, since intake happens before any hosting decision.
+- **Cloud, On-Premises, Hybrid, Cyber-Physical System (OT/ICS), Air-Gapped/Isolated:** all five apply on the basis set out under Privacy Requirements Definition, since intake happens before any hosting decision for the use case.
 
 **Affected Components:**
 
-- **AI/ML System:** the ML use cases this front door registers, named at the system level because no model or dataset exists yet.
+- **AI/ML System:** the ML use cases and platform models this front door registers, named at the system level because no certified model version exists yet for the use case.
 
 **Security Impact:** Moderate
 
 #### AI-1.1.1: Intake Request Submission and Initial Use-Case Registration
 
-**Description:** Establish a single submission path through which a data scientist or product owner proposes a new ML use case or a materially new use of a model the program already fields, record the decision the model supports, the named model owner and program sponsor accountable for its security, and the expected delivery timeline as a provisional use-case record, and document the intake form's required fields in the AISP.
+**Description:** Establish a single submission path through which a data scientist or product owner proposes a new ML use case, a materially new use of a model the program already fields, or a model adopted ahead of any use case, record the decision the model supports, the named model owner and program sponsor accountable for its security, and the expected delivery timeline as a provisional use-case record, and document the intake form's required fields in the AISP.
 
 **Control Type:** Process
 
@@ -176,6 +176,26 @@ This capability also depends on two prerequisites it inherits rather than restat
 **Time Estimation:** Short-term (1–3 months)
 
 **Supplemental Guidance:** This activity carries no control claim of its own, since it is the mechanical consequence of the board's decision. It is Level 1 because a handoff that does not fire leaves the mandatory outcomes below it attached to nothing. Carry the answers and the assigned tier forward so privacy and threat work start from the existing profile and are scoped to the tier.
+
+#### AI-1.1.5: Platform Model Intake and Expiry
+
+**Description:** Route a model adopted ahead of any use case into the AI/ML governance process as a platform model, so the board records its sponsor, a provisional tier at the highest tier its likely uses could reach, an experimentation-only condition, and a removal review date, and document the expiry rule in the AISP.
+
+**Control Type:** Process
+
+**Cross-Cutting Discipline:** None
+
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+
+**ConMon Activity:** Periodic (Event-Driven)
+
+**Level of Effort:** Low
+
+**Cost:** One-Time: Low; Recurring: Low
+
+**Time Estimation:** Short-term (1–3 months)
+
+**Supplemental Guidance:** This activity carries part of the outcome's SA-3 (partial) mapping for a model with no use case yet, such as a foundation model or a shared embedding model. Admitting it is the board's recorded decision under Use-Case Review/Approval Workflow, and experimentation excludes training or fine-tuning on mission data. The provisional tier sets which suites characterize it, and the removal review keeps unused models from accumulating without an owner.
 
 ### AI-1.2: Privacy Requirements Definition
 
@@ -2514,7 +2534,7 @@ Development and Continuous Integration is where an approach that survived experi
 
 ## AI-5: Validation and Continuous Delivery
 
-Validation and Continuous Delivery is the gate a trained model has to clear before anything is certified to field. What it asks has no counterpart in the Application focus area's testing capability. Rather than asking whether the software around the model is exploitable, it asks whether the model itself can be talked out of its constraints, fooled by a perturbation, poisoned through its corpus, or made to disclose what it was trained on. Its outcomes stand up one measurement per attack class and run each against the candidate in the isolated environment that Continuous Training's Secure Model Evaluation Environment provisions. For a managed foundation model the program does not train, the candidate is the deployed configuration rather than a new set of weights, and the applicable classes are the ones Robustness Requirements Definition selected for that model's origin. They also add the human-led exercise and the documentation artifact that no automated suite produces. Nothing here installs a runtime control. Instead, these outcomes yield evidence and tracked findings, and the decision that evidence feeds belongs to Certification to Field.
+Validation and Continuous Delivery is the gate a trained model has to clear before anything is certified to field. What it asks has no counterpart in the Application focus area's testing capability. Rather than asking whether the software around the model is exploitable, it asks whether the model itself can be talked out of its constraints, fooled by a perturbation, poisoned through its corpus, or made to disclose what it was trained on. Its outcomes stand up one measurement per attack class and run each against the candidate in the isolated environment that Continuous Training's Secure Model Evaluation Environment provisions. For a managed foundation model the program does not train, the candidate is the deployed configuration rather than a new set of weights, and the applicable classes are the ones Robustness Requirements Definition selected for that model's origin. A model with no approved use case yet runs the same suites as a baseline characterization, against the lowest assurance level's minimums as a floor that fails a weak model early. Characterization never stands in for a use case's acceptance testing, since an agent or prompt around the model changes its behavior. Acceptance testing reuses only results intrinsic to the model. They also add the human-led exercise and the documentation artifact that no automated suite produces. Nothing here installs a runtime control. Instead, these outcomes yield evidence and tracked findings, and the decision that evidence feeds belongs to Certification to Field.
 
 ### AI-5.1: Jailbreak Testing
 
@@ -3011,7 +3031,7 @@ For agentic deployments, add techniques that validate specific mechanisms, namel
 
 ## AI-6: Certification to Field (CtF)
 
-Certification to Field turns the evidence the preceding capabilities produced into permission to field one specific model version. This makes it the point where accountability for an ML system stops being spread across pipelines and comes to rest on a named person. Its outcomes examine the validation report and model card for coverage and accuracy, confirm that the red team's findings reached a disposition and that the rollback path works, and weigh the accumulated findings against a threshold the program set in advance. They also preserve the record of every risk the program accepted in order to ship, and they write the certified version into the inventory the rest of the program reads. Since a retrained model is a new model, the judgment is made again for each candidate rather than inherited from the version it replaces. This holds whether candidates arrive one at a time from a continuous training pipeline or together in a periodic baseline release.
+Certification to Field turns the evidence the preceding capabilities produced into permission to field one specific model version for the use cases it was tested against. This makes it the point where accountability for an ML system stops being spread across pipelines and comes to rest on a named person. Its outcomes examine the validation report and model card for coverage and accuracy, confirm that the red team's findings reached a disposition and that the rollback path works, and weigh the accumulated findings against a threshold the program set in advance. They also preserve the record of every risk the program accepted in order to ship, and they write the certified version into the inventory the rest of the program reads. Since a retrained model is a new model, the judgment is made again for each candidate rather than inherited from the version it replaces. A new use of a certified version is judged the same way, against that use case's thresholds. For a managed foundation model, the use case's deployed configuration is what is certified. This holds whether candidates arrive one at a time from a continuous training pipeline or together in a periodic baseline release.
 
 ### AI-6.1: Validation Report Review
 
@@ -3262,7 +3282,7 @@ Certification to Field turns the evidence the preceding capabilities produced in
 
 ### AI-6.5: Model Deployment Risk Threshold Evaluation
 
-**Description:** Each review in this capability answers about one artifact, and a model can clear every one of them individually while carrying more accumulated weakness than the program ever agreed to field. Combine the results of this focus area's jailbreak, injection, adversarial evasion, poisoning, out-of-distribution, and privacy-attack suites with the open red team findings, the card's disclosed limitations, and the rollback readiness result into a single score for the candidate model version. Gate promotion on a threshold documented in advance and on the candidate not testing worse than the version it replaces, and send anything that fails either test through the capability's acceptance log rather than around the gate. The score is a one-time computation about one model version, not a standing view of the program's ML risk.
+**Description:** Each review in this capability answers about one artifact, and a model can clear every one of them individually while carrying more accumulated weakness than the program ever agreed to field. Combine the results of this focus area's jailbreak, injection, adversarial evasion, poisoning, out-of-distribution, and privacy-attack suites with the open red team findings, the card's disclosed limitations, and the rollback readiness result into a single score for the candidate model version. Gate promotion on the thresholds documented in advance for each use case the version is certified for, and on the candidate not testing worse than the version it replaces, and send anything that fails either test through the capability's acceptance log rather than around the gate. The score is a one-time computation about one model version, not a standing view of the program's ML risk.
 
 **NIST Control Mapping:**
 
@@ -3305,7 +3325,7 @@ Certification to Field turns the evidence the preceding capabilities produced in
 
 #### AI-6.5.2: Automated Model Promotion Go/No-Go Gate Enforcement
 
-**Description:** Compute each candidate's score at the gate and block its promotion to the registry channel serving traffic whenever the score exceeds the documented threshold or any individually disqualifying condition is present, recording the score and its inputs with the model version.
+**Description:** Compute each candidate's score at the gate against the thresholds of each use case it is certified for, and block its promotion to the registry channel serving traffic whenever the score exceeds a threshold or any individually disqualifying condition is present, recording the score and its inputs with the model version.
 
 **Control Type:** Technical
 
@@ -3431,7 +3451,7 @@ Certification to Field turns the evidence the preceding capabilities produced in
 
 #### AI-6.7.1: Model Registration in Authoritative Inventory
 
-**Description:** Write the certified model version into the program's authoritative inventory as a required condition of the gate passing, capturing its registry identifier and artifact digest, the training run and dataset versions behind it, the serving configuration it was certified with, and the environments it is approved for.
+**Description:** Write the certified model version into the program's authoritative inventory as a required condition of the gate passing, capturing its registry identifier and artifact digest, the training run and dataset versions behind it, the serving configuration it was certified with, and the environments it is approved for and the use cases it is certified for.
 
 **Control Type:** Technical
 
@@ -3447,7 +3467,7 @@ Certification to Field turns the evidence the preceding capabilities produced in
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's CM-8(1) (partial) mapping. Link training run and dataset versions from Dataset Lineage and Version Control and Experiment Tracking and Reproducibility, so an incident can find every model built on a contaminated corpus. Record the certified serving configuration beside the digest, since a different prompt or tool set is a different system.
+**Supplemental Guidance:** This activity carries the outcome's CM-8(1) (partial) mapping. Link training run and dataset versions from Dataset Lineage and Version Control and Experiment Tracking and Reproducibility, so an incident can find every model built on a contaminated corpus. Record the certified serving configuration beside the digest, since a different prompt or tool set is a different system. Add a use case to the record only when its own acceptance testing passes.
 
 #### AI-6.7.2: Model Inventory Record Enrichment
 

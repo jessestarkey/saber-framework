@@ -1420,7 +1420,7 @@ An AI/ML system is settled as a mission decision well before it becomes an engin
 
 ### GV-4.1: AI/ML Use Case Inventory
 
-**Description:** A program cannot govern AI it does not know it is running, and the uses that reach a fielded decision path without ever having looked like a project are the ones no control has touched. Maintain the authoritative inventory of the AI/ML use cases the program operates or has proposed, fed both by the engineering intake path and by active discovery of work already underway. Assign each entry a risk tier from documented criteria covering mission consequence, data sensitivity and authority, human oversight, and autonomy. Reassess the inventory and its tiers on a cadence, since a use case's tier moves when its purpose, its data, or its degree of autonomy changes rather than when its code does.
+**Description:** A program cannot govern AI it does not know it is running, and the uses that reach a fielded decision path without ever having looked like a project are the ones no control has touched. Maintain the authoritative inventory of the AI/ML use cases the program operates or has proposed, each linked to the model versions it runs on, fed both by the engineering intake path and by active discovery of work already underway. Assign each entry a risk tier from documented criteria covering mission consequence, data sensitivity and authority, human oversight, and autonomy. Reassess the inventory and its tiers on a cadence, since a use case's tier moves when its purpose, its data, or its degree of autonomy changes rather than when its code does.
 
 **NIST Control Mapping:**
 
@@ -1437,12 +1437,12 @@ An AI/ML system is settled as a mission decision well before it becomes an engin
 
 - **AI/ML System:** cited at the parent level, since the inventory reaches every form the AI estate takes.
 - **First-Party/Custom Application Code:** cited at the sub-value level for the program's own application a use case is built into.
-- **Self-Hosted Third-Party Application (COTS):** rests on AI/ML System/Use-Case Discovery and Inventory Intake Process alone, which finds models vendors switched on inside purchased products.
-- **Edge/Embedded AI Device:** cited rather than bare OT/ICS Device, since the use case is a model on embedded hardware.
+- **Self-Hosted Third-Party Application (COTS):** rests on AI/ML Use Case Discovery and Inventory Intake Process alone, which finds models vendors switched on inside purchased products.
+- **Edge/Embedded AI Device:** cited rather than bare OT/ICS Device, since the use case's model runs on embedded hardware.
 
 **Security Impact:** Moderate, because the inventory and its tiers direct where the Artificial Intelligence focus area's controls are applied and at what depth without enforcing anything themselves, and the compensating position is that a use case arriving through the engineering path still meets that focus area's AI Use Case Intake and Onboarding.
 
-#### GV-4.1.1: AI/ML System/Use-Case Discovery and Inventory Intake Process
+#### GV-4.1.1: AI/ML Use Case Discovery and Inventory Intake Process
 
 **Description:** Establish the inventory's intake path with the Artificial Intelligence focus area's AI Use Case Intake and Onboarding submissions as its primary feed, and run periodic discovery across procurement records, cloud AI service usage, and the features vendors have enabled inside products the program already owns, so that AI/ML already in use but never submitted is found rather than assumed absent.
 
@@ -1501,6 +1501,26 @@ An AI/ML system is settled as a mission decision well before it becomes an engin
 **Time Estimation:** Short-term (1–3 months)
 
 **Supplemental Guidance:** This activity carries the update elements of the outcome's PM-5 (partial) and RA-3 (partial) mappings. Trigger reassessment on repurposing or data changes, and re-run it when Risk Appetite and Tolerance Definition revises thresholds. Retire stale entries, and route a raised tier back through Use-Case Review/Approval Workflow.
+
+#### GV-4.1.4: Use Case to Model Linkage
+
+**Description:** Record against each use case in the inventory the model versions it runs on, and against each platform model the use cases certified on it, so that withdrawing or compromising a model resolves to every use case it affects.
+
+**Control Type:** Process
+
+**Cross-Cutting Discipline:** None
+
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+
+**ConMon Activity:** Periodic (Event-Driven)
+
+**Level of Effort:** Low
+
+**Cost:** One-Time: Low; Recurring: Low
+
+**Time Estimation:** Short-term (1–3 months)
+
+**Supplemental Guidance:** This activity carries part of the outcome's PM-5 (partial) mapping. Link to the model records Model Registration in Authoritative Inventory and Third-Party Model Registration in Authoritative Inventory keep rather than copying them. Operational Adversarial Re-Testing and incident response both read the link to find which use cases a model change reaches.
 
 ### GV-4.2: Program-Level AI Threat Assessment
 
@@ -1909,7 +1929,7 @@ An AI/ML system is settled as a mission decision well before it becomes an engin
 
 #### GV-4.6.3: Third-Party Model Registration in Authoritative Inventory
 
-**Description:** Register each vendor-hosted or supplier-delivered model the program adopts in the program's authoritative inventory once its organizational risk tier is recorded, capturing the vendor, the model name and version, the endpoint the program reaches it through, its accountable owner, mission criticality, and classification, and linking to its organizational risk tier and its data governance terms rather than restating them.
+**Description:** Register each vendor-hosted or supplier-delivered model the program adopts in the program's authoritative inventory once its organizational risk tier is recorded, capturing the vendor, the model name and version, the endpoint the program reaches it through, its accountable owner, mission criticality, classification, and the use cases certified on it, and linking to its organizational risk tier and its data governance terms rather than restating them.
 
 **Control Type:** Process
 
