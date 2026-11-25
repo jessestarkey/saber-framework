@@ -11,7 +11,7 @@
 > - **The SSP.** Its Response focus area outcome narratives point here for specifics, so keep them precise and in one place.
 > - **The SCTM.** It holds each control's System-Specific, Hybrid, or Inherited classification (`GV-5.9.1`), so don't repeat that classification here.
 >
-> **This document's own NIST Control Mapping:** `IR-1 (partial)`, `IR-8 (full)` (`RS-4.1`). The claim on IR-8 is full rather than partial, which makes it the exception among the framework's plan-type outcomes. The AMP, KMP, DMP, VPMP, ASP, and AISP each operationalize one slice of a policy control written far more broadly than the plan itself, whereas IR-8's own subject is the incident response plan. The IRP is one of only three plan-type documents in the framework grounded this way, alongside the CMP (`CM-9`, full) and the CP (`CP-2`, full). Each of the three stays a separate document for that reason rather than through a folding choice the SABER made on its own.
+> **This document's own NIST Control Mapping:** `IR-1 (partial)`, `IR-8 (full)`, `IR-8(1) (partial)` (`RS-4.1`). The claim on IR-8 is full rather than partial, which makes it the exception among the framework's plan-type outcomes. The AMP, KMP, DMP, VPMP, ASP, and AISP each operationalize one slice of a policy control written far more broadly than the plan itself, whereas IR-8's own subject is the incident response plan. The IRP is one of only three plan-type documents in the framework grounded this way, alongside the CMP (`CM-9`, full) and the CP (`CP-2`, full). Each of the three stays a separate document for that reason rather than through a folding choice the SABER made on its own.
 
 ---
 
