@@ -67,7 +67,7 @@ Intelligent Detection Systems is the analytic layer named in the Detection focus
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the monitoring-objectives dimension of the outcome's SI-4 (partial) mapping. Assess coverage against one technique taxonomy the program keeps, so findings compare across cycles. Record which entries are asserted from documentation and which the Adversary Emulation and Detection Validation outcome has demonstrated.
+**Supplemental Guidance:** This activity carries the monitoring-objectives dimension of the outcome's SI-4 (partial) mapping. Assess coverage against one technique taxonomy per estate, namely MITRE ATT&CK, plus MITRE ATLAS for any AI models and agents the program fields, so findings compare across cycles. Record which entries are asserted from documentation and which the Adversary Emulation and Detection Validation outcome has demonstrated.
 
 #### DE-1.1.3: Addressing Detection Gaps
 
@@ -111,7 +111,7 @@ Intelligent Detection Systems is the analytic layer named in the Detection focus
 
 #### DE-1.1.5: Detection Coverage/MITRE ATT&CK Mapping Visualization Dashboard
 
-**Description:** Build the dashboard that renders the program's detection coverage against the MITRE ATT&CK matrix, showing per technique which detections exist, which have been validated by emulation, and which remain uncovered.
+**Description:** Build the dashboard that renders the program's detection coverage against the MITRE ATT&CK matrix, and against MITRE ATLAS where the program fields AI, showing per technique which detections exist, which have been validated by emulation, and which remain uncovered.
 
 **Control Type:** Technical
 
@@ -149,6 +149,7 @@ Intelligent Detection Systems is the analytic layer named in the Detection focus
 - **Identity Platform:** credential theft, privilege escalation, and persistence techniques are exercised against it.
 - **Network Infrastructure:** lateral movement and command-and-control techniques run across it to test network detections.
 - **Application/API:** application-layer techniques run against fielded services to test the detections over them.
+- **AI Agent, AI Interface/Inference Endpoint:** cited for AI Technique Emulation Against Fielded Models and Agents alone, which runs AI techniques against fielded agents and serving endpoints.
 
 **Security Impact:** Moderate
 
@@ -232,6 +233,26 @@ Intelligent Detection Systems is the analytic layer named in the Detection focus
 
 **Supplemental Guidance:** This activity carries the corrective-action dimension of the outcome's CA-8(2) (full) mapping. Close findings by re-executing the technique, since a new rule is untested until then. Results feed the Platform-Native Threat Detection outcome's coverage review and dashboard.
 
+#### DE-1.2.5: AI Technique Emulation Against Fielded Models and Agents
+
+**Description:** Execute the MITRE ATLAS techniques the program's threat model names against its fielded models and agents, such as injected instructions in retrieved content, tool misuse, and extraction querying, and record which attempts produced a detection, carrying each miss into Detection Efficacy Findings and Remediation Tracking.
+
+**Control Type:** Process
+
+**Cross-Cutting Discipline:** None
+
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+
+**ConMon Activity:** Periodic (Annual)
+
+**Level of Effort:** Moderate
+
+**Cost:** One-Time: Moderate; Recurring: Moderate
+
+**Time Estimation:** Short-term (1–3 months)
+
+**Supplemental Guidance:** This activity carries part of the outcome's CA-8(2) (full) mapping for the AI estate. Red Teaming and Operational Adversarial Re-Testing ask whether a model can be broken, while this activity asks whether the program would see the attempt. Run it against a production-equivalent instance wherever a live attempt could reach the mission. It applies only where the program fields AI models or agents.
+
 ### DE-1.3: Correlated Threat Detection and Analytics
 
 **Description:** An intrusion presents itself to each single-source detector as one unremarkable event, such as a login here, a process there, or a connection somewhere else, and those events become a campaign only when read against each other and against what is known about the actor. Bring the program's security telemetry into one analytic surface, stand up the unified detection and correlation platform that reasons across it, and author the custom detection content the program's own environment and threat model require. Additionally, attach threat intelligence context to alerts as they are raised, manage the indicator lifecycle that feeds every detection platform, and deploy all of that content through a version-controlled pipeline rather than a console. This outcome owns the correlation analytics and the detection content, while the platform they execute on and its retention, integrity, and time-synchronization mechanics belong to the sibling SIEM Platform capability.
@@ -252,6 +273,7 @@ Intelligent Detection Systems is the analytic layer named in the Detection focus
 
 - **Compute, Storage/Database, Identity Platform, Device/Workstation, Network Infrastructure, Application/API:** the source classes whose events are centralized, correlated, enriched, and matched against indicators.
 - **OT/ICS Device:** the normalized process-network telemetry, read as collected records.
+- **AI Agent, AI Interface/Inference Endpoint:** cited for AI and Agent Detection Rule Authoring alone, whose rules read agent action records and serving-layer findings.
 
 **Security Impact:** High
 
@@ -374,6 +396,26 @@ Intelligent Detection Systems is the analytic layer named in the Detection focus
 **Time Estimation:** Medium-term (3–6 months)
 
 **Supplemental Guidance:** This activity is tagged Automate as a named practice and the gate rule changes pass through. It carries no independent control citation. It lets the program explain why a detection stopped firing and revert a rule quickly. Backtest each rule against retained telemetry before promotion.
+
+#### DE-1.3.7: AI and Agent Detection Rule Authoring
+
+**Description:** Author detection rules over the program's agent action records, model-serving abuse findings, and logged prompts and responses for the AI techniques its threat model names, such as injected instructions reaching a tool call, a tool call outside an agent's established pattern, delegation that widens scope, untrusted writes to agent memory, and data leaving through tool parameters, mapping each rule to its MITRE ATLAS technique.
+
+**Control Type:** Technical
+
+**Cross-Cutting Discipline:** None
+
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+
+**ConMon Activity:** Periodic (Event-Driven)
+
+**Level of Effort:** Moderate
+
+**Cost:** One-Time: Moderate; Recurring: Low
+
+**Time Estimation:** Short-term (1–3 months)
+
+**Supplemental Guidance:** This activity carries no independent control citation, since it extends Custom XDR/Platform-Native Detection Rule Creation to the AI estate and deploys through the same version-controlled pipeline. Open rule formats for agent threats, such as Agent Threat Rules, supply content-pattern rules, and trace analyzers apply data-flow policies across tool calls. Pattern rules miss rephrased attacks, so pair them with behavioral rules over the records Agentic AI Tool-Call and Action Logging produces. It applies only where the program fields AI models or agents.
 
 ### DE-1.4: Enterprise Threat Hunting Program
 
