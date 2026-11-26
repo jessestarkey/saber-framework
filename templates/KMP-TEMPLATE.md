@@ -10,7 +10,7 @@
 > - **The SSP.** Its Data focus area outcome narratives point here for specifics, so keep them precise and in one place.
 > - **The SCTM.** It holds each control's System-Specific, Hybrid, or Inherited classification (`GV-5.9.1`), so don't repeat that classification here.
 >
-> **This document's own NIST Control Mapping:** `SC-1 (partial)` (`DA-3.13`). This plan operationalizes the cryptographic and key management slice of the system and communications protection policy-and-procedures requirement. It follows the same disjoint-by-layer split the AMP records for `AC-1`. Since `SC-1` has no control enhancements defined in SP 800-53 Rev 5, the base-control citation is already as specific as the catalog allows.
+> **This document's own NIST Control Mapping:** `SC-1 (partial)`, `CM-3(6) (full)` (`DA-3.13`). `CM-3(6)` is claimed because each change to the program's cryptographic mechanisms revises this plan through configuration control. This plan operationalizes the cryptographic and key management slice of the system and communications protection policy-and-procedures requirement. It follows the same disjoint-by-layer split the AMP records for `AC-1`. Since `SC-1` has no control enhancements defined in SP 800-53 Rev 5, the base-control citation is already as specific as the catalog allows.
 
 ---
 

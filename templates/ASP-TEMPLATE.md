@@ -92,7 +92,9 @@
 
 ## Appendix: Reference Catalogs and Configuration Baselines
 
-> The two items below are reusable, program-wide determinations, just like the six sections above. However, they are a curated list and a technical settings table a pipeline consults rather than policy a person reads, so they do not belong in the plan's narrative body. Maintain each as living data and reference it from here rather than transcribing it into prose.
+> The three items below are reusable, program-wide determinations, just like the six sections above. However, they are curated lists and a technical settings table that reviewers and pipelines consult rather than policy a person reads, so they do not belong in the plan's narrative body. Maintain each as living data and reference it from here rather than transcribing it into prose.
+
+**Security Requirements and Abuse Case Library** *(`AP-1.3.2`)*: `[the program's reusable security requirements and the abuse cases each one answers, held as living data in the threat model repository, so each application's requirements are drawn from the library rather than written from scratch. Section 2 states how the library is applied.]`
 
 **Approved Component and Paved-Road Template Catalog** *(`AP-2.2.2`)*: `[the vetted library set and preconfigured project templates, with authentication, cryptography, input validation, and logging defaults already wired in, published as the starting point every new service is scaffolded from]`
 

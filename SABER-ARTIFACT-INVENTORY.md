@@ -505,6 +505,7 @@ Application Security Plan (ASP)
 ├── 5. Release Risk and Registry Hygiene (AP-4.5.1, AP-5.4.1)
 ├── 6. Runtime Protection and Vulnerability Disclosure (AP-5.9.2, AP-5.10.1)
 └── Appendix: Reference Catalogs and Configuration Baselines
+    ├── Security Requirements and Abuse Case Library (AP-1.3.2)
     ├── Approved Component and Paved-Road Template Catalog (AP-2.2.2)
     └── Runtime Configuration Baseline (AP-4.4.1)
 ```
