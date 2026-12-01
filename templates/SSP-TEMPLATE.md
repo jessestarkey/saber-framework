@@ -2,15 +2,15 @@
 
 > **How to use this template.** This is a fill-in scaffold for producing a program's System Security Plan under the SABER (`GV-5.3`, in [11-saber-governance.md](../framework/11-saber-governance.md)). As the framework puts it, "An architecture states what a program intends to build, and the SSP records what it did." In other words, this plan is the realized counterpart to the SADD's prospective design and the Security Implementation Plan's prospective tool choices. It carries `High` Security Impact for two reasons. First, `PL-2` and `PL-1` are both drawn into every categorization tier's baseline. Second, it is the single document an assessor reads to learn what the program claims to have done.
 >
-> **Write every outcome narrative from what the Security Implementation Plan actually delivered, not from what the SADD designed.** A narrative describing an intended product rather than the deployed one is the defect an assessor finds first.
+> **Write every capability narrative from what the Security Implementation Plan actually delivered, not from what the SADD designed.** A narrative describing an intended product rather than the deployed one is the defect an assessor finds first.
 >
 > **How this document relates to others:**
 > - **The SADD.** The SADD states design intent, while this plan states realized fact. Don't restate Design Intent here, but reference the SADD outcome ID and write what was actually built against it.
 > - **The Security Implementation Plan.** That plan is still prospective, since a tool may be chosen but not yet deployed everywhere. This plan, on the other hand, records what's actually in place. Reference the SIP's implementation record by outcome ID rather than re-deriving tool choices here.
-> - **The SCTM.** The Security Controls Traceability Matrix is the control-by-control checklist an assessor traverses row by row, while this document is organized by outcome rather than by control. Section 5's reusable unit is the SADD **outcome**, not the control. Each outcome gets one narrative that lists its related controls without re-arguing them and tells the story of what the system does, doesn't do, or plans to do. `PL-2`'s "every control is implemented or planned" element is still satisfied. However, it is satisfied through the outcome-to-control chain the SCTM makes traceable, not by this document enumerating controls one at a time. Citing `PL-2` against both would count one obligation twice. Thus, the SCTM's row-by-row claim and this document's narrative claim stay reconciled rather than duplicated, and the SCTM's own review activity does that reconciling.
+> - **The SCTM.** The Security Controls Traceability Matrix is the control-by-control checklist an assessor traverses row by row, while this document is organized by capability rather than by control. Section 5's reusable unit is the SADD **capability**, not the control. Each capability gets one narrative that tells the story of what the system does, doesn't do, or plans to do across all of its outcomes, followed by a table that lists each outcome's status and related controls without re-arguing them. `PL-2`'s "every control is implemented or planned" element is still satisfied. However, it is satisfied through the outcome-to-control chain the SCTM makes traceable, not by this document enumerating controls one at a time. Citing `PL-2` against both would count one obligation twice. Thus, the SCTM's row-by-row claim and this document's narrative claim stay reconciled rather than duplicated, and the SCTM's own review activity does that reconciling.
 > - **The requirements traceability artifact.** That artifact is a separately maintained evidentiary record outside the SABER's own scope, and this plan feeds it.
 >
-> **This document's own NIST Control Mapping** comes from the SABER's `GV-5.3` outcome, which this template as a whole exists to satisfy. `PL-2 (full)` is split clause by clause across three activities of authorship. First, *developing* the plan's content (Sections 1-6, the bulk of this template) and *protecting* it (Section 7's marking and storage restrictions) both happen at authoring time. Second, *approving and distributing* it happens at Section 8. Third, *reviewing and updating* it on an ongoing basis happens at Section 9. Review belongs to Section 9 alone, since Section 8's stakeholder circulation is a different, non-`PL-2` sense of "review." The "every control implemented or planned" element of the same `PL-2` claim is discharged outcome by outcome in Section 5/6. Each outcome narrative covers whatever controls its own NIST Control Mapping already cites, and the SCTM is the artifact that proves the chain from outcome to control is complete. `PL-1 (partial)` covers the planning-family *procedures* dimension. The *policy* tier is held elsewhere, by the Governance focus area's Security Policy Framework, which is the same disjoint-by-layer split that outcome records for `SC-1`/KMP, `IR-1`/IRP, and `SR-1`/SCRM. This document is the still-missing procedures counterpart. `PL-7 (partial)` covers the CONOPS content in Section 2's Operational Context and Security Role Holders fields, namely how the system is used to accomplish the mission, its operational environment, and the individuals holding its key roles. It is partial because `PL-7` also covers relationships with other organizations, which can extend past what fits here. **Declined:** `PL-4` is not touched, since the Governance focus area's Rules of Behavior and Acceptable Use Policy holds it in full.
+> **This document's own NIST Control Mapping** comes from the SABER's `GV-5.3` outcome, which this template as a whole exists to satisfy. `PL-2 (full)` is split clause by clause across three activities of authorship. First, *developing* the plan's content (Sections 1-6, the bulk of this template) and *protecting* it (Section 7's marking and storage restrictions) both happen at authoring time. Second, *approving and distributing* it happens at Section 8. Third, *reviewing and updating* it on an ongoing basis happens at Section 9. Review belongs to Section 9 alone, since Section 8's stakeholder circulation is a different, non-`PL-2` sense of "review." The "every control implemented or planned" element of the same `PL-2` claim is discharged capability by capability in Section 5/6. Each capability narrative covers whatever controls its outcomes' NIST Control Mappings already cite, and its table lists them outcome by outcome, and the SCTM is the artifact that proves the chain from outcome to control is complete. `PL-1 (partial)` covers the planning-family *procedures* dimension. The *policy* tier is held elsewhere, by the Governance focus area's Security Policy Framework, which is the same disjoint-by-layer split that outcome records for `SC-1`/KMP, `IR-1`/IRP, and `SR-1`/SCRM. This document is the still-missing procedures counterpart. `PL-7 (partial)` covers the CONOPS content in Section 2's Operational Context and Security Role Holders fields, namely how the system is used to accomplish the mission, its operational environment, and the individuals holding its key roles. It is partial because `PL-7` also covers relationships with other organizations, which can extend past what fits here. **Declined:** `PL-4` is not touched, since the Governance focus area's Rules of Behavior and Acceptable Use Policy holds it in full.
 >
 > **Organizing principle.** The SABER's own introduction states that a program's System Security Plan can adopt the same pillar, focus area, and capability structure in place of an ad hoc control-family ordering. The plan gains the same navigability without the SABER governing or producing it, and this template does exactly that. Section 6 follows the same twelve focus areas that SADD-TEMPLATE.md and SECURITY-IMPLEMENTATION-PLAN-TEMPLATE.md use, not NIST SP 800-53 control families, so a reader can trace one outcome across all three documents without re-sorting. That last point matters, since adopting this structure is this program's own choice, not something the SABER itself governs or produces for this document.
 
@@ -26,7 +26,7 @@
 | Prepared By | `[PMO ISSE name/role]` |
 | Approving Authority | `[the authorizing official (AO) or their designated representative]` |
 | Security Categorization | `[Low / Moderate / High, see Section 3, recorded here per Security Categorization's own requirement, GV-5.5, that this plan is where the categorization result is documented]` |
-| Source SADD Version | `[the SADD this plan's outcome narratives trace to]` |
+| Source SADD Version | `[the SADD this plan's capability narratives trace to]` |
 | Source SIP Version | `[the Security Implementation Plan this plan's statements are written from]` |
 | Classification / Handling | `[marking]` |
 
@@ -137,77 +137,75 @@
 
 ---
 
-## 5. Reusable Outcome Status Narrative (copy this pattern into Section 6)
+## 5. Reusable Capability Narrative (copy this pattern into Section 6)
 
-> Write one narrative per SADD outcome, **not** per control. This structural choice keeps the document a story someone can read start to finish, rather than a second, slower rendering of the SCTM's control-by-control matrix. List the outcome's related controls so the mapping is visible, but don't describe or re-argue each one here. That reasoning already lives in the SADD's own NIST Control Mapping, and repeating it is exactly the duplication this design avoids. An outcome's status narrative implicitly covers every control on its list, while the SCTM proves, control by control, that the chain from outcome to control is complete.
+> Write one narrative per SADD capability, **not** per outcome and not per control. This structural choice keeps the document a story someone can read start to finish, rather than a second, slower rendering of the SCTM's control-by-control matrix. Narrating one outcome at a time reads as a list of disconnected entries, and the same product or mechanism gets explained again in each outcome that uses it. A capability narrative follows the work in a logical order, introduces each product once, and doesn't name outcomes in its prose. The outcome table beneath it carries the traceability instead.
+>
+> List each outcome's related controls in the table so the mapping is visible, but don't describe or re-argue each one. That reasoning already lives in the SADD's own NIST Control Mapping, and repeating it is exactly the duplication this design avoids. A capability narrative implicitly covers every control its table lists, while the SCTM proves, control by control, that the chain from outcome to control is complete. Link the SCTM's per-control narratives to the capability heading, since no outcome has a heading of its own here.
 >
 > **Configuration specifics belong in the governing plan, not here.** If a program-wide plan (AMP, CMP, KMP, ASP, AISP, etc.) satisfies this outcome, the narrative says *that* and points to the plan's own section rather than restating its content. For example, the AMP's Privileged Access Management section carries the actual GBAC role list, while this document just says which system uses it and how. That split keeps this document readable at a high level while the specifics stay precise and in one place.
 
-#### `[SADD Outcome ID, e.g. ID-1.1]`: `[Outcome Title]`
+##### `[SADD Capability ID, e.g. ID-4]`: `[Capability Title]`
 
-**Related NIST Controls:** `[bare list, no elaboration, e.g., AC-2, AC-2(1), IA-2. Carry these from the outcome's own NIST Control Mapping in the SADD, and don't re-derive or re-argue the citations here.]`
+`[the story, in plain language, of what the system currently does across this capability's in-scope outcomes, what it doesn't do, and what's planned, written from what the SIP actually delivered rather than what the SADD designed. Several paragraphs, ordered so each leads into the next, with the deployed products named once where they first appear. Write planned work in the future tense and delivered work in the present tense, so a partly built capability mixes the two. Name a gap the program is carrying and reference the POA&M item tracking it. Leave configuration values to the governing plan the table points to.]`
 
-**Status:** `[Currently Does / Partially Does / Does Not / Planned]`
-
-**Narrative:** `[the story, in plain language, of what the system currently does for this outcome, what it doesn't do, or what's planned, written from what the SIP actually delivered rather than what the SADD designed. If "Does Not," name the gap and reference the POA&M item tracking it. If "Planned," reference the SIP's rollout phase and target date rather than restating it.]`
-
-**Configuration Detail:** `[optional, naming where the granular specifics live if a governing plan carries them. E.g., "see AMP ID-4: Privileged Access Management for the full GBAC role list." Point to it rather than restating it.]`
-
-**Source SIP Record:** `[the SIP outcome record naming the actual tool/product/service deployed]`
+| Outcome | Status | Related NIST Controls | Source SIP Record | Configuration Detail |
+|---|---|---|---|---|
+| `[ID-4.1: Outcome Title]` | `[Currently Does / Partially Does / Does Not / Planned]` | `[bare list carried from the outcome's NIST Control Mapping in the SADD, e.g., AC-2, AC-2(1), IA-2]` | `[the SIP outcome record naming the deployed product]` | `[optional, the governing plan section holding the specifics, e.g., AMP Section 10]` |
 
 ---
 
-## 6. Outcome Status Narratives by Focus Area
+## 6. Capability Narratives by Focus Area
 
-> Mirror the SADD's and SIP's own focus area structure so every outcome traces across all three documents by the same ID. Include only the focus areas and outcomes the SADD actually selected into scope. Within an in-scope focus area, add a `#####` capability heading per relevant SABER capability, one level below the `####` focus area heading. Title it exactly as the framework does and as the SADD's and SIP's own Section 5/4 does, then place one outcome status narrative underneath it. Every document in this family reuses the same focus area→capability→outcome nesting. A focus area with many capabilities (Identity has five, while Application and AI have five and nine) reads as an unstructured wall of narratives without this level. Therefore, don't skip it just because Section 5's block doesn't itself carry a capability field.
+> Mirror the SADD's and SIP's own focus area structure so every outcome traces across all three documents by the same ID. Include only the focus areas and outcomes the SADD actually selected into scope. Within an in-scope focus area, add a `#####` capability heading per in-scope SABER capability, one level below the `####` focus area heading. Title it exactly as the framework does and as the SADD's and SIP's own Section 5/4 does, then place that capability's narrative and outcome table underneath it. The table rows keep the focus area→capability→outcome nesting every document in this family reuses, so an outcome still traces by ID even without a heading of its own.
 
 ### Protect (Zero Trust Protections)
 
 #### ID: Identity
-`[Outcome status narratives]`
+`[Capability narratives, each with its outcome table]`
 
 #### DI: Device and Infrastructure
-`[Outcome status narratives]`
+`[Capability narratives, each with its outcome table]`
 
 #### NE: Network and Environment
-`[Outcome status narratives]`
+`[Capability narratives, each with its outcome table]`
 
 #### AP: Application
-`[Outcome status narratives]`
+`[Capability narratives, each with its outcome table]`
 
 #### AI: Artificial Intelligence
-`[Outcome status narratives]`
+`[Capability narratives, each with its outcome table]`
 
 #### DA: Data
-`[Outcome status narratives]`
+`[Capability narratives, each with its outcome table]`
 
 ### Operate (Defensive Cyber Operations)
 
 #### DE: Detection
-`[Outcome status narratives]`
+`[Capability narratives, each with its outcome table]`
 
 #### RS: Response
-`[Outcome status narratives]`
+`[Capability narratives, each with its outcome table]`
 
 #### RC: Recovery
-`[Outcome status narratives]`
+`[Capability narratives, each with its outcome table]`
 
 ### Manage (Mission Assurance Management)
 
 #### GV: Governance
-`[Outcome status narratives]`
+`[Capability narratives, each with its outcome table]`
 
 #### RK: Risk
-`[Outcome status narratives]`
+`[Capability narratives, each with its outcome table]`
 
 #### CO: Compliance
-`[Outcome status narratives]`
+`[Capability narratives, each with its outcome table]`
 
 ---
 
 ## 7. Distribution and Protection
 
-> This document, in full, is a targeting aid for anyone who obtains it, since its outcome narratives name what's implemented, what isn't, and by implication where the weaknesses are. Bound its distribution deliberately rather than treating it as generally readable.
+> This document, in full, is a targeting aid for anyone who obtains it, since its capability narratives name what's implemented, what isn't, and by implication where the weaknesses are. Bound its distribution deliberately rather than treating it as generally readable.
 
 **Distribution model:** a scoped extract to the operating elements that need it, with the full document held to the approving authority and the security organization. `[name the program's actual extract/full-document split here]`
 

@@ -769,15 +769,16 @@ Network Management and Segmentation establishes how the network is centrally gov
 
 ### NE-1.8: Wireless Network Access Control
 
-**Description:** Wireless Network Access Control governs what may join the network over RF, authorizing each type of wireless access the program permits before any device of that type connects and authenticating wireless clients through WPA2/3-Enterprise's per-user credential and encryption model. It also monitors the RF environment for the rogue access points and evil-twin beacons that would offer a path around admission altogether. Enumerate and authorize every wireless access type the program uses, require that embedded radios be disabled on components with no authorized wireless use case, authenticate wireless clients under WPA2/3-Enterprise rather than a shared pre-shared key, and deploy wireless intrusion detection sensors and RF spectrum monitoring to identify unauthorized transmitters. As the wireless sibling of Network Access Control (NAC/802.1X)'s wired admission layer, it applies the same device-level admission philosophy to the RF medium, though its governing controls, device population, and RF-specific detection mechanism are distinct enough to warrant tracking it as its own outcome.
+**Description:** Wireless Network Access Control governs what may join the network over RF, authorizing each type of wireless access the program permits before any device of that type connects and authenticating wireless clients through WPA2/3-Enterprise's per-user credential and encryption model. It also monitors the RF environment for the rogue access points and evil-twin beacons that would offer a path around admission altogether. Enumerate and authorize every wireless access type the program uses, require that embedded radios be disabled on components with no authorized wireless use case, authenticate wireless clients under WPA2/3-Enterprise rather than a shared pre-shared key, set antennas and transmit power so signals carry no farther than the use requires, and deploy wireless intrusion detection sensors and RF spectrum monitoring to identify unauthorized transmitters. As the wireless sibling of Network Access Control (NAC/802.1X)'s wired admission layer, it applies the same device-level admission philosophy to the RF medium, though its governing controls, device population, and RF-specific detection mechanism are distinct enough to warrant tracking it as its own outcome.
 
 **NIST Control Mapping:**
 
 - **AC-18 (partial):** carried by Wireless Access Policy and Authorization, which sets configuration and connection requirements for each wireless type and authorizes it before use. That spans 802.11, point-to-point links, and embedded radios such as Bluetooth, which the enhancement's mechanism does not address. The other activities here hold the enhancements.
 - **AC-18(1) (partial):** claimed for Wireless Network Authentication (WPA2/3-Enterprise), whose authentication and encryption are exactly the enhancement's mechanism. It is partial alongside the outcome's base and AC-18(3) claims.
 - **AC-18(3) (partial):** claimed for the policy activity's rule that components without a wireless use case carry no enabled radio. It is partial because the asset-class baselines from Baseline Configuration Standards apply the actual disable.
+- **AC-18(5) (full):** claimed for Antenna Selection and Transmission Power Calibration, which limits how far each authorized wireless signal carries beyond controlled space.
 - **SI-4(14) (full):** claimed for Rogue Access Point Detection, since the enhancement names a wireless intrusion detection system outright. No other outcome claims it, and no SI-4 base claim covers the radio-frequency environment.
-- **Declined:** AC-18(4) is answered by the Identity focus area's privilege controls. AC-18(5) covers antenna siting and power, which belong to physical and facility security.
+- **Declined:** AC-18(4) is answered by the Identity focus area's privilege controls.
 
 **Deployment Type:**
 
@@ -852,6 +853,26 @@ Network Management and Segmentation establishes how the network is centrally gov
 **Time Estimation:** Medium-term (3–6 months)
 
 **Supplemental Guidance:** This activity carries the outcome's SI-4(14) (full) mapping. It finds rogue access points and evil twins, which never present themselves to the wired admission layer and so bypass 802.1X entirely. It adds no CM-8(3) slice, since findings route into the existing discovery process. It is tagged Automate and sits at Level 2, closing the path that bypasses mandatory admission.
+
+#### NE-1.8.4: Antenna Selection and Transmission Power Calibration
+
+**Description:** Select antennas and calibrate transmit power for every authorized wireless component, including command, telemetry, and point-to-point links, so its signal carries no farther than its use requires, verify the result with a periodic RF survey of the facility perimeter, and record the settings in the CMP.
+
+**Control Type:** Technical
+
+**Cross-Cutting Discipline:** None
+
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+
+**ConMon Activity:** Periodic (Event-Driven)
+
+**Level of Effort:** Low
+
+**Cost:** One-Time: Low; Recurring: Low
+
+**Time Estimation:** Short-term (1–3 months)
+
+**Supplemental Guidance:** This activity carries the outcome's AC-18(5) (full) mapping, which is in the High baseline only, so it is mandatory where the baseline is High. A link built to reach beyond controlled space, such as an aircraft datalink, cannot meet the enhancement by containment, so calibrate it to the least power the mission range needs and rely on its link encryption for the rest. Where a manufacturer fixes the settings, confirm and record them rather than changing them. Repeat the survey after any change to an antenna, a power setting, or the facility.
 
 ## NE-2: Network Boundary Security
 
