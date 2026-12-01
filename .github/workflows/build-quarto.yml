@@ -21,8 +21,10 @@ jobs:
         with:
           node-version: 'lts/*'
 
+      # Pinned to 11.x: mermaid-cli 12 removed --pdfFit, which the diagram filter passes,
+      # and the filter drops each failed diagram silently rather than failing the render.
       - name: Install Mermaid CLI
-        run: npm install -g @mermaid-js/mermaid-cli
+        run: npm install -g @mermaid-js/mermaid-cli@11.17.1
 
       - name: Install headless Chrome dependencies
         run: |
