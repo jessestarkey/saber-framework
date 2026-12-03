@@ -525,6 +525,7 @@ The SABER is grounded in, and aligned with, the following standards, frameworks,
 
 - **FIPS 140-3**: Security Requirements for Cryptographic Modules, the module validation standard the Data focus area's approved cryptographic module baseline selects against.
 - **CNSSP 15**: the national policy on using public standards to protect national security systems, which sets the NSA-approved algorithms and key sizes that classified data requires beyond FIPS 140-3 validation.
+- **NSA Cybersecurity Advisory PP-26-4956**: the December 2026 advisory on immediate actions toward post-quantum cryptography, whose inventory, mitigation, supplier readiness, and weak cryptography detection actions the Data focus area's Post-Quantum Cryptography Readiness outcome carries.
 - **NSA CSfC Capability Packages**: the Commercial Solutions for Classified (CSfC) capability packages, the published designs a layered commercial solution must follow to protect classified data, as the Data focus area's NSA-approved cryptography requirement allows.
 
 **Focus-area-specific**

@@ -55,7 +55,7 @@ Each inventory, register, or catalog is rolled up under the plan or compendium i
 - **Data Management Plan (DMP)**
     - *Includes:* Attribute and Policy Schema, Provenance Verification Block/Flag Decision Criteria, Anomalous Query/Access Pattern Alert Thresholds, DLP Rule Set and Exception Process, Insider Risk Behavioral Monitoring Scope, DRM Policy Classification Mapping, De-Identification Technique-to-Classification Mapping and Utility Floor, Data Retention and Disposition Schedule, Data Minimization Requirements, Classification-to-Encryption-Policy Mapping
 - **Key Management Plan (KMP)**
-    - *Includes:* TLS Version/Cipher Suite Enforcement Policy, Customer-Managed-Key Adoption Decision and Requirements, Approved Cryptographic Algorithm/Protocol Baseline, CNSA 2.0 Algorithm Transition Plan, Vault Service Tier Selection, Automated Key Rotation Cadences, Key Hierarchy and BYOK Path, Key Escrow and Recovery Procedures, Certificate Profiles and Issuance Policy, Certificate Revocation Procedures, Secrets Vault Access Policy, NSA-Approved Cryptography (Type 1/CSfC) Use Record
+    - *Includes:* TLS Version/Cipher Suite Enforcement Policy, Customer-Managed-Key Adoption Decision and Requirements, Approved Cryptographic Algorithm/Protocol Baseline, Cryptographic Inventory and PQC Mitigations, CNSA 2.0 Algorithm Transition Plan, Crypto-Agility Design Requirements, Vault Service Tier Selection, Automated Key Rotation Cadences, Key Hierarchy and BYOK Path, Key Escrow and Recovery Procedures, Certificate Profiles and Issuance Policy, Certificate Revocation Procedures, Secrets Vault Access Policy, NSA-Approved Cryptography (Type 1/CSfC) Use Record
 - **Media Protection Policy and Procedures**
 
 ### Detection (DE)
@@ -285,7 +285,9 @@ Data (DA)
 │   ├── TLS Version/Cipher Suite Enforcement Policy
 │   ├── Customer-Managed-Key Adoption Decision and Requirements
 │   ├── Approved Cryptographic Algorithm/Protocol Baseline
+│   ├── Cryptographic Inventory and PQC Mitigations
 │   ├── CNSA 2.0 Algorithm Transition Plan
+│   ├── Crypto-Agility Design Requirements
 │   ├── Vault Service Tier Selection
 │   ├── Automated Key Rotation Cadences
 │   ├── Key Hierarchy and BYOK Path
@@ -576,15 +578,15 @@ Data Management Plan (DMP)
 
 This is a proposed table of contents for the KMP (`DA-3.13`), the Data focus area's second governing plan. It stays separate from the DMP because the DMP governs the data, while the KMP governs the algorithms, keys, certificates, and vaults that protect it. `DA-3.13.1` names four contributors "among others," so the outline draws on every activity in the focus area that cites the KMP.
 
-**Sources beyond `DA-3.13.1`'s list:** `DA-2.2.1: Minimum TLS Version/Cipher Suite Enforcement Policy`, `DA-2.5.1: Customer-Managed-Key Adoption Decision and Requirements Definition`, and `DA-3.2.2: CNSA 2.0 Algorithm Transition Planning` each record their output in the KMP. `DA-3.5.2`, `DA-3.7.1`, `DA-3.9.3`, and `DA-3.10.1` supply the key hierarchy, certificate policy, revocation, and vault access content `DA-3.13` names.
+**Sources beyond `DA-3.13.1`'s list:** `DA-2.2.1: Minimum TLS Version/Cipher Suite Enforcement Policy`, `DA-2.5.1: Customer-Managed-Key Adoption Decision and Requirements Definition`, `DA-3.2.1: Cryptographic Inventory for PQC Migration`, `DA-3.2.2: CNSA 2.0 Algorithm Transition Planning`, and `DA-3.2.3: Crypto-Agility Design Requirements` each record their output in the KMP. `DA-3.5.2`, `DA-3.7.1`, `DA-3.9.3`, and `DA-3.10.1` supply the key hierarchy, certificate policy, revocation, and vault access content `DA-3.13` names.
 
 `DA-2.5.2: Data Classification-to-Key-Ownership-Tier Mapping` is excluded. Its Supplemental Guidance publishes it as machine-readable data a compliance check consumes rather than as prose in the plan, the same reason this inventory excludes dashboards and machine-generated artifacts.
 
-**The outline follows `templates/KMP-TEMPLATE.md`'s thematic structure.** The 12 items fall into 5 sections by subject. Each is a decision or procedure rather than reference data, so there is no appendix.
+**The outline follows `templates/KMP-TEMPLATE.md`'s thematic structure.** The 14 items fall into 5 sections by subject. Each is a decision or procedure rather than reference data, so there is no appendix.
 
 ```
 Key Management Plan (KMP)
-├── 1. TLS and Algorithm Baselines (DA-2.2.1, DA-3.1.2, DA-3.2.2)
+├── 1. TLS and Algorithm Baselines (DA-2.2.1, DA-3.1.2, DA-3.2.1, DA-3.2.2, DA-3.2.3)
 ├── 2. Key Ownership and Vault Infrastructure (DA-2.5.1, DA-3.1.4, DA-3.3.2)
 ├── 3. Key Lifecycle Management (DA-3.5.1, DA-3.5.2, DA-3.5.4)
 ├── 4. Certificate Management (DA-3.7.1, DA-3.9.3)
@@ -701,7 +703,7 @@ This is a proposed table of contents for the SCRM (`GV-3.5`), the governing plan
 Supply Chain Risk Management Plan (SCRM)
 ├── 1. SCRM Team and Roles (GV-3.5.1)
 ├── 2. Vendor Assessment and Risk Tiering (GV-3.1.1, GV-3.1.2)
-├── 3. Contract Security Requirements (GV-3.2.1, GV-3.2.4)
+├── 3. Contract Security Requirements (GV-3.2.1, GV-3.2.4, DA-3.2.3)
 ├── 4. Supply Chain Risk Assessment and Dependency Mapping (GV-3.3.1, GV-3.3.2)
 ├── 5. Sourcing, Inspection, and Firmware Provenance (GV-3.4.1, GV-3.4.2, GV-3.4.4)
 ├── 6. Component Disposal and Sanitization (GV-3.4.5)
@@ -1333,9 +1335,9 @@ Nearly every other entry in this inventory feeds into these artifacts. Most are 
 **DA-3: Cryptographic Management**
 - FIPS 140-Validated Module Inventory
 - Approved Cryptographic Algorithm/Protocol Baseline (in KMP)
-- Cryptographic Inventory for PQC Migration
+- Cryptographic Inventory for PQC Migration (in KMP)
 - CNSA 2.0 Algorithm Transition Plan (in KMP)
-- Crypto-Agility Design Requirements
+- Crypto-Agility Design Requirements (in KMP)
 - Vault Service Tier Selection (record, in KMP)
 - Key Escrow and Recovery Procedures (in KMP)
 - Key Hierarchy and BYOK Path (in KMP)

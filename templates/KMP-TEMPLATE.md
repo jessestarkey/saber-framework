@@ -44,9 +44,9 @@
 
 ## 1. TLS and Algorithm Baselines
 
-*Traces to `DA-2.2.1`, `DA-3.1.2`, `DA-3.2.2`.*
+*Traces to `DA-2.2.1`, `DA-3.1.2`, `DA-3.2.1`, `DA-3.2.2`, `DA-3.2.3`.*
 
-`[This section states the minimum TLS version, permitted cipher suites, and permitted key exchange and signature algorithms the program's data services may negotiate, drawn from the program's approved cryptographic baseline. It also gives the exception path for a service that cannot yet meet that baseline. It lists the approved algorithms, key lengths, modes, and protocol versions for each cryptographic use, namely data at rest, data in transit, and key management, along with their own exception path. Finally, it lays out the sequence in which the program moves to CNSA 2.0 approved algorithms, ordered against the cryptographic inventory's priorities and the transition guidance's published timelines. It also identifies the platform and vendor dependencies that gate each step.]`
+`[This section states the minimum TLS version, permitted cipher suites, and permitted key exchange and signature algorithms the program's data services may negotiate, drawn from the program's approved cryptographic baseline. It also gives the exception path for a service that cannot yet meet that baseline. It lists the approved algorithms, key lengths, modes, and protocol versions for each cryptographic use, namely data at rest, data in transit, and key management, along with their own exception path. Finally, it lays out the sequence in which the program moves to CNSA 2.0 approved algorithms, ordered against the cryptographic inventory's priorities and the transition guidance's published timelines. It also identifies the platform and vendor dependencies that gate each step. It points to the cryptographic inventory, which records each use of quantum-vulnerable public-key cryptography with its owner, the data it protects, and whether the system is long-lived, mission critical, internet facing, or widely depended on. For each use that cannot yet be upgraded, it records a mitigation naming the product, algorithm, criticality, migration path, and POA&M item. Finally, it states the crypto-agility requirements levied on every design and acquisition, including when hybrid key exchange is accepted as an interim step, and that an upgraded product runs only the approved profile.]`
 
 ---
 
