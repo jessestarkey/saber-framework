@@ -2169,11 +2169,11 @@ Endpoint Security is the active defense layer that runs on the device itself. Wh
 
 ### DI-5.2: Malicious Code Protection
 
-**Description:** Malicious Code Protection is the endpoint's anti-malware layer, blocking known and novel malicious code on each path by which it reaches or executes on a device. Deploy the EPP's behavioral and heuristic engine across the managed endpoint and compute fleet as the mandatory floor. Then layer the narrower path-specific protections above it, namely controlled folder access against unauthorized encryption, host-level blocking of malicious network destinations and web content, and runtime protection sensors on the containers and cloud workloads a conventional endpoint agent cannot be installed on. It is the block-before-execution floor that Endpoint Detection instruments behind and Endpoint Response acts through.
+**Description:** Malicious Code Protection is the endpoint's anti-malware layer, blocking known and novel malicious code on each path by which it reaches or executes on a device. Deploy the EPP's behavioral and heuristic engine across the managed endpoint and compute fleet as the mandatory floor. Then layer the narrower path-specific protections above it, namely controlled folder access against unauthorized encryption, host-level blocking of malicious network destinations and web content, runtime protection sensors on the containers and cloud workloads a conventional endpoint agent cannot be installed on, and scanning of the files users upload into applications. It is the block-before-execution floor that Endpoint Detection instruments behind and Endpoint Response acts through.
 
 **NIST Control Mapping:**
 
-- **SI-3 (partial):** shared across five activities, each blocking a different malicious-code path, from the core behavioral engine to CWPP for workloads. Partial and cited at the base because no SI-3 enhancement fits these preventive mechanisms more precisely.
+- **SI-3 (partial):** shared across six activities, each blocking a different malicious-code path, from the core behavioral engine to CWPP for workloads and scanning of uploaded files. Partial and cited at the base because no SI-3 enhancement fits these preventive mechanisms more precisely.
 - **Declined:** Network Protection and Web Protection claim no SC-7, which belongs to the Network and Environment focus area. Host-boundary SC-7(12) sits in Host Hardening and Integrity Protection.
 
 **Deployment Type:**
@@ -2186,6 +2186,8 @@ Endpoint Security is the active defense layer that runs on the device itself. Wh
 
 - **Device/Workstation, Virtual Machine/Server:** the agentable fleet where the anti-malware engine and host protections run.
 - **Container:** the containers and cloud workloads that CWPP sensors reach where a conventional agent cannot be installed.
+- **First-Party/Custom Application Code, Self-Hosted Third-Party Application (COTS):** the applications whose upload paths Application Upload Scanning inspects.
+- **Object/File Storage:** the stores where an application keeps uploaded files, which Application Upload Scanning keeps clean.
 
 **Security Impact:** Moderate, since deny-by-default application control and EDR detection and response provide substantial coverage against malicious code the anti-malware layer misses.
 
@@ -2288,6 +2290,26 @@ Endpoint Security is the active defense layer that runs on the device itself. Wh
 **Time Estimation:** Medium-term (3–6 months)
 
 **Supplemental Guidance:** This activity carries part of the outcome's SI-3 (partial) mapping as its container and cloud-workload slice. Image-immutability enforcement falls under Application Control's existing CM-7(5) claim. Image scanning belongs to the Application focus area and Vulnerability Scanning, so no RA-5 is claimed. It is Level 2 because Behavioral Anti-Malware meets the floor.
+
+#### DI-5.2.6: Application Upload Scanning
+
+**Description:** Scan every file a user uploads into an application with the program's anti-malware engine before the application stores or serves it, and replace or quarantine an infected file and notify its uploader and the application's administrators.
+
+**Control Type:** Technical
+
+**Cross-Cutting Discipline:** Automate
+
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+
+**ConMon Activity:** Continuous
+
+**Level of Effort:** Moderate
+
+**Cost:** One-Time: Low; Recurring: Low
+
+**Time Estimation:** Short-term (1–3 months)
+
+**Supplemental Guidance:** This activity carries part of the outcome's SI-3 (partial) mapping as the application-content slice, an entry point the endpoint agent never sees because the uploaded file is stored and not executed on the server. Every user who downloads the file is exposed to it, so scan on upload rather than on download. Prefer an engine the program already runs, connected through the application's own scanning hook or an ICAP service, and keep its signatures on the same update path as the rest of the fleet. It is Level 2 because Behavioral Anti-Malware still inspects the file on each downloading endpoint.
 
 ### DI-5.3: Host Hardening and Integrity Protection
 
