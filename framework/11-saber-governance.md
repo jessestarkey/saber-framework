@@ -636,6 +636,26 @@ Policy and Awareness puts the governance structure into circulation and keeps it
 
 **Supplemental Guidance:** Policy-as-code is the named practice behind the Automate tag, and it carries no control citation. Encode only statements with a checkable value that trace to an approved policy. It does not apply to fielded controllers, where IT/OT Zone and Conduit Segmentation (IEC 62443) carries the machine-enforceable slice.
 
+#### GV-2.1.6: Policy-to-Control Gap Analysis
+
+**Description:** Compare each policy's text with the requirements of the tailored controls it implements, using an AI assistant, and flag each part of a control that no policy statement addresses for the policy owner to resolve.
+
+**Control Type:** Process
+
+**Cross-Cutting Discipline:** Automate
+
+**Maturity Model:** Level 3 (Optimal, best practice beyond minimum ATO requirements)
+
+**ConMon Activity:** Periodic (Annual)
+
+**Level of Effort:** Low
+
+**Cost:** One-Time: Low; Recurring: Low
+
+**Time Estimation:** Short-term (1–3 months)
+
+**Supplemental Guidance:** This activity contributes to the outcome's PM-1 (partial) mapping for policy review. Govern the assistant under AI Assistance in Security Functions, and quote the control text behind each flag. It is Level 3 because the policy review cadence meets the obligation without it.
+
 ### GV-2.2: Policy Exception Management
 
 **Description:** A requirement that cannot be met is met on paper whenever the program offers no honest way to say otherwise. Open a route by which a system owner requests a bounded, time-limited deviation from a specific policy requirement, with each request assessed for the risk it creates and approved at an authority proportionate to that risk. Record every granted exception with its scope, its compensating measures, and the date it expires. Enforce those expirations and report on the population as a whole, since the shape of an exception register is the most direct evidence available of where the program's policy set and its operational reality disagree.
@@ -1423,7 +1443,7 @@ Most of what a program fields, it did not build, and every control in the Protec
 
 ## GV-4: AI/ML Governance
 
-An AI/ML system is settled as a mission decision well before it becomes an engineering one, and every control the Artificial Intelligence focus area operates assumes that someone entitled to make that decision made it deliberately. What is governed here sits above those controls rather than inside them. It spans the inventory of what the program is actually doing with AI/ML and how much risk each use carries, the responsible AI principles the program commits to, and the board that admits a use case by tier before data engineering begins. It also spans the crosswalk to the AI-specific frameworks the program answers to, and the escalation path for supplier and model risk that technical assessments can surface but not resolve. Nothing technical is built here. Model registration, robustness and adversarial testing, red teaming, model cards, and drift monitoring all belong to the Artificial Intelligence focus area and are referenced by name rather than restated.
+An AI/ML system is settled as a mission decision well before it becomes an engineering one, and every control the Artificial Intelligence focus area operates assumes that someone entitled to make that decision made it deliberately. What is governed here sits above those controls rather than inside them. It spans the inventory of what the program is actually doing with AI/ML and how much risk each use carries, the responsible AI principles the program commits to, and the board that admits a use case by tier before data engineering begins. It also spans the crosswalk to the AI-specific frameworks the program answers to, and the escalation path for supplier and model risk that technical assessments can surface but not resolve. It also governs the AI the program uses in its own security work, which the same inventory registers. Nothing technical is built here. Model registration, robustness and adversarial testing, red teaming, model cards, and drift monitoring all belong to the Artificial Intelligence focus area and are referenced by name rather than restated.
 
 ### GV-4.1: AI/ML Use Case Inventory
 
@@ -1954,6 +1974,105 @@ An AI/ML system is settled as a mission decision well before it becomes an engin
 
 **Supplemental Guidance:** This activity carries the outcome's CM-8 (partial) slice for vendor-hosted and supplier-delivered models. Register the model when Vendor AI/ML Risk Tiering and Organizational Risk Acceptance Workflow records its tier. Link to that tier and to Third-Party Model API Data Governance terms rather than copying them, and send recurring findings to the Standard Security Clause Library.
 
+### GV-4.7: AI Assistance in Security Functions
+
+**Description:** An assistant that drafts a threat model, triages an alert, or summarizes an investigation errs the way any model does, and a security function that relies on it inherits those errors without noticing. Govern every AI assistant the program uses in its own security work, registering each as a use case and keeping a named person accountable for every decision it informs. Require each claim it makes to trace to the record it came from, and send it only data its model is accredited to handle. Measure it against human review, and withdraw it when it misleads.
+
+**NIST Control Mapping:** None
+
+- **Declined:** no SP 800-53 Rev 5 control covers how a security function may rely on AI assistance, so the outcome is unmapped. RA-3 stays with AI/ML Use Case Inventory, where each assistant is registered and tiered. AC-4 belongs to the Network and Environment focus area's flow enforcement, and SA-9 to AI/ML Vendor/Model Risk Assessment for a vendor-hosted model.
+
+**Deployment Type:**
+
+- **Cloud, On-Premises, Hybrid, Air-Gapped/Isolated:** a security function may use an assistant wherever the program operates, and an isolated enclave needs a model accredited for it or falls back to the manual procedure.
+
+**Affected Components:**
+
+- **Third-Party API Model, Self-Hosted Model:** an assistant either calls a vendor's model or runs one the program holds, and the data boundary differs between the two.
+- **AI Agent:** cited for assistants that act through tools, such as an agent reviewing a change set, which also need the agent identities the Identity focus area defines.
+
+**Security Impact:** Moderate, because the outcome enforces nothing itself, but an assistant no one measures can weaken whichever security function trusts it while every control still reports as operating.
+
+#### GV-4.7.1: Assistant Scope Definition
+
+**Description:** For each AI assistant a security function uses, state what it may read, what it may produce and recommend, and which decisions stay with a person, and record that scope in its entry in the AI/ML use case inventory.
+
+**Control Type:** Documentation
+
+**Cross-Cutting Discipline:** None
+
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+
+**ConMon Activity:** Periodic (Event-Driven)
+
+**Level of Effort:** Low
+
+**Cost:** One-Time: Low; Recurring: Low
+
+**Time Estimation:** Short-term (1–3 months)
+
+**Supplemental Guidance:** This activity carries no independent control citation, since the assistant is registered and tiered under AI/ML Use Case Inventory. Revise the scope when the assistant gains a data source, a tool, or a new function to support. It applies only where the program uses AI assistance in its security work.
+
+#### GV-4.7.2: Human Decision Authority and Output Traceability
+
+**Description:** Require that assistant output informs a security decision but never makes or approves it, that a named person owns each decision it informs, and that every claim it makes links to its source record, and document the rule in the Responsible AI Policy.
+
+**Control Type:** Documentation
+
+**Cross-Cutting Discipline:** None
+
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+
+**ConMon Activity:** Periodic (Annual)
+
+**Level of Effort:** Low
+
+**Cost:** One-Time: Low; Recurring: Low
+
+**Time Estimation:** Short-term (1–3 months)
+
+**Supplemental Guidance:** This activity carries no independent control citation. A claim with no source record is treated as unverified, however plausible it reads. Each activity that uses an assistant names this rule rather than restating it.
+
+#### GV-4.7.3: Assistant Data Boundary and Fallback
+
+**Description:** Restrict each assistant to the data its model is accredited to handle, and define the manual procedure its function follows when the assistant is withdrawn or unavailable.
+
+**Control Type:** Process
+
+**Cross-Cutting Discipline:** None
+
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+
+**ConMon Activity:** Periodic (Event-Driven)
+
+**Level of Effort:** Moderate
+
+**Cost:** One-Time: Low; Recurring: Low
+
+**Time Estimation:** Short-term (1–3 months)
+
+**Supplemental Guidance:** This activity carries no independent control citation, since the flow to a model is enforced by the Network and Environment focus area and a vendor's service is assessed under AI/ML Vendor/Model Risk Assessment. An air-gapped program needs an accredited in-enclave model, or the function runs on its fallback. Exercise the fallback, since a function that has only ever run with the assistant may no longer know how to run without it.
+
+#### GV-4.7.4: Assistant Accuracy Measurement
+
+**Description:** Sample each assistant's output against human review on a set cadence, record how often it misses what the reviewer found and how often it asserts what the records do not support, and withdraw it when either rate passes the threshold set in its scope.
+
+**Control Type:** Process
+
+**Cross-Cutting Discipline:** None
+
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+
+**ConMon Activity:** Periodic (Quarterly)
+
+**Level of Effort:** Moderate
+
+**Cost:** One-Time: Low; Recurring: Moderate
+
+**Time Estimation:** Short-term (1–3 months)
+
+**Supplemental Guidance:** This activity carries no independent control citation. Re-sample after a model version changes, since a vendor can change the model behind a stable endpoint without notice. Report the rates in the AI/ML Governance Posture Report.
+
 ## GV-5: Authorization Management
 
 Everything an AO ever sees of this program arrives through this capability. It carries a tailored requirement set through design, implementation, categorization, and evidence into an adjudicated decision, and it then keeps that decision current rather than letting it decay into a date on a letter. Two of its artifacts describe where the framework itself sits. The Security Architecture and Design Document (SADD) is the design step RMF leaves unnamed between Select and Implement, while the Security Implementation Plan is what Step 3 becomes once tools, products, and sequencing are settled. Nothing technical is enforced here, and that is the point. From where the AO decides, an outcome built elsewhere in the framework but recorded in none of these artifacts is an outcome the program cannot show it built. The authorization package flow diagram below traces that package from the CCSD's information types and the security categorization, through SCA review and AO approval of the tailored baseline, to the ATO decision and the ongoing authorization loop that follows it.
@@ -2246,6 +2365,26 @@ flowchart TB
 **Time Estimation:** Medium-term (3–6 months)
 
 **Supplemental Guidance:** It claims no share of the mapping, since PL-2 is format-neutral. An OSCAL-native SSP feeds the SCTM, the Evidence Export Pipeline, and assessor tooling without transcription. It is Level 3, and the direction of authorship must be settled so OSCAL is not generated from a hand-edited document.
+
+#### GV-5.3.5: SSP Narrative Consistency Check
+
+**Description:** Compare each SSP control narrative with the SADD, the Security Implementation Plan, and the configuration held as code, using an AI assistant, and flag each claim the system does not support for the narrative's author to correct.
+
+**Control Type:** Technical
+
+**Cross-Cutting Discipline:** Automate
+
+**Maturity Model:** Level 3 (Optimal, best practice beyond minimum ATO requirements)
+
+**ConMon Activity:** Periodic (Event-Driven)
+
+**Level of Effort:** Moderate
+
+**Cost:** One-Time: Low; Recurring: Low
+
+**Time Estimation:** Short-term (1–3 months)
+
+**Supplemental Guidance:** This activity contributes to the outcome's PL-2 (full) mapping for keeping the plan accurate. Govern the assistant under AI Assistance in Security Functions, and run the check before each SSP revision is submitted. It is Level 3 because SSP Periodic Review and Revision meets the obligation without it.
 
 ### GV-5.4: Categorization and Control Selection Document (CCSD)
 

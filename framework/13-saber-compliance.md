@@ -274,6 +274,26 @@ Regulatory and Framework Compliance answers the questions an external party asks
 
 **Supplemental Guidance:** This activity carries the outcome's PM-6 (partial) mapping. It feeds Security Program Metrics/Posture Dashboard for Leadership Reporting rather than duplicating it. Lead with control status read against evidence age, since a control reported satisfied on eleven-month-old evidence is the row an assessor opens first. Read audit findings from Internal Audit Program and External Audit Coordination rather than re-tracking them.
 
+#### CO-1.3.5: AI-Assisted Evidence-to-Control Mapping
+
+**Description:** Propose which controls each new evidence artifact supports with an AI assistant, and flag each control with no current evidence, for the assessor to confirm before either is recorded.
+
+**Control Type:** Technical
+
+**Cross-Cutting Discipline:** Automate
+
+**Maturity Model:** Level 3 (Optimal, best practice beyond minimum ATO requirements)
+
+**ConMon Activity:** Continuous
+
+**Level of Effort:** Moderate
+
+**Cost:** One-Time: Low; Recurring: Moderate
+
+**Time Estimation:** Short-term (1–3 months)
+
+**Supplemental Guidance:** This activity carries no independent control citation, since it supports Evidence Completeness/Quality Validation. Govern the assistant under AI Assistance in Security Functions, which keeps the assessor as the one who records the mapping. It is Level 3 because the evidence collection activities meet the obligation without it.
+
 ## CO-2: Continuous Monitoring Program
 
 Continuous Monitoring Program settles how long a control determination stays true and what the program does when it stops being true. It fixes what is watched, how often, and who may reach a determination about it, and it then runs the recurring assessment cycle and the annual review that keep the authorization's factual basis current between formal events. Where the sibling capability watches technical baselines continuously and by machine, this one governs the human assessment process those results feed. The plan it produces is also the document every other monitoring outcome in the framework sets its cadence against rather than choosing one of its own. Unlike the other diagrams in this document set, the continuous monitoring cycle diagram below is drawn as a closed loop rather than a line with a dashed feedback edge, since there is no first or last stage here, only a cadence that keeps running:

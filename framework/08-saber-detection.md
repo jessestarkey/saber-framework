@@ -417,6 +417,26 @@ Intelligent Detection Systems is the analytic layer named in the Detection focus
 
 **Supplemental Guidance:** This activity carries no independent control citation, since it extends Custom XDR/Platform-Native Detection Rule Creation to the AI estate and deploys through the same version-controlled pipeline. Open rule formats for agent threats, such as Agent Threat Rules, supply content-pattern rules, and trace analyzers apply data-flow policies across tool calls. Pattern rules miss rephrased attacks, so pair them with behavioral rules over the records Agentic AI Tool-Call and Action Logging produces. It applies only where the program fields AI models or agents.
 
+#### DE-1.3.8: AI-Assisted Detection Rule Drafting
+
+**Description:** Draft detection rules and their test cases from a threat intelligence report with an AI assistant, and deploy each one only through the version-controlled rule pipeline after an analyst reviews it.
+
+**Control Type:** Technical
+
+**Cross-Cutting Discipline:** Automate
+
+**Maturity Model:** Level 3 (Optimal, best practice beyond minimum ATO requirements)
+
+**ConMon Activity:** Periodic (Event-Driven)
+
+**Level of Effort:** Moderate
+
+**Cost:** One-Time: Low; Recurring: Moderate
+
+**Time Estimation:** Short-term (1–3 months)
+
+**Supplemental Guidance:** This activity carries no independent control citation, since it drafts content for Custom XDR/Platform-Native Detection Rule Creation and deploys through Detection-Rule-as-Code / Version-Controlled Rule Deployment Pipeline. Govern the assistant under AI Assistance in Security Functions, and require each rule to name the report behavior it detects. It is Level 3 because analysts author the program's rules without it.
+
 ### DE-1.4: Enterprise Threat Hunting Program
 
 **Description:** Hunting starts from the opposite premise to detection engineering, namely that an adversary is already present and has by definition evaded everything the program built to catch it, so it looks for what that adversary would have had to do rather than for what a rule was written to match. Establish the standing hunt capability by developing and prioritizing testable hypotheses from threat intelligence, observed tradecraft, and the program's own architecture, and then executing them across the full breadth of centralized telemetry rather than any single source. Finally, convert what the hunts find into durable detection content so the same tradecraft is caught automatically the next time. A hunt that ends in a report and not a rule has bought the program one lookback and nothing more.
@@ -2168,7 +2188,7 @@ Every detection rule and log source in this focus area rests on a platform that 
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the core of the outcome's AU-6(1) (full) mapping and is tagged Automate as a named practice. Require summaries to trace back to their source records. A program-hosted model is governed under the Artificial Intelligence focus area. It is Level 3, does not apply without a vendor route, and is costed on consumption pricing.
+**Supplemental Guidance:** This activity carries the core of the outcome's AU-6(1) (full) mapping and is tagged Automate as a named practice. Govern the analysis under AI Assistance in Security Functions, which requires summaries to trace back to their source records. It is Level 3, does not apply without a vendor route, and is costed on consumption pricing.
 
 ### DE-3.2: Log Retention Strategy
 

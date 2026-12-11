@@ -781,6 +781,26 @@ For an OT-sourced correlated alert, the criteria also require confirmation from 
 
 **Supplemental Guidance:** This activity carries the remainder of the outcome's IR-4 (partial) mapping. It depends on the Detection focus area's Time Synchronization outcome, since clocks that disagree will misorder an adversary's steps. Build saved query sets so a less experienced responder can work a common incident type competently.
 
+#### RS-2.2.4: AI-Assisted Incident Timeline Reconstruction
+
+**Description:** Build a draft timeline of a declared incident from its correlated records with an AI assistant, each event linked to the record it came from, for the analyst to confirm or correct.
+
+**Control Type:** Technical
+
+**Cross-Cutting Discipline:** Automate
+
+**Maturity Model:** Level 3 (Optimal, best practice beyond minimum ATO requirements)
+
+**ConMon Activity:** Periodic (Event-Driven)
+
+**Level of Effort:** Moderate
+
+**Cost:** One-Time: Low; Recurring: Moderate
+
+**Time Estimation:** Short-term (1–3 months)
+
+**Supplemental Guidance:** This activity contributes to the outcome's IR-4 (partial) mapping for analysis. Govern the assistant under AI Assistance in Security Functions, and treat an event with no linked record as a lead to check, not a finding. It is Level 3 because analysts reconstruct the timeline without it.
+
 ### RS-2.3: Evidence Preservation and Forensic Capabilities
 
 **Description:** A finding an analyst is confident in but cannot show the derivation of has limited value at an inquiry and none at a proceeding, and the artifacts that would have shown it are usually the first casualties of the eradication step. Capture the volatile and non-volatile evidence an incident calls for before the systems holding it are remediated, and hold it where nobody, including the administrator of the store, can alter it. Field the tools that examine collected images and artifacts offline, and maintain the custody record and retention obligations that keep any of it usable later.
@@ -1592,6 +1612,26 @@ Analysis that never becomes action leaves the adversary exactly where the first 
 **Time Estimation:** Short-term (1–3 months)
 
 **Supplemental Guidance:** This activity carries the implement-the-resulting-changes half of the outcome's IR-4 (partial) mapping. Route items onto the engineering organization's own backlog rather than a security-only list. Report closure rate and age into the Incident Response Metrics Dashboard alongside response performance.
+
+#### RS-3.7.3: Cross-Incident Pattern Analysis
+
+**Description:** Compare closed incident records and exercise reports with an AI assistant to find root causes that recur across them, and bring each recurring cause to the lessons-learned review as a candidate finding.
+
+**Control Type:** Process
+
+**Cross-Cutting Discipline:** Automate
+
+**Maturity Model:** Level 3 (Optimal, best practice beyond minimum ATO requirements)
+
+**ConMon Activity:** Periodic (Semi-Annual)
+
+**Level of Effort:** Moderate
+
+**Cost:** One-Time: Low; Recurring: Low
+
+**Time Estimation:** Short-term (1–3 months)
+
+**Supplemental Guidance:** This activity contributes to the outcome's IR-4 (partial) mapping for lessons learned. Govern the assistant under AI Assistance in Security Functions, and cite the incidents behind each pattern so reviewers can check it. It is Level 3 because a pattern needs more incidents than most programs see in their first year.
 
 ## RS-4: Incident Response Planning
 

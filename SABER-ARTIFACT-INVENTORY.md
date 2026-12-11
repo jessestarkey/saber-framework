@@ -353,6 +353,7 @@ Governance (GV)
     ├── Review Board Decision/Condition Tracking Record
     ├── AI/ML Regulatory/Framework Requirement Map and Gap Analysis
     │   └── Control-to-Requirement Traceability Record (AI)
+    ├── AI Assistance in Security Functions Rule
     └── AI/ML Governance Posture Report                        [this compendium's own periodically-refreshed closing section]
         └── AI/ML Vendor/Model Risk Escalation and Remediation Register
 
@@ -721,7 +722,7 @@ Supply Chain Risk Management Plan (SCRM)
 
 ## AI/ML Governance Charter Document Outline
 
-This is a proposed table of contents for the AI/ML Governance Charter. Like the Governance Program Charter, it rests on no control whose subject is a named plan. `GV-4.3` (Responsible AI Policy) and `GV-4.5` (Regulatory Mapping) carry no NIST Control Mapping at all, and `GV-4.1`, `GV-4.2`, `GV-4.4`, and `GV-4.6` carry only partial claims on controls about inventories, assessments, or reviews. Each ingredient keeps its own citation, so the compendium is a grouping for the audience that reads AI/ML governance material, not a framework requirement.
+This is a proposed table of contents for the AI/ML Governance Charter. Like the Governance Program Charter, it rests on no control whose subject is a named plan. `GV-4.3` (Responsible AI Policy), `GV-4.5` (Regulatory Mapping), and `GV-4.7` (AI Assistance) carry no NIST Control Mapping at all, and `GV-4.1`, `GV-4.2`, `GV-4.4`, and `GV-4.6` carry only partial claims on controls about inventories, assessments, or reviews. Each ingredient keeps its own citation, so the compendium is a grouping for the audience that reads AI/ML governance material, not a framework requirement.
 
 **Notes on its contents:**
 - **`GV-4.4.1: Review Board Charter and Membership Definition` and `GV-4.2.1: AI Program Architecture and Trust Zone Mapping`** each have a place in the Charter.
@@ -736,9 +737,11 @@ This is a proposed table of contents for the AI/ML Governance Charter. Like the 
 
 **The Posture Report draws six fields from the model registry (`AI-6.7`), not the whole record.** These are the identifier, vendor, approved deployment environments, owner, criticality, and classification. `AI-6.7.2` resolves the vendor to the Approved AI Component Catalog entry the model was vetted against (`AI-1.4.1`, `AI-1.4.4`). The Posture Report also cross-references each model's organizational risk tier from `GV-4.6.1` (Section 6). The registry's technical fields, namely the artifact digest, training run and dataset versions, and serving configuration, stay out, and an AO who needs them reads the registry directly.
 
-**`GV-4.6.3: Third-Party Model Registration in Authoritative Inventory`** registers vendor-hosted and supplier-delivered models, which the self-hosted registry does not cover, and carries a `CM-8` (partial) slice. It follows the tiering in `GV-4.6.1` and links to the risk tier and the data governance terms `AI-8.3.1` sets rather than restating them. It feeds the same Section 7 Posture Report rollup as `AI-6.7`, so the AO sees one per-model view across self-hosted and vendor-hosted models.
+**`GV-4.6.3: Third-Party Model Registration in Authoritative Inventory`** registers vendor-hosted and supplier-delivered models, which the self-hosted registry does not cover, and carries a `CM-8` (partial) slice. It follows the tiering in `GV-4.6.1` and links to the risk tier and the data governance terms `AI-8.3.1` sets rather than restating them. It feeds the same Section 8 Posture Report rollup as `AI-6.7`, so the AO sees one per-model view across self-hosted and vendor-hosted models.
 
-**The outline follows `templates/AI-ML-GOVERNANCE-CHARTER-TEMPLATE.md`'s thematic structure.** The content falls into 7 sections, six ordinary ones and the Posture Report as the closing one, plus an appendix for the two excluded registers, the two split-off outputs, and three pointer notes. Section 1 notes that one use case inventory entry can match zero, one, or several model registry entries.
+**`GV-4.7: AI Assistance in Security Functions` gets its own section.** Its four activities set the scope, decision rule, data boundary, and accuracy thresholds for the AI the program uses in its own security work. The assistants themselves are registered in the Section 1 use case inventory, and their measured accuracy is reported in the Posture Report.
+
+**The outline follows `templates/AI-ML-GOVERNANCE-CHARTER-TEMPLATE.md`'s thematic structure.** The content falls into 8 sections, seven ordinary ones and the Posture Report as the closing one, plus an appendix for the two excluded registers, the two split-off outputs, and three pointer notes. Section 1 notes that one use case inventory entry can match zero, one, or several model registry entries.
 
 ```
 AI/ML Governance Charter
@@ -748,7 +751,8 @@ AI/ML Governance Charter
 ├── 4. AI/ML Governance Review Board (GV-4.4.1, GV-4.4.2, AI-1.8.1)
 ├── 5. AI/ML Regulatory and Framework Mapping (GV-4.5.1)
 ├── 6. AI/ML Vendor/Model Risk Tiering (GV-4.6.1)
-├── 7. AI/ML Governance Posture Report, closing section (GV-4.4.4, AI-6.7.1, AI-6.7.2, GV-4.6.3)
+├── 7. AI Assistance in Security Functions (GV-4.7.1, GV-4.7.2, GV-4.7.3, GV-4.7.4)
+├── 8. AI/ML Governance Posture Report, closing section (GV-4.4.4, AI-6.7.1, AI-6.7.2, GV-4.6.3)
 └── Appendix: Reference Data and Live Registers
     ├── Review Board Decision/Condition Tracking Record (GV-4.4.3)
     ├── AI/ML Vendor/Model Risk Escalation and Remediation Register (GV-4.6.2)
@@ -756,7 +760,7 @@ AI/ML Governance Charter
     ├── AI/ML Use Case Inventory, populated register (GV-4.1.1, GV-4.1.3)
     ├── Note: the Control-to-Requirement Traceability Record (GV-4.5.2) lives in the program's OSCAL/SSP tooling, reconciled against the SCTM, not in this capability's document
     ├── Note: GV-4.5.1's row-level crosswalk joins the Compliance focus area's Regulatory Compliance Mapping register rather than a second one kept here
-    └── Note: neither registry's technical fields appear here. Section 7 summarizes each model's identifying fields (registry ID, vendor, environment or endpoint, owner, criticality, classification from AI-6.7.1, AI-6.7.2, GV-4.6.3) and its risk tier from Section 6
+    └── Note: neither registry's technical fields appear here. Section 8 summarizes each model's identifying fields (registry ID, vendor, environment or endpoint, owner, criticality, classification from AI-6.7.1, AI-6.7.2, GV-4.6.3) and its risk tier from Section 6
 ```
 
 ---

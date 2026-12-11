@@ -704,6 +704,26 @@ flowchart TB
 
 **Supplemental Guidance:** Verify closure separately rather than on the owner's assertion, and retest by the method that produced the finding. Where the fix changed an implementation, update the SSP through SSP Periodic Review and Revision. File closure evidence through Compliance Evidence Collection and Retention.
 
+#### RK-1.8.4: POA&M Consistency Review
+
+**Description:** Review open POA&M items with an AI assistant, and flag each item whose milestones, dates, or risk rating disagree with current scan results, with its closure evidence, or with related items, for its owner to correct.
+
+**Control Type:** Process
+
+**Cross-Cutting Discipline:** Automate
+
+**Maturity Model:** Level 3 (Optimal, best practice beyond minimum ATO requirements)
+
+**ConMon Activity:** Periodic (Monthly)
+
+**Level of Effort:** Low
+
+**Cost:** One-Time: Low; Recurring: Low
+
+**Time Estimation:** Short-term (1–3 months)
+
+**Supplemental Guidance:** This activity contributes to the outcome's CA-5 (partial) mapping for updating the plan from assessment and monitoring findings. Govern the assistant under AI Assistance in Security Functions. It is Level 3 because POA&M Milestone Monitoring and Status Reporting meets the obligation without it.
+
 ### RK-1.9: Emerging Technology Risk Assessment
 
 **Description:** A technology reaches a program as a decision already made unless somebody was looking at it a year earlier. Watch the technologies plausibly heading for this program's estate, and assess what risk each would introduce and which of those risks the tailored control set could not cover before an adoption decision forces the question. Enter the findings into the risk register as owned entries, so a technology's exposures are visible alongside everything else the program is carrying rather than argued about at the point of purchase.
