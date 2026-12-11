@@ -506,6 +506,7 @@ The SABER is grounded in, and aligned with, the following standards, frameworks,
 - **NIST SP 800-137**: Information Security Continuous Monitoring (ISCM) for Federal Information Systems and Organizations, which informs the Compliance focus area's ISCM strategy, metrics, and monitoring and assessment frequencies.
 - **DoDI 8530.01**: Cybersecurity Activities Support to DoD Information Network Operations, the source of the cyber defense service provider alignment the Response focus area carries.
 - **CNSSD 504**: Directive on Protecting National Security Systems from Insider Threat, the basis for the Detection focus area's User Activity Monitoring.
+- **CISA BOD 26-04**: Prioritizing Security Updates Based on Risk, the model for the Device and Infrastructure focus area's vulnerability prioritization. It binds civilian agencies, not national security systems, so the SABER adopts its method rather than its mandate.
 - **MITRE ATT&CK**: the adversary tactics and techniques knowledge base the Detection focus area measures its detection coverage against.
 
 **Architecture, engineering, and supply chain**

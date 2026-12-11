@@ -3815,7 +3815,7 @@ Operations and Continuous Monitoring turns the Application focus area's attentio
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** Reuse the weighting from Risk Scoring Model Definition rather than a second model. Make the top of the list resolve to a component, owner, and fix, reading criticality from Application Registration and Inventory Logging. Record that CISA KEV and EPSS need a documented in-enclave mirror when isolated, and that reachability is analyst judgment until instrumentation exists.
+**Supplemental Guidance:** Reuse the weighting from Risk Scoring Model Definition rather than a second model. Make the top of the list resolve to a component, owner, and fix, reading criticality from Application Registration and Inventory Logging. Show the remediation tier Risk-Based Prioritization Criteria assigns a known CVE, so this view and the infrastructure queue agree. Record that CISA KEV and EPSS need a documented in-enclave mirror when isolated, and that reachability is analyst judgment until instrumentation exists.
 
 #### AP-5.6.3: Dashboard Access and Stakeholder Reporting
 
@@ -4187,7 +4187,7 @@ Operations and Continuous Monitoring turns the Application focus area's attentio
 
 ### AP-5.12: Fielded Dependency Vulnerability Monitoring
 
-**Description:** Fielded Dependency Vulnerability Monitoring closes the gap between the two events Dependency Review and Vulnerability and Patch Management each cover, since a dependency judged clean at merge time does not stay clean. A third-party library whose code the program did not write is neither the vendor-issued update Vulnerability and Patch Management remediates nor the first-party code SAST and DAST scan. Re-scan the resolved dependency set of every fielded application against current vulnerability data on a recurring cadence, independent of any pull request or release event, so a CVE disclosed against a version already approved and already running is caught the same day the advisory publishes rather than at the next dependency bump a developer happens to make. Set, by severity, the maximum time a newly-disclosed vulnerable dependency may remain in a fielded application before it is remediated, and document that clock in the VPMP alongside the rest of the program's remediation schedule.
+**Description:** Fielded Dependency Vulnerability Monitoring closes the gap between the two events Dependency Review and Vulnerability and Patch Management each cover, since a dependency judged clean at merge time does not stay clean. A third-party library whose code the program did not write is neither the vendor-issued update Vulnerability and Patch Management remediates nor the first-party code SAST and DAST scan. Re-scan the resolved dependency set of every fielded application against current vulnerability data on a recurring cadence, independent of any pull request or release event, so a CVE disclosed against a version already approved and already running is caught the same day the advisory publishes rather than at the next dependency bump a developer happens to make. Set, by remediation tier, the maximum time a newly-disclosed vulnerable dependency may remain in a fielded application before it is remediated, and document that clock in the VPMP alongside the rest of the program's remediation schedule.
 
 **NIST Control Mapping:**
 
@@ -4230,7 +4230,7 @@ Operations and Continuous Monitoring turns the Application focus area's attentio
 
 #### AP-5.12.2: Dependency Patch Timeframe Policy
 
-**Description:** Set by severity the maximum time a newly-disclosed vulnerable dependency version may remain in a fielded application before it is remediated, and document the resulting timeframes in the VPMP.
+**Description:** Set, for each remediation tier Risk-Based Prioritization Criteria assigns, the maximum time a newly-disclosed vulnerable dependency version may remain in a fielded application before it is remediated, and document the resulting timeframes in the VPMP.
 
 **Control Type:** Documentation
 
@@ -4246,7 +4246,7 @@ Operations and Continuous Monitoring turns the Application focus area's attentio
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SI-2 (partial) mapping by setting the remediation period Continuous Dependency Vulnerability Rescanning findings are measured against. It parallels Patch/Vulnerability Remediation SLA Policy with severity-tiered timeframes.
+**Supplemental Guidance:** This activity carries the outcome's SI-2 (partial) mapping by setting the remediation period Continuous Dependency Vulnerability Rescanning findings are measured against. It parallels Patch/Vulnerability Remediation SLA Policy, using the same remediation tiers so a fielded dependency and an infrastructure flaw with the same inputs get the same clock.
 
 ## AP-6: Application Security Planning
 

@@ -471,7 +471,7 @@ Configuration Management Plan (CMP)
 
 This is a proposed table of contents for the VPMP (`DI-7.1`), Device and Infrastructure's second governing plan. It stays separate from the CMP because the two serve different readers on different cadences. The CMP is the standing configuration baseline an engineer builds and audits against, while the VPMP is the remediation clock an assessor and an operations team measure open findings against. Most of it draws from `DI-4.8: Vulnerability and Patch Management`, which covers vendor-issued updates and first-party code. It also covers two asset classes outside that outcome, namely AI/ML dependencies (`AI-4.6.2`) and the open-source dependencies of fielded applications (`AP-5.12: Fielded Dependency Vulnerability Monitoring`).
 
-**The outline follows `templates/VPMP-TEMPLATE.md`'s thematic structure.** The 8 items fall into 6 sections by subject. None is reference data, so there is no appendix. `DI-4.8.1`, `AP-5.12.2`, and `AI-4.6.2` set the same kind of policy, a remediation timeframe by severity, for three asset classes, so they share one section.
+**The outline follows `templates/VPMP-TEMPLATE.md`'s thematic structure.** The 8 items fall into 6 sections by subject. None is reference data, so there is no appendix. `DI-4.8.1`, `AP-5.12.2`, and `AI-4.6.2` set the same kind of policy, a remediation timeframe by remediation tier, for three asset classes, so they share one section.
 
 ```
 Vulnerability and Patch Management Plan (VPMP)

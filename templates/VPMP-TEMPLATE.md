@@ -2,7 +2,7 @@
 
 > **How to use this template.** This is a fill-in scaffold for producing a program's Vulnerability and Patch Management Plan under the SABER (`DI-7.1`, in [03-saber-device-and-infrastructure.md](../framework/03-saber-device-and-infrastructure.md)). It is the Device and Infrastructure focus area's second governing plan-type deliverable, standing alongside the CMP rather than folded into it. Replace every `[bracketed]` placeholder, and delete the guidance callouts once a section is populated.
 >
-> **Why this template isn't organized like the SABER outline.** Eight activities across three focus areas route into the VPMP. That is the right unit for tracing NIST control coverage, but the wrong unit for a document a person reads. Thus, this template groups them into **6 thematic sections** instead of three focus-area-coded capability headings. Unlike the CMP and AMP, none of the eight items are reference data, since every one is genuine policy, criteria, or procedure, so there's no appendix here. The one real consolidation involves `DI-4.8.1`, `AP-5.12.2`, and `AI-4.6.2`. They share one policy shape, namely a remediation timeframe set by severity, applied to three asset classes, which are general infrastructure, fielded application dependencies, and AI/ML training dependencies. As a result, they're written as one section instead of three scattered ones. Every section still names the SABER activity IDs it traces to.
+> **Why this template isn't organized like the SABER outline.** Eight activities across three focus areas route into the VPMP. That is the right unit for tracing NIST control coverage, but the wrong unit for a document a person reads. Thus, this template groups them into **6 thematic sections** instead of three focus-area-coded capability headings. Unlike the CMP and AMP, none of the eight items are reference data, since every one is genuine policy, criteria, or procedure, so there's no appendix here. The one real consolidation involves `DI-4.8.1`, `AP-5.12.2`, and `AI-4.6.2`. They share one policy shape, namely a remediation timeframe set by remediation tier, applied to three asset classes, which are general infrastructure, fielded application dependencies, and AI/ML training dependencies. As a result, they're written as one section instead of three scattered ones. Every section still names the SABER activity IDs it traces to.
 >
 > **How this document relates to others:**
 > - **The Security Policy Framework (`GV-1.1`).** The two form a disjoint-by-layer pair. `GV-1.1` issues the family-level `RA-1` and `SI-1` *policy*, while this plan operationalizes their *procedures*. These are the actual remediation timeframes, prioritization criteria, staged-rollout and rollback rules, vendor-validation and maintenance-window coordination, exception workflow, and directive-compliance tracking. Don't restate the Security Policy Framework's policy statement here. Also, don't expect this plan to stand alone, since it is the procedures half of a pairing that needs both halves to satisfy `RA-1` and `SI-1` in full.
@@ -48,7 +48,11 @@
 
 *Traces to `DI-4.8.1`, `AP-5.12.2`, `AI-4.6.2`.*
 
-`[Define the program's remediation timeframe policy as one severity-tiered clock applied in three different places. For general IT and infrastructure findings, set the maximum time allowed to remediate a flaw at each severity tier, measured from the moment it's discovered. For fielded application dependencies, set the maximum time a newly-disclosed vulnerable dependency version may remain in a shipped application, using the same severity tiers. For AI/ML training dependencies, set the maximum time a known-vulnerable ML framework or library version may stay pinned in a training environment, again scaled by severity. State the actual time values for each severity tier in each of the three contexts.]`
+`[Define the program's remediation timeframe policy as one tiered clock applied in three different places, using the remediation tiers Section 2 assigns. For general IT and infrastructure findings, set the maximum time allowed to remediate a flaw in each tier, measured from discovery or the flaw's addition to the CISA KEV catalog, whichever comes first. For fielded application dependencies, set the maximum time a newly-disclosed vulnerable dependency version may remain in a shipped application, using the same tiers. For AI/ML training dependencies, set the maximum time a known-vulnerable ML framework or library version may stay pinned in a training environment, again by tier. State the actual time values for each tier in each of the three contexts.]`
+
+`[State when a deadline is recomputed. Removing an asset's public exposure lengthens it, and a new KEV listing shortens it. Name the [selected scanning or ticketing product] that recomputes it.]`
+
+`[For a known exploited flaw that gives total control of the asset, state the forensic triage required alongside the fix: what evidence is collected before patching, what is checked for signs of prior compromise, and who decides whether to escalate. Hand any sign of compromise to the IRP's investigation procedure (RS-2.2).]`
 
 ---
 
@@ -56,7 +60,13 @@
 
 *Traces to `DI-4.8.2`.*
 
-`[State the criteria used to rank discovered vulnerabilities for remediation order. CVSS base scores, adjusted by temporal and environmental metrics, reflect actual severity, while CISA KEV catalog membership and EPSS scores reflect real-world exploitability. The affected asset's mission-impact criticality tag reflects criticality, and network reachability reflects exposure. Describe how these four factors combine into the final priority ranking used to sequence remediation work.]`
+`[State the decision criteria that place each discovered vulnerability in a remediation tier. Four yes-or-no inputs drive the tier, following CISA BOD 26-04: whether the asset is publicly exposed, read from its exposure tag, whether the flaw is in the CISA KEV catalog, whether an adversary can automate its exploitation, and whether exploitation gives total rather than partial control. Name the source of the automation and impact values, such as CISA Vulnrichment, and the in-enclave mirror an isolated enclave reads them from.]`
+
+| Publicly exposed | In KEV | Automatable | Total control | Remediation tier |
+|---|---|---|---|---|
+| `[Yes or No]` | `[Yes or No]` | `[Yes or No]` | `[Yes or No]` | `[tier name, including whether forensic triage applies]` |
+
+`[Complete one row for each of the sixteen combinations. Then state how the asset's mission-impact criticality tag moves an asset up a tier, since the directive weighs no mission impact. Last, state how CVSS and EPSS order findings within a tier.]`
 
 ---
 
@@ -115,5 +125,5 @@
 - A change to the program's risk tolerance
 - A change to scanning and patching tooling
 - A change to a governing requirement
-- A severity tier whose SLA is routinely risk-accepted rather than met, which shows the timeframe was set against an operational reality the program does not have. Correct it here rather than absorbing it case by case through Exception and Risk Acceptance Workflow
+- A remediation tier whose SLA is routinely risk-accepted rather than met, which shows the timeframe was set against an operational reality the program does not have. Correct it here rather than absorbing it case by case through Exception and Risk Acceptance Workflow
 - A product substitution recorded in the Security Implementation Plan, for any product this document names

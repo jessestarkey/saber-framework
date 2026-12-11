@@ -1689,7 +1689,7 @@ Development and Continuous Integration is where an approach that survived experi
 
 #### AI-4.6.2: Dependency Update/Patch Policy Enforcement
 
-**Description:** Set by severity the maximum time a known-vulnerable ML framework or library version may remain pinned in a training environment, document it in the VPMP, and enforce that clock against the pins Reproducibility Controls maintains.
+**Description:** Set, for each remediation tier Risk-Based Prioritization Criteria assigns, the maximum time a known-vulnerable ML framework or library version may remain pinned in a training environment, document it in the VPMP, and enforce that clock against the pins Reproducibility Controls maintains.
 
 **Control Type:** Process
 
