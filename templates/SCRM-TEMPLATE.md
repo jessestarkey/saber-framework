@@ -103,7 +103,7 @@
 
 **Software/Hardware Supply Chain Risk Assessment, completed report** *(`GV-3.3.1`)*: `[the current output of the assessment methodology Section 4 defines, applied to the program's actual supplier and component population]`
 
-**Third-Party Application Registry** *(`GV-3.1.4`)*: `[the per-application record for each self-hosted third-party or vendor-hosted product the program has adopted: vendor, product name and version, endpoint or environment, owner, criticality, and classification, linked to (not restating) that product's vendor risk tier, composition record, and contractual terms. Written once vendor assessment and tiering are recorded. It is the third-party counterpart to the Application focus area's own first-party application registry, which this plan does not duplicate.]`
+**Third-Party Application Registry** *(`GV-3.1.4`)*: `[the per-application record for each self-hosted third-party or vendor-hosted product the program has adopted: vendor, product name and version, endpoint or environment, owner, criticality, and classification, linked to (not restating) that product's vendor risk tier, composition record, and contractual terms. Written once vendor assessment and tiering are recorded. These are entries in the program's authoritative inventory (`DI-1.1.1`), beside the first-party application records, not a separate register.]`
 
 > **Note:** the per-device Firmware Provenance Record (`GV-3.4.4`'s output) is not tracked here. It lives in the Device and Infrastructure focus area's device inventory, alongside approved firmware levels. This plan states the sourcing-and-verification requirement (Section 5) but does not hold the resulting per-device record.
 

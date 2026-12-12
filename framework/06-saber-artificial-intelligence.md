@@ -3429,7 +3429,7 @@ Certification to Field turns the evidence the preceding capabilities produced in
 
 ### AI-6.7: Model Registration and Inventory Logging
 
-**Description:** Certification produces a model version that several other processes have to be able to find. The drift monitor needs to know which version it is watching, the incident responder needs to know where a compromised artifact is serving, and the retirement decision needs to know what is still deployed. Write each certified version into the program's authoritative inventory as a condition of the gate passing, capture the lineage and configuration that identify it unambiguously, and enrich the record with the ownership, criticality, classification, and vendor values downstream processes read. The gate is where these facts are known with certainty and the first place anyone else needs them.
+**Description:** Certification produces a model version that several other processes have to be able to find. The drift monitor needs to know which version it is watching, the incident responder needs to know where a compromised artifact is serving, and the retirement decision needs to know what is still deployed. Open the model's inventory record when a use case first needs a program-built model. Write each certified version into it as a condition of the gate passing, capture the lineage and configuration that identify it unambiguously, and enrich the record with the ownership, criticality, classification, and vendor values downstream processes read. The gate is where these facts are known with certainty and the first place anyone else needs them.
 
 **NIST Control Mapping:**
 
@@ -3467,7 +3467,7 @@ Certification to Field turns the evidence the preceding capabilities produced in
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's CM-8(1) (partial) mapping. Link training run and dataset versions from Dataset Lineage and Version Control and Experiment Tracking and Reproducibility, so an incident can find every model built on a contaminated corpus. Record the certified serving configuration beside the digest, since a different prompt or tool set is a different system. Add a use case to the record only when its own acceptance testing passes.
+**Supplemental Guidance:** This activity carries the outcome's CM-8(1) (partial) mapping, and the record links to the model registry entry that stores the artifact rather than standing in for it. Link training run and dataset versions from Dataset Lineage and Version Control and Experiment Tracking and Reproducibility, so an incident can find every model built on a contaminated corpus. Record the certified serving configuration beside the digest, since a different prompt or tool set is a different system. Add a use case to the record only when its own acceptance testing passes.
 
 #### AI-6.7.2: Model Inventory Record Enrichment
 

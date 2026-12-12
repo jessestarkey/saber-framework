@@ -51,7 +51,7 @@ Before any baseline, monitoring, or protective control can be applied to an asse
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This record carries the outcome's CM-8 (partial) and CM-8(1) (partial) obligations, and downstream Device and Infrastructure capabilities read from it. Asset Discovery feeds it new assets, and Passive Discovery-to-Inventory Reconciliation lands OT and legacy assets in this same record. Level of Effort is High because one record spanning cloud, on-premises, and platform-service estates usually needs a CMDB and custom integration to each source.
+**Supplemental Guidance:** This record carries the outcome's CM-8 (partial) and CM-8(1) (partial) obligations, and downstream Device and Infrastructure capabilities read from it. Asset Discovery feeds it new assets, and Passive Discovery-to-Inventory Reconciliation lands OT and legacy assets in this same record. Build it as the one inventory that application and model registration also write to, with shared fields for owner, criticality, classification, first-party or third-party origin, and lifecycle state from proposed through retired. Level of Effort is High because one record spanning cloud, on-premises, and platform-service estates usually needs a CMDB and custom integration to each source.
 
 #### DI-1.1.2: Asset Discovery
 

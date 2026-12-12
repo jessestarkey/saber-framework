@@ -69,7 +69,7 @@
 |---|---|---|---|
 | `[component]` | `[what it does for the mission]` | `[Cloud / On-Premises / Hybrid / Cyber-Physical System (OT/ICS) / Air-Gapped/Isolated]` | `[the most specific Affected Components values that are true]` |
 
-> Group the rows by segment where the system has more than one. Use the SABER's own Deployment Type and Affected Components values, as defined in the introduction's Outcome and Activity Metadata Methodology, so the SADD can filter outcomes against this footprint without translating terms. This is the architecture-level inventory. The asset inventory of record belongs to Asset Inventory and Discovery (`DI-1.1`).
+> Group the rows by segment where the system has more than one. Use the SABER's own Deployment Type and Affected Components values, as defined in the introduction's Outcome and Activity Metadata Methodology, so the SADD can filter outcomes against this footprint without translating terms. This is the architecture-level inventory. The inventory of record belongs to Asset Inventory and Discovery (`DI-1.1`), which also holds the application and model records `AP-4.7`, `AI-6.7`, `GV-3.1.4`, and `GV-4.6.3` write.
 
 **Operational Context:** `[how the system is used to accomplish the mission, and its operational environment. This is the CONOPS content PL-7 covers, held as a section here rather than as a standalone document. Note: PL-7 is only partial here because it also covers the system's relationships with other organizations, which can extend beyond what fits in this section. Reference an external CONOPS or interconnection agreement if the program maintains one separately.]`
 

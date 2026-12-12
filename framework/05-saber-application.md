@@ -177,7 +177,7 @@ Planning, Requirements, and Design covers the work that has to be finished befor
 
 #### AP-1.2.1: Intake Request Submission and Initial Project Registration
 
-**Description:** Establish a single submission path for proposing a new application, a major addition to an existing one, or the deployment of a self-hosted third-party or COTS product, record as a provisional project record the application's purpose, whether the program builds it or acquires and deploys it as a vendor product, the named application owner and program sponsor accountable for its security, and the expected delivery timeline, and document the intake form's required fields in the ASP.
+**Description:** Establish a single submission path for proposing a new application, a major addition to an existing one, or the deployment of a self-hosted third-party or COTS product, open the application's record in the program's authoritative inventory in a proposed state, holding its purpose, whether the program builds it or acquires and deploys it as a vendor product, the named application owner and program sponsor accountable for its security, and the expected delivery timeline, and document the intake form's required fields in the ASP.
 
 **Control Type:** Process
 
@@ -193,7 +193,7 @@ Planning, Requirements, and Design covers the work that has to be finished befor
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the roles-and-responsibilities dimension of the outcome's SA-3 (partial) mapping, since naming an owner and sponsor fills the security roles for a specific project. A single path is the point, because a program with several informal entry points cannot know a project started. Recording build versus COTS deployment lets Routing and Handoff to Downstream Security Work pick the right path.
+**Supplemental Guidance:** This activity carries the roles-and-responsibilities dimension of the outcome's SA-3 (partial) mapping, since naming an owner and sponsor fills the security roles for a specific project. A single path is the point, because a program with several informal entry points cannot know a project started. Recording build versus COTS deployment lets Routing and Handoff to Downstream Security Work pick the right path. Opening the inventory record here makes work in development visible long before Application Registration and Inventory Logging completes the record at fielding.
 
 #### AP-1.2.2: Self-Reported Data Sensitivity, Exposure, and Regulatory Scope Questionnaire
 
@@ -3381,7 +3381,7 @@ Several of these conditions converge on one enforcement point rather than standi
 
 ### AP-4.7: Application Registration and Inventory Logging
 
-**Description:** An application the program cannot name, locate, or attribute to an owner is one nobody will patch, assess, or decommission, and Application Registration and Inventory Logging closes that gap at the moment of fielding. Register each application in the program's authoritative inventory as a condition of its deployment, keep the record current as versions and environments change, and enrich it with the ownership, criticality, and data classification downstream security processes read. Registration belongs at the certification gate because that is the last moment the information is known with certainty and the first moment anyone else needs it. The record written here is also the expected state Deployment Inventory Report in Operations and Continuous Monitoring reads, so an application registered with the wrong version or environment is what that outcome reports as drift.
+**Description:** An application the program cannot name, locate, or attribute to an owner is one nobody will patch, assess, or decommission, and Application Registration and Inventory Logging closes that gap at the moment of fielding. Complete each application's inventory record, opened at intake, as a condition of its deployment, keep the record current as versions and environments change, and enrich it with the ownership, criticality, and data classification downstream security processes read. Completion belongs at the certification gate because that is the last moment the information is known with certainty and the first moment anyone else needs it. The record written here is also the expected state Deployment Inventory Report in Operations and Continuous Monitoring reads, so an application registered with the wrong version or environment is what that outcome reports as drift.
 
 **NIST Control Mapping:**
 
@@ -3403,7 +3403,7 @@ Several of these conditions converge on one enforcement point rather than standi
 
 #### AP-4.7.1: Application Registration in Authoritative Inventory
 
-**Description:** Create or update the application's record in the program's authoritative inventory as a required step of the deployment, capturing its identity, version, environment, exposed endpoints, and the source repository and build that produced it.
+**Description:** Complete the application's record in the program's authoritative inventory as a required step of the deployment, moving it from proposed to fielded and capturing its identity, version, environment, exposed endpoints, and the source repository and build that produced it.
 
 **Control Type:** Technical
 
@@ -3419,7 +3419,7 @@ Several of these conditions converge on one enforcement point rather than standi
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's CM-8(1) (partial) mapping. Have the deployment write the record, since it already holds every value and asking teams leaves gaps. Link the record to the source repository and build, so an incident can find which running applications contain a component.
+**Supplemental Guidance:** This activity carries the outcome's CM-8(1) (partial) mapping. Have the deployment write the record, since it already holds every value and asking teams leaves gaps. Link the record to the source repository and build, so an incident can find which running applications contain a component. Mark the record retired at decommissioning rather than deleting it.
 
 #### AP-4.7.2: Inventory Record Enrichment
 
