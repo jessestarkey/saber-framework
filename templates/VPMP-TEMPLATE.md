@@ -66,7 +66,7 @@
 |---|---|---|---|---|
 | `[Yes or No]` | `[Yes or No]` | `[Yes or No]` | `[Yes or No]` | `[tier name, including whether forensic triage applies]` |
 
-`[Complete one row for each of the sixteen combinations. Then state how the asset's mission-impact criticality tag moves an asset up a tier, since the directive weighs no mission impact. Last, state how CVSS and EPSS order findings within a tier.]`
+`[Complete one row for each of the sixteen combinations. Then state how the asset's mission criticality tag moves an asset up a tier, since the directive weighs no mission impact. Last, state how CVSS and EPSS order findings within a tier.]`
 
 ---
 

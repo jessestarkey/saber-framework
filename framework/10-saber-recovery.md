@@ -8,7 +8,7 @@ A backup nobody scheduled, nobody verified, and nobody noticed had stopped runni
 
 ### RC-1.1: Backup Coverage Strategy
 
-**Description:** Coverage drawn from what the tooling makes easy maps the platform rather than the mission, and most programs work from that map without ever deciding to. Determine which systems, data classes, and items of system and security documentation require backup and at what frequency, then tier them by the consequence of losing what they hold. Record that determination as the standing reference the three execution workstreams and the policy standard are all built against. Re-derive it on a defined cycle and whenever the estate changes, since a coverage decision describes an inventory that does not hold still.
+**Description:** Coverage drawn from what the tooling makes easy maps the platform rather than the mission, and most programs work from that map without ever deciding to. Determine which systems, data classes, and items of system and security documentation require backup and at what frequency, then tier them by how long the mission can be without what they hold. Record that determination as the standing reference the three execution workstreams and the policy standard are all built against. Re-derive it on a defined cycle and whenever the estate changes, since a coverage decision describes an inventory that does not hold still.
 
 **NIST Control Mapping:**
 
@@ -28,7 +28,7 @@ A backup nobody scheduled, nobody verified, and nobody noticed had stopped runni
 
 #### RC-1.1.1: Backup Scope/Coverage Requirements Definition
 
-**Description:** Determine which systems, data classes, and items of system and security documentation require backup and at what frequency, tier each against the criticality rating the program already holds, and record the result as the coverage baseline the CP consolidates.
+**Description:** Determine which systems, data classes, and items of system and security documentation require backup and at what frequency, assign each the recovery tier the BIA set, and record the result as the coverage baseline the CP consolidates.
 
 **Control Type:** Documentation
 
@@ -68,7 +68,7 @@ A backup nobody scheduled, nobody verified, and nobody noticed had stopped runni
 
 #### RC-1.1.3: Backup Coverage Strategy Periodic Review and Update
 
-**Description:** Review the coverage baseline on its defined cycle, revise it whenever a system is added or retired, a criticality tier changes, or a recovery point objective is revised, and reissue it to the workstreams and the policy standard built against it.
+**Description:** Review the coverage baseline on its defined cycle, revise it whenever a system is added or retired, a recovery tier changes, or a recovery point objective is revised, and reissue it to the workstreams and the policy standard built against it.
 
 **Control Type:** Documentation
 
@@ -297,7 +297,7 @@ A backup nobody scheduled, nobody verified, and nobody noticed had stopped runni
 
 ### RC-1.5: Backup Policy Enforcement
 
-**Description:** Enrollment performed by hand stops during the first busy week, and the resource created that week is the one nobody discovers was unprotected until a restore is attempted. Express the coverage baseline as a small set of backup policy objects, one per criticality tier with a defined schedule, retention period, and capture scope, and bind them to in-scope resources automatically from their own tags and placement. Protection then attaches at creation rather than after review, and a qualifying resource with no policy becomes a defect the binding mechanism reports rather than a state that persists quietly. These rules read the ownership and classification tags that the Protect pillar's Device and Infrastructure focus area maintains through Resource Tagging and Ownership Strategy rather than a second scheme, so an untagged resource is a gap in that taxonomy before it is a gap in this coverage.
+**Description:** Enrollment performed by hand stops during the first busy week, and the resource created that week is the one nobody discovers was unprotected until a restore is attempted. Express the coverage baseline as a small set of backup policy objects, one per recovery tier with a defined schedule, retention period, and capture scope, and bind them to in-scope resources automatically from their own tags and placement. Protection then attaches at creation rather than after review, and a qualifying resource with no policy becomes a defect the binding mechanism reports rather than a state that persists quietly. These rules read the ownership and classification tags that the Protect pillar's Device and Infrastructure focus area maintains through Resource Tagging and Ownership Strategy rather than a second scheme, so an untagged resource is a gap in that taxonomy before it is a gap in this coverage.
 
 **NIST Control Mapping:**
 
@@ -401,7 +401,7 @@ A backup nobody scheduled, nobody verified, and nobody noticed had stopped runni
 
 #### RC-1.6.2: Alert Configuration
 
-**Description:** Route each failure and stale-backup condition to the owner recorded for the affected resource, with a severity taken from its criticality tier and a defined interval after which an unacknowledged alert escalates.
+**Description:** Route each failure and stale-backup condition to the owner recorded for the affected resource, with a severity taken from its recovery tier and a defined interval after which an unacknowledged alert escalates.
 
 **Control Type:** Technical
 
@@ -441,7 +441,7 @@ A backup nobody scheduled, nobody verified, and nobody noticed had stopped runni
 
 #### RC-1.6.4: Backup/DR Posture Dashboard
 
-**Description:** Present job success rate, age of the last good copy against each tier's recovery point objective, and outstanding coverage gaps in one view keyed to criticality tier, and scope access to the audiences that act on it.
+**Description:** Present job success rate, age of the last good copy against each tier's recovery point objective, and outstanding coverage gaps in one view keyed to recovery tier, and scope access to the audiences that act on it.
 
 **Control Type:** Technical
 
@@ -457,7 +457,7 @@ A backup nobody scheduled, nobody verified, and nobody noticed had stopped runni
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's CA-7 (partial) mapping. The view reports rather than determines, drawing its objectives and test results from Recovery Readiness and its gap figures from Backup Compliance and Coverage Monitoring. Key the view to criticality tier, and scope access, since a map of what the program cannot recover helps an adversary. It is Level 2 because the alerting activities already meet the mandatory floor.
+**Supplemental Guidance:** This activity carries the outcome's CA-7 (partial) mapping. The view reports rather than determines, drawing its objectives and test results from Recovery Readiness and its gap figures from Backup Compliance and Coverage Monitoring. Key the view to recovery tier, and scope access, since a map of what the program cannot recover helps an adversary. It is Level 2 because the alerting activities already meet the mandatory floor.
 
 ### RC-1.7: Backup Compliance and Coverage Monitoring
 
@@ -651,7 +651,7 @@ An adversary who reaches the backup platform does not have to defeat the recover
 
 ### RC-2.3: Backup Immutability and Redundancy
 
-**Description:** A copy survives the event it exists for only if nothing, including a fully privileged account, can delete or alter it before its retention expires, and only if it shares no failure focus area with the system it protects. Configure write-once retention on the backup store for the period each criticality tier requires. Keep a copy of each critical system in a facility or region that no single event can take out alongside the primary, and transfer it within a window the recovery point objective can tolerate. Immutability matters even with encryption in place, because encryption alone still leaves an adversary the option of destroying what they cannot read.
+**Description:** A copy survives the event it exists for only if nothing, including a fully privileged account, can delete or alter it before its retention expires, and only if it shares no failure focus area with the system it protects. Configure write-once retention on the backup store for the period each recovery tier requires. Keep a copy of each critical system in a facility or region that no single event can take out alongside the primary, and transfer it within a window the recovery point objective can tolerate. Immutability matters even with encryption in place, because encryption alone still leaves an adversary the option of destroying what they cannot read.
 
 **NIST Control Mapping:**
 
@@ -677,7 +677,7 @@ An adversary who reaches the backup platform does not have to defeat the recover
 
 #### RC-2.3.1: Immutability Configuration
 
-**Description:** Lock stored copies under a write-once, read-many retention policy for the period each criticality tier requires, using the platform's compliance-mode lock rather than a governance-mode lock the account that set it can also release, confirm that no administrative role can shorten or remove it, and record the retention-lock period per tier in the CP.
+**Description:** Lock stored copies under a write-once, read-many retention policy for the period each recovery tier requires, using the platform's compliance-mode lock rather than a governance-mode lock the account that set it can also release, confirm that no administrative role can shorten or remove it, and record the retention-lock period per tier in the CP.
 
 **Control Type:** Technical
 
@@ -717,11 +717,11 @@ An adversary who reaches the backup platform does not have to defeat the recover
 
 ## RC-3: Recovery Readiness
 
-A copy is not a recovery, and the distance between the two is measured in hours the mission does not have. This capability fixes the recovery time and recovery point objectives that every backup frequency, retention period, and replication window in the two preceding capabilities was sized against. It then spends the rest of its effort showing that those figures are achievable rather than aspirational. Specifically, it restores from real copies on a defined cycle, fails systems and sites over in a full-scale exercise, stands up the alternate site and telecommunications a recovery would actually run from, and keeps current the manual procedures for disruptions no failover answers. The mission consequence the objectives come from is the Manage pillar's Business Impact Analysis (BIA), and the criticality tiers used throughout are the ones the coverage baseline already assigned rather than a third rating on a third scale. However, the plan document is not owned here. The sibling Contingency Planning capability consolidates the objectives, procedures, exercise results, and site arrangements produced here into the contingency plan (CP), which holds the CP-1 and CP-2 obligations no outcome below claims.
+A copy is not a recovery, and the distance between the two is measured in hours the mission does not have. This capability fixes the recovery time and recovery point objectives that every backup frequency, retention period, and replication window in the two preceding capabilities was sized against. It then spends the rest of its effort showing that those figures are achievable rather than aspirational. Specifically, it restores from real copies on a defined cycle, fails systems and sites over in a full-scale exercise, stands up the alternate site and telecommunications a recovery would actually run from, and keeps current the manual procedures for disruptions no failover answers. The mission consequence the objectives come from is the Manage pillar's Business Impact Analysis (BIA), and the recovery tiers used throughout are the ones the coverage baseline already assigned rather than a third rating on a third scale. Mission criticality, which also counts a wrong or compromised output, never sets a recovery tier. However, the plan document is not owned here. The sibling Contingency Planning capability consolidates the objectives, procedures, exercise results, and site arrangements produced here into the contingency plan (CP), which holds the CP-1 and CP-2 obligations no outcome below claims.
 
 ### RC-3.1: Recovery Objective Definition (RTO/RPO)
 
-**Description:** Every backup frequency and replication window the program has set encodes an assumption about how much downtime and redone work the mission can absorb. In most programs, that assumption has never been written down anywhere it can be argued with. Set a recovery time objective and a recovery point objective for each system and data criticality tier, derived from mission consequence rather than from what current tooling happens to deliver, and publish them as the figures the backup, replication, and failover designs are measured against. Hold each figure against what recovery testing actually achieved, so the published objectives describe the program's capability rather than its preference.
+**Description:** Every backup frequency and replication window the program has set encodes an assumption about how much downtime and redone work the mission can absorb. In most programs, that assumption has never been written down anywhere it can be argued with. Set a recovery time objective and a recovery point objective for each recovery tier, derived from mission consequence rather than from what current tooling happens to deliver, and publish them as the figures the backup, replication, and failover designs are measured against. Hold each figure against what recovery testing actually achieved, so the published objectives describe the program's capability rather than its preference.
 
 **NIST Control Mapping:**
 
@@ -740,9 +740,9 @@ A copy is not a recovery, and the distance between the two is measured in hours 
 
 **Security Impact:** Moderate, because backups and failover still exist without published objectives. What is lost is a defensible measure of whether they are fast and current enough for the mission.
 
-#### RC-3.1.1: RTO/RPO Determination per System/Data Criticality Tier
+#### RC-3.1.1: RTO/RPO Determination per Recovery Tier
 
-**Description:** Derive a recovery time objective and a recovery point objective for each criticality tier from the mission consequence the Manage pillar's BIA established, and record both per tier in the CP as the reference the backup frequencies, replication windows, and failover designs are built against.
+**Description:** Derive a recovery time objective and a recovery point objective for each recovery tier from the outage consequence the Manage pillar's BIA established, and record both per tier in the CP as the reference the backup frequencies, replication windows, and failover designs are built against.
 
 **Control Type:** Documentation
 
@@ -758,7 +758,7 @@ A copy is not a recovery, and the distance between the two is measured in hours 
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's CP-2(3) (full) and CP-9 (partial) mappings. Set objectives per tier, since per-system figures are unmaintainable and the tier is the unit backup and failover designs use. Derive figures from consequence rather than current capability. Where the enterprise BIA has not reached a process, state the needed objective and its assumption for the BIA to confirm. Price a zero objective as a continuously replicated standby.
+**Supplemental Guidance:** This activity carries the outcome's CP-2(3) (full) and CP-9 (partial) mappings. Set objectives per tier, since per-system figures are unmaintainable and the tier is the unit backup and failover designs use. Derive figures from outage consequence rather than current capability or mission criticality. Where the enterprise BIA has not reached a process, state the needed objective and its assumption for the BIA to confirm. Price a zero objective as a continuously replicated standby.
 
 #### RC-3.1.2: RTO/RPO Validation against Actual Recovery Test Results
 

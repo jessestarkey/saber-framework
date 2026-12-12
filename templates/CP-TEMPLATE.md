@@ -6,7 +6,7 @@
 >
 > **How this document relates to others:**
 > - **The Incident Response Plan (IRP).** The two divide by subject, not by phase. This plan governs restoration of the mission after a disruption, such as essential functions, RTOs/RPOs, backups, and alternate sites. The IRP (Response focus area), on the other hand, governs the program's response to an adversary, such as team structure, classification, containment, and reporting. An incident response exercise rehearses the handoff between the two rather than merging them.
-> - **The Business Impact Analysis (BIA).** The Risk focus area's BIA makes the essential-functions and criticality-tier determination behind Section 1 below. This document consumes that determination and builds the coverage baseline, objectives, and restoration priorities on top of it without re-deriving it.
+> - **The Business Impact Analysis (BIA).** The Risk focus area's BIA makes the essential-functions and recovery tier determination behind Section 1 below. This document consumes that determination and builds the coverage baseline, objectives, and restoration priorities on top of it without re-deriving it.
 > - **The Security Implementation Plan.** It selects the backup platform, replication product, or DR orchestration tool that implements this plan, and it is the record of that selection. This plan states each determination, such as the RTO/RPO for each tier, which site is contracted as the alternate, and who is on the recovery roster, and names the selected product that carries it out, so its procedures can be followed as written.
 > - **The SSP.** Its Recovery focus area outcome narratives point here for specifics, so keep them precise and in one place.
 > - **The SCTM.** It holds each control's System-Specific, Hybrid, or Inherited classification (`GV-5.9.1`), so don't repeat that classification here.
@@ -47,7 +47,7 @@
 
 *Traces to `RK-3.2.2`, `RC-1.1.1`.*
 
-`[This section records, for each system and mission-critical process, the essential functions it supports and the impact of losing it across the time horizons the program measures. It also records the upstream dependencies it cannot run without and the criticality tier that results. It then uses those tiers to set the backup coverage baseline, naming which systems, data classes, and pieces of documentation must be backed up, and how often, for each tier.]`
+`[This section records, for each system and mission-critical process, the essential functions it supports and the impact of losing it across the time horizons the program measures. It also records the upstream dependencies it cannot run without and the recovery tier that results from how long its outage can last. It then uses those tiers to set the backup coverage baseline, naming which systems, data classes, and pieces of documentation must be backed up, and how often, for each tier.]`
 
 ---
 
@@ -63,7 +63,7 @@
 
 *Traces to `RC-3.1.1`, `RC-4.1.1`.*
 
-`[This section states the recovery time objective and recovery point objective assigned to each criticality tier. Each is derived from the impact the business impact analysis established, and published as the figures the backup schedule, replication windows, and failover design must meet. The section also records the order in which systems are restored after a disruption. Mission owners agree to that order in advance, so the sequence is not contested during the actual event.]`
+`[This section states the recovery time objective and recovery point objective assigned to each recovery tier. Each is derived from the outage impact the business impact analysis established, and published as the figures the backup schedule, replication windows, and failover design must meet. The section also records the order in which systems are restored after a disruption. Mission owners agree to that order in advance, so the sequence is not contested during the actual event.]`
 
 ---
 
@@ -79,7 +79,7 @@
 
 *Traces to `RC-3.2.1`, `RC-3.5.1`, `RC-3.5.3`.*
 
-`[This section states which systems are restore-tested, how often, from which population of backup copies, and against what pass/fail criterion. The sample rotates so every criticality tier is covered over a full cycle. For each mission-critical process, it also gives the manual procedure that keeps the process running without its supporting systems. That procedure covers what is captured by hand, what approvals substitute for automated ones, what the process cannot do in that mode, and how the manual record is reconciled back into the system afterward. Finally, it fixes the observable conditions that trigger the fallback, plus the roles authorized to declare it and to end it.]`
+`[This section states which systems are restore-tested, how often, from which population of backup copies, and against what pass/fail criterion. The sample rotates so every recovery tier is covered over a full cycle. For each mission-critical process, it also gives the manual procedure that keeps the process running without its supporting systems. That procedure covers what is captured by hand, what approvals substitute for automated ones, what the process cannot do in that mode, and how the manual record is reconciled back into the system afterward. Finally, it fixes the observable conditions that trigger the fallback, plus the roles authorized to declare it and to end it.]`
 
 ---
 

@@ -11,7 +11,7 @@
 > **How this document relates to others:**
 > - **NIST's Risk Management Framework (RMF).** This document states the program's own risk methodology, appetite, threat intelligence function, and prioritization model. That is the machinery a program builds to execute Categorize/Select/Implement/Assess/Authorize/Monitor well, rather than a restatement of the RMF's own steps.
 > - **The Risk Register, the Security Assessment Plan, the SAR, the RAR, and the POA&M.** These five are RMF-named package artifacts that an assessor expects to see by that specific name, so merging any of them into this charter would break assessor expectations. This document states the methodology and criteria those artifacts are built and scored against, but it does not replace any of them.
-> - **The BIA's per-process results.** The methodology and criticality tiers are this document's content. The actual per-system determinations come from applying that methodology to the program's real estate, and they live in the shared asset register the Recovery and Response focus areas also read from. See the appendix pointer for where to find them.
+> - **The BIA's per-process results.** The methodology and impact ratings are this document's content. The actual per-system determinations come from applying that methodology to the program's real estate, and they live in the shared asset register the Recovery and Response focus areas also read from. See the appendix pointer for where to find them.
 > - **The Security Implementation Plan.** It selects the GRC platform or risk-register tool that implements this document, and it is the record of that selection. This document states each determination, such as the scoring model, the tolerance bands, and the ranking function's inputs, and names the selected product that carries it out, so its procedures can be followed as written.
 > - **The SSP.** Its Risk focus area outcome narratives point here for specifics, so keep them precise and in one place.
 > - **The SCTM.** It holds each control's System-Specific, Hybrid, or Inherited classification (`GV-5.9.1`), so don't repeat that classification here.
@@ -88,11 +88,11 @@
 
 ---
 
-## 6. Business Impact Analysis Methodology and Criticality Tiering
+## 6. Business Impact Analysis Methodology and Impact Ratings
 
 *Traces to `RK-3.2.1`, `RK-3.2.3`.*
 
-`[This section defines how business impact is measured. It sets the consequence categories a process is scored against and the time horizons over which loss is assessed, such as what is lost after an hour, a day, or a week, rather than loss in general. It also sets the criticality tiers a scored process can land in. Processes are scored against mission consequence rather than cost alone, and the tiers stay aligned to the criticality scale other focus areas in the program already use rather than a competing one. The section states the review cadence and the triggers that force an off-cycle re-run of the methodology for the affected process, such as a mission taking on or retiring a function. The per-process results from executing this methodology are tracked in a shared asset register referenced from the appendix, not restated here.]`
+`[This section defines how business impact is measured. It sets the consequence categories a process is scored against and the time horizons over which loss is assessed, such as what is lost after an hour, a day, or a week, rather than loss in general. It also sets how a scored process gets its two ratings. Its recovery tier comes from the first horizon at which an outage becomes intolerable, and its mission criticality is the worse of that outage and what a wrong or compromised output would affect. Processes are scored against mission consequence rather than cost alone, and mission criticality uses the scale of the IRP's Business Impact Classifications rather than a competing one. The section states the review cadence and the triggers that force an off-cycle re-run of the methodology for the affected process, such as a mission taking on or retiring a function. The per-process results from executing this methodology are tracked in a shared asset register referenced from the appendix, not restated here.]`
 
 ---
 
@@ -121,9 +121,9 @@
 | 3. Threat Intelligence Program Charter | `[the ISSM]` |
 | 4. Threat Landscape Monitoring and Reporting | `[the ISSM, reported to the Steering Committee]` |
 | 5. Enterprise Remediation Ranking Model | `[the ISSM, with the cross-team prioritization forum's participation]` |
-| 6. Business Impact Analysis Methodology and Criticality Tiering | `[the ISSM, coordinated with the Recovery and Response focus area owners who read this tiering]` |
+| 6. Business Impact Analysis Methodology and Impact Ratings | `[the ISSM, coordinated with the Recovery and Response focus area owners who read this tiering]` |
 
-**Circulated To:** `[the risk owners and approval workflows the appetite/tolerance statement binds, the threat intelligence analyst function, the cross-team remediation prioritization forum, and the Recovery and Response focus area owners who read the BIA's criticality tiers]`
+**Circulated To:** `[the risk owners and approval workflows the appetite/tolerance statement binds, the threat intelligence analyst function, the cross-team remediation prioritization forum, and the Recovery and Response focus area owners who read the BIA's recovery tiers and mission criticality ratings]`
 
 **Approval Date:** `[date]`
 
@@ -138,5 +138,5 @@
 - **Threat Intelligence Program Charter:** annual maturity reassessment, and the charter itself is revised as feeds and the analyst function change (`RK-2.1`)
 - **Threat Landscape Monitoring and Reporting:** continuous tracking, with quarterly reporting at minimum (`RK-2.2`)
 - **Enterprise Remediation Ranking Model:** semi-annual recalibration at minimum, plus whenever the risk methodology's scales or the tolerance bands change (`RK-3.1`)
-- **Business Impact Analysis Methodology and Criticality Tiering:** the program's defined cadence, plus event-driven re-runs when a mission takes on or retires a function (`RK-3.2`)
+- **Business Impact Analysis Methodology and Impact Ratings:** the program's defined cadence, plus event-driven re-runs when a mission takes on or retires a function (`RK-3.2`)
 - **Any section:** a product substitution recorded in the Security Implementation Plan, for any product the section names

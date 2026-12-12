@@ -1134,7 +1134,7 @@ Prioritization is where the program's risk work either becomes a schedule or sta
 
 ### RK-3.2: Business Impact Analysis (BIA)
 
-**Description:** Availability arguments made during an outage are won by whoever is loudest, and the figures they produce are the ones the program is held to afterwards. Conduct the enterprise business impact analysis by defining the methodology and the criticality tiers, then working each system and mission-critical process through it. Establish what the mission loses per unit of downtime and per unit of redone work, and which dependencies that loss propagates through. Re-run it when the mission or its supporting systems change, since otherwise the impact figures behind the recovery objectives and response priorities describe a program that no longer exists.
+**Description:** Availability arguments made during an outage are won by whoever is loudest, and the figures they produce are the ones the program is held to afterwards. Conduct the enterprise business impact analysis by defining the methodology and the impact ratings it produces, then working each system and mission-critical process through it. Establish what the mission loses per unit of downtime and per unit of redone work, and which dependencies that loss propagates through. Re-run it when the mission or its supporting systems change, since otherwise the impact figures behind the recovery objectives and response priorities describe a program that no longer exists.
 
 **NIST Control Mapping:**
 
@@ -1153,9 +1153,9 @@ Prioritization is where the program's risk work either becomes a schedule or sta
 
 **Security Impact:** Moderate, because this outcome supplies the mission-consequence input that the recovery objectives, the incident prioritization, and the sibling ranking model each act on under their own ratings rather than enforcing anything itself.
 
-#### RK-3.2.1: BIA Methodology Definition and Criticality Tiering
+#### RK-3.2.1: BIA Methodology Definition and Impact Ratings
 
-**Description:** Define how business impact will be measured, fixing the consequence categories the analysis scores against, the time horizons over which loss is assessed, and the criticality tiers a scored process lands in, and record the tiers against the asset register the recovery and response determinations already read.
+**Description:** Define how business impact will be measured, fixing the consequence categories the analysis scores against, the time horizons over which loss is assessed, and how a scored process yields its recovery tier and its mission criticality, and record both against the asset register the recovery and response determinations already read.
 
 **Control Type:** Documentation
 
@@ -1171,11 +1171,11 @@ Prioritization is where the program's risk work either becomes a schedule or sta
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries part of the outcome's PM-11 (partial) mapping. Score against mission consequence rather than cost. Ask what is lost after an hour, a day, and a week, since RTO/RPO Determination per System/Data Criticality Tier reads those horizons. Align tiers with Business Impact Classifications.
+**Supplemental Guidance:** This activity carries part of the outcome's PM-11 (partial) mapping. Score against mission consequence rather than cost, asking what is lost after an hour, a day, and a week. The first intolerable horizon sets the recovery tier that RTO/RPO Determination per Recovery Tier reads, while mission criticality is the worse of that outage and what a wrong or compromised output would affect. Keep the two separate, since restoring sooner does not undo a wrong output, and share the mission criticality scale with Business Impact Classifications.
 
 #### RK-3.2.2: BIA Execution per System/Mission-Critical Process
 
-**Description:** Work each system and mission-critical process through the methodology with its mission owner, recording the essential functions it supports, the impact of its loss over each defined horizon, the upstream dependencies it cannot run without, and the criticality tier that results.
+**Description:** Work each system and mission-critical process through the methodology with its mission owner, recording the essential functions it supports, the impact of its loss over each defined horizon, the upstream dependencies it cannot run without, and the recovery tier and mission criticality that result.
 
 **Control Type:** Process
 
@@ -1195,7 +1195,7 @@ Prioritization is where the program's risk work either becomes a schedule or sta
 
 #### RK-3.2.3: BIA Periodic Review and Update
 
-**Description:** Re-run the analysis for an affected process whenever the mission it supports, the systems supporting it, or its dependencies change materially, and review the whole population on the program's cadence so that no criticality tier is older than the estate it describes.
+**Description:** Re-run the analysis for an affected process whenever the mission it supports, the systems supporting it, or its dependencies change materially, and review the whole population on the program's cadence so that no rating is older than the estate it describes.
 
 **Control Type:** Process
 
