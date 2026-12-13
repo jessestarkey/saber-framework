@@ -70,7 +70,7 @@
 
 *Traces to `ID-1.8.3`, `ID-3.2.1`, `ID-3.3.1`, `ID-2.4.1`.*
 
-`[State the inactivity threshold and detection cadence at which an account is considered dormant. Define the governed request-and-approval process for provisioning service accounts. Define as well the process for registering each AI agent as its own governed non-person identity, including what is captured at registration and who approves requests. Define the minimal baseline set of permissions every non-privileged identity receives automatically before any role is assigned, and confirm it represents least privilege.]`
+`[State the inactivity threshold and detection cadence at which an account is considered dormant. Define the governed request-and-approval process for provisioning service accounts, and name the non-person entity inventory that service accounts, workload identities, and agent identities are recorded in. Define as well the process for registering each AI agent as its own governed non-person identity, including what is captured at registration and who approves requests. Define the minimal baseline set of permissions every non-privileged identity receives automatically before any role is assigned, and confirm it represents least privilege.]`
 
 ---
 

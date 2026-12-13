@@ -46,7 +46,7 @@
 
 *Traces to `AP-1.2.1`, `AP-1.2.2`.*
 
-`[This section names the single intake path through which a team submits a new application, a major addition to an existing one, or a self-hosted third-party/COTS product for review. It lists the fields the intake form requires, namely the application's purpose, whether it is built in-house or acquired, the named application owner and program sponsor, and the expected delivery timeline. It also sets the fixed questions every requesting team answers at intake to self-report data sensitivity and exposure. These cover the categories of data the application is expected to handle, the networks and user populations that can reach it, and any regulatory or contractual scope it falls under (e.g., CUI, ITAR, PII).]`
+`[This section names the single intake path through which a team submits a new application, a major addition, a self-hosted third-party/COTS product, or an add-on to a product already in use, for review. It lists the fields the intake form requires, namely the application's purpose, whether it is built in-house or acquired, the named application owner and program sponsor, and the expected delivery timeline. It also sets the fixed questions every requesting team answers at intake to self-report data sensitivity and exposure. These cover the categories of data the application is expected to handle, the networks and user populations that can reach it, and any regulatory or contractual scope it falls under (e.g., CUI, ITAR, PII).]`
 
 ---
 
