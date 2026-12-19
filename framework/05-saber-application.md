@@ -3447,13 +3447,13 @@ Operations and Continuous Monitoring turns the Application focus area's attentio
 
 ### AP-5.1: Architecture Risk Tracking
 
-**Description:** A design weakness the program knowingly accepted stays accepted only for as long as someone can still name it, and Architecture Risk Tracking is what keeps that memory in a form the AO can read a year later. Maintain a standing register of the architecture-level risks the program's threat models identified and then accepted, partially mitigated, or deferred, and carry each entry forward across releases with its current disposition and accountable owner. Then report how that population moves so a risk quietly aging past its review date becomes visible before something else surfaces it. The register tracks what the design process already produced rather than re-deriving it.
+**Description:** A design weakness the program knowingly accepted stays accepted only for as long as someone can still name it, and Architecture Risk Tracking is what keeps that memory in a form the AO can read a year later. Enter the architecture-level risks the program's threat models accepted, partially mitigated, or deferred in the Risk focus area's Risk Register and Tracking, adding the design detail that register does not ask for, and carry each entry forward across releases with its current disposition and accountable owner. Then report how that slice of the register moves so a design risk quietly aging past its review date becomes visible before something else surfaces it. The program keeps one register, and this outcome tracks what the design process already produced rather than re-deriving it.
 
 **NIST Control Mapping:**
 
 - **RA-7 (partial):** response and disposition tracking for design-level findings, which survive every release built on the design. It is one RA-7 slice tracked jointly, with the Manage pillar's Risk Acceptance Process carrying the full enumeration.
 - **CA-7(4) (partial):** monitoring accepted design risk for effectiveness and change over time. It is partial because compliance monitoring sits with this capability's compliance outcomes and the Manage pillar.
-- **Declined:** SA-11(2), SA-15, SA-15(2), and SA-15(8) stay with Application Threat Modeling, whose output this register consumes. RA-3 stays with Deployment Risk Threshold Evaluation and the Manage pillar's risk register.
+- **Declined:** SA-11(2), SA-15, SA-15(2), and SA-15(8) stay with Application Threat Modeling, whose output this register consumes. RA-3 stays with Deployment Risk Threshold Evaluation and Risk Register and Tracking, which holds these entries.
 
 **Deployment Type:**
 
@@ -3466,9 +3466,9 @@ Operations and Continuous Monitoring turns the Application focus area's attentio
 
 **Security Impact:** Moderate
 
-#### AP-5.1.1: Architecture Risk Register Maintenance
+#### AP-5.1.1: Architecture Risk Entry Maintenance
 
-**Description:** Record every accepted, partially mitigated, or deferred architecture risk the program's threat models produce as a register entry carrying its affected component, current disposition, compensating controls, accountable owner, and review date, and keep those entries current as later releases change the design they describe.
+**Description:** Enter every architecture risk the program's threat models accept, partially mitigate, or defer in the program risk register through its threat model intake route, add the affected component and compensating controls to the fields every entry carries, and update those entries as later releases change the design they describe.
 
 **Control Type:** Documentation
 
@@ -3484,11 +3484,11 @@ Operations and Continuous Monitoring turns the Application focus area's attentio
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's RA-7 (partial) mapping. Give every entry an owner and a review date. Reference the originating threat model finding rather than restating it, and update on a new model, design change, or review date.
+**Supplemental Guidance:** This activity carries the outcome's RA-7 (partial) mapping. Reference the originating threat model finding rather than restating it, and update on a new model, design change, or review date. A risk gets one entry, so a design risk the program also formally accepts links to its Risk Acceptance Process record rather than being entered twice.
 
 #### AP-5.1.2: Risk Trend Reporting and Escalation
 
-**Description:** Report the register's movement on a fixed cadence, showing what opened, what closed, and what has aged past its review date, and escalate any risk that crosses the program's documented tolerance to the PMO ISSE and the AO.
+**Description:** Report how the register's architecture entries move on a fixed cadence, showing what opened, what closed, and what has aged past its review date, and escalate any entry that crosses the program's documented tolerance through the register's own escalation route to the PMO ISSE and the AO.
 
 **Control Type:** Process
 
@@ -3504,7 +3504,7 @@ Operations and Continuous Monitoring turns the Application focus area's attentio
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's CA-7(4) (partial) mapping. Report movement rather than counts, since a static total hides whether risks are closing. Write escalation triggers in advance, and escalate urgent items without waiting for the quarterly report.
+**Supplemental Guidance:** This activity carries the outcome's CA-7(4) (partial) mapping. Report movement rather than counts, since a static total hides whether risks are closing. Feed the report into the register's periodic review rather than running a second escalation path, and escalate urgent items without waiting for the quarterly report.
 
 ### AP-5.2: STIG Risk Tracking
 

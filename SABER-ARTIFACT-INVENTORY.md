@@ -1202,7 +1202,7 @@ Nearly every other entry in this inventory feeds into these artifacts. Most are 
 - Application Registration/Inventory Record
 
 **AP-5: Operations and Continuous Monitoring**
-- Architecture Risk Register
+- Architecture Risk Trend Report
 - STIG Finding Register
 - Trusted Registry ConMon Report
 - Registry Hygiene Report
