@@ -1054,7 +1054,7 @@ Prioritization is where the program's risk work either becomes a schedule or sta
 
 ### RK-3.1: Risk-Based Remediation Prioritization
 
-**Description:** Every team in the program can produce a list of what it should fix first, and the lists will not agree, because each was ranked against its author's idea of what matters. Build the model that orders remediation work across the whole program from the risk methodology's score, the tolerance band the finding falls in, the mission criticality the business impact analysis established, and the effort the fix requires. Run the cross-team workflow that applies it when two teams' work competes for one window. Recalibrate the model when its order stops matching what the program actually does, since a ranking that is routinely overridden has already been replaced by an unwritten one.
+**Description:** Every team in the program can produce a list of what it should fix first, and the lists will not agree, because each was ranked against its author's idea of what matters. Build the model that orders remediation work across the whole program. It starts each vulnerability from the remediation tier Vulnerability and Patch Management already assigned it, scores every other finding on the risk methodology and its tolerance band, and orders both by the mission criticality the business impact analysis established and the effort the fix requires. Run the cross-team workflow that applies it when two teams' work competes for one window. Recalibrate the model when its order stops matching what the program actually does, since a ranking that is routinely overridden has already been replaced by an unwritten one.
 
 **NIST Control Mapping:**
 
@@ -1074,7 +1074,7 @@ Prioritization is where the program's risk work either becomes a schedule or sta
 
 #### RK-3.1.1: Enterprise Remediation Ranking Model
 
-**Description:** Define the ranking function that orders remediation work across the program from the finding's score on the risk methodology, its tolerance band, the mission criticality the business impact analysis assigned the affected process, and the effort the fix requires, and state how ties are broken.
+**Description:** Define the ranking function that orders remediation work across the program, starting each vulnerability from its remediation tier and every other finding from its risk score and tolerance band, then ordering by the mission criticality of the affected process and the effort the fix requires, and state how ties are broken.
 
 **Control Type:** Documentation
 
@@ -1090,7 +1090,7 @@ Prioritization is where the program's risk work either becomes a schedule or sta
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's PM-4 (partial) mapping. Take scores from Risk Assessment Methodology, bands from Risk Appetite and Tolerance Definition, and criticality from the sibling Business Impact Analysis (BIA). Include effort, and state the tie-break.
+**Supplemental Guidance:** This activity carries the outcome's PM-4 (partial) mapping. Take each vulnerability's tier from Risk-Based Prioritization Criteria, and do not weigh its exposure or its Known Exploited Vulnerabilities status again, since the tier already counts both. Take other findings' scores from Risk Assessment Methodology, bands from Risk Appetite and Tolerance Definition, and criticality from the sibling Business Impact Analysis (BIA). Include effort, and state the tie-break.
 
 #### RK-3.1.2: Cross-Team Remediation Prioritization Workflow
 
