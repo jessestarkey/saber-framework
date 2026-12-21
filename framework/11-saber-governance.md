@@ -1670,7 +1670,7 @@ An AI/ML system is settled as a mission decision well before it becomes an engin
 
 #### GV-4.3.2: Principle-to-Control Mapping
 
-**Description:** Map each principle in the policy to the specific Artificial Intelligence focus area outcomes that enforce it, so that transparency resolves to Model Card Generation, safety resolves to the robustness suites, Red Teaming, and the Rollback/Kill-Switch Mechanism, and a principle with nothing behind it surfaces as a gap rather than standing as a claim.
+**Description:** Map each principle in the policy to the specific Artificial Intelligence focus area outcomes that enforce it, so that transparency resolves to Model Card Generation, disclosure resolves to AI Participation Marking on Released Output, safety resolves to the robustness suites, Red Teaming, and the Rollback/Kill-Switch Mechanism, and a principle with nothing behind it surfaces as a gap rather than standing as a claim.
 
 **Control Type:** Documentation
 
