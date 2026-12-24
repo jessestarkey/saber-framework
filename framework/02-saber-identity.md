@@ -2198,7 +2198,7 @@ Non-Person Entity Identity Protection extends the same proofing-to-continuous-tr
 
 #### ID-3.3.6: Delegated Authority Attribution
 
-**Description:** Bind every agent action back to the human or system principal that invoked it through an on-behalf-of token exchange that narrows the scope at each delegation hop, stays within a defined depth limit, and holds to the task that principal requested.
+**Description:** Bind every agent action back to the human or system principal that invoked it through a delegated credential, issued by token exchange or a signed delegation chain, that narrows the scope at each delegation hop, stays within a defined depth limit, and holds to the task that principal requested.
 
 **Control Type:** Technical
 
