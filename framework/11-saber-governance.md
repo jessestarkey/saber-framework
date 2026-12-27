@@ -1123,7 +1123,7 @@ Most of what a program fields, it did not build, and every control in the Protec
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the monitoring element of the outcome's SA-9 (partial) mapping and the performance half of its SR-8 (full) mapping. The annual cadence covers attestations only, while a supplier compromise notification is handled as an incident through the Response focus area. Record findings in Vendor Security Risk Assessment's remediation register.
+**Supplemental Guidance:** This activity carries the monitoring element of the outcome's SA-9 (partial) mapping and the performance half of its SR-8 (full) mapping. The annual cadence covers attestations only, while a supplier compromise notification is handled as an incident through the Response focus area. Record the end date of every certification or attestation the clauses require, sub-tier holders included, and request each renewal early enough for the supplier's assessor to finish before it ends. Record findings in Vendor Security Risk Assessment's remediation register.
 
 #### GV-3.2.4: CUI Protection Requirements for External Systems
 

@@ -213,6 +213,8 @@
 
 **Control-to-Procedure Assignment Matrix** *(`RK-1.5.1`)*: `[one row per control and enhancement in this cycle, laid out as in the table below]`
 
+Generate the matrix from the SCTM version the scope reviewers saw rather than typing it, and name that version in Document Control. A control that several outcomes claim takes one row listing each owning focus area. Each focus area section states how many controls it assesses, and that count must match the matrix.
+
 | Control | Focus Area | SADD Outcome(s) | Methods | Procedure Source | Environment | Assessor |
 |---|---|---|---|---|---|---|
 | `[e.g., IA-2(1)]` | `[Identity]` | `[ID-2.x]` | `[Examine, Test]` | `[SP 800-53A / local procedure ID]` | `[production]` | `[name]` |
