@@ -25,8 +25,16 @@ quarto render framework
 
 produces `saber-framework.pdf` and `saber-framework.docx` in `framework/_book/`. GitHub Actions renders both on any push to `main` that touches `framework/`, and on manual dispatch, and uploads them as a `SABER-Package` artifact on the workflow run. Version branches don't trigger a render, which saves Actions minutes.
 
-## Access and Usage
+## License and Reuse
 
-The framework's structure, decisions, and content were directed by the author. Prose throughout the document was drafted with AI assistance, and all content was reviewed and approved by the author prior to publication.
+The SABER, its templates, and the other documents in this repository are licensed under [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/). You may share and adapt them for any purpose, including commercially, if you credit the SABER Framework, link to the license, and say what you changed. [`LICENSE`](LICENSE) states the terms and the exception below.
 
-This framework and its source material are for internal program use only. To request access to the source repository for your own use, adaptation, or edits, contact the author on GitHub ([@jessestarkey](https://github.com/jessestarkey)).
+The vendored Quarto diagram filter in `framework/_extensions/pandoc-ext/diagram/` is the [pandoc-ext/diagram](https://github.com/pandoc-ext/diagram) project, under the MIT License in that folder.
+
+The framework cites the [OpenSSF MLSecOps whitepaper](https://openssf.org/resources/visualizing-secure-mlops-mlsecops-a-practical-guide-for-building-robust-ai-ml-pipeline-security/) as reference material for the Artificial Intelligence focus area. Read it from OpenSSF's site, since this repository does not redistribute it.
+
+[KESTREL](https://github.com/jessestarkey/Kestrel) is a notional program that applies the SABER end to end, from its SADD through implementation, evidence, and authorization.
+
+## Authorship
+
+The framework's structure, decisions, and content were directed by the author. Prose throughout the document was drafted with AI assistance, and all content was reviewed and approved by the author prior to publication. Questions and suggestions are welcome through the repository's issues, or by contacting the author on GitHub ([@jessestarkey](https://github.com/jessestarkey)).

@@ -1,0 +1,15 @@
+Copyright 2026 Jesse Starkey
+
+The Security Architecture & Baseline Engineering Reference (SABER) Framework, its templates,
+and the other documents in this repository are licensed under the Creative Commons Attribution
+4.0 International License (CC BY 4.0).
+
+You may share and adapt this material for any purpose, including commercially, provided you
+give appropriate credit, provide a link to the license, and indicate if changes were made.
+
+The full license text is at https://creativecommons.org/licenses/by/4.0/legalcode
+
+Third-party material keeps its own license:
+
+- framework/_extensions/pandoc-ext/diagram/ is the pandoc-ext/diagram Quarto filter by Albert
+  Krewinkel and others, under the MIT License in that folder's LICENSE file.
