@@ -4,7 +4,7 @@ This is the rendered book form of the SABER framework's markdown source. Start w
 
 The framework's structure, decisions, and content were directed by the author. Prose throughout the document was drafted with AI assistance, and all content was reviewed and approved by the author prior to publication.
 
-This framework and its source material are for internal program use only. To request direct access to the source repository, for self-use, adaptation, or edits, reach out to the author on GitHub ([@jessestarkey](https://github.com/jessestarkey)).
+The SABER is licensed under [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/). You may share and adapt it for any purpose if you credit the SABER Framework, link to the license, and say what you changed. Its source is at [github.com/jessestarkey/saber-framework](https://github.com/jessestarkey/saber-framework), where questions and suggestions are welcome as issues.
 
 ## Version History
 
