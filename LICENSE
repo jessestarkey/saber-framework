@@ -1,0 +1,20 @@
+Copyright 2026 Jesse Starkey
+
+The Security Architecture & Baseline Engineering Reference (SABER) Framework, its templates,
+and the other documents in this repository are licensed under the Creative Commons Attribution
+4.0 International License (CC BY 4.0).
+
+You may share and adapt this material for any purpose, including commercially, provided you
+give appropriate credit, provide a link to the license, and indicate if changes were made.
+
+The full license text is at https://creativecommons.org/licenses/by/4.0/legalcode
+
+Third-party material keeps its own license:
+
+- framework/_extensions/pandoc-ext/diagram/ is the pandoc-ext/diagram Quarto filter by Albert
+  Krewinkel and others, under the MIT License in that folder's LICENSE file.
+- Securing-Agentic-Applications-v2.pdf is the OWASP GenAI Security Project's Securing Agentic
+  Applications Guide, version 2.0, redistributed unmodified under the Creative Commons
+  Attribution-ShareAlike 4.0 International License (CC BY-SA 4.0) it carries,
+  https://creativecommons.org/licenses/by-sa/4.0/legalcode. Source:
+  https://genai.owasp.org/resource/securing-agentic-applications-v2/
