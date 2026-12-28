@@ -4,6 +4,8 @@
 
 Source for the **Security Architecture & Baseline Engineering Reference (SABER) Framework**, a security architecture and design framework for DoW programs operating in IL5, IL6, and higher classification environments, whether authorized under DoD RMF (DoDI 8510.01), the Joint Special Access Program Implementation Guide (JSIG), or ICD 503. It translates a program's AO-approved, NIST SP 800-53 Rev 5 requirements into an implementable security architecture, organized around the POMAV model (Protect, Operate, Manage, Automate, Visualize).
 
+SABER is an independent personal project. It is not affiliated with, or produced for, any employer, customer, or government program, and it is built entirely from public standards and guidance.
+
 This is a documentation-only repository with no application code. Its only build step is the Quarto workflow described below, which renders the markdown into a PDF and DOCX book.
 
 ## Contents
