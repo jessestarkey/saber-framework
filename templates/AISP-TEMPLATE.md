@@ -2,7 +2,7 @@
 
 > **How to use this template.** This is a fill-in scaffold for producing a program's AI/ML Security Plan under the SABER (`AI-10.1`, in [06-saber-artificial-intelligence.md](../framework/06-saber-artificial-intelligence.md)). The plan is the Artificial Intelligence focus area's governing secure-development plan-type deliverable. Replace every `[bracketed]` placeholder, and delete the guidance callouts once a section is populated.
 >
-> **Why this template isn't organized like the SABER outline.** 23 activities route into the AISP. That is the right unit for tracing NIST control coverage but the wrong unit for a document a person reads. Thus, this template groups them by subject into **9 thematic sections**, rather than by which SABER capability produced them. It also pulls **1 activity that is reference data, not policy prose**, namely the approved optimization technique catalog, into its own appendix, the same split `AMP-TEMPLATE.md` and `ASP-TEMPLATE.md` use. Every section and appendix entry still names the SABER activity IDs it traces to.
+> **Why this template isn't organized like the SABER outline.** 24 activities route into the AISP. That is the right unit for tracing NIST control coverage but the wrong unit for a document a person reads. Thus, this template groups them by subject into **9 thematic sections**, rather than by which SABER capability produced them. It also pulls **1 activity that is reference data, not policy prose**, namely the approved optimization technique catalog, into its own appendix, the same split `AMP-TEMPLATE.md` and `ASP-TEMPLATE.md` use. Every section and appendix entry still names the SABER activity IDs it traces to.
 >
 > **How this document relates to others:**
 > - **The AI/ML Governance Charter.** Its Review Board section holds the prohibited-use-case policy for OT-adjacent AI, a categorical "never" list covering autonomous safety decisions, autonomous mission-critical control, and unsupervised OT process changes. The Review Board enforces that list at intake as a governance boundary rather than an engineering standard. This plan carries only the risk-assessment gate and the boundary architecture that apply once a use case has already passed that gate.
@@ -128,9 +128,9 @@
 
 ## 6. Training Infrastructure Configuration
 
-*Traces to `AI-4.8.2`.*
+*Traces to `AI-4.8.2`, `AI-7.4.1`.*
 
-`[This section defines the policy rules that express the program's approved training-platform configuration baseline. It states the severity level at which a proposed template change is blocked outright rather than merely reported, and it lists each accepted deviation from the baseline along with its expiration date.]`
+`[This section defines the policy rules that express the program's approved training-platform configuration baseline. It states the severity level at which a proposed template change is blocked outright rather than merely reported, and it lists each accepted deviation from the baseline along with its expiration date. It also records whether the program trains federatedly and, if it does, how each client is registered and how outlying updates are clipped or rejected at aggregation (`AI-7.4.1`).]`
 
 ---
 

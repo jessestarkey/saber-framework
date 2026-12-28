@@ -4,7 +4,7 @@
 >
 > **Why this document is architecturally like the Governance Program Charter, the AI/ML Governance Charter, and the Risk Management Program Charter.** No outcome under `CO-1`, `CO-2.2`, `CO-2.3`, or `CO-3` claims a control whose own subject is a named plan. `CO-1.1` (Regulatory Compliance Mapping) carries **no NIST Control Mapping at all**, which its own source text declines at length. Meanwhile, `CO-2.2`, `CO-2.3`, and `CO-3.1`/`CO-3.2` each carry only partial claims, split across as many as four disjoint sibling outcomes. For example, `CA-2` alone is split four ways, across the Risk focus area's Security Assessment Plan and SAR and two of this plan's own sections. That is the widest disjoint split anywhere in this framework. The Compliance focus area file never uses the terms "Compliance Program Plan" or "compendium" at all. Thus, this is a **proposed compendium**, namely a document-management bundle for the audience that reads compliance-program policy material, not a control-grounded plan.
 >
-> **The privacy plan is a separate document.** The Privacy Program Charter and Policy outcome (`CO-4.1`) claims ten full controls, including `PM-18`, whose own NIST title is literally "Privacy Program Plan." That makes it a real governing plan rather than ungrounded bundling, so it belongs in no compendium. Instead, it stands as its own document, `PRIVACY-PROGRAM-CHARTER-AND-POLICY-TEMPLATE.md`, which this compendium sits alongside.
+> **The privacy plan is a separate document.** The Privacy Program Management outcome (`CO-4.1`), whose plan is the Privacy Program Charter and Policy, claims nine controls in full and `PM-22` in part, including `PM-18`, whose own NIST title is literally "Privacy Program Plan." That makes it a real governing plan rather than ungrounded bundling, so it belongs in no compendium. Instead, it stands as its own document, `PRIVACY-PROGRAM-CHARTER-AND-POLICY-TEMPLATE.md`, which this compendium sits alongside.
 >
 > 12 activities across four capabilities (`CO-1.1`, `CO-2.2`, `CO-2.3`, `CO-3`) route into this compendium. Three of them, `CO-2.2`, `CO-2.3`, and `CO-3.2`, have no other narrative home in this framework's inventory. Only their live outputs are tracked elsewhere, namely a dated calendar, a determination record, and an intake record. Therefore, this template gives the decide-once content that produces those outputs its governing-plan home. The template groups the narrative content into **5 thematic sections**. Nine items are dated schedules, populated registers, or completed reports, which belong in an **appendix** rather than the narrative body, and every section in this compendium produces at least one of them.
 >
@@ -45,7 +45,7 @@
 
 ## Purpose and Scope
 
-`[One paragraph: this Compliance Program Plan consolidates content produced across the Compliance focus area into a single reference document for [program name]'s compliance-program stakeholders. It covers the regulatory and framework requirement mapping methodology, the control assessment scheduling and assessor coordination criteria, and the annual security review's scope and methodology. It also covers the internal audit program's charter and schedule and the external audit coordination process.]`
+`[One paragraph: this Compliance Program Plan consolidates content produced across the Compliance focus area into a single reference document for [program name]'s compliance-program stakeholders. It covers the regulatory and framework requirement mapping methodology, the control assessment scheduling and assessor coordination criteria, and the security control assessment's scope and methodology. It also covers the internal audit program's charter and schedule and the external audit coordination process.]`
 
 ---
 
@@ -65,11 +65,11 @@
 
 ---
 
-## 3. Annual Security Review Scope and Methodology
+## 3. Security Control Assessment Scope and Methodology
 
 *Traces to `CO-2.3.1`, `CO-2.3.3`.*
 
-`[This section fixes which controls the annual review cycle covers and which examine, interview, or test methods determine effectiveness for each. It also fixes which specialized assessment forms the cycle's scope includes, such as vulnerability scanning, malicious user testing, and insider threat assessment. Specialized forms are chosen against the program's actual threat picture rather than included wholesale. Committing to more than the cycle can complete means something gets silently dropped instead of deliberately excluded. Any surface that genuinely cannot be assessed within the cycle must be stated explicitly, since an unstated gap reads as coverage in the resulting determination. Findings from the cycle are routed into the program's existing risk register and POA&M rather than tracked in a separate record kept here. The execution record and the completed determination are maintained elsewhere, so this section covers only scope, methodology, and the routing of findings.]`
+`[This section fixes which controls each assessment covers, whether the initial assessment for authorization, the annual cycle, or a change-driven assessment, and which examine, interview, or test methods determine effectiveness for each. It also fixes which specialized assessment forms each assessment's scope includes, such as vulnerability scanning, malicious user testing, and insider threat assessment. Specialized forms are chosen against the program's actual threat picture rather than included wholesale. Committing to more than an assessment can complete means something gets silently dropped instead of deliberately excluded. Any surface that genuinely cannot be assessed within an assessment must be stated explicitly, since an unstated gap reads as coverage in the resulting determination. Findings from each assessment are routed into the program's existing risk register and POA&M rather than tracked in a separate record kept here. The execution record and the completed determination are maintained elsewhere, so this section covers only scope, methodology, and the routing of findings.]`
 
 ---
 
@@ -99,7 +99,7 @@
 
 **Assessment Completion Tracking** *(`CO-2.2.3`)*: `[tracking of each scheduled cycle from assignment through delivered determination, surfaced through the Compliance Posture Dashboard rather than a tracker of its own]`
 
-**Annual Security Review Determination Record** *(`CO-2.3.2`)*: `[the completed determination for every control in the annual cycle's scope, with supporting evidence and the specific weakness behind any determination other than satisfied]`
+**Security Control Assessment Determination Record** *(`CO-2.3.2`)*: `[the completed determination for every control in each assessment's scope, with supporting evidence and the specific weakness behind any determination other than satisfied]`
 
 **Audit Schedule/Cadence** *(`CO-3.1.2`)*: `[the actual dated internal audit schedule, laid against the ConMon's approved cadence and the program's remediation priorities]`
 
@@ -121,7 +121,7 @@
 |---|---|
 | 1. Regulatory and Framework Requirement Mapping | `[the ISSM]` |
 | 2. Control Assessment Scheduling and Assessor Coordination | `[the AO, as the party who accepts an external assessment result in place of the program's own]` |
-| 3. Annual Security Review Scope and Methodology | `[the AO]` |
+| 3. Security Control Assessment Scope and Methodology | `[the AO]` |
 | 4. Internal Audit Program | `[the accountable authority the audit function's reporting line names, independent of the processes it audits]` |
 | 5. External Audit Coordination | `[the ISSM, with program counsel for releasability determinations]` |
 
@@ -137,7 +137,7 @@
 
 - **Regulatory and Framework Requirement Mapping:** annual, plus whenever an instrument is revised, a new clause is flowed down, or the program takes on a holding or mission that brings new requirements into scope (`CO-1.1`)
 - **Control Assessment Scheduling and Assessor Coordination:** annual, bounded by the ConMon's own approved frequencies (`CO-2.2`)
-- **Annual Security Review Scope and Methodology:** annual, as the cycle itself recurs (`CO-2.3`)
+- **Security Control Assessment Scope and Methodology:** annual, as the cycle recurs, and before any change-driven assessment whose scope differs (`CO-2.3`)
 - **Internal Audit Program:** the charter is reviewed annually and whenever the audit function's mandate or the program's organizational structure changes. The schedule runs against the ConMon's cadence and remediation priorities (`CO-3.1`)
 - **External Audit Coordination:** event-driven, revised as intake and coordination practice matures with experience (`CO-3.2`)
 - **Any section:** a product substitution recorded in the Security Implementation Plan, for any product the section names

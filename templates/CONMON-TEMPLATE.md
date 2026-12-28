@@ -2,10 +2,10 @@
 
 > **How to use this template.** This is a fill-in scaffold for producing a program's Continuous Monitoring Plan under the SABER (`CO-2.1`, in [13-saber-compliance.md](../framework/13-saber-compliance.md)). The ConMon is the Compliance focus area's governing plan. It fixes what the program monitors, how often each control is monitored and assessed, and who hears the result. Replace every `[bracketed]` placeholder, and delete the guidance callouts once a section is populated.
 >
-> **How it is organized.** Three activities route into the ConMon. The authoring activity (`CO-2.1.1`) names four things the plan must state: metrics, frequencies, status reporting, and procedures. Each becomes a section here. Section 5 holds the trend analysis that the revision activity (`CO-2.1.3`) runs, and the approval activity (`CO-2.1.2`) is the Approval block. The metric and frequency tables list rows by focus area, in the framework's reading order, so each row traces to the outcome that produces it.
+> **How it is organized.** Four activities route into the ConMon. The authoring activity (`CO-2.1.1`) names four things the plan must state: metrics, frequencies, status reporting, and procedures. Each becomes a section here. Section 5 holds the trend analysis that the revision activity (`CO-2.1.3`) runs, and the approval activity (`CO-2.1.2`) is the Approval block. Section 4 also holds the authorization submission procedure that ATO Package Submission (`GV-5.7.1`) documents here. The metric and frequency tables list rows by focus area, in the framework's reading order, so each row traces to the outcome that produces it.
 >
 > **How this document relates to others:**
-> - **The Compliance Program Plan.** It turns this plan's frequencies into a dated assessment calendar. It also holds assessor selection and the annual review's scope (`CO-2.2`, `CO-2.3`). This plan sets the frequencies, and that plan schedules against them.
+> - **The Compliance Program Plan.** It turns this plan's frequencies into a dated assessment calendar. It also holds assessor selection and the security control assessment's scope (`CO-2.2`, `CO-2.3`). This plan sets the frequencies, and that plan schedules against them.
 > - **The Security Assessment Plan.** Each assessment cycle covers the controls this plan's cadence places in it (`RK-1.5`).
 > - **Automated Technical Control Compliance Monitoring.** It builds its check schedules from Section 2 without interpretation (`CO-1.2`), so write each frequency precisely.
 > - **Ongoing Authorization.** It consumes the monitoring results this plan directs, and its periodic status reporting draws on Section 3 (`GV-5.10`).
@@ -84,9 +84,9 @@
 
 ## 4. Monitoring and Assessment Procedures
 
-*Traces to `CO-2.1.1`.*
+*Traces to `CO-2.1.1`, `GV-5.7.1`.*
 
-`[This section states the procedures the monitoring and assessment functions run under. It names who operates each monitor and who reviews its output. It states how a failed check becomes a tracked finding, and when a finding that cannot be fixed in its window becomes a POA&M item. It states where results are kept as evidence, under Compliance Evidence Collection and Retention (CO-1.3). It also states how monitoring results feed each assessment cycle's Security Assessment Plan, so the assessor does not repeat a check the monitor already performs.]`
+`[This section states the procedures the monitoring and assessment functions run under. It names who operates each monitor and who reviews its output. It states how a failed check becomes a tracked finding, and when a finding that cannot be fixed in its window becomes a POA&M item. It states where results are kept as evidence, under Compliance Evidence Collection and Retention (CO-1.3). It also states how monitoring results feed each assessment cycle's Security Assessment Plan, so the assessor does not repeat a check the monitor already performs. Finally, it states how the authorization package is submitted, how the AO's adjudication is received, and how any conditions the decision attaches are tracked to closure (`GV-5.7.1`).]`
 
 ---
 

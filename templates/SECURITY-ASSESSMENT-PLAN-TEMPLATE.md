@@ -2,7 +2,7 @@
 
 > **How to use this template.** This is a fill-in scaffold for producing a program's Security Assessment Plan under the SABER (`RK-1.5`, in [12-saber-risk.md](../framework/12-saber-risk.md)). Write one for each assessment cycle, whether that is the initial assessment for authorization, an annual cycle, or a change-driven assessment. Replace every `[bracketed]` placeholder, and delete the guidance callouts once a section is populated.
 >
-> **Who writes it.** `RK-1.5.1` has the PMO ISSE author the plan together with the assessor, and `RK-1.5.2` has the AO approve it before fieldwork begins. Many SCAs and DoD components require their own plan format. Where one does, treat this template as the PMO ISSE's working draft and map its content onto the required format, rather than submitting both.
+> **Who writes it.** `RK-1.5.1` has the SCA develop and own the plan, with the PMO ISSE drafting the system description, the control-to-component crosswalk to the SCTM, and the evidence locations, and `RK-1.5.2` has the AO approve it before fieldwork begins. Many SCAs and DoD components require their own plan format. Where one does, map this template's content onto the required format, rather than submitting both.
 >
 > **Why this template is organized like the SABER outline.** The governing plan templates group activities by theme, because a person reads them as policy. An assessment plan is used differently. The assessor works through the boundary one area at a time, and every finding must land on the outcome that owns the fix. So Sections 5 to 7 follow the POMAV model's three pillars and their twelve focus areas, in the framework's reading order. Section 8 covers the two cross-cutting disciplines, Automate and Visualize, which change how evidence is gathered rather than what is assessed. Sections 1 to 4 set the basis, team, environment, and methods every focus area section relies on, and Section 9 sets the schedule and deliverables.
 >
@@ -11,13 +11,13 @@
 > **How this document relates to others:**
 > - **The SCTM.** It supplies the control list, each control's outcome, and its System-Specific, Hybrid, or Inherited classification (`GV-5.9`). The appendix's matrix is drawn from it, not typed in again.
 > - **The SADD.** Sections 5 to 7 assess its tailored outcomes. Its external dependency table names the providers whose results Section 1 may accept.
-> - **The Compliance Program Plan.** Its Section 2 sets the scheduling method, assessor independence, and the criteria for accepting external results (`CO-2.2`). Its Section 3 sets the annual review's scope and specialized assessment forms (`CO-2.3`). This plan applies them to one cycle and does not restate them.
+> - **The Compliance Program Plan.** Its Section 2 sets the scheduling method, assessor independence, and the criteria for accepting external results (`CO-2.2`). Its Section 3 sets the security control assessment's scope and specialized assessment forms (`CO-2.3`). This plan applies them to one cycle and does not restate them.
 > - **The Continuous Monitoring Plan (ConMon).** It fixes how often each control family is assessed (`CO-2.1`). This plan covers the controls that cadence places in this cycle.
 > - **The AI Cyber T&E Plan and Report.** Each use case's report is the adversarial test evidence that Section 5.5 examines (`AI-5`, `AI-9.9`).
 > - **The SAR, RAR, and POA&M.** The assessor reports results in the SAR (`RK-1.6`). The RAR synthesizes risk from them (`RK-1.7`), and the POA&M tracks remediation (`RK-1.8`).
 > - **The Security Implementation Plan.** A finding's fix is built in its issues. So Section 9 asks the SAR to cite each finding's outcome ID.
 >
-> **This document's own NIST Control Mapping:** `CA-2 (partial)` (`RK-1.5`), for developing the control assessment plan and having the AO approve it before the assessment. The SAR holds the reporting elements of `CA-2`. Control Assessment Scheduling and Annual Security Review hold assessor selection and execution, along with `CA-2(1)`, `CA-2(2)`, and `CA-2(3)`.
+> **This document's own NIST Control Mapping:** `CA-2 (partial)` (`RK-1.5`), for developing the control assessment plan and having the AO approve it before the assessment. The SAR holds the reporting elements of `CA-2`. Control Assessment Scheduling and Security Control Assessment hold assessor selection and execution, along with `CA-2(1)`, `CA-2(2)`, and `CA-2(3)`.
 
 ---
 
@@ -29,7 +29,7 @@
 | Assessment Cycle | `[initial assessment for authorization / annual cycle YYYY / change-driven assessment for the change named]` |
 | Plan Version | `[e.g., 1.0]` |
 | Date | `[YYYY-MM-DD]` |
-| Prepared By | `[PMO ISSE, with the lead assessor]` |
+| Prepared By | `[the SCA or lead assessor, with system content drafted by the PMO ISSE]` |
 | Approved By | `[the AO or designated representative, per RK-1.5.2, see Approval, below]` |
 | Source SADD Version | `[the SADD version whose outcomes this cycle assesses]` |
 | Source SCTM Version | `[the SCTM version the control list is drawn from]` |
@@ -231,7 +231,7 @@ Generate the matrix from the SCTM version the scope reviewers saw rather than ty
 
 > Per Security Assessment Plan Review and Approval (`RK-1.5.2`). Approval must come before fieldwork, since approval after it does not meet the control.
 
-**Reviewed By:** `[the ISSM and the assessment team]`
+**Reviewed By:** `[the ISSM and the PMO ISSE]`
 
 **Approved By:** `[name and role of the AO or designated representative]`
 

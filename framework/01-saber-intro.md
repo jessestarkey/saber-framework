@@ -209,6 +209,7 @@ flowchart TB
         direction TB
         RTO["Recovery Objective Definition<br/>RTO/RPO, RC-3.1"]
         DR["Disaster Recovery Capabilities<br/>RC-3.3"]
+        RECON["System Restoration and<br/>Reconstitution<br/>RC-3.6"]
     end
 
     RESTORE --> LESSONS["Systemic Lessons Learned Process<br/>RS-3.7"]
@@ -437,9 +438,9 @@ The rating judges only the consequence of the outcome's absence, since whether i
 - **Level 2**: Recommended, strengthens ATO posture
 - **Level 3**: Optimal, best practice beyond minimum ATO requirements
 
-Maturity levels are assigned against the NIST SP 800-53B Moderate baseline as a reference, since the SABER cannot know any one program's categorization in advance. An activity is Level 1 only if at least one control it carries is in that baseline. However, this is a necessary condition rather than a sufficient one. A broad baseline control such as SI-4 or IR-4 is met by many activities together, so an activity that is one optional way of contributing to it can still sit at Level 2. An activity carrying no control citation of its own, such as the review of a plan, is levelled by judgment. The same is true of an activity whose controls sit outside the system baselines by design, which includes the program management (PM) family and the privacy controls that NIST allocates organization-wide or to a separate privacy baseline. It also includes controls that national policy mandates for classified systems, such as AU-14 under CNSSD 504 and IR-9 for spillage.
+Maturity levels are assigned against the NIST SP 800-53B Moderate baseline as a reference, since the SABER cannot know any one program's categorization in advance. An activity is Level 1 only if at least one control it carries is in that baseline. However, this is a necessary condition rather than a sufficient one. A broad baseline control such as SI-4 or IR-4 is met by many activities together, so an activity that is one optional way of contributing to it can still sit at Level 2. An activity carrying no control citation of its own, such as the review of a plan, is levelled by judgment. The same is true of an activity whose controls sit outside the system baselines by design, which includes the program management (PM) family and the privacy controls that NIST allocates organization-wide or to a separate privacy baseline. It also includes controls that national or DoD policy mandates, such as AU-14 under CNSSD 504, IR-9 for spillage, CM-7(3) for PPSM registration under DoDI 8551.01, and AC-4(20) for cross domain solutions under DoDI 8540.01.
 
-A program categorized higher or lower than Moderate, or tailored under CNSSI 1253 and its overlays, should re-derive Maturity against its own baseline as part of tailoring. Here, an activity carrying a control the program's baseline adds becomes Level 1, and one whose controls are tailored out drops accordingly. Where this difference is common, such as for controls drawn into the High baseline only, the activity's guidance says so.
+A program categorized higher or lower than Moderate, or tailored under CNSSI 1253 and its overlays, should re-derive Maturity against its own baseline as part of tailoring. Here, each Level 2 activity carrying a control the program's baseline adds is re-levelled against it, and most become Level 1, while an activity whose controls are tailored out drops accordingly. A program at the High baseline does this for each activity carrying a control only the High baseline selects, and an overlay-driven baseline does the same for the controls it adds.
 
 **ConMon Activity** (activity) classifies how often an activity is performed:
 
@@ -484,7 +485,8 @@ The SABER is grounded in, and aligned with, the following standards, frameworks,
 - **DoD Secure Cloud Computing Architecture (SCCA)**: the DoD reference architecture for connecting cloud enclaves through a boundary cloud access point, which the Network and Environment focus area's Authorized Cloud Access Point Integration is written to.
 - **JSIG**: the Joint Special Access Program (SAP) Implementation Guide, the authorization framework for special access programs. It is written against NIST SP 800-53 Revision 4, while the SABER cites Revision 5 (the Scope section).
 - **ICD 503**: Intelligence Community Directive 503, the authorization framework for intelligence community information systems.
-- **FIPS 199**: Standards for Security Categorization of Federal Information and Information Systems, which defines the Low, Moderate, and High impact levels used by the Security Impact field and the **security categorization** outcome.
+- **DoDM 8140.03**: Cyberspace Workforce Qualification and Management Program, which sets the qualification each DoD cyber work role requires and which Security Roles and Responsibilities applies.
+- **FIPS 199**: Standards for Security Categorization of Federal Information and Information Systems, which defines the Low, Moderate, and High impact levels the **security categorization** outcome assigns and the Control Mapping Methodology's Baseline Selection step starts from.
 - **NIST SP 800-60**: Guide for Mapping Types of Information and Information Systems to Security Categories, the information type catalog the CCSD draws its provisional impact levels from.
 - **CNSSI 1253**: Committee on National Security Systems Instruction 1253, the categorization and control baseline standard for national security systems, which complements FIPS 199.
 - **NIST SP 800-171**: Protecting Controlled Unclassified Information in Nonfederal Systems and Organizations, the requirement set the Governance focus area's contract security requirements flow down to suppliers handling CUI.
@@ -494,7 +496,7 @@ The SABER is grounded in, and aligned with, the following standards, frameworks,
 
 - **NIST SP 800-53 Rev 5**: Security and Privacy Controls for Information Systems and Organizations, Revision 5, the control catalog underlying the Control Mapping Methodology.
 - **NIST SP 800-53B**: Control Baselines for Information Systems and Organizations, whose Moderate baseline is the reference the Maturity Model field is calibrated against.
-- **NIST SP 800-53A**: Assessing Security and Privacy Controls in Information Systems and Organizations. Its examine, interview, and test methods inform the Risk focus area's Security Assessment Plan and Security Assessment Report (SAR) and the Compliance focus area's Control Assessment Scheduling and Annual Security Review.
+- **NIST SP 800-53A**: Assessing Security and Privacy Controls in Information Systems and Organizations. Its examine, interview, and test methods inform the Risk focus area's Security Assessment Plan and Security Assessment Report (SAR) and the Compliance focus area's Control Assessment Scheduling and Security Control Assessment.
 - **NIST SP 800-84**: Guide to Test, Training, and Exercise Programs for IT Plans and Capabilities, which informs the graduated plan testing and exercises the Response and Recovery focus areas run for the IRP and the contingency plan.
 - **NIST CSF 2.0**: the NIST Cybersecurity Framework 2.0, with its Govern, Identify, Protect, Detect, Respond, and Recover core functions. The Operate pillar's Detection, Response, and Recovery focus areas mirror three of the six, the Governance focus area corresponds to the Govern function CSF 2.0 added, and the relationship between the SABER and POMAV is itself modeled on the relationship between CSF and its core functions.
 - **OSCAL**: the Open Security Controls Assessment Language, NIST's machine-readable format for ATO artifacts, which underlies the framework's doc-as-code and GRC engineering automation.
@@ -502,7 +504,7 @@ The SABER is grounded in, and aligned with, the following standards, frameworks,
 **Risk and monitoring**
 
 - **NIST SP 800-30**: Guide for Conducting Risk Assessments, which informs the Risk focus area's risk assessment methodology, likelihood and impact scoring, and threat-source characterization.
-- **NIST SP 800-39**: Managing Information Security Risk, which informs the Risk focus area's risk framing, its distinction between risk appetite and risk tolerance, and its three-tiered approach across organization, mission, and system.
+- **NIST SP 800-39**: Managing Information Security Risk, which informs the Risk focus area's risk framing, its risk tolerance, and its three-tiered approach across organization, mission, and system.
 - **NIST SP 800-137**: Information Security Continuous Monitoring (ISCM) for Federal Information Systems and Organizations, which informs the Compliance focus area's ISCM strategy, metrics, and monitoring and assessment frequencies.
 - **DoDI 8530.01**: Cybersecurity Activities Support to DoD Information Network Operations, the source of the cyber defense service provider alignment the Response focus area carries.
 - **CNSSD 504**: Directive on Protecting National Security Systems from Insider Threat, the basis for the Detection focus area's User Activity Monitoring.
@@ -514,7 +516,9 @@ The SABER is grounded in, and aligned with, the following standards, frameworks,
 - **DoW Zero Trust Strategy and Reference Architecture**: the DoW-wide zero trust adoption strategy that the Protect pillar, Zero Trust Protections, is aligned with.
 - **NIST SP 800-63**: Digital Identity Guidelines, whose identity, authenticator, and federation assurance levels the Identity focus area's proofing and authentication outcomes are written to.
 - **NIST SP 800-157**: Guidelines for Derived Personal Identity Verification (PIV) Credentials, which the Identity focus area's credential issuance follows for derived credentials on mobile devices.
-- **CNSSI 1300**: the certificate policy for the National Security Systems Public Key Infrastructure, which governs the NSS PKI hardware tokens the Identity focus area issues to users of SECRET and higher networks.
+- **CNSSI 1300**: the certificate policy for the National Security Systems Public Key Infrastructure, which governs the NSS PKI hardware tokens the Identity focus area issues to users of SECRET networks.
+- **DoDI 8540.01**: Cross Domain (CD) Policy, which requires a cross domain solution to come from the national baseline list and which CDS Product Selection and Baseline List Compliance applies.
+- **DoDI 8551.01**: Ports, Protocols, and Services Management (PPSM), which the Network and Environment focus area's Ports, Protocols, and Services Matrix (PPSM) registers against.
 - **DISA STIGs and SRGs**: the Security Technical Implementation Guides and Security Requirements Guides that serve as the configuration hardening basis for the Protect pillar's baselines, checklists, and drift monitoring. They also include the Application Security and Development STIG the Application focus area assesses against.
 - **DoW Enterprise DevSecOps Reference Design**: DoW's reference architecture for secure software delivery pipelines, which informs the continuous integration, continuous delivery, and CtF capabilities of the Application and Artificial Intelligence focus areas.
 - **NIST SP 800-218**: the Secure Software Development Framework (SSDF), NIST's set of secure software development practices, which informs the Application focus area's planning, development, build, and delivery capabilities.

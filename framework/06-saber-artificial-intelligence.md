@@ -696,7 +696,7 @@ Where one AISP covers many use cases, the AISP holds this methodology and each u
 
 #### AI-1.8.1: OT-Adjacent AI Prohibited Use Case Policy
 
-**Description:** Define and maintain, for governance board approval, the AI use cases prohibited outright in or adjacent to an OT environment, among them autonomous safety decisions, autonomous mission-critical control, and unsupervised OT process changes, then communicate the restrictions to OT and AI program staff, route every matching use case to rejection under the AI/ML Governance Review Board's existing decision workflow, and document the policy as one of the board's standing rejection criteria in the AI/ML Governance Charter.
+**Description:** Define and maintain, for governance board approval, the AI use cases prohibited outright in or adjacent to an OT environment, among them autonomous safety decisions, autonomous mission-critical control, and unsupervised OT process changes, then communicate the restrictions to OT and AI program staff, route every matching use case to rejection under the AI/ML Governance Review Board's existing decision workflow, and document the policy as one of the board's standing rejection criteria in the charter that Review Board Charter and Membership Definition maintains.
 
 **Control Type:** Documentation
 
@@ -841,7 +841,7 @@ Data Engineering is where the decisions the preceding capability recorded stop b
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SI-7(1) (partial) mapping and runs on assembly of a candidate corpus. It is Level 2 because detection is probabilistic and needs a clean baseline, while the source restriction is the mandatory floor. A negative result is not proof of a clean corpus, since a backdoor trigger can hide inside the expected distribution.
+**Supplemental Guidance:** This activity carries the outcome's SI-7(1) (partial) mapping and runs on assembly of a candidate corpus. It is Level 2 because detection is probabilistic and needs a clean baseline. A negative result is not proof of a clean corpus, since a backdoor trigger can hide inside the expected distribution.
 
 #### AI-2.1.3: Poisoned Sample Quarantine and Retraining Trigger
 
@@ -1065,7 +1065,7 @@ Experimentation is the exploratory stage before the pipeline, where candidate ar
 **NIST Control Mapping:**
 
 - **SA-3(1) (partial):** claimed partial for the interactive research workspace as a preproduction environment, split from the Application focus area's Ephemeral/Isolated Build Environments. A workspace is driven by a person over weeks, while a build runner executes a defined job and exits.
-- **SC-39 (partial):** claimed on the same split, for a separate execution focus area per researcher workspace on shared GPU compute.
+- **SC-39 (partial):** claimed on the same split, for a separate execution domain per researcher workspace on shared GPU compute.
 - **AC-6 (partial):** claimed for least-privilege scoping of experimentation identities, a slice alongside the Identity focus area's AC-6 claims.
 - **Declined:** AC-3(11) is not re-claimed, since Training Data Privacy Controls designates the raw stores and this outcome scopes access to working copies. AC-4 is not claimed, because the Network and Environment focus area's segmentation outcomes carry the enclave flow policy.
 
@@ -1253,7 +1253,7 @@ Experimentation is the exploratory stage before the pipeline, where candidate ar
 
 ### AI-3.4: Training Script and Feature-Engineering IP Protection
 
-**Description:** Feature-engineering logic and training scripts are usually the most valuable and least protected artifacts an ML program owns, encoding years of focus area knowledge in ordinary repository files any team member can clone. Restrict read and write access to those repositories and their working copies to the population actually building on them, require them to be encrypted at rest wherever they are stored, and watch for the bulk copy and egress patterns that precede a loss. An adversary who cannot obtain the model can often obtain the recipe, and the recipe reproduces the model.
+**Description:** Feature-engineering logic and training scripts are usually the most valuable and least protected artifacts an ML program owns, encoding years of expertise in ordinary repository files any team member can clone. Restrict read and write access to those repositories and their working copies to the population actually building on them, require them to be encrypted at rest wherever they are stored, and watch for the bulk copy and egress patterns that precede a loss. An adversary who cannot obtain the model can often obtain the recipe, and the recipe reproduces the model.
 
 **NIST Control Mapping:**
 
@@ -1321,13 +1321,13 @@ Development and Continuous Integration is where an approach that survived experi
 
 ### AI-4.1: Ephemeral, Containerized Training Environments
 
-**Description:** A training node that persists between jobs carries forward the corpus, the credentials, and the framework state of whatever ran on it last, on hardware the next team's run has no reason to trust. Provision each training run its own containerized runner from an approved image, keep concurrent runs in separate execution focus areas on shared accelerator capacity, and destroy the runner along with its scratch storage and device memory when the job ends. The runner executes a defined training job and exits, which is what separates it from the interactive workspaces Secure Experimentation Environment provisions.
+**Description:** A training node that persists between jobs carries forward the corpus, the credentials, and the framework state of whatever ran on it last, on hardware the next team's run has no reason to trust. Provision each training run its own containerized runner from an approved image, keep concurrent runs in separate execution domains on shared accelerator capacity, and destroy the runner along with its scratch storage and device memory when the job ends. The runner executes a defined training job and exits, which is what separates it from the interactive workspaces Secure Experimentation Environment provisions.
 
 **NIST Control Mapping:**
 
 - **SA-3(1) (partial):** claimed partial for the training runner as a preproduction environment. Unlike the Application focus area's build runner, a training job holds the whole corpus in accelerator memory for hours and writes weights.
 - **SC-4 (partial):** claimed partial for residual information, since framework caches, dataset shards, and device-memory tensors survive a container exit and reach the next job. The base is cited because SC-4(2) addresses periods processing across domains, and MP-6 sanitization of retired resources stays with Resource Decommissioning Governance.
-- **SC-39 (partial):** claimed partial for a separate execution focus area per training job on shared accelerators, where the default is often a shared device.
+- **SC-39 (partial):** claimed partial for a separate execution domain per training job on shared accelerators, where the default is often a shared device.
 
 **Deployment Type:**
 
@@ -1345,7 +1345,7 @@ Development and Continuous Integration is where an approach that survived experi
 
 #### AI-4.1.1: Ephemeral, Containerized Training Runner Provisioning
 
-**Description:** Provision a fresh containerized runner from an approved training image for each training job, place concurrent jobs in separate execution focus areas on the shared accelerator fleet, and release the runner when the job terminates.
+**Description:** Provision a fresh containerized runner from an approved training image for each training job, place concurrent jobs in separate execution domains on the shared accelerator fleet, and release the runner when the job terminates.
 
 **Control Type:** Technical
 
@@ -1821,7 +1821,7 @@ Development and Continuous Integration is where an approach that survived experi
 
 **Cross-Cutting Discipline:** None
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Periodic (Quarterly)
 
@@ -1853,7 +1853,7 @@ Development and Continuous Integration is where an approach that survived experi
 - **Self-Hosted Model:** the program-operated models produced by the tested pipeline.
 - **Base/Pretrained Model, Fine-Tuned Model:** the ingestion path is the same for either kind of run.
 
-**Security Impact:** Moderate rather than High because the trust boundary and the format restrictions its sibling outcomes enforce narrow what reaches these parsers. A program that ingests externally supplied binary formats or implements a dataset format of its own should treat this outcome as High and its activities as mandatory.
+**Security Impact:** Moderate rather than High because the trust boundary and the format restrictions its sibling outcomes enforce narrow what reaches these parsers. A program that ingests externally supplied binary formats or implements a dataset format of its own should treat this outcome as High and implement its activities whatever their maturity level.
 
 #### AI-4.9.1: Training Pipeline Fuzz Testing Tool Integration
 
@@ -2266,7 +2266,7 @@ Development and Continuous Integration is where an approach that survived experi
 
 **Cross-Cutting Discipline:** None
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Continuous
 
@@ -2394,7 +2394,7 @@ Development and Continuous Integration is where an approach that survived experi
 
 **Cross-Cutting Discipline:** None
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Continuous
 
@@ -2912,7 +2912,7 @@ Validation and Continuous Delivery is the gate a trained model has to clear befo
 **NIST Control Mapping:**
 
 - **SA-11(5) (partial):** claimed partial for human-led testing of the trained model and its serving scaffolding, while Penetration Testing holds the fielded application.
-- **Declined:** CA-8(2) is not claimed, though its language fits, because its discussion assesses the defending organization and Adversary Emulation and Detection Validation already holds it full. Unlike On-Device Extraction Resistance under SC-39(1), the reservation here named a pillar rather than a mechanism. Where the tailored baseline includes CA-8(2), its model-behavior dimension is a live gap under the Control Mapping Methodology. CA-8 is held full by Penetration Testing, CA-8(1) is not joined since independence sits under SA-11(5), and CA-2(2) belongs to Control Assessment Scheduling and Annual Security Review within the Manage pillar's CA-2 allocation.
+- **Declined:** CA-8(2) is not claimed, though its language fits, because its discussion assesses the defending organization and Adversary Emulation and Detection Validation already holds it full. Unlike On-Device Extraction Resistance under SC-39(1), the reservation here named a pillar rather than a mechanism. Where the tailored baseline includes CA-8(2), its model-behavior dimension is a live gap under the Control Mapping Methodology. CA-8 is held full by Penetration Testing, CA-8(1) is not joined since independence sits under SA-11(5), and CA-2(2) belongs to Security Control Assessment.
 
 **Deployment Type:**
 
@@ -2997,7 +2997,7 @@ For agentic deployments, add techniques that validate specific mechanisms, namel
 
 **Cross-Cutting Discipline:** Automate
 
-**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+**Maturity Model:** Level 1 (Mandatory, required for ATO)
 
 **ConMon Activity:** Continuous
 
@@ -3216,7 +3216,7 @@ Certification to Field turns the evidence the preceding capabilities produced in
 
 **Time Estimation:** Immediate (less than one sprint)
 
-**Supplemental Guidance:** Accept findings one at a time, by the PMO ISSE or above and never by the blocked team. Give each acceptance an expiration and re-decide it at the next certification. Findings accepted with remediation intent still open a POA&M item through the Manage pillar.
+**Supplemental Guidance:** Decide findings one at a time, at the tier Tolerance-to-Acceptance-Authority Tier Alignment names and never by the blocked team. Give each acceptance an expiration and re-decide it at the next certification. Findings accepted with remediation intent still open a POA&M item through the Manage pillar.
 
 ### AI-6.4: Risk Acceptance and Approval Log
 
@@ -3242,7 +3242,7 @@ Certification to Field turns the evidence the preceding capabilities produced in
 
 #### AI-6.4.1: Risk Acceptance Decision Capture and Approval Routing
 
-**Description:** Route every proposed acceptance arising at this capability's gates to the authority entitled to grant it under the program's delegation, and capture the granted decision as a log entry naming the model version, the specific risk, the compensating controls, the accepting authority, and the expiration.
+**Description:** Route every proposed acceptance arising at this capability's gates to the tier Tolerance-to-Acceptance-Authority Tier Alignment names, and capture the granted decision as a log entry naming the model version, the specific risk, the compensating controls, the accepting authority, and the expiration.
 
 **Control Type:** Process
 
@@ -3415,7 +3415,7 @@ Certification to Field turns the evidence the preceding capabilities produced in
 
 **Cross-Cutting Discipline:** None
 
-**Maturity Model:** Level 1 (Mandatory, required for ATO)
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
 
 **ConMon Activity:** Periodic (Event-Driven)
 
@@ -3429,12 +3429,13 @@ Certification to Field turns the evidence the preceding capabilities produced in
 
 ### AI-6.7: Model Registration and Inventory Logging
 
-**Description:** Certification produces a model version that several other processes have to be able to find. The drift monitor needs to know which version it is watching, the incident responder needs to know where a compromised artifact is serving, and the retirement decision needs to know what is still deployed. Open the model's inventory record when a use case first needs a program-built model. Write each certified version into it as a condition of the gate passing, capture the lineage and configuration that identify it unambiguously, and enrich the record with the ownership, criticality, classification, and vendor values downstream processes read. The gate is where these facts are known with certainty and the first place anyone else needs them.
+**Description:** Certification produces a model version that several other processes have to be able to find. The drift monitor needs to know which version it is watching, the incident responder needs to know where a compromised artifact is serving, and the retirement decision needs to know what is still deployed. Write each certified version into the inventory as a condition of the gate passing, capture the lineage and configuration that identify it unambiguously, and enrich the record with the ownership, criticality, classification, and vendor values downstream processes read. The gate is where these facts are known with certainty and the first place anyone else needs them.
 
 **NIST Control Mapping:**
 
 - **CM-8 (partial):** claimed partial for the trained model version as an inventoried component, which neither host nor application inventories contain. Application Registration and Inventory Logging holds applications, and Asset Inventory and Discovery holds compute and storage.
 - **CM-8(1) (partial):** claimed partial on the same split, since the certification gate writes the record and keeps it current.
+- **AC-3 (partial):** Model Classification and Releasability Determination binds access to a model version to the classification of the data it was trained on, and the serving endpoint refuses callers not cleared for it.
 - **Declined:** CM-8(2) and CM-8(3) stay with Trusted Model Registry Source Validation and Model Registry Hygiene Report, which detect drift. CM-8(4) is held full by Resource Tagging and Ownership Strategy, whose taxonomy the record uses.
 
 **Deployment Type:**
@@ -3487,7 +3488,27 @@ Certification to Field turns the evidence the preceding capabilities produced in
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** Record classification on two axes, the training corpus and the inference data, since one field loses a fact. Name the accountable model owner, not the platform team. Resolve the vendor value to the Approved AI Component Catalog entry, set criticality from documented mission dependency, and update all four on change rather than on a schedule.
+**Supplemental Guidance:** This activity carries the outcome's CM-8 (partial) mapping. Record classification on two axes, the training corpus and the inference data, since one field loses a fact, and name the accountable model owner, not the platform team. Resolve the vendor value to the Approved AI Component Catalog entry, set criticality from documented mission dependency, and update all four on change rather than on a schedule.
+
+#### AI-6.7.3: Model Classification and Releasability Determination
+
+**Description:** Derive each model version's classification, compartments, and releasability from the highest classification of the data it was trained and fine-tuned on, record them as the access condition on its serving endpoint, and block certification for any use case whose caller population is not cleared for them.
+
+**Control Type:** Process
+
+**Cross-Cutting Discipline:** None
+
+**Maturity Model:** Level 1 (Mandatory, required for ATO)
+
+**ConMon Activity:** Periodic (Event-Driven)
+
+**Level of Effort:** Moderate
+
+**Cost:** One-Time: Low; Recurring: Low
+
+**Time Estimation:** Short-term (1–3 months)
+
+**Supplemental Guidance:** This activity carries the outcome's AC-3 (partial) mapping. A model can reproduce what it was trained on, so it carries that data's classification rather than the lower marking of its inference inputs. Enforce the condition through the Data focus area's attribute-based access control, as Source-Document-to-Embedding Access Control Preservation does for retrieval.
 
 ### AI-6.8: Model Optimization Governance
 
@@ -3723,12 +3744,12 @@ Continuous Training governs what happens after a model is fielded, when producti
 
 ### AI-7.3: Secure Model Evaluation Environment
 
-**Description:** A candidate model that has finished training has earned no trust yet, and the environment where it is measured holds the one data partition whose secrecy the promotion decision depends on. Provision that environment as an isolated, disposable execution focus area with no route into fielded systems, and scope its access to the held-out and adversarial evaluation copies the promotion decision needs and nothing further. Evaluation is where a candidate checkpoint first executes code the program did not write, which is a poor reason to run it on the nearest available cluster.
+**Description:** A candidate model that has finished training has earned no trust yet, and the environment where it is measured holds the one data partition whose secrecy the promotion decision depends on. Provision that environment as an isolated, disposable execution domain with no route into fielded systems, and scope its access to the held-out and adversarial evaluation copies the promotion decision needs and nothing further. Evaluation is where a candidate checkpoint first executes code the program did not write, which is a poor reason to run it on the nearest available cluster.
 
 **NIST Control Mapping:**
 
 - **SA-3(1) (partial):** claimed partial for the post-training evaluation environment, the last of the enhancement's environment classes. It loads a finished checkpoint and points it at the partition that decides promotion, unlike Ephemeral, Containerized Training Environments.
-- **SC-39 (partial):** claimed partial for a separate execution focus area per evaluation job, cited at the base since no enhancement covers container isolation.
+- **SC-39 (partial):** claimed partial for a separate execution domain per evaluation job, cited at the base since no enhancement covers container isolation.
 - **AC-6 (partial):** claimed partial for scoping the evaluation identity to the partitions it needs, beside Experimentation Data Access Scoping. Keeping the held-out partition out of training stops promotion metrics from measuring memorization.
 - **Declined:** AC-3(11) is not reopened, since evaluation partitions are derived copies, not raw stores. SC-4 stays with Ephemeral, Containerized Training Environments, covering nodes from the same fleet.
 
@@ -3739,7 +3760,7 @@ Continuous Training governs what happens after a model is fielded, when producti
 
 **Affected Components:**
 
-- **Compute:** the disposable execution focus areas each evaluation job runs in.
+- **Compute:** the disposable execution domains each evaluation job runs in.
 - **Object/File Storage:** the evaluation partitions mounted and the training stores denied.
 - **Self-Hosted Model:** the program-operated models whose promotion evidence is produced here.
 - **Fine-Tuned Model:** included because every candidate evaluated here comes from a retraining cycle.
@@ -3749,7 +3770,7 @@ Continuous Training governs what happens after a model is fielded, when producti
 
 #### AI-7.3.1: Isolated Evaluation Environment Provisioning
 
-**Description:** Provision a disposable, separately scheduled execution focus area for each evaluation job from an approved image, deny it any route to fielded systems or to the training data stores, and destroy it with its scratch storage when the job ends.
+**Description:** Provision a disposable, separately scheduled execution domain for each evaluation job from an approved image, deny it any route to fielded systems or to the training data stores, and destroy it with its scratch storage when the job ends.
 
 **Control Type:** Technical
 
@@ -3830,7 +3851,7 @@ Continuous Training governs what happens after a model is fielded, when producti
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SI-10(5) (partial) mapping. Decide anonymous feedback explicitly, by authenticating it, routing it to human adjudication, or accepting the exposure in writing. Bind each correction to the inference it corrects. Where training is federated, register each client, and clip or reject outlying updates at aggregation, or record in the AISP that the program does not train federatedly.
+**Supplemental Guidance:** This activity carries the outcome's SI-10(5) (partial) mapping. Decide anonymous feedback explicitly, by authenticating it, routing it to human adjudication, or accepting the exposure in writing. Bind each correction to the inference it corrects. Record in the AISP whether the program trains federatedly, and where it does, register each client and clip or reject outlying updates at aggregation.
 
 #### AI-7.4.2: Feedback Volume/Rate-Based Skewing Attack Detection
 
@@ -3894,7 +3915,7 @@ flowchart TB
 
 - **SI-4 (partial):** claimed partial for monitoring live inference traffic for extraction behavior, the read path out of the current model. API Abuse Protection sets consumption ceilings, while this detector fires on callers inside every quota, and findings escalate to Production Abuse Monitoring.
 - **SI-4(7) (partial):** claimed partial for the automated throttle or suspension a detection drives at the inference gateway, beside EDR Blocking/Enforcement Mode at the host.
-- **Declined:** no SI-4 enhancement naming a collection point fits. SI-4(2) stays with Identity Platform Threat Detection and Hardening, since this signal exists only across a window.
+- **Declined:** no SI-4 enhancement naming a collection point fits. SI-4(2) is per-event analysis held elsewhere, such as by Identity Platform Threat Detection and Hardening, and this signal exists only across a window.
 
 **Deployment Type:**
 
@@ -3926,7 +3947,7 @@ flowchart TB
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SI-4 (partial) mapping. Trim confidence and probability values to what the mission consumes before building the detector, since scored outputs make extraction far cheaper. It is Level 2 because detection is probabilistic and needs a baseline, while API Abuse Protection's quota is the mandatory bound.
+**Supplemental Guidance:** This activity carries the outcome's SI-4 (partial) mapping and reads caller query history from Model Inference Request and Response Logging. Trim confidence and probability values to what the mission consumes before building the detector, since scored outputs make extraction far cheaper. It is Level 2 because detection is probabilistic and needs a baseline, while API Abuse Protection's quota is the mandatory bound.
 
 #### AI-8.1.2: Rate-Based Extraction Abuse Alerting and Throttling
 
@@ -4078,13 +4099,13 @@ flowchart TB
 
 #### AI-8.3.3: Vendor Security Posture Monitoring
 
-**Description:** Review each model API vendor's current SOC 2 or equivalent attestation, published subprocessor and architecture changes, and incident-notification commitments on a defined cadence, and record any lapse as a risk item against the dependency.
+**Description:** On a defined cadence, review each model API vendor's authorization for the impact level of the data sent to it, its published subprocessor and architecture changes, and its incident-notification commitments, and record any lapse as a risk item against the dependency.
 
 **Control Type:** Process
 
 **Cross-Cutting Discipline:** None
 
-**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+**Maturity Model:** Level 1 (Mandatory, required for ATO)
 
 **ConMon Activity:** Periodic (Annual)
 
@@ -4094,7 +4115,7 @@ flowchart TB
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SA-9 (partial) and SR-6 (partial) mappings. Review an attestation's exceptions and scope, and confirm it covers the model-serving product actually used. Check notification timelines against observed behavior. It is Level 2 and rises to Level 1 wherever the tailored baseline includes SA-9 for an external service in the authorization boundary.
+**Supplemental Guidance:** This activity carries the outcome's SA-9 (partial) and SR-6 (partial) mappings for any external model API in the authorization boundary. At IL5 and IL6, the authorization to check is a DoD provisional authorization under the Cloud Computing SRG covering the model-serving product actually used, with a commercial attestation such as SOC 2 as supporting evidence only. Check notification timelines against observed behavior.
 
 ### AI-8.4: Retrieval-Augmented Generation (RAG) and Vector Store Security
 
@@ -4354,7 +4375,7 @@ flowchart TB
 - **SI-15 (partial):** claimed partial for checking that a tool-call directive's action and parameters match the task's declared contract before dispatch, alongside Output Validation's text slice. SI-15 has no enhancements.
 - **AC-4 (partial):** claimed partial for provenance-based flow control, so a directive traced to untrusted content cannot reach dispatch without escalation. Network Micro Segmentation and Data Loss Prevention (DLP) and Monitoring hold the position- and label-based slices.
 - **AC-3(2) (partial):** claimed jointly with AI Agent Identities, whose High-Risk Action Human Approval Gate is the dual-authorization mechanism. This outcome adds the provenance trigger that routes untrusted-origin directives into that gate even for actions not on its high-risk list.
-- **SC-39 (partial):** claimed partial for a separate execution focus area per dispatched tool call, the same base-level isolation Ephemeral, Containerized Training Environments applies to training jobs.
+- **SC-39 (partial):** claimed partial for a separate execution domain per dispatched tool call, the same base-level isolation Ephemeral, Containerized Training Environments applies to training jobs.
 - **AC-25 (partial):** claimed partial for a tool gateway every consequential call must pass, which is the reference monitor's always-invoked property applied to agent actions. AC-25 has no enhancements.
 - **Declined:** AC-6 stays with Agent Tool/API Access Scoping, which decides tool classes. SI-10 belongs to Input Validation. SC-7(21) is not claimed, since SC-39 names per-call isolation more precisely. AC-4 is not reopened for sandbox egress, which the segmentation outcomes enforce. AU-12 stays with the Detection focus area's Application/API Logging. SC-24 stays with the Device and Infrastructure focus area's Fail-Secure State Definition, whose fail-closed rule the gateway applies.
 
@@ -4512,7 +4533,7 @@ flowchart TB
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SI-12(1) (partial) mapping. Decide deliberately against the full-fidelity logging default. Set retention jointly with Continuous Training, whose feedback path consumes these logs, choosing redacted records, a shorter restricted schedule, or recorded exposure. Take retention periods from the DMP.
+**Supplemental Guidance:** This activity carries the outcome's SI-12(1) (partial) mapping and applies to the records Model Inference Request and Response Logging produces, deciding deliberately against the full-fidelity default. Set retention jointly with Continuous Training, whose feedback path consumes these logs, choosing redacted records, a shorter restricted schedule, or recorded exposure. Take retention periods from the DMP.
 
 ### AI-8.9: Content Filtering
 
@@ -4552,7 +4573,7 @@ flowchart TB
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SI-15 (partial) mapping. Define a mission-specific taxonomy, since consumer moderation services block legitimate analysis and miss mission categories. Filter input as well as output so refused requests are recorded as misuse evidence. It is Level 2 and rises to Level 1 for any open or public-facing natural-language interface.
+**Supplemental Guidance:** This activity carries the outcome's SI-15 (partial) mapping. Define a mission-specific taxonomy, since consumer moderation services block legitimate analysis and miss mission categories. Filter input as well as output so refused requests are recorded as misuse evidence. An open or public-facing natural-language interface is where it matters most.
 
 #### AI-8.9.2: Filter Bypass/Evasion Testing
 
@@ -5100,6 +5121,68 @@ flowchart TB
 
 **Supplemental Guidance:** This activity carries the outcome's AC-4(21) (partial) mapping. Reuse the mutual TLS Server and Services Authentication establishes rather than a separate scheme. Hold command channels to stronger authorization than data channels, since a command changes what a peer does. Rate-limit messages between agents so a loop cannot flood a peer.
 
+### AI-8.17: Inference Session and Cache Isolation
+
+**Description:** A serving layer that keys its prompt cache, semantic cache, or conversation state to anything coarser than the calling principal can answer one user with what another user asked. Key every cache and session store to the principal that created it, clear conversation state when the session ends, and decide where requests from different principals may share accelerator memory. Input and output filtering cannot catch this failure, since a leaked response passes every content check.
+
+**NIST Control Mapping:**
+
+- **SC-4 (partial):** the serving-layer slice, keeping one principal's prompts, responses, and cached results from reaching another through shared caches, session stores, or accelerator memory. Ephemeral, Containerized Training Environments and the Device and Infrastructure focus area's Secure Compute Baselines hold the training and virtualization slices.
+- **Declined:** AC-4 is not claimed, since these are shared resources inside one domain rather than a flow between domains. SC-39 stays with the outcomes that isolate processes, since process separation is not the failure here.
+
+**Deployment Type:**
+
+- **Cloud, On-Premises, Hybrid, Air-Gapped/Isolated:** wherever the program serves a model to more than one principal.
+- **Cyber-Physical System (OT/ICS):** omitted, since an embedded model serving one process has no second principal to isolate.
+
+**Affected Components:**
+
+- **Self-Hosted Model:** the serving endpoints whose caches, session stores, and accelerators are partitioned here.
+- **Cache:** the prompt, semantic, and conversation stores keyed to the calling principal.
+- **Compute:** the shared accelerators Shared Accelerator Memory Isolation partitions or dedicates.
+
+**Security Impact:** High, because a shared cache returns one principal's content to another without any control noticing, which at a classified boundary is a spill.
+
+#### AI-8.17.1: Per-Principal Session and Cache Keying
+
+**Description:** Key every prompt cache, semantic cache, and conversation store to the principal that created its entries, and clear a session's conversation state when the session ends or its token is revoked.
+
+**Control Type:** Technical
+
+**Cross-Cutting Discipline:** None
+
+**Maturity Model:** Level 1 (Mandatory, required for ATO)
+
+**ConMon Activity:** Continuous
+
+**Level of Effort:** Moderate
+
+**Cost:** One-Time: Low; Recurring: Low
+
+**Time Estimation:** Short-term (1–3 months)
+
+**Supplemental Guidance:** This activity carries the outcome's SC-4 (partial) mapping for caches and session state. A semantic cache needs particular care, since a similar question from another principal can match an entry that principal should never see. Let Session/Token Revocation on Risk Change reach the session store rather than waiting for expiry.
+
+#### AI-8.17.2: Shared Accelerator Memory Isolation
+
+**Description:** Determine where requests from different principals or classification levels share accelerator memory during batched inference, and partition or dedicate accelerators wherever the separation the boundary requires cannot otherwise be shown.
+
+**Control Type:** Technical
+
+**Cross-Cutting Discipline:** None
+
+**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+
+**ConMon Activity:** Periodic (Event-Driven)
+
+**Level of Effort:** Moderate
+
+**Cost:** One-Time: Moderate; Recurring: Moderate
+
+**Time Estimation:** Short-term (1–3 months)
+
+**Supplemental Guidance:** This activity contributes to the outcome's SC-4 (partial) mapping for accelerator memory. Batched inference mixes requests on one device, and GPU local memory has been shown to retain data between workloads. It is Level 2 because per-principal keying meets the need at a single-level boundary, while a multi-level boundary should dedicate hardware.
+
 ## AI-9: Operations and Continuous Monitoring
 
 Operations and Continuous Monitoring closes the artificial intelligence focus area's loop by watching a certified, fielded model for the failures that only appear after it has been serving for a while. A model decays without anyone touching it, since the world its training data described keeps moving. Meanwhile, the pipeline that would retrain it, the registry that stores it, and the callers that query it all remain live surfaces an adversary can reach long after the certification gate closed. The capability's outcomes measure the movement in what the model sees and produces, verify that the retraining path and registry are still the ones the program approved, exercise the fielded model against a suite whose answers are already known, and re-run the adversarial suites it was certified against. They also carry the serving layer's abuse findings to the organization that acts on them, keep the registry clear of versions nothing references, and close out a retired model deliberately rather than letting its assets accumulate unaccounted for.
@@ -5112,7 +5195,7 @@ Operations and Continuous Monitoring closes the artificial intelligence focus ar
 
 - **SI-4 (partial):** claimed partial for monitoring a fielded model's own output behavior against its certified baseline, whoever asked. Extraction Abuse Monitoring watches caller intent on the read path.
 - **CA-7 (partial):** claimed partial for monitoring program-defined model metrics and reporting their status, a subject slice beside Unified Vulnerability Dashboard. The Manage pillar's Continuous Monitoring Plan (ConMon) holds the strategy and frequencies.
-- **Declined:** no SI-4 enhancement fits. SI-4(2) is per-event analysis held by Identity Platform Threat Detection and Hardening, SI-4(5) and SI-4(13) belong to OT/Legacy Passive Monitoring, and SI-4(12) belongs to Production Abuse Monitoring's security alert path. CA-7(3), CA-7(4), and CA-7(6) are held for other purposes or are the Manage pillar's evidence question.
+- **Declined:** no SI-4 enhancement fits. SI-4(2) is per-event analysis held elsewhere, such as by Identity Platform Threat Detection and Hardening, SI-4(5) and SI-4(13) belong to OT/Legacy Passive Monitoring, and SI-4(12) belongs to Production Abuse Monitoring's security alert path. CA-7(3), CA-7(4), and CA-7(6) are held for other purposes or are the Manage pillar's evidence question.
 
 **Deployment Type:**
 
@@ -5380,7 +5463,7 @@ Operations and Continuous Monitoring closes the artificial intelligence focus ar
 
 **NIST Control Mapping:**
 
-- **SI-6 (partial):** claimed partial for periodically verifying that the serving path's guardrail and behavioral functions still work, with alert and rollback on failure. Coverage is the model serving portion only, with the rest of the estate recorded as a gap.
+- **SI-6 (partial):** claimed partial for periodically verifying that the serving path's guardrail and behavioral functions still work, with alert and rollback on failure. Coverage is the model serving portion, beside the Device and Infrastructure focus area's boot-time health attestation.
 - **Declined:** SI-6(2) addresses distributed testing across systems, and SI-6(3) adds less than the base's alert element. SI-4 rests on real traffic. CA-8 and SA-11 belong to the Application focus area and pre-deployment validation. CP-10(4) and CP-12 are invoked, not rebuilt, from Rollback/Kill-Switch Mechanism.
 
 **Deployment Type:**
@@ -5467,7 +5550,7 @@ Operations and Continuous Monitoring closes the artificial intelligence focus ar
 
 **Cross-Cutting Discipline:** Automate
 
-**Maturity Model:** Level 2 (Recommended, strengthens ATO posture)
+**Maturity Model:** Level 1 (Mandatory, required for ATO)
 
 **ConMon Activity:** Continuous
 
@@ -5477,7 +5560,7 @@ Operations and Continuous Monitoring closes the artificial intelligence focus ar
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the outcome's SR-4 (partial) mapping. Resolve by digest, not by name or version label. Check what the process actually loaded rather than the manifest. Record explicit decisions for mirrors, caches, and vendor endpoints, and confirm any admission control on model source is on in every namespace.
+**Supplemental Guidance:** This activity carries the outcome's SR-4 (partial) mapping and the detection half of its CM-8(3) (partial) mapping. Resolve by digest, not by name or version label. Check what the process actually loaded rather than the manifest. Record explicit decisions for mirrors, caches, and vendor endpoints, and confirm any admission control on model source is on in every namespace.
 
 #### AI-9.6.2: Non-Trusted Model Source Usage Detection and Alerting
 
@@ -5730,11 +5813,11 @@ Operations and Continuous Monitoring closes the artificial intelligence focus ar
 
 ## AI-10: AI/ML Security Planning
 
-AI/ML Security Planning consolidates the secure-development determinations produced across the focus area's other capabilities, namely Scoping, Requirements, and Design, Development and Continuous Integration, Certification to Field, and Operations and Continuous Monitoring, into a single governing document. Without it, each capability's standards, criteria, and policy would stay scattered across separate outcomes. The ML-specific threat taxonomy, robustness testing scope, approved-component and approved-optimization criteria, misuse and abuse scenarios, training-infrastructure hardening baseline, certification risk-scoring model, and disposal policy are all secure-development decisions in substance, even though different capabilities make them across the model lifecycle. The AI/ML Security Plan (AISP) is where they become one referenceable, AO-facing artifact. However, unlike the Identity focus area's Account Management Plan, this capability does not need its own compliance-verification outcome. Certification to Field's Model Card, Consolidated Validation Report, and Risk Acceptance and Approval Log already check each candidate model against the AISP before it is certified, so a separate verification function here would only repeat their work.
+AI/ML Security Planning consolidates the secure-development determinations produced across the focus area's other capabilities, namely Scoping, Requirements, and Design, Development and Continuous Integration, Certification to Field, Model Serving, and Operations and Continuous Monitoring, into a single governing document. Without it, each capability's standards, criteria, and policy would stay scattered across separate outcomes. The ML-specific threat taxonomy, robustness testing scope, approved-component and approved-optimization criteria, misuse and abuse scenarios, misconfiguration baseline, certification risk-scoring model, and disposal policy are all secure-development decisions in substance, even though different capabilities make them across the model lifecycle. The AI/ML Security Plan (AISP) is where they become one referenceable, AO-facing artifact. However, unlike the Identity focus area's Account Management Plan, this capability does not need its own compliance-verification outcome. Certification to Field's Validation Report Review, Model Card Review, and Risk Acceptance and Approval Log already check each candidate model against the AISP before it is certified, so a separate verification function here would only repeat their work.
 
 ### AI-10.1: AI/ML Security Plan (AISP)
 
-**Description:** The AI/ML Security Plan (AISP) is the governing secure-development plan-type deliverable for the Artificial Intelligence focus area. Four capabilities hand their standards, criteria, and policy determinations to this single authoritative document rather than leaving them scattered across their own outcomes. Specifically, Scoping, Requirements, and Design contributes Approved AI Component Catalog, Robustness Acceptance Criteria and Testing Scope Definition, AI-Specific Threat Taxonomy Adoption, and OT-Adjacent AI Prohibited Use Case Policy, Development and Continuous Integration contributes Misconfiguration Policy Baseline and Gating and Misuse/Abuse Case Scenario Definition, Certification to Field contributes Model Release Risk Scoring Definition and Approved Optimization Technique Catalog, and Operations and Continuous Monitoring contributes Model Disposal Policy and Vendor Coordination Requirements. It is the concrete artifact that operationalizes the program's secure AI/ML development process, giving the scoping, engineering, certification, and operations activities built around it one referenceable source.
+**Description:** The AI/ML Security Plan (AISP) is the governing secure-development plan-type deliverable for the Artificial Intelligence focus area. Five capabilities hand their standards, criteria, and policy determinations to this single authoritative document rather than leaving them scattered across their own outcomes. Scoping, Requirements, and Design contributes the intake standards, privacy requirements, model selection criteria, component catalog, robustness criteria, threat taxonomy, and OT-adjacent risk gate. Development and Continuous Integration contributes the misconfiguration baseline and misuse/abuse scenarios, Certification to Field contributes release risk scoring, the robustness regression block, and the optimization catalog, Model Serving contributes third-party API data governance and agent memory scopes, and Operations and Continuous Monitoring contributes the disposal policy and the re-test cadence and shortfall rules.
 
 **NIST Control Mapping:**
 
@@ -5753,7 +5836,7 @@ AI/ML Security Planning consolidates the secure-development determinations produ
 
 #### AI-10.1.1: AISP Development and Authoring
 
-**Description:** Author the AI/ML Security Plan, consolidating the ML-specific threat taxonomy, robustness testing scope, approved-component and approved-optimization criteria, misuse/abuse scenarios, training-infrastructure hardening baseline, certification risk-scoring model, and disposal policy produced across the focus area's capabilities into a single governing document.
+**Description:** Author the AI/ML Security Plan, consolidating the intake form and questionnaire, privacy requirements, model selection criteria, ML-specific threat taxonomy, robustness testing scope, approved-component and approved-optimization criteria, misuse/abuse scenarios, misconfiguration baseline, certification risk-scoring model, third-party API data governance, agent memory scopes, re-test cadence, and disposal policy produced across the focus area's capabilities into a single governing document.
 
 **Control Type:** Documentation
 

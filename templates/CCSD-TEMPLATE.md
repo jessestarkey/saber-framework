@@ -2,7 +2,7 @@
 
 > **How to use this template.** This template is a fill-in scaffold for a program's Categorization and Control Selection Document, which is the program's RMF Step 2 (Select) under the SABER (`GV-5.4`, in [11-saber-governance.md](../framework/11-saber-governance.md)). The PMO ISSE drafts it, the SCA reviews it, and the AO approves it, and the SADD is then built against the approved version, never the draft. Under JSIG, this document is the Information Technology Categorization and Selection Checklist (ITCSC). Replace every `[bracketed]` placeholder, and delete the guidance callouts once a section is populated.
 >
-> **How it is organized.** Four activities route into the CCSD, namely `GV-5.4.1` (information type inventory), `GV-5.4.2` (provisional impact values), `GV-5.4.3` (periodic update), and `GV-5.4.4` (control selection and tailoring draft). Sections 2 and 3 carry the first two, Sections 5 through 7 carry the tailoring draft, and Periodic Review and Revision carries the update. Section 4 is not produced here but carries in the system-level determination from Security Categorization (`GV-5.5`), since the baseline in Section 5 cannot be selected without it. A reviewer reading this document should also not have to open the SSP to see it.
+> **How it is organized.** Five activities route into the CCSD, namely `GV-5.4.1` (information type inventory), `GV-5.4.2` (provisional impact values), `GV-5.4.3` (periodic update), `GV-5.4.4` (control selection and tailoring draft), and `GV-5.4.5` (authorization boundary). Section 1 carries the boundary, Sections 2 and 3 carry the first two, Sections 5 through 7 carry the tailoring draft, and Periodic Review and Revision carries the update. Section 4 is not produced here but carries in the system-level determination from Security Categorization (`GV-5.5`), since the baseline in Section 5 cannot be selected without it. A reviewer reading this document should also not have to open the SSP to see it.
 >
 > **How this document relates to others:**
 > - **The system categorization of record.** Security Categorization (`GV-5.5.1`) determines the system-level confidentiality, integrity, and availability levels, and the SSP records them with the AO's concurrence (`GV-5.5.2`). This document holds the per-type inputs and repeats the result for reference.
@@ -46,7 +46,9 @@
 
 ## 1. System Summary
 
-`[A short description of the system's mission, users, and boundary, with enough detail for the SCA and AO to judge whether the information type inventory below is complete. Point to the draft of SSP Section 2 (System Identification) for the full description rather than reproducing it, since that section is written first and the SADD follows this document's approval. Name every interconnection that brings information into or out of the boundary, since each is a likely source of an information type.]`
+*Traces to `GV-5.4.5`.*
+
+`[Describe the system's mission and users, with enough detail for the SCA and AO to judge whether the information type inventory below is complete, pointing to the draft of SSP Section 2 (System Identification) for the fuller description. Define the authorization boundary, naming the components, interconnections, and external services inside it and the systems it inherits from or connects to. Record the date of the AO's concurrence in that boundary. The SSP carries the boundary unchanged. Name every interconnection that brings information into or out of the boundary, since each is a likely source of an information type.]`
 
 ---
 

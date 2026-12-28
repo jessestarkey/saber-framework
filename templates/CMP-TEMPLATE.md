@@ -2,7 +2,7 @@
 
 > **How to use this template.** This is a fill-in scaffold for producing a program's Configuration Management Plan under the SABER (`DI-6.1`, in [03-saber-device-and-infrastructure.md](../framework/03-saber-device-and-infrastructure.md)). The CMP is the governing plan-type deliverable that the Device and Infrastructure, Network and Environment, and Detection focus areas share. Replace every `[bracketed]` placeholder, and delete the guidance callouts once a section is populated.
 >
-> **Why this template isn't organized like the SABER outline.** 57 activities across three focus areas route into the CMP. That is the right unit for tracing NIST control coverage, but the wrong unit for a document a person reads. Instead, this template groups them by subject into **14 thematic sections**, such as provisioning, change management, maintenance, hardening baselines, endpoint controls, network segmentation, DNS, and detection-data retention. Section 13 holds Detection's own contribution, namely three record-retention determinations (`DE-3.2.1`, `DE-3.2.2`, `DE-3.2.4`) whose framework text already names the CMP. The template also moves **9 activities that are reference data, not policy prose** into their own appendix, such as rule sets, allow-lists, subnet tables, and a firmware-version-per-device-model table. `AMP-TEMPLATE.md` uses the same split for its role catalogs. Every section and appendix entry still names the SABER activity IDs it traces to.
+> **Why this template isn't organized like the SABER outline.** 74 activities across three focus areas route into the CMP. That is the right unit for tracing NIST control coverage, but the wrong unit for a document a person reads. Instead, this template groups them by subject into **15 thematic sections**, such as provisioning, change management, maintenance, hardening baselines, endpoint controls, network segmentation, DNS, detection-data retention, and logging configuration. Sections 13 and 14 hold Detection's contribution, namely three record-retention determinations (`DE-3.2.1`, `DE-3.2.2`, `DE-3.2.4`) and sixteen logging and detection configuration determinations. The template also moves **9 activities that are reference data, not policy prose** into their own appendix, such as rule sets, allow-lists, subnet tables, and a firmware-version-per-device-model table. `AMP-TEMPLATE.md` uses the same split for its role catalogs. Every section and appendix entry still names the SABER activity IDs it traces to.
 >
 > **Four items are flagged, not resolved.** `NE-2.11.4`, `NE-3.2.5`, and `NE-3.8.2` are each phrased as "the tuning decisions made when...", which reads like a log of individual tuning events rather than a single decided standard. Four items were pulled from the AMP entirely for that same shape. `NE-3.5.1` is split, since its exception *path* is a genuine policy, but it also cites "the record of every exception granted," which is a log. None of the four is changed here. Instead, each stays in its section below with a note, the same way three debatable AMP items stayed in place rather than being resolved by default. Section 11 and Section 12 carry the flags.
 >
@@ -58,7 +58,7 @@
 
 *Traces to `DI-2.2.1`, `DI-2.2.2`, `DI-2.2.5`, `NE-1.1.3`.*
 
-`[Describe the standard change workflow, covering how a proposed change to a provisioned asset is submitted, reviewed, and approved or disapproved before implementation. Include the escalation path that sends higher-impact or contested changes to the Configuration Control Board. State the impact-analysis criteria used to size up a change's potential security impact, such as which components it touches, how far its blast radius extends, and which existing controls it affects. Confirm that the approval decision rests on that assessed risk rather than on the change alone. State that every proposed change enters the program's Security Impact Analysis (`GV-5.11`) intake before approval. A change the analysis judges significant goes to the SCA and AO before it is implemented, while the analysis itself is recorded per change on `SIA-RECORD-TEMPLATE.md`, not here. Cover the emergency path separately, namely what qualifies as urgent enough to bypass standard approval, the justification documented at implementation, and the retrospective review required afterward. Finally, state that changes to network resource configuration go through the same kind of documented review and approval before being applied, whichever workflow handles them.]`
+`[Describe the standard change workflow, covering how a proposed change to a provisioned asset is submitted, reviewed, and approved or disapproved before implementation. Include the escalation path that sends higher-impact or contested changes to the Configuration Control Board. State the impact-analysis criteria used to size up a change's potential security impact, such as which components it touches, how far its blast radius extends, and which existing controls it affects. Confirm that the approval decision rests on that assessed risk rather than on the change alone. State that every proposed change enters the program's Security Impact Analysis (`GV-5.11`) intake before approval. A change the analysis judges significant goes to the SCA and AO before it is implemented, while the analysis itself is recorded per change on `SIA-RECORD-TEMPLATE.md`, not here. Cover the emergency path separately, namely what qualifies as urgent enough to bypass standard approval, the justification documented at implementation, and the retrospective review required afterward. Finally, state that changes to network resource configuration go through the same kind of documented review, testing in a lab or emulated environment where one exists, and approval before being applied, whichever workflow handles them.]`
 
 ---
 
@@ -74,7 +74,7 @@
 
 *Traces to `DI-3.1.2`, `DI-3.5.1`, `DI-3.5.2`, `NE-1.2.1`, `NE-1.2.3`.*
 
-`[Identify the configuration-hardening frameworks the program's baselines are built from, such as CIS Benchmarks and DISA STIGs. Describe how they've been tailored, since every concrete baseline in the program traces back to this source. For OT/ICS devices that can be configured directly, state that the vendor's own published, device- and model-specific hardening guide is the authoritative baseline in place of generic CIS/STIG content. For legacy or OT devices that cannot be hardened at all, describe the compensating-control baseline used instead, such as network-layer isolation, gateway-based protection, and passive monitoring. Define the hardening baseline for each class of network device, derived from the same benchmark and STIG content, along with any approved deviations. For each network segment, state whether IPv6 is enabled or disabled. Wherever it's enabled, confirm that filtering, logging, and first-hop protections cover IPv6 at the same level as IPv4.]`
+`[Identify the configuration-hardening frameworks the program's baselines are built from, such as CIS Benchmarks and DISA STIGs. Describe how they have been tailored, since every concrete baseline in the program traces back to this source. For OT/ICS devices that can be configured directly, state that the vendor's own published, device- and model-specific hardening guide is the authoritative baseline in place of generic CIS/STIG content. For legacy or OT devices that cannot be hardened at all, describe the compensating-control baseline used instead, such as network-layer isolation, gateway-based protection, and passive monitoring. Define the hardening baseline for each class of network device, derived from the same benchmark and STIG content, along with any approved deviations. For each network segment, state whether IPv6 is enabled or disabled. Wherever it is enabled, confirm that filtering, logging, and first-hop protections cover IPv6 at the same level as IPv4. List any approved deviations from the adopted frameworks, with the approver and reason.]`
 
 ---
 
@@ -114,7 +114,7 @@
 
 *Traces to `NE-1.7.2`, `NE-1.8.1`.*
 
-`[Define the device compliance and posture policy that NAC checks alongside authentication before it makes an admission decision, such as patch level, endpoint-protection state, and configuration criteria. Define every type of wireless access the program permits and the configuration and connection requirements attached to each. Also state that embedded radios must be disabled on any component not authorized for wireless.]`
+`[Define the device compliance and posture policy that NAC checks alongside authentication before it makes an admission decision, such as patch level, endpoint-protection state, and configuration criteria. Define every type of wireless access the program permits and the configuration and connection requirements attached to each. Also state that embedded radios must be disabled on any component not authorized for wireless, and name the users authorized to configure wireless networking.]`
 
 ---
 
@@ -138,7 +138,7 @@
 
 *Traces to `NE-3.3.1`, `NE-3.3.4`, `NE-3.4.3`, `NE-3.5.1`\*, `NE-3.6.3`. \*Flagged, since `NE-3.5.1`'s exception path is genuine policy but also cites "the record of every exception granted," which is a log. See the front-matter note.*
 
-`[Identify the managed DNS service selected for the program's name resolution, and confirm it's provisioned redundantly across availability zones. State that the externally-reachable authoritative role is kept separate from internal recursive resolution. Describe the secure-DNS deployment standard applied to that resolution path. It covers signature validation on recursive resolvers, encrypted resolver transport wherever supported, and a prohibition on hosts bypassing the approved resolver. Some enclaves have no path to a public or cloud-managed resolver. For those, describe the custom resolver configuration used instead, namely redundant local resolvers running internal root hints and conditional forwarders, with no upstream path off the enclave. Describe the exception path used to release a domain that the DNS threat-protection feed has blocked as known-malicious, newly-registered, or algorithmically generated. State the DKIM signing, SPF record, and DMARC policy configuration for the internal mail focus area, and the interim monitor-mode period observed before DMARC enforcement is turned on.]`
+`[Identify the managed DNS service selected for the program's name resolution, and confirm it is provisioned redundantly across availability zones. State that the externally-reachable authoritative role is kept separate from internal recursive resolution. Describe the secure-DNS deployment standard applied to that resolution path. It covers signature validation on recursive resolvers, encrypted resolver transport wherever supported, and a prohibition on hosts bypassing the approved resolver. Some enclaves have no path to a public or cloud-managed resolver. For those, describe the custom resolver configuration used instead, namely redundant local resolvers running internal root hints and conditional forwarders, with no upstream path off the enclave. Describe the exception path used to release a domain that the DNS threat-protection feed has blocked as known-malicious, newly-registered, or algorithmically generated. State the DKIM signing, SPF record, and DMARC policy configuration for the internal mail domain, and the interim monitor-mode period observed before DMARC enforcement is turned on.]`
 
 ---
 
@@ -150,7 +150,15 @@
 
 ---
 
-## 14. Maintenance
+## 14. Logging and Detection Configuration
+
+*Traces to `DE-1.1.4`, `DE-1.3.5`, `DE-1.6.2`, `DE-2.1.4`, `DE-2.1.5`, `DE-2.2.1`, `DE-2.2.3`, `DE-2.2.5`, `DE-2.2.6`, `DE-2.5.2`, `DE-2.6.1`, `DE-2.7.1`, `DE-2.8.1`, `DE-3.3.2`, `DE-3.3.3`, `DE-3.4.5`.*
+
+`[State the logging scope decided for each source class. Name the data stores whose data-plane and database audit streams are enabled, and the classification basis that selected them. List any service or identity change class that emits no audit record, with its compensating record. State the Windows script-block logging scope, the bound on web request payload capture, the network flow sampling decisions, and any OT protocol that cannot be decoded. State the identity audit retention period and its basis. Give the detection tuning rules: alert suppressions with their reason and expiry, indicator confidence tiers and aging rules, and the behavioral alerting thresholds, signal weights, and escalation tiers. Then state the logging platform's integrity decisions. Name the administrative role separated from system administration and its break-glass exception, whether a full log overwrites or halts, and the clock drift tolerance correlation depends on, with its basis.]`
+
+---
+
+## 15. Maintenance
 
 *Traces to `DI-2.4.1`.*
 
@@ -160,7 +168,7 @@
 
 ## Appendix: Reference Data and Configuration Baselines
 
-> The nine items below are reusable, program-wide determinations, just like the fourteen sections above. However, they are tables, rule sets, and allow-lists that a system consults or an enforcement point loads, not policy a person reads, so they don't belong in the plan's narrative body. Maintain each as living data, such as a firewall or WAF rule export, a spreadsheet, or a network diagram, and reference it from here rather than transcribing it into prose.
+> The nine items below are reusable, program-wide determinations, just like the fifteen sections above. However, they are tables, rule sets, and allow-lists that a system consults or an enforcement point loads, not policy a person reads, so they do not belong in the plan's narrative body. Maintain each as living data, such as a firewall or WAF rule export, a spreadsheet, or a network diagram, and reference it from here rather than transcribing it into prose.
 
 **Firmware Version and Patch-Level Baseline** *(`DI-3.5.3`)*: `[the approved firmware version and patch level for each OT/legacy device model, as the known-good standard drift and compliance monitoring checks actual devices against]`
 

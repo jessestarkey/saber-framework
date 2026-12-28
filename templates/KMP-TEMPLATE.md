@@ -2,7 +2,7 @@
 
 > **How to use this template.** This is a fill-in scaffold for producing a program's Key Management Plan per the SABER (`DA-3.13`, in [07-saber-data.md](../framework/07-saber-data.md)). The KMP is the Data focus area's second governing plan-type deliverable, and it covers the algorithms, keys, certificates, and vaults that protect the data the DMP governs. Replace every `[bracketed]` placeholder, and delete the guidance callouts once a section is populated.
 >
-> **Why this template isn't organized like the SABER outline.** 12 activities route into the KMP. Activities are the right unit for tracing NIST control coverage, but they are the wrong unit for a document a person reads. Instead, this template groups them into **5 thematic sections** by subject rather than by the SABER capability that produced them. Unlike the other plan templates, **there's no appendix here**, because every one of the 12 items is a genuine decision or procedure rather than a catalog or rule set a system merely consults. Every section still names the SABER activity IDs it traces to.
+> **Why this template isn't organized like the SABER outline.** 19 activities route into the KMP. Activities are the right unit for tracing NIST control coverage, but they are the wrong unit for a document a person reads. Instead, this template groups them into **6 thematic sections** by subject rather than by the SABER capability that produced them. Unlike the other plan templates, **there is no appendix here**, because every one of the 19 items is a genuine decision or procedure rather than a catalog or rule set a system merely consults. Every section still names the SABER activity IDs it traces to.
 >
 > **How this document relates to others:**
 > - **The DMP.** The two form a pair that is disjoint by subject. The DMP governs what data exists and what handling each class requires, while this plan governs the algorithms, keys, certificates, and vaults that implement that protection. Thus, a mapping from classification to encryption *requirement* belongs in the DMP. The algorithm baseline, key ownership infrastructure, and certificate lifecycle that the requirement draws on belong here.
@@ -10,7 +10,7 @@
 > - **The SSP.** Its Data focus area outcome narratives point here for specifics, so keep them precise and in one place.
 > - **The SCTM.** It holds each control's System-Specific, Hybrid, or Inherited classification (`GV-5.9.1`), so don't repeat that classification here.
 >
-> **This document's own NIST Control Mapping:** `SC-1 (partial)`, `CM-3(6) (full)` (`DA-3.13`). `CM-3(6)` is claimed because each change to the program's cryptographic mechanisms revises this plan through configuration control. This plan operationalizes the cryptographic and key management slice of the system and communications protection policy-and-procedures requirement. It follows the same disjoint-by-layer split the AMP records for `AC-1`. Since `SC-1` has no control enhancements defined in SP 800-53 Rev 5, the base-control citation is already as specific as the catalog allows.
+> **This document's own NIST Control Mapping:** `SC-1 (partial)`, `CM-3(6) (partial)` (`DA-3.13`). `CM-3(6)` is claimed because each change to the program's cryptographic mechanisms revises this plan through configuration control. It is partial because changes to the mechanisms themselves follow the general change process under `CM-3`. This plan operationalizes the cryptographic and key management slice of the system and communications protection policy-and-procedures requirement. It follows the same disjoint-by-layer split the AMP records for `AC-1`. Since `SC-1` has no control enhancements defined in SP 800-53 Rev 5, the base-control citation is already as specific as the catalog allows.
 
 ---
 
@@ -38,7 +38,7 @@
 
 ## Purpose and Scope
 
-`[One paragraph: this KMP consolidates the Data focus area's key management decisions into a single governing document for [program name]. These decisions are the TLS enforcement policy, customer-managed-key adoption decision, approved cryptographic algorithm baseline, CNSA 2.0 transition plan, and vault service tier selection. They also include the key rotation cadences, key hierarchy and BYOK path, key escrow and recovery procedures, certificate profiles and issuance policy, revocation procedures, and secrets vault access policy. As a result, every outcome across the program that draws a key, certificate, or cryptographic algorithm has one referenceable source.]`
+`[One paragraph: this KMP consolidates the program's key management decisions into a single governing document for [program name]. These decisions are the TLS enforcement policy, customer-managed-key adoption decision, approved cryptographic algorithm baseline, CNSA 2.0 transition plan, and vault service tier selection. They also include the key rotation cadences, key hierarchy and BYOK path, key escrow and recovery procedures, key compromise response and destruction procedures, signing and remote-access key arrangements, certificate profiles and issuance policy, revocation procedures, and secrets vault access policy. As a result, every outcome across the program that draws a key, certificate, or cryptographic algorithm has one referenceable source.]`
 
 ---
 
@@ -60,9 +60,9 @@
 
 ## 3. Key Lifecycle Management
 
-*Traces to `DA-3.5.1`, `DA-3.5.2`, `DA-3.5.4`.*
+*Traces to `DA-3.5.1`, `DA-3.5.2`, `DA-3.5.4`, `DA-3.5.5`, `RC-2.2.2`.*
 
-`[This section gives the rotation cadence for every key type the program manages, set by that key's use and the classification tier of the data it protects. It describes the program's key hierarchy, in which root and key-encryption keys stay separate from the data-encryption keys they wrap. It also describes the bring-your-own-key path available for externally generated material. Finally, it details how the program retains, protects, and recovers escrowed key material when an operational key is lost, destroyed, or otherwise unusable. It states who may approve a recovery and under what conditions.]`
+`[This section gives the rotation cadence for every key type the program manages, set by that key's use and the classification tier of the data it protects. It describes the program's key hierarchy, in which root and key-encryption keys stay separate from the data-encryption keys they wrap. It also describes the bring-your-own-key path available for externally generated material. It details how the program retains, protects, and recovers escrowed key material when an operational key is lost, destroyed, or otherwise unusable. It states who may approve a recovery and under what conditions. It gives the procedure for a suspected or confirmed key compromise, covering revocation, re-keying, re-encryption, and assessment of what the key exposed, and states how keys are destroyed at the end of their life. For the keys protecting backup data, it gives the rotation cadence set against the longest retention period any copy under them carries, and the escrow and recovery arrangement for each, since a backup is unreadable without its key.]`
 
 ---
 
@@ -79,6 +79,14 @@
 *Traces to `DA-3.10.1`.*
 
 `[This section defines the vault's access policy, under which each principal receives only the specific secrets, keys, and operations its function requires. The ability to manage a secret stays separate from the ability to read it, and the ability to use a key stays separate from the ability to export or delete it.]`
+
+---
+
+## 6. Signing and Remote-Access Keys
+
+*Traces to `NE-2.7.3`, `AP-2.13.1`, `AI-4.14.1`.*
+
+`[This section records the keys other focus areas draw from the program's key management infrastructure. For remote access, it covers the algorithms permitted for the SSH keys and client certificates that authenticate sessions and how those keys are generated, rotated, and revoked. For container image signing and ML artifact signing, it names each signing identity, how its key is protected, where signatures and attestations are stored, and how the key is issued, rotated, and revoked.]`
 
 ---
 

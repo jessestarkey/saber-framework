@@ -52,7 +52,7 @@
 
 > **Draft this section first.** Categorization depends on a stable picture of the system, so the PMO ISSE writes this section before the CCSD and keeps it current here once the rest of the SSP exists. The CCSD's System Summary points to this draft rather than restating it. Where one program fields several systems, each system's SSP carries its own Section 2. A program-level description covering all of them may sit in front of the SSPs, while the SADD covers the program once.
 
-**Authorization Boundary:** `[describe the boundary, stating what's in scope, what isn't, and why. Where the program fields more than one system, name the others and the path that connects this system to them.]`
+**Authorization Boundary:** `[carry the boundary unchanged from the CCSD (`GV-5.4.5`), describing it, stating what is in scope, what is not, and why. Where the program fields more than one system, name the others and the path that connects this system to them.]`
 
 **Inherited Services:**
 

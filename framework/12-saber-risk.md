@@ -110,7 +110,7 @@ flowchart TB
 
 ### RK-1.2: Risk Appetite and Tolerance Definition
 
-**Description:** A program that has not said how much risk it will carry will discover its answer one acceptance at a time. State the appetite and tolerance the program operates under against mission criticality and data sensitivity rather than as one organization-wide number, then bind each tolerance band to the authority entitled to accept a risk that reaches it. This outcome deliberately operationalizes both as one banded artifact rather than two separately tracked documents, even though NIST SP 800-39 treats appetite as a broad, qualitative, organization-wide statement of risk-taking willingness and tolerance as the tier- or category-specific quantified threshold derived from it. Here, the appetite is risk-averse for mission-critical or classified holdings and more risk-tolerant for lower-consequence environments such as development sandboxes, and it is expressed through the tier-specific tolerance bands, while both the bands and the authorities bound to them are distributed to the people who apply them, and both are revised when the mission, categorization, or acceptance record says they no longer describe reality.
+**Description:** A program that has not said how much risk it will carry will discover its answer one acceptance at a time. State the appetite and tolerance the program operates under against mission criticality and data sensitivity rather than as one organization-wide number, then bind each tolerance band to the authority entitled to decide a risk that reaches it, with acceptance of residual risk reserved to the authorizing official. This outcome deliberately operationalizes both as one banded artifact rather than two separately tracked documents, even though enterprise risk management guidance treats appetite as a broad, qualitative, organization-wide statement of risk-taking willingness and tolerance as the tier- or category-specific quantified threshold derived from it. Here, the appetite is risk-averse for mission-critical or classified holdings and more risk-tolerant for lower-consequence environments such as development sandboxes, and it is expressed through the tier-specific tolerance bands, while both the bands and the authorities bound to them are distributed to the people who apply them, and both are revised when the mission, categorization, or acceptance record says they no longer describe reality.
 
 **NIST Control Mapping:**
 
@@ -150,7 +150,7 @@ flowchart TB
 
 #### RK-1.2.2: Tolerance-to-Acceptance-Authority Tier Alignment
 
-**Description:** Map each tolerance band to the authority entitled to accept a risk that lands in it, from the ISSO and ISSM through the PMO ISSE to the authorizing official, and record the mapping in the place the program's acceptance and exception workflows will read it from.
+**Description:** Map each tolerance band to the authority entitled to decide a risk that lands in it, reserving acceptance of residual risk to the authorizing official and letting lower tiers disposition findings only within limits the AO approves in writing, and record the mapping in the place the program's acceptance and exception workflows will read it from.
 
 **Control Type:** Process
 
@@ -166,7 +166,7 @@ flowchart TB
 
 **Time Estimation:** Immediate (less than one sprint)
 
-**Supplemental Guidance:** Write the ladder once here, since the sibling Risk Acceptance Process, Policy Exception Management, the AI/ML Governance Review Board, and the AI/ML Vendor/Model Risk Assessment all read it by name. Make the authorizing official the top rung, bind each tier to a role rather than a person, and state who decides when the entitled authority is unavailable.
+**Supplemental Guidance:** Write the ladder once here, since the sibling Risk Acceptance Process, Policy Exception Management, the AI/ML Governance Review Board, and the AI/ML Vendor/Model Risk Assessment all read it by name. Make the authorizing official the only tier that accepts residual risk, bind each tier to a role rather than a person, and state how a decision escalates when the entitled authority is unavailable. The system owner, ISSM, and PMO ISSE disposition findings inside the AO's written limits, such as false positives and fixes within the remediation window, and recommend everything else to the AO.
 
 #### RK-1.2.3: Periodic Review and Revision
 
@@ -196,6 +196,7 @@ flowchart TB
 
 - **RA-3 (partial):** Claimed for the element that integrates organization and mission-level results with system-level risk assessments, which a single register fed from every tier performs. Other outcomes hold the conduct element, and the sibling Risk Assessment Report (RAR) holds documentation and update. The base is cited because RA-3's enhancements do not address integration.
 - **PM-6 (partial):** Claimed by prior reservation for the risk register population's own performance measures. Security Governance and Steering Committee holds the leadership-level aggregation above it. PM-6 has no enhancements in Rev 5.
+- **CA-5(1) (full):** linking the register, the POA&M, and the SCTM as records maintained once keeps the POA&M accurate, current, and available by automated means, which is the whole of the enhancement.
 - **Declined:** CA-5 and PM-4 belong to the sibling Plan of Action and Milestones (POA&M), which holds the remediation commitment while this register holds the risk. CA-7(4) belongs to the Application focus area's Architecture Risk Tracking, and CA-7's strategy and frequency to the Continuous Monitoring Plan (ConMon).
 
 **Deployment Type:**
@@ -286,7 +287,7 @@ flowchart TB
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity discharges the automation content CA-5(1) contributed to PM-4, though the claim stays with the sibling Plan of Action and Milestones (POA&M). Link records rather than synchronizing them, and pair the work with SCTM Automation via Machine-Readable Format (OSCAL) for Tool-Based Control Traceability. It is Level 2 because many programs maintain the three by hand.
+**Supplemental Guidance:** This activity carries the outcome's CA-5(1) (full) mapping, the automation the sibling Plan of Action and Milestones (POA&M) relies on. Link records rather than synchronizing them, and pair the work with SCTM Automation via Machine-Readable Format (OSCAL) for Tool-Based Control Traceability. It is Level 2 because many programs maintain the three by hand.
 
 #### RK-1.3.5: Enterprise Risk Posture Dashboard
 
@@ -310,12 +311,12 @@ flowchart TB
 
 ### RK-1.4: Risk Acceptance Process
 
-**Description:** Some residual risk will be carried rather than removed, and the only question is whether the program decides that deliberately or by attrition. Provide the route by which a residual risk is proposed for acceptance, assessed against the program's tolerance bands, and granted by the authority those bands entitle. Record every granted acceptance with its scope, its compensating measures, its accepting authority, and the date it expires. Re-decide acceptances on their own cadence, since one that nobody revisits is indistinguishable from a control the program quietly stopped intending to build.
+**Description:** Some residual risk will be carried rather than removed, and the only question is whether the program decides that deliberately or by attrition. Provide the route by which a residual risk is proposed for acceptance, assessed against the program's tolerance bands, and granted by the authorizing official, or dispositioned at the tier the bands name where the AO's written limits allow. Record every granted acceptance with its scope, its compensating measures, its accepting authority, and the date it expires. Re-decide acceptances on their own cadence, since one that nobody revisits is indistinguishable from a control the program quietly stopped intending to build.
 
 **NIST Control Mapping:**
 
 - **RA-7 (partial):** Claimed for the population no gate covers, namely general risk register entries and residuals routed here by name from other outcomes. Seven other outcomes hold gate-level slices, such as Vulnerability and Patch Management. A request under Policy Exception Management whose residual exceeds tolerance is escalated here. RA-7 has no enhancements in SP 800-53 Rev 5.
-- **Declined:** CA-6 belongs to the Authorization Management capability, since these decisions are made under a delegation inside an existing authorization rather than being a CA-6 authorization act. CA-5 and PM-4 belong to the sibling Plan of Action and Milestones (POA&M), and a finding both accepted now and scheduled later carries an entry in each.
+- **Declined:** CA-6 belongs to the Authorization Management capability, since a disposition inside AO-approved limits is not a CA-6 authorization act, and an acceptance the AO makes is recorded here and feeds Ongoing Authorization. CA-5 and PM-4 belong to the sibling Plan of Action and Milestones (POA&M), and a finding both accepted now and scheduled later carries an entry in each.
 
 **Deployment Type:**
 
@@ -329,7 +330,7 @@ flowchart TB
 
 #### RK-1.4.1: Risk Acceptance Request and Approval Workflow
 
-**Description:** Open the route by which a risk owner proposes an acceptance with its residual score, the compensating measures relied on, and a proposed duration, and send each request to the authority the sibling Risk Appetite and Tolerance Definition's tier alignment entitles to grant it.
+**Description:** Open the route by which a risk owner proposes an acceptance with its residual score, the compensating measures relied on, and a proposed duration, and send each request to the tier the sibling Risk Appetite and Tolerance Definition's tier alignment names, which dispositions it within the limits the AO approved in writing or recommends it to the AO.
 
 **Control Type:** Process
 
@@ -349,7 +350,7 @@ flowchart TB
 
 #### RK-1.4.2: Risk Acceptance Documentation and Expiration Tracking
 
-**Description:** Record each granted acceptance in the risk register as an entry carrying the accepted risk, the granting authority, the compensating measures, and a mandatory expiration date, and track those dates so an expiry surfaces before it passes rather than after.
+**Description:** Record each granted acceptance in the risk register as an entry carrying the accepted risk, the deciding authority, the compensating measures, and a mandatory expiration date, and track those dates so an expiry surfaces before it passes rather than after.
 
 **Control Type:** Documentation
 
@@ -389,12 +390,12 @@ flowchart TB
 
 ### RK-1.5: Security Assessment Plan
 
-**Description:** An assessment nobody scoped in advance produces findings nobody agreed were in scope. Author the plan naming the controls and enhancements to be assessed, the assessment procedures that will determine whether each is effective, and the environment, team, and role assignments the assessment will run under. Secure the authorizing official's approval of that plan before any assessment activity begins. Revise it as the tailored control set, the system, or the assessment scope changes, so every cycle runs against a plan the AO has actually seen.
+**Description:** An assessment nobody scoped in advance produces findings nobody agreed were in scope. Have the SCA develop and own the plan, naming the controls and enhancements to be assessed, the procedures that will determine whether each is effective, and the environment, team, and role assignments the assessment will run under. The PMO ISSE drafts the system-specific content the plan rests on, namely the system description, the control-to-component crosswalk to the SCTM, and the evidence locations, and the authorizing official approves the plan before any assessment activity begins. Revise it as the tailored control set, the system, or the assessment scope changes, so every assessment runs against a plan the AO has actually seen.
 
 **NIST Control Mapping:**
 
-- **CA-2 (partial):** Claimed for developing the control assessment plan and having the AO approve it before the assessment. The sibling Security Assessment Report (SAR) holds the report elements, while Control Assessment Scheduling and Annual Security Review hold assessor selection and execution. Outcomes that declined CA-2 toward the Compliance focus area assess nothing, so this split by element honors them. Treat CA-2 as met only when all of these are built.
-- **Declined:** CA-2(1), CA-2(2), and CA-2(3) concern who assesses and how, so they stay with Control Assessment Scheduling and Annual Security Review. None describes plan authoring more precisely than the CA-2 base. PL-2 belongs to the System Security Plan (SSP), since the plan describes testing rather than implementation.
+- **CA-2 (partial):** Claimed for developing the control assessment plan and having the AO approve it before the assessment. The sibling Security Assessment Report (SAR) holds the report elements, while Control Assessment Scheduling and Security Control Assessment hold assessor selection and execution. Outcomes that declined CA-2 toward the Compliance focus area assess nothing, so this split by element honors them. Treat CA-2 as met only when all of these are built.
+- **Declined:** CA-2(1), CA-2(2), and CA-2(3) concern who assesses and how, so they stay with Control Assessment Scheduling and Security Control Assessment. None describes plan authoring more precisely than the CA-2 base. PL-2 belongs to the System Security Plan (SSP), since the plan describes testing rather than implementation.
 
 **Deployment Type:**
 
@@ -408,7 +409,7 @@ flowchart TB
 
 #### RK-1.5.1: Security Assessment Plan Development and Authoring
 
-**Description:** Author the security assessment plan, listing each control and enhancement in the tailored set that the cycle will assess, the examine, interview, and test procedures that determine effectiveness for each, and the assessment environment, team composition, and role assignments it will run under.
+**Description:** Develop the security assessment plan under the SCA's ownership, listing each control and enhancement in the tailored set that the cycle will assess, the examine, interview, and test procedures that determine effectiveness for each, and the assessment environment, team composition, and role assignments it will run under.
 
 **Control Type:** Documentation
 
@@ -424,11 +425,11 @@ flowchart TB
 
 **Time Estimation:** Medium-term (3–6 months)
 
-**Supplemental Guidance:** This activity carries the plan-development element of the outcome's CA-2 (partial) mapping. Draw the control list from the Security Controls Traceability Matrix (SCTM) rather than a second copy. Use the catalog's assessment procedures and write local ones only for tailored and overlay controls. Author the plan with any independent assessor, since a procedure they reject is a deferred scoping argument.
+**Supplemental Guidance:** This activity carries the plan-development element of the outcome's CA-2 (partial) mapping. Draw the control list from the Security Controls Traceability Matrix (SCTM) rather than a second copy. Use the catalog's assessment procedures and write local ones only for tailored and overlay controls. The PMO ISSE supplies the system description, crosswalk, and evidence locations, while the SCA decides scope, methods, sampling, and depth, since a plan the assessed team writes alone chooses what gets tested.
 
 #### RK-1.5.2: Security Assessment Plan Review and Approval
 
-**Description:** Circulate the plan to the ISSM and the assessment team for review, and obtain the authorizing official's or designated representative's approval of it before any assessment activity begins.
+**Description:** Circulate the SCA's plan to the ISSM and the PMO ISSE for review, and obtain the authorizing official's or designated representative's approval of it before any assessment activity begins.
 
 **Control Type:** Process
 
@@ -468,11 +469,11 @@ flowchart TB
 
 ### RK-1.6: Security Assessment Report (SAR)
 
-**Description:** What the assessor found is the program's only independent account of whether its controls work. Produce the SAR documenting the determination reached for each control and enhancement assessed, the evidence examined to reach it, and the specific weakness behind any determination other than satisfied. Validate it for coverage and accuracy against the plan it was run under, then deliver it to the authorizing official and to the stakeholders whose decisions depend on what it says.
+**Description:** What the assessor found is the program's only independent account of whether its controls work. Have the SCA, or the assessor Control Assessment Scheduling assigns, produce the SAR documenting the determination reached for each control and enhancement assessed, the evidence examined to reach it, and the specific weakness behind any determination other than satisfied. Have the PMO ISSE check it for factual accuracy and coverage against the plan it was run under, then deliver it to the authorizing official and to the stakeholders whose decisions depend on what it says.
 
 **NIST Control Mapping:**
 
-- **CA-2 (partial):** Claimed for producing the assessment report and providing results to defined roles. The sibling Security Assessment Plan holds the plan elements, and Control Assessment Scheduling and Annual Security Review hold the rest. Recurring cycle findings are reported through this outcome rather than a second format.
+- **CA-2 (partial):** Claimed for producing the assessment report and providing results to defined roles. The sibling Security Assessment Plan holds the plan elements, and Control Assessment Scheduling and Security Control Assessment hold the rest. Recurring cycle findings are reported through this outcome rather than a second format.
 - **Declined:** CA-2(1), CA-2(2), and CA-2(3) go with assessor selection. RA-3 belongs to the sibling Risk Assessment Report (RAR), since a control determination is not a statement of risk. CA-5 and PM-4 belong to the sibling Plan of Action and Milestones (POA&M), which keeps remediation commitments out of the assessor's report.
 
 **Deployment Type:**
@@ -630,7 +631,7 @@ flowchart TB
 
 **NIST Control Mapping:**
 
-- **CA-5 (partial):** Claimed by prior reservation for the program-level POA&M process, milestone monitoring, and closure verification. The Application focus area's STIG Risk Tracking holds the application-layer register feeding it. CA-5 is cited at the base because CA-5(1) was withdrawn into PM-4.
+- **CA-5 (partial):** Claimed by prior reservation for the program-level POA&M process, milestone monitoring, and closure verification. The Application focus area's STIG Risk Tracking holds the application-layer register feeding it. CA-5 is cited at the base, since Risk Register and Tracking holds CA-5(1) through its POA&M integration.
 - **PM-4 (partial):** Claimed for the process that develops, maintains, and reports plans of action and reviews them against the risk strategy. The strategy and priorities are held by the sibling Risk Assessment Methodology, the sibling Risk Appetite and Tolerance Definition, and the Enterprise Risk Prioritization capability. PM-4 has no enhancements in Rev 5.
 - **Declined:** RA-7 belongs to the sibling Risk Acceptance Process, so a finding both remediated and accepted carries an entry in each. CA-7 remains with the Continuous Monitoring Plan (ConMon). ATO Condition/POA&M Closure Tracking reads this plan rather than keeping a second register.
 
