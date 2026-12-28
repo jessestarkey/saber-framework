@@ -67,7 +67,7 @@ Intelligent Detection Systems is the analytic layer named in the Detection focus
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the monitoring-objectives dimension of the outcome's SI-4 (partial) mapping. Assess coverage against one technique taxonomy per estate, namely MITRE ATT&CK, plus MITRE ATLAS for any AI models and agents the program fields, so findings compare across cycles. Record which entries are asserted from documentation and which the Adversary Emulation and Detection Validation outcome has demonstrated.
+**Supplemental Guidance:** This activity carries the monitoring-objectives dimension of the outcome's SI-4 (partial) mapping. Assess coverage against one technique taxonomy per estate, namely MITRE ATT&CK, plus MITRE ATLAS for any AI models and agents the program fields, so findings compare across cycles. Record which entries are asserted from documentation and which the Adversary Emulation and Detection Validation outcome has demonstrated. When either taxonomy publishes a new version, re-map recorded entries whose techniques were renamed, split, or retired, and assess the new ones, rather than waiting for the next semi-annual cycle.
 
 #### DE-1.1.3: Addressing Detection Gaps
 

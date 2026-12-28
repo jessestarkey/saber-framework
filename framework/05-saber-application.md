@@ -461,7 +461,7 @@ Planning, Requirements, and Design covers the work that has to be finished befor
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** This activity carries the threat modeling half of the outcome's SA-11(2) (partial) mapping and is where the practice becomes non-optional. The gate is a human design review, so it carries no Automate tag. Scoping the trigger to trust boundary, authentication, and data flow changes keeps it proportionate.
+**Supplemental Guidance:** This activity carries the threat modeling half of the outcome's SA-11(2) (partial) mapping and is where the practice becomes non-optional. The gate is a human design review, so it carries no Automate tag. Scoping the trigger to trust boundary, authentication, and data flow changes keeps it proportionate. The review also confirms that the model and the initiation triage agree on data classification, exposure, and any AI components, since a disagreement means one of them is wrong and either can mis-size the review.
 
 #### AP-1.4.5: COTS/Third-Party Integration Boundary Threat Modeling
 
@@ -2070,7 +2070,7 @@ Development and Continuous Integration is where the decisions of the preceding s
 
 ### AP-2.20: Threat Model Staleness Check
 
-**Description:** Threat Model Staleness Check detects when an application's architecture has moved away from the threat model that was reviewed at its design gate. Compare architecture-affecting changes against the model of record, and alert the owning team and trigger a re-review when the divergence crosses the program's threshold or the model has simply aged past it. A threat model is only as good as its currency, and an unrevised model quietly becomes a record of an architecture the program no longer runs. Everything downstream of the trigger belongs to Application Threat Modeling, which performs the re-review under its own methodology and gate, while Security Requirements Definition reconciles any resulting requirement change.
+**Description:** Threat Model Staleness Check detects when an application's architecture has moved away from the threat model that was reviewed at its design gate. Compare architecture-affecting changes against the model of record, and alert the owning team and trigger a re-review when the divergence crosses the program's threshold, the model has simply aged past it, or a new release of the modeling tool or its rule set changes the model's findings. A threat model is only as good as its currency, and an unrevised model quietly becomes a record of an architecture the program no longer runs. Everything downstream of the trigger belongs to Application Threat Modeling, which performs the re-review under its own methodology and gate, while Security Requirements Definition reconciles any resulting requirement change.
 
 **NIST Control Mapping:**
 
@@ -2110,7 +2110,7 @@ Development and Continuous Integration is where the decisions of the preceding s
 
 #### AP-2.20.2: Staleness Alerting and Re-Review Trigger
 
-**Description:** Alert the owning team and open a re-review item whenever the diff exceeds the program's divergence threshold or the model has gone unreviewed longer than the program's defined interval.
+**Description:** Alert the owning team and open a re-review item when the diff exceeds the program's divergence threshold, the model outlives its review interval, or a modeling tool or rule set change alters its findings.
 
 **Control Type:** Technical
 
@@ -2126,7 +2126,7 @@ Development and Continuous Integration is where the decisions of the preceding s
 
 **Time Estimation:** Short-term (1–3 months)
 
-**Supplemental Guidance:** The age trigger catches threat changes the diff cannot see. Record both the divergence threshold and the maximum model age with the methodology. It is tagged Automate, while the re-review itself is human work under Application Threat Modeling.
+**Supplemental Guidance:** The age trigger catches threat changes the diff cannot see. A new engine or rule base release can change the findings of a model whose architecture never moved, so rerun every model on such a release and re-review only those whose findings differ. Record both the divergence threshold and the maximum model age with the methodology. It is tagged Automate, while the re-review itself is human work under Application Threat Modeling.
 
 ### AP-2.21: Ephemeral/Isolated Build Environments
 
